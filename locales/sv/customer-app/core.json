@@ -4392,7 +4392,7 @@
     "engineTitle": "Aipify Enterprise Training & Certification Engine (fas 216)",
     "scoreLabel": "Konkurrenspoäng",
     "modeLabel": "Mode",
-    "readinessLabel": "Kompetens mognad nivå ⁇",
+    "readinessLabel": "Kompetens mognad nivå",
     "executiveReviews": "Verkställande beredskap dashboard",
     "activeReflections": "Aktiva certifieringsställningar",
     "humanOversightRequired": "Mänsklig tillsyn krävs - människor förvaltar lärande program och certifiering; Lärande följeslagare stöder endast",
@@ -5547,7 +5547,7 @@
     "engineTitle": "Enterprise Organizational Memory Engine (fas 260)",
     "scoreLabel": "Organisationsminne hälsopoäng",
     "modeLabel": "Mode",
-    "readinessLabel": "Minnes mognad nivå ⁇",
+    "readinessLabel": "Minnes mognad nivå",
     "executiveReviews": "Verkställande minne dashboard",
     "activeReflections": "Aktiva organisatoriska minnesställningar",
     "humanOversightRequired": "Mänskligt förvaltande krävs - användarna behåller minnesdomskontroll; Minneföljeslagare stöder endast",
@@ -8034,7 +8034,7 @@
       "annual": "Årsvis (12 månader)",
       "lifetime": "Livstid"
     },
-    "answerPlanOwnedPending": "Buddy Web är aktivt för den här arbetsytan. En detaljerad svarplansmätare är inte tillgänglig ännu — det betyder inte att produkten saknas."
+    "answerPlanOwnedPending": "Kompis Web är aktivt för den här arbetsytan. En detaljerad svarplansmätare är inte tillgänglig ännu — det betyder inte att produkten saknas."
   },
   "websiteKompisPlans": {
     "title": "Kompis Web-planer",

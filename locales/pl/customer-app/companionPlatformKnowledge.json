@@ -16,7 +16,7 @@
       "knowledgeCenter": "Na podstawie zatwierdzonego dokumentu Centrum Wiedzy.",
       "organizationKnowledge": "W oparciu o zatwierdzoną wiedzę organizacji.",
       "platformGuide": "Przewodnik wiedzy platformy Aipify",
-      "verifiedIntegration": "Zweryfikowana integracja jednokierunkowa"
+      "verifiedIntegration": "Zweryfikowana integracja Unonight"
     },
     "gap": {
       "noGroundedAnswer": "Nie znalazłem wystarczająco dobrej odpowiedzi w dostępnych, zatwierdzonych źródłach.",
@@ -949,14 +949,14 @@
         "hr_pack_adapter": "Zewnętrzny adapter HR"
       },
       "searchTerms": {
-        "workforce_employee_directory": "pracownicy dział katalogowych ról status",
-        "workforce_team": "uprawnienia członków do wykonywania ról w przestrzeni roboczej",
-        "workforce_lifecycle": "na pokładzie zaproszeń do składania ofert na cykl życia",
-        "workforce_people_operations": "frekwencja osób pozostawia zadania osiągnięcia",
-        "workforce_scheduling_hr": "przesunięcia terminów dostępności w przypadku połączenia",
-        "workforce_absence_hr": "nieobecność w trybie urlopowym",
-        "workforce_knowledge": "Procedury szkolenia pracowników na ścieżkach pokładowych",
-        "hr_pack_adapter": "zewnętrzny adapter hris hr sync"
+        "workforce_employee_directory": "employees directory departments roles profiles status|wyszukiwanie po polsku",
+        "workforce_team": "teams members workspace roles permissions|wyszukiwanie po polsku",
+        "workforce_lifecycle": "onboarding offboarding invitations lifecycle training|wyszukiwanie po polsku",
+        "workforce_people_operations": "people operations attendance leave performance goals tasks|wyszukiwanie po polsku",
+        "workforce_scheduling_hr": "scheduling shifts availability coverage on call|wyszukiwanie po polsku",
+        "workforce_absence_hr": "absence leave vacation mode coverage continuity|wyszukiwanie po polsku",
+        "workforce_knowledge": "employee knowledge training procedures onboarding paths|wyszukiwanie po polsku",
+        "hr_pack_adapter": "external hris payroll adapter third party hr sync|wyszukiwanie po polsku"
       }
     },
     "warehouse": {
@@ -1268,7 +1268,7 @@
     },
     "communityProviderAdapter": {
       "providerDisplayName": "Adapter dostawcy społeczności",
-      "searchTerms": "adapter dostawca społeczności na żywo czytaj moderation działanie",
+      "searchTerms": "community provider adapter live read member moderation verification listing activity|wyszukiwanie po polsku",
       "sourceLabel": "Zweryfikowany adapter dostawcy społeczności",
       "unavailableLead": "Adapter dostawcy społeczności nie jest dostępny dla Twojej organizacji.",
       "unavailableExplanation": "Wymagania dotyczące aktywacji nie zostały określone. Aipify nie oszacuje wskaźników lokalnych bez zweryfikowanego źródła tylko do odczytu.",
@@ -1401,12 +1401,12 @@
         "proactive_pack_adapter": "Zewnętrzny adapter proaktywny"
       },
       "searchTerms": {
-        "proactive_insights_engine": "proaktywne wykrywanie anomalii",
-        "companion_recommendation_engine": "sugestia na temat wyboru następnego kroku",
-        "proactive_organization_center": "Proaktywne centrum organizacji śledzić uwagę nierozwiązane",
-        "command_brief_operational": "ryzyko ryzyka zalecane działania",
-        "domain_signal_bus": "cross module signal hr finance sales community warehouse",
-        "proactive_pack_adapter": "zewnętrzny adapter ostrzegawczy strona trzecia aktywna synchronizacja"
+        "proactive_insights_engine": "proactive insight alert anomaly monitoring pattern detection risk|wyszukiwanie po polsku",
+        "companion_recommendation_engine": "recommendation opportunity suggestion next step advisor|wyszukiwanie po polsku",
+        "proactive_organization_center": "proactive organization center follow up attention unresolved|wyszukiwanie po polsku",
+        "command_brief_operational": "command brief attention opportunity risk anomaly recommended action|wyszukiwanie po polsku",
+        "domain_signal_bus": "cross module signal hr finance sales security community warehouse|wyszukiwanie po polsku",
+        "proactive_pack_adapter": "external monitoring alert adapter third party proactive sync|wyszukiwanie po polsku"
       }
     },
     "analytics": {
@@ -1465,20 +1465,20 @@
         "analytics_pack_adapter": "Zewnętrzny adapter analityczny"
       },
       "searchTerms": {
-        "analytics_center": "analityka centrum kpi deska rozdzielcza miernik wyników porównania",
-        "executive_insights_center": "wgląd wykonawczy strategiczna organizacja wywiadowcza zdrowia",
-        "companion_analytics_context": "towarzysze analityka kontekst organizacja zdrowia otwarte zadania pracowników",
-        "companion_executive_layer": "prognoza gotowości do pracy",
-        "command_brief_analytics": "polecenie krótki analityka kpi uwaga operacyjny metryczny",
-        "cross_module_insight_bus": "cross module insidence companyation failed source",
-        "analytics_pack_adapter": "zewnętrzne analytyka bi adapter strona trzecia deska rozdzielcza"
+        "analytics_center": "analytics center kpi dashboard metric trend comparison report performance|wyszukiwanie po polsku",
+        "executive_insights_center": "executive insight strategic intelligence briefing organization health|wyszukiwanie po polsku",
+        "companion_analytics_context": "companion analytics context organization health open tasks employees|wyszukiwanie po polsku",
+        "companion_executive_layer": "executive layer intelligence forecast readiness benchmarking|wyszukiwanie po polsku",
+        "command_brief_analytics": "command brief analytics kpi attention operational metric|wyszukiwanie po polsku",
+        "cross_module_insight_bus": "cross module insight correlation comparison grounded source|wyszukiwanie po polsku",
+        "analytics_pack_adapter": "external analytics bi adapter third party dashboard sync|wyszukiwanie po polsku"
       }
     },
     "integrationStatus": {
-      "title": "Zweryfikowana integracja jednokierunkowa",
+      "title": "Zweryfikowana integracja Unonight",
       "successIntro": "Aipify odzyskał metadane połączeń na żywo z zweryfikowanej integracji Unonight.",
-      "explanation": "Ta odpowiedź wykorzystuje aktywne połączenie tylko Unolight dla Twojej organizacji, a nie ogólne artykuły Centrum Wiedzy.",
-      "sourceVerifiedIntegration": "Zweryfikowana integracja jednokierunkowa",
+      "explanation": "Ta odpowiedź korzysta z aktywnego połączenia Unonight tylko do odczytu dla Twojej organizacji, a nie z ogólnych artykułów Centrum wiedzy.",
+      "sourceVerifiedIntegration": "Zweryfikowana integracja Unonight",
       "sourceLine": "Źródło danych",
       "accessModeReadOnly": "Dostęp tylko do odczytu",
       "statusConnectedVerified": "Połączone i zweryfikowane",
@@ -1561,10 +1561,10 @@
       },
       "failures": {
         "integrationNotConnected": "Dla tej organizacji nie jest skonfigurowana aktywna integracja Unonight.",
-        "integrationNotVerified": "Integracja UNONIGHT istnieje, ale nie została jeszcze zweryfikowana.",
+        "integrationNotVerified": "Integracja Unonight istnieje, ale nie została jeszcze zweryfikowana.",
         "credentialUnavailable": "Zapisane połączenie jest niedostępne dla odczytu na żywo.",
         "endpointUnreachable": "Unonight nie odpowiada na kontrolę połączeń na żywo.",
-        "providerMismatch": "Reakcja na żywo nie odpowiadała oczekiwanemu providerowi Unonlight.",
+        "providerMismatch": "Odpowiedź na żywo nie odpowiadała oczekiwanemu dostawcy Unonight.",
         "organizationMismatch": "Organizacja reakcji na żywo nie pasuje do tego miejsca pracy.",
         "permissionDenied": "Twoja rola nie może odczytać referencji integracyjnych na żywo dla tej organizacji.",
         "responseInvalid": "Unonight zwrócił odpowiedź, której nie można było zweryfikować."
@@ -1778,7 +1778,7 @@
         "explanation": "Aipify działa w przestrzeni roboczej z zweryfikowanym kontem. Zostajesz w kontroli; Aipify przygotowuje, wyjaśnia i zaleca następny krok.",
         "step1": "Zbadaj Centrum Dowodzenia dla swojego codziennego przeglądu.",
         "step2": "Aipify Towarzysz w każdej chwili o poradnictwo z bezpośrednich linków.",
-        "searchTerms": "hva er aipifysions what is aipifysions Hamilhva er aipifysions about aipifysions om aipify"
+        "searchTerms": "hva er aipify|what is aipify|what is aipify?|hva er aipify?|about aipify|om aipify|wyszukiwanie po polsku"
       },
       "aipifyCapabilities": {
         "title": "W czym Aipify może pomóc?",
@@ -1786,7 +1786,7 @@
         "explanation": "Przewodnik towarzyski obejmuje nawigację, aprobatę, komunikaty i zweryfikowany kontekst konta. Ludzie decydują; Aipify informuje i przygotowuje.",
         "step1": "Open Aipify Companion dla wskazówek kontekstowych na dowolnej stronie.",
         "step2": "Użyj polecenia Brief i od ostatniego logowania do przechwytywania.",
-        "searchTerms": "Hva kan aipify hjelpeides what can aipify help help me with hjelpe medmeg medged capabilities gunks joner"
+        "searchTerms": "hva kan aipify hjelpe|what can aipify help|help me with|hjelpe meg med|capabilities|funksjoner|wyszukiwanie po polsku"
       },
       "appPanelNavigation": {
         "title": "Jak działa panel APP",
@@ -1795,7 +1795,7 @@
         "step1": "Użyj paska bocznego, aby poruszać się pomiędzy sekcjami.",
         "step2": "Otwórz Aipify Companion na dowolnej stronie dla sugestii.",
         "step3": "Sprawdź od ostatniego logowania w wywiadzie na szybkie przechwycenie.",
-        "searchTerms": "app PanelSupport - PaneletConstellation"
+        "searchTerms": "app panel|app-panelet|how does the app|hvordan fungerer app|navigation|sidebar|portal|wyszukiwanie po polsku"
       },
       "addTeamMembers": {
         "title": "Dodaj członków zespołu",
@@ -1804,7 +1804,7 @@
         "step1": "Idź do organizacji → Members team.",
         "step2": "Wybierz Zaproś członka i wprowadź ich email.",
         "step3": "Przypisz rolę i wyślij zaproszenie.",
-        "searchTerms": "Dodaj employeeelegge til ansatement zaproś teaminviterinmemmergemedarbeidercontingente"
+        "searchTerms": "add employee|legge til ansatte|invite team|inviter|team members|medarbeider|ansatte|wyszukiwanie po polsku"
       },
       "changeRoles": {
         "title": "Zmiana ról",
@@ -1813,7 +1813,7 @@
         "step1": "Open Organization → Roles Permissions. color",
         "step2": "Wybierz członka zespołu do aktualizacji.",
         "step3": "Wybierz nową rolę i oszczędzaj.",
-        "searchTerms": "zmiana roleconsionendre roller rolessioner permissionsconsiontilgangoner"
+        "searchTerms": "change role|endre roller|roles|permissions|tilgang|roller|wyszukiwanie po polsku"
       },
       "upgradeSubscription": {
         "title": "Uaktualnij subskrypcję",
@@ -1822,7 +1822,7 @@
         "step1": "Otwarty Billing → Opcje upgrade.",
         "step2": "Porównaj plany i wybierz najlepsze wyposażenie.",
         "step3": "Ukończ proces aktualizacji i potwierdź szczegóły rozliczeń.",
-        "searchTerms": "upgradereoppgradereenchange plandebytte abonnement"
+        "searchTerms": "upgrade|oppgrader|oppgradere|change plan|bytte abonnement|wyszukiwanie po polsku"
       },
       "subscriptionPricing": {
         "title": "Ceny subskrypcji",
@@ -1830,7 +1830,7 @@
         "explanation": "Ceny pochodzą z kanonicznego katalogu cen publicznych Aipify. Twoje organizacjeaktywne subskrypcje mogą się różnić w zależności od daty umowy.",
         "step1": "Opcje planu przeglądu w ramach Billing → Upgrade Opcje.",
         "step2": "Otwórz Subskrypcję, aby zobaczyć aktualny plan.",
-        "searchTerms": "hva kosteringens what does it costs priceingency priseconnement koszta subskrypcji"
+        "searchTerms": "hva koster|what does it cost|pricing|price|pris|abonnement kost|subscription cost|wyszukiwanie po polsku"
       },
       "mySubscription": {
         "title": "Subskrypcja",
@@ -1838,7 +1838,7 @@
         "explanation": "Odzwierciedla to Państwa dane z licencji na żywo.",
         "step1": "Otwarty Billing → Subskrypcja dla wszystkich szczegółowych.",
         "step2": "Odwiedź Opcje Upgrade, jeśli potrzebujesz większej pojemności lub modula.",
-        "searchTerms": "hvilket abonnementpresentation my subscription current plantment plantmitt abonnementment"
+        "searchTerms": "hvilket abonnement|my subscription|current plan|min plan|mitt abonnement|which plan|wyszukiwanie po polsku"
       },
       "findInvoices": {
         "title": "Znajdź faktury",
@@ -1846,7 +1846,7 @@
         "explanation": "Pobierz faktury PDF dla księgowości i archiwów. Właściciele i administratorzy mają pełny dostęp do rozliczeń.",
         "step1": "Otwarty Billing → Invoices.",
         "step2": "Wybierz okres fakturowania do obejrzenia lub pobrania.",
-        "searchTerms": "fakturafakturafakturować znaleźć fakturowanie hvor finner jeg fakturafakturowanie"
+        "searchTerms": "invoice|faktura|find invoice|hvor finner jeg faktura|billing invoice|wyszukiwanie po polsku"
       },
       "findReceipts": {
         "title": "Znajdź paragony",
@@ -1854,7 +1854,7 @@
         "explanation": "Wpływy pokazują zrealizowane płatności. Dla faktur formalnych, należy użyć strony Faktur.",
         "step1": "Otwarty Billing → Płatności History.",
         "step2": "Zlokalizuj płatność i otwórz odbiorcę.",
-        "searchTerms": "receipt.hvor finner jeg kvittering"
+        "searchTerms": "receipt|kvittering|payment history|betaling|hvor finner jeg kvittering|wyszukiwanie po polsku"
       },
       "connectShopify": {
         "title": "Połącz Shopify",
@@ -1863,7 +1863,7 @@
         "step1": "Otwórz Platformę → Połącz integrację.",
         "step2": "Wybierz Shopify i postępuj zgodnie z autoryzacją.",
         "step3": "Przejrzyj odkryte możliwości przed uruchomieniem.",
-        "searchTerms": "shopyfix connect shopyfible shopyfix inclusive shopyfix"
+        "searchTerms": "shopify|connect shopify|koble shopify|integrasjon shopify|integration shopify|wyszukiwanie po polsku"
       },
       "enable2fa": {
         "title": "Włącz uwierzytelnianie dwóch czynników",
@@ -1872,7 +1872,7 @@
         "step1": "Open Account → Bezpieczeństwo.",
         "step2": "Wybierz opcję Włącz uwierzytelnianie dwu czynników.",
         "step3": "Przeskanuj kod QR za pomocą aplikacji uwierzytelniającej i zapisz kody odzyskiwania.",
-        "searchTerms": "2fabulation two factors two @-@ factorhagen aktiver 2fabulation enable 2fabulation security"
+        "searchTerms": "2fa|two factor|tofaktor|two-factor|aktiver 2fa|enable 2fa|security|wyszukiwanie po polsku"
       },
       "installWebApp": {
         "title": "Zainstaluj aplikację Aipify Web",
@@ -1881,7 +1881,7 @@
         "step1": "Otwórz Aipify w Chrome, Edge, lub Safari na swoim device. pl",
         "step2": "Akceptuj podpowiedzi lub skorzystaj z menu przeglądarki → Zainstaluj aplikację.",
         "step3": "Zobacz Centrum Wiedzy dla konkretnych instrukcji.",
-        "searchTerms": "web applications install applications installer aipifyAdvisation install aipify website mobile app"
+        "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app|wyszukiwanie po polsku"
       },
       "contactSupport": {
         "title": "Skontaktuj się z obsługą klienta",
@@ -1889,13 +1889,13 @@
         "explanation": "Dołącz kontekst z Buddy przy eskalacji, aby pytanie mogło zostać szybciej rozpatrzone.",
         "step1": "Otwórz Obsługę klienta.",
         "step2": "Albo utwórz sprawę w Obsłudze klienta.",
-        "searchTerms": "obsługa klienta|kontakt|pomoc|support"
+        "searchTerms": "contact support|kontakt support|support|hjelp|help|customer support"
       },
       "aipifyGroupLocation": {
         "title": "Lokalizacja Aipify Group AS",
         "directAnswer": "Aipify Group AS jest z siedzibą w Bergen, Norway.",
         "explanation": "Aipify Group AS jest spółką dominującą systemu operacyjnego Aipify ( ABOS ).",
-        "searchTerms": "aipify grouppresents bergenhagen norgepresent hvor holderresence headsrense"
+        "searchTerms": "aipify group|bergen|norway|norge|hvor holder|location|headquarters|adresse|wyszukiwanie po polsku"
       },
       "businessPacks": {
         "title": "Co to jest Business Pack ?",
@@ -1903,7 +1903,7 @@
         "explanation": "Przeglądaj dostępne pakiety pod Business Packs → Dostępne.",
         "step1": "Otwórz Business Packs → Dostępne do przeglądania katalogu.",
         "step2": "Wymagania dotyczące przeglądu i aktywacji pakietów wsparcia planu.",
-        "searchTerms": "Pakiety biznesowe Pakiety biznesowe Pakiety biznesowe Pakiety biznesowe Pakiety biznesowe ModulPack"
+        "searchTerms": "business pack|business packs|hva er et business pack|modul|pack|wyszukiwanie po polsku"
       },
       "sinceLastLogin": {
         "title": "Od ostatniego logowania",
@@ -1911,42 +1911,42 @@
         "explanation": "Ten widok podsumowuje komunikaty, działania i elementy wymagające uwagi, co pozwala na spokojne podłapanie się przed głęboką pracą.",
         "step1": "Open Intelligence → Od ostatniego logowania.",
         "step2": "Przegląd podkreślone zmiany i dalsze sugerowane etapy.",
-        "searchTerms": "od ostatniego logingisiden sistsites co się stało hva har skjeddhail upsidupdatering"
+        "searchTerms": "since last login|siden sist|what happened|hva har skjedd|catch up|oppdatering|wyszukiwanie po polsku"
       },
       "companionOverview": {
         "title": "Towarzysz Aipify",
         "directAnswer": "Aipify Companion jest Twoim przewodnikiem w portalu zadawania pytań i otrzymywania bezpośrednich odpowiedzi z linkami do prawej strony.",
         "explanation": "Jest jeden Aipify. Towarzysz jest rozszerzenie Aipify, nie oddzielny pomoc.",
         "step1": "Otwórz Inteligencję → Buddy.",
-        "searchTerms": "Towarzysz"
+        "searchTerms": "companion|aipify companion|wyszukiwanie po polsku"
       },
       "commandBrief": {
         "title": "Podsumowanie",
         "directAnswer": "Komenda Podsumowanie priorytetów i kontekst wykonawczy z centrum dowodzenia.",
         "explanation": "Używaj go do codziennego przeglądu przed rozpoczęciem pracy.",
         "step1": "Open Intelligence → Command Brief lub centrum dowodzenia dashboard.",
-        "searchTerms": "BriefingbriefingDaily brief"
+        "searchTerms": "command brief|briefing|daily brief|wyszukiwanie po polsku"
       },
       "knowledgeCenter": {
         "title": "Centrum wiedzy",
         "directAnswer": "Zatwierdzone przewodniki i artykuły FAQ żyć pod Wsparcie → Wiedza Center.",
         "explanation": "Centrum Wiedzy uzupełnia Companion opublikowanym dokumentem.",
         "step1": "Otwórz Pomoc → Centrum wiedzy.",
-        "searchTerms": "wiedza centercontinuous faqcontinues"
+        "searchTerms": "knowledge center|kunnskap|faq|help articles|wyszukiwanie po polsku"
       },
       "notificationsPreferences": {
         "title": "Preferencje dotyczące powiadamiania",
         "directAnswer": "Zarządzanie preferencjami powiadomień w ramach Konta → Powiadomienia i Wywiad → Powiadomienia.",
         "explanation": "Kanały kontrolne, ciche godziny i minimalne poziomy alarmowe.",
         "step1": "Open Account → Notification. color",
-        "searchTerms": "Zgłoszenia preferencje zgłoszenia"
+        "searchTerms": "notifications|varsler|notification preferences|wyszukiwanie po polsku"
       },
       "vacationMode": {
         "title": "Tryb wakacyjny",
         "directAnswer": "Dostosowanie ustawień obecności i powiadamiania w ramach Konta → Preferencje w celu zmniejszenia nieistotnych wpisów w czasie.",
         "explanation": "Tryb urlopowy tłumi niekrytyczny hałas, zachowując jednocześnie dostęp do krytycznych ostrzeżeń.",
         "step1": "Otwórz konto → Preferencje.",
-        "searchTerms": "Wakacje poza domem modern czas"
+        "searchTerms": "vacation|ferie|away mode|time away|wyszukiwanie po polsku"
       },
       "apiAccess": {
         "title": "Dostęp do API",
@@ -1954,34 +1954,34 @@
         "explanation": "Traktuj klawisze API jak sekretów. zmieniaj klawisze przez ustawienia programisty, gdy potrzebujesz.",
         "step1": "Otwórz Platform → Akcesoria API.",
         "step2": "Tworzenie lub obracanie kluczy zgodnie z polityką bezpieczeństwa.",
-        "searchTerms": "api keykeyaccess developer accessionapi credentialsdeveloper"
+        "searchTerms": "api key|api access|developer access|api credentials|api-nøkkel admin|wyszukiwanie po polsku"
       },
       "approvals": {
         "title": "Zatwierdzenia",
         "directAnswer": "Wrażliwe działania wymagają aprobaty.",
         "explanation": "Aipify przygotowuje działania aprobatę dla ludzi.",
         "step1": "Sprawdzić zgłoszenia oczekujące na zatwierdzenie.",
-        "searchTerms": "Zatwierdzenie Godkjenningapproveration until approvement"
+        "searchTerms": "approval|godkjenning|approve|pending approval|wyszukiwanie po polsku"
       },
       "auditGovernance": {
         "title": "Audyt i zarządzanie",
         "directAnswer": "Działalność organizacyjna i wydarzenia bezpieczeństwa są widoczne w Organization → Przegląd działalności i Konto → Bezpieczeństwo.",
         "explanation": "Aipify utrzymuje ścieżki audytu dla zaufania i zgodności. Platform admins zobaczyć agregaty tylko.",
         "step1": "Open Organization → Przegląd działalności.",
-        "searchTerms": "Kontrola sprawowaniadziałalności logistycznej@@"
+        "searchTerms": "audit|governance|activity log|revisjon|wyszukiwanie po polsku"
       },
       "languageSettings": {
         "title": "Ustawienia językowe",
         "directAnswer": "Zmień język pod kontem → Preferencja. Aipify wspiera angielski, norweski, szwedzki, Danish, Polish i Ukraiński.",
         "explanation": "Język stosuje się w całym portalu APP, Towarzyszu i powiadamianiach.",
         "step1": "Otwórz konto → Preferencje i wybierz językę.",
-        "searchTerms": "languagespråkålocaleon zmienić język"
+        "searchTerms": "language|språk|locale|change language|wyszukiwanie po polsku"
       },
       "whatIsApi": {
         "title": "Co to jest API?",
         "directAnswer": "API jest bezpiecznym sposobem komunikacji z dwoma systemami. Aipify może korzystać z API, aby uzyskać zatwierdzone informacje z Twojej strony internetowej, w magazynie online lub systemie administracyjnym. Dostęp jest ograniczony do tego, co Twoja organizacja zatwierdziła, i tylko read- dostęp powinien być używany najpierw, aby Aipify mógł odzyskać informacje bez zmiany niczego.",
         "explanation": "API to warstwa połączeń między systemami nie taka sama jak w ustawieniach admin.",
-        "searchTerms": "hva er apidiahva er et apidiation what is a apidiation define apidiapi meaning"
+        "searchTerms": "hva er api|hva er et api|what is api|what is an api|define api|api meaning|wyszukiwanie po polsku"
       },
       "findApiKey": {
         "title": "Znajdź swój klucz API",
@@ -1989,7 +1989,7 @@
         "explanation": "Dziel się kluczami tylko z zatwierdzonymi systemami i obracaj nimi, gdy zmieniasz dostęp.",
         "step1": "Otwórz Platform → Akcesoria API.",
         "step2": "Zlokalizuj aktywny klucz lub utwórz nowy, jeśli jest on dopuszczony.",
-        "searchTerms": "znaleźć api keyheadhvor finner jeg api- nøkkelheads gdzie jest api keyheadheaded api"
+        "searchTerms": "find api key|hvor finner jeg api-nøkkel|where is api key|api key location|wyszukiwanie po polsku"
       },
       "createApiKey": {
         "title": "Utwórz klucz API",
@@ -1998,7 +1998,7 @@
         "step1": "Otwórz Platform → Akcesoria API.",
         "step2": "Wybierz Utwórz klucz lub obróć klawisz.",
         "step3": "Skopiuj klucz raz i zapisz go w zatwierdzonym tajnym menadżerze.",
-        "searchTerms": "create api keyopprette api- nøkkelpelged genere api keyweather condition"
+        "searchTerms": "create api key|opprette api-nøkkel|generate api key|new api key|wyszukiwanie po polsku"
       },
       "connectSystem": {
         "title": "Podłącz system do Aipify",
@@ -2007,7 +2007,7 @@
         "step1": "Otwórz Platformę → Połącz integrację.",
         "step2": "Wybierz platformę i pełne autoryzacja.",
         "step3": "Przejrzyj odkryte możliwości przed uruchomieniem.",
-        "searchTerms": "systemowe połączenie systemowe integruje systematyczne połączenie systemowe z aipify"
+        "searchTerms": "connect system|koble system|integrate system|tilkoble system|connect to aipify|wyszukiwanie po polsku"
       },
       "aipifyDataAccess": {
         "title": "Co Aipify może uzyskać",
@@ -2015,13 +2015,13 @@
         "explanation": "Dane klienta pozostają u klienta. Aipify przechowuje wzorce wywiadowcze nie zawierają surowych danych prywatnych, chyba że zostały wyraźnie zatwierdzone.",
         "step1": "Przegląd połączonych integracji w ramach Platform → Integracje.",
         "step2": "Open Account → Bezpieczeństwo dostępu i wizji audytu.",
-        "searchTerms": "hva får aipify tilgangen what does aipify accessions data accessiontilgang aipifysions what can aipify see"
+        "searchTerms": "hva får aipify tilgang|what does aipify access|data access|tilgang aipify|what can aipify see|wyszukiwanie po polsku"
       }
     },
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "UnonighCity in New York USA"
+          "displayName": "Unonight (pl)"
         }
       },
       "directAnswers": {
@@ -2066,16 +2066,16 @@
         "supplier_vendor_directory": "Dostawcy i vendors"
       },
       "searchTerms": {
-        "organization_directory_core": "wyszukiwarka relacji osoby katalogowej",
-        "crm_customer_directory": "kontakt z klientem CRM",
-        "hr_employee_directory": "pracownicy ludzie wyszukiwania",
-        "community_member_directory": "Wyszukiwarka członków",
-        "partner_directory": "partnerski sprzedawca partnerów wzrostu",
-        "commerce_customer_directory": "shopify woocommerce",
-        "booking_customer_directory": "wyszukiwanie klientów podczas rezerwacji",
-        "supplier_directory": "Wyszukiwarka dostawców",
+        "organization_directory_core": "directory person organization relationship search|wyszukiwanie po polsku",
+        "crm_customer_directory": "customer lead contact CRM search|wyszukiwanie po polsku",
+        "hr_employee_directory": "employee staff people search|wyszukiwanie po polsku",
+        "community_member_directory": "member membership search|wyszukiwanie po polsku",
+        "partner_directory": "partner seller growth partner search|wyszukiwanie po polsku",
+        "commerce_customer_directory": "shopify woocommerce customer search|wyszukiwanie po polsku",
+        "booking_customer_directory": "appointment booking customer search|wyszukiwanie po polsku",
+        "supplier_directory": "supplier vendor search|wyszukiwanie po polsku",
         "app_employee_directory": "Pracownik Pracownicy",
-        "supplier_vendor_directory": "Zamówienia dla dostawców"
+        "supplier_vendor_directory": "supplier vendor procurement|wyszukiwanie po polsku"
       },
       "appEmployee": {
         "employee": "Pracownik",
@@ -2226,7 +2226,7 @@
         "subject": "Temat jest zamaskowany."
       },
       "warnings": {
-        "queuePartialSource": "Liczenie kolejki wykorzystuje zatwierdzone metadane społeczności do czasu podłączenia dedykowanego źródła weryfikacji Unolight.",
+        "queuePartialSource": "Liczniki kolejki korzystają z zatwierdzonych metadanych społeczności, dopóki nie zostanie podłączone dedykowane źródło kolejki weryfikacji Unonight.",
         "casePartialSource": "Sprawdzanie przypadku wykorzystuje tylko dane zastępcze do czasu podłączenia specjalnego źródła weryfikacji."
       },
       "commandBrief": {

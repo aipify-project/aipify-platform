@@ -174,7 +174,7 @@
       "title": "APP-dashbord",
       "subtitle": "Organisasjonens arbeidsområde — abonnement, Business Packs, teamsamarbeid og operasjonell innsikt.",
       "loading": "Laster APP-dashbord…",
-      "principle": "Levere verdi gjennom abonnement, Business Packs og teamsamarbeid ⁇ med tydelig driftssynlighet.",
+      "principle": "Levere verdi gjennom abonnement, Business Packs og teamsamarbeid — med tydelig driftssynlighet.",
       "privacyNote": "Organisasjonens data forblir hos organisasjonen.",
       "organizationOverview": "Organisasjonsoversikt",
       "teamActivity": "Oppsummering av teamaktivitet",
@@ -564,7 +564,7 @@
       },
       "providerNames": {
         "custom_api": "Egendefinert API",
-        "unonight": "Unonight",
+        "unonight": "Unonight (no)",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -721,7 +721,7 @@
       "faqAnswers": {
         "connect-external-platform": "Åpne APP → Platform → Integrasjoner, velg en leverandør, godkjenner omfang og komplette OAuth eller manuell API-nøkkeloppsett. Test før du avslutter.",
         "what-is-read-only-access": "Lesbar tilgang lar Aipify lese godkjente operasjonelle metadata uten å endre data i ditt eksterne system. Det er standard.",
-        "why-api-access": "Begrenset API-tilgang lar Aipify forstå systemene og overflateinnsiktene på arbeidsområdet ditt ⁇ alltid omfattet av det du godkjenner.",
+        "why-api-access": "Begrenset API-tilgang lar Aipify forstå systemene og overflateinnsiktene på arbeidsområdet ditt — alltid omfattet av det du godkjenner.",
         "where-find-api-key": "Hver leverandør er forskjellig. Konfigurasjonsguiden viser hvor du skal logge inn, hvilken meny du vil åpne, og hvor nøkler opprettes for plattformen din.",
         "which-permissions-to-choose": "Velg det laveste nivået som dekker oppførte omfang. Foretrekk skrivebeskyttet. Unngå administrator, destruktive eller skrivebegrensninger med mindre det er eksplisitt nødvendig.",
         "can-aipify-change-data": "Ikke med skrivebeskyttet tilgang. Skrivebekreftelser er aldri standard og krever eksplisitt godkjenning.",
@@ -822,7 +822,7 @@
           "why": "Aipify bruker kun lesebeskyttede lagersignaler til overflateoperative innsikter i arbeidsområdet ditt.",
           "where": "Shopify Admin → Innstillinger → Apper og salgskanaler → Utvikle apper → Lag en app → Konfigurer Admin API-områder.",
           "project": "Velg Shopify-butikken (produksjon eller utvikling) som du vil at Aipify skal koble til.",
-          "permissions": "Aktiver kun lesebeskyttede omfang ⁇ for eksempel read_products, read_orders. Unngå skriveomfang med mindre det er eksplisitt nødvendig.",
+          "permissions": "Aktiver kun lesebeskyttede omfang — for eksempel read_products, read_orders. Unngå skriveomfang med mindre det er eksplisitt nødvendig.",
           "canChange": "Ja. Opprette et nytt symbol med oppdaterte omfang i Shopify, erstatte legitimasjoner i Aipify, og trekk deretter tilbake det gamle token.",
           "revoke": "Slett den tilpassede appen eller trekk polletten tilbake i Shopify Admin, og fjern deretter integrasjonen i Aipify.",
           "steps": {
@@ -869,7 +869,7 @@
         "custom_api": {
           "what": "En sikker API-nøkkel eller bæretoken for ditt egendefinerte system lar Aipify lese godkjente operative data.",
           "why": "Tilpassede integrasjoner lar Aipify arbeide inne i din eksisterende administrator eller API uten å erstatte verktøyene dine.",
-          "where": "Sjekk innstillingene for systemets administrator, utvikler eller integrasjon ⁇ hver plattform er forskjellig.",
+          "where": "Sjekk innstillingene for systemets administrator, utvikler eller integrasjon — hver plattform er forskjellig.",
           "permissions": "Aipify Be om lesebeskyttede eller minimale omfang. Dokument som endepunkter kan ringe.",
           "canChange": "Roter nøkkelen i systemet og oppdater akkreditivene i Aipify.",
           "revoke": "Trekk tilbake API-tasten i det eksterne systemet og fjern integrasjonen i Aipify.",
@@ -1572,7 +1572,7 @@
     },
     "executiveInsights": {
       "title": "Ledelsesinnsikt",
-      "subtitle": "En kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalt neste skritt ⁇ beslutningsstøtte, ikke analyse.",
+      "subtitle": "En kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalt neste skritt — beslutningsstøtte, ikke analyse.",
       "loading": "Aipify forbereder dine Executive Insights...",
       "principle": "Executive Insights støtter beslutningstaking. De endelige avgjørelsene forblir under menneskelig kontroll.",
       "accessDeniedTitle": "Eksekutiv tilgang kreves",
@@ -2641,11 +2641,11 @@
         "exemplary": "Exemplary"
       },
       "levelNumbers": {
-        "1": "Nivå 1 ⁇ Utvikling",
-        "2": "Nivå 2 ⁇ Utvikling",
-        "3": "Nivå 3 ⁇ Etablert",
-        "4": "Nivå 4 ⁇ Optimert",
-        "5": "Nivå 5 ⁇ Eksemplarisk"
+        "1": "Nivå 1 — Utvikling",
+        "2": "Nivå 2 — Utvikling",
+        "3": "Nivå 3 — Etablert",
+        "4": "Nivå 4 — Optimert",
+        "5": "Nivå 5 — Eksemplarisk"
       },
       "categories": {
         "governance": "Governance",
@@ -2874,7 +2874,7 @@
       "title": "Responsibilities",
       "subtitle": "Klargjør hvem som eier det som tvers over mål, beslutninger, oppfølginger, godkjenninger og operative områder.",
       "loading": "Aipify gjennomgår organisasjonseierskap...",
-      "principle": "Klart eierskap reduserer tvetydigheten ⁇ menneskelige administratorer tilskriver seg ansvaret.",
+      "principle": "Klart eierskap reduserer tvetydigheten — menneskelige administratorer tilskriver seg ansvaret.",
       "emptyTitle": "Det er ennå ikke gitt noe ansvar.",
       "emptyBody": "Aipify hjelper organisasjonen din til å klargjøre eierskapet så viktig arbeid ikke faller mellom roller.",
       "emptyCta": "Opprette ansvar",
@@ -2984,7 +2984,7 @@
       "title": "Playbooks",
       "subtitle": "Dokumenter, vedlikehold og forbedre repeterbare operasjonsprosesser i hele organisasjonen.",
       "loading": "Aipify forbereder dine organisasjonslekebøker...",
-      "principle": "Standardiserte lekebøker bevarer institusjonell kunnskap ⁇ menneskelige team definerer og vedlikeholder prosedyrer.",
+      "principle": "Standardiserte lekebøker bevarer institusjonell kunnskap — menneskelige team definerer og vedlikeholder prosedyrer.",
       "emptyTitle": "Ingen lekebøker er opprettet ennå.",
       "emptyBody": "Playbooks hjelper organisasjoner å standardisere løpende arbeid og bevare operasjonell kunnskap.",
       "emptyCta": "Lag Playbook",
@@ -3349,7 +3349,7 @@
       "title": "Eksterne relasjoner",
       "subtitle": "Administrer leverandører, partnere og tjenesteleverandører med strukturert eierskap og livssyklussporing.",
       "loading": "Aipify gjennomgår dine eksterne relasjoner...",
-      "principle": "Proaktiv relasjonsledelse styrker motstandsevnen ⁇ mennesker beholder leverandørbeslutninger.",
+      "principle": "Proaktiv relasjonsledelse styrker motstandsevnen — mennesker beholder leverandørbeslutninger.",
       "emptyTitle": "Ingen eksterne relasjoner er registrert ennå.",
       "emptyBody": "Å administrere eksterne relasjoner hjelper organisasjoner med å forbedre motstandsevnen og opprettholde kontinuiteten.",
       "emptyCta": "Legg til relasjon",
@@ -3461,7 +3461,7 @@
       "title": "Assets & ressurser",
       "subtitle": "Oppbevar synligheten til viktige eiendeler, abonnementer, lisenser og delte ressurser.",
       "loading": "Aipify vurderer dine organisasjonsressurser...",
-      "principle": "Operasjonell bevissthet styrker kontinuiteten ⁇ kun lagre referanser, aldri legitimasjoner.",
+      "principle": "Operasjonell bevissthet styrker kontinuiteten — kun lagre referanser, aldri legitimasjoner.",
       "emptyTitle": "Ingen organisasjonsressurser er registrert enda.",
       "emptyBody": "Å spore viktige eiendeler forbedrer motstandsevne, ansvarlighet og driftsbevissthet.",
       "emptyCta": "Legg til Asset",
@@ -3572,7 +3572,7 @@
       "title": "Meetings",
       "subtitle": "Dokumentdiskussioner, avgjørelser og oppfølgingstiltak fra viktige møter.",
       "loading": "Aipify forbereder møteinformasjonen...",
-      "principle": "Møteeffektiviteten kommer fra dokumenterte resultater ⁇ mennesker utfører avtalte handlinger.",
+      "principle": "Møteeffektiviteten kommer fra dokumenterte resultater — mennesker utfører avtalte handlinger.",
       "emptyTitle": "Ingen møter er registrert ennå.",
       "emptyBody": "Aipify hjelper organisasjoner med å gjøre samtaler til resultater.",
       "emptyCta": "Opprette møte",
@@ -4543,7 +4543,7 @@
       "title": "Stolthet og kultur",
       "subtitle": "Forstå kulturell helse, styrke tillit og identifisere områder som krever oppmerksomhet gjennom anonyme aggregerte innsikter.",
       "loading": "Aipify vurderer organisasjonskulturindikatorer...",
-      "principle": "Kultur påvirker utførelse, engasjement og motstandsevne. Aipify støtter kulturell bevissthet ⁇ ikke medarbeiderovervåkning.",
+      "principle": "Kultur påvirker utførelse, engasjement og motstandsevne. Aipify støtter kulturell bevissthet — ikke medarbeiderovervåkning.",
       "privacyNote": "Individuelle svar vises aldri. Resultatene vises kun sammen når anonymitetens terskelverdier er oppfylt.",
       "emptyTitle": "Ingen kulturinnsikter er tilgjengelige ennå.",
       "emptyBody": "Sunn organisasjoner bygger tillit med vilje og forbedrer kulturen kontinuerlig.",
@@ -4642,7 +4642,7 @@
       "title": "Innsiktsbriefinger",
       "subtitle": "Koncisere ledende briefings oppsummerer hva som betyr mest i hele organisasjonen din.",
       "loading": "Aipify forbereder din executive briefing...",
-      "principle": "Eksekutive briefings gir situasjonsbevissthet og beslutningsstøtte ⁇ ikke autonom beslutningstaking.",
+      "principle": "Eksekutive briefings gir situasjonsbevissthet og beslutningsstøtte — ikke autonom beslutningstaking.",
       "emptyTitle": "Ingen organisasjonsorienteringer er blitt generert ennå.",
       "emptyBody": "Aipify Executive Briefings hjelper ledere med å fokusere på det som betyr mest.",
       "emptyCta": "Opprette briefing",
@@ -5686,7 +5686,7 @@
     },
     "executiveCompanion": {
       "title": "Executive Kompis",
-      "subtitle": "Et pålitelig utøvende arbeidsområde ⁇ fokuser oppmerksomhet, forbereder seg på samtaler, og holde seg informert uten dashboard overbelastning.",
+      "subtitle": "Et pålitelig utøvende arbeidsområde — fokuser oppmerksomhet, forbereder seg på samtaler, og holde seg informert uten dashboard overbelastning.",
       "loading": "Aipify forbereder din executive briefing...",
       "principle": "Aipify støtter ledere gjennom informasjon og anbefalinger - ledere forblir ansvarlig for alle beslutninger.",
       "emptyTitle": "Ingen executive innsikter er tilgjengelige ennå.",
@@ -5784,7 +5784,7 @@
       "title": "Kommandosenter",
       "subtitle": "Den felles erfaringen for organisasjonsbevissthet - strategisk gjennomføring, driftshelse og prioriteringer på ett sted.",
       "loading": "Aipify forbereder ditt kommandosenter...",
-      "principle": "Aipify gir innsikt og bevissthet ⁇ organisasjonsledere forblir ansvarlige for beslutninger og utførelser.",
+      "principle": "Aipify gir innsikt og bevissthet — organisasjonsledere forblir ansvarlige for beslutninger og utførelser.",
       "emptyTitle": "Ingen innsikter i kommandosenteret er tilgjengelige ennå.",
       "emptyBody": "Aipify samler organisasjonen din i én samlet executive-opplevelse.",
       "emptyCta": "Genererer Executive Briefing",
@@ -6460,7 +6460,7 @@
       "title": "Business Pack Ecosystem Intelligence",
       "subtitle": "Forstå hvordan forretningspakkene dine samhandler, supplerer hverandre og bidrar til organisatoriske utfall.",
       "loading": "Aipify analyserer ditt Business Pack-økosystem...",
-      "principle": "Organisasjoner er fortsatt ansvarlige for alle gjennomføringsbeslutninger ⁇ Aipify-anbefalinger er rådgivning.",
+      "principle": "Organisasjoner er fortsatt ansvarlige for alle gjennomføringsbeslutninger — Aipify-anbefalinger er rådgivning.",
       "emptyTitle": "Ingen økosysteminnsikter er tilgjengelige ennå.",
       "emptyBody": "Aipify hjelper organisasjoner til å forstå hvordan Business Packs jobber sammen for å skape større verdi.",
       "emptyCta": "Utforsk Business Pack Ecosystem",
@@ -6573,7 +6573,7 @@
       "title": "Forretningspakke Automasjon Center",
       "subtitle": "Oppdag, styre og optimalisere Business Pack-automatiseringer med menneskelig godkjenning og transparent tilsyn.",
       "loading": "Aipify gjennomleser din Business Pack-automation.",
-      "principle": "Organisasjoner er fortsatt ansvarlige for å muliggjøre automatisering ⁇ Aipify-anbefalinger er rådgivning og eksplisitt godkjenning er alltid nødvendig.",
+      "principle": "Organisasjoner er fortsatt ansvarlige for å muliggjøre automatisering — Aipify-anbefalinger er rådgivning og eksplisitt godkjenning er alltid nødvendig.",
       "emptyTitle": "Ingen automatiseringsinnsikter er tilgjengelige ennå.",
       "emptyBody": "Aipify hjelper organisasjoner å oppdage automatiseringsmuligheter mens de opprettholder menneskelig kontroll.",
       "emptyCta": "Utforsk automatiseringsmuligheter",
@@ -6846,7 +6846,7 @@
         "notes": "Governancenoter",
         "submit": "Send anmeldelse",
         "success": "Gjennomgang av samsvar som er registrert.",
-        "governanceNote": "Organisasjoner er fortsatt ansvarlige for samsvarsresultater ⁇ kun disse registrene er ferdigstilt."
+        "governanceNote": "Organisasjoner er fortsatt ansvarlige for samsvarsresultater — kun disse registrene er ferdigstilt."
       },
       "complianceStatuses": {
         "aligned": "Aligned",
@@ -7099,7 +7099,7 @@
         "maturityLevel": "Samlet modenhetsnivå",
         "submit": "Send vurderinger",
         "success": "Maturitetsvurderingen er registrert.",
-        "governanceNote": "Anbefalinger forblir rådgivning ⁇ lederskap definerer strategiske mål."
+        "governanceNote": "Anbefalinger forblir rådgivning — lederskap definerer strategiske mål."
       },
       "maturityLevels": {
         "level1": "Emerging",
@@ -7291,7 +7291,7 @@
       "title": "Scenarioplanlegging",
       "subtitle": "Utforske beste, forventede og utfordrende fremtider - øv strategiske beslutninger før å begå ressurser.",
       "loading": "Aipify forbereder ditt scenario planleggingsarbeidsområde...",
-      "principle": "Scenario planlegging støtter tenkning foran ⁇ simuleringer utfører aldri handlinger eller endre produksjonssystemer.",
+      "principle": "Scenario planlegging støtter tenkning foran — simuleringer utfører aldri handlinger eller endre produksjonssystemer.",
       "isolationNote": "Alle simuleringer er isolerte planleggingsøvelser. Aipify informerer; lederskap bestemmer.",
       "simulationLabLink": "Simulerings- og beslutningslaboratorium",
       "emptyTitle": "Ingen scenarier er tilgjengelige ennå.",
@@ -7346,7 +7346,7 @@
       },
       "initialize": {
         "success": "Scenario portefølje initiert med hell.",
-        "governanceNote": "Anbefalinger forblir rådgivning ⁇ lederskap definerer strategiske mål."
+        "governanceNote": "Anbefalinger forblir rådgivning — lederskap definerer strategiske mål."
       },
       "categories": {
         "strategic": "Strategic",
@@ -7392,7 +7392,7 @@
       "faq": {
         "title": "Scenario Planning FAQ",
         "whatIs": "Hva er Scenario Planning?",
-        "whatIsAnswer": "Scenario Planlegging hjelper ledere å utforske hvordan forskjellige futures kan utfolde seg ⁇ støtte beredskap uten å hevde sikkerhet.",
+        "whatIsAnswer": "Scenario Planlegging hjelper ledere å utforske hvordan forskjellige futures kan utfolde seg — støtte beredskap uten å hevde sikkerhet.",
         "executesActions": "Utfører simuleringer handlinger?",
         "executesActionsAnswer": "Nei. Simuleringer er isolerte planleggingsøvelser. De endrer aldri produksjonssystemer eller utfører operasjonelle handlinger.",
         "whoCanAccess": "Hvem kan få tilgang til Planlegging av Scenario?",
@@ -7401,7 +7401,7 @@
     },
     "executiveForesight": {
       "title": "Ledelsesfremsyn",
-      "subtitle": "Lag plass til i morgen ⁇ identifisere nye prioriteringer, langsiktige muligheter og områder som krever strategisk oppmerksomhet.",
+      "subtitle": "Lag plass til i morgen — identifisere nye prioriteringer, langsiktige muligheter og områder som krever strategisk oppmerksomhet.",
       "loading": "Aipify forbereder din executive foresight briefing...",
       "principle": "Executive foresight oppfordrer til langsiktig tenkning - endelige strategiske beslutninger forblir med ledelse.",
       "advisoryNote": "Alle forutsiktsinnsikter er rådgivende. Aipify hevder aldri sikkerhet om fremtidige utfall.",
@@ -7457,11 +7457,11 @@
         "addNote": "Legg til executive note",
         "reviewSuccess": "Foresight-anmeldelse som er registrert.",
         "noteSuccess": "Executive Note registrert.",
-        "advisoryNote": "Forsynt innsikt støtter beredskap ⁇ ikke sikkerhet om fremtidige resultater."
+        "advisoryNote": "Forsynt innsikt støtter beredskap — ikke sikkerhet om fremtidige resultater."
       },
       "beginReview": {
         "success": "Strategisk forsynsoversikt ble innledet med hell.",
-        "governanceNote": "Anbefalinger forblir rådgivning ⁇ lederskap definerer strategiske mål."
+        "governanceNote": "Anbefalinger forblir rådgivning — lederskap definerer strategiske mål."
       },
       "categories": {
         "organizationalGrowth": "Organisasjonsvekst",
@@ -7765,11 +7765,11 @@
         "reviewNotes": "Anmeldelsesnotater (valgfritt)",
         "submitReview": "Record-oversikt",
         "reviewSuccess": "Prognosen er registrert.",
-        "advisoryNote": "Denne prognosen er en utstikker for å støtte planleggingen ⁇ ikke sikker på fremtidige hendelser."
+        "advisoryNote": "Denne prognosen er en utstikker for å støtte planleggingen — ikke sikker på fremtidige hendelser."
       },
       "beginReview": {
-        "success": "Prognosegjennomgang som er innledet ⁇ projeksjoner forblir kun rådgivning.",
-        "governanceNote": "Anbefalinger forblir rådgivning ⁇ lederskap definerer strategiske mål."
+        "success": "Prognosegjennomgang som er innledet — projeksjoner forblir kun rådgivning.",
+        "governanceNote": "Anbefalinger forblir rådgivning — lederskap definerer strategiske mål."
       },
       "categories": {
         "workforceGrowth": "Workforce vekst",
@@ -7839,7 +7839,7 @@
       "title": "Virksomhetsberedskap",
       "subtitle": "Evaluer, overvåk og forbedre din beredskap for vekst, skalering, overholdelse og virksomhetsnivå.",
       "loading": "Aipify vurderer organisasjonsberedskap...",
-      "principle": "Leseresultater er veiledningsverktøy ⁇ endelige beslutninger og forberedelsesstrategier forblir med lederskap.",
+      "principle": "Leseresultater er veiledningsverktøy — endelige beslutninger og forberedelsesstrategier forblir med lederskap.",
       "advisoryNote": "Lese vurderinger er rådgivning og utgjør ikke formell sertifisering.",
       "emptyTitle": "Ingen beredskabsvurderinger er fullført ennå.",
       "emptyBody": "Aipify hjelper organisasjoner til å forberede seg på bærekraftig vekst og virksomhetsnivå.",
@@ -7896,14 +7896,14 @@
         "scorecard": "Leseskap Scorecard",
         "reviewHistory": "Review historikk",
         "reviewNotes": "Anmeldelsesnotater (valgfritt)",
-        "newScore": "Oppdatert poengsum (0 ⁇ 100, valgfritt)",
+        "newScore": "Oppdatert poengsum (0 — 100, valgfritt)",
         "submitReview": "Record vurdering",
         "reviewSuccess": "Lese gjennomgang registrert med hell.",
         "advisoryNote": "Leseresultater er veiledningsverktøy, ikke formelle sertifiseringer."
       },
       "startAssessment": {
         "success": "Lese vurdering igangsatt - scores er veiledningsverktøy, ikke sertifiseringer.",
-        "governanceNote": "Anbefalinger forblir rådgivning ⁇ lederskap definerer forbedringsprioriteter."
+        "governanceNote": "Anbefalinger forblir rådgivning — lederskap definerer forbedringsprioriteter."
       },
       "categories": {
         "leadership": "Leadership",
@@ -7995,7 +7995,7 @@
       "title": "Cross-Funcional Intelligence",
       "subtitle": "Forstå hvordan avdelinger, team og forretningsfunksjoner påvirker hverandre over hele organisasjonen din.",
       "loading": "Aipify analyserer organisatoriske relasjoner...",
-      "principle": "Tverrfunksjonelle innsikter er rådgivning ⁇ Aipify identifiserer mønstre; lederskap bestemmer hvordan å handle.",
+      "principle": "Tverrfunksjonelle innsikter er rådgivning — Aipify identifiserer mønstre; lederskap bestemmer hvordan å handle.",
       "advisoryNote": "Alle tverrfunksjonelle innsikter er rådgivning. Sluttbeslutninger forblir med ledelse.",
       "emptyTitle": "Ingen kryssfunksjonell etterretningsinnsikt er tilgjengelig ennå.",
       "emptyBody": "Aipify hjelper organisasjoner til å forstå hvordan teamene jobber sammen og hvor forbedringer kan skape verdi.",
@@ -8174,7 +8174,7 @@
     },
     "intelligenceCommandCenter": {
       "title": "Intelligence Command Center",
-      "subtitle": "Samledet etterretningstjeneste ⁇ konsolidert strategisk helse, beredskap, muligheter og fremtidige utsikter.",
+      "subtitle": "Samledet etterretningstjeneste — konsolidert strategisk helse, beredskap, muligheter og fremtidige utsikter.",
       "loading": "Aipify forbereder din executive intelligens...",
       "principle": "Et sted for ledelsessynlighet - høyt signal, lav støy. Aipify anbefaler; lederskap bestemmer.",
       "advisoryNote": "Intelligence Command Center samler innsikt fra alle etterretningsmoduler - endelige beslutninger forblir med lederskap.",

@@ -502,7 +502,7 @@
       "unassigned": "Неприкладний",
       "partiallyStaffed": "Частково штатив",
       "fullyCovered": "Повністю покривається",
-      "coverageGap": "Coverage gape - відео @"
+      "coverageGap": "Прогалина в покритті"
     }
   },
   "serviceCheckout": {
@@ -528,7 +528,7 @@
     "auditRecent": "Недавній контрольний пункт",
     "sections": {
       "overview": "Огляд",
-      "openCheckouts": "Open Checkouts _ Контакти",
+      "openCheckouts": "Відкриті оформлення",
       "completedSales": "Повні продажі",
       "appointments": "Прийоми",
       "products": "Продукти",

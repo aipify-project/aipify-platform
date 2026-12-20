@@ -3243,7 +3243,7 @@
     "selfLoveConnection": "Self Love-forbindelse",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (da)",
     "successCriteria": "Succeskriterier",
     "criterionMet": "Opfyldt",
     "criterionPending": "Afventer",
@@ -3336,7 +3336,7 @@
     "trustConnection": "Tillidsforbindelse",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (da)",
     "successCriteria": "Succeskriterier",
     "visionPhrases": "Vision"
   },
@@ -7656,8 +7656,8 @@
         "rollbackEvent": "Rollback event"
       },
       "relatedActions": {
-        "similarExecuted": "Similar actions executed successfully",
-        "averageSuccess": "Average success rate"
+        "similarExecuted": "{count} lignende handlinger er udført i dit arbejdsområde",
+        "averageSuccess": "Gennemsnitlig succesrate: {rate}%"
       },
       "timeline": {
         "review": "Review",
@@ -9158,7 +9158,7 @@
     "selfLoveConnection": "Self Love-forbindelse",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (da)",
     "successCriteria": "Blueprint succes-kriterier (Fase 40)",
     "visionPhrases": "Vision",
     "orchestrationSummary": "Orkestreringsoversigt",

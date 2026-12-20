@@ -16,7 +16,7 @@
       "knowledgeCenter": "Baseret på godkendt Knowledge Center-dokumentation.",
       "organizationKnowledge": "Baseret på godkendt organisationsviden.",
       "platformGuide": "Aipify platformsvidensguide",
-      "verifiedIntegration": "Verificeret integration af UNONight"
+      "verifiedIntegration": "Verificeret integration af Unonight"
     },
     "gap": {
       "noGroundedAnswer": "Jeg fandt ikke en god nok forklaring i de tilgængelige, godkendte kilder.",
@@ -1268,7 +1268,7 @@
     },
     "communityProviderAdapter": {
       "providerDisplayName": "Community-provideradapter",
-      "searchTerms": "community provider adapter live read memories verification activity",
+      "searchTerms": "community provider adapter live read member moderation verification listing activity|dansk søgning",
       "sourceLabel": "Verificeret community-provideradapter",
       "unavailableLead": "Community-provideradapteren er ikke tilgængelig for din organisation.",
       "unavailableExplanation": "Aktiveringskrav var ikke met. Aipify vil ikke estimere community metrics uden en verificeret read- only source.",
@@ -1401,12 +1401,12 @@
         "proactive_pack_adapter": "Ekstern proaktiv adapter"
       },
       "searchTerms": {
-        "proactive_insights_engine": "proaktiv indsigt Alarm anomali overvågning mønster detektionsrisiko",
-        "companion_recommendation_engine": "Anbefaling mulighed forslag næste trin rådgiver",
-        "proactive_organization_center": "proaktiv organisation center opfølgende opmærksomhed uløst",
-        "command_brief_operational": "Kommando kort opmærksomhed mulighed for anomali anbefales handling",
-        "domain_signal_bus": "cross module signal hr finance salgssikkerhed community lager",
-        "proactive_pack_adapter": "ekstern overvågning alarm adapter tredjepart proaktiv synkronisering"
+        "proactive_insights_engine": "proactive insight alert anomaly monitoring pattern detection risk|dansk søgning",
+        "companion_recommendation_engine": "recommendation opportunity suggestion next step advisor|dansk søgning",
+        "proactive_organization_center": "proactive organization center follow up attention unresolved|dansk søgning",
+        "command_brief_operational": "command brief attention opportunity risk anomaly recommended action|dansk søgning",
+        "domain_signal_bus": "cross module signal hr finance sales security community warehouse|dansk søgning",
+        "proactive_pack_adapter": "external monitoring alert adapter third party proactive sync|dansk søgning"
       }
     },
     "analytics": {
@@ -1416,7 +1416,7 @@
       "capabilityLine": "{capabilityId} ({mode})",
       "metricLine": "{label}: {value} {unit} ({sourceModule})",
       "crossModuleLine": "{period} · {unit} · {sources}",
-      "executiveSummaryLead": "Aipify opsummeret {count} jordbaserede KPI &apos; er og målinger til din organisation. m",
+      "executiveSummaryLead": "Aipify opsummeret {count} jordbaserede KPI ' er og målinger til din organisation. m",
       "executiveSummaryExplanation": "Tal kommer fra verificerede analytikere og ledende intelligens kilder model syntese kan formulere, men aldrig ændrer tal eller kilder.",
       "verifiedProvider": "Analytics kilde er forberedt eller verificeret for din organisation.",
       "disconnectedProvider": "Leverandørens runtime-adapter er ikke tilsluttet — kun styret opdagelse.",
@@ -1465,20 +1465,20 @@
         "analytics_pack_adapter": "Ekstern analytikadapter"
       },
       "searchTerms": {
-        "analytics_center": "analytics center kpi dashboard metrisk trendsammenligningsrapportens ydeevne",
-        "executive_insights_center": "executive indsigt strategisk intelligens briefing organisation sundhed",
-        "companion_analytics_context": "Ledsageanalytikere kontekstorganisation sundhed åbne opgaver medarbejdere",
-        "companion_executive_layer": "Executive Layer Intelligence Property Accounting benchmarking",
-        "command_brief_analytics": "Kommando kort analytics kpi active metric",
-        "cross_module_insight_bus": "cross module indsigt korrelationsbaseret kilde",
-        "analytics_pack_adapter": "ekstern analytics bi adapter tredjeparts dashboard sync"
+        "analytics_center": "analytics center kpi dashboard metric trend comparison report performance|dansk søgning",
+        "executive_insights_center": "executive insight strategic intelligence briefing organization health|dansk søgning",
+        "companion_analytics_context": "companion analytics context organization health open tasks employees|dansk søgning",
+        "companion_executive_layer": "executive layer intelligence forecast readiness benchmarking|dansk søgning",
+        "command_brief_analytics": "command brief analytics kpi attention operational metric|dansk søgning",
+        "cross_module_insight_bus": "cross module insight correlation comparison grounded source|dansk søgning",
+        "analytics_pack_adapter": "external analytics bi adapter third party dashboard sync|dansk søgning"
       }
     },
     "integrationStatus": {
-      "title": "Verificeret integration af UNONight",
+      "title": "Verificeret integration af Unonight",
       "successIntro": "Aipify hentet live @-@ forbindelse metadata fra din verificerede Unonight integration.",
       "explanation": "Dette svar bruger den aktive read- only Unonight forbindelse til din organisation, ikke generelle videncenter artikler.",
-      "sourceVerifiedIntegration": "Verificeret integration af UNONight",
+      "sourceVerifiedIntegration": "Verificeret integration af Unonight",
       "sourceLine": "Datakilde",
       "accessModeReadOnly": "Begrænset til læseadgang",
       "statusConnectedVerified": "Forbundet og verificeret",
@@ -1564,7 +1564,7 @@
         "integrationNotVerified": "Den Unonight integration eksisterer, men er ikke verificeret ye.",
         "credentialUnavailable": "Lagret forbindelsesnøgle er utilgængelig for live læsning.",
         "endpointUnreachable": "Unonight svarede ikke på direkte forbindelse check.",
-        "providerMismatch": "Live @-@ svaret svarede ikke til den forventede UNONight @-@ udbyder.",
+        "providerMismatch": "Live-svaret svarede ikke til den forventede Unonight-udbyder.",
         "organizationMismatch": "Organisationen i live-svaret matchede ikke dette arbejdsområde.",
         "permissionDenied": "Din rolle kan ikke læse live integrationsnøgler for denne organisation.",
         "responseInvalid": "Unonight returnerede et svar, der ikke kunne valideres safely."
@@ -1778,7 +1778,7 @@
         "explanation": "Aipify værker inde i dit arbejdsområde med verificerede kontekst. du holde i kontrol; Aipify prepares, forklaringer, og anbefaler næste trin.",
         "step1": "Udforsk kommandocentret til din daglige gennemgang.",
         "step2": "Spørg Aipify Kompis når som helst for vejledning med direkte forbindelser. m",
-        "searchTerms": "hva er aipifysto what is aipifyvo what is aipifytta hva er aipify-- what is aipifyvo about aipifyom aipify"
+        "searchTerms": "hva er aipify|what is aipify|what is aipify?|hva er aipify?|about aipify|om aipify|dansk søgning"
       },
       "aipifyCapabilities": {
         "title": "Hvad kan Aipify hjælpe med?",
@@ -1786,7 +1786,7 @@
         "explanation": "Aipify Kompanionsvejledning omfatter navigation, godkendelser, anmeldelser og verificerede kontosammenhænge.",
         "step1": "Åbn Aipify Kompis for kontekstuel vejledning på enhver side.",
         "step2": "Brug kommandokort og siden sidste login til executive catch- up.",
-        "searchTerms": "hva kan hjælpe med at hjælpe med at hjælpe med hjelpe medcapabilityes-- funksjoner"
+        "searchTerms": "hva kan aipify hjelpe|what can aipify help|help me with|hjelpe meg med|capabilities|funksjoner|dansk søgning"
       },
       "appPanelNavigation": {
         "title": "Sådan virker APP panelet",
@@ -1795,7 +1795,7 @@
         "step1": "Brug sidepanelet til at navigere mellem sektioner.",
         "step2": "Åbn Aipify Kompis på alle sider for page- aware forslag.",
         "step3": "Check siden sidste login under Intelligence for en hurtig catch- up.",
-        "searchTerms": "app paneling- panelet-- how does the appinghordan fungerer appinggation- sidebarbardportal"
+        "searchTerms": "app panel|app-panelet|how does the app|hvordan fungerer app|navigation|sidebar|portal|dansk søgning"
       },
       "addTeamMembers": {
         "title": "Tilføj teammedlemmer",
@@ -1804,7 +1804,7 @@
         "step1": "Gå til organisation → Team Member.",
         "step2": "Vælg Inviter medlem og indtaste deres mail.",
         "step3": "Tildel en rolle og send invitationen.",
-        "searchTerms": "add employelegge til ansatteducation teambone members meddarbeidersansatte"
+        "searchTerms": "add employee|legge til ansatte|invite team|inviter|team members|medarbeider|ansatte|dansk søgning"
       },
       "changeRoles": {
         "title": "Ændr roller",
@@ -1813,7 +1813,7 @@
         "step1": "Open Organization → Rulleopgaver.",
         "step2": "Vælg det team, der skal opdateres.",
         "step3": "Vælg den nye rolle og besparelse.",
-        "searchTerms": "ændre rolestader rollerstaver rollestaver"
+        "searchTerms": "change role|endre roller|roles|permissions|tilgang|roller|dansk søgning"
       },
       "upgradeSubscription": {
         "title": "Opgradering af dit abonnement",
@@ -1822,7 +1822,7 @@
         "step1": "Åbn fakturering → Opgradering af indstillinger.",
         "step2": "Sammenlign planer og vælg den bedste fitting.",
         "step3": "Udfyld opgraderingsstrømmen og bekræft faktureringsdetaljer.",
-        "searchTerms": "upgradeīoppgraderīoppgradeeekskl. ændring af plannène abonnement"
+        "searchTerms": "upgrade|oppgrader|oppgradere|change plan|bytte abonnement|dansk søgning"
       },
       "subscriptionPricing": {
         "title": "Abonnementspris",
@@ -1830,7 +1830,7 @@
         "explanation": "Priserne kommer fra den kanoniske Aipify offentlige priser kataloge. din organisation aktive abonnement kan variere baseret på aftale date.",
         "step1": "Revisionsplan muligheder under fakturering → Opgradering options.",
         "step2": "Åbn Abonnement for at se din nuværende plan.",
-        "searchTerms": "Hvad gør det kostbar pricing price prisindeks kostpris pris"
+        "searchTerms": "hva koster|what does it cost|pricing|price|pris|abonnement kost|subscription cost|dansk søgning"
       },
       "mySubscription": {
         "title": "Dit abonnement",
@@ -1838,7 +1838,7 @@
         "explanation": "Dette afspejler din organisation live licens data. åbent abonnement for fornyelse dates, kapacitet, og fakturering detaljer.",
         "step1": "Åbne faktureringer → Abonnement for alle detaljer.",
         "step2": "Besøg Opgradering Indstillinger, hvis du har brug for mere kapacitet eller moduler.",
-        "searchTerms": "hvilket abonnement my subscriptionName"
+        "searchTerms": "hvilket abonnement|my subscription|current plan|min plan|mitt abonnement|which plan|dansk søgning"
       },
       "findInvoices": {
         "title": "Find fakturaer",
@@ -1846,7 +1846,7 @@
         "explanation": "Download PDF @-@ fakturaer til regnskab og optegnelser. Ejere og administratorer har fuld fakturering access.",
         "step1": "Åbne faktureringer → Invoice. kgm",
         "step2": "Vælg en fakturaperiode for at se eller downloade.",
-        "searchTerms": "invoicesto fakturasto find invoicehvor finner jeg fakturasto fakturering faktura"
+        "searchTerms": "invoice|faktura|find invoice|hvor finner jeg faktura|billing invoice|dansk søgning"
       },
       "findReceipts": {
         "title": "Find kvitteringer",
@@ -1854,7 +1854,7 @@
         "explanation": "Indtægter viser afsluttede betalinger. Til formel brug, bruge Fakturaside.",
         "step1": "Åbn fakturering → Betalingshistorik.",
         "step2": "Find betalingen og åbn kvitteringen.",
-        "searchTerms": "receptīkvitteringītiganybetalingīhvor finner jeg kvittering"
+        "searchTerms": "receipt|kvittering|payment history|betaling|hvor finner jeg kvittering|dansk søgning"
       },
       "connectShopify": {
         "title": "Forbind ShopifName",
@@ -1863,7 +1863,7 @@
         "step1": "Open Platform → Connect Integration.",
         "step2": "Vælg Shopify og følg godkendelsestrin.",
         "step3": "Gennemgå opdagede kapaciteter før aktivering.",
-        "searchTerms": "shopifysforbind shopifyskoble shopifysIntegrasjon shopifysintegration shopify"
+        "searchTerms": "shopify|connect shopify|koble shopify|integrasjon shopify|integration shopify|dansk søgning"
       },
       "enable2fa": {
         "title": "Aktivér tofaktorgodkendelse",
@@ -1872,7 +1872,7 @@
         "step1": "Åbn konto → Security. kgm",
         "step2": "Vælg Aktivér to faktorautentifikation.",
         "step3": "Scan QR @-@ koden med din autentificeringsapp og gem recovery codes. name",
-        "searchTerms": "To fakulteter, to fakulteter, to fakulteter, to fakulteter, to fakulteter, to fakulteter, to fakulteter, to fakulteter, to fakulteter og to fakulteter."
+        "searchTerms": "2fa|two factor|tofaktor|two-factor|aktiver 2fa|enable 2fa|security|dansk søgning"
       },
       "installWebApp": {
         "title": "Installér Aipify web- app",
@@ -1881,7 +1881,7 @@
         "step1": "Åbn Aipify i Chrome, Edgeeller Safari på din device.",
         "step2": "Acceptér installationen, eller brug browsermenuen → Installer app.",
         "step3": "Se videncenter for platformspecifikke instruktioner.",
-        "searchTerms": "web appinginstaller appinginstaller aipifypwatt- installer aipify webadmobilapp"
+        "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app|dansk søgning"
       },
       "contactSupport": {
         "title": "Kontakt kundeservice",
@@ -1889,13 +1889,13 @@
         "explanation": "Tag kontekst fra Kompis med ved eskalering, så spørgsmålet kan besvares hurtigere.",
         "step1": "Åbn Kundeservice.",
         "step2": "Eller opret en sag under Kundeservice.",
-        "searchTerms": "kontakt kundeservice|kundeservice|hjælp|support"
+        "searchTerms": "contact support|kontakt support|support|hjelp|help|customer support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS @-@ placering",
         "directAnswer": "Aipify Group AS har hovedkvarter i Bergen, Norway.",
         "explanation": "Aipify Group AS er moderselskabet bag Aipify Business Operating System.",
-        "searchTerms": "aipify groupement bergentta norgestainhvor holderstaination headquartersstainesse"
+        "searchTerms": "aipify group|bergen|norway|norge|hvor holder|location|headquarters|adresse|dansk søgning"
       },
       "businessPacks": {
         "title": "Hvad er en Business Package?",
@@ -1903,7 +1903,7 @@
         "explanation": "Gennemse tilgængelige pakker under Business Packs → Available. Installerede pakker vises under Installed Business Packs.",
         "step1": "Åbne Business Packs → Tilgængelig til at gennemse kataloget.",
         "step2": "Gennemgå krav og aktivere pakker din plan støtte.",
-        "searchTerms": "business packscome compackshva er et business packsmodular pack"
+        "searchTerms": "business pack|business packs|hva er et business pack|modul|pack|dansk søgning"
       },
       "sinceLastLogin": {
         "title": "Siden sidste login",
@@ -1911,42 +1911,42 @@
         "explanation": "Dette billede opsummerer anmeldelser, aktiviteter og elementer, der kræver opmærksomhed, en rolig catch- up før dybt arbejde.",
         "step1": "Open Intelligence → siden sidste login. kgm",
         "step2": "Gennemgå fremhævede ændringer og følg foreslået næste trin.",
-        "searchTerms": "siden sidste loginsiden sistenthvah har skjeddbate catch updatering"
+        "searchTerms": "since last login|siden sist|what happened|hva har skjedd|catch up|oppdatering|dansk søgning"
       },
       "companionOverview": {
         "title": "Kompis",
         "directAnswer": "Aipify Kompis er din in @-@ portal guide stille spørgsmål og modtage direkte svar med links til den rigtige side.",
         "explanation": "Der er en Aipif. Kompis er en forlængelse af Aipify, ikke en separat assistant.",
         "step1": "Open Intelligence → Aipify Kompis.",
-        "searchTerms": "comeionstaipify følgesvend"
+        "searchTerms": "companion|aipify companion|dansk søgning"
       },
       "commandBrief": {
         "title": "Ledelsesoversigt",
         "directAnswer": "Kommandokort opsummerer prioriteter og ledelsesmæssige kontekst fra din Kommandocenter.",
         "explanation": "Brug det til en fokuseret daglig oversigt, før driften virker.",
         "step1": "Open Intelligence → Command Brief eller Command Center dashboard.",
-        "searchTerms": "command briefing-- briefing"
+        "searchTerms": "command brief|briefing|daily brief|dansk søgning"
       },
       "knowledgeCenter": {
         "title": "Videnscenter",
         "directAnswer": "Godkendte guider og FAQ artikler lever under Support → Knowledge Centrer.",
         "explanation": "Viden Center supplerer Kompis med offentliggjort dokumentation.",
         "step1": "Open Support → Knowledge Centerer.",
-        "searchTerms": "viden centerīkunnskapīfaqňhelp artikler"
+        "searchTerms": "knowledge center|kunnskap|faq|help articles|dansk søgning"
       },
       "notificationsPreferences": {
         "title": "Notifikationsindstillinger",
         "directAnswer": "Administrer indstillinger for anmeldelse under konto → Meddelelser og efterretninger → Meddelelser.",
         "explanation": "Kontrolkanaler, stille timerog minimumsalarmniveauer.",
         "step1": "Åbn konto → Meddelelser.",
-        "searchTerms": "Anmeldelser"
+        "searchTerms": "notifications|varsler|notification preferences|dansk søgning"
       },
       "vacationMode": {
         "title": "Opholdstilstand",
         "directAnswer": "Tilpas indstillinger for tilstedeværelse og anmeldelse under konto → Indstillinger for at reducere ikke @-@ væsentlige advarsler i løbet af tiden.",
         "explanation": "Vacationstilstand undertrykker ikke @-@ kritisk støj, samtidig med at kritiske advarsler er tilgængelige.",
         "step1": "Åbne konti → Præferencer.",
-        "searchTerms": "vacationborievay modevay time away"
+        "searchTerms": "vacation|ferie|away mode|time away|dansk søgning"
       },
       "apiAccess": {
         "title": "API adgang",
@@ -1954,34 +1954,34 @@
         "explanation": "Behandl API @-@ nøgler som sekretariater. rotér taster gennem udviklerindstillinger, når der er behov for det.",
         "step1": "Åbn platform → API tilbehør.",
         "step2": "Opret eller rotér taster efter din sikkerhedspolitik.",
-        "searchTerms": "api keystapi accessories accessories api- nøkkel admin"
+        "searchTerms": "api key|api access|developer access|api credentials|api-nøkkel admin|dansk søgning"
       },
       "approvals": {
         "title": "Approvals",
         "directAnswer": "Følsomme handlinger kræver din godkendelse. Gennemgå verserende emner i dit arbejdsrum godkendelsescenter, når anmeldt.",
         "explanation": "Aipify forbereder handlinger, mennesker accepterer. Kritiske handlinger udføres aldrig uden udtrykkelig godkendelse.",
         "step1": "Kontroller meddelelser for afventende godkendelsesanmodninger.",
-        "searchTerms": "godkendelse af en godkendelse"
+        "searchTerms": "approval|godkjenning|approve|pending approval|dansk søgning"
       },
       "auditGovernance": {
         "title": "Revision og styring",
         "directAnswer": "Organisation aktivitet og sikkerhed begivenheder er synlige under Organisation → Aktivitetsoversigt og konto → Security. m",
         "explanation": "Aipify Tilpas vedligeholder revisionsspor for tillid og komplicering.Platform administrerer kun se aggregater.",
         "step1": "Åbne organisation → Aktivitetsoversigt.",
-        "searchTerms": "auditīgovernancettach. logorevisjon"
+        "searchTerms": "audit|governance|activity log|revisjon|dansk søgning"
       },
       "languageSettings": {
         "title": "Sprog indstillinger",
         "directAnswer": "Skift dit sprog under konto → Præference. Aipify understøtter engelsk, norsk, svensk, dansk, polsk og ukrainsk.",
         "explanation": "Sprog gælder på tværs af APP portalen, Kompis, og notificeringer.",
         "step1": "Åbn konto → Indstillinger og vælg dit sprog.",
-        "searchTerms": "language SpråkName"
+        "searchTerms": "language|språk|locale|change language|dansk søgning"
       },
       "whatIsApi": {
         "title": "Hvad er en API?",
         "directAnswer": "En API er en sikker måde for to systemer til at kommunikere med hinanden. Aipify kan bruge en API til at hente godkendte oplysninger fra din website, online lager, eller administration system. Adgang er begrænset til, hvad din organisation har godkendt, og read- only adgang bør bruges først, så Aipify kan hente oplysninger uden at ændre noget.",
-        "explanation": "API &apos; er er forbindelseslag mellem systemer, der ikke er det samme som at finde API @-@ nøgler i admin settings.",
-        "searchTerms": "hva er apibhva er et apibent hvad er en apibate definere apibapi betydning"
+        "explanation": "API ' er er forbindelseslag mellem systemer, der ikke er det samme som at finde API @-@ nøgler i admin settings.",
+        "searchTerms": "hva er api|hva er et api|what is api|what is an api|define api|api meaning|dansk søgning"
       },
       "findApiKey": {
         "title": "Find din API @-@ nøgle",
@@ -1989,7 +1989,7 @@
         "explanation": "Kun dele nøgler med godkendte systemer og rotere dem, når adgang ændringer.",
         "step1": "Åbn platform → API tilbehør.",
         "step2": "Find den aktive nøgle eller opret en ny, hvis den er tilendeligt. color",
-        "searchTerms": "Find api keybhvor finner jeg api- nøkkelbhwhere is api keybhfi key location"
+        "searchTerms": "find api key|hvor finner jeg api-nøkkel|where is api key|api key location|dansk søgning"
       },
       "createApiKey": {
         "title": "Opret en API - nøgle",
@@ -1998,7 +1998,7 @@
         "step1": "Åbn platform → API tilbehør.",
         "step2": "Vælg Opret nøgle eller rotér nøgle.",
         "step3": "Kopiér nøglen en gang og gem den i din godkendte hemmelige enhed.",
-        "searchTerms": "oprette api keyplutte api- nøkke generere api keystay nye api"
+        "searchTerms": "create api key|opprette api-nøkkel|generate api key|new api key|dansk søgning"
       },
       "connectSystem": {
         "title": "Tilslut et system til Aipify",
@@ -2007,7 +2007,7 @@
         "step1": "Open Platform → Connect Integration.",
         "step2": "Vælg din platform og komplet authoriz.",
         "step3": "Gennemgå opdagede kapaciteter før aktivering.",
-        "searchTerms": "connect systemble systembone integrate systemble systemble connect to aipify"
+        "searchTerms": "connect system|koble system|integrate system|tilkoble system|connect to aipify|dansk søgning"
       },
       "aipifyDataAccess": {
         "title": "Hvad Aipify kan få adgang til",
@@ -2015,13 +2015,13 @@
         "explanation": "Kundedata forbliver hos customer. Aipify butikker intelligens mønstre ikke rå private optegnelser medmindre eksplicit godkendt.",
         "step1": "Gennemgang af forbundne integreringer under Platform → Integrations",
         "step2": "Open Account → Sikkerhed for adgang og revision synligheden.",
-        "searchTerms": "hva får aipify tilgang-- hvad gør aipify accessment data accessment tilgang aipify-- hvad kan aipify"
+        "searchTerms": "hva får aipify tilgang|what does aipify access|data access|tilgang aipify|what can aipify see|dansk søgning"
       }
     },
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "Unonight"
+          "displayName": "Unonight (da)"
         }
       },
       "directAnswers": {
@@ -2066,16 +2066,16 @@
         "supplier_vendor_directory": "Leverandører og vendors"
       },
       "searchTerms": {
-        "organization_directory_core": "mappeperson organisation relationssøgning",
-        "crm_customer_directory": "Customer lead contact CRM search",
-        "hr_employee_directory": "Medarbejdere søger",
-        "community_member_directory": "Medlemskabssøgning",
-        "partner_directory": "partnerseller vækstpartnersøgning",
-        "commerce_customer_directory": "shopify woocommerce kundesøgning",
-        "booking_customer_directory": "aftale om kundesøgning",
-        "supplier_directory": "Leverandørsøgning",
+        "organization_directory_core": "directory person organization relationship search|dansk søgning",
+        "crm_customer_directory": "customer lead contact CRM search|dansk søgning",
+        "hr_employee_directory": "employee staff people search|dansk søgning",
+        "community_member_directory": "member membership search|dansk søgning",
+        "partner_directory": "partner seller growth partner search|dansk søgning",
+        "commerce_customer_directory": "shopify woocommerce customer search|dansk søgning",
+        "booking_customer_directory": "appointment booking customer search|dansk søgning",
+        "supplier_directory": "supplier vendor search|dansk søgning",
         "app_employee_directory": "Medarbejder Medarbejdere",
-        "supplier_vendor_directory": "Udbud fra leverandører"
+        "supplier_vendor_directory": "supplier vendor procurement|dansk søgning"
       },
       "appEmployee": {
         "employee": "Medarbejder",

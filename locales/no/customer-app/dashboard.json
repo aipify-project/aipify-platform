@@ -35,7 +35,7 @@
   },
   "executive": {
     "title": "Ledelsesdashboard",
-    "subtitle": "Bedriftsbevissthet ⁇ helse, aktivitet og hva som trenger oppmerksomhet.",
+    "subtitle": "Bedriftsbevissthet — helse, aktivitet og hva som trenger oppmerksomhet.",
     "loading": "Forbereder executive overview…",
     "empty": "Executive dashboard er ikke tilgjengelig ennå.",
     "healthTitle": "Helsescore",
@@ -2000,7 +2000,7 @@
     "trustConnection": "Tillitskobling",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (no)",
     "successCriteria": "Suksesskriterier",
     "visionPhrases": "Visjon"
   },
@@ -3474,7 +3474,7 @@
   },
   "complianceRegulatoryReadinessEngine": {
     "title": "Overensstemmelse og reguleringsevne",
-    "subtitle": "Overlevelsesregistre, oppbevaringsregler og gjennomgangsplanlegging ⁇ pedagogisk støtte og beredskap, ikke juridisk rådgivning.",
+    "subtitle": "Overlevelsesregistre, oppbevaringsregler og gjennomgangsplanlegging — pedagogisk støtte og beredskap, ikke juridisk rådgivning.",
     "loading": "Loading…",
     "engineTitle": "Overlevelse og regulatorisk gjengivelsesmotor",
     "summary": "Summary",
@@ -3677,7 +3677,7 @@
     "selfLoveConnection": "Self Love-kobling",
     "dogfooding": "Dogfooding",
     "aipifyGroup": "Aipify Group",
-    "unonight": "Unonight",
+    "unonight": "Unonight (no)",
     "successCriteria": "Blueprint suksesskriterier (Fase 40)",
     "visionPhrases": "Visjon",
     "orchestrationSummary": "Orkestreringssammendrag",
@@ -7358,7 +7358,7 @@
   },
   "aipifyConstitutionPerpetualPrinciplesEngine": {
     "title": "Konstitusjonell styringssenter",
-    "subtitle": "Perpetual Stewardship & Constitutional Governance Era (191 ⁇ 200) - æra opener. Constitution Kompis støtter konstitusjonell ansvarlighet og metadata stillaser. Støtter mennesker - ikke omskriver verdier eller erstatter lederskap.",
+    "subtitle": "Perpetual Stewardship & Constitutional Governance Era (191 — 200) - æra opener. Constitution Kompis støtter konstitusjonell ansvarlighet og metadata stillaser. Støtter mennesker - ikke omskriver verdier eller erstatter lederskap.",
     "loading": "Forbereder Constitution & Perpetual Principles overview…",
     "engineTitle": "Aipify Constitution & Perpetual Principles Engine (Fase 191)",
     "scoreLabel": "Engasjementsscore",
@@ -7366,14 +7366,14 @@
     "readinessLabel": "Beredskapsnivå",
     "executiveReviews": "Konstitusjonelle anmeldelser",
     "activeReflections": "Aktive refleksjoner",
-    "humanOversightRequired": "Menneskelig overvåkning nødvendig ⁇ mennesker bestemmer; Konstitusjonskompani støtter bare",
-    "eraOpenerSummary": "Perpetual Stewardship Era — Faser 191 ⁇ 200",
-    "eraOpenerNote": "Bare tverrbinding ⁇ ikke duplisert era-motor RPCs.",
+    "humanOversightRequired": "Menneskelig overvåkning nødvendig — mennesker bestemmer; Konstitusjonskompani støtter bare",
+    "eraOpenerSummary": "Perpetual Stewardship Era — Faser 191 — 200",
+    "eraOpenerNote": "Bare tverrbinding — ikke duplisert era-motor RPCs.",
     "centerLabel": "Konstitusjonell styringssenter",
-    "engineLabel": "Ti artikler ⁇ evige prinsipper",
+    "engineLabel": "Ti artikler — evige prinsipper",
     "frameworkLabel": "Perpetuelle prinsipper",
     "reviewsLabel": "Konstitusjonell oversiktsråd",
-    "companionLabel": "Konstitusjonssamarbeid ⁇ støtte, erstatter ikke lederskap",
+    "companionLabel": "Konstitusjonssamarbeid — støtte, erstatter ikke lederskap",
     "subEngineLabel": "Humanitetsmotor",
     "reflections": "Prinsipp refleksjonsplasser",
     "executiveReviewEntries": "Konstitusjonelle gjennomgangsoppføringer",
@@ -7385,7 +7385,7 @@
     "criterionMet": "Met",
     "criterionPending": "Pågår",
     "phase191": {
-      "mission": "Konstitusjonssamarbeid støtter konstitusjonell ansvarlighet ⁇ mennesker beholder styringsansvar.",
+      "mission": "Konstitusjonssamarbeid støtter konstitusjonell ansvarlighet — mennesker beholder styringsansvar.",
       "philosophy": "Folk først. Teknologi andre. Selvkjærlighet. vekstpartner terminologi - aldri tilknyttet.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate."
     }
@@ -7400,7 +7400,7 @@
     "readinessLabel": "Forbedringsnivå",
     "executiveReviews": "Kontinuerlige forbedringsanmeldelser",
     "activeReflections": "Aktive mulighets stillaser",
-    "humanOversightRequired": "Menneskelig overvåkning kreves ⁇ menneskers forvaltningsinitiativer og godkjenning; Kun forbedringsselskaper rådlegger",
+    "humanOversightRequired": "Menneskelig overvåkning kreves — menneskers forvaltningsinitiativer og godkjenning; Kun forbedringsselskaper rådlegger",
     "eraOpenerSummary": "Operasjonell fortreffelighet — fase 211+",
     "eraOpenerNote": "Cross-link kun - ikke duplisere operasjonssenter, handlingssenter eller executive cockpit RPCs.",
     "centerLabel": "Forbedringssenter",
@@ -7414,15 +7414,15 @@
     "scaffoldNotes": "Metadata stillaser",
     "crossLinks": "Relaterte overflater — bare krysslenke, ikke kopiere",
     "blueprintObjectives": "Blåtrykksmål (Phase 211)",
-    "companionLimitations": "Forbedring Kompis begrensninger ⁇ ikke autoprioritere initiativer eller lansere forbedringer uten godkjenning",
+    "companionLimitations": "Forbedring Kompis begrensninger — ikke autoprioritere initiativer eller lansere forbedringer uten godkjenning",
     "successCriteria": "Blåtrykks suksesskriterier",
     "criterionMet": "Met",
     "criterionPending": "Pågår",
     "phase211": {
-      "mission": "Forbedring Kompis støtter forbedringssynlighet ⁇ mennesker beholder initiativgodkjenningsmyndigheten.",
+      "mission": "Forbedring Kompis støtter forbedringssynlighet — mennesker beholder initiativgodkjenningsmyndigheten.",
       "philosophy": "Folk først. Metadata-bare forbedringsplasser. Growth Partner terminologi - aldri Affiliate.",
       "growthPartnerNotAffiliate": "Vekstpartner terminologi - aldri Affiliate.",
-      "eraOpener": "Operativ fortreffelighet og kontinuerlig forbedringstid (211+) ⁇ fase 211 era åpen."
+      "eraOpener": "Operativ fortreffelighet og kontinuerlig forbedringstid (211+) — fase 211 era åpen."
     }
   },
   "printOutput": {
@@ -7516,7 +7516,7 @@
       "printers": "Print & Output Center"
     },
     "phase283": {
-      "mission": "Aipify hjelper folk med å få gjort ting ⁇ innen tillatelse, styring og menneskelig kontroll.",
+      "mission": "Aipify hjelper folk med å få gjort ting — innen tillatelse, styring og menneskelig kontroll.",
       "philosophy": "Tillatelse først. Styrelse som standard. Human control. Growth Partner - aldri Affiliate."
     }
   },
@@ -7672,7 +7672,7 @@
   },
   "executiveDecisionSupport": {
     "title": "Beslutningssenter",
-    "subtitle": "Strukturert beslutningsstøtte ⁇ klargjøre mål, sammenligne alternativer og evaluere avhandlinger. Du bestemmer.",
+    "subtitle": "Strukturert beslutningsstøtte — klargjøre mål, sammenligne alternativer og evaluere avhandlinger. Du bestemmer.",
     "loading": "Forbereder Decision Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Beslutningsfilosofi",
@@ -7753,7 +7753,7 @@
   },
   "executiveStrategicIntelligence": {
     "title": "Strategisk intelligenssenter",
-    "subtitle": "Identifiser muligheter, nye risikoer og strategiske prioriteringer ⁇ faktorer som er verdt å vurdere, ikke direktiver.",
+    "subtitle": "Identifiser muligheter, nye risikoer og strategiske prioriteringer — faktorer som er verdt å vurdere, ikke direktiver.",
     "loading": "Forbereder Strategic Intelligence Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Strategisk filosofi",
@@ -7877,7 +7877,7 @@
   },
   "continuousImprovementCenter": {
     "title": "Kontinuerlig forbedringssenter",
-    "subtitle": "Identifiser forbedringsmuligheter på tvers av arbeidsflyter, støtte, automatisering og administrerende prosesser ⁇ samarbeid, aldri straff.",
+    "subtitle": "Identifiser forbedringsmuligheter på tvers av arbeidsflyter, støtte, automatisering og administrerende prosesser — samarbeid, aldri straff.",
     "loading": "Forbereder Continuous Improvement Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Forbedringsfilosofi",
@@ -7914,7 +7914,7 @@
     "captureLesson": "Opptakslære",
     "lessonTitle": "Leksjonstittel",
     "lessonContent": "Hva som ble forbedret, mislykket eller uventet",
-    "humansDecide": "Mennesker godkjenner alle forbedringer ⁇ Aipify-overflater, ikke mandater.",
+    "humansDecide": "Mennesker godkjenner alle forbedringer — Aipify-overflater, ikke mandater.",
     "privacyNote": "Privacy",
     "continuousImprovementLink": "Kontinuerlig forbedring",
     "domains": {
@@ -8190,7 +8190,7 @@
   },
   "deploymentGovernanceCenter": {
     "title": "Deployment-senter",
-    "subtitle": "Sikker, sporbar, kontrollert utplasseringer ⁇ pipeline synlighet, validering, godkjenninger, rulleberedskap og frigjøringssikkerhet.",
+    "subtitle": "Sikker, sporbar, kontrollert utplasseringer — pipeline synlighet, validering, godkjenninger, rulleberedskap og frigjøringssikkerhet.",
     "loading": "Forbereder Deployment Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Deployment filosofi",
@@ -8260,9 +8260,9 @@
     },
     "approvalLevels": {
       "level1": "Nivå 1 — Utviklergodkjenning",
-      "level2": "Nivå 2 ⁇ Teknisk blygodkjenning",
-      "level3": "Nivå 3 ⁇ Operasjonsgodkjenning",
-      "level4": "Nivå 4 ⁇ Eksekutiv godkjenning"
+      "level2": "Nivå 2 — Teknisk blygodkjenning",
+      "level3": "Nivå 3 — Operasjonsgodkjenning",
+      "level4": "Nivå 4 — Eksekutiv godkjenning"
     },
     "metrics": {
       "pending": "Venter på utplasseringer",
@@ -8278,7 +8278,7 @@
   },
   "platformObservabilityCenter": {
     "title": "Observability-senter",
-    "subtitle": "Sanntidsplattformens synlighet ⁇ systemytelse, brukeropplevelse, integrasjon, automatisering og driftshelse som forklares med tillit.",
+    "subtitle": "Sanntidsplattformens synlighet — systemytelse, brukeropplevelse, integrasjon, automatisering og driftshelse som forklares med tillit.",
     "loading": "Forbereder Observability Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Observasjonsfilosofi",
@@ -8310,7 +8310,7 @@
     "completeReview": "Marker review fullført",
     "generateReport": "Opprette helserapport",
     "generateSummary": "Opprett sammendrag av hendelser",
-    "humansDecide": "Observacy informerer om forståelsen ⁇ mennesker bestemmer hvordan de skal reagere.",
+    "humansDecide": "Observacy informerer om forståelsen — mennesker bestemmer hvordan de skal reagere.",
     "privacyNote": "Privacy",
     "healthBands": {
       "thriving": "Thriving",
@@ -8361,7 +8361,7 @@
   },
   "changeManagementCenter": {
     "title": "Endringsledelsessenter",
-    "subtitle": "Planlegger, kommuniserer og opprettholder endringsinitiativer ⁇ adopsjonsfokusert støtte med empati, klarhet og operativ excellens.",
+    "subtitle": "Planlegger, kommuniserer og opprettholder endringsinitiativer — adopsjonsfokusert støtte med empati, klarhet og operativ excellens.",
     "loading": "Forbereder Change Management Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Endre filosofi",
@@ -8458,7 +8458,7 @@
   },
   "organizationalDigitalTwinCenter": {
     "title": "Organisasjonens digitale tvilling",
-    "subtitle": "En levende operasjonell representasjon av struktur, arbeidsflyt, automatisering, systemer og kunnskap ⁇ for forståelse, ikke overvåking.",
+    "subtitle": "En levende operasjonell representasjon av struktur, arbeidsflyt, automatisering, systemer og kunnskap — for forståelse, ikke overvåking.",
     "loading": "Forbereder Organizational Digital Twin overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Digital Twin-filosofi",
@@ -8489,7 +8489,7 @@
     "generateSummary": "Opprette ledende sammendrag",
     "exportMap": "Eksporter avhengighetskart",
     "generateDiagram": "Opprette arbeidsflytdiagram",
-    "humansDecide": "Aipify visualiserer virkeligheten ⁇ ledere bestemmer hva de skal endre seg.",
+    "humansDecide": "Aipify visualiserer virkeligheten — ledere bestemmer hva de skal endre seg.",
     "privacyNote": "Privacy",
     "domains": {
       "organizational": "Organisasjonsstruktur",
@@ -8575,7 +8575,7 @@
     "completeReview": "Fullfør gjennomgang",
     "generateSummary": "Generer læringssammendrag",
     "generateReport": "Opprette leksjonsrapport",
-    "humansDecide": "Aipify støtter refleksjon ⁇ mennesker validerer leksjonene og bestemmer hva som skal brukes.",
+    "humansDecide": "Aipify støtter refleksjon — mennesker validerer leksjonene og bestemmer hva som skal brukes.",
     "privacyNote": "Privacy",
     "whatHappened": "Hva skjedde?",
     "whatWorked": "Hva fungerte bra?",
@@ -8638,7 +8638,7 @@
   },
   "knowledgeEvolutionCenter": {
     "title": "Kunnskapsevolusjonssenter",
-    "subtitle": "Forbedre, forfine og utvikle organisatorisk kunnskap ⁇ nøyaktig, relevant, oppdagelig og nyttig over tid.",
+    "subtitle": "Forbedre, forfine og utvikle organisatorisk kunnskap — nøyaktig, relevant, oppdagelig og nyttig over tid.",
     "loading": "Forbereder Knowledge Evolution Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Evolution-filosofi",
@@ -8848,7 +8848,7 @@
     "launchInitiative": "Lanseringsinitiativ",
     "generateReport": "Genererer mognadsrapport",
     "generateSummary": "Opprette ledende sammendrag",
-    "humansDecide": "Aipify støtter bevissthet ⁇ lederskap setter prioriteringer og bestemmer hva som skal forbedres.",
+    "humansDecide": "Aipify støtter bevissthet — lederskap setter prioriteringer og bestemmer hva som skal forbedres.",
     "privacyNote": "Privacy",
     "currentLevel": "Gjeldende nivå",
     "previousLevel": "Forrige nivå",
@@ -8900,7 +8900,7 @@
   },
   "executionExcellenceCenter": {
     "title": "Gjennomføringsexcellensessenter",
-    "subtitle": "Brostrategi og gjennomføring ⁇ oversett prioriteter, initiativ og forpliktelser til målbare fremskritt og bærekraftige resultater.",
+    "subtitle": "Brostrategi og gjennomføring — oversett prioriteter, initiativ og forpliktelser til målbare fremskritt og bærekraftige resultater.",
     "loading": "Forbereder Execution Excellence Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Utførelsesfilosofi",
@@ -8928,7 +8928,7 @@
     "achieveMilestone": "Merk oppnådd",
     "generateSummary": "Genererer utførelsessammendrag",
     "generateReport": "Opprett initiativrapport",
-    "humansDecide": "Aipify støtter utførelsesklarhet ⁇ lederskapet eier prioriteringer og utfall.",
+    "humansDecide": "Aipify støtter utførelsesklarhet — lederskapet eier prioriteringer og utfall.",
     "privacyNote": "Privacy",
     "owner": "Owner",
     "sponsor": "Sponsor",
@@ -9040,7 +9040,7 @@
     "generateSummary": "Opprette justeringssammendrag",
     "generateReport": "Opprette administrerende rapport",
     "exportSnapshot": "Eksportere bilder fra avdelingen",
-    "humansDecide": "Aipify støtter klarhet og samarbeid ⁇ lederskap eier retning og beslutninger.",
+    "humansDecide": "Aipify støtter klarhet og samarbeid — lederskap eier retning og beslutninger.",
     "privacyNote": "Privacy",
     "owner": "Owner",
     "alignmentScore": "Justeringsscore",
@@ -9251,7 +9251,7 @@
     "archiveMilestone": "Arkiv energi milepæl",
     "archiveMilestoneDefaultTitle": "Recovery milepæl",
     "archiveMilestoneDefaultSummary": "Energi milepæl arkivert via Energisenteret.",
-    "humansDecide": "Aipify støtter energibevissthet ⁇ ledere bevarer ansvaret; energiinnsikter styrker bærekraften uten utbrent kultur eller individuell overvåking.",
+    "humansDecide": "Aipify støtter energibevissthet — ledere bevarer ansvaret; energiinnsikter styrker bærekraften uten utbrent kultur eller individuell overvåking.",
     "privacyNote": "Privacy",
     "energyScore": "Organisasjonsmessig energi score",
     "momentumIndicators": "Momentum indikatorer",
@@ -9364,7 +9364,7 @@
     "generateSummary": "Opprette ledende sammendrag",
     "generateReport": "Genererer tilpasningsrapporter",
     "exportSnapshot": "Eksportere trendbilde",
-    "humansDecide": "Aipify støtter bevissthet og responsivitet ⁇ lederskap eier tilpasningsbeslutninger.",
+    "humansDecide": "Aipify støtter bevissthet og responsivitet — lederskap eier tilpasningsbeslutninger.",
     "privacyNote": "Privacy",
     "owner": "Owner",
     "adaptabilityScore": "Tilpassbarhetsscore",
@@ -9668,7 +9668,7 @@
     "exportSnapshot": "Eksporter øyeblikksbilde for justering",
     "archiveMilestone": "Arkivmål milepæl",
     "coordinateReflection": "Koordinatorganisasjonell refleksjon",
-    "humansDecide": "Aipify støtter refleksjon og justering ⁇ lederskap eier formål, verdier og autentisk mening.",
+    "humansDecide": "Aipify støtter refleksjon og justering — lederskap eier formål, verdier og autentisk mening.",
     "privacyNote": "Privacy",
     "purposeScore": "Formålsscore",
     "domains": {
@@ -9893,7 +9893,7 @@
     "archiveMilestone": "Arkivforenkling milepæl",
     "archiveMilestoneDefaultTitle": "Organisasjonsforenkling milepæl",
     "archiveMilestoneDefaultSummary": "Forenkling milepæl arkivert via Simplicity Center.",
-    "humansDecide": "Aipify støtter tankefull forenkling ⁇ ledere bevarer dommen; enkelhet styrker kapasiteten uten å fjerne nødvendige sikkerhetstiltak.",
+    "humansDecide": "Aipify støtter tankefull forenkling — ledere bevarer dommen; enkelhet styrker kapasiteten uten å fjerne nødvendige sikkerhetstiltak.",
     "privacyNote": "Privacy",
     "simplicityScore": "Organisasjonsmessig enkelhet",
     "complexityReduction": "Indikatorer for kompleksitetsreduksjon",
@@ -10114,7 +10114,7 @@
     "exportSnapshot": "Eksportere fremdriftsbilde",
     "coordinateCelebration": "Koordinær milepæl feiring",
     "archiveAchievement": "Arkivets prestasjonstidlinje",
-    "humansDecide": "Aipify støtter fremskrittsbevissthet ⁇ lederskap eier bærekraftig momentiv og meningsfull retning.",
+    "humansDecide": "Aipify støtter fremskrittsbevissthet — lederskap eier bærekraftig momentiv og meningsfull retning.",
     "privacyNote": "Privacy",
     "momentumScore": "Organisasjonspoeng",
     "domains": {
@@ -10355,7 +10355,7 @@
     "exportSnapshot": "Eksportere skjermbilde for sammenheng",
     "coordinateDiscussion": "Koordinere tverrfunksjonell diskusjon",
     "archiveMilestone": "Arkivets sammenhengslinje",
-    "humansDecide": "Aipify støtter tilpasningsbevissthet ⁇ lederskap eier sammenheng, integritet og autentisk organisasjonsutvikling.",
+    "humansDecide": "Aipify støtter tilpasningsbevissthet — lederskap eier sammenheng, integritet og autentisk organisasjonsutvikling.",
     "privacyNote": "Privacy",
     "coherenceScore": "Organisasjonsmessig sammenhengsscore",
     "domains": {
@@ -11018,7 +11018,7 @@
   },
   "organizationalFlourishingCenter": {
     "title": "Organisatorisk blomstring",
-    "subtitle": "Skap betingelsene som mennesker, team, kunder og organisasjonen kan bærekraftig trives i ⁇ menneskesentrert lederskap, meningsfullt bidrag og langsiktig velvære.",
+    "subtitle": "Skap betingelsene som mennesker, team, kunder og organisasjonen kan bærekraftig trives i — menneskesentrert lederskap, meningsfullt bidrag og langsiktig velvære.",
     "loading": "Forbereder Flourishing Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Florishing filosofi",
@@ -11052,7 +11052,7 @@
     "exportSnapshot": "Eksporter blomstrende øyeblikksbilde",
     "coordinateDiscussion": "Koordinær ledersamtale",
     "archiveMilestone": "Arkiv blomstrende milepæl",
-    "humansDecide": "Aipify støtter blomstrende bevissthet ⁇ ledere bevarer ansvaret; suksess bør ikke komme på bekostning av de menneskene som skaper det.",
+    "humansDecide": "Aipify støtter blomstrende bevissthet — ledere bevarer ansvaret; suksess bør ikke komme på bekostning av de menneskene som skaper det.",
     "privacyNote": "Privacy",
     "flourishingScore": "Organisasjonsmessig blomstrende score",
     "positiveMomentum": "Positiv momentum",
@@ -11131,7 +11131,7 @@
   },
   "organizationalRenewalCenter": {
     "title": "Organisatorisk fornyelse",
-    "subtitle": "Fornye strategier, evner, lederpraksis, kunnskap og måter å jobbe på ⁇ utvikle seg samtidig som det som betyr mest.",
+    "subtitle": "Fornye strategier, evner, lederpraksis, kunnskap og måter å jobbe på — utvikle seg samtidig som det som betyr mest.",
     "loading": "Forbereder Renewal Center overview…",
     "corePrinciple": "Hovedprinsippet",
     "philosophyTitle": "Forny filosofien",
@@ -11279,7 +11279,7 @@
     "exportSnapshot": "Eksportere skjermbilde for bærekraft",
     "coordinateReview": "Koordinær ledervurdering",
     "archiveMilestone": "Arkiver bærekraft milepæl",
-    "humansDecide": "Aipify støtter langsiktig forvaltning ⁇ ledere bevarer dommen; bærekraft betyr å skape verdi som kan opprettholdes over tid.",
+    "humansDecide": "Aipify støtter langsiktig forvaltning — ledere bevarer dommen; bærekraft betyr å skape verdi som kan opprettholdes over tid.",
     "privacyNote": "Privacy",
     "sustainabilityScore": "Organisasjonsmessig bærekraftig score",
     "sustainabilityTrend": "Bærekraftstrend",
@@ -12072,7 +12072,7 @@
     "exportSnapshot": "Eksporter skjermbilde for harmoni",
     "coordinateReview": "Koordinær ledersamtale",
     "archiveMilestone": "Arkiv harmoni milepæl",
-    "humansDecide": "Aipify støtter sunt samarbeid ⁇ ledere bevarer ansvaret; harmoni ønsker uenighet uten kunstig konsensus, konfliktunngåelse eller undertrykker ulike perspektiver.",
+    "humansDecide": "Aipify støtter sunt samarbeid — ledere bevarer ansvaret; harmoni ønsker uenighet uten kunstig konsensus, konfliktunngåelse eller undertrykker ulike perspektiver.",
     "privacyNote": "Privacy",
     "harmonyScore": "Organisasjonsharmonisk resultat",
     "collaborationIndicators": "Samarbeidsindikator",
@@ -14140,7 +14140,7 @@
       "recommendedActions": "Anbefalt neste handling",
       "confidence": "Fortrolighetsscore",
       "urgency": "Beslutningen haster",
-      "disclaimer": "Beregnet ⁇ ikke garanti.",
+      "disclaimer": "Beregnet — ikke garanti.",
       "back": "Tilbake til Cockpit",
       "urgencies": {
         "critical": "Critical",
@@ -14175,11 +14175,11 @@
     "faq": {
       "title": "Spørsmål og svar",
       "whatIsCockpit": "Hva er den strategiske avgjørelsen?",
-      "whatIsCockpitAnswer": "Et lederbilde som seirer over kritiske beslutninger, porteføljehelse, varsler, muligheter og briefings ⁇ integrert med Action Center-utførelsesdata.",
+      "whatIsCockpitAnswer": "Et lederbilde som seirer over kritiske beslutninger, porteføljehelse, varsler, muligheter og briefings — integrert med Action Center-utførelsesdata.",
       "howPrioritize": "Hvordan prioriterer Aipify utøvende oppmerksomhet?",
       "howPrioritizeAnswer": "Ved hastighet, risikonivå, strategiske konsekvenser, tidsfrister og eskaleringer - alltid som veiledning for ledere som beholder den endelige myndigheten.",
       "howOpportunities": "Hvordan identifiseres strategiske muligheter?",
-      "howOpportunitiesAnswer": "Fra godkjente handlinger, porteføljejustering, konsekvensanalyse og operative mønstre ⁇ presentert med fordel, innsats og tillitsestimater.",
+      "howOpportunitiesAnswer": "Fra godkjente handlinger, porteføljejustering, konsekvensanalyse og operative mønstre — presentert med fordel, innsats og tillitsestimater.",
       "canAipifyDecide": "Kan Aipify ta beslutninger?",
       "canAipifyDecideAnswer": "Nei. Aipify forbereder briefing og overflater prioriteringer. Ledere forblir ansvarlig for organisatoriske beslutninger.",
       "confidenceScores": "Hvordan genereres tillitsscorer?",
@@ -14232,7 +14232,7 @@
       "reasoning": "Reasoning",
       "suggestedActions": "Foreslåtte handlinger",
       "confidence": "Confidence",
-      "disclaimer": "Anslås bare ⁇ ikke sikker.",
+      "disclaimer": "Anslås bare — ikke sikker.",
       "viewBriefing": "Vis briefing",
       "acknowledge": "Acknowledge",
       "dismiss": "Dismiss",
@@ -14264,7 +14264,7 @@
     },
     "forecasts": {
       "title": "Organisasjonsmessige helseprognoser",
-      "disclaimer": "Forventninger er estimater basert på gjeldende mønstre ⁇ ikke garantier.",
+      "disclaimer": "Forventninger er estimater basert på gjeldende mønstre — ikke garantier.",
       "days30": "30-dagers prognose",
       "days60": "60-dagers prognose",
       "days90": "90-dagers prognose",
@@ -14323,7 +14323,7 @@
       "howRespond": "Hvordan bør ledere svare på advarsler?",
       "howRespondAnswer": "Gjennomgang briefings, anerkjenne eller eskalere signaler, tildel eiere og dokumentbeslutninger. Mennesker tolke og handle.",
       "confidenceLevels": "Hvordan bestemmes tillitsnivået?",
-      "confidenceLevelsAnswer": "Fra signalets alvorlighetsgrad, datatilgjengelighet og historisk mønsterstyrke ⁇ alltid som estimater."
+      "confidenceLevelsAnswer": "Fra signalets alvorlighetsgrad, datatilgjengelighet og historisk mønsterstyrke — alltid som estimater."
     },
     "boardInvestorIntelligenceLink": "Board & Investor Intelligence Center",
     "transformationChangeCenterLink": "Transformasjons- og endringssenter"
@@ -16042,7 +16042,7 @@
     "subtitle": "Time, oppmøte, arbeidstid, fraværsadministrasjon og lønnsforberedelse — personvern først som standard.",
     "principle": "Registrert arbeid, godkjent arbeid og permisjon er distinkte — Aipify forbereder; mennesker bestemmer.",
     "privacyNote": "Personvern-fokusert oppmøte — ingen GPS, webkamera eller tastaturovervåking som standard.",
-    "distinctionNote": "Planlegg tilgjengelighet ⁇ Attendance ⁇ Registrert arbeid ⁇ Godkjent arbeid ⁇ Leave ⁇ Vacation Mode",
+    "distinctionNote": "Planlegg tilgjengelighet-Attendance-Registrert arbeid-Godkjent arbeid-Leave-Vacation Mode",
     "loading": "Laster",
     "empty": "Tid & Attentance er ikke tilgjengelig for denne organisasjonen.",
     "refresh": "Refresh",
@@ -16298,7 +16298,7 @@
     "refresh": "Oppdater",
     "principle": "Aipify booker transparent — kunder vet alltid at Aipify hjelper, aldri ansatte.",
     "privacyNote": "Private kalendertitler vises aldri til kunder. Transaksjonssikre hold forhindrer dobbeltbooking.",
-    "vacationMessage": "Slapp av ⁇ Aipify svarer, booker og fyller kalenderen",
+    "vacationMessage": "Slapp av — Aipify svarer, booker og fyller kalenderen",
     "noRecords": "Ingen poster ennå.",
     "companionRecommendations": "Companion-anbefalinger",
     "bookingStatuses": "Bestillingsstatuser",
@@ -16500,7 +16500,7 @@
     "title": "Service tilbakemelding",
     "subtitle": "Privat kundetilbakemelding, servicegjenoppretting og valgfrie anmeldelsesforespørsler.",
     "principle": "Privat tilbakemelding kan ignoreres — offentlige anmeldelsesforespørsler er valgfrie og frekvensbegrenset.",
-    "privacyNote": "Feedback-kommentarer krever riktig tillatelse ⁇ ingen gjennomgang.",
+    "privacyNote": "Feedback-kommentarer krever riktig tillatelse — ingen gjennomgang.",
     "loading": "Laster",
     "empty": "Service tilbakemelding er ikke tilgjengelig for denne organisasjonen.",
     "refresh": "Refresh",
@@ -16558,11 +16558,11 @@
     }
   },
   "unonightPilotOperationsEngine": {
-    "title": "Enestående pilotoperasjoner",
-    "subtitle": "Valider Aipify kundeservice, Admin Assistant, Kunnskapssenter, godkjenninger, revisjonslogging og integrasjonsstabilitet med den første pilotkunden ⁇ metadata-bare metrikk.",
-    "loading": "Forbereder usynt pilotoversikt...",
+    "title": "Unonight-pilotoperasjoner",
+    "subtitle": "Valider Aipify kundeservice, Admin Assistant, Kunnskapssenter, godkjenninger, revisjonslogging og integrasjonsstabilitet med den første pilotkunden — metadata-bare metrikk.",
+    "loading": "Forbereder Unonight-pilotoversikt…",
     "notPilotOrg": "Pilotoperasjoner er kun tilgjengelige for aktive pilotorganisasjoner.",
-    "unonightPilot": "Enestående pilotdriftsmotor",
+    "unonightPilot": "Unonight-pilotdriftsmotor",
     "unonightNote": "Unonight er den første tilkoblede pilotkunden. Aipify forblir en uavhengig SaaS-plattform.",
     "supportAi": "Aipify-støtte",
     "adminAssistant": "Admin-assistent",
@@ -16575,7 +16575,7 @@
     "aiAcceptanceRate": "Aipify akseptrate",
     "milestonesProgress": "Milepæler fullført",
     "adminSatisfaction": "Administratortilfredshet (90d avg)",
-    "unonightIntegration": "Integrasjon på usynlig nivå",
+    "unonightIntegration": "Unonight-integrasjon",
     "unonightConnected": "Pilot-tilkobling aktiv",
     "unonightNotConnected": "Pilot ikke tilkoblet",
     "lastSync": "Siste synkronisering",
@@ -16597,7 +16597,7 @@
   },
   "aipifyUniversity": {
     "title": "Aipify University",
-    "subtitle": "Sentralisert kontinuerlig læring ⁇ veier, mikrolæring og Kompis coaching. Skilt fra læringsmotorminne og formel A.36-trening.",
+    "subtitle": "Sentralisert kontinuerlig læring — veier, mikrolæring og Kompis coaching. Skilt fra læringsmotorminne og formel A.36-trening.",
     "loading": "Forbereder universitetsoversikt...",
     "learningScore": "Læreresultat",
     "wellbeingAware": "Velvære-bevisst læring aktivert - støttende pacing, ikke straffescoring",
@@ -16632,10 +16632,10 @@
   },
   "documentOutputEngine": {
     "title": "Dokument og utdata",
-    "subtitle": "Lagre, eksportere, dele, automatisere og reprodusere operasjonelle utganger ⁇ kun metadata, ingen rå PII i revisjon.",
+    "subtitle": "Lagre, eksportere, dele, automatisere og reprodusere operasjonelle utganger — kun metadata, ingen rå PII i revisjon.",
     "loading": "Forbereder dokumentutgangsoversikt...",
     "engineTitle": "Dokument- og utgangsmotor",
-    "trustNote": "Formaterer adaptere som returnerer strukturerte metadata og last ned URL-toppstillinger ⁇ aldri rå kundeinnhold i databasen.",
+    "trustNote": "Formaterer adaptere som returnerer strukturerte metadata og last ned URL-toppstillinger — aldri rå kundeinnhold i databasen.",
     "summary": "Summary",
     "templates": "Utgangsmaler",
     "generations": "Nylige generasjoner",
@@ -16654,7 +16654,7 @@
   },
   "aipifyHostsCompanion": {
     "title": "Hospitality Kompis",
-    "subtitle": "Vekk å vite nøyaktig hva som trenger oppmerksomhet. En intelligent morgenbriefing ⁇ ankomster, godkjenninger, muligheter og anbefalte handlinger. Kompis foreslår; du bestemmer.",
+    "subtitle": "Vekk å vite nøyaktig hva som trenger oppmerksomhet. En intelligent morgenbriefing — ankomster, godkjenninger, muligheter og anbefalte handlinger. Kompis foreslår; du bestemmer.",
     "loading": "Forbereder gjestfriheten din...",
     "errorTitle": "Hospitality Kompis er midlertidig utilgjengelig",
     "errorMessage": "Aipify kunne ikke fullføre operasjonen akkurat nå. Problemet er logget for gjennomgang.",
@@ -16757,7 +16757,7 @@
   },
   "aipifyHostsGuestIntelligence": {
     "title": "Guest Intelligence og lojalitet",
-    "subtitle": "Gjør gjestene til tilbakekomne gjester. Aipify Hosts optimaliserer seg for relasjoner ⁇ ikke engangstransaksjoner. Kun operasjonelle metadata; verter bestemmer alle tiltak.",
+    "subtitle": "Gjør gjestene til tilbakekomne gjester. Aipify Hosts optimaliserer seg for relasjoner — ikke engangstransaksjoner. Kun operasjonelle metadata; verter bestemmer alle tiltak.",
     "loading": "Forbered gjestens intelligens...",
     "errorTitle": "Gjestene er midlertidig utilgjengelige",
     "errorMessage": "Aipify kunne ikke fullføre operasjonen akkurat nå. Problemet er logget for gjennomgang.",
@@ -16781,7 +16781,7 @@
   },
   "aipifyHostsAutomation": {
     "title": "Hospitality Automation",
-    "subtitle": "Aipify forteller ikke bare verter hva de skal gjøre. Det hjelper dem å få det gjort ⁇ gjennom godkjente arbeidsflyter, spillebøker og ansvarlig automatisering.",
+    "subtitle": "Aipify forteller ikke bare verter hva de skal gjøre. Det hjelper dem å få det gjort — gjennom godkjente arbeidsflyter, spillebøker og ansvarlig automatisering.",
     "loading": "Forbereder gjestfrihet automatisering...",
     "errorTitle": "Hospitality automatisering er midlertidig utilgjengelig",
     "errorMessage": "Aipify kunne ikke fullføre operasjonen akkurat nå. Problemet er logget for gjennomgang.",

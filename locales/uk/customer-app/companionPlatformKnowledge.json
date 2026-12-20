@@ -178,8 +178,8 @@
       "gapStatus": {
         "adapter_missing": "адаптер_місцемент",
         "permission_required": "Дозвіл_вимагати",
-        "source_unavailable": "JavaScript licenses API Веб-сайт Go1.13.8",
-        "missing_data": "JavaScript licenses API Веб-сайт",
+        "source_unavailable": "джерело недоступне",
+        "missing_data": "немає даних",
         "registry_not_connected": "Реєстр учасників не підключено"
       }
     },
@@ -270,7 +270,7 @@
       "appDashboard": "Відкрити Dashboard",
       "availableBusinessPacks": "Переглянути Business Packs",
       "installedBusinessPacks": "Встановлення Business Packs",
-      "preferences": "Open Preferences _ Контакти",
+      "preferences": "Відкрити налаштування",
       "profile": "Відкрити профіль",
       "apiAccess": "API Доступ до вмісту",
       "activityOverview": "Огляд діяльності",
@@ -366,10 +366,10 @@
         "placeholder": "місцевласник"
       },
       "providers": {
-        "canva": "Canva Pro (BYOL) - Інтернет-галерея ексклюзивних матеріалів",
+        "canva": "Canva Pro (власна ліцензія)",
         "adobe_firefly": "Türkçe, English, Русский, Українська...",
         "openai_images": "OpenAI Зображення (BYOL)",
-        "google_imagen": "Google Imagen (BYOL) - Інтернет-галерея ексклюзивних предметів інтер'єру",
+        "google_imagen": "Google Imagen (власна ліцензія)",
         "photoshop": "Завантажити Adobe Photoshop",
         "lightroom": "Türkçe, English, Українська...",
         "illustrator": "English, Українська, Français...",
@@ -949,14 +949,14 @@
         "hr_pack_adapter": "Зовнішній HR-передавач"
       },
       "searchTerms": {
-        "workforce_employee_directory": "Співробітники відділу каталогів ролі профілів",
-        "workforce_team": "Команди, які працюють на робочому просторі, ролі дозволу на роботу",
-        "workforce_lifecycle": "на борту офшорних запрошення життєвого циклу навчання",
-        "workforce_people_operations": "люди, які беруть участь у роботі, залишають цілі роботи",
-        "workforce_scheduling_hr": "scheduling зсувів доступності покриття на виклик",
-        "workforce_absence_hr": "відсутність залишків освітлення режиму відпочинку continuity",
-        "workforce_knowledge": "процедури підготовки персоналу на борту шляхів",
-        "hr_pack_adapter": "зовнішній hris payroll адаптер третій учасник hr sync"
+        "workforce_employee_directory": "employees directory departments roles profiles status|пошук українською",
+        "workforce_team": "teams members workspace roles permissions|пошук українською",
+        "workforce_lifecycle": "onboarding offboarding invitations lifecycle training|пошук українською",
+        "workforce_people_operations": "people operations attendance leave performance goals tasks|пошук українською",
+        "workforce_scheduling_hr": "scheduling shifts availability coverage on call|пошук українською",
+        "workforce_absence_hr": "absence leave vacation mode coverage continuity|пошук українською",
+        "workforce_knowledge": "employee knowledge training procedures onboarding paths|пошук українською",
+        "hr_pack_adapter": "external hris payroll adapter third party hr sync|пошук українською"
       }
     },
     "warehouse": {
@@ -1268,7 +1268,7 @@
     },
     "communityProviderAdapter": {
       "providerDisplayName": "Адаптер провайдера спільноти",
-      "searchTerms": "адаптер для управління активами, що читають список функцій користувачів",
+      "searchTerms": "community provider adapter live read member moderation verification listing activity|пошук українською",
       "sourceLabel": "Перевірений адаптер провайдера спільноти",
       "unavailableLead": "Адаптер провайдера спільноти недоступний для вашої організації.",
       "unavailableExplanation": "Вимоги до активації не зустрілися. Aipify не оцінять метрики громад без перевіреного джерела зчитування.",
@@ -1401,12 +1401,12 @@
         "proactive_pack_adapter": "Зовнішній проактивний адаптер"
       },
       "searchTerms": {
-        "proactive_insights_engine": "Проактивний інсайт попередження анонімно моніторинг шаблону виявлення ризику",
-        "companion_recommendation_engine": "рекомендувати можливість отримання наступного кроку",
-        "proactive_organization_center": "Проактивний центр організації слідувати увагу нерозчинним",
-        "command_brief_operational": "Команда коротка увага на можливість ризику аномалізовані рекомендується робити операції",
-        "domain_signal_bus": "Перехідний модуль сигналу hr Фінанси продажів безпеки громада Склад",
-        "proactive_pack_adapter": "зовнішній контрольний адаптер сповіщення третя сторона проактивний сигтя"
+        "proactive_insights_engine": "proactive insight alert anomaly monitoring pattern detection risk|пошук українською",
+        "companion_recommendation_engine": "recommendation opportunity suggestion next step advisor|пошук українською",
+        "proactive_organization_center": "proactive organization center follow up attention unresolved|пошук українською",
+        "command_brief_operational": "command brief attention opportunity risk anomaly recommended action|пошук українською",
+        "domain_signal_bus": "cross module signal hr finance sales security community warehouse|пошук українською",
+        "proactive_pack_adapter": "external monitoring alert adapter third party proactive sync|пошук українською"
       }
     },
     "analytics": {
@@ -1465,13 +1465,13 @@
         "analytics_pack_adapter": "Зовнішня аналітика адаптера"
       },
       "searchTerms": {
-        "analytics_center": "аналітичний центр kpi dashboard метричний порівняння трендів звітність",
-        "executive_insights_center": "Виконавчий інсайт стратегічний аналіз організації здоров’я",
-        "companion_analytics_context": "Симфонічна аналітика контекстна організація здоров'я відкритих завдань",
-        "companion_executive_layer": "Аналітика ринку, які вимагають готовності бензопили",
-        "command_brief_analytics": "Команда коротка аналітика kpi увагу оперативна метрична",
-        "cross_module_insight_bus": "порівняння кореляцій крос-модулю заземлених джерел живлення",
-        "analytics_pack_adapter": "зовнішній аналітика бі адаптера третя сторона панелі sync"
+        "analytics_center": "analytics center kpi dashboard metric trend comparison report performance|пошук українською",
+        "executive_insights_center": "executive insight strategic intelligence briefing organization health|пошук українською",
+        "companion_analytics_context": "companion analytics context organization health open tasks employees|пошук українською",
+        "companion_executive_layer": "executive layer intelligence forecast readiness benchmarking|пошук українською",
+        "command_brief_analytics": "command brief analytics kpi attention operational metric|пошук українською",
+        "cross_module_insight_bus": "cross module insight correlation comparison grounded source|пошук українською",
+        "analytics_pack_adapter": "external analytics bi adapter third party dashboard sync|пошук українською"
       }
     },
     "integrationStatus": {
@@ -1521,7 +1521,7 @@
           "unknown": "Затверджений дозвіл на читання для цієї інтеграції"
         }
       },
-      "failureTitle": "Дані про інтеграцію в Інтернет-магазин Електронний ресурс",
+      "failureTitle": "Дані живої інтеграції Unonight недоступні",
       "failureLead": "Aipify не може отримувати живі дані з Unonight інтеграції прямо зараз.",
       "failureRetryStep": "Перевірити інтеграцію в Platform → Інтеграція, потім попросити знову.",
       "orgConfirmBlockedNoLiveData": "Підтвердження організації недоступне, оскільки відповідь не використала дані інтеграції в реальному часі.",
@@ -1563,11 +1563,11 @@
         "integrationNotConnected": "Не активна інтеграція Unonight налаштована для цієї організації.",
         "integrationNotVerified": "Інтеграція Unonight існує, але не перевірено ще.",
         "credentialUnavailable": "Кримінал з'єднання зберігається для читання живих даних.",
-        "endpointUnreachable": "Уночі не відповіли на перевірку з'єднання живого зв'язку.",
+        "endpointUnreachable": "Unonight не відповів на перевірку живого з’єднання.",
         "providerMismatch": "Відповідна відповідь не відповідала очікуваному провайдеру Unonight.",
         "organizationMismatch": "Організація живої відповіді не відповідала цьому робочому просторі.",
         "permissionDenied": "Ваша роль не може прочитати живі інтеграційні умови для цієї організації.",
-        "responseInvalid": "Уночі повернули відповідь, що не вдалося бути перевірено безпечно."
+        "responseInvalid": "Unonight повернув відповідь, яку не вдалося безпечно перевірити."
       }
     },
     "organizationConnectionStatus": {
@@ -1778,7 +1778,7 @@
         "explanation": "Aipify працює всередині робочого простору з перевіреним контекстом. Ви перебуваєте в управлінні; Aipify готує, пояснює, і рекомендує наступні кроки.",
         "step1": "Вивчайте командний центр для щоденного огляду.",
         "step2": "Запитайте Aipify Companion в будь-який час для керівництва з прямими посиланнями.",
-        "searchTerms": "hva er aipifyЗагружено гостем"
+        "searchTerms": "hva er aipify|what is aipify|what is aipify?|hva er aipify?|about aipify|om aipify|пошук українською"
       },
       "aipifyCapabilities": {
         "title": "Що може Aipify допомогти з?",
@@ -1786,7 +1786,7 @@
         "explanation": "Настанова про асоціацію з клієнтами охоплює навігацію, затвердження, повідомлення та верифікований контекст облікового запису. Вирішені особи; Aipify повідомляє та готує.",
         "step1": "Відкрийте Aipify Companion для контекстного керівництва на будь-якій сторінці.",
         "step2": "Використовуйте командний короткий і з моменту останнього входу для виконавчого лову.",
-        "searchTerms": "hva kan aipify hjelpeЗагружено гостем"
+        "searchTerms": "hva kan aipify hjelpe|what can aipify help|help me with|hjelpe meg med|capabilities|funksjoner|пошук українською"
       },
       "appPanelNavigation": {
         "title": "Як панель APP X працює над",
@@ -1795,7 +1795,7 @@
         "step1": "Використовуйте бічну панель для навігації між розділами.",
         "step2": "Відкрийте Aipify Companion на будь-якій сторінці для пропозицій сторінок.",
         "step3": "Перевірити з останнього входу в розвідувальну систему для швидкого зловживання.",
-        "searchTerms": "Панель інструментів Яндекс-Педагування ЯндексаПедагування сховища додатків Контакт-Педагування сховища сховища сховища сховища накопичувача"
+        "searchTerms": "app panel|app-panelet|how does the app|hvordan fungerer app|navigation|sidebar|portal|пошук українською"
       },
       "addTeamMembers": {
         "title": "Додати членів команди",
@@ -1804,7 +1804,7 @@
         "step1": "Перейти до організації → Члени команди",
         "step2": "Виберіть Запрошення учасника та введіть свою електронну пошту.",
         "step3": "Призначте роль та надсилайте запрошення.",
-        "searchTerms": "Додайте співробітника ТОВ \"Фондаж\" до асате \"Фінвітер\" Контакты - Контакты"
+        "searchTerms": "add employee|legge til ansatte|invite team|inviter|team members|medarbeider|ansatte|пошук українською"
       },
       "changeRoles": {
         "title": "Зміна ролі",
@@ -1813,7 +1813,7 @@
         "step1": "Відкрити організацію → Ролі та дозволи.",
         "step2": "Виберіть команду для оновлення.",
         "step3": "Виберіть нову роль і зберегти.",
-        "searchTerms": "Search query: \"All\"=РЎР‚РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»Р»РμР»Р»РμР»РμР»РμР»РμР»Р»РμР»Р»РμР»РμР»Р»РμР»Р»РμР»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»РμР»РμРμР»Р»Р»РμРμР»Р»Р»Р»Р»Р»Р»Р»Р»Р»Р»РμРμР»"
+        "searchTerms": "change role|endre roller|roles|permissions|tilgang|roller|пошук українською"
       },
       "upgradeSubscription": {
         "title": "Оновити підписку",
@@ -1822,7 +1822,7 @@
         "step1": "Open Billing → Варіанти оновлення.",
         "step2": "Порівняйте плани та оберіть найбільш підходящий варіант.",
         "step3": "Завершіть оновлення потоку та підтвердіть деталі вексель.",
-        "searchTerms": "Планування обміну повідомленнями Яндекс"
+        "searchTerms": "upgrade|oppgrader|oppgradere|change plan|bytte abonnement|пошук українською"
       },
       "subscriptionPricing": {
         "title": "Абонентське ціноутворення",
@@ -1830,7 +1830,7 @@
         "explanation": "Ціни, що надходять від канонічного каталогу публічних цін Aipify. Активна підписка вашої організації може відрізнятися залежно від дати договору.",
         "step1": "Огляд варіантів плану під Billing → Оновлення опціонів.",
         "step2": "Відкрийте підпис, щоб побачити поточний план.",
-        "searchTerms": "hva koster posha, що це означає, що ви хочете отримати доступ до бази даних, щоб отримати доступ до бази даних"
+        "searchTerms": "hva koster|what does it cost|pricing|price|pris|abonnement kost|subscription cost|пошук українською"
       },
       "mySubscription": {
         "title": "Ваш підпис",
@@ -1838,7 +1838,7 @@
         "explanation": "Відображає дані про живу ліцензію вашої організації. Відкрита підписка на дати оновлення, ємність та вексельні дані.",
         "step1": "Відкрити рахунок → Абонемент для повної інформації.",
         "step2": "Відвідайте опції оновлення, якщо вам потрібно більше можливостей або модулів.",
-        "searchTerms": "hvilket abonnement posmy підписка план posmin план posmitt abonnementЗагружено гостем"
+        "searchTerms": "hvilket abonnement|my subscription|current plan|min plan|mitt abonnement|which plan|пошук українською"
       },
       "findInvoices": {
         "title": "Знайти рахунки-фактури",
@@ -1846,7 +1846,7 @@
         "explanation": "Завантажити PDF-фактури для обліку та записів. Власники та адміністратори мають повний доступ до рахунків.",
         "step1": "Відкритий Billing → Invoices.",
         "step2": "Виберіть період рахунків-фактури для перегляду або завантаження.",
-        "searchTerms": "UKRSIBBANK BNP Paribas Group відкрив можливість покупки валюти онлайн через UKRSIB online"
+        "searchTerms": "invoice|faktura|find invoice|hvor finner jeg faktura|billing invoice|пошук українською"
       },
       "findReceipts": {
         "title": "Знайдіть чеки",
@@ -1854,7 +1854,7 @@
         "explanation": "Одержувачі демонструють заповнені платежі. Для офіційних рахунків використовуйте сторінку «Інвойси».",
         "step1": "Відкрити рахунок → Історія оплати",
         "step2": "Оцініть платіж і відкрийте чек.",
-        "searchTerms": "Історія конфіденційності конфіденційності конфіденційності конфіденційності"
+        "searchTerms": "receipt|kvittering|payment history|betaling|hvor finner jeg kvittering|пошук українською"
       },
       "connectShopify": {
         "title": "Роз'єм Shopify",
@@ -1863,7 +1863,7 @@
         "step1": "Відкрити Platform → Підключення інтеграції.",
         "step2": "Виберіть Shopify і дотримуйтесь інструкцій авторизації.",
         "step3": "Огляд відкритих можливостей перед активацією.",
-        "searchTerms": "Shopify _ Магазини _ УКРПОШТА"
+        "searchTerms": "shopify|connect shopify|koble shopify|integrasjon shopify|integration shopify|пошук українською"
       },
       "enable2fa": {
         "title": "Увімкнути двофакторну автентичність",
@@ -1872,7 +1872,7 @@
         "step1": "Відкритий обліковий запис → Безпека.",
         "step2": "Виберіть Увімкнути двофакторну автентицію.",
         "step3": "Сканування QR-коду за допомогою програми автентифікатора та збереження кодів відновлення.",
-        "searchTerms": "Türkçe, English, Русский, Українська..."
+        "searchTerms": "2fa|two factor|tofaktor|two-factor|aktiver 2fa|enable 2fa|security|пошук українською"
       },
       "installWebApp": {
         "title": "Встановити Aipify Web App",
@@ -1881,7 +1881,7 @@
         "step1": "Відкрийте Aipify в Chrome, Edge або Safari на вашому пристрої.",
         "step2": "Прийміть кнопку установки, або скористайтеся меню браузера → Встановіть додаток.",
         "step3": "Див. Центр знань для конкретних інструкцій платформи.",
-        "searchTerms": "JavaScript licenses API Веб-сайт"
+        "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app|пошук українською"
       },
       "contactSupport": {
         "title": "Звернутися до служби підтримки клієнтів",
@@ -1889,13 +1889,13 @@
         "explanation": "Додайте контекст від Buddy під час ескалації, щоб на запитання можна було відповісти швидше.",
         "step1": "Відкрийте Підтримку клієнтів.",
         "step2": "Або створіть звернення в розділі Підтримка клієнтів.",
-        "searchTerms": "підтримка клієнтів|контакт|допомога|support"
+        "searchTerms": "contact support|kontakt support|support|hjelp|help|customer support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS місцезнаходження",
         "directAnswer": "Aipify Group AS є штаб-квартирою в Бергені, Норвегія. З Норвегії. Для світу.",
         "explanation": "Aipify Group AS є материнською компанією за Aipify Business операційної системи ( ABOS ).",
-        "searchTerms": "JavaScript licenses API Веб-сайт"
+        "searchTerms": "aipify group|bergen|norway|norge|hvor holder|location|headquarters|adresse|пошук українською"
       },
       "businessPacks": {
         "title": "Що таке Business Pack ?",
@@ -1903,7 +1903,7 @@
         "explanation": "Розгортання наявних пакетів під Business Packs → Доступно. Встановлені пакети з'являються в установці Business Packs.",
         "step1": "Відкрити Business Packs → Доступно для перегляду каталогів.",
         "step2": "Переглядайте вимоги та активуйте пакети вашого плану, що підтримує.",
-        "searchTerms": "Бізнес-пакети для бізнесу та бізнес-пакетів"
+        "searchTerms": "business pack|business packs|hva er et business pack|modul|pack|пошук українською"
       },
       "sinceLastLogin": {
         "title": "З останнього входу в аеропорт",
@@ -1911,42 +1911,42 @@
         "explanation": "Цей вид підбиває повідомлення, активність та предмети, які вимагають уваги — спокійний погляд перед глибокою роботою.",
         "step1": "Open Intelligence → З останнього входу.",
         "step2": "Огляд виділених змін і дотримуйтесь запропонованих наступних кроків.",
-        "searchTerms": "З останнього входу в систему TPWhat з'явилась на сховище har skjedd JavaScript для googleoppdatering"
+        "searchTerms": "since last login|siden sist|what happened|hva har skjedd|catch up|oppdatering|пошук українською"
       },
       "companionOverview": {
-        "title": "Aipify Компанiя",
+        "title": "Aipify Buddy",
         "directAnswer": "Aipify Companion - це ваш внутрішній довідник — запитайте питання та отримайте прямі відповіді з посиланнями на правильному сайті.",
         "explanation": "Існує один Aipify. Companion є розширенням Aipify, не окремий помічник.",
-        "step1": "Open Intelligence → Aipify Companion.com _ Контакти",
-        "searchTerms": "Контакты _ УКРПОШТА"
+        "step1": "Відкрийте Інтелект → Aipify Buddy.",
+        "searchTerms": "companion|aipify companion|пошук українською"
       },
       "commandBrief": {
         "title": "Команда Короткий опис",
         "directAnswer": "Команда Коротко підбиває пріоритети та контекст виконавчої влади від Центру команд.",
         "explanation": "Використовуйте його для орієнтованого щоденного огляду перед роботою операцій.",
         "step1": "Відкрити розвідувальні роботи в командному режимі або командному центрі панель.",
-        "searchTerms": "Команда бестселера"
+        "searchTerms": "command brief|briefing|daily brief|пошук українською"
       },
       "knowledgeCenter": {
         "title": "Центр знань",
         "directAnswer": "Затверджені посібники та статті FAQ, що живуть під підтримкою → Центр знань.",
         "explanation": "Центр знань доповнює Компаніон з опублікованою документацією.",
         "step1": "Відкрити підтримку → Центр знань",
-        "searchTerms": "Центр ресторанного партнерства «Адвокат»"
+        "searchTerms": "knowledge center|kunnskap|faq|help articles|пошук українською"
       },
       "notificationsPreferences": {
         "title": "Переваги сповіщення",
         "directAnswer": "Управління налаштуваннями повідомлень в обліковому записі → Повідомлення та пояснення → Повідомлення. Посилання",
         "explanation": "Контрольні канали, тихі години і мінімальні сповіщення рівнів.",
         "step1": "Відкрити рахунок → Повідомлення про це",
-        "searchTerms": "Повідомлення про внесення змін до деяких законів про внесення змін до Закону України \"Про внесення змін до деяких законів України\""
+        "searchTerms": "notifications|varsler|notification preferences|пошук українською"
       },
       "vacationMode": {
         "title": "Режим роботи",
         "directAnswer": "Регулювати наявність та налаштування повідомлень під обліковим записом → Налаштування для зменшення непередбачених повідомлень протягом часу.",
         "explanation": "Режим відпустки пригнічує некритичний шум при зберіганні критичних оповіщень, доступних.",
         "step1": "Відкритий обліковий запис → Переваги.",
-        "searchTerms": "JavaScript licenses API Веб-сайт"
+        "searchTerms": "vacation|ferie|away mode|time away|пошук українською"
       },
       "apiAccess": {
         "title": "Доступ до API",
@@ -1954,34 +1954,34 @@
         "explanation": "Тренувати ключі API як секрети. Повертати ключі через налаштування розробника при необхідності.",
         "step1": "Відкрити Platform → API Access.",
         "step2": "Створіть або обертайте ключі, використовуючи вашу політику безпеки.",
-        "searchTerms": "JavaScript licenses API Веб-сайт"
+        "searchTerms": "api key|api access|developer access|api credentials|api-nøkkel admin|пошук українською"
       },
       "approvals": {
         "title": "Затвердження",
         "directAnswer": "Відчуттєві дії вимагають вашої затвердження. Огляд загину елементів у вашому робочому просторі затвердження центру при повідомленні.",
         "explanation": "Aipify готує дії — затвердження людини. Критичні дії ніколи не виконуються без явного затвердження.",
         "step1": "Перевірити повідомлення про припинення затвердження запитів.",
-        "searchTerms": "Заява про затвердження конфіденційності"
+        "searchTerms": "approval|godkjenning|approve|pending approval|пошук українською"
       },
       "auditGovernance": {
         "title": "Аудит і управління",
         "directAnswer": "Проведення заходів з організації та безпеки в Україні та Україні → Огляд діяльності та обліковий запис → Security.",
         "explanation": "Aipify Підтримувані слухові причепи для довіри та комплаєнсу. Платформа адміністраторів див. агрегати тільки.",
         "step1": "Open Organization → Огляд діяльності.",
-        "searchTerms": "Аудиторська діяльність"
+        "searchTerms": "audit|governance|activity log|revisjon|пошук українською"
       },
       "languageSettings": {
         "title": "Параметри мови",
         "directAnswer": "Aipify Змінити мову під Обліковий запис → Налаштування. Підтримуйтеся англійською, норвезькою, шведською, датською, польською та українською мовами.",
         "explanation": "Мова поширюється по порталу APP, Companion і повідомлення.",
         "step1": "Відкрийте обліковий запис → Переваги та виберіть мову.",
-        "searchTerms": "JavaScript licenses API Веб-сайт Go1.13.8"
+        "searchTerms": "language|språk|locale|change language|пошук українською"
       },
       "whatIsApi": {
         "title": "Що таке API?",
         "directAnswer": "API є безпечним способом для двох систем, щоб спілкуватися один з одним. Aipify може використовувати API для отримання схваленої інформації з вашого веб-сайту, інтернет-магазину, або системи адміністрування. Доступ обмежений тим, що ваша організація була схвалена, і доступ до читання повинні бути використані першим, тому Aipify XX може отримати інформацію без зміни будь-якого.",
         "explanation": "APIs - це шар підключення між системами - не так само, як і пошук ключів API в налаштуваннях адміністратора.",
-        "searchTerms": "hva er api für api für api für api für api für api für api für api für api für api für api szələlələlə tsələrbaycan sərbaycan sələr apər apədərbaycancais apətərbaycancais apədərbaycanərərbaycanərbaycanərbaycanərərbaycanərbaycanərbaycanərbaycanərbaycancaisərbaycanərbaycancaisərbaycancaisərbaycancaisərbaycancaisərbaycanərbaycanərbaycanərbaycanərbaycancaisərbaycancaisərbaycancaisərbaycancaisərbaycancaisərbaycancaisərbaycancaisərbaycanərbaycanərbaycan"
+        "searchTerms": "hva er api|hva er et api|what is api|what is an api|define api|api meaning|пошук українською"
       },
       "findApiKey": {
         "title": "Знайти API ключ",
@@ -1989,7 +1989,7 @@
         "explanation": "Тільки діляться ключами з затвердженими системами і обертати їх при зміні доступу.",
         "step1": "Відкрити Platform → API Access.",
         "step2": "Познайомитися з активним ключем або створити новий, якщо це дозволено.",
-        "searchTerms": "Знайти api ключ phphvor finner jeg api-nøkkel phpwhere є api ключ phpapi key місцезнаходження"
+        "searchTerms": "find api key|hvor finner jeg api-nøkkel|where is api key|api key location|пошук українською"
       },
       "createApiKey": {
         "title": "Створення API ключа",
@@ -1998,7 +1998,7 @@
         "step1": "Відкрити Platform → API Access.",
         "step2": "Виберіть Створити ключ або обертати ключ.",
         "step3": "Скопіюйте ключ один раз і зберігайте його в затвердженому секретному менеджеру.",
-        "searchTerms": "Створіть ключ phpopprette api-nøkkel для phpnew api key"
+        "searchTerms": "create api key|opprette api-nøkkel|generate api key|new api key|пошук українською"
       },
       "connectSystem": {
         "title": "Підключення системи до Aipify",
@@ -2007,7 +2007,7 @@
         "step1": "Відкрити Platform → Підключення інтеграції.",
         "step2": "Виберіть платформу і завершити авторизації.",
         "step3": "Огляд відкритих можливостей перед активацією.",
-        "searchTerms": "Система підключення системи \"Фондування\" Систему \"Фортобл\""
+        "searchTerms": "connect system|koble system|integrate system|tilkoble system|connect to aipify|пошук українською"
       },
       "aipifyDataAccess": {
         "title": "Що Aipify може отримати доступ до Інтернету",
@@ -2015,13 +2015,13 @@
         "explanation": "Клієнтські дані залишаються з клієнтом. Aipify зберігає розвідні візерунки — не сирі приватні записи, якщо явно схвалені.",
         "step1": "Огляд підключених інтеграцій під Platform → Інтеграція.",
         "step2": "Відкритий обліковий запис → Безпека для доступу та перевірки видимості.",
-        "searchTerms": "hva får aipify tilgang usewhat is aipify accessЗагружено гостем"
+        "searchTerms": "hva får aipify tilgang|what does aipify access|data access|tilgang aipify|what can aipify see|пошук українською"
       }
     },
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "Уночора"
+          "displayName": "Unonight (uk)"
         }
       },
       "directAnswers": {
@@ -2066,16 +2066,16 @@
         "supplier_vendor_directory": "Постачальники та vendors"
       },
       "searchTerms": {
-        "organization_directory_core": "каталог особиста організація відносини пошук",
-        "crm_customer_directory": "Контакти - CRM-канал",
-        "hr_employee_directory": "співробітників співробітників люди пошуку",
-        "community_member_directory": "пошук членства в членстві",
-        "partner_directory": "Партнер продавець ріст партнера пошук",
-        "commerce_customer_directory": "Shopify wooCommerce клієнт веб-сайт",
-        "booking_customer_directory": "бронювати клієнт пошук",
-        "supplier_directory": "пошук постачальника",
+        "organization_directory_core": "directory person organization relationship search|пошук українською",
+        "crm_customer_directory": "customer lead contact CRM search|пошук українською",
+        "hr_employee_directory": "employee staff people search|пошук українською",
+        "community_member_directory": "member membership search|пошук українською",
+        "partner_directory": "partner seller growth partner search|пошук українською",
+        "commerce_customer_directory": "shopify woocommerce customer search|пошук українською",
+        "booking_customer_directory": "appointment booking customer search|пошук українською",
+        "supplier_directory": "supplier vendor search|пошук українською",
         "app_employee_directory": "Співробітник Співробітники",
-        "supplier_vendor_directory": "постачальникам товарів"
+        "supplier_vendor_directory": "supplier vendor procurement|пошук українською"
       },
       "appEmployee": {
         "employee": "Співробітник",
@@ -2226,7 +2226,7 @@
         "subject": "Підпишіться на нашу розсилку."
       },
       "warnings": {
-        "queuePartialSource": "Цей документ містить дані, які затверджують метадані спільноти до джерела черги, виділеного джерела черги в день, підключеного до розділу.",
+        "queuePartialSource": "Підрахунки черги використовують затверджені метадані спільноти, доки не буде підключено окреме джерело черги перевірки Unonight.",
         "casePartialSource": "У випадку, коли джерело даних є підключеним до даних, у випадку, коли джерело даних є обов'язковим."
       },
       "commandBrief": {

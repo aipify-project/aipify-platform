@@ -568,7 +568,7 @@
       },
       "providerNames": {
         "custom_api": "Brugerdefineret API",
-        "unonight": "Unonight",
+        "unonight": "Unonight (da)",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
@@ -823,7 +823,7 @@
             "1": "Log ind på Shopify Admin til din butik.",
             "2": "Gå til Indstillinger → Apps og salgskanaler → Udvikle apps",
             "3": "Opret en app og konfigurere Admin API read- only scop. color",
-            "4": "Installer app &apos; en og kopiere Admin API @-@ adgang.",
+            "4": "Installer app ' en og kopiere Admin API @-@ adgang.",
             "5": "Indsæt token i Aipify og køre Test forbindelsen."
           },
           "technicalDetails": "Bruger Shopify Admin RESTMY GraphQL API med brugerdefinerede app adgang tokens. Token vist en gang ved creation."
@@ -873,7 +873,7 @@
             "3": "Opret en read- only API @-@ nøgle eller -fil.",
             "4": "Aipify Kopiér nøglen og indsæt den i Aipif."
           },
-          "technicalDetails": "Understøtter HTTPS REST API &apos; er med API @-@ nøgle, Beater Measures, eller Basic Auth som Measured."
+          "technicalDetails": "Understøtter HTTPS REST API ' er med API @-@ nøgle, Beater Measures, eller Basic Auth som Measured."
         },
         "stripe": {
           "what": "En Stripe begrænset API @-@ nøgle lader Aipify læse betaling og abonnement metadata, du accepterer.",
@@ -2759,7 +2759,7 @@
         "howDetermined": "Hvordan fastsættes løbetiden?",
         "howDeterminedAnswer": "Løbetiden kombinerer operationelle signaler, adoption af funktioner og valgfri selvevaluering for at give forbedringer.",
         "comparison": "Er det en sammenligning med andre organisationer?",
-        "comparisonAnswer": "No The Capability Center fokuserer på din organisation &apos; s egen vækst og udvikling over tid."
+        "comparisonAnswer": "No The Capability Center fokuserer på din organisation ' s egen vækst og udvikling over tid."
       }
     },
     "organizationalGoals": {
@@ -2975,7 +2975,7 @@
         "clarifyApprovals": "Præciser godkendelsesejerskab for kritiske arbejdsgange."
       },
       "faq": {
-        "title": "FAQ &apos; er",
+        "title": "FAQ ' er",
         "whatIs": "Hvad er det for et ansvar?",
         "whatIsAnswer": "Ansvarscentret hjælper organisationer med at klarlægge ejerskab på tværs af mål, beslutninger, opfølgning, godkendelser, integrationerog andre operationelle områder.",
         "backup": "Hvorfor skal ansvaret have sikkerhedselementer?",
@@ -4080,7 +4080,7 @@
         "underReview": "EU @-@ initiativer",
         "highestImpact": "Resultat af den højeste effekt",
         "missingMeasurements": "Initiativer, der mangler målinger",
-        "successTrends": "EU &apos; s bidrag til EU &apos; s budget"
+        "successTrends": "EU ' s bidrag til EU ' s budget"
       },
       "form": {
         "createTitle": "Initiativ til registrering af succes",
@@ -4553,10 +4553,10 @@
       "emptyBody": "Sunde organisationer opbygger tillid med vilje og forbedrer fortsat kulturen.",
       "emptyCta": "Start kultur- check",
       "back": "Tillid til kultur",
-      "notFound": "EU &apos; s kulturdimension er ikke fastlagt.",
+      "notFound": "EU ' s kulturdimension er ikke fastlagt.",
       "accessDenied": "Du har ikke tilladelse til at se organisationskulturer.",
       "filters": {
-        "dimension": "EU &apos; s kulturdimension",
+        "dimension": "EU ' s kulturdimension",
         "periodFrom": "Periode",
         "periodTo": "Periode til",
         "department": "Formand",
@@ -5492,7 +5492,7 @@
         "executionTrend": "Udførelse Trend",
         "highMomentum": "Initiativer på højt plan",
         "slowing": "EU @-@ farvande og internationale farvande i V, VI, VII og VIII",
-        "stalled": "EU &apos; s indsats mod fattigdom",
+        "stalled": "EU ' s indsats mod fattigdom",
         "teamsAttention": "Hold, der kræver opmærksomhed",
         "positiveSignals": "Positive momentsignaler",
         "openRecommendations": "Åbne anbefalinger",
@@ -6514,7 +6514,7 @@
       },
       "coverageCategories": {
         "operational": "Operationel dækning",
-        "executive": "Eksekutivkomite &apos; en",
+        "executive": "Eksekutivkomite ' en",
         "governance": "Styringsmæssig dækning",
         "customer": "Kundedækning",
         "knowledge": "Vidensdækning",
@@ -7986,7 +7986,7 @@
         "knowledgeRetained": "Er viden bevaret effektivt?"
       },
       "faq": {
-        "title": "FAQ &apos; er for virksomhedsledelse",
+        "title": "FAQ ' er for virksomhedsledelse",
         "whatIs": "Hvad er Enterprise Readiness?",
         "whatIsAnswer": "Enterprise Readiness hjælper organisationer med at forstå, hvor forberedt de er på vækst, kompleksitet og langsigtede operationelle succeser.",
         "certifies": "Bekræfter Enterprise Readiness min virksomhed?",
@@ -9249,7 +9249,7 @@
     },
     "sellerApplication": {
       "title": "Velkommen til Aipify, sælgerarbejdsområdet",
-      "intro": "Vi har modtaget din ansøgning. Du kan følge status og se, hvad der mangler, før du kan begynde at sælge. Buddy hjælper dig videre.",
+      "intro": "Vi har modtaget din ansøgning. Du kan følge status og se, hvad der mangler, før du kan begynde at sælge. Kompis hjælper dig videre.",
       "statusLabel": "Ansøgningsstatus",
       "companyLabel": "Indsendte firmaoplysninger",
       "companyUnavailable": "Ikke tilgængelig",
@@ -9306,7 +9306,7 @@
       "salesClosed": "Salgslinks forbliver lukket, indtil godkendelse, certificering og produktrettigheder er gennemført.",
       "nextCertWaitingApproval": "Bestået – afventer godkendelse",
       "nextRejected": "Denne ansøgning kan ikke fortsætte fra denne side. Åbn support, hvis du har brug for hjælp til den aktuelle status.",
-      "askKompis": "Få hjælp af Buddy",
+      "askKompis": "Få hjælp af Kompis",
       "homeAttentionBody": "Ansøgning {reference} er under behandling. Fuldfør profilen og udbetalingsoplysningerne, mens du venter.",
       "homeAttentionCta": "Åbn ansøgningsstatus",
       "homeAttentionTitle": "Din ansøgning er under behandling",

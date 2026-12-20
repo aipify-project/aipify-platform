@@ -1142,7 +1142,7 @@
           "continueSetup": "Продовжити налаштування →"
         }
       },
-      "companionTitle": "Aipify Компанiя",
+      "companionTitle": "Aipify Buddy",
       "companionStatusReady": "Готовий допомогти",
       "companionIntro": "Я готовий допомогти зі статусом, подальшими діями, інтеграціями та наступними кроками.",
       "companionActiveOrg": "Активна організація",
@@ -1854,7 +1854,7 @@
     "communicationsTitle": "Випадкові повідомлення",
     "recoveryTitle": "Відновлення дії",
     "selfHealingTitle": "Самозбиральні роботи",
-    "insightsTitle": "Aipify Insights API Веб-сайт",
+    "insightsTitle": "Аналітика Aipify",
     "recommendationsTitle": "Рекомендації Aipify",
     "postReviewsTitle": "Пост-індідент відгуки",
     "executiveTitle": "Виконавчий звіт про результати діяльності",
@@ -1950,6 +1950,6 @@
       "paused": "Призупинено",
       "failed": "Не вдалося"
     },
-    "principle": "Уночковий пілот працює в режимі зчитування — Aipify дотримується метаданих і готує рекомендації без виконання змін."
+    "principle": "Пілот Unonight працює в режимі лише читання — Aipify спостерігає метадані та готує рекомендації без виконання змін."
   }
 }

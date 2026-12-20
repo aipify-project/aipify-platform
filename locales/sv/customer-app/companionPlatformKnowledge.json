@@ -1268,7 +1268,7 @@
     },
     "communityProviderAdapter": {
       "providerDisplayName": "Community-provideradapter",
-      "searchTerms": "community provider adapter live read medlem moderation verification listing aktivitet",
+      "searchTerms": "community provider adapter live read member moderation verification listing activity|svensk sökning",
       "sourceLabel": "Verifierad community-provideradapter",
       "unavailableLead": "Community-provideradaptern är inte tillgänglig för din organisation.",
       "unavailableExplanation": "Aktiveringskraven uppfylldes inte. Aipify kommer inte att uppskatta gemenskapsmätningar utan en verifierad läs-bara källa.",
@@ -1401,12 +1401,12 @@
         "proactive_pack_adapter": "Externa proaktiva adapter"
       },
       "searchTerms": {
-        "proactive_insights_engine": "proaktiv insiktsvarning anomali övervakning mönsterdetektering risk",
-        "companion_recommendation_engine": "Rekommendationsmöjlighet förslag nästa steg rådgivare",
-        "proactive_organization_center": "proaktivt organisationscenter följer upp uppmärksamheten olöst",
-        "command_brief_operational": "Kommunikation för kort uppmärksamhet risk anomaly rekommenderad åtgärd",
-        "domain_signal_bus": "cross module signal hr finansförsäljningssäkerhet gemenskap warehouse",
-        "proactive_pack_adapter": "extern övervakningsvarning adapter tredje part proaktiv sync"
+        "proactive_insights_engine": "proactive insight alert anomaly monitoring pattern detection risk|svensk sökning",
+        "companion_recommendation_engine": "recommendation opportunity suggestion next step advisor|svensk sökning",
+        "proactive_organization_center": "proactive organization center follow up attention unresolved|svensk sökning",
+        "command_brief_operational": "command brief attention opportunity risk anomaly recommended action|svensk sökning",
+        "domain_signal_bus": "cross module signal hr finance sales security community warehouse|svensk sökning",
+        "proactive_pack_adapter": "external monitoring alert adapter third party proactive sync|svensk sökning"
       }
     },
     "analytics": {
@@ -1465,13 +1465,13 @@
         "analytics_pack_adapter": "Externa analyser Adapter"
       },
       "searchTerms": {
-        "analytics_center": "analytics center kpi instrumentbräda metrisk trend jämförelse rapport prestanda",
-        "executive_insights_center": "Verkställande insikt strategisk intelligens briefing organisation hälsa",
-        "companion_analytics_context": "följeslagare analys kontext organisation hälsa öppna uppgifter anställda",
-        "companion_executive_layer": "Verkställande lagers intelligens prognos beredskap benchmarking",
-        "command_brief_analytics": "kommandot kort analys kpi uppmärksamhet operativ metric",
-        "cross_module_insight_bus": "korsmodul insikt korrelation jämförelse markerad källa",
-        "analytics_pack_adapter": "externa analyser bi adapter tredjeparts dashboard sync"
+        "analytics_center": "analytics center kpi dashboard metric trend comparison report performance|svensk sökning",
+        "executive_insights_center": "executive insight strategic intelligence briefing organization health|svensk sökning",
+        "companion_analytics_context": "companion analytics context organization health open tasks employees|svensk sökning",
+        "companion_executive_layer": "executive layer intelligence forecast readiness benchmarking|svensk sökning",
+        "command_brief_analytics": "command brief analytics kpi attention operational metric|svensk sökning",
+        "cross_module_insight_bus": "cross module insight correlation comparison grounded source|svensk sökning",
+        "analytics_pack_adapter": "external analytics bi adapter third party dashboard sync|svensk sökning"
       }
     },
     "integrationStatus": {
@@ -1778,7 +1778,7 @@
         "explanation": "Aipify fungerar i ditt arbetsutrymme med verifierad kontext. Du håller kontroll; Aipify förbereder, förklarar och rekommenderar nästa steg.",
         "step1": "Utforska kommandocentret för din dagliga översikt.",
         "step2": "Fråga Aipify Kompis när som helst för vägledning med direkta länkar.",
-        "searchTerms": "hva er aipify | vad är aipify | vad är aipify? | hva er aipify | om aipify | om aipify"
+        "searchTerms": "hva er aipify|what is aipify|what is aipify?|hva er aipify?|about aipify|om aipify|svensk sökning"
       },
       "aipifyCapabilities": {
         "title": "Vad kan Aipify hjälpa till med?",
@@ -1786,7 +1786,7 @@
         "explanation": "Företagsvägledning omfattar navigering, godkännanden, meddelanden och verifierade kontokontexter. Människor bestämmer sig; Aipify informerar och förbereder.",
         "step1": "Öppna Aipify-följeslagare för kontextuell vägledning på alla sidor.",
         "step2": "Använd kommandot kort och sedan sista inloggningen för verkställande catch-up.",
-        "searchTerms": "hva kan aipify hjelpe | vad kan aipify hjälpa mig med | hjelpe meg med | kapacitet | fansjoner ❤️"
+        "searchTerms": "hva kan aipify hjelpe|what can aipify help|help me with|hjelpe meg med|capabilities|funksjoner|svensk sökning"
       },
       "appPanelNavigation": {
         "title": "Hur APP-panelen fungerar",
@@ -1795,7 +1795,7 @@
         "step1": "Använd sidofältet för att navigera mellan sektioner.",
         "step2": "Öppna Aipify Kompis på någon sida för sida-medvetna förslag.",
         "step3": "Kontrollera sedan Last Login under Intelligence för en snabb catch-up.",
-        "searchTerms": "app panel | app-panelet | hur gör app | vevandan fungerer app | navigation |sidebar |portal"
+        "searchTerms": "app panel|app-panelet|how does the app|hvordan fungerer app|navigation|sidebar|portal|svensk sökning"
       },
       "addTeamMembers": {
         "title": "Lägga till gruppmedlemmar",
@@ -1804,7 +1804,7 @@
         "step1": "Gå till Organisationen → Teammedlemmar.",
         "step2": "Välj Inbjude-medlem och ange deras e-post.",
         "step3": "Tilldela en roll och skicka inbjudan.",
-        "searchTerms": "Lägg till anställd |legge til ansatte |inbjude team | inbjuder |teammedlemmar | medelbeider | ansatte"
+        "searchTerms": "add employee|legge til ansatte|invite team|inviter|team members|medarbeider|ansatte|svensk sökning"
       },
       "changeRoles": {
         "title": "Förändring roller",
@@ -1813,7 +1813,7 @@
         "step1": "Öppen organisation → Roller och behörigheter.",
         "step2": "Välj gruppmedlemmen för att uppdatera.",
         "step3": "Välj den nya rollen och spara.",
-        "searchTerms": "förändring roll|endre roller|roles|permissions|tilgang|roller"
+        "searchTerms": "change role|endre roller|roles|permissions|tilgang|roller|svensk sökning"
       },
       "upgradeSubscription": {
         "title": "Uppgradera ditt abonnemang",
@@ -1822,7 +1822,7 @@
         "step1": "Open Billing uppgradera alternativ.",
         "step2": "Jämför planer och välj den bästa passformen.",
         "step3": "Fyll i uppgraderingsflödet och bekräfta faktureringsuppgifter.",
-        "searchTerms": "uppgradering | oppgrader | förändringsplan | bytte abonnement"
+        "searchTerms": "upgrade|oppgrader|oppgradere|change plan|bytte abonnement|svensk sökning"
       },
       "subscriptionPricing": {
         "title": "Prenumeration pricing",
@@ -1830,7 +1830,7 @@
         "explanation": "Priserna kommer från den kanoniska Aipifys offentliga priskatalog. Din organisations aktiva prenumeration kan skilja sig beroende på avtalsdatum.",
         "step1": "Granska planalternativ under Billing → Uppgradera alternativ.",
         "step2": "Öppna prenumerationen för att se din nuvarande plan.",
-        "searchTerms": "hva koster | vad kostar det | prissättning | pris |pris | abonnement kost | preskriptionskostnad |"
+        "searchTerms": "hva koster|what does it cost|pricing|price|pris|abonnement kost|subscription cost|svensk sökning"
       },
       "mySubscription": {
         "title": "Din prenumeration ❤️",
@@ -1838,7 +1838,7 @@
         "explanation": "Detta återspeglar din organisations levande licensdata. Öppna prenumeration för förnyelsedatum, kapacitet och faktureringsuppgifter.",
         "step1": "Open Billing → Prenumeration för fullständiga detaljer.",
         "step2": "Besök uppgraderingsalternativ om du behöver mer kapacitet eller moduler.",
-        "searchTerms": "hvilket abonnement|my prenumeration|current plan|min plan|mitt abonnement|which plan"
+        "searchTerms": "hvilket abonnement|my subscription|current plan|min plan|mitt abonnement|which plan|svensk sökning"
       },
       "findInvoices": {
         "title": "Hitta fakturor",
@@ -1846,7 +1846,7 @@
         "explanation": "Ladda ner PDF-fakturor för redovisning och poster. Ägare och administratörer har fullständig faktureringsåtkomst.",
         "step1": "Open Billing - Fakturor.",
         "step2": "Välj en fakturaperiod för att visa eller ladda ner.",
-        "searchTerms": "faktura|find invoice|hvor jeg faktura|billing invoice"
+        "searchTerms": "invoice|faktura|find invoice|hvor finner jeg faktura|billing invoice|svensk sökning"
       },
       "findReceipts": {
         "title": "Hitta kvitton",
@@ -1854,7 +1854,7 @@
         "explanation": "Kvitton visar slutförda betalningar. För formella fakturor, använd fakturorna sidan.",
         "step1": "Open Billing - Betalningshistoria.",
         "step2": "Hitta betalningen och öppna kvittot.",
-        "searchTerms": "kvittering |betalningshistoria |betaling |hvor jeg kvittering"
+        "searchTerms": "receipt|kvittering|payment history|betaling|hvor finner jeg kvittering|svensk sökning"
       },
       "connectShopify": {
         "title": "Connect Shopify",
@@ -1863,7 +1863,7 @@
         "step1": "Öppen plattform → Connect Integration",
         "step2": "Välj Shopify och följ auktorisationsstegen.",
         "step3": "Granska upptäckta kapacitet innan du aktiverar.",
-        "searchTerms": "shopify|connect shopify|koble shopify|integrasjon shopify|integration shopify"
+        "searchTerms": "shopify|connect shopify|koble shopify|integrasjon shopify|integration shopify|svensk sökning"
       },
       "enable2fa": {
         "title": "Aktivera tvåfaktorsautentisering",
@@ -1872,7 +1872,7 @@
         "step1": "Öppna kontot → Säkerhet.",
         "step2": "Välj Aktivera tvåfaktorsautentisering.",
         "step3": "Skanna QR-koden med din autentiseringsapp och spara återställningskoder.",
-        "searchTerms": "2fa|två faktor | till factor|två-faktor | aktiver 2fa |aktiv 2fa | säkerhet |"
+        "searchTerms": "2fa|two factor|tofaktor|two-factor|aktiver 2fa|enable 2fa|security|svensk sökning"
       },
       "installWebApp": {
         "title": "Installera Aipify Web App",
@@ -1881,7 +1881,7 @@
         "step1": "Öppna Aipify i Chrome, Edge eller Safari på din enhet.",
         "step2": "Acceptera installationsprompten, eller använd webbläsarmenyn → Installera app.",
         "step3": "Se Knowledge Center för plattformsspecifika instruktioner.",
-        "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile appś"
+        "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app|svensk sökning"
       },
       "contactSupport": {
         "title": "Kontakta kundservice",
@@ -1889,13 +1889,13 @@
         "explanation": "Ta med sammanhang från Kompis vid eskalering så att frågan kan besvaras snabbare.",
         "step1": "Öppna Kundservice.",
         "step2": "Eller skapa ett ärende under Kundservice.",
-        "searchTerms": "kontakta kundservice|kundservice|hjälp|support"
+        "searchTerms": "contact support|kontakt support|support|hjelp|help|customer support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS plats",
         "directAnswer": "Aipify Group AS har sitt huvudkontor i Bergen, Norge. För världen.",
         "explanation": "Aipify Group AS är moderbolaget bakom Aipify Business Operating System (ABOS).",
-        "searchTerms": "aipify group|bergen|norway|norge|hvorholder|location|headquarters|adresse"
+        "searchTerms": "aipify group|bergen|norway|norge|hvor holder|location|headquarters|adresse|svensk sökning"
       },
       "businessPacks": {
         "title": "Vad är ett Business Pack?",
@@ -1903,7 +1903,7 @@
         "explanation": "Bläddra tillgängliga förpackningar under Business Packs → Tillgängliga. Installerade förpackningar visas under Installerade Business Packs.",
         "step1": "Open Business Packs - Tillgänglig för att bläddra i katalogen.",
         "step2": "Granskningskrav och aktivera förpackningar som din plan stöder.",
-        "searchTerms": "business pack|business packs|hva er et business pack|modul|pack"
+        "searchTerms": "business pack|business packs|hva er et business pack|modul|pack|svensk sökning"
       },
       "sinceLastLogin": {
         "title": "Sedan Last Login",
@@ -1911,42 +1911,42 @@
         "explanation": "Denna uppfattning sammanfattar meddelanden, aktivitet och objekt som kräver uppmärksamhet - en lugn catch-up innan djupt arbete.",
         "step1": "Open Intelligence - Sedan Last Login",
         "step2": "Granska markerade förändringar och följ föreslagna nästa steg.",
-        "searchTerms": "Sedan sista inloggningen sist | vad som hände |hva har skjedd | fånga upp | oppdatering"
+        "searchTerms": "since last login|siden sist|what happened|hva har skjedd|catch up|oppdatering|svensk sökning"
       },
       "companionOverview": {
         "title": "Kompis",
         "directAnswer": "Aipify Kompis är din portalguide - fråga frågor och ta emot direkta svar med länkar till rätt sida.",
         "explanation": "Det finns en Aipify. Kompis är en förlängning av Aipify, inte en separat assistent.",
         "step1": "Open Intelligence → Aipify Kompis.",
-        "searchTerms": "följeslagare | aipify companion"
+        "searchTerms": "companion|aipify companion|svensk sökning"
       },
       "commandBrief": {
         "title": "Din översikt",
         "directAnswer": "Command Brief sammanfattar prioriteringar och verkställande sammanhang från ditt kommandocenter.",
         "explanation": "Använd den för en fokuserad daglig översikt innan verksamheten fungerar.",
         "step1": "Open Intelligence → Command Brief eller Command Center dashboard.",
-        "searchTerms": "Kommunikation kort | förkortning |dagligen kort"
+        "searchTerms": "command brief|briefing|daily brief|svensk sökning"
       },
       "knowledgeCenter": {
         "title": "Kunskapscenter",
         "directAnswer": "Godkända guider och FAQ-artiklar lever under Support → Knowledge Center.",
         "explanation": "Knowledge Center kompletterar Kompis med publicerad dokumentation.",
         "step1": "Öppet stöd → Kunskapscenter.",
-        "searchTerms": "Kunnskap|faq|help Articles"
+        "searchTerms": "knowledge center|kunnskap|faq|help articles|svensk sökning"
       },
       "notificationsPreferences": {
         "title": "Aviseringsinställningar",
         "directAnswer": "Hantera anmälningspreferenser under Konto → Meddelanden och Intelligence → Meddelanden.",
         "explanation": "Kontrollera kanaler, tysta timmar och minsta varningsnivåer.",
         "step1": "Öppet konto → Meddelanden.",
-        "searchTerms": "Notifikationer |varsler |notification preferences"
+        "searchTerms": "notifications|varsler|notification preferences|svensk sökning"
       },
       "vacationMode": {
         "title": "Semesterläge",
         "directAnswer": "Justera närvaro- och anmälningsinställningar under Konto → Föreställningar för att minska icke-väsentliga varningar under tiden bort.",
         "explanation": "Semesterläge undertrycker icke-kritiskt buller samtidigt som man håller kritiska varningar tillgängliga.",
         "step1": "Öppet konto → Föreställningar.",
-        "searchTerms": "Semester |ferie|away mode |time away"
+        "searchTerms": "vacation|ferie|away mode|time away|svensk sökning"
       },
       "apiAccess": {
         "title": "API access",
@@ -1954,34 +1954,34 @@
         "explanation": "Behandla API-nycklar som hemligheter. Rotera nycklar genom utvecklingsinställningar när det behövs.",
         "step1": "Öppen plattform → API Access.",
         "step2": "Skapa eller rotera nycklar efter din säkerhetspolicy.",
-        "searchTerms": "api key|api access|developer access|api credentials|api-nøkkel admin"
+        "searchTerms": "api key|api access|developer access|api credentials|api-nøkkel admin|svensk sökning"
       },
       "approvals": {
         "title": "Approvals",
         "directAnswer": "Känsliga åtgärder kräver ditt godkännande. Granska pågående föremål i ditt arbetsutrymme godkännandecenter när det meddelas.",
         "explanation": "Aipify förbereder handlingar - människor godkänner. Kritiska handlingar utförs aldrig utan uttryckligt godkännande.",
         "step1": "Kontrollera meddelanden för pågående godkännandeförfrågningar.",
-        "searchTerms": "godkännande |godkjenning | godkänn | väntande godkännande |"
+        "searchTerms": "approval|godkjenning|approve|pending approval|svensk sökning"
       },
       "auditGovernance": {
         "title": "Revision och styrning:",
         "directAnswer": "Organisationsaktiviteter och säkerhetshändelser är synliga under Organisationen → Aktivitetsöversikt och Konto → Säkerhet.",
         "explanation": "Aipify upprätthåller revisionsleder för tillit och efterlevnad. Plattformadministratörer ser endast aggregat.",
         "step1": "Öppen organisation → Aktivitetsöversikt.",
-        "searchTerms": "revision|styrning | aktivitetslogg | revisjon"
+        "searchTerms": "audit|governance|activity log|revisjon|svensk sökning"
       },
       "languageSettings": {
         "title": "Språkinställningar ❤️",
         "directAnswer": "Ändra ditt språk under Konto → Preferenser. Aipify stöder engelska, norska, svenska, danska, polska och ukrainska.",
         "explanation": "Språket gäller över APP-portalen, följeslagare och meddelanden.",
         "step1": "Öppna Konto → Föreställningar och välj ditt språk.",
-        "searchTerms": "språk |språk | lokal | förändring språk |"
+        "searchTerms": "language|språk|locale|change language|svensk sökning"
       },
       "whatIsApi": {
         "title": "Vad är en API?",
         "directAnswer": "Ett API är ett säkert sätt för två system att kommunicera med varandra. Aipify kan använda ett API för att hämta godkänd information från din webbplats, webbutik eller administrationssystem. Access är begränsat till vad din organisation har godkänt och lättåtkomst bör användas först så Aipify kan hämta information utan att ändra någonting.",
         "explanation": "API är anslutningsskiktet mellan system - inte detsamma som att hitta API-nycklar i admininställningar.",
-        "searchTerms": "hva er api|hva er et api| vad är api| vad är en api|defini api|api mening"
+        "searchTerms": "hva er api|hva er et api|what is api|what is an api|define api|api meaning|svensk sökning"
       },
       "findApiKey": {
         "title": "Hitta din API nyckel",
@@ -1989,7 +1989,7 @@
         "explanation": "Dela bara nycklar med godkända system och rotera dem när åtkomständringar.",
         "step1": "Öppen plattform → API Access.",
         "step2": "Hitta den aktiva nyckeln eller skapa en ny om den är tillåten.",
-        "searchTerms": "Hitta api key|hvor jeg api-nøkkel | var är api nyckel | api nyckel plats"
+        "searchTerms": "find api key|hvor finner jeg api-nøkkel|where is api key|api key location|svensk sökning"
       },
       "createApiKey": {
         "title": "Skapa en API nyckel",
@@ -1998,7 +1998,7 @@
         "step1": "Öppen plattform → API Access.",
         "step2": "Välj Skapa nyckel eller rotera nyckel.",
         "step3": "Kopiera nyckeln en gång och lagra den i din godkända hemliga chef.",
-        "searchTerms": "skapa api key|opprette api-nøkkel|generera api key|new api keyḲ"
+        "searchTerms": "create api key|opprette api-nøkkel|generate api key|new api key|svensk sökning"
       },
       "connectSystem": {
         "title": "Anslut ett system till Aipify",
@@ -2007,7 +2007,7 @@
         "step1": "Öppen plattform → Connect Integration",
         "step2": "Välj din plattform och fullständig auktorisation.",
         "step3": "Granska upptäckta kapacitet innan du aktiverar.",
-        "searchTerms": "Anslut system|koble system|integrera system|tilkoble system|anslut till aipify"
+        "searchTerms": "connect system|koble system|integrate system|tilkoble system|connect to aipify|svensk sökning"
       },
       "aipifyDataAccess": {
         "title": "Vad Aipify kan få åtkomst till",
@@ -2015,13 +2015,13 @@
         "explanation": "Kunddata stannar hos kunden. Aipify lagrar intelligensmönster - inte råa privata poster om inte uttryckligen godkänts.",
         "step1": "Granska anslutna integrationer under Plattform → Integrationer.",
         "step2": "Öppet konto → Säkerhet för åtkomst och revision synlighet.",
-        "searchTerms": "hva får aipify tilgang | vad gör aipify access | data access |tilgang aipify | vad kan aipify se"
+        "searchTerms": "hva får aipify tilgang|what does aipify access|data access|tilgang aipify|what can aipify see|svensk sökning"
       }
     },
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "Unonight"
+          "displayName": "Unonight (sv)"
         }
       },
       "directAnswers": {
@@ -2066,16 +2066,16 @@
         "supplier_vendor_directory": "Leverantörer och vendors"
       },
       "searchTerms": {
-        "organization_directory_core": "Katalog person organisation relation sök",
-        "crm_customer_directory": "Kundledarkontakt CRM Search",
-        "hr_employee_directory": "Anställd personal söker",
-        "community_member_directory": "Medlemskapet Sök",
-        "partner_directory": "Partner Säljare tillväxtpartner sök",
-        "commerce_customer_directory": "Shopify woocommerce kundsök",
-        "booking_customer_directory": "Utnämning bokning kund sök",
-        "supplier_directory": "Leverantörsförsäljare Sök",
+        "organization_directory_core": "directory person organization relationship search|svensk sökning",
+        "crm_customer_directory": "customer lead contact CRM search|svensk sökning",
+        "hr_employee_directory": "employee staff people search|svensk sökning",
+        "community_member_directory": "member membership search|svensk sökning",
+        "partner_directory": "partner seller growth partner search|svensk sökning",
+        "commerce_customer_directory": "shopify woocommerce customer search|svensk sökning",
+        "booking_customer_directory": "appointment booking customer search|svensk sökning",
+        "supplier_directory": "supplier vendor search|svensk sökning",
         "app_employee_directory": "Anställd Anställda",
-        "supplier_vendor_directory": "Leverantörsförsäljare procurement"
+        "supplier_vendor_directory": "supplier vendor procurement|svensk sökning"
       },
       "appEmployee": {
         "employee": "Anställd",
