@@ -23,12 +23,19 @@ select
   (to_regprocedure('public.list_academy_studio_participants(text)') is not null) as list_participants,
   (to_regprocedure('public.list_academy_studio_certificates(text)') is not null) as list_certificates,
   (to_regprocedure('public._academy_studio_learner_may_access(uuid)') is not null) as learner_access_helper,
+  (to_regprocedure('public._academy_studio_user_may_access(uuid,uuid)') is not null) as user_access_helper,
   (
     position('_ast284_require_studio_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
     and position('_academy_studio_require_course_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
     and position('v_issuer' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
+    and position('_academy_studio_user_may_access' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0
     and position('coalesce(p_issuer_kind' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
   ) as notify_derives_issuer_and_requires_publisher,
+  (
+    position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) > 0
+    and position('company_sellers' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) > 0
+    and position('_academy_studio_user_is_org_member' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) > 0
+  ) as audience_requires_program_or_role,
   (
     position('_academy_studio_learner_may_access' in pg_get_functiondef('public.list_academy_learner_studio_courses()'::regprocedure)) > 0
     and position('_academy_studio_learner_may_access' in pg_get_functiondef('public.enroll_academy_studio_course(uuid)'::regprocedure)) > 0

@@ -39,9 +39,10 @@ Staging auedugihkduoaikfusqe already received the earlier V6 pack after the
 prior Staging token, before this P0 correction. That Staging apply is not
 accepted as functional closure. Object-existence VERIFY was insufficient.
 Staging still has the rejected V6 authorization bodies until V7 is applied.
-Staging questions remain 80. Courses remain 6. Modules remain 4.
+Staging questions remain 80. Courses remain 6. Studio courses remain 5.
 
-PR recording the earlier Staging object VERIFY was closed without merge.
+The earlier V7 candidate hashes from cb5648b72 are superseded. Do not apply
+those files.
 
 ================================================================================
 2. WHY V6 FAILED
@@ -70,7 +71,9 @@ so a partial reorder could persist.
 ================================================================================
 FORWARD replaces the rejected bodies:
   publisher-only notify, issuer/scope derived from the stored course
+  notification recipients limited to tenants with a currently eligible learner
   audience/role/program helper used by catalog, enroll, progress, complete
+  seller audiences require seller-program eligibility, not mere membership
   suspended seller and inactive membership fail closed
   platform category writes require platform admin
   GLC language handling; format-only SQL check; durable GLC rows used when
@@ -79,6 +82,13 @@ FORWARD replaces the rejected bodies:
 
 Ordinary code now loads Studio languages from the Global Language Center
 consumer and rejects create/update languages outside that set.
+Publication notify no longer falls back to a client-trusted presence write
+when the Core RPC is missing.
+
+VERIFY checks authorization bodies, not only object existence.
+The Staging authz plan is executable: it discovers existing Staging
+identities, runs positive and negative caller tests, and returns PASS/FAIL
+without identity values.
 
 Independent Marketing listing, preview, download, copy, and fail-closed
 unavailable states remain LIVE from the prior ordinary merge. Production
@@ -89,13 +99,17 @@ marketing writers, storage, and public embed remain separately gated.
 ================================================================================
 V7 pack is candidate only. Not applied.
 
-FORWARD SHA256 f394fd50d1f0e90ca3ca7bcf422f91c154cfee2fde5465566d125051521c73e3
-VERIFY SHA256 81ad28303510287a16757bb5bd0520f037f5fa3027d44fc94f64188cb100d5af
-ROLLBACK SHA256 da4a2520ec37f94c3421627cface90ff3165637acefdda76136f66214bb3e6b8
-STAGING AUTHZ PLAN SHA256 dae58f575dd767b79f58735e77ecf5a891f15c713b638d6a11cf9adfdcab2d01
-YES PACK SHA256 047be3af7bffd34c5a2b8ff82b96ad632f664e691a539954b3ae89f2894ae341
-SQL artifacts commit cb5648b7228c8fc053101f9ef595e7289d1a7081
-YES pack commit 77dc176451824fea8877c5c3fe0acdef106b62d5
+FORWARD SHA256 47045bc4b784bee4f0813d1b0e7d424fa580befc34f3be0bda1d242765587d09
+VERIFY SHA256 c80df45b9a34a442e7640a740631cbc527a85b63cf6c0aee3839a5a497b25a89
+ROLLBACK SHA256 8c4eb6f162cdb40de87cfc39fd6915aa33ee498c46b525049e90e8712fc6586a
+STAGING AUTHZ PLAN SHA256 aaad652ab939ea359ec047f08fc713caeee484c6af22b9b509fb6c6fcfa67c09
+YES PACK SHA256 793d18d5b4f23ee9a845f2161b10fc8e3003b83b89974d78d45220e51333c378
+SQL artifacts commit 5580fded608f53519a961bd60819a6ee6cf01645
+
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/5580fded608f53519a961bd60819a6ee6cf01645/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
 
 Staging token:
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
@@ -103,9 +117,14 @@ Production token, only after Staging VERIFY and authz tests:
   YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
 
 Do not apply V6.
+Do not apply superseded V7 files from cb5648b72.
 Do not reapply combined/V3/V2 Academy SQL or marketing ledgers.
 Do not create Production test accounts.
 Do not restore cancelled applicants.
+
+Readonly preflight 20.12.2026 after this correction, before any V7 apply:
+  Staging notify present, V7 access helper absent, questions 80
+  Production notify absent, V7 access helper absent, questions 65
 
 ================================================================================
 5. NEXT ACTION

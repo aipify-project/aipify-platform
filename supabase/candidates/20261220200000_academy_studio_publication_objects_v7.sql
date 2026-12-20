@@ -55,7 +55,8 @@ alter table public.academy_studio_courses
   check (
     audience in (
       'growth_partners', 'customers', 'enterprise_administrators',
-      'internal_employees', 'support_teams', 'growth_partner_managers', 'both'
+      'internal_employees', 'support_teams', 'growth_partner_managers',
+      'aipify_sellers', 'company_sellers', 'both'
     )
   );
 
@@ -211,7 +212,26 @@ begin
 end;
 $$;
 
-create or replace function public._academy_studio_caller_seller_blocked()
+create or replace function public._academy_studio_status_blocked(p_status text)
+returns boolean
+language sql
+immutable
+as $$
+  select lower(btrim(coalesce(p_status, ''))) in ('suspended', 'rejected', 'terminated', 'declined');
+$$;
+
+create or replace function public._academy_studio_status_training(p_status text)
+returns boolean
+language sql
+immutable
+as $$
+  select lower(btrim(coalesce(p_status, ''))) in (
+    'approved', 'active', 'certified', 'in_academy',
+    'applied', 'pending', 'certification_required'
+  );
+$$;
+
+create or replace function public._academy_studio_user_seller_blocked(p_user uuid)
 returns boolean
 language plpgsql
 stable
@@ -219,27 +239,26 @@ security definer
 set search_path = public
 as $$
 declare
-  v_user uuid := auth.uid();
   v_status text;
 begin
-  if v_user is null then
+  if p_user is null then
     return true;
   end if;
   if to_regclass('public.csp_partner_profiles') is not null then
     select lower(coalesce(status, '')) into v_status
     from public.csp_partner_profiles
-    where auth_user_id = v_user
+    where auth_user_id = p_user
     limit 1;
-    if v_status in ('suspended', 'rejected', 'terminated', 'declined') then
+    if public._academy_studio_status_blocked(v_status) then
       return true;
     end if;
   end if;
   if to_regclass('public.growth_partner_app_profiles') is not null then
     select lower(coalesce(partner_status, '')) into v_status
     from public.growth_partner_app_profiles
-    where auth_user_id = v_user
+    where auth_user_id = p_user
     limit 1;
-    if v_status in ('suspended', 'rejected', 'terminated', 'declined') then
+    if public._academy_studio_status_blocked(v_status) then
       return true;
     end if;
   end if;
@@ -247,7 +266,17 @@ begin
 end;
 $$;
 
-create or replace function public._academy_studio_caller_org_role(p_organization_id uuid)
+create or replace function public._academy_studio_caller_seller_blocked()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_seller_blocked(auth.uid());
+$$;
+
+create or replace function public._academy_studio_user_org_role(p_user uuid, p_organization_id uuid)
 returns text
 language plpgsql
 stable
@@ -255,16 +284,15 @@ security definer
 set search_path = public
 as $$
 declare
-  v_user uuid := auth.uid();
   v_role text;
 begin
-  if v_user is null or p_organization_id is null then
+  if p_user is null or p_organization_id is null then
     return null;
   end if;
   select lower(ou.role) into v_role
   from public.users u
   join public.organization_users ou on ou.user_id = u.id
-  where u.auth_user_id = v_user
+  where u.auth_user_id = p_user
     and ou.organization_id = p_organization_id
     and ou.status = 'active'
   limit 1;
@@ -274,31 +302,39 @@ begin
   select lower(coalesce(u.role, '')) into v_role
   from public.users u
   join public.customers cu on cu.company_id = u.company_id
-  where u.auth_user_id = v_user
+  where u.auth_user_id = p_user
     and cu.id = p_organization_id
   limit 1;
   return nullif(v_role, '');
 end;
 $$;
 
-create or replace function public._academy_studio_caller_is_org_member(p_organization_id uuid)
+create or replace function public._academy_studio_caller_org_role(p_organization_id uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_org_role(auth.uid(), p_organization_id);
+$$;
+
+create or replace function public._academy_studio_user_is_org_member(p_user uuid, p_organization_id uuid)
 returns boolean
 language plpgsql
 stable
 security definer
 set search_path = public
 as $$
-declare
-  v_user uuid := auth.uid();
 begin
-  if v_user is null or p_organization_id is null then
+  if p_user is null or p_organization_id is null then
     return false;
   end if;
   if exists (
     select 1
     from public.users u
     join public.organization_users ou on ou.user_id = u.id
-    where u.auth_user_id = v_user
+    where u.auth_user_id = p_user
       and ou.status = 'active'
       and ou.organization_id = p_organization_id
   ) then
@@ -308,15 +344,102 @@ begin
     select 1
     from public.users u
     join public.customers cu on cu.company_id = u.company_id
-    where u.auth_user_id = v_user
+    where u.auth_user_id = p_user
       and cu.id = p_organization_id
   );
 end;
 $$;
 
-create or replace function public._academy_studio_audience_matches_caller(
+create or replace function public._academy_studio_caller_is_org_member(p_organization_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_is_org_member(auth.uid(), p_organization_id);
+$$;
+
+create or replace function public._academy_studio_user_aipify_seller(p_user uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_csp text;
+  v_public text;
+begin
+  if p_user is null or public._academy_studio_user_seller_blocked(p_user) then
+    return false;
+  end if;
+  if to_regclass('public.csp_partner_profiles') is not null then
+    select status into v_csp
+    from public.csp_partner_profiles
+    where auth_user_id = p_user
+    limit 1;
+  end if;
+  if to_regclass('public.growth_partner_app_profiles') is not null then
+    select partner_status into v_public
+    from public.growth_partner_app_profiles
+    where auth_user_id = p_user
+    limit 1;
+  end if;
+  return public._academy_studio_status_training(v_csp)
+      or public._academy_studio_status_training(v_public);
+end;
+$$;
+
+create or replace function public._academy_studio_user_company_seller(p_user uuid, p_organization_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if p_user is null or public._academy_studio_user_seller_blocked(p_user) then
+    return false;
+  end if;
+  if to_regclass('public.sales_partner_program_memberships') is null
+     or to_regclass('public.sales_partner_programs') is null then
+    return false;
+  end if;
+  return exists (
+    select 1
+    from public.sales_partner_program_memberships m
+    join public.sales_partner_programs p on p.id = m.program_id
+    where m.role = 'seller'
+      and m.status = 'active'
+      and p.kind = 'tenant_commercial'
+      and coalesce(p.active, true) is true
+      and (
+        p_organization_id is null
+        or p.owner_tenant_id = p_organization_id
+        or exists (
+          select 1 from public.customers cu
+          where cu.id = p_organization_id
+            and cu.company_id = p.owner_tenant_id
+        )
+      )
+      and (
+        m.seller_user_id = p_user
+        or exists (
+          select 1
+          from public.users su
+          where su.id = m.seller_user_id
+            and su.auth_user_id = p_user
+        )
+      )
+  );
+end;
+$$;
+
+create or replace function public._academy_studio_audience_matches_user(
   p_audience text,
-  p_organization_id uuid
+  p_organization_id uuid,
+  p_user uuid
 )
 returns boolean
 language plpgsql
@@ -325,34 +448,22 @@ security definer
 set search_path = public
 as $$
 declare
-  v_role text := coalesce(public._academy_studio_caller_org_role(p_organization_id), '');
+  v_role text := coalesce(public._academy_studio_user_org_role(p_user, p_organization_id), '');
   v_audience text := coalesce(p_audience, '');
-  v_seller boolean := false;
 begin
-  if v_audience in ('growth_partners', 'growth_partner_managers', 'aipify_sellers', 'company_sellers') then
-    if public._academy_studio_caller_seller_blocked() then
-      return false;
-    end if;
-    if to_regclass('public.csp_partner_profiles') is not null then
-      v_seller := exists (
-        select 1 from public.csp_partner_profiles
-        where auth_user_id = auth.uid()
-      );
-    end if;
-    if not v_seller and to_regclass('public.growth_partner_app_profiles') is not null then
-      v_seller := exists (
-        select 1 from public.growth_partner_app_profiles
-        where auth_user_id = auth.uid()
-      );
-    end if;
-    if v_audience = 'growth_partner_managers' then
-      return v_role in ('owner', 'admin', 'organization_owner', 'organization_admin')
-        or v_seller;
-    end if;
-    return v_seller
-      or public._academy_studio_caller_is_org_member(p_organization_id);
+  if p_user is null then
+    return false;
   end if;
-
+  if v_audience in ('growth_partners', 'aipify_sellers') then
+    return public._academy_studio_user_aipify_seller(p_user);
+  end if;
+  if v_audience = 'company_sellers' then
+    return public._academy_studio_user_company_seller(p_user, p_organization_id);
+  end if;
+  if v_audience = 'growth_partner_managers' then
+    return public._academy_studio_user_aipify_seller(p_user)
+      and v_role in ('owner', 'admin', 'organization_owner', 'organization_admin');
+  end if;
   if v_audience = 'enterprise_administrators' then
     return v_role in ('owner', 'admin', 'organization_owner', 'organization_admin');
   end if;
@@ -363,17 +474,67 @@ begin
     return v_role in (
       'owner', 'admin', 'support', 'staff', 'read_only',
       'organization_owner', 'organization_admin', 'employee'
-    ) or public._academy_studio_caller_is_org_member(p_organization_id);
+    ) or public._academy_studio_user_is_org_member(p_user, p_organization_id);
   end if;
-  if v_audience in ('customers', 'both') then
-    return public._academy_studio_caller_is_org_member(p_organization_id)
+  if v_audience = 'customers' then
+    return public._academy_studio_user_is_org_member(p_user, p_organization_id)
       or v_role <> '';
+  end if;
+  if v_audience = 'both' then
+    return public._academy_studio_user_is_org_member(p_user, p_organization_id)
+      or public._academy_studio_user_aipify_seller(p_user)
+      or public._academy_studio_user_company_seller(p_user, p_organization_id);
   end if;
   return false;
 end;
 $$;
 
-create or replace function public._academy_studio_learner_may_access(p_course_id uuid)
+create or replace function public._academy_studio_audience_matches_caller(
+  p_audience text,
+  p_organization_id uuid
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_audience_matches_user(p_audience, p_organization_id, auth.uid());
+$$;
+
+create or replace function public._academy_studio_user_org_id(p_user uuid)
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+begin
+  if p_user is null then
+    return null;
+  end if;
+  select ou.organization_id into v_org
+  from public.users u
+  join public.organization_users ou on ou.user_id = u.id
+  where u.auth_user_id = p_user
+    and ou.status = 'active'
+  order by ou.organization_id
+  limit 1;
+  if v_org is not null then
+    return v_org;
+  end if;
+  select cu.id into v_org
+  from public.users u
+  join public.customers cu on cu.company_id = u.company_id
+  where u.auth_user_id = p_user
+  limit 1;
+  return v_org;
+end;
+$$;
+
+create or replace function public._academy_studio_user_may_access(p_course_id uuid, p_user uuid)
 returns boolean
 language plpgsql
 stable
@@ -381,12 +542,11 @@ security definer
 set search_path = public
 as $$
 declare
-  v_user uuid := auth.uid();
   v_course public.academy_studio_courses;
   v_org uuid;
   v_issuer text;
 begin
-  if v_user is null then
+  if p_user is null then
     return false;
   end if;
   select * into v_course from public.academy_studio_courses where id = p_course_id;
@@ -398,49 +558,95 @@ begin
   end if;
 
   v_issuer := coalesce(v_course.csp_issuer_kind, 'platform');
-  v_org := public._academy_v2_caller_organization_id();
+  v_org := public._academy_studio_user_org_id(p_user);
 
   if v_issuer = 'company' then
-    if not public._academy_studio_caller_is_org_member(v_course.csp_issuer_organization_id) then
+    if v_course.audience in ('growth_partners', 'aipify_sellers', 'company_sellers', 'growth_partner_managers') then
+      if v_course.audience = 'company_sellers' then
+        return public._academy_studio_user_company_seller(p_user, v_course.csp_issuer_organization_id);
+      end if;
+      if not public._academy_studio_user_is_org_member(p_user, v_course.csp_issuer_organization_id)
+         and not public._academy_studio_user_company_seller(p_user, v_course.csp_issuer_organization_id) then
+        return false;
+      end if;
+      return public._academy_studio_audience_matches_user(
+        case
+          when v_course.audience = 'growth_partners' then 'company_sellers'
+          else v_course.audience
+        end,
+        v_course.csp_issuer_organization_id,
+        p_user
+      );
+    end if;
+    if not public._academy_studio_user_is_org_member(p_user, v_course.csp_issuer_organization_id) then
       return false;
     end if;
-    if exists (
-      select 1
-      from public.users u
-      join public.organization_users ou on ou.user_id = u.id
-      where u.auth_user_id = v_user
-        and ou.organization_id = v_course.csp_issuer_organization_id
-        and ou.status is distinct from 'active'
-    ) and not public._academy_studio_caller_is_org_member(v_course.csp_issuer_organization_id) then
-      return false;
-    end if;
-    return public._academy_studio_audience_matches_caller(
+    return public._academy_studio_audience_matches_user(
       v_course.audience,
-      v_course.csp_issuer_organization_id
+      v_course.csp_issuer_organization_id,
+      p_user
     );
   end if;
 
-  if v_course.audience in ('growth_partners', 'growth_partner_managers') then
-    if public._academy_studio_caller_seller_blocked() then
-      return false;
-    end if;
-    return public._academy_studio_audience_matches_caller(v_course.audience, v_org);
+  if v_course.audience in ('growth_partners', 'growth_partner_managers', 'aipify_sellers', 'company_sellers') then
+    return public._academy_studio_audience_matches_user(v_course.audience, v_org, p_user);
   end if;
 
   if v_org is null then
     return false;
   end if;
-  if exists (
-    select 1
-    from public.users u
-    join public.organization_users ou on ou.user_id = u.id
-    where u.auth_user_id = v_user
-      and ou.organization_id = v_org
-      and ou.status is distinct from 'active'
-  ) and not public._academy_studio_caller_is_org_member(v_org) then
+  return public._academy_studio_audience_matches_user(v_course.audience, v_org, p_user);
+end;
+$$;
+
+create or replace function public._academy_studio_learner_may_access(p_course_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_may_access(p_course_id, auth.uid());
+$$;
+
+create or replace function public._academy_studio_user_belongs_to_tenant(p_user uuid, p_tenant_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if p_user is null or p_tenant_id is null then
     return false;
   end if;
-  return public._academy_studio_audience_matches_caller(v_course.audience, v_org);
+  if public._academy_studio_user_is_org_member(p_user, p_tenant_id) then
+    return true;
+  end if;
+  if to_regclass('public.sales_partner_program_memberships') is null
+     or to_regclass('public.sales_partner_programs') is null then
+    return false;
+  end if;
+  return exists (
+    select 1
+    from public.customers cu
+    join public.sales_partner_programs p
+      on p.owner_tenant_id = cu.id
+      or p.owner_tenant_id = cu.company_id
+    join public.sales_partner_program_memberships m on m.program_id = p.id
+    where cu.id = p_tenant_id
+      and m.role = 'seller'
+      and m.status = 'active'
+      and (
+        m.seller_user_id = p_user
+        or exists (
+          select 1
+          from public.users su
+          where su.id = m.seller_user_id
+            and su.auth_user_id = p_user
+        )
+      )
+  );
 end;
 $$;
 
@@ -882,8 +1088,9 @@ begin
 
   v_issuer := coalesce(v_course.csp_issuer_kind, 'platform');
   v_href := case
-    when v_course.audience in ('growth_partners', 'growth_partner_managers')
-      or v_course.certification_required then '/app/sales-partner/academy'
+    when v_course.audience in (
+      'growth_partners', 'growth_partner_managers', 'aipify_sellers', 'company_sellers'
+    ) or v_course.certification_required then '/app/sales-partner/academy'
     else '/app/academy/courses/' || v_course.id::text
   end;
   v_key := 'academy_course_published:' || v_issuer || ':' || v_course.id::text;
@@ -920,27 +1127,12 @@ begin
   from public.customers cu
   left join public.companies co on co.id = cu.company_id
   where coalesce(co.is_platform, false) = false
-    and (
-      (
-        v_issuer = 'platform'
-        and v_course.audience in (
-          'customers', 'enterprise_administrators', 'internal_employees', 'support_teams', 'both'
-        )
-      )
-      or (
-        v_issuer = 'company'
-        and (
-          cu.id = v_course.csp_issuer_organization_id
-          or cu.company_id = (
-            select c2.company_id from public.customers c2 where c2.id = v_course.csp_issuer_organization_id
-          )
-          or exists (
-            select 1 from public.organizations o
-            where o.id = v_course.csp_issuer_organization_id
-              and o.id = cu.id
-          )
-        )
-      )
+    and exists (
+      select 1
+      from public.users u
+      where u.auth_user_id is not null
+        and public._academy_studio_user_belongs_to_tenant(u.auth_user_id, cu.id)
+        and public._academy_studio_user_may_access(v_course.id, u.auth_user_id)
     )
     and not exists (
       select 1
@@ -1522,11 +1714,22 @@ revoke all on function public._academy_studio_language_format_ok(text) from publ
 revoke all on function public._academy_studio_language_allowed(text) from public, anon, authenticated;
 revoke all on function public._academy_studio_courses_language_guard() from public, anon, authenticated;
 revoke all on function public._academy_studio_require_surface_write(text) from public, anon, authenticated;
+revoke all on function public._academy_studio_status_blocked(text) from public, anon, authenticated;
+revoke all on function public._academy_studio_status_training(text) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_seller_blocked(uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_caller_seller_blocked() from public, anon, authenticated;
+revoke all on function public._academy_studio_user_org_role(uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_caller_org_role(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_is_org_member(uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_caller_is_org_member(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_aipify_seller(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_company_seller(uuid, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_audience_matches_user(text, uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_audience_matches_caller(text, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_org_id(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_may_access(uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_learner_may_access(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_belongs_to_tenant(uuid, uuid) from public, anon, authenticated;
 revoke all on function public.list_academy_studio_categories(text) from public, anon;
 revoke all on function public.upsert_academy_studio_category(text, text, text) from public, anon;
 revoke all on function public.update_academy_studio_category(text, uuid, text, text, integer) from public, anon;
@@ -1579,14 +1782,20 @@ begin
      or to_regprocedure('public.record_academy_studio_lesson_progress(uuid,uuid)') is null
      or to_regprocedure('public.list_academy_studio_participants(text)') is null
      or to_regprocedure('public.list_academy_studio_certificates(text)') is null
-     or to_regprocedure('public._academy_studio_learner_may_access(uuid)') is null then
+     or to_regprocedure('public._academy_studio_learner_may_access(uuid)') is null
+     or to_regprocedure('public._academy_studio_user_may_access(uuid,uuid)') is null then
     raise exception 'academy_v7_publication_objects_missing' using errcode = 'P0001';
   end if;
   if position('_ast284_require_studio_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
      or position('_academy_studio_require_course_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
      or position('v_issuer' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
+     or position('_academy_studio_user_may_access' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
      or position('coalesce(p_issuer_kind' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0 then
     raise exception 'academy_v7_notify_authorization_incomplete' using errcode = 'P0001';
+  end if;
+  if position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) = 0
+     or position('company_sellers' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) = 0 then
+    raise exception 'academy_v7_audience_program_incomplete' using errcode = 'P0001';
   end if;
   if position('_academy_studio_learner_may_access' in pg_get_functiondef('public.enroll_academy_studio_course(uuid)'::regprocedure)) = 0
      or position('_academy_studio_learner_may_access' in pg_get_functiondef('public.complete_academy_studio_course(uuid)'::regprocedure)) = 0
