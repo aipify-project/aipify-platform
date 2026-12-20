@@ -620,6 +620,8 @@ A Production-compatible combined pack is prepared and not applied:
   https://github.com/aipify-project/aipify-platform/blob/6d99a1c984b7b27bf4fee412ddb7e82a02f916fd/supabase/candidates/20261220020000_academy_production_combined_parity_dual_gate_v1_rollback.sql
   YES token required: YES_PRODUCTION_ACADEMY_COMBINED_PARITY_DUAL_GATE_V1
   YES pack: docs/platform/AIPIFY_AGENT_7_ACADEMY_PRODUCTION_COMBINED_PARITY_DUAL_GATE_V1_YES_PACK.text
+  YES pack link: https://github.com/aipify-project/aipify-platform/blob/336cd119b32810b9df8b3cff2a2805fa119324f5/docs/platform/AIPIFY_AGENT_7_ACADEMY_PRODUCTION_COMBINED_PARITY_DUAL_GATE_V1_YES_PACK.text
+  RESULT link: https://github.com/aipify-project/aipify-platform/blob/336cd119b32810b9df8b3cff2a2805fa119324f5/docs/platform/AIPIFY_AGENT_7_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3_RESULT.text
 
 Do not apply original V3 SQL to Production.
 Do not apply standalone V2 SQL to Production.
