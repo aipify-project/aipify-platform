@@ -22,12 +22,22 @@ export const AIPIFY_OWN_SELLER_COMMISSION_RULES_EN =
 export function isSellerOperationsQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
-  return (
-    (/\b(commission|provision|settlement|oppgjør|payout|sales\s*links?|salgslenk\w*|referral|henvisning|product\s*links?|katalog|catalog|marketing|salgsmateriell|academy|opplæring|training|pending|earned|settled)\b/.test(
+  const sellerCue =
+    /\b(selger\w*|seller|sertifisert|certified|salg\w*|sales)\b/.test(q) ||
+    /provisjon\w*/.test(q) ||
+    /\bcommission\b/.test(q);
+  const sellerOps =
+    /\b(commission|provision|settlement|oppgjør|payout|sales\s*links?|salgslenk\w*|referral|henvisning|product\s*links?)\b/.test(
       q,
     ) ||
-      /provisjon\w*/.test(q) ||
-      /\butbetal\w*/.test(q)) ||
+    /provisjon\w*/.test(q) ||
+    /\butbetal\w*/.test(q) ||
+    (/\b(pending|earned|settled)\b/.test(q) && sellerCue);
+  const sellerSupport =
+    /\b(katalog|catalog|marketing|salgsmateriell|academy|opplæring|training)\b/.test(q) && sellerCue;
+  return (
+    sellerOps ||
+    sellerSupport ||
     /\b(how|hvordan|where|hvor).+\b(earn|tjene\w*|commission|provisjon\w*|links?|lenke[r]?)\b/.test(q)
   );
 }

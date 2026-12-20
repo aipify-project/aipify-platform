@@ -55,6 +55,8 @@ assert.equal(isSellerCommissionCalcQuery("Hva er provisjonen for 5 årlige Web P
 assert.equal(isSellerPayoutTimingQuery("Når utbetales selgerprovisjon?"), true);
 assert.equal(isSellerPayoutTimingQuery("Når får jeg utbetalt provisjonen?"), true);
 assert.match(buildSellerPayoutTimingDraft("no"), /andre reelle betalte periode/);
+assert.match(buildSellerPayoutTimingDraft("no"), /ventende, opptjent eller oppgjort/);
+assert.doesNotMatch(buildSellerPayoutTimingDraft("no"), /pending\/earned\/settled|ledger-status/);
 assert.match(buildSellerPayoutTimingDraft("en"), /second real paid period/);
 assert.equal(
   preferSellerAuthorizedDraft("Jeg sjekker selgerportalen for utbetaling.", {
@@ -110,5 +112,7 @@ const askSource = readFileSync(join(process.cwd(), "lib/platform-kompis/ask.ts")
 assert.match(askSource, /input\.scope\.workspace === "app"[\s\S]{0,180}isWebVsBedriftQuery/);
 assert.match(askSource, /input\.scope\.workspace === "app"[\s\S]{0,180}isEcommerceHelpQuery/);
 assert.match(askSource, /liveEvidencePack\?\.naturalDraft/);
+assert.match(askSource, /liveEvidencePack\?\.sourceId !== "seller-partner-overview"/);
+assert.match(askSource, /uniqueSourcesById/);
 
 console.log("authorized-live-evidence.test.ts: ok");
