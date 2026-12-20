@@ -12,7 +12,7 @@ import {
 
 const growth = buildGrowthPartnersProgram({ authorized: true, displayName: "Growth Partners" });
 assert.ok(growth);
-assert.equal(growth.moduleHref, "/partners");
+assert.equal(growth.moduleHref, "/app/sales-partner");
 
 const commercial = buildSalesPartnerCommercialProgram({
   organizationId: "org-1",

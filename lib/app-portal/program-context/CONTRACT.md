@@ -35,7 +35,8 @@ Sales Partner primary sidebar (Agent 4 destinations):
 
 Secondary (deep-link only): products, customers, links, academy.
 
-Growth Partners: single entry `/partners` when CSP authorized.
+Growth Partners: canonical entry `/app/sales-partner` when CSP authorized.
+Legacy `/partners` remains a bookmark and maps to the same APP host.
 
 ## Non-goals
 
