@@ -11,6 +11,17 @@ PostgreSQL raised out of shared memory. Both attempts rolled back. No unused cus
 Resume recheck 20.12.2026 confirmed the same live state. Unchanged V3 cannot complete. A changed candidate is required.
 
 The earlier V4 draft that dropped thousands of foreign keys is withdrawn. This pack replaces it.
+
+Commit with candidates and RESULT: c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_prepare.sql
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_expand_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_build_jobs.sql
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_delete_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_finalize.sql
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_drop_state.sql
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/c34afa8cae4ea3d0006ee24bd6d8a0993267d1ed/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
 V4 now expands only unused fixture row IDs, deletes those child rows leaf-first in replica-role batches, then deletes unused parents and the leftover identity. Shared catalog parents are not collected.
 
 Apply order:
