@@ -1,0 +1,36 @@
+AIPIFY_AGENT_3_P0_SELLER_REGISTRATION_POST_CLEANUP_EXISTING_ACCOUNT_ERROR_V1_RESULT
+Date: 20.12.2026
+OVERALL_COMPLETE=false
+CODE_LIVE=true
+OWNER_RETRY_READY=true
+OWNER_EXISTING_ACCOUNT_CAUSE_VERIFIED=true
+LEFTOVER_STILL_ABSENT=true
+EXCLUDED_IDENTITY_PRESERVED=true
+SIGNUP_AUTH_ERROR_MAPPING_PASS=true
+VERIFIED_EXISTING_ACCOUNT_RESUME_PASS=false
+CLEAN_NEW_SELLER_SIGNUP_PASS=false
+NO_DUPLICATE_APPLICATION_PASS=false
+
+Cause
+The owner existing-account message was not caused by a live leftover identity.
+Read-only Production recheck after Agent 2 V5: leftover auth/customer/user absent; excluded new identity, company, and user preserved; owner-attempted seller email has 0 auth users, 0 identities, 0 growth-partner profiles, and 0 customer email matches. Auth users remain 18. Customers remain 10. Staging matches remain 0. Marketing LIVE talks to Production Core qbcqoixhrvhnuwphefvw.
+
+Runtime evidence
+At 2026-12-20T10:00:07Z the public marketing site issued POST /auth/v1/token?grant_type=password from https://aipify.ai/. The gateway returned HTTP 520 while Production Core was restarting after interruption. There was no later successful signup for that attempt, and no current auth identity for the owner-attempted email.
+The LIVE form previously treated every HTTP 400 sign-in error, and every other unknown sign-in failure, as errorExistingAccount. HTTP 520 is not 400, so the owner message came from that unknown-failure branch, not from a proven existing account.
+
+Repair
+PR #1270 merged as 02c02c3e0ffc6d1eb1c074330550aefa404679e6.
+Public seller apply now continues to signup only on invalid credentials, asks for email confirmation on unconfirmed email, and shows the existing-account message only when signup reports an already-registered identity. Restart, 5xx/520, timeout, rate-limit, and other unknown Auth failures now show the generic retry message. One retry is attempted for those transport failures.
+No cleanup, delete, ban, password reset, account create, or Production mail was performed.
+
+LIVE
+APP Production dpl_68o7uEGyfXQNxM1AiDgax7rK35Rk Ready, alias https://app.aipify.ai
+Marketing Production dpl_6WgVHs8bkTXGmBgiyta7fuPE1ARb Ready, alias https://aipify.ai
+LIVE growth-partners HTML serves the marketing Production deploy. The seller chunk now classifies invalid login/credentials separately from transport failures and no longer treats blanket HTTP 400 as an existing account.
+Public form loads on https://aipify.ai/growth-partners?lang=en. Isolated mapping tests passed. Live owner registration was not executed.
+
+Owner next action
+Register once on the correct own seller email at https://aipify.ai/growth-partners. If Auth is briefly unavailable, retry after the generic message. Confirm email only if the confirmation message appears. Sign in only if a legitimate own account already exists.
+
+FAQ/Articles remains a separate Agent 3 assignment and is not closed by this seller P0.
