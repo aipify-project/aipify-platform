@@ -535,8 +535,8 @@ export function buildEcommerceHelpEvidence(locale: string): LiveEvidencePack {
 
 export function buildSellerPayoutTimingDraft(locale: string): string {
   return isNoFamily(locale)
-    ? "Godkjente Aipify-regler: månedlige planer opptjenes etter andre reelle betalte periode; årlig/engangs etter første bekreftede betaling; fornyelser gir ikke ny provisjon. Utbetaling er manuell via oppgjør — jeg lover ikke dato uten ledger-status. Åpne Provisjon/Oppgjør for pending/earned/settled."
-    : "Approved Aipify rules: monthly plans earn after the second real paid period; annual/one-time after the first confirmed payment; renewals do not create new commission. Payout is manual via settlement — I will not promise a date without ledger status. Open Commission/Settlement for pending/earned/settled.";
+    ? "Godkjente Aipify-regler: månedlige planer opptjenes etter andre reelle betalte periode; årlig/engangs etter første bekreftede betaling; fornyelser gir ikke ny provisjon. Utbetaling er manuell via oppgjør — jeg lover ikke dato uten oppgjørsstatus. Åpne Provisjon eller Oppgjør for status ventende, opptjent eller oppgjort."
+    : "Approved Aipify rules: monthly plans earn after the second real paid period; annual/one-time after the first confirmed payment; renewals do not create new commission. Payout is manual via settlement — I will not promise a date without settlement status. Open Commission or Settlement for pending, earned, or settled status.";
 }
 
 /** Prefer the authorized seller draft when the model invents, withholds, or omits sealed rules. */

@@ -30,6 +30,11 @@ import {
   sellerApplicantFirstName,
   withTimeout,
 } from "@/lib/growth-partner-signup/submit-auth";
+import {
+  decideSellerSignIn,
+  decideSellerSignUp,
+  shouldRetrySellerAuthFailure,
+} from "@/lib/growth-partner-signup/seller-auth-errors";
 import type { GrowthPartnerFormLabels } from "./types";
 import type { HumanVerificationLabels } from "@/lib/system-notice/types";
 import { SellerOnboardingPopup } from "./SellerOnboardingPopup";
@@ -511,7 +516,7 @@ export default function GrowthPartnerApplicationForm({
         flagSignInRequired(form);
         throw new Error(labels.errorSignInRequired);
       } else {
-        const { data: signInData, error: signInError } = await withTimeout(
+        let signInResult = await withTimeout(
           supabase.auth.signInWithPassword({
             email,
             password,
@@ -519,18 +524,25 @@ export default function GrowthPartnerApplicationForm({
           GP_SELLER_AUTH_STEP_TIMEOUT_MS,
           "signin_timeout",
         );
+        if (signInResult.error && shouldRetrySellerAuthFailure(signInResult.error)) {
+          await new Promise((resolve) => setTimeout(resolve, 800));
+          signInResult = await withTimeout(
+            supabase.auth.signInWithPassword({
+              email,
+              password,
+            }),
+            GP_SELLER_AUTH_STEP_TIMEOUT_MS,
+            "signin_timeout",
+          );
+        }
+        const { data: signInData, error: signInError } = signInResult;
         if (signInError) {
-          const msg = (signInError.message || "").toLowerCase();
-          const looksMissing =
-            msg.includes("invalid login") ||
-            msg.includes("invalid credentials") ||
-            msg.includes("email not confirmed") ||
-            signInError.status === 400;
-          if (msg.includes("email not confirmed")) {
+          const signInDecision = decideSellerSignIn(signInError);
+          if (signInDecision.action === "confirm_email") {
             throw new Error(labels.errorEmailConfirmRequired);
           }
-          if (looksMissing) {
-            const { data: signUpData, error: signUpError } = await withTimeout(
+          if (signInDecision.action === "signup") {
+            let signUpResult = await withTimeout(
               supabase.auth.signUp({
                 email,
                 password,
@@ -544,15 +556,36 @@ export default function GrowthPartnerApplicationForm({
               GP_SELLER_AUTH_STEP_TIMEOUT_MS,
               "signup_timeout",
             );
-            if (signUpError) {
-              const up = (signUpError.message || "").toLowerCase();
-              if (up.includes("already") || up.includes("registered") || up.includes("exists")) {
-                flagSignInRequired(form);
-                throw new Error(labels.errorExistingAccount);
-              }
-              throw signUpError;
+            if (signUpResult.error && shouldRetrySellerAuthFailure(signUpResult.error)) {
+              await new Promise((resolve) => setTimeout(resolve, 800));
+              signUpResult = await withTimeout(
+                supabase.auth.signUp({
+                  email,
+                  password,
+                  options: {
+                    emailRedirectTo: buildClientAuthCallbackRedirectUrl(
+                      buildSellerApplyReturnPath(locale),
+                    ),
+                    data: { full_name: payload.full_name, product_intent: "growth_partner" },
+                  },
+                }),
+                GP_SELLER_AUTH_STEP_TIMEOUT_MS,
+                "signup_timeout",
+              );
             }
-            if (!signUpData.session) {
+            const { data: signUpData, error: signUpError } = signUpResult;
+            const signUpDecision = decideSellerSignUp({
+              error: signUpError,
+              hasSession: Boolean(signUpData?.session),
+            });
+            if (signUpDecision.action === "existing_account") {
+              flagSignInRequired(form);
+              throw new Error(labels.errorExistingAccount);
+            }
+            if (signUpDecision.action === "retryable_failure") {
+              throw new Error(labels.errorGeneric);
+            }
+            if (signUpDecision.action === "confirm_email") {
               // Email confirmation required — keep the application draft for return.
               await persistDraftForAuth(form, 3);
               setOnboardingOpen(false);
@@ -562,8 +595,8 @@ export default function GrowthPartnerApplicationForm({
               return;
             }
           } else {
-            flagSignInRequired(form);
-            throw new Error(labels.errorExistingAccount);
+            // Transport, restart, rate-limit, and unknown Auth failures are not proof of an existing account.
+            throw new Error(labels.errorGeneric);
           }
         } else if (!signInData.session) {
           flagSignInRequired(form);

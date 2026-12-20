@@ -189,6 +189,15 @@ function resolveAskActions(input: {
   return resolved.actions;
 }
 
+function uniqueSourcesById(sources: PlatformKompisAskSource[]): PlatformKompisAskSource[] {
+  const seen = new Set<string>();
+  return sources.filter((source) => {
+    if (seen.has(source.id)) return false;
+    seen.add(source.id);
+    return true;
+  });
+}
+
 function withoutDuplicateSourceHrefs(
   sources: PlatformKompisAskSource[],
   actions: KompisResolvedNavigationAction[],
@@ -699,7 +708,9 @@ export async function askPlatformKompis(
         t: input.t,
         locale: answerLocale,
       });
-      preferredActionKeys = catalogEvidence.actionKeys;
+      if (liveEvidencePack?.sourceId !== "seller-partner-overview") {
+        preferredActionKeys = catalogEvidence.actionKeys;
+      }
     } catch {
       catalogEvidence = null;
     }
@@ -1054,9 +1065,11 @@ export async function askPlatformKompis(
       t: input.t,
       answer: answer || unknown,
       unknown,
-      sources: meaningfulSources(
-        withoutDuplicateSourceHrefs([...liveSource, ...faqSources, ...coreSources], actions),
-        sourceFallback,
+      sources: uniqueSourcesById(
+        meaningfulSources(
+          withoutDuplicateSourceHrefs([...liveSource, ...faqSources, ...coreSources], actions),
+          sourceFallback,
+        ),
       ),
       productCards: mergedProductCards,
       videoRecommendations,

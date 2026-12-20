@@ -3,16 +3,18 @@ AIPIFY_AGENT_1_KOMPIS_CORE_BEDRIFT_INTERACTIVE_WORKSPACE_BOOKING_READINESS_V3
 RESULT — implementation in progress; OVERALL_COMPLETE=false
 
 Repo: aipify-project/aipify-platform
-Branch: agent1/kompis-app-seller-payout-fallback
-Worktree: isolated from origin/main after #1268
+Branch: agent1/kompis-app-seller-source-actions
+Worktree: isolated from origin/main after #1269 / #1270
 #1262 merge SHA: b4a612b3b233d3a7b44617612e0f6271c21e8b43
 #1263 merge SHA: 252665c85c73bcdbdeff40e47400bc2eacc1070d
 #1265 merge SHA: 8be62648b91efbe69646e22b07ad10ecaecddc4f
 #1268 merge SHA: 31749dc2ff5f6ec503aa552abb97dbc7c08b5588
+#1269 merge SHA: 09fca58ae78012ac9bcb5d111e963b973fb78a93
 PR: https://github.com/aipify-project/aipify-platform/pull/1262 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1263 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1265 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1268 (merged)
+PR: https://github.com/aipify-project/aipify-platform/pull/1269 (merged)
 Follow-up: calendar timezone/month-week-day navigation, gallery prev/next,
 Bedrift help-today questions, document file name/preview link.
 Follow-up: personal APP Kompis ask without a company workspace.
@@ -20,6 +22,8 @@ Follow-up: APP Kompis receives the same sealed catalog evidence already
 used on public asks for Web vs Bedrift, ecommerce help, and Web Standard/Pro.
 Follow-up: payout timing returns approved Aipify earning rules even when
 the personal account has no seller catalog; eligible/commission stay honest.
+Follow-up: Academy questions stay on knowledge retrieval; payout answers
+keep seller apply actions and a single source label.
 Seller V5 owner E2E: preserved, not reopened
 Booking module: NOT started
 Frozen Website Kompis Public Chain: untouched
@@ -73,6 +77,11 @@ Missing runtime links found and repaired in ordinary code:
      Eligible/commission asks stay honest and do not invent a personal
      sellable list or amounts. After reasoning, Kompis prefers the authorized
      seller draft when the model omits those rules or claims missing access.
+  8. Academy / training questions matched the seller-operations detector, so
+     knowledge asks attached seller-catalog sources. Catalog retrieval also
+     overwrote payout action keys, and the same seller source was listed twice.
+     Academy asks now require a seller cue. Seller overview keeps its own
+     actions. Duplicate source ids are collapsed.
 
 Original knowledge coverage:
   Core retrieval still uses companion-platform-knowledge search + authorized
@@ -92,9 +101,16 @@ Original knowledge coverage:
     - Commission: honest “ikke tilgang til din autoriserte selgerkatalog”;
       no invented amounts.
     - Payout: vague seller-portal pointer; approved timing rules missing.
-    This follow-up repairs eligible/commission/payout on the unavailable
-    seller catalog path. Production retest of those three asks is pending
-    until this ordinary merge is LIVE. Unauthenticated APP ask remains 401.
+    After #1269 LIVE:
+    - Eligible products: honest no authorized seller catalog; no invented list.
+    - Commission: cannot calculate without authorized catalog; no invented amounts.
+    - Payout: approved earning rules LIVE in API and Kompis dock.
+    - Standard vs Pro still 600 / 6000.
+    - Unauthenticated APP ask remains 401.
+    Remaining personal APP presentation: payout copy still used raw
+    pending/earned/settled; Academy knowledge ask still attached seller
+    catalog; payout actions included subscription/store; source label doubled.
+    This follow-up repairs those remaining ordinary defects.
   No leftover identity was used.
 
 ════════════════════════════════════════════════════════════════════════
@@ -157,9 +173,9 @@ BOOKING_MODULE_STARTED=false
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
-CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (personal APP ask LIVE; seller payout/eligibility follow-up pending LIVE retest)
-ORIGINAL_KNOWLEDGE_RUNTIME_PASS ....... NOT_RUN
-AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (#1268 APP catalog LIVE; seller eligible/payout follow-up pending)
+CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (#1269 seller payout/eligibility LIVE; Academy/source follow-up pending)
+ORIGINAL_KNOWLEDGE_RUNTIME_PASS ....... PARTIAL (Academy/Aipify overview answered on personal APP; file inventory not claimed)
+AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (#1268 APP catalog LIVE; #1269 seller eligible/payout LIVE)
 KOMPIS_PERSONALITY_LANGUAGE_PASS ...... PARTIAL (Norwegian personal APP answers observed)
 STRUCTURED_RESPONSE_PASS .............. PARTIAL (calendar + gallery empty states LIVE on personal APP)
 RESPONSIVE_EXPANDED_FULLSCREEN_PASS ... PARTIAL (450 / 1280 / fullscreen / 375 observed)
@@ -176,8 +192,8 @@ EXAM_ACCESS_LOCK_PRESERVED ............ CODE_PATH (ask + dock + existing Academy
 BOOKING_PRESENTATION_READINESS ........ CODE_PATH (canConfirm=false)
 BOOKING_MODULE_STARTED ................ false
 AUTHENTICATED_PRODUCTION_E2E .......... PARTIAL (personal APP session; licensed Bedrift/seller/platform still needed)
-VISUAL_QA ............................. PARTIAL (desktop compact/expanded/fullscreen + 375 mobile)
-CODE_LIVE ............................. PARTIAL (#1262 #1263 #1265 #1268 LIVE; seller payout/eligibility follow-up pending)
+VISUAL_QA ............................. PARTIAL (desktop compact/expanded/fullscreen + 375 mobile; #1268 logo hide keeps Kompis title visible at 375)
+CODE_LIVE ............................. PARTIAL (#1262 #1263 #1265 #1268 #1269 LIVE; Academy/source follow-up pending)
 OVERALL_COMPLETE ...................... false
 
 Owner action still required:
