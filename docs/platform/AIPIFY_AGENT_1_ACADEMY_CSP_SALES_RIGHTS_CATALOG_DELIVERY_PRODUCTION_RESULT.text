@@ -1,0 +1,128 @@
+AIPIFY — AGENT 1
+ACADEMY / CSP SALES-RIGHTS AND SELLER CATALOG DELIVERY
+PRODUCTION RESULT
+20 December 2026
+
+OVERALL_COMPLETE=false
+CODE_LIVE=true
+PRODUCTION_SQL_APPLIED=false
+OWNER_APPLICATION_APPROVED=false
+AUTHENTICATED_UI_E2E=BLOCKED
+OWNER_E2E=NOT_RUN
+
+This RESULT records ordinary Production LIVE verification after PR #1233
+and the catalog / product-certificate follow-up in PR #1235. No protected
+SQL was applied. The existing cancelled / removed owner application was
+not approved or restored. Merchant V3 remains a separate open journey.
+
+======================================================================
+1. PRODUCTION LIVE
+======================================================================
+PR #1233 merge 5140d7c5b reached both Production aliases Ready.
+PR #1235 merge 2e82c0b35 then shipped catalog delivery and product-specific
+certificate binding. Current main b7ad8af82 includes that follow-up plus
+later Agent 2 RESULT and Agent 7 Academy ordinary work.
+
+Both Production Vercel projects Ready on current main:
+  aipify-platform  dpl_C8XvMCvzX4MQ8yizUWo1bdh6fhew  alias app.aipify.ai
+  aipify-platform-iz5z  dpl_H4WaZEGNfxWY5AGqXh4iVhfTo73Z  alias aipify.ai
+
+Unauthenticated smoke:
+  app.aipify.ai and aipify.ai HTTP 200
+  /app/sales-partner/products 307 to login
+  owner public slug and /p/{slug}/{product} 307 away, no attribution
+
+======================================================================
+2. PRODUCTION READONLY CORE
+======================================================================
+Production Core: qbcqoixhrvhnuwphefvw
+No writes. No exam. No approval. No CSP create for the owner application.
+
+Live:
+  csp_get_partner_overview
+  csp_register_partner_application
+  csp_set_partner_status (admin only)
+  csp_sync_academy_learner_certification
+  _csp_academy_bind_learner_certifications
+  resolve_growth_partner_public_link
+  decide_platform_public_seller_application
+
+Published SALE products: 2 (kompis_web, kompis_bedrift)
+Growth profiles: 1
+Eligible public sellers without CSP: 0
+Selling CSP partners: 0
+CSP status counts: 3 suspended
+Passed partner-bound certificates: 1
+Passed unbound learner certificates: 0
+
+Owner application:
+  partner_status=certification_required
+  certification_status=pending
+  linked registry cancelled and marked removed
+  no CSP partner
+  public link resolve found=false
+
+======================================================================
+3. ORDINARY JOURNEY
+======================================================================
+Signup still creates the growth profile, then Agent 1 uses
+csp_register_partner_application for an eligible registry row.
+Academy / catalog / certificates / submit call preparePublicSellerSalesJourney:
+  Agent 7 sync binds learner certificates to an existing non-blocked CSP
+  partner, then certification_status may become passed.
+Platform approval promotes that same CSP partner to active.
+Sales stay closed until approval, certification, selling CSP status, and
+that product's partner-bound passed certificate are all present.
+Approval and certification may complete in either order.
+
+Seller catalog:
+  prepare journey, then csp_get_partner_overview
+  if overview is still partner_not_found, retry overview
+  if still missing and the public seller registry is eligible, deliver
+  the same published Core SALE products
+  cancelled / removed registry rows stay empty and never receive CSP create
+  overlay keeps /p/{slug}/{product} closed unless the product-specific
+  sale helper allows that product
+
+Certificates:
+  salesRightsGranted is true only when at least one Aipify product is
+  currently sellable
+  each platform certificate carries productSalesRightsGranted from the
+  same product-specific helper
+
+Cancelled / removed owner application remains catalog-empty and sales-closed.
+
+======================================================================
+4. COORDINATION
+======================================================================
+Agent 7 Academy bind remains live. Academy does not create CSP partners.
+Agent 1 does not write certification_status from approval.
+
+Agent 2 PR #1232 RESULT is merged. Cleanup V4 is not applied in this pass.
+The leftover cancelled / removed identity is still present.
+
+Agent 3 ordinary onboarding PR #1236 is merged. Free license V4 PR #1231
+remains open. Competing writer PR #1146 remains open and unmerged.
+
+No new protected SQL YES is requested in this RESULT.
+
+======================================================================
+ACCEPTANCE
+======================================================================
+PR_1233_PRODUCTION_LIVE=true
+CATALOG_DELIVERY_FOLLOW_UP_LIVE=true
+CANONICAL_CSP_RELATION_CONNECTED=true
+PRODUCT_SPECIFIC_CERT_BIND_CONNECTED=true
+OWNER_APPLICATION_APPROVAL_CLOSED=true
+PUBLIC_OWNER_LINKS_CLOSED=true
+AUTHENTICATED_SELLER_CATALOG_E2E=BLOCKED
+  No Production seller or Platform session was used.
+OWNER_E2E=NOT_RUN
+MERCHANT_V3_OWNER_E2E=NOT_RUN
+OVERALL_COMPLETE=false
+
+OWNER NEXT STEP
+Keep the existing cancelled / removed application unapproved.
+Consolidated owner E2E waits for Agent 2 Production cleanup activation and
+the remaining Agent 3 Production license / notification activation.
+Use a fresh eligible seller identity for that later journey.
