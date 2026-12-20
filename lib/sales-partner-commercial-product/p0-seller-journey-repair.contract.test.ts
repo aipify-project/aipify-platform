@@ -76,6 +76,12 @@ assert.match(read("app/app/sales-partner/certificates/page.tsx"), /SellerAppDeni
 const profilePage = read("app/app/profile/page.tsx");
 assert.match(profilePage, /preparePublicSellerSalesJourney/);
 assert.match(read("app/api/certified-sales-partner/bank-profile/route.ts"), /preparePublicSellerSalesJourney/);
+const canonicalCsp = read("lib/platform/public-seller-canonical-csp.ts");
+assert.match(canonicalCsp, /legalBusinessName/);
+assert.match(canonicalCsp, /businessRegistrationNumber/);
+assert.match(canonicalCsp, /profile\.companyName/);
+assert.match(canonicalCsp, /profile\.registrationNumber/);
+assert.match(canonicalCsp, /csp_register_partner_application/);
 assert.match(read("lib/certified-sales-partner/registration-outcome.ts"), /\/growth-partners#apply/);
 assert.doesNotMatch(read("lib/certified-sales-partner/registration-outcome.ts"), /\/certified-sales-partner#apply/);
 assert.match(read("lib/sales-partner-commercial-product/pending-seller-route-access.ts"), /\/app\/sales-partner\/messages/);
