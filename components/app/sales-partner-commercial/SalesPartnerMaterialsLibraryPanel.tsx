@@ -358,7 +358,16 @@ export function SalesPartnerMaterialsLibraryPanel({ labels }: Props) {
       ) : null}
 
       {phase === "error" ? (
-        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>
+        <div className="space-y-3">
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>
+          <button
+            type="button"
+            className="inline-flex min-h-10 items-center rounded-[10px] border border-[color:var(--aipify-border)] px-3 text-sm font-medium"
+            onClick={() => void load()}
+          >
+            {labels.retry}
+          </button>
+        </div>
       ) : null}
 
       {phase === "ready" && materials.length === 0 ? (
