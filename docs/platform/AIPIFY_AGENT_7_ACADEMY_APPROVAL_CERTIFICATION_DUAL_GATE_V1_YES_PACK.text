@@ -1,0 +1,158 @@
+AIPIFY — CONSOLIDATED PROTECTED SQL YES PACK
+Agent 7 Academy V4: approval and certification dual-gate sync
+20 December 2026 | CANDIDATE ONLY — NOT APPLIED
+
+This assignment is not a SQL YES. Staging V3 and Staging V2 are already
+applied. Isolated Staging fixtures proved pending Academy, company
+seller enroll/complete/certificate, cross-tenant deny, suspension, and
+3/65 preservation. The same fixtures also proved that a passed Aipify
+exam currently leaves growth_partner_app_profiles.certification_status
+pending, so Agent 1 sales rights stay closed after Platform approval.
+
+Do not reuse:
+  YES_STAGING_ACADEMY_SELLER_LEARNER_IDENTITY_EXAM_INTEGRITY_V2
+  YES_STAGING_ACADEMY_STAGING_CORE_PARITY_FUNCTIONAL_CLOSURE_V3
+  YES_STAGING_ACADEMY_V3_DASHBOARD_READINESS_AND_LEARNER_IDENTITY_V1
+  YES_PRODUCTION_ACADEMY_COMPANY_ISSUER_QUESTIONS_V1
+Those tokens bound earlier files and do not authorize this pack.
+
+Do not apply original V3 SQL to Production.
+Do not apply standalone V2 SQL to Production.
+Do not apply this dual-gate pack alone on Production.
+
+================================================================================
+APPROVAL TOKEN (owner must quote exactly)
+================================================================================
+Staging (apply first, after V2 is already applied):
+  YES_STAGING_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1
+
+There is no Production token in this pack.
+After Staging PASS, a separate Production-safe combined activation pack
+must be issued. That later pack needs its own exact owner YES.
+
+================================================================================
+PURPOSE
+================================================================================
+1) After a passed Aipify platform Academy exam, set
+   growth_partner_app_profiles.certification_status to passed when the
+   current value is pending or in_progress.
+2) Do not change partner_status. Approval remains a separate Platform gate.
+3) Do not create a CSP partner and do not open sales from Academy alone.
+4) Company course passes do not write Aipify certification_status.
+5) Bind learner-only Aipify product certificates to an existing CSP
+   partner_id so Agent 1 product-sale checks can read the same
+   certificate after a selling partner exists.
+6) Preserve exam session, issued-set, and scoring integrity from V2.
+7) Preserve the three platform certification keys and 65 canonical
+   questions.
+
+Does not seed courses on apply.
+Does not delete certificates, progress, or seller status.
+Does not send email, SMS, or push.
+Does not rewrite Agent 1 decide_platform_public_seller_application.
+
+================================================================================
+SQL ARTIFACTS
+================================================================================
+GitHub commit SHA: 810e1aa856de463af28b11a9b3376d8f5d2cea75
+
+FORWARD
+  Path: supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
+  SHA256: 88cf53cbcef1986e18c49ddce9ac55d7e6d00aebf1889f40a2087e11a9bcb2b2
+  Link: https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
+
+VERIFY (readonly)
+  Path: supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_verify.sql
+  SHA256: 084bbc876ac369cd5f3ace14cea415d06057a9dd7bd5618faf05637f64dc410b
+  Link: https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_verify.sql
+
+ROLLBACK
+  Path: supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_rollback.sql
+  SHA256: d88f91de15919181ba8048d8e1334ed91f0dfa99ef4fddbf580e7f81b36fd6f9
+  Link: https://github.com/aipify-project/aipify-platform/blob/810e1aa856de463af28b11a9b3376d8f5d2cea75/supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_rollback.sql
+  Restores the Staging V2 record body. Does not restore null readiness.
+  Do not use this rollback on Production. Production never received V2.
+
+V2 files remain unchanged and already applied on Staging:
+  supabase/candidates/20261219230000_academy_seller_learner_identity_exam_integrity_v2.sql
+  SHA256: b35eed09005168f75ed784fb5824d052114d29849352106a65a0d7e83bc425ec
+
+================================================================================
+TARGET ENVIRONMENTS
+================================================================================
+Staging Core: auedugihkduoaikfusqe
+Production Core: qbcqoixhrvhnuwphefvw
+
+Apply command after exact Staging YES:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
+
+Verify:
+  npm run supabase:sql:exec -- --project auedugihkduoaikfusqe --file supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_verify.sql
+
+Production apply is withheld. This pack cannot be applied alone on
+Production.
+
+================================================================================
+PREFLIGHT RECEIPTS (readonly / fixture E2E, 20.12.2026)
+================================================================================
+Staging auedugihkduoaikfusqe:
+  V2 training identity present
+  live record does not mention growth_partner_app_profiles
+  growth certification_status check: pending / in_progress / passed / failed
+  platform keys 3 / questions 65
+  growth_partner_app_profiles count 0 before and after fixture cleanup
+  certs 8 / attempts 4 / courses 6 / questions 80 before and after cleanup
+
+Fixture E2E, isolated synthetic identities, cleaned by exact UUID:
+  pending applicant auth last8 cd63794b
+    no CSP partner
+    identity ok · aipify_training true · catalog 4 platform / 0 company
+    certification exam issued 20 · pass score 100 · learner cert passed
+    partner_status remained certification_required
+    certification_status remained pending
+    sales dual-gate false · Agent 1 product sale false
+  Platform approval of that applicant
+    partner_status approved
+    certification_status still pending
+    sales dual-gate false because certification_status was not synced
+  company seller auth last8 91bd6a96
+    aipify_training false · company_training true
+    catalog 1 company course · issuer Academy Fixture Company A
+    studio enroll in_progress · complete completed
+    company exam issued 15 · pass score 100 · learner cert passed
+    no CSP partner · no growth profile
+  unrelated tenant auth last8 f6d385bf
+    company A course begin course_not_authorized
+    studio enroll course_unavailable
+  suspended existing CSP: aipify_training false · platform begin partner_not_eligible
+  suspended approved applicant: partner_not_eligible
+  3/65 preserved
+  fixtures removed
+
+================================================================================
+APPLY ORDER
+================================================================================
+1. Confirm checksums match this pack.
+2. Confirm Staging V2 VERIFY still holds.
+3. Apply FORWARD on Staging only.
+4. Run VERIFY on Staging. Required true:
+     training_identity, learner_cert_bind, learner_cert_sync,
+     record_syncs_growth_certification,
+     record_sets_growth_certification_passed,
+     record_syncs_open_growth_cert_only,
+     record_requires_session, record_requires_issued_set,
+     dashboard_seed_stopped, readiness_numeric
+     preserved_platform_course_keys = 3
+     preserved_platform_questions = 65
+5. Recreate isolated Staging fixtures and re-run the remaining journeys.
+   Required after apply:
+     pending pass sets certification_status passed
+     partner_status remains certification_required until approval
+     sales stay closed before approval
+     approval plus passed certification opens Agent 1 dual-gate sales rights
+     product sale still requires a selling CSP partner and partner-bound cert
+     company pass does not write Aipify certification_status
+     fixtures removed after verification
+6. Production remains withheld.
+
+Cost Control V2 remains in force. No Production writes.

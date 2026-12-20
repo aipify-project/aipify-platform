@@ -54,6 +54,35 @@ test("V4 rollback is Staging-only and restores failing V3 readiness", () => {
   assert.match(sql, /partner_not_found/);
 });
 
+test("dual-gate pack syncs Aipify certification without opening sales on approval alone", () => {
+  const sql = read("supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql");
+  assert.match(sql, /csp_sync_academy_learner_certification/);
+  assert.match(sql, /_csp_academy_bind_learner_certifications/);
+  assert.match(sql, /certification_status = 'passed'/);
+  assert.match(sql, /issuer_kind = 'platform'/);
+  assert.match(sql, /exam_session_required/);
+  assert.doesNotMatch(sql, /partner_status = 'approved'/);
+  assert.doesNotMatch(sql, /insert into public.csp_partner_profiles/);
+  const rollback = read("supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_rollback.sql");
+  assert.match(rollback, /Do not use this rollback on Production/);
+  assert.doesNotMatch(rollback, /growth_partner_app_profiles/);
+});
+
+test("Production combined pack stops seed-on-read and keeps numeric readiness", () => {
+  const sql = read("supabase/candidates/20261220020000_academy_production_combined_parity_dual_gate_v1.sql");
+  assert.match(sql, /least\(100, v_participation \+ 20\)/);
+  assert.match(sql, /_csp_academy_training_identity/);
+  assert.match(sql, /exam_session_required/);
+  assert.match(sql, /csp_sync_academy_learner_certification/);
+  assert.match(sql, /academy_v4_prod_combined_already_present/);
+  assert.doesNotMatch(sql, /perform public\._aac_seed_paths/);
+  assert.doesNotMatch(sql, /'readiness_score', null/);
+  const rollback = read("supabase/candidates/20261220020000_academy_production_combined_parity_dual_gate_v1_rollback.sql");
+  assert.match(rollback, /least\(100, v_participation \+ 20\)/);
+  assert.match(rollback, /perform public\._aac_seed_paths/);
+  assert.doesNotMatch(rollback, /'readiness_score', null/);
+});
+
 test("ordinary start and submit bind certification to the issued Core question set", () => {
   const start = read("app/api/certified-sales-partner/academy/start/route.ts");
   const submit = read("app/api/certified-sales-partner/academy/submit/route.ts");

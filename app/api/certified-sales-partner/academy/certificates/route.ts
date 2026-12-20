@@ -28,6 +28,12 @@ export async function GET(request: Request) {
     const locale =
       localeParam && (LOCALES as readonly string[]).includes(localeParam) ? localeParam : DEFAULT_LOCALE;
 
+    try {
+      await supabase.rpc("csp_sync_academy_learner_certification");
+    } catch {
+      // Sync RPC is absent until the dual-gate pack is applied.
+    }
+
     const listed = await listCallerAcademyCertificates({
       supabase,
       authUserId: user.id,

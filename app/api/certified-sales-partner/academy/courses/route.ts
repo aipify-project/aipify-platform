@@ -35,6 +35,11 @@ export async function GET(request: Request) {
     let corePayload: unknown = null;
     let rpcMissing = false;
     try {
+      await gate.access.supabase.rpc("csp_sync_academy_learner_certification");
+    } catch {
+      // Sync RPC is absent until the dual-gate pack is applied.
+    }
+    try {
       const { data, error } = await gate.access.supabase.rpc(CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC, {
         p_locale: locale,
       });
