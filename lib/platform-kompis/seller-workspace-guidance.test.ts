@@ -9,6 +9,7 @@ import {
 test("seller operations detector covers commission and sales-link phrasing", () => {
   assert.equal(isSellerOperationsQuery("How does commission work?"), true);
   assert.equal(isSellerOperationsQuery("Hvor ser jeg provisjon og oppgjør?"), true);
+  assert.equal(isSellerOperationsQuery("Når får jeg utbetalt provisjonen?"), true);
   assert.equal(isSellerOperationsQuery("Where are my sales links?"), true);
   assert.equal(isSellerOperationsQuery("What is the weather?"), false);
 });
