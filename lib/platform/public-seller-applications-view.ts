@@ -57,7 +57,10 @@ export function parsePublicSellerApplications(body: unknown): PublicSellerApplic
       certificationStatus: asString(record.certification_status),
       trainingProgressPct: asNumber(record.training_progress_pct),
       createdAt: asString(record.created_at),
-      applicationReference: asString(record.application_reference) ?? asString(record.customer_number),
+      applicationReference:
+        asString(record.application_reference) ??
+        asString(record.customer_number) ??
+        `SEL-${profileId.replace(/-/g, "").slice(0, 8).toUpperCase()}`,
     });
   }
   const total = asNumber(row.total);

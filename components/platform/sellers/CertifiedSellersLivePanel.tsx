@@ -28,6 +28,11 @@ import { SELLERS_ADMIN_FRAME } from "@/lib/platform/sellers-admin-nav";
 import { CertifiedSellersOverviewRanking } from "@/components/platform/sellers/CertifiedSellersOverviewRanking";
 import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/CertifiedSellersSectionPanel";
 import { PublicSellerApplicationsPanel } from "@/components/platform/sellers/PublicSellerApplicationsPanel";
+import { publicSellerApplicationDetailHref } from "@/lib/platform/public-seller-application-review";
+import {
+  parsePublicSellerApplications,
+  publicSellerApplicationMatchesRef,
+} from "@/lib/platform/public-seller-applications-view";
 import { classifyCspApiResponse } from "@/lib/certified-sales-partner/ui-support";
 import {
   countPendingApplications,
@@ -210,6 +215,7 @@ export function CertifiedSellersLivePanel({
   const searchParams = useSearchParams();
   const partnerParam = searchParams.get("partner");
   const statusParam = searchParams.get("status");
+  const applicationParam = searchParams.get("application");
 
   useEffect(() => {
     if (statusParam && (PARTNER_STATUS_ORDER as readonly string[]).includes(statusParam)) {
@@ -222,6 +228,28 @@ export function CertifiedSellersLivePanel({
       router.replace(`/platform/sellers/partners/${partnerParam.trim()}`);
     }
   }, [partnerParam, router]);
+
+  useEffect(() => {
+    const ref = applicationParam?.trim();
+    if (!ref) return;
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/platform/sellers/public-applications", { cache: "no-store" });
+        const body = await res.json().catch(() => null);
+        const parsed = res.ok ? parsePublicSellerApplications(body) : null;
+        const match = parsed?.applications.find((row) => publicSellerApplicationMatchesRef(row, ref));
+        if (!cancelled && match) {
+          router.replace(publicSellerApplicationDetailHref(match.profileId));
+        }
+      } catch {
+        // Keep the sellers overview if the application reference cannot be resolved.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [applicationParam, router]);
 
   const l = labels.text;
   const nf = useMemo(() => new Intl.NumberFormat(toBcp47Locale(locale)), [locale]);

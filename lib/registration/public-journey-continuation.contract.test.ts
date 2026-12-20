@@ -4,10 +4,12 @@ import { readFileSync } from "node:fs";
 const start = readFileSync("components/marketing/kompis-web-sales/KompisWebStartPage.tsx", "utf8");
 assert.match(start, /buildClientAuthCallbackRedirectUrl\("\/app"\)/);
 assert.match(start, /next=\$\{encodeURIComponent\("\/app"\)\}/);
+assert.match(start, /resolvePostRegistrationContinueHref\("\/app"/);
+assert.match(start, /if \(data.session\)/);
 assert.doesNotMatch(start, /AUTH_REDIRECT_PATHS\.login/);
 
 const wizard = readFileSync("components/auth/RegistrationWizard.tsx", "utf8");
-assert.match(wizard, /buildClientAuthCallbackRedirectUrl\("\/register"\)/);
+assert.match(wizard, /buildClientAuthCallbackRedirectUrl\("\/register\/workspace"\)/);
 assert.match(wizard, /accountCreated: true/);
 
 const join = readFileSync("app/join/sales-partner/[slug]/page.tsx", "utf8");

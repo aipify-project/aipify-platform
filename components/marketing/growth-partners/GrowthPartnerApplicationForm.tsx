@@ -23,9 +23,10 @@ import {
   formatOnboardingThanks,
   GP_FORM_STARTED_AT_KEY,
   GP_SELLER_AUTH_STEP_TIMEOUT_MS,
-  GP_SELLER_ONBOARDING_MIN_MS,
+  GP_SELLER_ONBOARDING_REDIRECT_WATCHDOG_MS,
   GP_SELLER_SIGNUP_FETCH_TIMEOUT_MS,
   isSellerSignupAuthError,
+  remainingSellerOnboardingWaitMs,
   resolveSellerOnboardingContinueHref,
   sellerApplicantFirstName,
   withTimeout,
@@ -530,6 +531,7 @@ export default function GrowthPartnerApplicationForm({
         preferred_locale: locale,
         _honeypot: data.get("_honeypot"),
       });
+      const onboardingStartedAt = Date.now();
       setOnboardingOpen(true);
       let res = await postSellerSignup(signupBody);
       if (res.status === 401) {
@@ -568,14 +570,17 @@ export default function GrowthPartnerApplicationForm({
       setStatus("success");
       setOnboardingPhase("received");
       trackEvent("growth_partner_signup", { country });
-      const receivedAt = Date.now();
-      const remaining = Math.max(0, GP_SELLER_ONBOARDING_MIN_MS - (Date.now() - receivedAt));
+      const remaining = remainingSellerOnboardingWaitMs(onboardingStartedAt);
       if (remaining > 0) {
         await new Promise((resolve) => setTimeout(resolve, remaining));
       }
+      setOnboardingOpen(false);
       window.location.assign(
         resolveSellerOnboardingContinueHref(nextPath, window.location.hostname),
       );
+      window.setTimeout(() => {
+        setOnboardingOpen(false);
+      }, GP_SELLER_ONBOARDING_REDIRECT_WATCHDOG_MS);
     } catch (err) {
       setOnboardingOpen(false);
       setStatus("error");
