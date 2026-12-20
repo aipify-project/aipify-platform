@@ -7954,6 +7954,34 @@
       "loadMore": "Mostrar más",
       "loadErrorPermission": "No tienes acceso al centro de conocimiento.",
       "openArticle": "Abrir artículo"
+    },
+    "faq": {
+      "whatIsAipify": "¿Qué es Aipify?",
+      "inviteTeamMembers": "¿Cómo invito a miembros del equipo?",
+      "changeSubscriptions": "¿Cómo cambio la suscripción?",
+      "upgradePlan": "¿Cómo mejoro el plan?",
+      "whatAreBusinessPacks": "¿Qué son los Business Packs?",
+      "viewInvoices": "¿Dónde puedo ver las facturas?",
+      "contactSupport": "¿Cómo contacto con atención al cliente?",
+      "roleManagement": "¿Cómo funciona la gestión de roles?",
+      "sinceLastLogin": "¿Cómo funciona Desde el último inicio de sesión?",
+      "featureAccess": "¿Por qué no puedo acceder a algunas funciones?",
+      "upgradePermissions": "¿Cómo afectan las mejoras a los permisos?",
+      "notificationPreferences": "¿Cómo actualizo las preferencias de notificaciones?"
+    },
+    "faqAnswers": {
+      "what-is-aipify": "Aipify es Aipify Business Operating System (ABOS), una plataforma operativa que ayuda a la organización con suscripciones, Business Packs, colaboración del equipo e información operativa. APP es el espacio de trabajo del cliente.",
+      "invite-team-members": "Abre Organización → Miembros del equipo para ver el equipo. Los propietarios y administradores pueden gestionar el acceso del equipo.",
+      "change-subscriptions": "Abre Facturación → Suscripción para revisar el plan actual. Los cambios de plan se gestionan en la configuración de la suscripción y pueden requerir la aprobación del propietario o administrador.",
+      "upgrade-plan": "Abre Facturación → Opciones de mejora para comparar planes. Mejorar el plan puede desbloquear módulos y funciones adicionales en niveles superiores.",
+      "what-are-business-packs": "Los Business Packs son capacidades modulares con licencia que la organización puede activar además de la suscripción. Consulta los paquetes instalados y disponibles en Business Packs dentro de la navegación de APP.",
+      "view-invoices": "Abre Facturación → Facturas para revisar y descargar las facturas de la suscripción de la organización.",
+      "contact-support": "Abre Atención al cliente para contactar con Aipify. Incluye el nombre de la organización y un resumen claro de la pregunta. También puedes pedir ayuda a Buddy.",
+      "role-management": "Los roles de la organización determinan el acceso en el espacio de trabajo: propietario, administrador, responsable y miembro. Roles y permisos en Organización muestra el marco de acceso.",
+      "since-last-login": "Desde el último inicio de sesión resume actualizaciones importantes, acciones completadas, notificaciones nuevas, siguientes pasos recomendados y destacados de Business Pack desde la última visita. Abre Inicio → Desde el último inicio de sesión para ver el resumen completo.",
+      "feature-access": "Las funciones dependen de la suscripción activa y de los módulos con licencia. Las áreas no disponibles muestran opciones de mejora. Las URL directas no pueden eludir el control de licencia.",
+      "upgrade-permissions": "Mejorar el plan puede desbloquear módulos adicionales y capacidades de rol. Los permisos existentes del equipo se mantienen hasta que un administrador actualice los roles.",
+      "notification-preferences": "Abre Cuenta → Preferencias de notificaciones para controlar las alertas. Las notificaciones operativas respetan la suscripción y el rol de la organización."
     }
   }
 }

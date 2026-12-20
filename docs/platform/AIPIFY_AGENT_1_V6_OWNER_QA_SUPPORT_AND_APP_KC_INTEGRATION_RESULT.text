@@ -18,6 +18,9 @@ Blocking review findings repaired in this integration:
 - /app/support/knowledge/[id] no longer prefers marketing public articles.
 - Support access candidate now keeps live suspended/cancelled/archived customer deny.
 - Support load error now offers retry and in-place Kompis help.
+- Knowledge Center Kompis CTA now opens the existing dock through the shared open event.
+- Leftover static FAQ strings used by the support assistant are localized in all active locales.
+  The Knowledge Center page itself no longer renders that static list.
 
 PRODUCTION READ-ONLY FACTS
 - Pending seller application remains under review. Do not approve.

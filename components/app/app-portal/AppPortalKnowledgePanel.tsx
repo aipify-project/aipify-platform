@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
-import { useOptionalCompanionExperience } from "@/components/app/companion-experience/CompanionExperienceProvider";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import {
   labelForKnowledgeCategory,
@@ -26,7 +26,6 @@ export function AppPortalKnowledgePanel({
   locale,
   initialArticleId,
 }: AppPortalKnowledgePanelProps) {
-  const companion = useOptionalCompanionExperience();
   const [query, setQuery] = useState("");
   const [appliedQuery, setAppliedQuery] = useState("");
   const [category, setCategory] = useState("");
@@ -110,7 +109,7 @@ export function AppPortalKnowledgePanel({
   }, [initialArticleId, locale]);
 
   const openCompanion = (prompt: string) => {
-    companion?.openDrawerWithQuery(prompt);
+    dispatchOpenKompis(prompt);
   };
 
   return (

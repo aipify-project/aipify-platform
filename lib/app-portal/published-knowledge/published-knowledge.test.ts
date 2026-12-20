@@ -32,6 +32,8 @@ const appFaq = readFileSync(
 assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
 assert.match(appFaq, /\/api\/app-portal\/knowledge/);
 assert.match(appFaq, /labels.loadMore/);
+assert.match(appFaq, /dispatchOpenKompis/);
+assert.doesNotMatch(appFaq, /useOptionalCompanionExperience/);
 assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
 
 const decision = readFileSync(
@@ -95,6 +97,19 @@ const noKnowledge = JSON.parse(
   readFileSync(join(process.cwd(), "locales/no/customer-app/portalStructure.json"), "utf8"),
 ) as { portalStructure: { knowledge: Record<string, string> } };
 assert.equal(noKnowledge.portalStructure.knowledge.title, "Aipify kunnskapssenter");
+const noFaq = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/no/customer-app/portalStructure.json"), "utf8"),
+) as { portalStructure: { faq: Record<string, string>; faqAnswers: Record<string, string> } };
+assert.equal(noFaq.portalStructure.faq.whatIsAipify, "Hva er Aipify?");
+assert.equal(noFaq.portalStructure.faq.contactSupport, "Hvordan kontakter jeg kundeservice?");
+assert.doesNotMatch(noFaq.portalStructure.faqAnswers["contact-support"], /Contact Support/);
+for (const locale of ["sv", "da", "pl", "uk", "es"]) {
+  const dict = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
+  ) as { portalStructure: { faq?: Record<string, string> } };
+  assert.ok(dict.portalStructure.faq?.whatIsAipify, locale);
+  assert.notEqual(dict.portalStructure.faq?.whatIsAipify, "What is Aipify?", locale);
+}
 assert.equal(noKnowledge.portalStructure.knowledge.searchPlaceholder, "Hva trenger du hjelp med?");
 assert.equal(
   noKnowledge.portalStructure.knowledge.footer,
