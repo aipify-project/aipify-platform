@@ -15,7 +15,7 @@ const LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
 const ROOT = process.cwd();
 
 assert.equal(GROWTH_PARTNERS_ROUTE, "/growth-partners");
-assert.equal(GROWTH_PARTNER_APP_ROUTE, "/app/growth-partner");
+assert.equal(GROWTH_PARTNER_APP_ROUTE, "/app/sales-partner");
 
 function loadSection(locale: string): Record<string, unknown> {
   const raw = JSON.parse(

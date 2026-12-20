@@ -1,0 +1,46 @@
+import type { SellerApplicationStatusLabels } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
+
+export function buildSellerApplicationLabels(
+  t: (key: string) => string,
+): SellerApplicationStatusLabels {
+  const ns = "customerApp.portalStructure.sellerApplication";
+  return {
+    title: t(`${ns}.title`),
+    intro: t(`${ns}.intro`),
+    greeting: t(`${ns}.greeting`),
+    greetingFallback: t(`${ns}.greetingFallback`),
+    statusLabel: t(`${ns}.statusLabel`),
+    referenceLabel: t(`${ns}.referenceLabel`),
+    companyLabel: t(`${ns}.companyLabel`),
+    companyUnavailable: t(`${ns}.companyUnavailable`),
+    submittedName: t(`${ns}.submittedName`),
+    submittedCompany: t(`${ns}.submittedCompany`),
+    submittedRegistration: t(`${ns}.submittedRegistration`),
+    submittedAddress: t(`${ns}.submittedAddress`),
+    submittedPhone: t(`${ns}.submittedPhone`),
+    submittedCountry: t(`${ns}.submittedCountry`),
+    submittedWebsite: t(`${ns}.submittedWebsite`),
+    submittedNote: t(`${ns}.submittedNote`),
+    payoutTitle: t(`${ns}.payoutTitle`),
+    payoutBody: t(`${ns}.payoutBody`),
+    payoutCta: t(`${ns}.payoutCta`),
+    academyTitle: t(`${ns}.academyTitle`),
+    academyBody: t(`${ns}.academyBody`),
+    academyProgress: t(`${ns}.academyProgress`),
+    academyCta: t(`${ns}.academyCta`),
+    salesTitle: t(`${ns}.salesTitle`),
+    salesClosed: t(`${ns}.salesClosed`),
+    nextTitle: t(`${ns}.nextTitle`),
+    nextPending: t(`${ns}.nextPending`),
+    nextNeedsInformation: t(`${ns}.nextNeedsInformation`),
+    nextApproved: t(`${ns}.nextApproved`),
+    nextCertified: t(`${ns}.nextCertified`),
+    nextCertWaitingApproval: t(`${ns}.nextCertWaitingApproval`),
+    nextRejected: t(`${ns}.nextRejected`),
+    cancelledTitle: t(`${ns}.cancelledTitle`),
+    cancelledBody: t(`${ns}.cancelledBody`),
+    productsCta: t(`${ns}.productsCta`),
+    nextProducts: t(`${ns}.nextProducts`),
+    askKompis: t(`${ns}.askKompis`),
+  };
+}

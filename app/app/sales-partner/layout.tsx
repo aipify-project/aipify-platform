@@ -18,11 +18,16 @@ import { isSellerAcademyLearnerPath } from "@/lib/certified-sales-partner/academ
 import {
   loadPublicSellerCanonicalProfile,
   preparePublicSellerSalesJourney,
-  publicSellerRegistryEligible,
 } from "@/lib/platform/public-seller-canonical-csp";
 import { SellerApplicationStatusPanel } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
+import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-product/seller-application-labels";
+import {
+  publicSellerBlockedStatus,
+  sellerApplicationPanelView,
+  sellerApplicationStatusKey,
+} from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 
 /**
  * Sales Partner panel gate: CSP/growth partner OR operational tenant_commercial license.
@@ -68,42 +73,18 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     if (user) {
       await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
       const profile = await loadPublicSellerCanonicalProfile(user.id);
-      if (profile?.organizationId && !publicSellerRegistryEligible(profile)) {
+      if (profile && publicSellerBlockedStatus(profile)) {
         const locale = await getLocale();
         const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
         const t = createTranslator(dict);
-        const ns = "customerApp.portalStructure.sellerApplication";
+        const statusKey = sellerApplicationStatusKey(profile);
         return (
           <CspSalesPartnerAppShell source="growth">
             <SellerApplicationStatusPanel
-              labels={{
-                title: t(`${ns}.title`),
-                intro: t(`${ns}.intro`),
-                statusLabel: t(`${ns}.statusLabel`),
-                companyLabel: t(`${ns}.companyLabel`),
-                companyUnavailable: t(`${ns}.companyUnavailable`),
-                payoutTitle: t(`${ns}.payoutTitle`),
-                payoutBody: t(`${ns}.payoutBody`),
-                payoutCta: t(`${ns}.payoutCta`),
-                academyTitle: t(`${ns}.academyTitle`),
-                academyBody: t(`${ns}.academyBody`),
-                academyProgress: t(`${ns}.academyProgress`),
-                academyCta: t(`${ns}.academyCta`),
-                nextTitle: t(`${ns}.nextTitle`),
-                nextPending: t(`${ns}.nextPending`),
-                nextNeedsInformation: t(`${ns}.nextNeedsInformation`),
-                nextApproved: t(`${ns}.nextApproved`),
-                nextCertified: t(`${ns}.nextCertified`),
-                cancelledTitle: t(`${ns}.cancelledTitle`),
-                cancelledBody: t(`${ns}.cancelledBody`),
-              }}
-              statusLabel={t(`${ns}.statuses.cancelled`)}
-              partnerStatus="cancelled"
-              companyName={profile.companyName}
-              trainingProgressPct={profile.trainingProgressPct}
-              registryCancelled
-              salesRightsOpen={false}
+              labels={buildSellerApplicationLabels(t)}
+              statusLabel={t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`)}
               locale={locale}
+              {...sellerApplicationPanelView(profile)}
             />
           </CspSalesPartnerAppShell>
         );
@@ -121,7 +102,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
           redirect("/app/academy");
         }
         if (learner.allowed) {
-          if (!isSellerAcademyLearnerPath(pathname)) {
+          if (!isSellerAcademyLearnerPath(pathname) && pathname !== "/app/sales-partner") {
             redirect("/app/sales-partner/academy");
           }
           return (

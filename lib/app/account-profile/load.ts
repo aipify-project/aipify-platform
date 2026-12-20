@@ -83,11 +83,12 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     ]);
     sellerApplicant = Boolean(sellerProfile);
     sellerPayoutAvailable =
-      access.kind === "allowed" &&
-      (access.source === "csp" ||
-        access.source === "growth" ||
-        access.source === "tenant_commercial" ||
-        access.source === "tenant_seller");
+      sellerApplicant ||
+      (access.kind === "allowed" &&
+        (access.source === "csp" ||
+          access.source === "growth" ||
+          access.source === "tenant_commercial" ||
+          access.source === "tenant_seller"));
   } catch {
     sellerPayoutAvailable = false;
     sellerApplicant = false;

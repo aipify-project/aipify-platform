@@ -16,6 +16,10 @@ assert.equal(canonicalizeSellerJourneyPath("/partners"), SELLER_PANEL_ROUTE);
 assert.equal(canonicalizeSellerJourneyPath("/partners/account/profile?tab=payout"), SELLER_PAYOUT_ROUTE);
 assert.equal(canonicalizeSellerJourneyPath("/register/workspace"), SELLER_PANEL_ROUTE);
 assert.equal(canonicalizeSellerJourneyPath("/app/account/invoices"), SELLER_PAYOUT_ROUTE);
+assert.equal(
+  canonicalizeSellerJourneyPath("/app/settings/billing/invoice-details"),
+  SELLER_PAYOUT_ROUTE,
+);
 assert.equal(canonicalizeSellerJourneyPath("/app/sales-partner/academy"), "/app/sales-partner/academy");
 assert.equal(mapGrowthPartnerPathToSellerPanel("/app/growth-partner/academy", "lang=no"), `${SELLER_ACADEMY_ROUTE}?lang=no`);
 assert.equal(withSellerJourneyLocale(SELLER_PANEL_ROUTE, "sv"), `${SELLER_PANEL_ROUTE}?lang=sv`);
