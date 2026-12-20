@@ -140,6 +140,11 @@ export type PlatformKompisAssistantLabels = {
   calendarDay: string;
   calendarMonth: string;
   calendarWeek: string;
+  calendarPrev: string;
+  calendarNext: string;
+  galleryPrev: string;
+  galleryNext: string;
+  companyKnowledgeSource: string;
   examLockActive: string;
 };
 
@@ -321,6 +326,11 @@ export function buildPlatformKompisAssistantLabels(
     calendarDay: t(`${p}.calendarDay`),
     calendarMonth: t(`${p}.calendarMonth`),
     calendarWeek: t(`${p}.calendarWeek`),
+    calendarPrev: t(`${p}.calendarPrev`),
+    calendarNext: t(`${p}.calendarNext`),
+    galleryPrev: t(`${p}.galleryPrev`),
+    galleryNext: t(`${p}.galleryNext`),
+    companyKnowledgeSource: t(`${p}.companyKnowledgeSource`),
     examLockActive: t(`${p}.examLockActive`),
   };
 }

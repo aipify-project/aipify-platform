@@ -2,11 +2,20 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarDays, Images, Table2 } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, Images, Table2 } from "lucide-react";
 import type { PlatformKompisAssistantLabels } from "@/lib/platform-kompis/labels";
 import type { KompisStructuredComponent } from "@/lib/platform-kompis/structured-components";
-
-type CalendarView = "agenda" | "day" | "week" | "month";
+import {
+  dateKeyInTimeZone,
+  formatDateKeyLabel,
+  monthGridKeys,
+  parseDateKey,
+  shiftDateKey,
+  shiftMonth,
+  todayKeyInTimeZone,
+  weekDayKeys,
+  type KompisCalendarView,
+} from "@/lib/platform-kompis/calendar-view";
 
 type Props = {
   components: KompisStructuredComponent[];
@@ -27,6 +36,7 @@ export function KompisStructuredComponents({ components, labels, locale, wide }:
               component={component}
               labels={labels}
               locale={locale}
+              wide={wide}
             />
           );
         }
@@ -55,17 +65,41 @@ function CalendarBlock({
   component,
   labels,
   locale,
+  wide,
 }: {
   component: Extract<KompisStructuredComponent, { type: "calendar" }>;
   labels: PlatformKompisAssistantLabels;
   locale: string;
+  wide: boolean;
 }) {
-  const [view, setView] = useState<CalendarView>("agenda");
   const timeZone = safeTimeZone(component.timezone);
-  const grouped = useMemo(
-    () => groupEvents(component.events, locale, view, timeZone),
-    [component.events, locale, view, timeZone],
-  );
+  const today = todayKeyInTimeZone(timeZone);
+  const [view, setView] = useState<KompisCalendarView>(wide ? "month" : "agenda");
+  const [anchor, setAnchor] = useState(today);
+  const eventsByDay = useMemo(() => {
+    const map = new Map<string, typeof component.events>();
+    for (const event of component.events) {
+      const key = dateKeyInTimeZone(event.startsAt, timeZone) ?? "unknown";
+      const current = map.get(key) ?? [];
+      current.push(event);
+      map.set(key, current);
+    }
+    return map;
+  }, [component, timeZone]);
+  const parsedAnchor = parseDateKey(anchor) ?? parseDateKey(today)!;
+  const monthCells = monthGridKeys(parsedAnchor.year, parsedAnchor.month);
+  const weekCells = weekDayKeys(anchor);
+  const dayEvents = eventsByDay.get(anchor) ?? [];
+
+  function shiftAnchor(delta: number) {
+    if (view === "month") {
+      const next = shiftMonth(parsedAnchor.year, parsedAnchor.month, delta);
+      setAnchor(`${next.year}-${String(next.month).padStart(2, "0")}-01`);
+      return;
+    }
+    setAnchor(shiftDateKey(anchor, view === "week" ? delta * 7 : delta));
+  }
+
   return (
     <section className="rounded-xl border border-[#e5e1ef] bg-[#faf8ff] p-3">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -93,35 +127,83 @@ function CalendarBlock({
           ))}
         </div>
       </div>
-      <p className="mb-2 text-xs text-slate-500">{timeZone}</p>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <p className="text-xs text-slate-500">{timeZone}</p>
+        {view !== "agenda" ? (
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => shiftAnchor(-1)}
+              className="rounded-lg border border-violet-200 bg-white p-1 text-violet-800"
+              aria-label={labels.calendarPrev}
+            >
+              <ChevronLeft className="size-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => shiftAnchor(1)}
+              className="rounded-lg border border-violet-200 bg-white p-1 text-violet-800"
+              aria-label={labels.calendarNext}
+            >
+              <ChevronRight className="size-4" aria-hidden />
+            </button>
+          </div>
+        ) : null}
+      </div>
       {component.state === "ready" ? (
-        <div className="space-y-3">
-          {grouped.map((group) => (
-            <div key={group.key}>
-              <p className="mb-1 text-xs font-semibold text-slate-500">{group.label}</p>
-              <ul className="space-y-2">
-                {group.events.map((event) => (
-                  <li
-                    key={event.id}
-                    className="rounded-lg border border-white bg-white px-3 py-2 text-sm text-slate-800"
-                  >
-                    {event.href ? (
-                      <Link href={event.href} className="font-medium text-violet-800 hover:underline">
-                        {event.title}
-                      </Link>
-                    ) : (
-                      <p className="font-medium">{event.title}</p>
-                    )}
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      {formatEventTime(event.startsAt, locale, timeZone)} · {event.durationMinutes}{" "}
-                      {labels.duration}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        view === "agenda" ? (
+          <AgendaList events={component.events} locale={locale} timeZone={timeZone} labels={labels} />
+        ) : view === "month" ? (
+          <div className={`grid grid-cols-7 gap-1 ${wide ? "" : "overflow-x-auto"}`}>
+            {monthCells.map((key) => {
+              const inMonth = key.startsWith(
+                `${parsedAnchor.year}-${String(parsedAnchor.month).padStart(2, "0")}`,
+              );
+              const count = eventsByDay.get(key)?.length ?? 0;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setAnchor(key);
+                    setView("day");
+                  }}
+                  className={`min-h-12 rounded-lg border px-1 py-1 text-left text-[11px] ${
+                    key === anchor
+                      ? "border-emerald-500 bg-white"
+                      : "border-white bg-white/70"
+                  } ${inMonth ? "text-slate-800" : "text-slate-400"}`}
+                >
+                  <span className="block font-medium">{key.slice(8)}</span>
+                  {count > 0 ? <span className="text-[#7430ef]">{count}</span> : null}
+                </button>
+              );
+            })}
+          </div>
+        ) : view === "week" ? (
+          <div className="grid gap-2 sm:grid-cols-7">
+            {weekCells.map((key) => (
+              <div key={key} className="rounded-lg border border-white bg-white p-2">
+                <p className="text-xs font-semibold text-slate-500">
+                  {formatDateKeyLabel(key, locale, timeZone)}
+                </p>
+                <EventList
+                  events={eventsByDay.get(key) ?? []}
+                  locale={locale}
+                  timeZone={timeZone}
+                  labels={labels}
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div>
+            <p className="mb-2 text-xs font-semibold text-slate-500">
+              {formatDateKeyLabel(anchor, locale, timeZone)}
+            </p>
+            <EventList events={dayEvents} locale={locale} timeZone={timeZone} labels={labels} />
+          </div>
+        )
       ) : (
         <p className="text-sm text-slate-600">
           {component.state === "empty"
@@ -143,6 +225,76 @@ function CalendarBlock({
   );
 }
 
+function AgendaList({
+  events,
+  locale,
+  timeZone,
+  labels,
+}: {
+  events: Extract<KompisStructuredComponent, { type: "calendar" }>["events"];
+  locale: string;
+  timeZone: string;
+  labels: PlatformKompisAssistantLabels;
+}) {
+  const groups = new Map<string, typeof events>();
+  for (const event of events) {
+    const key = dateKeyInTimeZone(event.startsAt, timeZone) ?? event.startsAt;
+    const current = groups.get(key) ?? [];
+    current.push(event);
+    groups.set(key, current);
+  }
+  return (
+    <div className="space-y-3">
+      {[...groups.entries()].map(([key, group]) => (
+        <div key={key}>
+          <p className="mb-1 text-xs font-semibold text-slate-500">
+            {formatDateKeyLabel(key, locale, timeZone)}
+          </p>
+          <EventList events={group} locale={locale} timeZone={timeZone} labels={labels} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function EventList({
+  events,
+  locale,
+  timeZone,
+  labels,
+}: {
+  events: Extract<KompisStructuredComponent, { type: "calendar" }>["events"];
+  locale: string;
+  timeZone: string;
+  labels: PlatformKompisAssistantLabels;
+}) {
+  if (events.length === 0) {
+    return <p className="mt-1 text-xs text-slate-500">{labels.calendarEmpty}</p>;
+  }
+  return (
+    <ul className="mt-1 space-y-2">
+      {events.map((event) => (
+        <li
+          key={event.id}
+          className="rounded-lg border border-white bg-white px-3 py-2 text-sm text-slate-800"
+        >
+          {event.href ? (
+            <Link href={event.href} className="font-medium text-violet-800 hover:underline">
+              {event.title}
+            </Link>
+          ) : (
+            <p className="font-medium">{event.title}</p>
+          )}
+          <p className="mt-0.5 text-xs text-slate-500">
+            {formatEventTime(event.startsAt, locale, timeZone)} · {event.durationMinutes}{" "}
+            {labels.duration}
+          </p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function GalleryBlock({
   component,
   labels,
@@ -152,8 +304,8 @@ function GalleryBlock({
   labels: PlatformKompisAssistantLabels;
   wide: boolean;
 }) {
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const active = component.items.find((item) => item.id === activeId) ?? null;
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const active = activeIndex == null ? null : component.items[activeIndex] ?? null;
   return (
     <section className="rounded-xl border border-[#e5e1ef] bg-white p-3">
       <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800">
@@ -162,12 +314,12 @@ function GalleryBlock({
       </div>
       {component.state === "ready" && component.items.length > 0 ? (
         <ul className={`grid gap-2 ${wide ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2"}`}>
-          {component.items.map((item) => (
+          {component.items.map((item, index) => (
             <li key={item.id} className="overflow-hidden rounded-lg border border-slate-200">
               <button
                 type="button"
                 className="block w-full text-left"
-                onClick={() => setActiveId(item.id)}
+                onClick={() => setActiveIndex(index)}
               >
                 {/* Authorized thumbnail only — never invent image bytes. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -192,13 +344,37 @@ function GalleryBlock({
           />
           <div className="mt-2 flex items-center justify-between gap-2">
             <p className="truncate text-xs text-slate-600">{active.alt}</p>
-            <button
-              type="button"
-              onClick={() => setActiveId(null)}
-              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700"
-            >
-              {labels.close}
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIndex((current) =>
+                    current == null ? 0 : (current - 1 + component.items.length) % component.items.length,
+                  )
+                }
+                className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700"
+              >
+                {labels.galleryPrev}
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setActiveIndex((current) =>
+                    current == null ? 0 : (current + 1) % component.items.length,
+                  )
+                }
+                className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700"
+              >
+                {labels.galleryNext}
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveIndex(null)}
+                className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700"
+              >
+                {labels.close}
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
@@ -267,59 +443,4 @@ function formatEventTime(value: string, locale: string, timeZone: string): strin
     timeStyle: "short",
     timeZone,
   }).format(date);
-}
-
-function isoWeekKey(date: Date, timeZone: string): string {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(date);
-  const year = Number(parts.find((part) => part.type === "year")?.value);
-  const month = Number(parts.find((part) => part.type === "month")?.value);
-  const day = Number(parts.find((part) => part.type === "day")?.value);
-  const utc = new Date(Date.UTC(year, month - 1, day));
-  const weekday = utc.getUTCDay() || 7;
-  utc.setUTCDate(utc.getUTCDate() + 4 - weekday);
-  const weekYear = utc.getUTCFullYear();
-  const yearStart = new Date(Date.UTC(weekYear, 0, 1));
-  const week = Math.ceil(((utc.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
-  return `${weekYear}-W${String(week).padStart(2, "0")}`;
-}
-
-function groupEvents(
-  events: Extract<KompisStructuredComponent, { type: "calendar" }>["events"],
-  locale: string,
-  view: CalendarView,
-  timeZone: string,
-) {
-  const groups = new Map<string, { key: string; label: string; events: typeof events }>();
-  for (const event of events) {
-    const date = new Date(event.startsAt);
-    const valid = !Number.isNaN(date.getTime());
-    const key = !valid
-      ? "unknown"
-      : view === "month"
-        ? new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit" }).format(date)
-        : view === "week"
-          ? isoWeekKey(date, timeZone)
-          : new Intl.DateTimeFormat("en-CA", {
-              timeZone,
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-            }).format(date);
-    const label = !valid
-      ? event.startsAt
-      : view === "month"
-        ? new Intl.DateTimeFormat(locale, { timeZone, month: "long", year: "numeric" }).format(date)
-        : view === "week"
-          ? `${new Intl.DateTimeFormat(locale, { timeZone, month: "short", day: "numeric" }).format(date)} · ${isoWeekKey(date, timeZone)}`
-          : new Intl.DateTimeFormat(locale, { timeZone, dateStyle: "full" }).format(date);
-    const current = groups.get(key) ?? { key, label, events: [] };
-    current.events.push(event);
-    groups.set(key, current);
-  }
-  return [...groups.values()];
 }

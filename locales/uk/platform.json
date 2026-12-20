@@ -11043,7 +11043,12 @@
       "calendarDay": "День",
       "calendarMonth": "Місяць",
       "calendarWeek": "Тиждень",
-      "examLockActive": "Kompis недоступний, доки триває офіційний іспит."
+            "calendarPrev": "Попередній",
+      "calendarNext": "Наступний",
+      "galleryPrev": "Попереднє зображення",
+      "galleryNext": "Наступне зображення",
+      "companyKnowledgeSource": "Затверджені знання компанії",
+"examLockActive": "Kompis недоступний, доки триває офіційний іспит."
     },
     "hub": {
       "title": "Platform {name}",

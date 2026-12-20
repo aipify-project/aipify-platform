@@ -1,5 +1,9 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseMeetingList } from "@/lib/app-portal/meetings";
+import {
+  parseGlobalSearchResult,
+  searchGlobalKnowledgeDocuments,
+} from "@/lib/document-knowledge";
 import { parseEmployeeAnswer } from "@/lib/employee-knowledge-engine";
 import type { Translator } from "@/lib/i18n/translate";
 import type { KompisCatalogProductCard } from "./load-app-catalog-for-ask";
@@ -10,6 +14,7 @@ import {
   sanitizeKompisThumbnailUrl,
   type KompisStructuredComponent,
 } from "./structured-components";
+import { resolveKompisTrustedTimeZone } from "./trusted-local-clock";
 
 type InteractiveAskSource = {
   id: string;
@@ -25,6 +30,7 @@ const GALLERY_INTENT =
 const TABLE_INTENT = /(compare|comparison|sammenlign|sammenligning|table|tabell)/i;
 const MEETINGS_HREF = "/app/kompis-bedrift/meetings";
 const KNOWLEDGE_HREF = "/app/kompis-bedrift/knowledge";
+const DOCUMENTS_HREF = "/app/kompis-bedrift/documents";
 
 export type InteractiveAskAttachment = {
   answer: string;
@@ -63,7 +69,11 @@ export async function attachInteractiveKompisAsk(input: {
     input.scope.allowBedriftInternalKnowledge &&
     input.supabase
   ) {
-    const company = await loadAuthorizedCompanyKnowledge(input.supabase, input.message);
+    const company = await loadAuthorizedCompanyKnowledge(
+      input.supabase,
+      input.message,
+      input.t,
+    );
     if (company) {
       usedCompanyKnowledge = true;
       const coreUnknown =
@@ -82,6 +92,34 @@ export async function attachInteractiveKompisAsk(input: {
         href: KNOWLEDGE_HREF,
       });
     }
+    const documents = await loadAuthorizedCompanyDocuments(input.supabase, input.message);
+    if (documents.length > 0) {
+      usedCompanyKnowledge = true;
+      const coreUnknown =
+        !answer.trim() ||
+        answer.trim() === input.unknown ||
+        answer.trim() === input.t("platform.platformKompis.assistant.insufficientEvidence");
+      const documentAnswer = documents
+        .map((doc) =>
+          doc.description.trim()
+            ? `${doc.title}: ${doc.description.trim()}`
+            : doc.title,
+        )
+        .join("\n");
+      if (coreUnknown && !company) {
+        answer = documentAnswer;
+      } else if (!answer.includes(documents[0]!.title)) {
+        answer = `${answer}\n\n${documentAnswer}`;
+      }
+      for (const doc of documents) {
+        sources.push({
+          id: doc.id,
+          label: doc.title,
+          kind: "company_document",
+          href: sanitizeKompisComponentHref(DOCUMENTS_HREF) ?? DOCUMENTS_HREF,
+        });
+      }
+    }
   }
 
   if (input.scope.workspace === "app" && looksLikeCalendarAsk(input.message, input.pathname)) {
@@ -89,6 +127,7 @@ export async function attachInteractiveKompisAsk(input: {
       await loadAuthorizedCalendarComponent({
         supabase: input.supabase,
         t: input.t,
+        locale: input.scope.locale,
       }),
     );
   }
@@ -124,6 +163,7 @@ export async function attachInteractiveKompisAsk(input: {
 async function loadAuthorizedCompanyKnowledge(
   supabase: SupabaseClient,
   question: string,
+  t: Translator,
 ): Promise<{ answer: string; sourceId: string; sourceLabel: string } | null> {
   try {
     const { data, error } = await supabase.rpc("answer_employee_question", {
@@ -142,21 +182,44 @@ async function loadAuthorizedCompanyKnowledge(
       sourceId: parsed.source_reference?.trim() || "employee-knowledge",
       sourceLabel:
         (parsed.title ?? "").trim() ||
-        "approved company knowledge",
+        t("platform.platformKompis.assistant.companyKnowledgeSource"),
     };
   } catch {
     return null;
   }
 }
 
+async function loadAuthorizedCompanyDocuments(
+  supabase: SupabaseClient,
+  question: string,
+): Promise<Array<{ id: string; title: string; description: string }>> {
+  try {
+    const data = await searchGlobalKnowledgeDocuments(supabase, question);
+    const parsed = parseGlobalSearchResult(data);
+    if (!parsed?.found) return [];
+    return parsed.documents
+      .filter((doc) => doc.status === "published")
+      .slice(0, 3)
+      .map((doc) => ({
+        id: doc.id,
+        title: doc.title,
+        description: (doc.description ?? "").slice(0, 280),
+      }));
+  } catch {
+    return [];
+  }
+}
+
 async function loadAuthorizedCalendarComponent(input: {
   supabase?: SupabaseClient;
   t: Translator;
+  locale: string;
 }): Promise<KompisStructuredComponent> {
   const title = input.t("platform.platformKompis.assistant.calendarTitle");
   const href = sanitizeKompisComponentHref(MEETINGS_HREF);
+  const timezone = resolveKompisTrustedTimeZone(input.locale);
   if (!input.supabase) {
-    return { type: "calendar", title, state: "unavailable", timezone: "UTC", events: [], href };
+    return { type: "calendar", title, state: "unavailable", timezone, events: [], href };
   }
   try {
     const { data, error } = await input.supabase.rpc("list_app_portal_meetings", {
@@ -175,18 +238,18 @@ async function loadAuthorizedCalendarComponent(input: {
         type: "calendar",
         title,
         state: forbidden ? "forbidden" : "unavailable",
-        timezone: "UTC",
+        timezone,
         events: [],
         href,
       };
     }
     const parsed = parseMeetingList(data);
     if (!parsed.found) {
-      return { type: "calendar", title, state: "unavailable", timezone: "UTC", events: [], href };
+      return { type: "calendar", title, state: "unavailable", timezone, events: [], href };
     }
     const events = parsed.items
       .filter((item) => item.status !== "cancelled")
-      .slice(0, 12)
+      .slice(0, 40)
       .map((item) => ({
         id: item.id,
         title: item.title,
@@ -199,12 +262,12 @@ async function loadAuthorizedCalendarComponent(input: {
       type: "calendar",
       title,
       state: events.length > 0 ? "ready" : "empty",
-      timezone: "UTC",
+      timezone,
       events,
       href,
     };
   } catch {
-    return { type: "calendar", title, state: "unavailable", timezone: "UTC", events: [], href };
+    return { type: "calendar", title, state: "unavailable", timezone, events: [], href };
   }
 }
 
