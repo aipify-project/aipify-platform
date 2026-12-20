@@ -12,6 +12,9 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { buildCspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
+import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +29,11 @@ export default async function CustomerProfilePage({
   const t = createTranslator(dict);
   const common = hubCommon(t);
   const labels = buildAccountProfileLabels(t);
+  const supabase = await createClient();
+  const sessionUser = await getAuthenticatedUserFromSession(supabase);
+  if (sessionUser) {
+    await preparePublicSellerSalesJourney({ supabase, authUserId: sessionUser.id });
+  }
   const view = await loadAccountProfileView();
   const params = await searchParams;
   const activeTab = parseAccountProfileTab(params.tab);

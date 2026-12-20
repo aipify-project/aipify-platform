@@ -210,7 +210,7 @@ export function AppCustomerProfilePanel({
 
       <div className="-mx-1 overflow-x-auto px-1" role="tablist" aria-label={labels.tabsAria}>
         <div className="flex min-w-max gap-2 border-b border-gray-200">
-          {ACCOUNT_PROFILE_TABS.map((tab) => {
+          {ACCOUNT_PROFILE_TABS.filter((tab) => tab !== "payout" || view.sellerPayoutAvailable).map((tab) => {
             const selected = tab === activeTab;
             const label = labels[TAB_LABEL[tab]];
             return (

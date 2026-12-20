@@ -24,7 +24,16 @@ assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
 const appLayout = read("app/app/layout.tsx");
 assert.match(appLayout, /publicSellerExistingApplicationAccess/);
 assert.match(appLayout, /existingSellerApplicationVisible/);
+assert.match(appLayout, /existingSellerApplicationVisible \|\|/);
 assert.doesNotMatch(appLayout, /bg-\[#F7F6F3\]/);
+assert.doesNotMatch(appLayout, /bg-aipify-canvas/);
+
+const salesLayoutDenied = read("app/app/sales-partner/layout.tsx");
+assert.match(salesLayoutDenied, /!publicSellerBlockedStatus\(profile\)/);
+assert.match(salesLayoutDenied, /SellerApplicationStatusPanel/);
+
+const profilePage = read("app/app/profile/page.tsx");
+assert.match(profilePage, /preparePublicSellerSalesJourney/);
 
 const invoiceDetails = read("app/app/settings/billing/invoice-details/page.tsx");
 assert.match(invoiceDetails, /SELLER_PAYOUT_ROUTE/);
@@ -49,6 +58,7 @@ assert.doesNotMatch(training, /bg-\[#F7F6F3\]/);
 const profile = read("components/app/account-profile/AppCustomerProfilePanel.tsx");
 assert.match(profile, /customerBillingLinksVisible/);
 assert.match(profile, /activeTab === "payout"/);
+assert.match(profile, /tab !== "payout" \|\| view.sellerPayoutAvailable/);
 
 const growthLayout = read("app/app/growth-partner/layout.tsx");
 assert.match(growthLayout, /mapGrowthPartnerPathToSellerPanel/);

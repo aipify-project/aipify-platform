@@ -354,7 +354,13 @@ export default async function AppLayout({
       activeProduct = presented.activeProduct;
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
 
-      if (sellerNeedsAppShell && sellerPanelAllowed) {
+      if (
+        sellerNeedsAppShell &&
+        (sellerPanelAllowed ||
+          cancelledSellerStatusVisible ||
+          existingSellerApplicationVisible ||
+          academyLearnerAllowed)
+      ) {
         const sellerPresented = presentAppNavFromCapabilities(capabilityBundle, t, {
           salesPartnerAuthorized: true,
           growthPartnersAuthorized: true,
@@ -444,9 +450,9 @@ export default async function AppLayout({
     <CustomerPortalGuard loadingLabel={t("common.loadingState.preparingContent")}>
       <TwoFactorSessionGate loadingLabel={t("common.loadingState.preparingContent")}>
       {salesPartnerGuestSurface ? (
-        <div className="min-h-screen bg-aipify-canvas">{children}</div>
+        <div className="min-h-screen bg-white">{children}</div>
       ) : layoutBranch === "personal" && !sellerNeedsAppShell ? (
-        <div className="min-h-screen bg-aipify-canvas">
+        <div className="min-h-screen bg-white">
           {personalGuestSurface &&
           (requestPathname.startsWith("/app/store") ||
             requestPathname === "/app/profile" ||
