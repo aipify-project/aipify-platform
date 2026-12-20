@@ -4,7 +4,7 @@
  * server-side store keyed by a short-lived opaque reference.
  */
 import { GROWTH_PARTNERS_ROUTE } from "@/lib/growth-partner-signup/constants";
-import { isCustomerPortalHost, isMarketingApexHost } from "@/lib/portals/hosts";
+import { isMarketingApexHost } from "@/lib/portals/hosts";
 
 export const GP_SELLER_APPLY_DRAFT_SESSION_KEY = "aipify.growth_partner_application_draft.v1";
 /** HttpOnly opaque reference only — never the draft payload. */
@@ -40,10 +40,18 @@ export function buildSellerApplyReturnPath(locale?: string | null): string {
   return `${GROWTH_PARTNERS_ROUTE}${search ? `?${search}` : ""}${GP_SELLER_APPLY_HASH}`;
 }
 
+function isAllowedSellerResumeOrigin(origin: string): boolean {
+  return (
+    origin === "https://app.aipify.ai" ||
+    origin === "https://aipify.ai" ||
+    origin === "https://www.aipify.ai"
+  );
+}
+
 export function isPublicSellerApplyReturnPath(pathnameWithSearchAndHash: string): boolean {
   try {
     const parsed = new URL(pathnameWithSearchAndHash, "https://app.aipify.ai");
-    if (parsed.origin !== "https://app.aipify.ai") return false;
+    if (!isAllowedSellerResumeOrigin(parsed.origin)) return false;
     if (parsed.pathname !== GROWTH_PARTNERS_ROUTE) return false;
     const resume = parsed.searchParams.get("resume") === "1";
     const applyHash =
@@ -54,9 +62,27 @@ export function isPublicSellerApplyReturnPath(pathnameWithSearchAndHash: string)
   }
 }
 
-/** Existing customer sign-in — lands back on the public apply section. */
+export function buildSellerApplicationContinuePath(locale?: string | null): string {
+  const lang = locale?.trim().toLowerCase();
+  return lang
+    ? `${GP_SELLER_APPLICATION_CONTINUE_ROUTE}?lang=${encodeURIComponent(lang)}`
+    : GP_SELLER_APPLICATION_CONTINUE_ROUTE;
+}
+
+export function isSellerApplicationResumePath(pathnameWithSearchAndHash: string): boolean {
+  if (isPublicSellerApplyReturnPath(pathnameWithSearchAndHash)) return true;
+  try {
+    const parsed = new URL(pathnameWithSearchAndHash, "https://app.aipify.ai");
+    if (!isAllowedSellerResumeOrigin(parsed.origin)) return false;
+    return isSellerApplicationContinuePath(parsed.pathname);
+  } catch {
+    return false;
+  }
+}
+
+/** Existing customer sign-in — resume the existing application, not the public form. */
 export function buildSellerApplicationLoginUrl(locale?: string | null): string {
-  const next = buildSellerApplyReturnPath(locale);
+  const next = buildSellerApplicationContinuePath(locale);
   const params = new URLSearchParams({
     portal: "customer",
     next,
@@ -75,20 +101,27 @@ export function buildSellerApplicationLoginAbsoluteUrl(
 }
 
 /**
- * After auth on app.aipify.ai, send applicants back to the public marketing
- * apply page. Relative `/growth-partners` on the app host is not the public form.
+ * After auth, resume through the continue route.
+ * Existing applications go to the seller panel. New applicants return to apply.
  */
 export function resolveSellerApplyPostAuthDestination(
   nextPath: string,
   host?: string | null,
   production = process.env.NODE_ENV === "production",
 ): string {
-  if (!isPublicSellerApplyReturnPath(nextPath)) return nextPath;
-  if (!production) return nextPath;
-  if (isCustomerPortalHost(host) || (!isMarketingApexHost(host) && host)) {
-    return `${PRODUCTION_MARKETING_ORIGIN}${nextPath}`;
+  if (!isSellerApplicationResumePath(nextPath)) return nextPath;
+  let locale: string | null = null;
+  try {
+    locale = new URL(nextPath, "https://app.aipify.ai").searchParams.get("lang");
+  } catch {
+    locale = null;
   }
-  return nextPath;
+  const continuePath = buildSellerApplicationContinuePath(locale);
+  if (!production) return continuePath;
+  if (isMarketingApexHost(host)) {
+    return `https://app.aipify.ai${continuePath}`;
+  }
+  return continuePath;
 }
 
 function stripDraftSecrets(payload: GpSellerDraftPayload): GpSellerDraftPayload {

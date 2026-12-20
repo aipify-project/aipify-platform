@@ -14,14 +14,14 @@ test("seller apply return path includes locale, resume flag, and apply hash", ()
   assert.equal(buildSellerApplyReturnPath("en"), "/growth-partners?lang=en&resume=1#apply");
 });
 
-test("seller login url encodes a safe return path", () => {
+test("seller login url encodes a safe continue path", () => {
   const url = buildSellerApplicationLoginUrl("en");
   const parsed = new URL(url, "https://aipify.ai");
   assert.equal(parsed.pathname, "/login");
   assert.equal(parsed.searchParams.get("portal"), "customer");
   assert.equal(parsed.searchParams.get("lang"), "en");
   const next = parsed.searchParams.get("next");
-  assert.equal(next, "/growth-partners?lang=en&resume=1#apply");
+  assert.equal(next, "/seller-application/continue?lang=en");
   assert.equal(sanitizeNextPath(next), next);
 });
 
@@ -32,13 +32,20 @@ test("public seller apply return detector", () => {
   assert.ok(!isPublicSellerApplyReturnPath("https://evil.example/growth-partners?resume=1#apply"));
 });
 
-test("post-auth destination returns applicants to the marketing apply page", () => {
+test("post-auth destination resumes through the continue route", () => {
   const next = buildSellerApplyReturnPath("en");
   assert.equal(
     resolveSellerApplyPostAuthDestination(next, "app.aipify.ai", true),
-    `https://aipify.ai${next}`,
+    "/seller-application/continue?lang=en",
   );
-  assert.equal(resolveSellerApplyPostAuthDestination(next, "aipify.ai", true), next);
+  assert.equal(
+    resolveSellerApplyPostAuthDestination(next, "aipify.ai", true),
+    "https://app.aipify.ai/seller-application/continue?lang=en",
+  );
+  assert.equal(
+    resolveSellerApplyPostAuthDestination("/seller-application/continue?lang=no", "app.aipify.ai", true),
+    "/seller-application/continue?lang=no",
+  );
   assert.equal(resolveSellerApplyPostAuthDestination("/app", "app.aipify.ai", true), "/app");
 });
 

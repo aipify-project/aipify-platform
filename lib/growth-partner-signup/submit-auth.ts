@@ -8,7 +8,7 @@ import {
   withSellerJourneyLocale,
 } from "./canonical-seller-destination";
 
-export const GP_SELLER_ONBOARDING_MIN_MS = 15_000;
+export const GP_SELLER_ONBOARDING_MIN_MS = 0;
 export const GP_SELLER_SIGNUP_FETCH_TIMEOUT_MS = 45_000;
 export const GP_SELLER_AUTH_STEP_TIMEOUT_MS = 12_000;
 export const GP_SELLER_ONBOARDING_REDIRECT_WATCHDOG_MS = 8_000;

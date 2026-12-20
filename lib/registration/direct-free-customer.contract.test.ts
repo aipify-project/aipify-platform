@@ -113,7 +113,7 @@ assert.match(registerForm, /product_intent: "kompis_web"/);
 assert.match(registerForm, /resolvePostRegistrationContinueHref\("\/app"/);
 assert.match(startPage, /product_intent: "kompis_web"/);
 assert.match(startPage, /resolvePostRegistrationContinueHref\("\/app"/);
-assert.match(sellerForm, /remainingSellerOnboardingWaitMs/);
+assert.match(sellerForm, /growth-partner-application-status/);
 assert.match(sellerForm, /setOnboardingOpen\(false\)/);
 assert.match(startPage, /companyRequired=\{false\}/);
 assert.match(startPage, /companyLabel: `\$\{checkoutLabels.companyLabel\} \(\$\{labels.signupCard.websiteOptional\}\)`/);
@@ -124,6 +124,7 @@ assert.match(
 assert.match(sellerForm, /product_intent: "growth_partner"/);
 
 assert.equal(isSellerContinuationPath("/app/growth-partner"), true);
+assert.equal(isSellerContinuationPath("/seller-application/continue"), true);
 assert.equal(isSellerContinuationPath("/app"), false);
 
 const parsed = parseDirectFreeCustomerResult({

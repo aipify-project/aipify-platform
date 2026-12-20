@@ -12,8 +12,14 @@ import { createClient } from "@/lib/supabase/server";
 export const dynamic = "force-dynamic";
 
 /** Existing applications resume seller status. New applicants return to the public apply flow. */
-export default async function SellerApplicationContinuePage() {
-  const locale = await getLocale();
+export default async function SellerApplicationContinuePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}) {
+  const params = await searchParams;
+  const queryLang = params.lang?.trim().toLowerCase() ?? "";
+  const locale = queryLang || (await getLocale());
   const supabase = await createClient();
   const user = await resolveGrowthPartnerSignupUser(supabase);
 

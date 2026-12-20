@@ -4,7 +4,7 @@ import { Building2, Handshake, UserPlus } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ComponentProps } from "react";
 import { sanitizeNextPath } from "@/lib/auth/safe-next-path";
-import { isPublicSellerApplyReturnPath } from "@/lib/growth-partner-signup/application-resume";
+import { isSellerApplicationResumePath } from "@/lib/growth-partner-signup/application-resume";
 import type { PwaInstallLabels } from "@/lib/pwa/types";
 import LoginForm from "./LoginForm";
 import {
@@ -63,7 +63,7 @@ export function LoginPortalExperience({
       return;
     }
     const next = sanitizeNextPath(searchParams.get("next"));
-    if (next && isPublicSellerApplyReturnPath(next)) {
+    if (next && isSellerApplicationResumePath(next)) {
       setSelection("customer");
     }
   }, [searchParams]);

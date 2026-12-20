@@ -1565,5 +1565,54 @@
         "status": "Dostępne"
       }
     }
+  },
+  "billingExperience": {
+    "principle": "Aipify obsługuje oba sposoby zakupu — zapłać teraz, aby działać szybko, albo zatwierdź i przeprowadź zakup w większej organizacji.",
+    "commercialPrinciple": {
+      "instant": "Natychmiastowa aktywacja: szybki start dla klientów, którzy mogą od razu podjąć decyzję zakupową.",
+      "enterprise": "Zakupy korporacyjne: uporządkowany proces zakupu dla organizacji z wymaganiami akceptacji.",
+      "footer": "Aipify Group AS obsługuje obie grupy klientów jednakowo dobrze. Z Norwegii. Dla świata."
+    },
+    "instantActivation": {
+      "title": "Natychmiastowa aktywacja",
+      "description": "Dla startupów, freelancerów, MŚP i zespołów, które chcą od razu korzystać z Aipify.",
+      "message": "Aktywuj subskrypcję od razu i zacznij korzystać z Aipify w ciągu kilku minut.",
+      "activateWith": "Dostępni dostawcy płatności",
+      "checkout": "Aktywuj teraz",
+      "checkingOut": "Uruchamianie płatności…"
+    },
+    "enterpriseProcurement": {
+      "title": "Zakupy korporacyjne",
+      "description": "Dla organizacji, które potrzebują zamówień zakupu, fakturowania, akceptacji zakupów i indywidualnych warunków płatności.",
+      "message": "Aipify obsługuje ustalone praktyki zakupowe — zamówienia zakupu, DNB Invoice, przelew bankowy, elastyczne terminy płatności i umowy ramowe dla większych organizacji.",
+      "manageLink": "Dane do faktury i zakupy korporacyjne",
+      "supportedMethodsLabel": "Obsługiwane metody zakupu",
+      "methods": {
+        "dnb_invoice": "DNB Invoice",
+        "purchase_orders": "Zamówienia zakupu (PO)",
+        "bank_transfer": "Przelew bankowy",
+        "terms_30": "Termin 30 dni",
+        "terms_60": "Termin 60 dni",
+        "terms_90": "Termin 90 dni",
+        "framework_agreements": "Umowy ramowe"
+      },
+      "actions": {
+        "contact_enterprise_team": "Skontaktuj się z zespołem korporacyjnym",
+        "request_invoice_account": "Poproś o konto fakturowe",
+        "purchase_order_support": "Wsparcie zamówień zakupu",
+        "dnb_invoice_setup": "Konfiguracja DNB Invoice"
+      }
+    },
+    "smartRouting": {
+      "title": "Jak chcesz kupić Aipify?",
+      "instant": {
+        "label": "Natychmiastowa aktywacja",
+        "description": "Dla mniejszych zespołów i firm."
+      },
+      "enterprise": {
+        "label": "Zakupy korporacyjne",
+        "description": "Dla organizacji, które potrzebują fakturowania lub wewnętrznych akceptacji."
+      }
+    }
   }
 }

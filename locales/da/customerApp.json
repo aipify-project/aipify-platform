@@ -23568,51 +23568,51 @@
     }
   },
   "billingExperience": {
-    "principle": "Aipify supports both purchasing behaviors — pay now for speed, approve and procure for enterprise scale.",
+    "principle": "Aipify understøtter begge købsformer — betal nu for hastighed, eller godkend og indkøb for større organisationer.",
     "commercialPrinciple": {
-      "instant": "Instant Activation: fast onboarding for customers who can make immediate purchasing decisions.",
-      "enterprise": "Enterprise Procurement: structured purchasing workflows for organizations with approval requirements.",
-      "footer": "Aipify Group AS serves both customer segments equally well. From Norway. For the world."
+      "instant": "Øjeblikkelig aktivering: hurtig start for kunder, der kan træffe købsbeslutninger med det samme.",
+      "enterprise": "Virksomhedsindkøb: strukturerede købsforløb for organisationer med godkendelseskrav.",
+      "footer": "Aipify Group AS betjener begge kundegrupper lige godt. Fra Norge. For verden."
     },
     "instantActivation": {
-      "title": "Instant Activation",
-      "description": "Designed for startups, freelancers, SMBs and fast-moving teams that want immediate access to Aipify.",
-      "message": "Activate your subscription instantly and start using Aipify within minutes.",
-      "activateWith": "Available Payment Providers",
-      "checkout": "Activate now",
-      "checkingOut": "Starting checkout…"
+      "title": "Øjeblikkelig aktivering",
+      "description": "Designet til startups, freelancere, SMB'er og teams, der vil i gang med Aipify med det samme.",
+      "message": "Aktivér abonnementet med det samme, og begynd at bruge Aipify inden for få minutter.",
+      "activateWith": "Tilgængelige betalingsudbydere",
+      "checkout": "Aktivér nu",
+      "checkingOut": "Starter betaling…"
     },
     "enterpriseProcurement": {
-      "title": "Enterprise Procurement",
-      "description": "Built for organizations requiring purchase orders, invoicing, procurement approvals, and customized payment arrangements.",
-      "message": "Aipify supports established procurement practices — purchase orders, DNB Invoice, bank transfer, flexible payment terms, and framework agreements for larger organizations.",
-      "manageLink": "Invoice details & enterprise procurement",
-      "supportedMethodsLabel": "Supported procurement methods",
+      "title": "Virksomhedsindkøb",
+      "description": "Designet til organisationer, der har brug for indkøbsordrer, fakturering, indkøbsgodkendelser og tilpassede betalingsaftaler.",
+      "message": "Aipify understøtter etablerede indkøbsrutiner — indkøbsordrer, DNB Invoice, bankoverførsel, fleksible betalingsvilkår og rammeaftaler for større organisationer.",
+      "manageLink": "Fakturadetaljer og virksomhedsindkøb",
+      "supportedMethodsLabel": "Understøttede indkøbsmetoder",
       "methods": {
         "dnb_invoice": "DNB Invoice",
-        "purchase_orders": "Purchase Orders (PO)",
-        "bank_transfer": "Bank Transfer",
-        "terms_30": "30-Day Terms",
-        "terms_60": "60-Day Terms",
-        "terms_90": "90-Day Terms",
-        "framework_agreements": "Framework Agreements"
+        "purchase_orders": "Indkøbsordrer (PO)",
+        "bank_transfer": "Bankoverførsel",
+        "terms_30": "30 dages betalingsfrist",
+        "terms_60": "60 dages betalingsfrist",
+        "terms_90": "90 dages betalingsfrist",
+        "framework_agreements": "Rammeaftaler"
       },
       "actions": {
-        "contact_enterprise_team": "Contact Enterprise Team",
-        "request_invoice_account": "Request Invoice Account",
-        "purchase_order_support": "Purchase Order Support",
-        "dnb_invoice_setup": "DNB Invoice Setup"
+        "contact_enterprise_team": "Kontakt virksomhedsteamet",
+        "request_invoice_account": "Anmod om fakturakonto",
+        "purchase_order_support": "Support til indkøbsordrer",
+        "dnb_invoice_setup": "Opsætning af DNB Invoice"
       }
     },
     "smartRouting": {
-      "title": "How would you like to purchase Aipify?",
+      "title": "Hvordan vil du købe Aipify?",
       "instant": {
-        "label": "Instant activation",
-        "description": "Ideal for smaller teams and businesses."
+        "label": "Øjeblikkelig aktivering",
+        "description": "Passer til mindre teams og virksomheder."
       },
       "enterprise": {
-        "label": "Enterprise procurement",
-        "description": "Ideal for organizations requiring invoicing or internal approvals."
+        "label": "Virksomhedsindkøb",
+        "description": "Passer til organisationer, der har brug for fakturering eller interne godkendelser."
       }
     }
   },

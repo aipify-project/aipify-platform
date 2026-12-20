@@ -34,7 +34,8 @@ const form = readFileSync(
 );
 assert.match(form, /SellerOnboardingPopup/);
 assert.match(form, /submitLockRef/);
-assert.match(form, /GP_SELLER_ONBOARDING_MIN_MS/);
+assert.doesNotMatch(form, /remainingSellerOnboardingWaitMs/);
+assert.match(form, /growth-partner-application-status/);
 assert.match(form, /onboardingPhase === "received"/);
 assert.match(form, /setOnboardingOpen\(true\)/);
 assert.match(form, /onboardingReceived/);

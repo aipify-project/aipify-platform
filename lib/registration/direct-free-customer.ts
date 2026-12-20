@@ -73,6 +73,7 @@ export function isSellerContinuationPath(pathname: string | null | undefined): b
   return (
     path.startsWith("/app/growth-partner") ||
     path.startsWith("/app/sales-partner") ||
+    path.startsWith("/seller-application") ||
     path.startsWith("/growth-partners") ||
     path.includes("/growth-partners")
   );
