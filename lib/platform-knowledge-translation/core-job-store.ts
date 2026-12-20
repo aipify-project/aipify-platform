@@ -81,6 +81,28 @@ export async function createCoreTranslationJob(
   };
 }
 
+export async function startCoreTranslationJob(
+  supabase: SupabaseClient,
+  jobId: string,
+): Promise<boolean> {
+  const { data, error } = await supabase.rpc("start_platform_knowledge_translation_job", {
+    p_job_id: jobId,
+  });
+  if (error || !data || typeof data !== "object") return false;
+  return (data as { ok?: boolean }).ok === true;
+}
+
+export async function recordCoreTranslationUnit(
+  supabase: SupabaseClient,
+  payload: Record<string, unknown>,
+): Promise<boolean> {
+  const { data, error } = await supabase.rpc("record_platform_knowledge_translation_unit", {
+    p_payload: payload,
+  });
+  if (error || !data || typeof data !== "object") return false;
+  return (data as { ok?: boolean }).ok === true;
+}
+
 export async function listCoreTranslationJobs(
   supabase: SupabaseClient,
   limit = 50,

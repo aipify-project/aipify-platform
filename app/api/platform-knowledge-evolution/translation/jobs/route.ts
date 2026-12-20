@@ -11,6 +11,11 @@ export async function GET() {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+    const { data: isAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
+    if (adminError || isAdmin !== true) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const coreJobs = await listCoreTranslationJobs(supabase);
     if (coreJobs) {
       return NextResponse.json({

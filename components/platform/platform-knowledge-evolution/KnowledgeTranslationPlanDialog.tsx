@@ -114,33 +114,55 @@ export function KnowledgeTranslationPlanDialog({
     setBusy(true);
     setStartMessage(null);
     try {
-      const res = await fetch("/api/platform-knowledge-evolution/translation/start", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ confirm: "start_translation_job", job_id: jobId }),
-      });
-      const json = (await res.json()) as {
-        error?: string;
-        note?: string;
-        mock?: boolean;
-        counts?: { completed?: number; failed?: number; skipped?: number };
-      };
-      if (!res.ok) {
-        setStartMessage(
-          json.error === "pricing_unavailable" || json.error === "paid_translation_not_armed"
-            ? labels.startBlockedPricing
-            : json.error === "empty_plan"
-              ? labels.startBlockedEmpty
-              : json.error === "job_not_found"
-                ? labels.startBlockedJob
-                : json.note || labels.startBlockedPricing,
-        );
-        return;
+      let saved = 0;
+      let mock = false;
+      let remaining = 1;
+      const excludeKeys = new Set<string>();
+      for (let attempt = 0; attempt < 40 && remaining > 0; attempt += 1) {
+        const res = await fetch("/api/platform-knowledge-evolution/translation/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            confirm: "start_translation_job",
+            job_id: jobId,
+            exclude_unit_keys: [...excludeKeys],
+          }),
+        });
+        const json = (await res.json()) as {
+          error?: string;
+          note?: string;
+          mock?: boolean;
+          counts?: { completed?: number; failed?: number; skipped?: number; remaining?: number };
+          results?: Array<{ identityKey?: string; targetLocale?: string; status?: string }>;
+        };
+        if (!res.ok) {
+          setStartMessage(
+            json.error === "pricing_unavailable" || json.error === "paid_translation_not_armed"
+              ? labels.startBlockedPricing
+              : json.error === "empty_plan"
+                ? labels.startBlockedEmpty
+                : json.error === "job_not_found"
+                  ? labels.startBlockedJob
+                  : json.note || labels.startBlockedPricing,
+          );
+          return;
+        }
+        saved += json.counts?.completed ?? 0;
+        mock = mock || json.mock === true;
+        remaining = json.counts?.remaining ?? 0;
+        for (const row of json.results ?? []) {
+          if (
+            (row.status === "failed" || row.status === "conflict") &&
+            row.identityKey &&
+            row.targetLocale
+          ) {
+            excludeKeys.add(`${row.identityKey}::${row.targetLocale}`.toLowerCase());
+          }
+        }
       }
-      const saved = json.counts?.completed ?? 0;
       setStartMessage(
         `${labels.startDraftsSaved.replace("{count}", String(saved))}${
-          json.mock ? ` ${labels.startMockNote}` : ""
+          mock ? ` ${labels.startMockNote}` : ""
         }`,
       );
     } catch {
