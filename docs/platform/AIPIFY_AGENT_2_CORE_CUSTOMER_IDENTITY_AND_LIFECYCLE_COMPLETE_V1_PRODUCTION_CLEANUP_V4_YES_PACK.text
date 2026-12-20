@@ -9,6 +9,18 @@ Prior YES YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V3 applied unc
 Unchanged cleanup V3 failed closed twice. Customer delete cascaded across 2487 customer foreign keys while max_locks_per_transaction is 64.
 PostgreSQL raised out of shared memory. Both attempts rolled back. No unused customer, leftover identity, preserved customer, seller relation, or invoice was deleted.
 
+Commit with candidates and RESULT: b5032b475ca4c61b8d3c6ea824bc6e7658739643
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_prepare.sql
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_drop_fk_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_delete_children_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_finalize.sql
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_restore_fk_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_drop_state.sql
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/sql-candidates/production_unused_test_account_cleanup_v4.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/b5032b475ca4c61b8d3c6ea824bc6e7658739643/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+Pack commit: pending until this pack revision is pushed.
+
 Apply order:
 1. Prepare V4 state, snapshot customer/organization foreign keys, delete unused fixture trust audit rows
 2. Drop snapshotted foreign keys one at a time until remaining_to_drop = 0
