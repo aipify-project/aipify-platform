@@ -12,6 +12,7 @@ import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commerc
 import {
   MERCHANT_SALES_LINK_WRITES_ACTIVATED,
   buildMerchantCicShareBundle,
+  mapMerchantSalesLinkList,
   validateMerchantSalesLinkDraft,
 } from "@/lib/sales-partner-commercial-product/merchant-sales-links";
 import {
@@ -99,39 +100,40 @@ export async function GET(request: Request) {
         }
       : null;
 
-    if (!MERCHANT_SALES_LINK_WRITES_ACTIVATED) {
-      return NextResponse.json({
-        ok: true,
-        program_id: programId,
-        links: [],
-        empty_verified: true,
-        writes_activated: false,
-        notice: "sales_links_core_pending",
-        shareTemplates,
-        collections,
-        publishedProductCount: published.length,
-        persistence: OPERATIONAL_REGISTER_PERSISTENCE,
-      });
-    }
-
     const { data, error } = await supabase.rpc("list_sales_partner_merchant_sales_links", {
       p_program_key: "tenant_commercial",
     });
     if (error) {
       return NextResponse.json(
-        { error: error.message, ok: false, writes_activated: true },
-        { status: 500 },
+        {
+          error: error.message,
+          ok: false,
+          writes_activated: MERCHANT_SALES_LINK_WRITES_ACTIVATED,
+          notice: "sales_links_unavailable",
+        },
+        { status: 503 },
       );
     }
 
     const payload = (data ?? {}) as { ok?: boolean; links?: unknown[]; program_id?: string };
-    const links = Array.isArray(payload.links) ? payload.links : [];
+    if (payload.ok !== true) {
+      return NextResponse.json(
+        {
+          ok: false,
+          writes_activated: MERCHANT_SALES_LINK_WRITES_ACTIVATED,
+          notice: "sales_links_unavailable",
+        },
+        { status: 503 },
+      );
+    }
+    const links = mapMerchantSalesLinkList(payload.links);
     return NextResponse.json({
-      ok: payload.ok === true,
+      ok: true,
       program_id: payload.program_id ?? programId,
       links,
       empty_verified: links.length === 0,
-      writes_activated: true,
+      writes_activated: MERCHANT_SALES_LINK_WRITES_ACTIVATED,
+      notice: MERCHANT_SALES_LINK_WRITES_ACTIVATED ? null : "sales_link_writer_not_activated",
       shareTemplates,
       collections,
       publishedProductCount: published.length,
@@ -233,6 +235,73 @@ export async function POST(request: Request) {
     });
   } catch (err) {
     const message = err instanceof Error ? err.message : "sales_links_write_failed";
+    const access_state = isDatabaseExecutionError(message)
+      ? "database_execution_error"
+      : classifyAppPortalError(message);
+    return NextResponse.json(
+      { error: message, access_state, saved: false },
+      { status: rpcErrorStatus(message, access_state) },
+    );
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+    const access = await requireReadyAppPortalContext(supabase);
+    if (!access.ok) return access.response;
+
+    const permission = await requireOrganizationViewPermission(
+      supabase,
+      "settings.manage",
+      "settings.manage",
+    );
+    if (!permission.ok) return permission.response;
+
+    const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+    const linkId = typeof body?.linkId === "string" ? body.linkId.trim() : "";
+    const confirmation = body?.confirmation === true;
+    if (!linkId || !confirmation) {
+      return NextResponse.json(
+        { saved: false, persisted: false, error: "confirmation_required" },
+        { status: 400 },
+      );
+    }
+
+    if (!MERCHANT_SALES_LINK_WRITES_ACTIVATED) {
+      return NextResponse.json({
+        saved: false,
+        persisted: false,
+        notice: "sales_link_writer_not_activated",
+      });
+    }
+
+    const idempotencyKey =
+      typeof body?.idempotencyKey === "string" && body.idempotencyKey.trim()
+        ? body.idempotencyKey.trim()
+        : `sales-link-revoke:${linkId}:${Date.now()}`;
+
+    const { data, error } = await supabase.rpc("revoke_sales_partner_merchant_sales_link", {
+      p_link_id: linkId,
+      p_confirmation: true,
+      p_idempotency_key: idempotencyKey,
+    });
+    if (error) {
+      return NextResponse.json({ saved: false, persisted: false, error: error.message }, { status: 500 });
+    }
+
+    const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; reason?: string; link?: unknown };
+    return NextResponse.json({
+      saved: payload.ok === true && payload.persisted === true,
+      persisted: payload.persisted === true,
+      link: payload.link ?? null,
+      notice: payload.reason ?? null,
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "sales_links_revoke_failed";
     const access_state = isDatabaseExecutionError(message)
       ? "database_execution_error"
       : classifyAppPortalError(message);

@@ -50,6 +50,9 @@ export async function POST(request: Request) {
       surface?: string;
     };
     if (!body.action) return NextResponse.json({ error: "action required" }, { status: 400 });
+    if (body.action === "generate_quiz") {
+      return NextResponse.json({ error: "quiz_generation_unavailable" }, { status: 409 });
+    }
 
     const payload = body.payload ?? {};
     const surface = body.surface ?? "platform";

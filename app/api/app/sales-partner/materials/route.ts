@@ -91,7 +91,8 @@ export async function GET(request: Request) {
       if (error) {
         return NextResponse.json(
           {
-            found: true,
+            found: false,
+            error: "materials_unavailable",
             materials: [],
             favorite_ids: [],
             personal_sales_link: null,
@@ -99,12 +100,25 @@ export async function GET(request: Request) {
             program_id: access.programId,
             writes_activated: MERCHANT_MATERIALS_WRITES_ACTIVATED,
             notice: "tenant_materials_unconfigured",
-            empty_reason: "no_tenant_materials_yet",
           },
-          { headers: NO_STORE },
+          { status: 503, headers: NO_STORE },
         );
       }
       const payload = (data ?? {}) as { ok?: boolean; materials?: unknown[]; program_id?: string };
+      if (payload.ok === false) {
+        return NextResponse.json(
+          {
+            found: false,
+            error: "materials_unavailable",
+            materials: [],
+            access_source: access.source,
+            program_id: payload.program_id ?? access.programId,
+            writes_activated: MERCHANT_MATERIALS_WRITES_ACTIVATED,
+            notice: "tenant_materials_unconfigured",
+          },
+          { status: 503, headers: NO_STORE },
+        );
+      }
       return NextResponse.json(
         {
           found: true,

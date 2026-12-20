@@ -76,6 +76,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
   const [categories, setCategories] = useState<Array<{ key: string; title: string; active: boolean }>>(
     [],
   );
+  const [categoriesPhase, setCategoriesPhase] = useState<"loading" | "ready" | "error">("loading");
   const [draftTitle, setDraftTitle] = useState("");
   const [draftKey, setDraftKey] = useState("");
   const [draftCategory, setDraftCategory] = useState("links");
@@ -142,6 +143,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
   }
 
   async function loadCategories() {
+    setCategoriesPhase("loading");
     try {
       const res = await fetch("/api/platform/sellers/materials/categories", { cache: "no-store" });
       const body = (await res.json().catch(() => null)) as {
@@ -150,6 +152,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
       } | null;
       if (!res.ok || !body?.found || !Array.isArray(body.categories)) {
         setCategories([]);
+        setCategoriesPhase("error");
         return;
       }
       setCategories(
@@ -161,9 +164,64 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
           }))
           .filter((row) => row.key && row.title),
       );
+      setCategoriesPhase("ready");
     } catch {
       setCategories([]);
+      setCategoriesPhase("error");
     }
+  }
+
+  async function previewOrDownload(item: MarketingMaterialRecord, mode: "preview" | "download") {
+    setNotice(null);
+    if (item.type === "link" && isValidHttpsUrl(item.assetPath)) {
+      if (mode === "preview") {
+        window.open(item.assetPath, "_blank", "noopener,noreferrer");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(item.assetPath);
+      } catch {
+        setNotice(labels.actions.retry);
+      }
+      return;
+    }
+    if (item.type === "email") {
+      const text = [item.emailSubject, item.emailBody].filter(Boolean).join("\n\n");
+      if (!text) {
+        setNotice(labels.unavailable);
+        return;
+      }
+      if (mode === "preview") {
+        setNotice(text);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        setNotice(labels.actions.retry);
+      }
+      return;
+    }
+    const res = await fetch(
+      `/api/platform/sellers/materials/storage?material_id=${encodeURIComponent(item.id)}`,
+      { cache: "no-store" },
+    );
+    const body = (await res.json().catch(() => null)) as { signed_url?: string; error?: string } | null;
+    if (!res.ok || !body?.signed_url) {
+      setNotice(
+        body?.error === "storage_not_activated" ? labels.gates.storageOffBody : labels.actions.retry,
+      );
+      return;
+    }
+    if (mode === "preview") {
+      window.open(body.signed_url, "_blank", "noopener,noreferrer");
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = body.signed_url;
+    a.rel = "noopener noreferrer";
+    a.download = "";
+    a.click();
   }
 
   useEffect(() => {
@@ -836,6 +894,22 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                   <div className="mt-3">
                     <AipifyStatusBadge kind={statusKind(item.status)} label={labels.status[item.status]} />
                   </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void previewOrDownload(item, "preview")}
+                      className="rounded-lg border px-2 py-1 text-xs font-semibold"
+                    >
+                      {labels.actions.preview}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void previewOrDownload(item, "download")}
+                      className="rounded-lg border px-2 py-1 text-xs font-semibold"
+                    >
+                      {labels.actions.download}
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
@@ -876,6 +950,19 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                   </button>
                 </div>
               )}
+              {categoriesPhase === "error" ? (
+                <div className="mt-4 space-y-3">
+                  <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.gates.backendOffBody}</p>
+                  <button
+                    type="button"
+                    className="rounded-xl border px-3 py-2 text-sm font-semibold"
+                    onClick={() => void loadCategories()}
+                  >
+                    {labels.actions.retry}
+                  </button>
+                </div>
+              ) : null}
+              {categoriesPhase === "ready" ? (
               <ul className="mt-4 space-y-2 text-sm">
                 {categories.length === 0 ? (
                   <li className="text-[color:var(--aipify-text-secondary)]">{labels.empty.body}</li>
@@ -891,6 +978,7 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                   ))
                 )}
               </ul>
+              ) : null}
             </article>
           ) : null}
 
@@ -1009,6 +1097,22 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                           </td>
                           <td className="px-4 py-3">
                             <div className="flex flex-wrap gap-2">
+                              <button
+                                type="button"
+                                onClick={() => void previewOrDownload(item, "preview")}
+                                className="rounded-lg border px-2 py-1 text-xs font-semibold"
+                              >
+                                {labels.actions.preview}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => void previewOrDownload(item, "download")}
+                                className="rounded-lg border px-2 py-1 text-xs font-semibold"
+                              >
+                                {item.type === "link" || item.type === "email"
+                                  ? labels.actions.copyLink
+                                  : labels.actions.download}
+                              </button>
                               {item.status !== "published" ? (
                                 <button
                                   type="button"

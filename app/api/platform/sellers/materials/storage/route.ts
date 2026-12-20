@@ -14,6 +14,7 @@ import {
   assertMarketingMaterialsUploadBytes,
   buildMarketingMaterialsObjectPath,
 } from "@/lib/marketing-materials/storage-path";
+import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
 import { createClient } from "@/lib/supabase/server";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -124,5 +125,63 @@ export async function POST(request: Request) {
     );
   } catch {
     return NextResponse.json({ error: "storage_intent_failed" }, { status: 500, headers: NO_STORE });
+  }
+}
+
+/** Platform Admin — short-lived signed preview/download. Never returns a public bucket URL. */
+export async function GET(request: Request) {
+  try {
+    const supabase = await createClient();
+    const denied = await guardPrivilegedPlatformApi(supabase);
+    if (denied) return denied;
+
+    if (!isMarketingMaterialsStorageActivated()) {
+      return NextResponse.json(
+        { found: false, error: "storage_not_activated" },
+        { status: 403, headers: NO_STORE },
+      );
+    }
+
+    const materialId = new URL(request.url).searchParams.get("material_id")?.trim() ?? "";
+    if (!materialId) {
+      return NextResponse.json({ error: "invalid_material_id" }, { status: 400, headers: NO_STORE });
+    }
+
+    const listed = await callCspRpc(supabase, "csp_list_sales_materials", {
+      p_include_unpublished: true,
+    });
+    if (!listed.ready) {
+      const closed = failClosedJson(listed);
+      return NextResponse.json(closed.body, { status: closed.status, headers: NO_STORE });
+    }
+    const materials = Array.isArray((listed.data as { materials?: unknown[] } | null)?.materials)
+      ? ((listed.data as { materials: Array<Record<string, unknown>> }).materials)
+      : [];
+    const match = materials.find((row) => String(row.id ?? "") === materialId);
+    const assetPath = typeof match?.asset_path === "string" ? match.asset_path.trim() : "";
+    if (!match || !assetPath) {
+      return NextResponse.json({ error: "not_found" }, { status: 404, headers: NO_STORE });
+    }
+    if (!assetPath.startsWith("marketing/") || assetPath.includes("..")) {
+      return NextResponse.json({ error: "unsafe_path" }, { status: 400, headers: NO_STORE });
+    }
+
+    const { data, error } = await supabase.storage
+      .from(MARKETING_MATERIALS_STORAGE.bucket)
+      .createSignedUrl(assetPath, MARKETING_MATERIALS_SIGNED_URL_TTL_SECONDS);
+    if (error || !data?.signedUrl) {
+      return NextResponse.json({ error: "signed_download_failed" }, { status: 500, headers: NO_STORE });
+    }
+
+    return NextResponse.json(
+      {
+        found: true,
+        signed_url: data.signedUrl,
+        ttl_seconds: MARKETING_MATERIALS_SIGNED_URL_TTL_SECONDS,
+      },
+      { headers: NO_STORE },
+    );
+  } catch {
+    return NextResponse.json({ error: "download_failed" }, { status: 500, headers: NO_STORE });
   }
 }

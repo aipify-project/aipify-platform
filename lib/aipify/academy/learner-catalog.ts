@@ -21,7 +21,14 @@ export type LearnerCourse = AcademyCourse & {
   issuer_name?: string | null;
   certification_required?: boolean;
   source?: "phase94" | "studio";
-  modules?: Array<{ id: string; title: string; module_order: number }>;
+  modules?: Array<{
+    id: string;
+    title: string;
+    module_order: number;
+    module_type?: string;
+    content?: Record<string, unknown>;
+    estimated_minutes?: number;
+  }>;
 };
 
 export type LearnerCatalog = {

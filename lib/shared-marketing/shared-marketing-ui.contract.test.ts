@@ -30,6 +30,10 @@ const hub = readFileSync(
 );
 assert.match(hub, /SharedMarketingBannerLibraryPanel/);
 assert.match(hub, /tab=banners/);
+assert.match(
+  readFileSync(join(root, "components/shared-marketing/SharedMarketingBannerLibraryPanel.tsx"), "utf8"),
+  /mapBannerRows/,
+);
 
 const overview = readFileSync(
   join(root, "components/app/sales-partner-commercial/SalesPartnerRecruitmentOverviewCard.tsx"),
