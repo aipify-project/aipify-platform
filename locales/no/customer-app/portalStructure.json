@@ -7122,7 +7122,7 @@
         "businessPackAdoption": "Forretningspakkevedtak",
         "strategicExecution": "Strategisk gjennomføring",
         "riskResilience": "Risiko og resiliens",
-        "automationReadiness": "Automatisering Leslighet",
+        "automationReadiness": "Automatiseringsberedskap",
         "organizationalIntelligence": "Organisasjonsinnsikt"
       },
       "priorityLevels": {
@@ -7837,158 +7837,158 @@
     },
     "enterpriseReadiness": {
       "title": "Virksomhetsberedskap",
-      "subtitle": "Evaluer, overvåk og forbedre din beredskap for vekst, skalering, overholdelse og virksomhetsnivå.",
-      "loading": "Aipify vurderer organisasjonsberedskap...",
-      "principle": "Leseresultater er veiledningsverktøy — endelige beslutninger og forberedelsesstrategier forblir med lederskap.",
-      "advisoryNote": "Lese vurderinger er rådgivning og utgjør ikke formell sertifisering.",
-      "emptyTitle": "Ingen beredskabsvurderinger er fullført ennå.",
-      "emptyBody": "Aipify hjelper organisasjoner til å forberede seg på bærekraftig vekst og virksomhetsnivå.",
-      "emptyCta": "Begynn å vurdere leselighet",
-      "accessDenied": "Tilgang til selskapet krever eiergodkjenning eller eksplisitt støtte.",
+      "subtitle": "Vurder, følg opp og forbedre beredskapen for vekst, skalering, etterlevelse og drift på virksomhetsnivå.",
+      "loading": "Aipify vurderer organisasjonens beredskap…",
+      "principle": "Beredskapsscorer er veiledningsverktøy — endelige beslutninger og forberedelsesstrategier forblir hos ledelsen.",
+      "advisoryNote": "Beredskapsvurderinger er rådgivende og utgjør ikke formell sertifisering.",
+      "emptyTitle": "Ingen beredskapsvurderinger er fullført ennå.",
+      "emptyBody": "Aipify hjelper organisasjoner å forberede seg på bærekraftig vekst og drift på virksomhetsnivå.",
+      "emptyCta": "Start beredskapsvurdering",
+      "accessDenied": "Tilgang til virksomhetsberedskap krever eiergodkjenning eller eksplisitt tildeling.",
       "filters": {
-        "search": "Søkevurderinger, kategorier...",
-        "category": "Category",
+        "search": "Søk i vurderinger og kategorier…",
+        "category": "Kategori",
         "readinessLevel": "Beredskapsnivå",
-        "priority": "Priority",
-        "department": "Department",
-        "owner": "Executive eier",
-        "reviewStatus": "Anmeldelsesstatus",
-        "all": "All"
+        "priority": "Prioritet",
+        "department": "Avdeling",
+        "owner": "Ledelseseier",
+        "reviewStatus": "Gjennomgangsstatus",
+        "all": "Alle"
       },
       "dashboard": {
-        "readinessScore": "Bedriftslesning",
-        "overallLevel": "Samlet lesenivå",
-        "executiveSummary": "Executive-sammendrag",
-        "operationalReadiness": "Operasjonell resialitet",
-        "leadershipReadiness": "Lederskapslesning",
-        "workforceReadiness": "Workforce reness",
-        "technologyReadiness": "Teknologisk gjengivelse",
-        "securityReadiness": "Sikkerhetslesighet",
-        "complianceReadiness": "Overensstemmelse",
-        "growthReadiness": "Vekst Leslighet",
-        "identifiedGaps": "Identifiserte Gaps",
-        "allAssessments": "Alle residievurderinger",
+        "readinessScore": "Virksomhetsberedskapsscore",
+        "overallLevel": "Samlet beredskapsnivå",
+        "executiveSummary": "Ledelsessammendrag",
+        "operationalReadiness": "Operasjonell beredskap",
+        "leadershipReadiness": "Ledelsesberedskap",
+        "workforceReadiness": "Arbeidsstyrkeberedskap",
+        "technologyReadiness": "Teknologiberedskap",
+        "securityReadiness": "Sikkerhetsberedskap",
+        "complianceReadiness": "Etterlevelsesberedskap",
+        "growthReadiness": "Vekstberedskap",
+        "identifiedGaps": "Identifiserte mangler",
+        "allAssessments": "Alle beredskapsvurderinger",
         "recommendations": "Anbefalte handlinger",
-        "timeline": "Readiness Timeline",
-        "reviewQuestions": "Lese gjennomgang Spørsmål",
+        "timeline": "Beredskapstidslinje",
+        "reviewQuestions": "Spørsmål for beredskapsgjennomgang",
         "viewAssessment": "Se vurderingsdetaljer",
-        "startAssessment": "Begynn å vurdere"
+        "startAssessment": "Start beredskapsvurdering"
       },
       "scorecard": {
-        "currentScore": "Nåværende poeng",
+        "currentScore": "Nåværende score",
         "targetScore": "Målscore",
-        "trend": "Trend",
-        "priority": "Priority",
-        "owner": "Executive eier",
+        "trend": "Utvikling",
+        "priority": "Prioritet",
+        "owner": "Ledelseseier",
         "reviewDate": "Gjennomgangsdato",
-        "department": "Department",
+        "department": "Avdeling",
         "recommendedAction": "Anbefalt handling"
       },
       "gap": {
-        "impactLevel": "Effektnivå",
+        "impactLevel": "Konsekvensnivå",
         "recommendedAction": "Anbefalt handling",
         "suggestedOwner": "Foreslått eier",
-        "reviewTimeline": "Review timeline",
+        "reviewTimeline": "Tidslinje for gjennomgang",
         "status": "Status"
       },
       "detail": {
-        "back": "Tilbake til Forretningslesning",
-        "scorecard": "Leseskap Scorecard",
-        "reviewHistory": "Review historikk",
-        "reviewNotes": "Anmeldelsesnotater (valgfritt)",
-        "newScore": "Oppdatert poengsum (0 — 100, valgfritt)",
-        "submitReview": "Record vurdering",
-        "reviewSuccess": "Lese gjennomgang registrert med hell.",
-        "advisoryNote": "Leseresultater er veiledningsverktøy, ikke formelle sertifiseringer."
+        "back": "Tilbake til virksomhetsberedskap",
+        "scorecard": "Beredskapsscorekort",
+        "reviewHistory": "Gjennomgangshistorikk",
+        "reviewNotes": "Gjennomgangsnotater (valgfritt)",
+        "newScore": "Oppdatert score (0–100, valgfritt)",
+        "submitReview": "Registrer vurderingsgjennomgang",
+        "reviewSuccess": "Beredskapsgjennomgangen er registrert.",
+        "advisoryNote": "Beredskapsscorer er veiledningsverktøy, ikke formelle sertifiseringer."
       },
       "startAssessment": {
-        "success": "Lese vurdering igangsatt - scores er veiledningsverktøy, ikke sertifiseringer.",
-        "governanceNote": "Anbefalinger forblir rådgivning — lederskap definerer forbedringsprioriteter."
+        "success": "Beredskapsvurderingen er startet — scorene er veiledningsverktøy, ikke sertifiseringer.",
+        "governanceNote": "Anbefalinger forblir rådgivende — ledelsen fastsetter forbedringsprioriteter."
       },
       "categories": {
-        "leadership": "Leadership",
-        "governance": "Governance",
-        "operations": "Operations",
-        "security": "Security",
-        "compliance": "Compliance",
-        "workforce": "Workforce",
-        "technology": "Technology",
+        "leadership": "Ledelse",
+        "governance": "Styring",
+        "operations": "Drift",
+        "security": "Sikkerhet",
+        "compliance": "Etterlevelse",
+        "workforce": "Arbeidsstyrke",
+        "technology": "Teknologi",
         "customerSuccess": "Kundesuksess",
         "knowledgeManagement": "Kunnskapsstyring",
         "businessContinuity": "Forretningskontinuitet",
-        "vendorManagement": "Leverandøradministrasjon",
+        "vendorManagement": "Leverandørstyring",
         "riskManagement": "Risikostyring"
       },
       "readinessLevels": {
-        "emerging": "Emerging",
-        "developing": "Developing",
-        "established": "Established",
-        "advanced": "Advanced",
-        "enterpriseReady": "Enterprise Ready"
+        "emerging": "Innledende",
+        "developing": "Under utvikling",
+        "established": "Etablert",
+        "advanced": "Avansert",
+        "enterpriseReady": "Virksomhetsklar"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining"
+        "improving": "I bedring",
+        "stable": "Stabil",
+        "declining": "Nedgang"
       },
       "priorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høy",
+        "critical": "Kritisk"
       },
       "reviewStatuses": {
-        "pending": "Pending",
-        "inReview": "I anmeldelse",
-        "reviewed": "Reviewed",
+        "pending": "Venter",
+        "inReview": "Til gjennomgang",
+        "reviewed": "Gjennomgått",
         "needsFollowUp": "Krever oppfølging"
       },
       "gapStatuses": {
-        "identified": "Identified",
+        "identified": "Identifisert",
         "inProgress": "Pågår",
-        "resolved": "Resolved",
-        "accepted": "Accepted"
+        "resolved": "Løst",
+        "accepted": "Akseptert"
       },
       "impactLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høy",
+        "critical": "Kritisk"
       },
       "recommendations": {
-        "reviewSecurityControls": "Sjekk sikkerhetskontrollene før skalering",
-        "strengthenGovernanceProcesses": "Styrke styringsprosesser",
+        "reviewSecurityControls": "Gå gjennom sikkerhetskontroller før skalering",
+        "strengthenGovernanceProcesses": "Styrk styringsprosesser",
         "improveDocumentation": "Forbedre operasjonell dokumentasjon",
-        "expandLeadershipPlanning": "Utvide ledelsesplanleggingen",
-        "increaseWorkforceReadiness": "Øke arbeidskraftforberedt",
-        "improveOperationalConsistency": "Forbedre operativ konsistens"
+        "expandLeadershipPlanning": "Utvid ledelsesplanleggingen",
+        "increaseWorkforceReadiness": "Øk arbeidsstyrkens beredskap",
+        "improveOperationalConsistency": "Forbedre operasjonell konsistens"
       },
       "timelineEvents": {
-        "readinessInitialized": "Lesearbeidsområdet startet",
-        "assessmentStarted": "Lese vurdering startet",
-        "reviewCompleted": "Lese gjennomgang fullført",
-        "gapIdentified": "Gap identifisert",
-        "improvementPlanCreated": "Forbedringsplan laget",
-        "readinessMilestone": "Lese milepæl nådd",
+        "readinessInitialized": "Beredskapsarbeidsområdet er startet",
+        "assessmentStarted": "Beredskapsvurdering startet",
+        "reviewCompleted": "Beredskapsgjennomgang fullført",
+        "gapIdentified": "Mangel identifisert",
+        "improvementPlanCreated": "Forbedringsplan opprettet",
+        "readinessMilestone": "Beredskapsmilepæl nådd",
         "actionCompleted": "Handling fullført"
       },
       "reviewQuestions": {
         "systemsScalable": "Er dagens systemer skalerbare?",
-        "leadershipSupport": "Kan lederskap støtte vekst?",
+        "leadershipSupport": "Kan ledelsen støtte vekst?",
         "processesDocumented": "Er operasjonelle prosesser dokumentert?",
-        "complianceUnderstood": "Forstås overholdelsesforpliktelser?",
-        "workforceSufficient": "Er arbeidskraftkapasiteten tilstrekkelig?",
-        "risksManaged": "Er risikoene aktivt administrert?",
-        "knowledgeRetained": "Bevares kunnskapen effektivt?"
+        "complianceUnderstood": "Er etterlevelsespliktene forstått?",
+        "workforceSufficient": "Er arbeidsstyrkekapasiteten tilstrekkelig?",
+        "risksManaged": "Blir risikoene aktivt håndtert?",
+        "knowledgeRetained": "Blir kunnskapen bevart effektivt?"
       },
       "faq": {
-        "title": "FAQ",
-        "whatIs": "Hva er Enterprise Readiness?",
-        "whatIsAnswer": "Enterprise Readiness hjelper organisasjoner å forstå hvor forberedt de er på vekst, kompleksitet og langsiktig driftssuksess.",
-        "certifies": "Er det Enterprise Readiness som bekrefter selskapet mitt?",
-        "certifiesAnswer": "Nei. Det gir strukturerte vurderinger og anbefalinger, men fungerer ikke som en formell sertifisering.",
+        "title": "Ofte stilte spørsmål om virksomhetsberedskap",
+        "whatIs": "Hva er virksomhetsberedskap?",
+        "whatIsAnswer": "Virksomhetsberedskap hjelper organisasjoner å forstå hvor forberedt de er på vekst, kompleksitet og langsiktig driftsuksess.",
+        "certifies": "Sertifiserer virksomhetsberedskap selskapet mitt?",
+        "certifiesAnswer": "Nei. Den gir strukturerte vurderinger og anbefalinger, men fungerer ikke som formell sertifisering.",
         "whoShouldUse": "Hvem bør bruke denne modulen?",
-        "whoShouldUseAnswer": "Eiere, ledere og autoriserte ledere som er ansvarlige for organisasjonsutvikling og vekstplanlegging."
+        "whoShouldUseAnswer": "Eiere, ledere og autoriserte ledere med ansvar for organisasjonsutvikling og vekstplanlegging."
       }
     },
     "crossFunctionalIntelligence": {
@@ -8306,7 +8306,7 @@
         "all": "All"
       },
       "dashboard": {
-        "readinessScore": "Fremtidens Leslighetsscore",
+        "readinessScore": "Fremtidens beredskapsscore",
         "alignmentScore": "Strategisk justeringsresultat",
         "progressScore": "Fremtidige fremskritt",
         "completenessScore": "Planlegging Complete Score",

@@ -6561,74 +6561,74 @@
       }
     },
     "enterpriseReadiness": {
-      "title": "Readiness Enterprise",
-      "subtitle": "Ocena, monitorowanie i poprawa gotowości do rozwoju, skalowania, zgodności i działania na poziomie przedsiębiorczym.",
-      "loading": "Aipify ocenia odczyt organizacyjny...",
-      "principle": "Punkty gotowości są narzędziami wskazującymi na ostateczne decyzje, a strategie przygotowania pozostają w rękach liderów.",
-      "advisoryNote": "Oceny gotowości są doradcze i nie stanowią formalnej certyfikacji.",
-      "emptyTitle": "Nie przeprowadzono jeszcze żadnych ocen gotowości.",
-      "emptyBody": "Aipify pomaga organizacjom przygotować się do zrównoważonego wzrostu i działalności na poziomie przedsiębiorczym.",
-      "emptyCta": "Rozpoczęcie oceny czytelności",
-      "accessDenied": "Dostęp do Enterprise Readiness wymaga autoryzacji właściciela lub wyraźnej wielkości.",
+      "title": "Gotowość przedsiębiorstwa",
+      "subtitle": "Oceń, monitoruj i poprawiaj gotowość do rozwoju, skalowania, zgodności i działania na poziomie przedsiębiorstwa.",
+      "loading": "Aipify ocenia gotowość organizacji…",
+      "principle": "Wyniki gotowości są narzędziami wskazówek — ostateczne decyzje i strategie przygotowania pozostają po stronie kierownictwa.",
+      "advisoryNote": "Oceny gotowości mają charakter doradczy i nie stanowią formalnej certyfikacji.",
+      "emptyTitle": "Nie ukończono jeszcze żadnej oceny gotowości.",
+      "emptyBody": "Aipify pomaga organizacjom przygotować się do zrównoważonego rozwoju i działania na poziomie przedsiębiorstwa.",
+      "emptyCta": "Rozpocznij ocenę gotowości",
+      "accessDenied": "Dostęp do gotowości przedsiębiorstwa wymaga autoryzacji właściciela lub wyraźnego uprawnienia.",
       "filters": {
-        "search": "Ocena poszukiwań, analizy...",
+        "search": "Szukaj ocen i kategorii…",
         "category": "Kategoria",
         "readinessLevel": "Poziom gotowości",
         "priority": "Priorytet",
         "department": "Dział",
-        "owner": "Właściciel wykonawczy",
+        "owner": "Właściciel po stronie kierownictwa",
         "reviewStatus": "Status przeglądu",
         "all": "Wszystkie"
       },
       "dashboard": {
-        "readinessScore": "Ocena gotowości przedsiębiorstwa",
+        "readinessScore": "Wynik gotowości przedsiębiorstwa",
         "overallLevel": "Ogólny poziom gotowości",
-        "executiveSummary": "Streszczenie",
-        "operationalReadiness": "Czystość operacyjna",
-        "leadershipReadiness": "Przywództwo Readiness",
-        "workforceReadiness": "Czystość siły roboczej",
-        "technologyReadiness": "Czystość technologiczna",
-        "securityReadiness": "Czystość bezpieczeństwa",
-        "complianceReadiness": "Czystość zgodności",
-        "growthReadiness": "Szybkość wzrostu",
-        "identifiedGaps": "Zidentyfikowane szczeliny",
+        "executiveSummary": "Podsumowanie dla kierownictwa",
+        "operationalReadiness": "Gotowość operacyjna",
+        "leadershipReadiness": "Gotowość przywództwa",
+        "workforceReadiness": "Gotowość kadr",
+        "technologyReadiness": "Gotowość technologiczna",
+        "securityReadiness": "Gotowość bezpieczeństwa",
+        "complianceReadiness": "Gotowość zgodności",
+        "growthReadiness": "Gotowość do rozwoju",
+        "identifiedGaps": "Zidentyfikowane luki",
         "allAssessments": "Wszystkie oceny gotowości",
         "recommendations": "Zalecane działania",
-        "timeline": "Czas reakcji",
-        "reviewQuestions": "Pytania dotyczące przeglądu gotowości",
+        "timeline": "Oś czasu gotowości",
+        "reviewQuestions": "Pytania przeglądu gotowości",
         "viewAssessment": "Zobacz szczegóły oceny",
-        "startAssessment": "Rozpoczęcie oceny gotowości"
+        "startAssessment": "Rozpocznij ocenę gotowości"
       },
       "scorecard": {
-        "currentScore": "Bieżący wynik",
-        "targetScore": "Docelowy",
-        "trend": "Trend",
+        "currentScore": "Aktualny wynik",
+        "targetScore": "Wynik docelowy",
+        "trend": "Tendencja",
         "priority": "Priorytet",
-        "owner": "Właściciel wykonawczy",
+        "owner": "Właściciel po stronie kierownictwa",
         "reviewDate": "Data przeglądu",
         "department": "Dział",
         "recommendedAction": "Zalecane działanie"
       },
       "gap": {
-        "impactLevel": "Poziom oddziaływania",
+        "impactLevel": "Poziom wpływu",
         "recommendedAction": "Zalecane działanie",
-        "suggestedOwner": "Właściciel",
-        "reviewTimeline": "Terminy przeglądu",
+        "suggestedOwner": "Sugerowany właściciel",
+        "reviewTimeline": "Termin przeglądu",
         "status": "Stan"
       },
       "detail": {
-        "back": "Powrót do Enterprise Readiness",
-        "scorecard": "Readiness",
-        "reviewHistory": "Przegląd historii",
-        "reviewNotes": "Uwagi wstępne )",
-        "newScore": "Aktualizacja wyniku: employ100, optional )",
-        "submitReview": "Przegląd dokumentacji",
-        "reviewSuccess": "Przegląd gotowości odnotowany po raz kolejny.",
-        "advisoryNote": "Wyniki Readiness to narzędzia naprowadzające, a nie certyfikaty formalne."
+        "back": "Powrót do gotowości przedsiębiorstwa",
+        "scorecard": "Karta wyników gotowości",
+        "reviewHistory": "Historia przeglądów",
+        "reviewNotes": "Notatki z przeglądu (opcjonalnie)",
+        "newScore": "Zaktualizowany wynik (0–100, opcjonalnie)",
+        "submitReview": "Zapisz przegląd oceny",
+        "reviewSuccess": "Przegląd gotowości został zapisany.",
+        "advisoryNote": "Wyniki gotowości są narzędziami wskazówek, a nie formalnymi certyfikacjami."
       },
       "startAssessment": {
-        "success": "Ocena gotowości inicjowane wyniki są instrumentami, nie certyfikatami.",
-        "governanceNote": "Zalecenia pozostają priorytetem w zakresie doradztwa."
+        "success": "Ocena gotowości została rozpoczęta — wyniki są narzędziami wskazówek, a nie certyfikacjami.",
+        "governanceNote": "Zalecenia pozostają doradcze — kierownictwo określa priorytety poprawy."
       },
       "categories": {
         "leadership": "Przywództwo",
@@ -6640,80 +6640,80 @@
         "technology": "Technologia",
         "customerSuccess": "Sukces klienta",
         "knowledgeManagement": "Zarządzanie wiedzą",
-        "businessContinuity": "Ciągłość działalności",
-        "vendorManagement": "Zarządzanie dostawcą",
+        "businessContinuity": "Ciągłość działania",
+        "vendorManagement": "Zarządzanie dostawcami",
         "riskManagement": "Zarządzanie ryzykiem"
       },
       "readinessLevels": {
-        "emerging": "Pojawiające się",
-        "developing": "Rozwijanie",
-        "established": "Ustanowione",
-        "advanced": "Zaawansowane",
-        "enterpriseReady": "Gotowe na Enterprise"
+        "emerging": "Początkowy",
+        "developing": "W rozwoju",
+        "established": "Ugruntowany",
+        "advanced": "Zaawansowany",
+        "enterpriseReady": "Gotowy na poziom przedsiębiorstwa"
       },
       "trends": {
         "improving": "Poprawa",
         "stable": "Stabilny",
-        "declining": "Obniżanie"
+        "declining": "Spadek"
       },
       "priorities": {
         "low": "Niski",
         "moderate": "Umiarkowany",
         "high": "Wysoki",
-        "critical": "Krytyczne"
+        "critical": "Krytyczny"
       },
       "reviewStatuses": {
         "pending": "Oczekuje",
         "inReview": "W trakcie przeglądu",
-        "reviewed": "Przegląd",
-        "needsFollowUp": "Podążanie za potrzebami"
+        "reviewed": "Przejrzane",
+        "needsFollowUp": "Wymaga dalszych działań"
       },
       "gapStatuses": {
-        "identified": "Zidentyfikowane",
+        "identified": "Zidentyfikowana",
         "inProgress": "W toku",
-        "resolved": "Rozwiązywane",
-        "accepted": "Zaakceptowano"
+        "resolved": "Rozwiązana",
+        "accepted": "Zaakceptowana"
       },
       "impactLevels": {
         "low": "Niski",
         "moderate": "Umiarkowany",
         "high": "Wysoki",
-        "critical": "Krytyczne"
+        "critical": "Krytyczny"
       },
       "recommendations": {
-        "reviewSecurityControls": "Przegląd kontroli w zakresie ochrony przed skalowaniem",
-        "strengthenGovernanceProcesses": "Wzmocnienie procesów zarządzania",
-        "improveDocumentation": "Poprawa dokumentacji operacyjnej",
-        "expandLeadershipPlanning": "Planowanie rozszerzania",
-        "increaseWorkforceReadiness": "Zwiększenie gotowości siły roboczej",
-        "improveOperationalConsistency": "Poprawa spójności operacyjnej"
+        "reviewSecurityControls": "Przejrzyj kontrole bezpieczeństwa przed skalowaniem",
+        "strengthenGovernanceProcesses": "Wzmocnij procesy ładu",
+        "improveDocumentation": "Popraw dokumentację operacyjną",
+        "expandLeadershipPlanning": "Rozszerz planowanie przywództwa",
+        "increaseWorkforceReadiness": "Zwiększ gotowość kadr",
+        "improveOperationalConsistency": "Popraw spójność operacyjną"
       },
       "timelineEvents": {
-        "readinessInitialized": "Wdrożenie przestrzeni roboczej do odczytu",
-        "assessmentStarted": "Rozpoczęta ocena gotowości",
+        "readinessInitialized": "Obszar gotowości został uruchomiony",
+        "assessmentStarted": "Ocena gotowości rozpoczęta",
         "reviewCompleted": "Przegląd gotowości zakończony",
-        "gapIdentified": "Zidentyfikowany odstęp",
-        "improvementPlanCreated": "Utworzony plan poprawy",
-        "readinessMilestone": "Osiągnięto kamień milowy",
-        "actionCompleted": "Działania zakończone"
+        "gapIdentified": "Luka zidentyfikowana",
+        "improvementPlanCreated": "Plan poprawy utworzony",
+        "readinessMilestone": "Kamień milowy gotowości osiągnięty",
+        "actionCompleted": "Działanie zakończone"
       },
       "reviewQuestions": {
         "systemsScalable": "Czy obecne systemy są skalowalne?",
-        "leadershipSupport": "Czy przywództwo może wspierać wzrost?",
+        "leadershipSupport": "Czy kierownictwo może wspierać rozwój?",
         "processesDocumented": "Czy procesy operacyjne są udokumentowane?",
-        "complianceUnderstood": "Czy zobowiązania w zakresie zgodności są uzasadnione?",
-        "workforceSufficient": "Czy potencjał siły roboczej jest wystarczający?",
-        "risksManaged": "Czy ryzyko jest aktywnie zarządzane?",
-        "knowledgeRetained": "Czy wiedza jest zachowana skutecznie?"
+        "complianceUnderstood": "Czy obowiązki zgodności są zrozumiane?",
+        "workforceSufficient": "Czy zdolność kadr jest wystarczająca?",
+        "risksManaged": "Czy ryzyka są aktywnie zarządzane?",
+        "knowledgeRetained": "Czy wiedza jest skutecznie zachowywana?"
       },
       "faq": {
-        "title": "FAQ firmy",
-        "whatIs": "Co to jest Enterprise Readiness?",
-        "whatIsAnswer": "Enterprise Readiness pomaga organizacjom zrozumieć, jak są przygotowane na wzrost, złożoność i długoterminowe sukcesy operacyjne.",
-        "certifies": "Czy Enterprise Readiness potwierdza moją firmę?",
-        "certifiesAnswer": "Nie, zawiera ustrukturyzowane oceny i zalecenia, ale nie służy jako formalne świadectwo.",
-        "whoShouldUse": "Kto powinien używać tego modula?",
-        "whoShouldUseAnswer": "Właściciele, dyrektorzy i autoryzowani przywódcy odpowiedzialni za rozwój organizacyjny i planowanie wzrostu."
+        "title": "Najczęstsze pytania o gotowość przedsiębiorstwa",
+        "whatIs": "Czym jest gotowość przedsiębiorstwa?",
+        "whatIsAnswer": "Gotowość przedsiębiorstwa pomaga organizacjom zrozumieć, jak bardzo są przygotowane na rozwój, złożoność i długoterminowy sukces operacyjny.",
+        "certifies": "Czy gotowość przedsiębiorstwa certyfikuje moją firmę?",
+        "certifiesAnswer": "Nie. Zapewnia ustrukturyzowane oceny i zalecenia, ale nie stanowi formalnej certyfikacji.",
+        "whoShouldUse": "Kto powinien korzystać z tego modułu?",
+        "whoShouldUseAnswer": "Właściciele, kadra kierownicza i upoważnieni liderzy odpowiedzialni za rozwój organizacji i planowanie wzrostu."
       }
     },
     "crossFunctionalIntelligence": {
@@ -6986,7 +6986,7 @@
         "executiveForesight": "Przewidywanie",
         "strategicOpportunities": "Możliwości",
         "organizationalForecasting": "Przewidywanie organizacyjne",
-        "enterpriseReadiness": "Readiness Enterprise",
+        "enterpriseReadiness": "Gotowość przedsiębiorstwa",
         "crossFunctionalIntelligence": "Wywiad funkcjonalny",
         "command_center": "Centrum dowodzenia"
       },

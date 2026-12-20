@@ -6561,159 +6561,159 @@
       }
     },
     "enterpriseReadiness": {
-      "title": "Підприємство Готовність",
-      "subtitle": "Оцінити, контролювати і підвищити готовність до росту, масштабування, дотримання та функціонування підприємства.",
-      "loading": "Aipify оцінює організаційну готовність...",
-      "principle": "Готовність показників є інструментами керівництва — остаточні рішення та стратегії підготовки залишаються з керівництвом.",
-      "advisoryNote": "Оцінки готовності є дорадчими та не є формальною атестацією.",
-      "emptyTitle": "Немає оцінки готовності були завершені ще.",
-      "emptyBody": "Aipify допомагає організаціям підготуватися до сталого зростання та діяльності підприємства.",
-      "emptyCta": "Старт Readiness Оцінка",
-      "accessDenied": "Підприємець для читання бізнесу вимагає авторизації власника або явного гранту.",
+      "title": "Готовність підприємства",
+      "subtitle": "Оцінюйте, відстежуйте та підвищуйте готовність до зростання, масштабування, відповідності та роботи на рівні підприємства.",
+      "loading": "Aipify оцінює готовність організації…",
+      "principle": "Оцінки готовності є інструментами орієнтиру — остаточні рішення та стратегії підготовки залишаються за керівництвом.",
+      "advisoryNote": "Оцінювання готовності має рекомендаційний характер і не є офіційною сертифікацією.",
+      "emptyTitle": "Ще не завершено жодного оцінювання готовності.",
+      "emptyBody": "Aipify допомагає організаціям підготуватися до сталого зростання та роботи на рівні підприємства.",
+      "emptyCta": "Почати оцінювання готовності",
+      "accessDenied": "Доступ до готовності підприємства потребує дозволу власника або явного надання прав.",
       "filters": {
-        "search": "Пошук оцінок, категорії...",
+        "search": "Пошук оцінок і категорій…",
         "category": "Категорія",
         "readinessLevel": "Рівень готовності",
         "priority": "Пріоритет",
-        "department": "Про компанію",
-        "owner": "Виконавчий власник",
-        "reviewStatus": "Огляд статусу",
-        "all": "Усе"
+        "department": "Відділ",
+        "owner": "Відповідальний керівник",
+        "reviewStatus": "Статус перегляду",
+        "all": "Усі"
       },
       "dashboard": {
-        "readinessScore": "Підприємство Готовність Оцінка",
-        "overallLevel": "Загальна Готовність Рівень життя",
-        "executiveSummary": "Виконавчий Резюме",
-        "operationalReadiness": "Оперативна Readiness",
-        "leadershipReadiness": "Лідерство Readiness",
-        "workforceReadiness": "Робоча сила Читання життя",
-        "technologyReadiness": "Технології Готовності",
-        "securityReadiness": "Безпека Готовність",
-        "complianceReadiness": "Відповідність Готовності",
-        "growthReadiness": "Зростання Готовності",
-        "identifiedGaps": "Ідентифікований Gaps",
-        "allAssessments": "Всі оцінки готовності",
+        "readinessScore": "Оцінка готовності підприємства",
+        "overallLevel": "Загальний рівень готовності",
+        "executiveSummary": "Підсумок для керівництва",
+        "operationalReadiness": "Операційна готовність",
+        "leadershipReadiness": "Готовність керівництва",
+        "workforceReadiness": "Готовність персоналу",
+        "technologyReadiness": "Технологічна готовність",
+        "securityReadiness": "Готовність безпеки",
+        "complianceReadiness": "Готовність відповідності",
+        "growthReadiness": "Готовність до зростання",
+        "identifiedGaps": "Виявлені прогалини",
+        "allAssessments": "Усі оцінювання готовності",
         "recommendations": "Рекомендовані дії",
-        "timeline": "Час життя",
-        "reviewQuestions": "Readiness Огляд Питання відповіді",
-        "viewAssessment": "Докладніше про оцінку",
-        "startAssessment": "Почати оцінку готовності"
+        "timeline": "Хронологія готовності",
+        "reviewQuestions": "Питання перегляду готовності",
+        "viewAssessment": "Переглянути деталі оцінювання",
+        "startAssessment": "Почати оцінювання готовності"
       },
       "scorecard": {
-        "currentScore": "Поточний бал",
-        "targetScore": "Цільовий бал",
-        "trend": "Тенденції",
+        "currentScore": "Поточна оцінка",
+        "targetScore": "Цільова оцінка",
+        "trend": "Тенденція",
         "priority": "Пріоритет",
-        "owner": "Виконавчий власник",
-        "reviewDate": "Дата огляду",
-        "department": "Про компанію",
-        "recommendedAction": "Рекомендовані дії"
+        "owner": "Відповідальний керівник",
+        "reviewDate": "Дата перегляду",
+        "department": "Відділ",
+        "recommendedAction": "Рекомендована дія"
       },
       "gap": {
         "impactLevel": "Рівень впливу",
-        "recommendedAction": "Рекомендовані дії",
-        "suggestedOwner": "Найсучасніша робота",
-        "reviewTimeline": "Огляд часової лінії",
+        "recommendedAction": "Рекомендована дія",
+        "suggestedOwner": "Запропонований відповідальний",
+        "reviewTimeline": "Строк перегляду",
         "status": "Статус"
       },
       "detail": {
-        "back": "Повернутися до підприємства Готовність",
-        "scorecard": "Ознайомитися з нами",
-        "reviewHistory": "Історія відгуку",
-        "reviewNotes": "Огляд нот (опціонально)",
-        "newScore": "Оновлений бал (0–100, опціональний)",
-        "submitReview": "Огляд оцінки записів",
-        "reviewSuccess": "Рецензування готовності записано успішно.",
-        "advisoryNote": "Читання показників є інструментами, не формальними сертифікаціями."
+        "back": "Назад до готовності підприємства",
+        "scorecard": "Картка оцінок готовності",
+        "reviewHistory": "Історія переглядів",
+        "reviewNotes": "Нотатки перегляду (необов’язково)",
+        "newScore": "Оновлена оцінка (0–100, необов’язково)",
+        "submitReview": "Записати перегляд оцінювання",
+        "reviewSuccess": "Перегляд готовності успішно записано.",
+        "advisoryNote": "Оцінки готовності є інструментами орієнтиру, а не офіційними сертифікаціями."
       },
       "startAssessment": {
-        "success": "Оцінювання готовності — бали є інструментами керівництва, не атестації.",
-        "governanceNote": "Рекомендації залишаються консультативними, а лідерство визначає пріоритети вдосконалення."
+        "success": "Оцінювання готовності розпочато — оцінки є інструментами орієнтиру, а не сертифікаціями.",
+        "governanceNote": "Рекомендації залишаються консультативними — керівництво визначає пріоритети покращення."
       },
       "categories": {
         "leadership": "Лідерство",
         "governance": "Урядування",
         "operations": "Операції",
-        "security": "Security",
-        "compliance": "Комплаєнс",
+        "security": "Безпека",
+        "compliance": "Відповідність",
         "workforce": "Персонал",
         "technology": "Технології",
-        "customerSuccess": "Клієнтський успіх",
+        "customerSuccess": "Успіх клієнтів",
         "knowledgeManagement": "Управління знаннями",
-        "businessContinuity": "Безперервний бізнес",
+        "businessContinuity": "Безперервність діяльності",
         "vendorManagement": "Управління постачальниками",
         "riskManagement": "Управління ризиками"
       },
       "readinessLevels": {
-        "emerging": "ВЕЛИКИЙ ЕКСПЕРТ",
-        "developing": "Розвиваємо",
-        "established": "Встановити",
-        "advanced": "Проксимус",
-        "enterpriseReady": "Підприємство Готовий"
+        "emerging": "Початковий",
+        "developing": "У розвитку",
+        "established": "Сформований",
+        "advanced": "Просунутий",
+        "enterpriseReady": "Готовий до рівня підприємства"
       },
       "trends": {
-        "improving": "Покращення",
-        "stable": "Сливники",
-        "declining": "Деклінін"
+        "improving": "Покращується",
+        "stable": "Стабільний",
+        "declining": "Погіршується"
       },
       "priorities": {
-        "low": "Низькі",
+        "low": "Низький",
         "moderate": "Помірний",
-        "high": "High",
-        "critical": "Критика"
+        "high": "Високий",
+        "critical": "Критичний"
       },
       "reviewStatuses": {
         "pending": "Очікує",
-        "inReview": "В огляді",
-        "reviewed": "Огляд",
-        "needsFollowUp": "Потрібні спостережники"
+        "inReview": "На перегляді",
+        "reviewed": "Переглянуто",
+        "needsFollowUp": "Потребує подальших дій"
       },
       "gapStatuses": {
-        "identified": "Ідентифікований",
-        "inProgress": "У хід",
-        "resolved": "Розчинений",
+        "identified": "Виявлено",
+        "inProgress": "В процесі",
+        "resolved": "Вирішено",
         "accepted": "Прийнято"
       },
       "impactLevels": {
-        "low": "Низькі",
+        "low": "Низький",
         "moderate": "Помірний",
-        "high": "High",
-        "critical": "Критика"
+        "high": "Високий",
+        "critical": "Критичний"
       },
       "recommendations": {
-        "reviewSecurityControls": "Огляд контроль за безпекою перед скальпуванням",
-        "strengthenGovernanceProcesses": "Зміцнення процесів управління",
-        "improveDocumentation": "Покращення оперативної документації",
-        "expandLeadershipPlanning": "Розширення лідерства",
-        "increaseWorkforceReadiness": "Збільшення робочої сили готовності",
-        "improveOperationalConsistency": "Покращення оперативної консистенції"
+        "reviewSecurityControls": "Переглянути засоби контролю безпеки перед масштабуванням",
+        "strengthenGovernanceProcesses": "Посилити процеси урядування",
+        "improveDocumentation": "Покращити операційну документацію",
+        "expandLeadershipPlanning": "Розширити планування керівництва",
+        "increaseWorkforceReadiness": "Підвищити готовність персоналу",
+        "improveOperationalConsistency": "Покращити операційну узгодженість"
       },
       "timelineEvents": {
-        "readinessInitialized": "Готовність робочого простору початкового рівня",
-        "assessmentStarted": "Оцінка готовності розпочато",
-        "reviewCompleted": "Огляд готовності завершено",
-        "gapIdentified": "Gap ідентифікований",
-        "improvementPlanCreated": "План вдосконалення створеного нами",
-        "readinessMilestone": "Чистий вертон досягається",
-        "actionCompleted": "Дія завершено"
+        "readinessInitialized": "Робочий простір готовності запущено",
+        "assessmentStarted": "Оцінювання готовності розпочато",
+        "reviewCompleted": "Перегляд готовності завершено",
+        "gapIdentified": "Прогалину виявлено",
+        "improvementPlanCreated": "План покращення створено",
+        "readinessMilestone": "Етап готовності досягнуто",
+        "actionCompleted": "Дію завершено"
       },
       "reviewQuestions": {
-        "systemsScalable": "Чи існують поточні системи, масштабовані?",
-        "leadershipSupport": "Чи може лідерство підтримувати зростання?",
+        "systemsScalable": "Чи масштабовані поточні системи?",
+        "leadershipSupport": "Чи може керівництво підтримати зростання?",
         "processesDocumented": "Чи задокументовані операційні процеси?",
-        "complianceUnderstood": "Чи розуміються недоліки комплаєнсу?",
-        "workforceSufficient": "Чи достатня потужність робочої сили?",
-        "risksManaged": "Чи активно керовані ризики?",
-        "knowledgeRetained": "Чи є знання, що зберігають ефективний?"
+        "complianceUnderstood": "Чи зрозумілі зобов’язання щодо відповідності?",
+        "workforceSufficient": "Чи достатня спроможність персоналу?",
+        "risksManaged": "Чи активно управляються ризики?",
+        "knowledgeRetained": "Чи ефективно зберігаються знання?"
       },
       "faq": {
-        "title": "Бізнес Readiness FAQ",
-        "whatIs": "Що таке підприємництво Готовність?",
-        "whatIsAnswer": "Підприємство Readiness допомагає організаціям зрозуміти, як підготуватися до зростання, складності та довгострокового оперативного успіху.",
-        "certifies": "Чи засвідчує компанію?",
-        "certifiesAnswer": "No. Надає структуровані оцінки та рекомендації, але не обслуговується формальною сертифікацією.",
-        "whoShouldUse": "Хто повинен використовувати цей модуль?",
-        "whoShouldUseAnswer": "Власники, виконавчі та уповноважені керівники, відповідальні за організаційний розвиток та планування росту."
+        "title": "Поширені запитання про готовність підприємства",
+        "whatIs": "Що таке готовність підприємства?",
+        "whatIsAnswer": "Готовність підприємства допомагає організаціям зрозуміти, наскільки вони підготовлені до зростання, складності та довгострокового операційного успіху.",
+        "certifies": "Чи сертифікує готовність підприємства мою компанію?",
+        "certifiesAnswer": "Ні. Вона надає структуровані оцінювання та рекомендації, але не є офіційною сертифікацією.",
+        "whoShouldUse": "Хто має користуватися цим модулем?",
+        "whoShouldUseAnswer": "Власники, керівники та уповноважені лідери, відповідальні за організаційний розвиток і планування зростання."
       }
     },
     "crossFunctionalIntelligence": {
@@ -6986,7 +6986,7 @@
         "executiveForesight": "Виконавчий директор Foresight",
         "strategicOpportunities": "Стратегічні можливості",
         "organizationalForecasting": "Організаційне прогнозування",
-        "enterpriseReadiness": "Підприємство Готовність",
+        "enterpriseReadiness": "Готовність підприємства",
         "crossFunctionalIntelligence": "Cross-Functional Intelligence (Супер-Функціонал)",
         "command_center": "Центр підтримки"
       },

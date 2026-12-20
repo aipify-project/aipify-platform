@@ -759,7 +759,7 @@
     },
     "dashboard": {
       "contextHealthScore": "Kontekst helseresultat",
-      "companionReadinessScore": "Kompis Leslighet Score",
+      "companionReadinessScore": "Kompis beredskapsscore",
       "availableSignals": "Tilgjengelige signaler",
       "contextCoverage": "Kontekstdeksel",
       "activeSources": "Aktive kontekstkilder",
