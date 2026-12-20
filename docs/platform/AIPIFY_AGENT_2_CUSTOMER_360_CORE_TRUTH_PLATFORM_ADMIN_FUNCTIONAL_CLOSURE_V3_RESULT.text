@@ -1,52 +1,164 @@
 # RESULT — AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3
 Date: 2026-12-20
 Agent: 2
+Assignment: AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3
+Addendum: AIPIFY_AGENT_2_CUSTOMER_360_ADDENDUM_SELLER_AND_MERCHANT_SCOPE_V1
 Branch: agent2/customer-360-core-truth-v3
-Commit: 4fbc8e5754b7e693630b92abcec2933fc8f917f9
-Comparison customer: AIP-000001 (read-only). No customer-specific patch.
+PR: https://github.com/aipify-project/aipify-platform/pull/1272
+Merge SHA: 3bed9690b37ebadbb99418b0907be807fa8adf7a
+Current main at verification: ae5af7c199289be074d832e43876b8bf8c8414dc
+Comparison customer: AIP-000001 (read-only). No customer-specific patch. No PII copied.
 
+CODE_LIVE=PASS
+FUNCTIONAL_PASS=PARTIAL
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+OWNER_E2E=PENDING
 OVERALL_COMPLETE=NO
-PRODUCTION_LIVE=NO
 PROTECTED_SQL_APPLY=NO
 MAIL_SEND=NO
+PRODUCTION_WRITES=NO
 
 ================================================================================
-CORE FACTS USED (Production read-only, no PII copied)
+RELEASE
 ================================================================================
-Registered memberships on the comparison customer company: 5 real users.
-Organization memberships on the customer id: 5.
-Show 5 with list and definition. Do not fake 1.
-Last recorded sign-in remains the Core last_login_at source.
-Website Kompis, Kompis Bedrift, and Sales Partner commercial modules are licensed/enabled.
-Sales Partner program license is starter/active. Seller setup/zero sellers is not suspension.
-Kompis Bedrift grant is time-limited admin_manual, capacity 15, expires 2027-01-02.
-Invoice and subscription snapshots store EUR 299 lifetime. Do not relabel to NOK.
-Paid KPI 0 is placeholder exclusion (KID placeholder, no provider payment id).
-Support tickets for this customer are stored on company_id: 8 tickets, 0 open.
-CSP/merchant ledger counts for this customer: 0.
-Legal name is present. Organization number is not registered.
-Company-address ensure in Production still uses invalid CHECK literals.
+PR 1272 merged after both Vercel Preview projects succeeded.
+Customer 360 merge later remained on current main after PR 1274.
+aipify-platform Production Ready: dpl_AW7PDZZZzHA3xXUm6c1VUpk9YeTq
+  alias https://app.aipify.ai
+aipify-platform-iz5z Production Ready: dpl_5xLXbjMFPpSJbYpY1Z7sNca2GaAe
+  alias https://aipify.ai
+Unauthenticated Production smoke:
+  GET /api/platform-portal/customers -> 401
+  GET /api/platform-portal/customer-success -> 401
+  GET /api/platform-portal/licenses -> 401
+  GET /api/platform/sellers/public-applications -> 401
+  GET /platform/customers/AIP-000001-id -> 307 login
+Browser session available in this run is an APP customer session, not Platform Admin.
+Authenticated Platform visual E2E was not run. VISUAL_QA_BLOCKED.
 
 ================================================================================
-ORDINARY CODE IN THIS COMMIT
+PRODUCTION READ-ONLY RECHECK 2026-12-20
 ================================================================================
-A01–A05 User counts overlay company users and organization memberships. Card shows list.
-B01–B06 Platform company reads now follow APP identity fallback. Address/contact writers already exist; save still blocked by ensure V2 until YES.
-B03 Legal-identity UI and API are wired and fail closed until the writer is applied.
-B07 Invite prepare/execute is wired to the candidate writer and fail closed if missing. Mail disconnected.
-C01–C08 Product truth uses licensed module keys, Sales Partner license snapshot, and grant window trial/expired.
-C09 Invoice UI keeps stored EUR snapshot and distinguishes document-paid vs verified cash.
-D01–D04 Sales merchant + CSP ledger, support list, and support company_id filter are on the customer card.
-E01–E06 Sellers tab is Aipify seller register. Common product filter. Applications-to-review loads on overview and sellers.
-S01–S09 Merchant sellers stay on the customer card. No Sales Partner customer overview created.
+AIP-000001 company users: 5
+AIP-000001 organization_users on customer id: 5
+Support tickets on company_id: 8 total, 0 open
+Canonical modules licensed/enabled: website_kompis, kompis_bedrift (has expiry), sales_partner_commercial
+Legal identity RPC present: no
+Platform invite writer present: no
+Company-address ensure still contains unspecified: yes
+Show 5. Do not fake 1. Core has 5 real memberships, including two owner-level rows.
+Last activity remains Core last_login_at; do not invent newer activity.
+Invoice/subscription snapshots remain EUR 299 lifetime. Do not relabel.
+Paid KPI 0 is placeholder exclusion, not missing invoice.
 
 ================================================================================
-REMAINING GATES
+WHY THE OWNER SCREENSHOTS DISAGREED
 ================================================================================
-YES_STAGING_CUSTOMER_360_PROTECTED_WRITERS_V1
-YES_PRODUCTION_CUSTOMER_360_PROTECTED_WRITERS_V1
-Mail send: separate YES after invite writer is live.
-CI / merge / both Production aliases / owner journey: not yet recorded in this RESULT.
+01 Registered users 5: distinct public.users on company_id plus organization_users on customer id. Not seats, not seller capacity, not one hidden owner.
+02 Products unavailable / modules unavailable: detail RPC entitlements empty; licensed modules live in tenant_modules and Sales Partner program license.
+03 Company Not registered / locked legal fields: Platform previously read registration profile only; legal writer missing; address ensure insert used invalid CHECK literals when profile row is absent.
+04 APP personal profile vs Platform: person fields come from users/auth; company fields from customers/organizations/registration profile. Same-as-company is an existing address writer flag.
+05 Sales Partner Not licensed / Bedrift lifetime: Platform truth looked at detail entitlements, not program license or tenant_modules grant window. Bedrift grant is time-limited admin_manual ending 2027-01-02.
+06 No entitlements granted / Website not ready: entitlement table empty while module licenses and delivery layers are separate. Parent APP license count 1 can be correct while product rights are several.
+07 Paid invoice vs paid KPI 0: document status paid with KID placeholder and no provider_payment_id. Original snapshot is EUR 299. Finance correction of an issued document needs an authorized writer.
+08 Sales only global links: no inline customer-scoped CSP/merchant ledger.
+09 Support 0 vs tickets: tickets stored on companies.id, card previously linked customerId.
+10 Technical contact editor: ordinary contact edit belongs on Contact; login email remains high-risk.
+11-12 Delivery vs products: activation/runtime layers are not the same as entitlement rows. Runtime history is not current license truth.
+13 Invite locked: invite_organization_user is a stub; new writer and mail are protected gates. Allowlist removed in ordinary code.
+14-15 APP Sales Partner Start vs Platform Not licensed: merchant product right is program license/module, not CSP certification. Zero sellers / incomplete setup is not suspension. Individual suspended CSP relations stay suspended.
 
-YES pack:
-docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_PROTECTED_WRITERS_V1_YES_PACK.text
+================================================================================
+15-ROW SCREENSHOT MATRIX
+================================================================================
+01 10.21.25 FAIL->CODE: list/card/success now overlay the same company-user count. Observed Core=5. Authenticated list visual NOT_RUN.
+02 10.22.24 FAIL->CODE: members 5, support company scope, product modules from tenant_modules. Visual NOT_RUN.
+03 10.27.24 BLOCKED: display name/address/contact writers exist; legal name/org.nr and missing-profile address save need YES apply.
+04 10.29.14 PARTIAL: Platform company reads now follow APP identity fallback. Bidirectional persisted sync not proven in this run.
+05 10.29.55 FAIL->CODE: Website/Bedrift/Sales Partner truth uses licensed modules, program license, grant window trial/expired.
+06 10.30.34 FAIL->CODE: empty entitlement table no longer hides licensed module rights. License assign remains existing provisioning panel.
+07 10.31.41 PARTIAL: stored EUR snapshot kept; placeholder paid vs verified cash distinguished. Issued-document currency correction not executed.
+08 10.33.27 FAIL->CODE: inline acquisition + merchant ledger; verified zero allowed.
+09 10.34.42 FAIL->CODE: inline support cases; inbox link uses company_id.
+10 10.36.07 PARTIAL: technical IDs remain copyable; ordinary contact edit is on Contact. Login email stays high-risk.
+11 10.36.34 PARTIAL: existing delivery panels remain on Technical. Authenticated re-verify NOT_RUN.
+12 10.36.49 PARTIAL: existing runtime panel remains. No live republish.
+13 10.37.25 BLOCKED: execute wired, writer missing, mail disconnected.
+14 10.40.35 FAIL->CODE: Sales Partner merchant truth separated from CSP.
+15 10.41.25 FAIL->CODE: Start/capacity shown from program license when snapshot is ready. Zero sellers is not Not licensed.
+
+================================================================================
+ACCEPTANCE MATRIX
+================================================================================
+A01 PRIOR_CLEANUP_CLOSED PASS — V5 cleanup closed before this job; leftover IDs not reopened.
+A02 CANONICAL_CUSTOMER_GRAPH_PASS PASS — customer/company/org/users/tenant_modules/program license joins used; no new registry.
+A03 REGISTER_KPI_SCOPE_PASS PARTIAL — customers list, detail, success, licenses overlay same scoped counts. Authenticated dashboard/archive visual NOT_RUN.
+A04 USER_COUNT_TRUTH_PASS PASS — 5 explained and listed; not replaced with 1.
+A05 UNKNOWN_ZERO_STALE_PASS PARTIAL — unavailable vs 0 preserved in scoped loaders. Authenticated stale/retry visual NOT_RUN.
+A06 CUSTOMER_CREATE_SEARCH_EXPORT_PASS NOT_RUN — existing create/search/export not re-exercised in this run.
+B01 PLATFORM_ADMIN_COMPLETE_CONTROLS_PASS PARTIAL — allowlist removed; legal/invite/address-ensure still fail closed until YES.
+B02 CONTACT_PROFILE_PERSIST_PASS PARTIAL — primary contact writer already LIVE; this run did not persist a Production contact change.
+B03 COMPANY_PROFILE_PERSIST_PASS BLOCKED — legal writer missing; address ensure V2 unapplied.
+B04 PLATFORM_APP_BIDIRECTIONAL_SYNC_PASS BLOCKED — no authorized Platform Admin session in this run.
+B05 AUTH_IDENTITY_SAFE_EDIT_PASS PARTIAL — existing high-risk contact-email path preserved; not re-executed.
+B06 CONFIRMATION_AUDIT_READBACK_PASS PARTIAL — confirmation UI present on wired writers; persisted readback of new writers BLOCKED.
+B07 INVITE_ACCEPT_FULL_PASS BLOCKED — candidate writer unapplied; mail not sent.
+B08 MEMBERSHIP_LIFECYCLE_PASS BLOCKED — Platform card still lacks a dedicated suspend/role writer in this job; APP employee/role RPCs were not wrapped.
+C01 PRODUCT_REGISTRY_DYNAMIC_PASS PASS — product truth layers use canonical registry titles.
+C02 LICENSE_ENTITLEMENT_COUNT_PASS PARTIAL — parent license count remains license rows; module rights listed separately. Authenticated registry visual NOT_RUN.
+C03 KOMPIS_WEB_PRODUCT_DELIVERY_TRUTH_PASS PARTIAL — licensed module overlays Website truth. Delivery panels unchanged. Visual NOT_RUN.
+C04 KOMPIS_BEDRIFT_TRIAL_TRUTH_PASS PASS — grant window maps to trial with start/expiry/capacity 15.
+C05 LICENSE_ADMIN_WRITE_PASS NOT_RUN — existing license provisioning panel not re-executed; no Production grant write.
+C06 FREE_PAID_TRIAL_LIFETIME_PRESERVE_PASS PASS — no entitlement rewrite; Bedrift trial not converted to Lifetime.
+C07 SALES_PARTNER_MERCHANT_TRUTH_PASS PASS — starter/active program license is product right; incomplete setup is separate.
+C08 AGREEMENT_SUBSCRIPTION_EDIT_PASS PARTIAL — Manage agreement panel remains; no Production agreement write.
+C09 INVOICE_CURRENCY_ORIGINAL_PASS PASS — stored EUR 299 snapshot displayed; no NOK relabel.
+C10 PAID_INVOICE_TOTALS_SCOPE_PASS PASS — placeholder paid excluded from verified paid KPI and explained.
+D01 CUSTOMER_SALES_COMMISSION_INLINE_PASS PASS — scoped ledger loaded; AIP-000001 counts 0.
+D02 CUSTOMER_SUPPORT_INLINE_PASS PASS — 8 tickets / 0 open from company_id scope.
+D03 DELIVERY_VERIFY_PASS NOT_RUN — existing verify controls not re-run authenticated.
+D04 RUNTIME_VERIFY_UPDATE_PASS NOT_RUN — no runtime config write.
+D05 CUSTOMER_LIFECYCLE_PASS NOT_RUN — existing lifecycle actions not re-executed.
+D06 SELLER_LIFECYCLE_GATE_PASS PASS — CSP suspended relations not reactivated; merchant sellers stay on customer card.
+D07 ADMIN_AUTH_RLS_TENANT_PASS PARTIAL — unauth APIs 401; APP session cannot open Platform customers. Full role matrix NOT_RUN.
+D08 DESIGN_I18N_VISUAL_PASS BLOCKED — locales updated; authenticated Platform visual QA blocked.
+D09 PERFORMANCE_AND_REGRESSION_PASS PARTIAL — targeted unit/typecheck and Preview CI green. No Production load test.
+D10 ALL_15_OWNER_SCREENSHOTS_CLOSED PARTIAL — root causes and code repairs recorded; authenticated after-screenshots missing.
+E01 STAGING_AUTHENTICATED_FUNCTIONAL_E2E_PASS NOT_RUN — no Staging write apply without YES.
+E02 PROTECTED_ACTIVATION_VERIFIED BLOCKED — three writers still unapplied.
+E03 CODE_LIVE_PASS PASS — merge on main; both Production aliases Ready.
+E04 AUTHENTICATED_PRODUCTION_READ_AND_VISUAL_PASS BLOCKED — no Platform Admin session.
+E05 OWNER_TEST_READY PARTIAL — owner journey below; OWNER_E2E=PENDING.
+E06 OVERALL_COMPLETE FAIL — protected writers and authenticated Platform E2E remain.
+S01 AIPIFY_SELLER_SCOPE_PASS PASS — Sellers Partners tab labeled Aipify seller register.
+S02 COMMON_PRODUCT_FILTER_PASS PASS — customers and licenses share product filter keys/aliases.
+S03 MERCHANT_MEMBER_SCOPE_PASS PASS — merchant sellers shown on customer sales panel, not CSP register.
+S04 DUAL_RELATION_IDENTITY_PASS PARTIAL — joins use IDs; dual-role live person matrix NOT_RUN.
+S05 APPLICATION_KPI_PARITY_PASS PASS — public review count loads on overview and sellers; unknown stays Not reported.
+S06 SELLER_CERTIFICATION_STATUS_PASS PASS — historical passed/suspended counts not rewritten.
+S07 CUSTOMER_PRODUCT_STATUS_PARITY_PASS PARTIAL — Platform truth repaired; APP Sales Partner visual NOT_RUN.
+S08 FULL_SCOPED_AUTHENTICATED_FUNCTIONAL_PASS BLOCKED — aliases Ready; authenticated seller/customer visual missing.
+S09 OWNER_TEST_READY PARTIAL — included in the single owner journey; OWNER_E2E=PENDING.
+
+================================================================================
+OWNER JOURNEY — READ FIRST
+================================================================================
+1. Sign in to Platform at https://app.aipify.ai/login?next=%2Fplatform%2Fcustomers
+2. Open Organizations, find AIP-000001. Registered users should be 5, with the Users tab listing the real memberships and roles. Do not expect 1.
+3. Contact and Company: confirm Platform fields against APP Kundeforhold. Do not save a dummy legal-name or address change. Legal/org.nr save and company-address save for a missing registration profile remain blocked until the YES pack is applied.
+4. Products and licenses: Website Kompis, Kompis Bedrift trial to 2027-01-02 capacity 15, Sales Partner Start. Parent APP license count may still be 1.
+5. Subscription/invoice: stored EUR 299 lifetime snapshot. Paid document vs verified cash. No payment.
+6. Sales and Support: scoped empty/zero sales and 8 tickets / 0 open. No global hunt required.
+7. Sellers: Aipify seller register. Applications to review must match on overview and register. Merchant Sales Partner customers are filtered in Customer Center / License register, not in Sellers.
+8. APP https://app.aipify.ai/app/sales-partner : Start plan, capacity, incomplete setup. Not CSP suspension.
+
+================================================================================
+REMAINING OWNER DECISION
+================================================================================
+Apply the sealed protected writers, Staging first.
+YES pack: docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_PROTECTED_WRITERS_V1_YES_PACK.text
+Tokens:
+  YES_STAGING_CUSTOMER_360_PROTECTED_WRITERS_V1
+  YES_PRODUCTION_CUSTOMER_360_PROTECTED_WRITERS_V1
+Mail send remains a separate YES after the invite writer is live.
+No Production SQL, mail, or customer write was executed in this job.
