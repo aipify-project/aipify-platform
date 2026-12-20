@@ -20,6 +20,8 @@ const participantsApi = read("app/api/academy-studio/participants/route.ts");
 const progressApi = read("app/api/aipify/academy/courses/[courseId]/progress/route.ts");
 const catalogApi = read("app/api/aipify/academy/learner-catalog/route.ts");
 const certificatesApi = read("app/api/academy-studio/certificates/route.ts");
+const salesLinksRoute = read("app/api/app/sales-partner/sales-links/route.ts");
+const marketingHub = read("components/app/sales-partner-commercial/SalesPartnerMarketingHubPanel.tsx");
 
 assert.match(studio, /searchCourses/);
 assert.match(studio, /unpublish_course/);
@@ -76,5 +78,12 @@ assert.match(studio, /\/api\/academy-studio\/certificates/);
 assert.match(studio, /parseAcademyModuleContent/);
 assert.match(studio, /settingsPassingThreshold/);
 assert.match(certificatesApi, /list_academy_studio_certificates/);
+assert.match(salesLinksRoute, /list_sales_partner_merchant_sales_links/);
+assert.match(salesLinksRoute, /mapMerchantSalesLinkList/);
+assert.doesNotMatch(salesLinksRoute, /sales_links_core_pending/);
+assert.match(salesLinksRoute, /revoke_sales_partner_merchant_sales_link/);
+assert.match(marketingHub, /share_path/);
+assert.match(marketingHub, /marketingLinksWritesBlocked/);
+assert.match(marketingHub, /SalesPartnerConfirmDialog/);
 
 console.log("v6-functional-closure.contract.test.ts: ok");

@@ -236,6 +236,21 @@ export type SalesPartnerCommercialLabels = {
   marketingLinksTitle: string;
   marketingLinksBody: string;
   marketingLinksEmpty: string;
+  marketingLinksUnavailable: string;
+  marketingLinksWritesBlocked: string;
+  marketingLinksCreateTitle: string;
+  marketingLinksLabel: string;
+  marketingLinksDestinationUrl: string;
+  marketingLinksDestinationPath: string;
+  marketingLinksCreateCta: string;
+  marketingLinksCreateSaved: string;
+  marketingLinksCreateFailed: string;
+  marketingLinksStatusActive: string;
+  marketingLinksStatusRevoked: string;
+  marketingLinksRevoke: string;
+  marketingLinksRevokeTitle: string;
+  marketingLinksRevokeBody: string;
+  marketingLinksRevokeFailed: string;
   marketingInviteSellersCta: string;
   marketingMaterialsTitle: string;
   marketingMaterialsBody: string;
@@ -1443,6 +1458,21 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     marketingLinksTitle: t(`${NS}.marketing.linksTitle`),
     marketingLinksBody: t(`${NS}.marketing.linksBody`),
     marketingLinksEmpty: t(`${NS}.marketing.linksEmpty`),
+    marketingLinksUnavailable: t(`${NS}.marketing.linksUnavailable`),
+    marketingLinksWritesBlocked: t(`${NS}.marketing.linksWritesBlocked`),
+    marketingLinksCreateTitle: t(`${NS}.marketing.linksCreateTitle`),
+    marketingLinksLabel: t(`${NS}.marketing.linksLabel`),
+    marketingLinksDestinationUrl: t(`${NS}.marketing.linksDestinationUrl`),
+    marketingLinksDestinationPath: t(`${NS}.marketing.linksDestinationPath`),
+    marketingLinksCreateCta: t(`${NS}.marketing.linksCreateCta`),
+    marketingLinksCreateSaved: t(`${NS}.marketing.linksCreateSaved`),
+    marketingLinksCreateFailed: t(`${NS}.marketing.linksCreateFailed`),
+    marketingLinksStatusActive: t(`${NS}.marketing.linksStatusActive`),
+    marketingLinksStatusRevoked: t(`${NS}.marketing.linksStatusRevoked`),
+    marketingLinksRevoke: t(`${NS}.marketing.linksRevoke`),
+    marketingLinksRevokeTitle: t(`${NS}.marketing.linksRevokeTitle`),
+    marketingLinksRevokeBody: t(`${NS}.marketing.linksRevokeBody`),
+    marketingLinksRevokeFailed: t(`${NS}.marketing.linksRevokeFailed`),
     marketingInviteSellersCta: t(`${NS}.marketing.inviteSellersCta`),
     marketingMaterialsTitle: t(`${NS}.marketing.materialsTitle`),
     marketingMaterialsBody: t(`${NS}.marketing.materialsBody`),
