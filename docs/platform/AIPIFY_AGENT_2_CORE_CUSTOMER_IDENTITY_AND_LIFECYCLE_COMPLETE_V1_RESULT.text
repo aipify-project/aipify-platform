@@ -10,10 +10,10 @@ PLATFORM_CONTENT_PROPAGATION_PASS=false
 STAGING_CORE_APPLIED=true
 PRODUCTION_CORE_APPLIED=false
 PRODUCTION_RECATEGORIZE_APPLIED=true
-PRODUCTION_CLEANUP_APPLIED=false
-LEFTOVER_TEST_IDENTITY_GONE=false
-BEDRIFTSYSTEM_IDENTITY_GONE=false
-CLEAN_REGISTRATION_READY=false
+PRODUCTION_CLEANUP_APPLIED=true
+LEFTOVER_TEST_IDENTITY_GONE=true
+BEDRIFTSYSTEM_IDENTITY_GONE=true
+CLEAN_REGISTRATION_READY=true
 
 Solution
 Ordinary identity code from PR #1187 is already on main: personal APP workspace without a company, seller entry without organization-missing, Platform Customer Success operating default, Super Admin lifecycle UI with pending Core gate.
@@ -171,10 +171,32 @@ CLEAN_REGISTRATION_READY=false
 OVERALL_COMPLETE=false
 The leftover Bedriftsystem test identity is not completely gone. Clean registration is not ready. A new exact YES is required before any V5 Production write. Agent 1 receives this identity handoff; Agent 3 and Agent 7 wait. Next owner registration must not start until leftover deletion is later approved and fully verified.
 
+Cleanup V5 safety-closure apply 20.12.2026
+YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V5_SAFETY_CLOSURE executed after unchanged checksum, leftover ID, 48-row primary-key, excluded new-identity, preserve-set, V4 stop-state, backup, and targeted-recovery checks.
+Checksums matched the pinned pack. Artifact commit 8b975ca48954d524aa38a35fd5de5cec54bf6441. Pack commit 92e6ca509bfcb197639e03a9384b22f8c8f99fb5. Manifest SHA256 af8711278f6ee88f82c5e08883885fe844a84223ca03e01b6f56e6d057401007.
+Fresh completed logical backup was taken immediately before apply: schema, data, roles, auth schema, and auth data completed 2026-12-20T08:38:38Z. Isolated restore of that backup returned customers 11, auth users 19, leftover identity present, new identity present, V4 unused IDs 74, V4 jobs 0, public+auth foreign keys 7606, origin. Isolated targeted recovery then deleted the snapshotted leftover set and reinserted it while a concurrent isolated new-identity session remained. Full Production restore over later writes is not the recovery path.
+Immediate Production preflight still matched: customers 11, auth users 19, company users 14, companies 26, leftover auth present and unbanned, leftover sessions 0, leftover refresh tokens 0, leftover MFA claims 0, leftover flow_state 5, leftover Kompis usage 5, all 48 approved primary keys present, excluded new identity present, email overlap 0, V4 unused IDs 74, V4 jobs 0, V5 state absent, session_replication_role origin, trust audit immutable trigger enabled.
+Unchanged V5 candidates were applied in pack order. Prepare wrote V5 state from the preserved V4 stop-state. Seed completed. Expand and reference batches reached fixed_point unused_ids 48. Freeze matched the approved 48-row manifest. Drift check passed. Leftover-only Auth lock banned leftover auth only, leftover sessions/refresh/MFA remained 0, and the excluded new identity remained unbanned with its session. Jobs were built. Child deletes completed. Parent recheck completed. Finalize removed leftover parents. Orphan recheck completed. Orphan check returned leftover auth 0, leftover customer 0, leftover organization 0, leftover companies 0, leftover user 0, leftover growth-partner 0, new identity present, preserved customers 3, unrelated fixtures 7, seller relations 3, invoices 1, subscriptions 2, origin. V5 and preserved V4 state tables were dropped only after leftover gone, orphan_rechecked true, and new identity present.
+Independent Production verify after drop: customers 10, auth users 18, company users 13, companies 24. Leftover auth, leftover identity, leftover sessions, leftover refresh tokens, leftover MFA, leftover flow_state, leftover customer AIP-000048, leftover organization, leftover companies including my-company-14, leftover user, leftover growth-partner profile, leftover Kompis usage, and all 48 approved primary keys are absent. Excluded new identity 3ed275a4-37e5-4d28-973f-5fe93979326e, company 6f8b5dac-5ea4-4846-86c9-9eb3b20c4a86 slug my-company-17, and user aa609aba-673d-4f2d-89b9-8ce247966019 remain; the new identity is unbanned and still has one session. Preserved AIP-000001/000002/000003 remain active. Unrelated unused fixtures remain 7. Seller relations remain the same three IDs. Invoices remain 1. Subscriptions remain 2. Platform admins remain 3. Preserved trust audit rows remain 162 / 0 / 3. Unrelated fixture AIP-000045 still has 2 trust audit rows. Trust audit immutable trigger remains enabled. Environment-type immutable trigger remains enabled. session_replication_role is origin. V4 and V5 state tables are absent. Production settings were not changed.
+NEW_MANIFEST_RECONCILED=true
+NEW_IDENTITY_EXCLUDED=true
+CONCURRENT_WRITE_SAFETY_PASS=true
+PRODUCTION_CLEANUP_APPLIED=true
+MANIFEST_MATCH_PASS=true
+ORPHAN_CHECK_PASS=true
+PROTECTED_CUSTOMERS_PRESERVED=true
+NEW_IDENTITY_PRESERVED=true
+UNRELATED_FIXTURES_PRESERVED=true
+LEFTOVER_TEST_IDENTITY_GONE=true
+BEDRIFTSYSTEM_IDENTITY_GONE=true
+CLEAN_REGISTRATION_READY=true
+OVERALL_COMPLETE=false
+The leftover Bedriftsystem test identity is gone. Clean registration is ready for the next owner registration. Agent 1 receives this identity handoff. Agent 3 and Agent 7 wait. Unrelated Academy/P0 fixture cleanup remains separate.
+
 Cleanup status
-Production: lifecycle, success, registry, and recategorize V2 applied. Unused cleanup V2 failed closed on immutable trust audit rows. Unused cleanup V3 failed closed on cascade lock exhaustion. Leftover-priority cleanup V4 YES was granted and stopped before delete because the live auth/session set changed. V4 leftover rows are not deleted. V5 leftover-priority candidate is prepared from the current 48-row set and is not applied.
+Production: lifecycle, success, registry, and recategorize V2 applied. Unused cleanup V2 failed closed on immutable trust audit rows. Unused cleanup V3 failed closed on cascade lock exhaustion. Leftover-priority cleanup V4 YES was granted and stopped before delete because the live auth/session set changed. Leftover-priority cleanup V5 safety-closure YES was granted and applied. The approved 48-row leftover set is deleted. Unrelated Academy/P0 fixtures remain.
 Staging: applied. 4 unused fixtures deleted. Remaining commercial fixture preserved. Two onboarding fixtures remain held pending unused-proof.
-Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Leftover identity remains because leftover-priority cleanup V4 stopped before delete. The later my-company-17 identity is excluded and preserved. Clean registration is not ready.
+Named leftover identity: Production match absent after V5 apply; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. The later my-company-17 identity is excluded and preserved. Clean registration is ready.
 
 Staging / Production gates
 Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger. Those Production-only replacements were not invented on Staging. Representative environment remains Production live reads.
@@ -193,18 +215,17 @@ Verification so far
 - Production latest completed physical backup at recheck: 2026-12-19T05:26:11Z.
 - Production lifecycle runtime checks passed and unused fixture was restored.
 - OVERALL_COMPLETE remains false until the full customer journey and administration actually work.
-- PRODUCTION_CORE_APPLIED remains false because unused cleanup is not applied.
+- PRODUCTION_CORE_APPLIED remains false because unrelated unused-fixture cleanup is not applied.
 - PRODUCTION_RECATEGORIZE_APPLIED is true. AIP-000003 is internal and the immutable trigger is enabled.
-- LEFTOVER_TEST_IDENTITY_GONE and CLEAN_REGISTRATION_READY remain false.
+- PRODUCTION_CLEANUP_APPLIED is true for leftover-priority V5. LEFTOVER_TEST_IDENTITY_GONE and CLEAN_REGISTRATION_READY are true after full Production verify.
 
 OPEN
-1. New exact YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V5_SAFETY_CLOSURE for leftover-priority Production cleanup of the reconciled 48-row leftover set. Do not reuse YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V4 or YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V5 on these changed artifacts. Do not retry stopped V4. Do not delete the new my-company-17 registration. Unrelated Academy/P0 fixtures stay until a later unused-fixture cleanup.
+1. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces. Do not delete the new my-company-17 registration. Unrelated Academy/P0 fixtures stay until a later unused-fixture cleanup.
 2. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
 3. Agent 3 free-customer writer/license candidate before free accounts receive a customer row without a paid subscription
 4. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish
 5. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
-6. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces
-7. Agent 1 seller relations remain three suspended partners. Agent 3 Production writers remain absent. Agent 7 remaining certificate stays on a suspended partner that cleanup V4 must preserve.
+6. Agent 1 seller relations remain three suspended partners. Agent 3 Production writers remain absent. Agent 7 remaining certificate stays on a suspended partner that leftover-priority cleanup preserved.
 
 
 Welcome/security onboarding remains queued.
