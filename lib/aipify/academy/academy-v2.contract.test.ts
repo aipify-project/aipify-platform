@@ -46,6 +46,13 @@ test("learner catalog does not fail closed solely because legacy dashboard is ab
   assert.doesNotMatch(src, /if \(error\) return NextResponse\.json\(\{ error: error\.message \}, \{ status: 400 \}\);\s+let catalog = sanitizeLearnerDashboard/);
 });
 
+test("learner catalog keeps personal accounts without tenant context on an empty Academy state", () => {
+  const src = read("app/api/aipify/academy/learner-catalog/route.ts");
+  assert.match(src, /isNoTenantAcademyError/);
+  assert.match(src, /legacyMissing \|\| noTenant/);
+  assert.match(src, /!studioMissing && !studioNoTenant/);
+});
+
 test("briefing and recommendation routes distinguish missing legacy RPC from other errors", () => {
   const briefing = read("app/api/aipify/academy/briefings/generate/route.ts");
   const dismiss = read("app/api/aipify/academy/recommendations/[recommendationId]/dismiss/route.ts");

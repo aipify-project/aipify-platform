@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isMissingAcademyRpcError } from "./legacy-rpc";
+import { isMissingAcademyRpcError, isNoTenantAcademyError } from "./legacy-rpc";
 import { emptyLearnerCatalog } from "./learner-catalog";
 
 test("missing Academy RPC or schema is distinct from permission and transport errors", () => {
@@ -13,6 +13,13 @@ test("missing Academy RPC or schema is distinct from permission and transport er
   assert.equal(isMissingAcademyRpcError("Unauthorized"), false);
   assert.equal(isMissingAcademyRpcError("JWT expired"), false);
   assert.equal(isMissingAcademyRpcError("Failed to fetch"), false);
+});
+
+test("missing tenant context is distinct from missing Academy RPC errors", () => {
+  assert.equal(isNoTenantAcademyError("No tenant context"), true);
+  assert.equal(isNoTenantAcademyError("no tenant context"), true);
+  assert.equal(isNoTenantAcademyError("Could not find the function public.get_academy_dashboard"), false);
+  assert.equal(isMissingAcademyRpcError("No tenant context"), false);
 });
 
 test("empty learner catalog is an honest zero state, not a fabricated course list", () => {
