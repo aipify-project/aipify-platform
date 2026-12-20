@@ -2940,7 +2940,7 @@
         "hardware": "Hardware",
         "subscription": "Subscription",
         "domainName": "Domain Name",
-        "apiKeyReference": "API Key Reference",
+        "apiKeyReference": "Referencia de clave API",
         "sharedAccount": "Shared Account",
         "trainingResource": "Training Resource",
         "internalResource": "Internal Resource",
@@ -4710,7 +4710,7 @@
         "title": "Meeting Preparation",
         "relatedCommitments": "Related commitments",
         "relatedDecisions": "Related decisions",
-        "relatedFollowUps": "Relevant follow-ups",
+        "relatedFollowUps": "Seguimientos relevantes",
         "previousSummary": "Previous meeting summary",
         "preparationTopics": "Suggested preparation topics"
       },

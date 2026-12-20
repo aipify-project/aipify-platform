@@ -1992,7 +1992,7 @@
         "hardware": "Hardware",
         "subscription": "Subscripción",
         "domainName": "Nombre del dominio",
-        "apiKeyReference": "API Key Reference",
+        "apiKeyReference": "Referencia de clave API",
         "sharedAccount": "Cuenta compartida",
         "trainingResource": "Recurso de formación",
         "internalResource": "Recursos internos",
@@ -4351,7 +4351,7 @@
         "title": "Preparación de reunión",
         "relatedCommitments": "Compromisos relacionados",
         "relatedDecisions": "Decisiones conexas",
-        "relatedFollowUps": "Relevant follow-ups",
+        "relatedFollowUps": "Seguimientos relevantes",
         "previousSummary": "Anterior resumen de reunión",
         "preparationTopics": "Temas de preparación propuestos"
       },
@@ -7519,7 +7519,7 @@
         }
       },
       "unonightConnection": {
-        "baseUrlLabel": "{providerName} API base URL",
+        "baseUrlLabel": "URL base de API de {providerName}",
         "baseUrlHint": "Utilice la URL proporcionada por {providerName} para su entorno. Aipify la almacena de forma segura con su clave de conexión.",
         "baseUrlPlaceholder": "https://www.unonight.com",
         "connectionNameLabel": "Nombre de conexión",
@@ -7673,7 +7673,7 @@
       "credentialFields": {
         "connectionNameLabel": "Nombre de conexión",
         "connectionNamePlaceholder": "{providerName} producción de sólo lectura",
-        "baseUrlLabel": "{providerName} API base URL",
+        "baseUrlLabel": "URL base de API de {providerName}",
         "baseUrlHint": "Utilice la URL HTTPS proporcionada para su entorno {providerName}.",
         "baseUrlPlaceholder": "https://"
       },
@@ -7897,7 +7897,7 @@
         "policy": {
           "standard": "Política estándar"
         },
-        "apiKey": "API key",
+        "apiKey": "Clave API",
         "install": "Instalar",
         "provision": "Disposición de conexión organizada",
         "customEffort": "Trabajo de ingeniería personalizada requerido",
@@ -8029,7 +8029,7 @@
           "customer": "Aipify le guía paso a paso y sólo pide lo que es necesario.",
           "internal": "Siga el contrato de instalación publicado. Verifique los alcances, ejecute el control de salud, luego la activación de la puerta.",
           "emptyTitle": "¿Necesitas ayuda con la configuración?",
-          "emptyBody": "Open Buddy for guided help, or contact Aipify support if you prefer a person to assist.",
+          "emptyBody": "Abre Buddy para obtener ayuda guiada, o contacta con el servicio de atención de Aipify si prefieres que te ayude una persona.",
           "openCompanion": "Abrir Buddy",
           "contactSupport": "Contactar soporte"
         },
