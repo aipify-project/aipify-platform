@@ -2006,7 +2006,7 @@
       },
       "requestCreated": "Kundeservicehenvendelse oprettet",
       "loadErrorTitle": "Kundeservice kunne ikke indlæses",
-      "loadErrorBody": "Kundeservicesager kræver et aktivt arbejdsområde. Du kan stadig bruge Kompis-hjælpen fra sælgerens velkomst, mens ansøgningen behandles.",
+      "loadErrorBody": "Kundeservicesager kunne ikke indlæses. Prøv igen, eller brug Kompis-hjælpen, hvis du har brug for hjælp.",
       "retry": "Prøv igen"
     },
     "supportHistory": {

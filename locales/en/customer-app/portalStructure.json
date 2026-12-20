@@ -841,7 +841,7 @@
       },
       "requestCreated": "Support request created",
       "loadErrorTitle": "Customer service could not be loaded",
-      "loadErrorBody": "Customer service cases need an active workspace. You can still use Buddy help from your seller welcome while the application is reviewed.",
+      "loadErrorBody": "Customer service cases could not be loaded. Try again, or use Buddy help if you need assistance.",
       "retry": "Try again"
     },
     "supportHistory": {

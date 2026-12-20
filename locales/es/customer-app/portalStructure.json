@@ -605,7 +605,7 @@
       },
       "requestCreated": "Solicitud de atención al cliente creada",
       "loadErrorTitle": "No se pudo cargar el servicio de atención",
-      "loadErrorBody": "Los casos de atención al cliente necesitan un espacio de trabajo activo. Puede seguir usando la ayuda de Buddy desde la bienvenida de vendedor mientras se revisa la solicitud.",
+      "loadErrorBody": "No se pudieron cargar los casos de atención al cliente. Inténtelo de nuevo o use la ayuda de Buddy.",
       "retry": "Intentar de nuevo"
     },
     "supportAssistant": {
