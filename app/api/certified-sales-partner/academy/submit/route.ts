@@ -366,7 +366,11 @@ export async function POST(request: Request) {
     }
 
     if (certificationPersisted) {
-      await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+      try {
+        await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+      } catch {
+        // Certification persist already succeeded. Journey ensure stays fail-closed.
+      }
     }
 
     // 4) Certificate meta only after a Core-confirmed pass on a live certification track.

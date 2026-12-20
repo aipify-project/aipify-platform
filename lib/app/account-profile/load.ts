@@ -6,7 +6,7 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import {
   publicSellerPendingReview,
   sellerApplicationStatusKey,
@@ -42,7 +42,8 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     supabase.rpc("get_app_organization_context"),
   ]);
   const context = parseAppOrganizationContext(orgResult.data);
-  const sellerProfile = await loadPublicSellerCanonicalProfile(user.id);
+  const sellerProfileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
+  const sellerProfile = sellerProfileRead.profile;
   const customerId =
     (context.state === "ready" ? context.customer_id : null) || sellerProfile?.organizationId || null;
   let officialCustomerNumber: string | null = null;

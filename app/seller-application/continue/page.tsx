@@ -5,7 +5,7 @@ import {
 } from "@/lib/growth-partner-signup/application-resume";
 import { withSellerJourneyLocale, SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
 import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
-import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -27,8 +27,8 @@ export default async function SellerApplicationContinuePage({
     redirect(buildSellerApplicationLoginUrl(locale));
   }
 
-  const existing = await loadPublicSellerCanonicalProfile(user.id);
-  if (existing) {
+  const existing = await tryLoadPublicSellerCanonicalProfile(user.id);
+  if (!existing.ok || existing.profile) {
     redirect(withSellerJourneyLocale(SELLER_PANEL_ROUTE, locale));
   }
 

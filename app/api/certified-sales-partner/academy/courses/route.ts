@@ -35,10 +35,14 @@ export async function GET(request: Request) {
 
     let corePayload: unknown = null;
     let rpcMissing = false;
-    await preparePublicSellerSalesJourney({
-      supabase: gate.access.supabase,
-      authUserId: gate.access.userId,
-    });
+    try {
+      await preparePublicSellerSalesJourney({
+        supabase: gate.access.supabase,
+        authUserId: gate.access.userId,
+      });
+    } catch {
+      return NextResponse.json({ error: "courses_unavailable", ready: false, courses: [] }, { status: 503 });
+    }
     try {
       const { data, error } = await gate.access.supabase.rpc(CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC, {
         p_locale: locale,

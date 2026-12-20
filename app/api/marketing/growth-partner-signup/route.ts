@@ -168,7 +168,11 @@ export async function POST(request: Request) {
     let optionalFieldsPersisted = false;
     if (ok) {
       recordPublicFormDuplicate("growth-partner-signup", email);
-      await ensureCanonicalCspPartnerForPublicSeller({ supabase, authUserId: user.id });
+      try {
+        await ensureCanonicalCspPartnerForPublicSeller({ supabase, authUserId: user.id });
+      } catch {
+        // Application persist already succeeded. CSP row ensure stays fail-closed.
+      }
       const persistedOptional = await persistOwnPublicSellerOptionalFields(supabase, {
         ...optionalFields.fields,
         website: payload.website,

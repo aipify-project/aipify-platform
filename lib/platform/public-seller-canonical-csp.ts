@@ -122,6 +122,19 @@ export async function loadPublicSellerCanonicalProfile(
   }
 }
 
+export async function tryLoadPublicSellerCanonicalProfile(
+  authUserId: string,
+): Promise<
+  | { ok: true; profile: PublicSellerCanonicalProfile | null }
+  | { ok: false; profile: null }
+> {
+  try {
+    return { ok: true, profile: await loadPublicSellerCanonicalProfile(authUserId) };
+  } catch {
+    return { ok: false, profile: null };
+  }
+}
+
 export function publicSellerRegistryEligible(profile: PublicSellerCanonicalProfile): boolean {
   if (!profile.organizationId) return false;
   return !publicSellerRegistryBlocksApproval(profile.customerStatus, profile.customerMarkedRemoved);
@@ -225,7 +238,12 @@ function asAmount(value: unknown): number | null {
 export async function loadEligiblePublicSellerPublishedCatalogSeed(
   authUserId: string,
 ): Promise<PublicSellerPublishedCatalogSeed | null> {
-  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  let profile: PublicSellerCanonicalProfile | null = null;
+  try {
+    profile = await loadPublicSellerCanonicalProfile(authUserId);
+  } catch {
+    return null;
+  }
   if (!profile || !publicSellerRegistryEligible(profile)) return null;
   if (BLOCKED_PUBLIC.has((profile.partnerStatus ?? "").toLowerCase())) return null;
 
@@ -349,7 +367,12 @@ export async function ensureCanonicalCspPartnerForPublicSeller(input: {
   supabase: SupabaseClient;
   authUserId: string;
 }): Promise<{ partnerId: string | null; status: string | null }> {
-  const profile = await loadPublicSellerCanonicalProfile(input.authUserId);
+  let profile: PublicSellerCanonicalProfile | null = null;
+  try {
+    profile = await loadPublicSellerCanonicalProfile(input.authUserId);
+  } catch {
+    return { partnerId: null, status: null };
+  }
   if (!profile || !publicSellerRegistryEligible(profile)) {
     return { partnerId: null, status: null };
   }
@@ -461,7 +484,18 @@ export async function loadPublicSellerProductSaleState(authUserId: string): Prom
   learnerCertificationPassed: boolean;
   passedProductKeys: string[];
 }> {
-  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  let profile: PublicSellerCanonicalProfile | null = null;
+  try {
+    profile = await loadPublicSellerCanonicalProfile(authUserId);
+  } catch {
+    return {
+      profile: null,
+      cspStatus: null,
+      productCertificationPassed: false,
+      learnerCertificationPassed: false,
+      passedProductKeys: [],
+    };
+  }
   const partner = await loadCspPartner(authUserId);
   try {
     const admin = createServiceRoleClient();

@@ -32,7 +32,11 @@ export default async function CustomerProfilePage({
   const supabase = await createClient();
   const sessionUser = await getAuthenticatedUserFromSession(supabase);
   if (sessionUser) {
-    await preparePublicSellerSalesJourney({ supabase, authUserId: sessionUser.id });
+    try {
+      await preparePublicSellerSalesJourney({ supabase, authUserId: sessionUser.id });
+    } catch {
+      // Profile view still loads; payout stays fail-closed until Core identity is readable.
+    }
   }
   const view = await loadAccountProfileView();
   const params = await searchParams;

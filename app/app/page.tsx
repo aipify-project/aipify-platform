@@ -27,7 +27,7 @@ import {
   isActiveFreeKompisWebLicense,
 } from "@/lib/registration/direct-free-customer";
 import { readDirectFreeKompisWebStatus } from "@/lib/registration/ensure-direct-free-customer";
-import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 
 /** Authenticated APP Home — personal workspace overview (not Kompis Web). */
@@ -68,7 +68,11 @@ export default async function AppPortalHomePage() {
       supabase.auth.getUser().then((result) => result.data.user),
     ]);
     if (sessionUser) {
-      const sellerProfile = await loadPublicSellerCanonicalProfile(sessionUser.id);
+      const sellerProfileRead = await tryLoadPublicSellerCanonicalProfile(sessionUser.id);
+      if (!sellerProfileRead.ok) {
+        criticalFailure = true;
+      }
+      const sellerProfile = sellerProfileRead.profile;
       pendingSellerApplication = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
       sellerApplicationRef = sellerProfile?.applicationReference ?? null;
     }

@@ -43,9 +43,9 @@ import {
 } from "@/lib/tenant/resolve-app-layout-branch";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import {
-  loadPublicSellerCanonicalProfile,
   publicSellerCancelledRegistryStatusAccess,
   publicSellerExistingApplicationAccess,
+  tryLoadPublicSellerCanonicalProfile,
 } from "@/lib/platform/public-seller-canonical-csp";
 import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
@@ -191,12 +191,17 @@ export default async function AppLayout({
       prefer: "auto",
       includeMembershipSummary: false,
     });
-    const sellerProfile = await loadPublicSellerCanonicalProfile(sessionUser.id);
+    const sellerProfileRead = await tryLoadPublicSellerCanonicalProfile(sessionUser.id);
+    const sellerProfile = sellerProfileRead.profile;
     pendingSellerApplication = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
     sellerPanelAllowed = sellerAccess.kind === "allowed" && !pendingSellerApplication;
     existingSellerApplicationVisible = Boolean(sellerProfile);
     if (!sellerPanelAllowed) {
-      cancelledSellerStatusVisible = await publicSellerCancelledRegistryStatusAccess(sessionUser.id);
+      try {
+        cancelledSellerStatusVisible = await publicSellerCancelledRegistryStatusAccess(sessionUser.id);
+      } catch {
+        cancelledSellerStatusVisible = false;
+      }
       academyLearnerAllowed = (
         await resolveAcademyLearnerAccess({ supabase, authUserId: sessionUser.id })
       ).allowed;

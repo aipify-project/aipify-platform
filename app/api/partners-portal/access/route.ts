@@ -34,7 +34,11 @@ export async function GET() {
       return NextResponse.json({ has_access: false, role: "none" }, { status: 401 });
     }
 
-    await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+    try {
+      await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+    } catch {
+      return NextResponse.json({ has_access: false, role: "none" }, { status: 503 });
+    }
 
     const [growthResult, cspStatus] = await Promise.all([
       supabase.rpc("get_growth_portal_access"),
@@ -45,7 +49,13 @@ export async function GET() {
       return NextResponse.json(parsePartnersPortalAccess(growthResult.data));
     }
 
-    if (await publicSellerApprovedPortalAccess(user.id)) {
+    let approvedPublicSeller = false;
+    try {
+      approvedPublicSeller = await publicSellerApprovedPortalAccess(user.id);
+    } catch {
+      return NextResponse.json({ has_access: false, role: "none" }, { status: 503 });
+    }
+    if (approvedPublicSeller) {
       return NextResponse.json({
         has_access: true,
         role: "growth_partner",
