@@ -1,0 +1,121 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V5_DELETION_MANIFEST
+Date: 20.12.2026
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Mode: read-only. No Production writes. V5 not applied. Stopped V4 state preserved.
+
+Apply scope for this candidate: leftover-priority only.
+This removes the leftover identity and cancelled AIP-000048 after the stopped V4 apply.
+The later auth identity and company my-company-17 are excluded and must be preserved.
+AIP-000043, AIP-000044, AIP-000045, AIP-000046, AIP-000047, AIP-E2E-ACADEMY-ISSUER, and AIP-E2E-ACADEMY-SELLER remain.
+
+Fixed-point evidence
+Read-only Production leftover-priority expansion from the current leftover IDs reached a true fixed point.
+Foreign-key expansion: pass 1 added 13 rows, pass 2 added 0, 15 tables / 41 rows.
+Non-FK reference pass then collected 7 additional leftover rows: two growth-partner link-audit rows bound only by leftover actor_auth_user_id, and five Kompis usage rows whose actor_id has no foreign key and whose organization_id is null.
+Post-reference expansion: pass 1 added 0. Final leftover-priority set: 16 tables / 48 rows.
+All 16 tables have single-column primary key id.
+
+Diff against the stopped 72-row V4 manifest
+Unchanged: 47 primary keys.
+Added: 1 leftover flow_state row 5b767e95-2682-48e0-844e-260c7bf831e3, bound to leftover auth f010df47-705d-4fd8-84b7-8e4d91f33dae.
+Removed: 25 approved leftover auth dependent rows that are no longer present:
+- auth.sessions 5
+- auth.refresh_tokens 15
+- auth.mfa_amr_claims 5
+Those 25 rows disappeared after the V4 stop. auth.audit_log_entries currently contains 0 rows, so the disappearance cause is unknown. This pack does not restore them.
+The two extra leftover session/refresh rows observed during the stopped V4 expansion are also absent now and are not in this manifest.
+
+Protected-record exclusion
+Preserved customer IDs, preserved company IDs, and the three suspended seller IDs are absent from the leftover-priority primary-key set.
+Excluded new identity 3ed275a4-37e5-4d28-973f-5fe93979326e, company 6f8b5dac-5ea4-4846-86c9-9eb3b20c4a86, and user aa609aba-673d-4f2d-89b9-8ce247966019 are absent from this set.
+Leftover email remains exclusive to cancelled AIP-000048. New identity email does not overlap leftover identity.
+AIP-000048 has 0 invoices, 0 subscriptions, 0 domains, 0 entitlements, and 0 trust audit rows.
+Leftover identity has 0 CSP partner profiles, 0 Academy attempts, and is not a platform admin.
+No invoice, subscription, entitlement, CSP, or certification table is in the leftover-priority deletion set.
+
+Leftover-priority deletion manifest
+Primary key column is id unless noted.
+
+auth.flow_state | pk=id | count=5
+4f2a93b4-8cd8-4b37-97fd-d4623157e8ef
+5b767e95-2682-48e0-844e-260c7bf831e3
+a559f7d8-f1c6-4b3e-a828-b83d3e1353c3
+c7ca08da-f018-4536-b0b7-9ecfc839d365
+e9e2e53d-c534-49f3-ac18-49bf1d9e5e8f
+
+auth.identities | pk=id | count=1
+66eebe18-2ac3-4eb1-9fce-3aa49c2b2134
+
+auth.users | pk=id | count=1
+f010df47-705d-4fd8-84b7-8e4d91f33dae
+
+public.companies | pk=id | count=2
+77bdb851-a213-4b4a-9426-9fdfbe8c1321
+91c82947-3e29-4bd1-b9fb-78203e9eab9e
+
+public.customers | pk=id | count=1
+23406714-a07e-46df-a465-7e62c4134bfc
+
+public.growth_partner_app_audit | pk=id | count=1
+8a1ea13e-f42b-4f27-8049-167ed6b1e751
+
+public.growth_partner_app_profiles | pk=id | count=1
+3c167b59-06ac-4435-87f9-91aa9db78903
+
+public.growth_partner_link_audit | pk=id | count=4
+395e63e4-71a8-4a95-942c-8f1c3b76a46a
+55d78acf-392c-4f6f-aaa1-5295f2efe2b5
+bb4596d8-85ca-4031-975c-982fe8e8a4c5
+dad1241a-ca26-49a3-b7f4-75d67dc329da
+
+public.growth_partner_tracking_links | pk=id | count=1
+6bdf9855-d07b-4991-9855-914563e411a2
+
+public.growth_partner_training_progress | pk=id | count=10
+1602a073-0592-4395-aae7-96a93a7235e5
+217afc2a-6ec8-42a8-a8c5-e7f4adf51dda
+295b57d2-aed1-4f99-8364-34491e54ad2f
+683a38ba-9bdb-472d-af39-154184d4a522
+8fb6d404-2ed1-4463-b957-c951900e5693
+9ca8b348-c6cf-43d6-923c-c92e4bdfe95b
+b10dd196-33c3-44a1-8e07-d0b1c0eb42a4
+b285471d-da1e-43e8-a61a-9c44b39e52e2
+dddf4e7c-b5cb-4bea-b541-10b49dceeab4
+f9afe559-7204-43a5-95ec-640ad0f9dd8c
+
+public.kompis_ai_usage_events | pk=id | count=5
+14159e97-6992-43b9-89e4-14bb084b19ec
+3e105119-d2e0-40ed-9a12-3c8ae4458977
+69a992f4-23be-4e1a-bfcd-444372f2a489
+7441eac7-ee7d-4a14-8690-8b7a41c8ff08
+d91ff3cb-2e43-49c4-a1ad-8ac37d287fff
+
+public.organization_role_permissions | pk=id | count=9
+a0e6c35e-d8f9-4436-8ce9-7ecf755e230f
+b9d8d737-3fda-4c84-8961-6eb5339efd85
+cca11804-0b12-42f8-9f3e-44ab632d7119
+d0c57218-9fe1-4423-a951-93e850582517
+e90bc53e-dad6-46b2-a1a9-cdf70b0220a8
+ee722790-cb31-436f-b04b-24d36f309059
+ef0b87b8-5813-4d40-823c-0ee157a79ecb
+f78297e6-23c3-4b8e-80d3-6d03bbc0143e
+fe778949-a66d-4c2e-8a31-067300a43bea
+
+public.organization_users | pk=id | count=1
+51254aaa-de82-4cff-b574-a32cc1f0c9a5
+
+public.organizations | pk=id | count=1
+23406714-a07e-46df-a465-7e62c4134bfc
+
+public.user_navigation_personalization | pk=id | count=4
+35c6896c-7744-464a-9485-7b43c92a282a
+4e0cc388-73c4-49cd-a38b-128b2c2fc8ff
+ec75171a-2610-48bd-ad2a-f6e80748c783
+f3d3fb6c-2717-43e2-8628-df13cfa77862
+
+public.users | pk=id | count=1
+b08f60f9-320b-42e3-aecc-42fc24a2c797
+
+Total leftover-priority rows: 48
+Total leftover-priority tables: 16
+
