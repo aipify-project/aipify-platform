@@ -33,6 +33,8 @@ test("training client loads eligible catalog and certificate share", () => {
   assert.match(hub, /if \(!res\.ok \|\| data\.ready === false \|\| data\.error\)/);
   assert.match(hub, /setCatalogError\(true\)/);
   assert.match(hub, /catalogRetry/);
+  assert.match(hub, /resolveAcademyHubNextAction/);
+  assert.match(hub, /certifiedSalesPendingAccess/);
   assert.doesNotMatch(hub, /buildEligibleAcademyCatalog/);
 });
 

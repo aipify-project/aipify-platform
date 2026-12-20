@@ -761,3 +761,81 @@ OWNER_E2E=BLOCKED
   waiting for Agent 2 cleanup and Agent 3 registration activation
   before consolidated owner E2E
 OVERALL_COMPLETE=false.
+
+================================================================================
+13. REMAINING FUNCTIONAL CLOSURE BEFORE OWNER LIVE TEST
+================================================================================
+Owner asked for remaining independent Academy work, coordinated with
+Agent 1, before the consolidated owner LIVE test. No Production SQL
+reapply. No Production test accounts. No additional protected SQL.
+
+Ordinary corrections in this pass:
+  certification completed before approval is recognized after approval
+  from learner or partner-bound passed certificates, without opening sales
+  seller-session bind catch-up now also runs on partners-portal access
+  and APP sales-partner entry, not only Academy catalog/certificates
+  product-specific sale state still requires a partner-bound passed
+  certificate; salesRightsOpen stays closed until that bind exists
+  Academy hub shows the next required action for pending, approved
+  without certification, passed waiting for approval, approved and
+  certified while sales remain closed, and ready to sell
+  certified seller signature badges require selling CSP status
+  suspended public verify remains revoked
+  Platform active seller statistics overlay excludes historical passed
+  certificates on non-selling relations
+
+Staging Core auedugihkduoaikfusqe:
+  dual-gate VERIFY still true
+  bind and sync functions live, authenticated sync granted, bind revoked
+  from authenticated
+  passed certificates 8, all learner-bound to a partner_id
+  unbound learner certificates 0
+  JWT sync on the existing active Staging partner last8 36e804d8
+  remained bound 1 / unbound 0, partner_status stayed active
+  growth approved 0 and growth passed 0 on current Staging profiles
+  passed certs by partner status: 1 active, 7 terminated
+
+Production Core qbcqoixhrvhnuwphefvw readonly:
+  combined VERIFY still true
+  canonical tracks 3 · canonical questions 65
+  passed product certification rows 1, preserved on suspended CSP
+  partner last8 ecdf76e0, learner-bound
+  public verify of that certificate returns revoked
+  pending public application remains certification_required / pending
+  no CSP partner for that applicant
+  selling partners 0
+  Core overview still counts every passed certification row
+  ordinary overlay will exclude the suspended historical certificate
+  after this ordinary correction is live
+
+Unauthenticated Production smoke:
+  GET /api/certified-sales-partner/academy/courses 401
+  GET /api/certified-sales-partner/academy/certificates 401
+  GET /app/sales-partner/academy redirects to login
+  GET certificate verify for the suspended kompis_web certificate 410 revoked
+
+Contract tests PASS for dual-gate sales rights, learner access, A4 PDF,
+company/platform certificates, public verify, signature badges, hub next
+action, and active seller statistic overlay.
+
+Agent 1 remains owner of approval, CSP promotion after approval, and
+product-link eligibility. Academy still does not create CSP partners,
+does not auto-approve sellers, and does not write partner_status.
+
+Remaining functional blockers:
+  AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+    no Production test accounts; existing pending applicant has not
+    completed Academy or approval
+  OWNER_E2E=BLOCKED
+    Agent 2 cleanup of the cancelled/removed registry identity is not
+    complete
+    Agent 3 Production registration activation is not complete
+    leftover Production application stays unapproved
+  AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
+  Staging currently has no approved+passed growth seller journey to
+    re-run end to end without creating new fixtures
+  Production has 0 selling partners, so product-specific live sale
+    after approval and certification cannot be observed until a later
+    legitimate owner journey
+
+OVERALL_COMPLETE=false.

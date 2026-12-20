@@ -32,6 +32,16 @@ test("platform sellers overview loads public seller applications", () => {
   assert.match(signup, /ensureCanonicalCspPartnerForPublicSeller/);
   const academy = readFileSync(join(ROOT, "app/api/certified-sales-partner/academy/courses/route.ts"), "utf8");
   assert.match(academy, /preparePublicSellerSalesJourney/);
+  const certificates = readFileSync(join(ROOT, "app/api/certified-sales-partner/academy/certificates/route.ts"), "utf8");
+  assert.match(certificates, /preparePublicSellerSalesJourney/);
+  assert.match(certificates, /certifiedSellerSignaturePartnerActive/);
+  const access = readFileSync(join(ROOT, "app/api/partners-portal/access/route.ts"), "utf8");
+  assert.match(access, /preparePublicSellerSalesJourney/);
+  const detailLoader = readFileSync(join(ROOT, "lib/platform/public-seller-application-detail.ts"), "utf8");
+  assert.match(detailLoader, /learnerCertificationPassed/);
+  assert.match(detailLoader, /publicSellerCertificationComplete/);
+  const partnersApi = readFileSync(join(ROOT, "app/api/platform/sellers/partners/route.ts"), "utf8");
+  assert.match(partnersApi, /overlayCspOverviewActiveSellerStats/);
 });
 
 test("public seller application labels exist in every active platform locale", () => {

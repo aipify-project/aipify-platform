@@ -1,7 +1,9 @@
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { loadPublicSellerProductSaleState } from "@/lib/platform/public-seller-canonical-csp";
 import {
   derivedPublicSellerApplicationRef,
   isPublicSellerProfileId,
+  publicSellerCertificationComplete,
   publicSellerProductSalesRightsGranted,
 } from "@/lib/platform/public-seller-application-review";
 
@@ -103,27 +105,19 @@ export async function fetchPublicSellerApplicationDetail(
 
     let cspPartnerStatus: string | null = null;
     let productCertificationPassed = false;
+    const partnerStatus = str(data.partner_status);
+    let certificationStatus = str(data.certification_status);
     if (authUserId) {
-      const partner = await admin
-        .from("csp_partner_profiles")
-        .select("id, status")
-        .eq("auth_user_id", authUserId)
-        .maybeSingle();
-      cspPartnerStatus = str(partner.data?.status);
-      const partnerId = str(partner.data?.id);
-      if (partnerId) {
-        const certs = await admin
-          .from("csp_product_certifications")
-          .select("status")
-          .eq("partner_id", partnerId)
-          .eq("status", "passed")
-          .limit(1);
-        productCertificationPassed = Array.isArray(certs.data) && certs.data.length > 0;
+      const sale = await loadPublicSellerProductSaleState(authUserId);
+      cspPartnerStatus = sale.cspStatus;
+      productCertificationPassed = sale.productCertificationPassed;
+      if (
+        !publicSellerCertificationComplete(certificationStatus) &&
+        (sale.learnerCertificationPassed || sale.productCertificationPassed)
+      ) {
+        certificationStatus = "passed";
       }
     }
-
-    const partnerStatus = str(data.partner_status);
-    const certificationStatus = str(data.certification_status);
 
     return {
       kind: "found",

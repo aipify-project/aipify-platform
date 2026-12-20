@@ -22,6 +22,8 @@ export const CSP_ACADEMY_TRAINING_STATUSES = [
   "applied",
   "pending",
   "certification_required",
+  "under_review",
+  "needs_information",
 ] as const;
 
 export function isCspAcademyBlockedStatus(status: string | null | undefined): boolean {

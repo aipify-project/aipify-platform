@@ -15,6 +15,7 @@ import {
 import { GuidedEmptyState, SalesActionCard, SalesExperienceHero, SalesGuidanceStepper } from "./sales-experience";
 import type { EmptyStateModel, GuidanceStepModel, SalesHeroModel, SuggestionModel } from "./sales-experience";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-partner/certified-seller-badge-gate";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
 import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
 import { isCspShareLocale } from "@/lib/certified-sales-partner/share-locale";
@@ -671,9 +672,9 @@ export function CertifiedSalesPartnerCertificationsPanel({
   const certifiedProductKeys = rows
     .filter((row) => row.status === "passed" && typeof row.productKey === "string" && row.productKey.length > 0)
     .map((row) => row.productKey as string);
-  const partnerActive = ["approved", "active", "certified", "in_academy"].includes(
-    portal.overview.partnerStatus ?? "",
-  );
+  const partnerActive = certifiedSellerSignaturePartnerActive({
+    cspStatus: portal.overview.partnerStatus,
+  });
   const partnerId = portal.overview.partnerId;
   const verifyUrlByProductKey: Record<string, string> = {};
   if (partnerId) {

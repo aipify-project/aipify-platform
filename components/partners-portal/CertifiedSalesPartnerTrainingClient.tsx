@@ -33,6 +33,10 @@ import {
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner/academy";
 import { type EligibleAcademyCourse } from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
+import {
+  academyHubPassedPendingApproval,
+  resolveAcademyHubNextAction,
+} from "@/lib/certified-sales-partner/academy/hub-next-action";
 
 export type CspAcademyHubLabels = {
   productTabsLabel: string;
@@ -87,6 +91,7 @@ export type CspAcademyHubLabels = {
   pendingApplication: string;
   approvedNeedCert: string;
   passedPendingApproval: string;
+  certifiedSalesPendingAccess: string;
   certifiedForProduct: string;
   readyToSell: string;
   catalogUnavailable: string;
@@ -272,6 +277,11 @@ export function CertifiedSalesPartnerTrainingClient({
   const courseCount = hubCourses.length;
   const completedPct =
     courseCount === 0 ? 0 : Math.round((passedCount / courseCount) * 100);
+  const hubNextAction = resolveAcademyHubNextAction({
+    partnerStatus: certificatePartnerStatus,
+    passedCount,
+    salesRightsGranted,
+  });
 
   function certificationStatusForKey(productKey: string): string | null {
     const cert = portal?.overview.certifications.find((c) => c.productKey === productKey);
@@ -352,22 +362,19 @@ export function CertifiedSalesPartnerTrainingClient({
             {hubLabels.tagline}
           </p>
           <p className="mt-3 max-w-3xl text-sm font-medium text-[#20283A]">{hubLabels.welcomeTitle}</p>
-          {["applied", "pending", "certification_required"].includes(
-            String(certificatePartnerStatus ?? "").toLowerCase(),
-          ) ? (
+          {hubNextAction === "pendingApplication" ? (
             <p className="mt-2 max-w-3xl text-sm text-[#667085]">{hubLabels.pendingApplication}</p>
           ) : null}
-          {["approved", "active"].includes(String(certificatePartnerStatus ?? "").toLowerCase()) &&
-          passedCount === 0 ? (
+          {hubNextAction === "approvedNeedCert" ? (
             <p className="mt-2 max-w-3xl text-sm text-[#667085]">{hubLabels.approvedNeedCert}</p>
           ) : null}
-          {passedCount > 0 &&
-          ["applied", "pending", "certification_required", "in_academy"].includes(
-            String(certificatePartnerStatus ?? "").toLowerCase(),
-          ) ? (
+          {hubNextAction === "passedPendingApproval" ? (
             <p className="mt-2 max-w-3xl text-sm text-[#667085]">{hubLabels.passedPendingApproval}</p>
           ) : null}
-          {salesRightsGranted ? (
+          {hubNextAction === "certifiedSalesPendingAccess" ? (
+            <p className="mt-2 max-w-3xl text-sm text-[#667085]">{hubLabels.certifiedSalesPendingAccess}</p>
+          ) : null}
+          {hubNextAction === "readyToSell" ? (
             <p className="mt-2 max-w-3xl text-sm font-semibold text-[#15803D]">{hubLabels.readyToSell}</p>
           ) : null}
         </header>
@@ -508,9 +515,7 @@ export function CertifiedSalesPartnerTrainingClient({
                       >
                         {passed ? <CheckCircle2 className="h-4 w-4" aria-hidden /> : null}
                         {passed
-                          ? ["applied", "pending", "certification_required", "in_academy"].includes(
-                              String(certificatePartnerStatus ?? "").toLowerCase(),
-                            )
+                          ? academyHubPassedPendingApproval(certificatePartnerStatus)
                             ? hubLabels.passedPendingApproval
                             : fillAcademyTemplate(hubLabels.certifiedForProduct, { product: course.title })
                           : inProgress
@@ -592,9 +597,7 @@ export function CertifiedSalesPartnerTrainingClient({
                           </p>
                           <p className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-[#15803D]">
                             <CheckCircle2 className="h-4 w-4" aria-hidden />
-                            {["applied", "pending", "certification_required", "in_academy"].includes(
-                              String(certificatePartnerStatus ?? "").toLowerCase(),
-                            )
+                            {academyHubPassedPendingApproval(certificatePartnerStatus)
                               ? hubLabels.passedPendingApproval
                               : fillAcademyTemplate(hubLabels.certifiedForProduct, {
                                   product: course.title,

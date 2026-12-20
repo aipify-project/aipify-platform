@@ -820,6 +820,7 @@ export function buildCspAcademyHubLabels(t: Translator): import("@/components/pa
     pendingApplication: k("pendingApplication"),
     approvedNeedCert: k("approvedNeedCert"),
     passedPendingApproval: k("passedPendingApproval"),
+    certifiedSalesPendingAccess: k("certifiedSalesPendingAccess"),
     certifiedForProduct: k("certifiedForProduct"),
     readyToSell: k("readyToSell"),
     catalogUnavailable: k("catalogUnavailable"),

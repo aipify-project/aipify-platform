@@ -1366,6 +1366,7 @@
       "pendingApplication": "Your application is being reviewed. You can start training now.",
       "approvedNeedCert": "Approved — complete certification to open sales links.",
       "passedPendingApproval": "Passed — waiting for approval",
+      "certifiedSalesPendingAccess": "Certification is complete. Sales links open after seller access and the product certificate are confirmed.",
       "certifiedForProduct": "Certified for {product}",
       "readyToSell": "Ready to sell",
       "catalogUnavailable": "The course catalog could not be loaded. Try again.",

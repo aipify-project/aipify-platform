@@ -89,4 +89,27 @@ Consolidated owner E2E waits for Agent 2 cleanup and Agent 3 registration
 activation. Agent 7 will not restore, delete, or recreate test identities.
 
 OVERALL_COMPLETE=false.
+
+================================================================================
+REMAINING CLOSURE 20 DECEMBER 2026
+================================================================================
+Agent 7 ordinary consumers now:
+  recognize a passed learner certificate after later approval
+  bind that certificate on seller-session catch-up when a non-blocked
+  CSP partner already exists
+  keep sales closed until approval, certification, selling CSP status,
+  and the partner-bound product certificate are all present
+  hide certified seller badges until CSP status is certified or active
+
+Agent 1 still owns:
+  public approval
+  CSP promote after approval
+  product-link eligibility
+
+Do not auto-approve. Do not create a second certificate. Do not reapply
+accepted Production SQL.
+
+The leftover cancelled/removed application stays unapproved.
+Consolidated owner E2E still waits for Agent 2 and Agent 3.
+OVERALL_COMPLETE=false.
 END OF COORDINATION NOTE.

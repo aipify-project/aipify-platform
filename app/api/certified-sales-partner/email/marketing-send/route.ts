@@ -17,7 +17,7 @@ import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-acc
 export const runtime = "nodejs";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
-const ACTIVE = ["approved", "active", "certified", "in_academy"];
+const ACTIVE = ["active", "certified"];
 
 function metaString(meta: Record<string, unknown>, ...keys: string[]): string {
   for (const key of keys) {

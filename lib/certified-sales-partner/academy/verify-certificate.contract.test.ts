@@ -33,6 +33,8 @@ test("public verify can resolve learner certificates without a CSP partner row",
   );
   assert.match(src, /learner_auth_user_id/);
   assert.match(src, /growth_partner_app_profiles/);
+  assert.match(src, /suspended/);
+  assert.match(src, /revoked/);
 });
 
 test("legacy UUID-only certificate ids are not reversible (no table scan)", () => {

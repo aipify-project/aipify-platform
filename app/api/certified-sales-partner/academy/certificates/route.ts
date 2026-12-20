@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { listCallerAcademyCertificates } from "@/lib/certified-sales-partner/academy/caller-certificate";
+import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-partner/certified-seller-badge-gate";
 import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
 import { publicSellerProductSalesRightsGranted } from "@/lib/platform/public-seller-application-review";
 import {
@@ -95,7 +96,12 @@ export async function GET(request: Request) {
         partnerId: listed.partner.partnerId,
         partnerStatus,
         certificationStatus,
-        partnerActive: ["approved", "active", "certified"].includes(partnerStatus),
+        partnerActive: certifiedSellerSignaturePartnerActive({
+          cspStatus: sale.cspStatus,
+          growthStatus: partnerStatus,
+        }),
+        learnerCertificationPassed: sale.learnerCertificationPassed,
+        productCertificationPassed: sale.productCertificationPassed,
         salesRightsGranted,
         displayName: listed.partner.displayName,
         certificates,

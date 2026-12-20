@@ -212,29 +212,63 @@ export async function loadPublicSellerProductSaleState(authUserId: string): Prom
   profile: PublicSellerCanonicalProfile | null;
   cspStatus: string | null;
   productCertificationPassed: boolean;
+  learnerCertificationPassed: boolean;
+  passedProductKeys: string[];
 }> {
   const profile = await loadPublicSellerCanonicalProfile(authUserId);
-  if (!profile) {
-    return { profile: null, cspStatus: null, productCertificationPassed: false };
-  }
   const partner = await loadCspPartner(authUserId);
-  if (!partner) {
-    return { profile, cspStatus: null, productCertificationPassed: false };
-  }
   try {
     const admin = createServiceRoleClient();
-    const { data } = await admin
+    const learnerRows = await admin
       .from("csp_product_certifications")
-      .select("status")
+      .select("status, product_id")
+      .eq("learner_auth_user_id", authUserId)
+      .eq("status", "passed");
+    const learnerCertificationPassed =
+      !learnerRows.error && Array.isArray(learnerRows.data) && learnerRows.data.length > 0;
+
+    if (!partner) {
+      return {
+        profile,
+        cspStatus: null,
+        productCertificationPassed: false,
+        learnerCertificationPassed,
+        passedProductKeys: [],
+      };
+    }
+
+    const partnerRows = await admin
+      .from("csp_product_certifications")
+      .select("status, product_id")
       .eq("partner_id", partner.id)
-      .eq("status", "passed")
-      .limit(1);
+      .eq("status", "passed");
+    const productIds = (Array.isArray(partnerRows.data) ? partnerRows.data : [])
+      .map((row) => (typeof row.product_id === "string" ? row.product_id : ""))
+      .filter(Boolean);
+    let passedProductKeys: string[] = [];
+    if (productIds.length > 0) {
+      const products = await admin
+        .from("csp_sales_products")
+        .select("id, product_key")
+        .in("id", productIds);
+      passedProductKeys = (products.data ?? [])
+        .map((row) => (typeof row.product_key === "string" ? row.product_key : ""))
+        .filter(Boolean);
+    }
     return {
       profile,
       cspStatus: partner.status,
-      productCertificationPassed: Array.isArray(data) && data.length > 0,
+      productCertificationPassed: productIds.length > 0,
+      learnerCertificationPassed: learnerCertificationPassed || productIds.length > 0,
+      passedProductKeys,
     };
   } catch {
-    return { profile, cspStatus: partner.status, productCertificationPassed: false };
+    return {
+      profile,
+      cspStatus: partner?.status ?? null,
+      productCertificationPassed: false,
+      learnerCertificationPassed: false,
+      passedProductKeys: [],
+    };
   }
 }
