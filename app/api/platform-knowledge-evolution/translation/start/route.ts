@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { assertPaidTranslationStartAllowed } from "@/lib/platform-knowledge-translation";
 import {
+  getCoreTranslationJob,
   listCoreTranslationJobs,
   recordCoreTranslationUnit,
   startCoreTranslationJob,
@@ -37,9 +38,12 @@ export async function POST(request: NextRequest) {
     }
 
     const jobId = typeof body.job_id === "string" ? body.job_id : "";
-    const coreJobs = await listCoreTranslationJobs(supabase);
+    const durableJob = jobId ? await getCoreTranslationJob(supabase, jobId) : null;
+    const coreJobs = durableJob ? null : await listCoreTranslationJobs(supabase);
     const job =
-      coreJobs?.find((row) => row.jobId === jobId) ?? getMemoryTranslationJob(jobId);
+      durableJob ??
+      coreJobs?.find((row) => row.jobId === jobId) ??
+      getMemoryTranslationJob(jobId);
     if (!job) return NextResponse.json({ error: "job_not_found" }, { status: 404 });
 
     const mockAllowed = isKnowledgeTranslationMockAllowed();
@@ -114,10 +118,15 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    const persistedJob =
+      job.persistence === "core_rpc" ? await getCoreTranslationJob(supabase, job.jobId) : null;
+
     return NextResponse.json({
       ok: executed.failed === 0,
       jobId: job.jobId,
-      persistence: job.persistence,
+      persistence: persistedJob?.persistence ?? job.persistence,
+      persistedStatus: persistedJob?.status ?? null,
+      persistedCompletedUnits: persistedJob?.completedUnits ?? null,
       mock: mockAllowed && !paidArmed,
       neverAutoPublish: true,
       counts: {

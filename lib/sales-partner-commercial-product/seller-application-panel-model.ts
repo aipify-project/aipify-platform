@@ -37,6 +37,8 @@ export function sellerApplicationPanelView(profile: PublicSellerCanonicalProfile
     phone: profile.phone,
     country: profile.country,
     website: profile.website,
+    salesBackground: profile.salesBackground,
+    gender: profile.gender,
     trainingProgressPct: profile.trainingProgressPct,
     registryCancelled,
     salesRightsOpen:

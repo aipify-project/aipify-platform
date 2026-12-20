@@ -14,6 +14,8 @@ const seller: PublicSellerCanonicalProfile = {
   address: "Company Street 1",
   phone: "+4712345678",
   website: null,
+  salesBackground: null,
+  gender: null,
   partnerStatus: "certification_required",
   certificationStatus: "pending",
   primaryLinkSlug: null,

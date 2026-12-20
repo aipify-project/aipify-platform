@@ -11,5 +11,7 @@ assert.match(src, /status === "certification_required"/);
 assert.match(src, /return "pending"/);
 assert.match(src, /Public signup stores certification_required before Platform approval/);
 assert.match(src, /!\["approved", "active", "certified"\]\.includes\(status\)/);
+assert.match(src, /salesBackground: profile.salesBackground/);
+assert.match(src, /gender: profile.gender/);
 
 console.log("seller-application-panel-model.test.ts: ok");

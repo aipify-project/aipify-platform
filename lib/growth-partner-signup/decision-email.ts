@@ -11,6 +11,7 @@ export { publicSellerDecisionEmailKind };
 export async function deliverPublicSellerDecisionEmail(input: {
   profileId: string;
   status: string;
+  previousStatus?: string | null;
   unchanged: boolean;
   idempotencyKey?: string | null;
 }): Promise<{
@@ -18,7 +19,7 @@ export async function deliverPublicSellerDecisionEmail(input: {
   outcome: string;
   kind: GpSellerEmailKind | null;
 }> {
-  const kind = publicSellerDecisionEmailKind(input.status);
+  const kind = publicSellerDecisionEmailKind(input.status, input.previousStatus);
   if (!kind || input.unchanged) {
     return { attempted: false, outcome: input.unchanged ? "unchanged" : "no_mail_for_status", kind };
   }
@@ -36,7 +37,12 @@ export async function deliverPublicSellerDecisionEmail(input: {
       name: detail.detail.fullName,
       recruitingCompany: "Aipify Group AS",
       applicationReference: derivedPublicSellerApplicationRef(detail.detail.profileId),
-      status: kind === "application_approved" ? "approved" : kind === "application_rejected" ? "rejected" : "pending",
+      status:
+        kind === "application_approved" || kind === "application_reactivated"
+          ? "approved"
+          : kind === "application_rejected"
+            ? "rejected"
+            : "pending",
     },
     idempotencyKey: `gp-decision-${input.profileId}-${kind}-${input.idempotencyKey || detail.detail.lastDecisionAt || "once"}`,
   });

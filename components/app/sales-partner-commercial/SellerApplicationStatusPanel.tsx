@@ -31,6 +31,12 @@ export type SellerApplicationStatusLabels = {
   submittedPhone: string;
   submittedCountry: string;
   submittedWebsite: string;
+  submittedSalesBackground: string;
+  submittedGender: string;
+  genderFemale: string;
+  genderMale: string;
+  genderOther: string;
+  genderPreferNot: string;
   submittedNote: string;
   payoutTitle: string;
   payoutBody: string;
@@ -101,6 +107,8 @@ export function SellerApplicationStatusPanel({
   phone,
   country,
   website,
+  salesBackground,
+  gender,
   trainingProgressPct,
   registryCancelled,
   salesRightsOpen,
@@ -118,6 +126,8 @@ export function SellerApplicationStatusPanel({
   phone?: string | null;
   country?: string | null;
   website?: string | null;
+  salesBackground?: string | null;
+  gender?: string | null;
   trainingProgressPct: number | null;
   registryCancelled: boolean;
   salesRightsOpen: boolean;
@@ -252,6 +262,26 @@ export function SellerApplicationStatusPanel({
           <DetailRow label={labels.submittedPhone} value={phone ?? null} unavailable={labels.companyUnavailable} />
           <DetailRow label={labels.submittedCountry} value={country ?? null} unavailable={labels.companyUnavailable} />
           <DetailRow label={labels.submittedWebsite} value={website ?? null} unavailable={labels.companyUnavailable} />
+          <DetailRow
+            label={labels.submittedSalesBackground}
+            value={salesBackground ?? null}
+            unavailable={labels.companyUnavailable}
+          />
+          <DetailRow
+            label={labels.submittedGender}
+            value={
+              gender === "female"
+                ? labels.genderFemale
+                : gender === "male"
+                  ? labels.genderMale
+                  : gender === "other"
+                    ? labels.genderOther
+                    : gender === "prefer_not_to_say"
+                      ? labels.genderPreferNot
+                      : null
+            }
+            unavailable={labels.companyUnavailable}
+          />
         </div>
       </section>
 

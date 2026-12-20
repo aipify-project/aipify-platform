@@ -78,6 +78,7 @@ export async function POST(request: Request) {
     const emailDelivery = await deliverPublicSellerDecisionEmail({
       profileId,
       status: typeof row.partner_status === "string" ? row.partner_status : status,
+      previousStatus: typeof row.previous_status === "string" ? row.previous_status : null,
       unchanged: row.unchanged === true,
       idempotencyKey: idempotencyKey || null,
     });

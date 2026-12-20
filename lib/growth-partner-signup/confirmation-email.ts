@@ -42,7 +42,8 @@ export type GpSellerEmailKind =
   | "academy_onboarding"
   | "certification_completed"
   | "seller_access_activated"
-  | "application_suspended";
+  | "application_suspended"
+  | "application_reactivated";
 
 const LOCALES: readonly GpSellerEmailLocale[] = ["en", "no", "sv", "da", "pl", "uk", "es"];
 
@@ -158,6 +159,14 @@ const en: LocaleCopy = {
       ],
       cta: "Open seller panel",
     },
+    application_reactivated: {
+      subject: "Your Aipify seller access is restored",
+      paragraphs: [
+        "Your seller access has been restored after suspension.",
+        "Complete any remaining certification before selling rights and personal sales links become available.",
+      ],
+      cta: "Open seller panel",
+    },
   },
 };
 
@@ -250,6 +259,14 @@ const no: LocaleCopy = {
       paragraphs: [
         "Selgertilgangen din er suspendert.",
         "Salgsrettigheter og personlige salgslenker forblir stengt mens suspensjonen gjelder. Kontakt support hvis du trenger avklaring.",
+      ],
+      cta: "Åpne Selgerpanelet",
+    },
+    application_reactivated: {
+      subject: "Selgertilgangen din er gjenopprettet",
+      paragraphs: [
+        "Selgertilgangen din er gjenopprettet etter suspensjon.",
+        "Fullfør eventuell gjenstående sertifisering før salgsrettigheter og personlige salgslenker blir tilgjengelige.",
       ],
       cta: "Åpne Selgerpanelet",
     },
