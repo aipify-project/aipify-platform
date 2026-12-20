@@ -38,7 +38,10 @@ Support two-way LIVE and APP knowledge LIVE content remain blocked on those toke
 FAQ closure cannot be claimed while Norwegian published APP FAQ is empty.
 
 REMAINING
-Ordinary knowledge page still fail-closes until the reader SQL is applied.
-Support list/create remains fail-closed until the support-access SQL is applied.
+Ordinary knowledge page reads published classified APP FAQ through the ordinary
+session reader. The knowledge RPC remains unapplied. Norwegian published APP FAQ
+is still empty; do not seed.
+Support list/create remains fail-closed on Production until exact owner YES for
+the support-access SQL. Staging SQL remains unapplied.
 Authenticated Production owner test remains with the owner.
 V6 OVERALL_COMPLETE remains false.

@@ -1505,17 +1505,17 @@
           "unknown": "Alcance de lectura aprobado para esta integración"
         }
       },
-      "failureTitle": "Datos de integración en vivo de Unonight sin disponibilidad",
-      "failureLead": "NOVEDAD Aipify no pudo recuperar datos en vivo de la integración de Unonight en este momento.",
-      "failureRetryStep": "Verificar la integración bajo Platform → Integración, luego preguntar de nuevo.",
+      "failureTitle": "Los datos en vivo de la integración de Unonight no están disponibles",
+      "failureLead": "Aipify no pudo recuperar datos en vivo de la integración de Unonight en este momento.",
+      "failureRetryStep": "Verifique la integración en Plataforma → Integraciones y vuelva a preguntar.",
       "orgConfirmBlockedNoLiveData": "La confirmación de la organización no está disponible porque esta respuesta no utilizó datos de integración en vivo.",
       "variants": {
         "lastUsed": {
           "intro": "La integración verificada de Unonight se utilizó por última vez el {timestamp}. Aipify leyó esta marca de tiempo de la conexión de solo lectura activa."
         },
         "scopes": {
-          "intro": "La integración verificada sólo de Unonight permite a Aipify leer metadatos operacionales aprobados solamente.",
-          "allowedMetadata": "Leer metadata operacional aprobada",
+          "intro": "La integración verificada de Unonight de solo lectura permite a Aipify leer únicamente metadatos operativos aprobados.",
+          "allowedMetadata": "Leer metadatos operativos aprobados",
           "allowedOrganization": "Leer la identidad de la organización",
           "allowedStatus": "Leer estado de integración",
           "notAllowedPrivateMessages": "No se puede leer mensajes privados o conversaciones específicas",
@@ -1526,21 +1526,21 @@
           "intro": "La integración verificada de Unonight informa estos idiomas compatibles: {languages}."
         },
         "sourceTrust": {
-          "intro": "Aipify comprobó la integración de sólo lectura verificada Sólo Unonight ( {checkedAt} ). Última verificación: {lastVerified}. Última utilización: {lastUsed}. El acceso es sólo lectura y la fuente de datos es la integración en vivo — no los artículos del Centro de Conocimiento."
+          "intro": "Aipify comprobó ahora la integración verificada de Unonight de solo lectura ({checkedAt}). Última verificación: {lastVerified}. Último uso: {lastUsed}. El acceso es de solo lectura y la fuente de datos es la integración en vivo, no los artículos del Centro de conocimiento."
         },
         "unsupported": {
-          "title": "Cuenta de los miembros no disponible de integración",
+          "title": "El recuento de miembros no está disponible en la integración",
           "intro": "La integración verificada de solo lectura de Unonight no expone los recuentos de miembros en vivo. Aipify no adivinará cifras fuera de los alcances aprobados."
         },
         "privateDenied": {
-          "title": "Los mensajes privados están fuera de acceso aprobado",
-          "intro": "La integración verificada sólo de Unonight no incluye el acceso a mensajes privados o conversaciones. Aipify no puede recuperar o mostrar esos datos."
+          "title": "Los mensajes privados quedan fuera del acceso aprobado",
+          "intro": "La integración verificada de Unonight de solo lectura no incluye acceso a mensajes privados ni conversaciones. Aipify no puede recuperar ni mostrar esos datos."
         },
         "roleDisambiguation": {
-          "title": "roles Aipify vs Unonight miembros roles",
-          "intro": "Cambiar un papel miembro del equipo en Unonight es diferente de gestionar roles dentro de su espacio de trabajo de la organización Aipify.",
-          "aipifySection": "Para Aipify roles y permisos del espacio de trabajo, abra Organización → Roles & Permisos en su portal APP.",
-          "unonightSection": "Los roles miembros de la plataforma de Unonight se gestionan dentro de la propia Unonight. La integración sólo lectura verificada no permite que Aipify cambie los roles de membresía de Unonight."
+          "title": "Roles de Aipify y roles de miembros de Unonight",
+          "intro": "Cambiar el rol de un miembro del equipo en Unonight es distinto de gestionar roles dentro del espacio de trabajo de su organización en Aipify.",
+          "aipifySection": "Para roles y permisos del espacio de trabajo de Aipify, abra Organización → Roles y permisos en su portal APP.",
+          "unonightSection": "Los roles de miembros de la plataforma Unonight se gestionan dentro de Unonight. La integración verificada de solo lectura no permite que Aipify cambie esos roles."
         }
       },
       "failures": {

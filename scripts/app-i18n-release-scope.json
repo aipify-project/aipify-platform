@@ -197,6 +197,7 @@
     "customer-app/navigation.json:nav.appStore": "App Store",
     "customer-app/navigation.json:nav.aipifyUniversityEngine": "Aipify University",
     "customer-app/navigation.json:nav.aosCenter": "Aipify OS",
+    "customer-app/portalStructure.json:portalStructure.customerAcademy.eyebrow": "AIPIFY ACADEMY",
     "customer-app/portalStructure.json:portalStructure.integrations.providerNames.unonight": "Unonight",
     "customer-app/companionPlatformKnowledge.json:companionPlatformKnowledge.integrationIntelligence.providers.unonight.displayName": "Unonight",
     "customer-app/settings.json:billingCommercial.unonight": "Unonight",

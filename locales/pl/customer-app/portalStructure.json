@@ -969,7 +969,7 @@
       "eyebrow": "SUCCESY CELNE",
       "breadcrumbSupport": "Wsparcie",
       "breadcrumbSuccessCenter": "Centrum sukcesu",
-      "backToSupport": "Wróć do Support",
+      "backToSupport": "Wróć do obsługi klienta",
       "purposeSummary": {
         "healthy": "Twoja organizacja wykazuje silne adopcję i zaangażowanie. Aipify zaleca utrzymanie tempa i odkrywanie dodatkowych Business Packs, gdzie dodają wartość.",
         "moderate": "Twoja organizacja robi postępy w zakresie wzmocnienia adopcji i zaangażowania zespołu. przejrzyj poniższe zalecenia dotyczące najwyższego oddziaływania w kolejnych krokach.",
@@ -3309,20 +3309,20 @@
       }
     },
     "customerAcademy": {
-      "title": "Learning & Academy",
-      "subtitle": "Educate employees, improve adoption and build operational maturity with Aipify Academy.",
+      "title": "Akademia klienta",
+      "subtitle": "Szkol pracowników, zwiększaj wykorzystanie i buduj dojrzałość operacyjną dzięki uporządkowanym ścieżkom nauki.",
       "loading": "Aipify przygotowuje Twoje doświadczenia edukacyjne",
-      "principle": "Aipify helps customers become successful — product education, onboarding and continuous learning.",
-      "emptyTitle": "No learning activity has started yet.",
-      "emptyBody": "Help your organization succeed by building knowledge through Aipify Academy.",
-      "emptyCta": "Start Learning",
-      "accessDenied": "You do not have permission to access Aipify Academy.",
+      "principle": "Aipify pomaga klientom odnosić sukces dzięki szkoleniom produktowym, wdrożeniu i ciągłej nauce.",
+      "emptyTitle": "Żadna aktywność szkoleniowa jeszcze się nie rozpoczęła.",
+      "emptyBody": "Pomóż organizacji odnieść sukces, budując wiedzę w Aipify Academy.",
+      "emptyCta": "Rozpocznij naukę",
+      "accessDenied": "Nie masz uprawnień do akademii klienta.",
       "filters": {
         "search": "Szukaj",
         "category": "Kategoria",
         "completionStatus": "Status ukończenia",
-        "certificationType": "Certification type",
-        "department": "Department",
+        "certificationType": "Typ certyfikacji",
+        "department": "Dział",
         "difficulty": "Poziom trudności",
         "all": "Wszystkie",
         "notStarted": "Nie rozpoczęto",
@@ -3336,7 +3336,7 @@
         "inProgress": "W toku"
       },
       "dashboard": {
-        "progress": "Learning progress",
+        "progress": "Postęp nauki",
         "completionRate": "Completion percentage",
         "recommended": "Recommended courses",
         "assigned": "Assigned training",
@@ -3349,17 +3349,17 @@
         "outstanding": "Outstanding assignments"
       },
       "sections": {
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Pierwsze kroki",
         "productTraining": "Szkolenie w zakresie produktów",
-        "teamTraining": "Team Training",
+        "teamTraining": "Szkolenie zespołu",
         "certifications": "Certyfikaty",
         "knowledgeCenter": "Centrum wiedzy",
-        "teamReporting": "Team reporting",
+        "teamReporting": "Raportowanie zespołu",
         "continueLearning": "Kontynuacja nauki",
         "recommended": "Zalecane dla Ciebie",
         "teamLearning": "Uczenie się zespołu",
         "suggestedPaths": "Sugerowane ścieżki uczenia się",
-        "understanding": "Zrozumienie klienta Academy"
+        "understanding": "Zrozumienie akademii klienta"
       },
       "assign": {
         "title": "Przypisanie szkolenia",
@@ -3367,7 +3367,7 @@
         "department": "Dział",
         "required": "Wymagane szkolenie",
         "dueDate": "Data",
-        "notes": "Notes",
+        "notes": "Notatki",
         "submit": "Przypisanie szkolenia",
         "cancel": "Anuluj",
         "supportTeam": "Zespół wsparcia",
@@ -3376,18 +3376,18 @@
         "action": "Przypisanie uczenia się"
       },
       "course": {
-        "complete": "Mark complete",
-        "completed": "Completed",
+        "complete": "Oznacz jako ukończone",
+        "completed": "Ukończone",
         "minutes": "min",
-        "required": "Required",
-        "optional": "Optional",
-        "overdue": "Overdue"
+        "required": "Wymagane",
+        "optional": "Opcjonalne",
+        "overdue": "Zaległe"
       },
       "team": {
         "assigned": "Przyznane szkolenie",
         "completionRate": "Wskaźnik wykonania",
         "overdue": "Przydziały nadrzędne",
-        "recommendedActions": "Recommended actions",
+        "recommendedActions": "Zalecane działania",
         "noAssignments": "Brak przyporządkowania uczenia się zespołu"
       },
       "certifications": {
@@ -3407,24 +3407,24 @@
       },
       "contentTypes": {
         "course": "Kurs",
-        "faq": "FAQ",
+        "faq": "Najczęstsze pytania",
         "article": "Artykuł",
         "video": "Wideo",
         "guide": "Przewodnik"
       },
       "faq": {
-        "title": "Aipify Academy FAQ",
-        "whatIs": "What is Aipify Academy?",
-        "whatIsAnswer": "Aipify Academy helps organizations educate employees, improve adoption and maximize the value of Aipify.",
+        "title": "Najczęstsze pytania o Aipify Academy",
+        "whatIs": "Czym jest Aipify Academy?",
+        "whatIsAnswer": "Aipify Academy pomaga organizacjom szkolić pracowników, zwiększać wykorzystanie i lepiej korzystać z Aipify.",
         "managersAssign": "Can managers assign learning?",
-        "managersAssignAnswer": "Yes. Managers can assign learning paths, monitor completion and support employee development.",
-        "partnerAcademy": "Is Aipify Academy the same as the Partner Academy?",
-        "partnerAcademyAnswer": "No. Aipify Academy is designed for customers using Aipify internally. Growth Partner training is provided through the Partner Portal."
+        "managersAssignAnswer": "Tak. Kierownicy mogą przydzielać ścieżki nauki, śledzić ukończenie i wspierać rozwój pracowników.",
+        "partnerAcademy": "Czy Aipify Academy to ta sama akademia co akademia partnerska?",
+        "partnerAcademyAnswer": "Nie. Aipify Academy jest dla klientów korzystających z Aipify wewnętrznie. Szkolenia Sales Partner odbywają się w portalu partnerskim."
       },
       "eyebrow": "AKADEMIA AIPIFY",
-      "breadcrumbSupport": "Wsparcie",
-      "breadcrumbAcademy": "Learning & Academy",
-      "backToSupport": "Wróć do Support",
+      "breadcrumbSupport": "Obsługa klienta",
+      "breadcrumbAcademy": "Akademia klienta",
+      "backToSupport": "Wróć do obsługi klienta",
       "overview": {
         "available": "Dostępne kursy",
         "assigned": "Przypisana",
@@ -3461,19 +3461,19 @@
         "adoption": "Popraw adopcję w całym swoim życiu."
       },
       "understanding": {
-        "whatIs": "Co to jest Academy ?",
-        "whatIsAnswer": "Klient Academy pomaga organizacjom w kształceniu pracowników, ulepszaniu adopcji i maksymalizowaniu wartości Aipify poprzez kursy ustrukturyzowane i certyfikaty.",
+        "whatIs": "Czym jest akademia klienta?",
+        "whatIsAnswer": "Akademia klienta pomaga organizacjom szkolić pracowników, zwiększać wykorzystanie i maksymalizować wartość Aipify dzięki uporządkowanym kursom i certyfikatom.",
         "managersAssign": "Czy menedżerowie mogą przydzielić nauczanie?",
         "managersAssignAnswer": "Tak. Kierownicy mogą przydzielać ścieżki uczenia się, monitorować i wspierać rozwój pracowników w ramach Twojej organizacji.",
-        "partnerAcademy": "Czy to partner Academy ?",
-        "partnerAcademyAnswer": "Nie. Academy jest dla organizacji korzystających z Aipify wewnętrznie. Growth Partner szkolenia mieszka w Portal partnerski nie w kliencie APP."
+        "partnerAcademy": "Czy to akademia partnerska?",
+        "partnerAcademyAnswer": "Nie. Akademia klienta jest dla organizacji, które korzystają z Aipify wewnętrznie. Szkolenia Sales Partner odbywają się w portalu partnerskim, nie w aplikacji klienta."
       },
       "empty": {
-        "continueLearning": "Brak kursów w postęp. rozpocząć kurs od rozpoczęcia lub szkolenia produktu.",
+        "continueLearning": "Brak kursów w toku. Rozpocznij kurs w sekcji Pierwsze kroki lub Szkolenie produktowe.",
         "teamLearning": "Przypisz uczenie się do swojego zespołu, aby śledzić ukończenie i zaległe przydziały."
       },
       "error": {
-        "title": "Klient Academy niedostępny",
+        "title": "Akademia klienta jest niedostępna",
         "body": "Aipify nie mógł załadować danych akademii. Potwierdź swoje uprawnienia i spróbuj ponownie.",
         "retry": "Spróbuj ponownie"
       }
@@ -3625,7 +3625,7 @@
       "eyebrow": "SUCCESY CELNE",
       "breadcrumbSupport": "Wsparcie",
       "breadcrumbCustomerSuccess": "Sukces klienta",
-      "backToSupport": "Wróć do Support",
+      "backToSupport": "Wróć do obsługi klienta",
       "sections": {
         "overview": "Przegląd sukcesu klienta",
         "nextAction": "Zalecane działanie",
@@ -3787,7 +3787,7 @@
       "errorTitle": "Customer Health niedostępne",
       "errorBody": "Aipify nie mogło załadować danych o zdrowiu organizacji. Sprawdź uprawnienia i spróbuj ponownie.",
       "retry": "Spróbuj ponownie",
-      "backToSupport": "Wróć do Support",
+      "backToSupport": "Wróć do obsługi klienta",
       "filters": {
         "search": "Search health insights…",
         "category": "Health category",

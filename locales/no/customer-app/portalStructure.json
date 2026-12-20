@@ -1936,7 +1936,7 @@
       "filters": {
         "title": "Søk og filtre",
         "category": "Kategori",
-        "status": "Status",
+        "status": "Tilstand",
         "priority": "Prioritet",
         "search": "Søk",
         "searchPlaceholder": "Søk i emne eller referanse…",
@@ -1946,7 +1946,7 @@
         "createdBy": "Opprettet av",
         "created": "Opprettet",
         "updated": "Oppdatert",
-        "status": "Status",
+        "status": "Tilstand",
         "priority": "Prioritet",
         "category": "Kategori",
         "assignee": "Tildelt",
@@ -1984,7 +1984,7 @@
       },
       "priorities": {
         "low": "Lav",
-        "medium": "Normal",
+        "medium": "Vanlig",
         "high": "Høy",
         "urgent": "Haster"
       },
@@ -2079,7 +2079,7 @@
       "filters": {
         "search": "Søk",
         "searchPlaceholder": "Søk i historiske saker…",
-        "status": "Status",
+        "status": "Tilstand",
         "category": "Kategori",
         "priority": "Prioritet",
         "channel": "Kanal",
@@ -2105,7 +2105,7 @@
         "created": "Opprettet",
         "updated": "Sist oppdatert",
         "resolved": "Løst",
-        "status": "Status",
+        "status": "Tilstand",
         "priority": "Prioritet",
         "category": "Kategori",
         "channel": "Kanal",
@@ -2253,7 +2253,7 @@
       "loading": "Aipify gjennomgår organisasjonens suksessindikatorer…",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbSuccessCenter": "Suksessenter",
-      "backToSupport": "Tilbake til Support",
+      "backToSupport": "Tilbake til kundeservice",
       "purposeSummary": {
         "healthy": "Organisasjonen viser sterk adopsjon og engasjement. Aipify anbefaler å holde momentum og vurdere flere Business Packs der de gir verdi.",
         "moderate": "Organisasjonen gjør fremskritt, men adopsjon og teamengasjement kan styrkes. Se anbefalingene nedenfor for de viktigste neste stegene.",
@@ -4740,19 +4740,19 @@
     },
     "customerAcademy": {
       "title": "Kundeakademi",
-      "subtitle": "Utdann ansatte, forbedre adopsjon og bygg operasjonal modenhet med strukturerte læringsstier.",
-      "loading": "Aipify forbereder din læringserfaring...",
-      "principle": "Aipify helps customers become successful — product education, onboarding and continuous learning.",
-      "emptyTitle": "No learning activity has started yet.",
-      "emptyBody": "Help your organization succeed by building knowledge through Aipify Academy.",
-      "emptyCta": "Start Learning",
-      "accessDenied": "You do not have permission to access Aipify Academy.",
+      "subtitle": "Utdann ansatte, forbedre adopsjon og bygg operasjonell modenhet med strukturerte læringsstier.",
+      "loading": "Aipify forbereder læringsopplevelsen din…",
+      "principle": "Aipify hjelper kunder å lykkes gjennom produktopplæring, innføring og kontinuerlig læring.",
+      "emptyTitle": "Ingen læringsaktivitet har startet ennå.",
+      "emptyBody": "Hjelp organisasjonen å lykkes ved å bygge kunnskap gjennom Aipify Academy.",
+      "emptyCta": "Start læring",
+      "accessDenied": "Du har ikke tilgang til kundeakademiet.",
       "filters": {
         "search": "Søke læring...",
         "category": "Kategori",
         "completionStatus": "Fullføringsstatus",
-        "certificationType": "Certification type",
-        "department": "Department",
+        "certificationType": "Sertifiseringstype",
+        "department": "Avdeling",
         "difficulty": "Vanskelighetsnivå",
         "all": "Alle",
         "notStarted": "Ikke startet",
@@ -4766,7 +4766,7 @@
         "inProgress": "Pågår"
       },
       "dashboard": {
-        "progress": "Learning progress",
+        "progress": "Læringsfremdrift",
         "completionRate": "Completion percentage",
         "recommended": "Recommended courses",
         "assigned": "Assigned training",
@@ -4779,12 +4779,12 @@
         "outstanding": "Outstanding assignments"
       },
       "sections": {
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Kom i gang",
         "productTraining": "Produkttrening",
-        "teamTraining": "Team Training",
+        "teamTraining": "Teamopplæring",
         "certifications": "Sertifiseringer",
         "knowledgeCenter": "Kunnskapssenter",
-        "teamReporting": "Team reporting",
+        "teamReporting": "Teamrapportering",
         "continueLearning": "Fortsett å lære",
         "recommended": "Anbefalt til deg",
         "teamLearning": "Laglæring",
@@ -4797,7 +4797,7 @@
         "department": "Avdeling",
         "required": "Nødvendig opplæring",
         "dueDate": "Forfallsdato",
-        "notes": "Notes",
+        "notes": "Notater",
         "submit": "Tildel opplæring",
         "cancel": "Avbryt",
         "supportTeam": "Støtteteam",
@@ -4806,29 +4806,29 @@
         "action": "Tilordne læring"
       },
       "course": {
-        "complete": "Mark complete",
-        "completed": "Completed",
+        "complete": "Merk som fullført",
+        "completed": "Fullført",
         "minutes": "min",
-        "required": "Required",
-        "optional": "Optional",
-        "overdue": "Overdue"
+        "required": "Påkrevd",
+        "optional": "Valgfri",
+        "overdue": "Forfalt"
       },
       "team": {
         "assigned": "Tildelt opplæring",
         "completionRate": "Fullføringsgrad",
         "overdue": "Forfallne oppgaver",
-        "recommendedActions": "Recommended actions",
+        "recommendedActions": "Anbefalte handlinger",
         "noAssignments": "Ingen laglæring tildelt"
       },
       "certifications": {
         "certifiedUser": "Aipify-sertifisert bruker",
         "operationsUser": "Aipify Operasjonsbruker",
         "supportUser": "Aipify-støttebrukere",
-        "executiveUser": "Aipify Executive bruker",
+        "executiveUser": "Aipify-lederbruker",
         "aipify_certified_user": "Aipify-sertifisert bruker",
         "aipify_operations_user": "Aipify Operasjonsbruker",
         "aipify_support_user": "Aipify-støttebrukere",
-        "aipify_executive_user": "Aipify Executive bruker"
+        "aipify_executive_user": "Aipify-lederbruker"
       },
       "difficulties": {
         "beginner": "Nybegynner",
@@ -4837,24 +4837,24 @@
       },
       "contentTypes": {
         "course": "Kurs",
-        "faq": "FAQ",
+        "faq": "Vanlige spørsmål",
         "article": "Artikkel",
-        "video": "Video",
+        "video": "Videoer",
         "guide": "Veiledning"
       },
       "faq": {
-        "title": "Aipify Academy FAQ",
-        "whatIs": "What is Aipify Academy?",
-        "whatIsAnswer": "Aipify Academy helps organizations educate employees, improve adoption and maximize the value of Aipify.",
+        "title": "Vanlige spørsmål om Aipify Academy",
+        "whatIs": "Hva er Aipify Academy?",
+        "whatIsAnswer": "Aipify Academy hjelper organisasjoner å lære opp ansatte, forbedre bruk og få mer verdi av Aipify.",
         "managersAssign": "Can managers assign learning?",
-        "managersAssignAnswer": "Yes. Managers can assign learning paths, monitor completion and support employee development.",
-        "partnerAcademy": "Is Aipify Academy the same as the Partner Academy?",
-        "partnerAcademyAnswer": "No. Aipify Academy is designed for customers using Aipify internally. Growth Partner training is provided through the Partner Portal."
+        "managersAssignAnswer": "Ja. Ledere kan tildele læringsløp, følge fullføring og støtte medarbeiderutvikling.",
+        "partnerAcademy": "Er Aipify Academy det samme som partnerakademiet?",
+        "partnerAcademyAnswer": "Nei. Aipify Academy er for kunder som bruker Aipify internt. Opplæring for Sales Partner skjer i partnerportalen."
       },
       "eyebrow": "AIPIFY ACADEMY",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbAcademy": "Kundeakademi",
-      "backToSupport": "Tilbake til Support",
+      "backToSupport": "Tilbake til kundeservice",
       "overview": {
         "available": "Tilgjengelige kurs",
         "assigned": "Tildelt",
@@ -4894,13 +4894,13 @@
         "whatIs": "Hva er kundeakademi?",
         "whatIsAnswer": "Kundeakademiet hjelper organisasjoner å utdanne ansatte, forbedre adopsjonen og maksimere verdien av Aipify gjennom strukturerte kurs og sertifiseringer.",
         "managersAssign": "Kan ledere tildele læring?",
-        "managersAssignAnswer": "Ja. Ledere kan tildele læringsstier, overvåke ferdigheten og støtte medarbeiderutviklingen i organisasjonen din.",
+        "managersAssignAnswer": "Ja. Ledere kan tildele læringsløp, følge fullføring og støtte medarbeiderutvikling i organisasjonen.",
         "partnerAcademy": "Er dette partnerakademiet?",
-        "partnerAcademyAnswer": "Nei. Kundeakademiet er for organisasjoner som bruker Aipify internt. Growth Partner trening bor i Partnerportalen - ikke i kunden APP."
+        "partnerAcademyAnswer": "Nei. Kundeakademiet er for organisasjoner som bruker Aipify internt. Opplæring for Sales Partner ligger i partnerportalen, ikke i kundens APP."
       },
       "empty": {
-        "continueLearning": "Ingen kurs i gang. Start et kurs fra å komme i gang eller produktopplæring.",
-        "teamLearning": "Tildel læring til teamet ditt til å spore ferdigstillelse og overbegynt oppgaver."
+        "continueLearning": "Ingen kurs er i gang. Start et kurs under Kom i gang eller Produktopplæring.",
+        "teamLearning": "Tildel læring til teamet for å følge fullføring og forfalte oppgaver."
       },
       "error": {
         "title": "Kundeakademiet er ikke tilgjengelig",
@@ -4915,7 +4915,7 @@
       "loading": "Aipify gjennomgår organisasjonens kundesuksess-arbeidsområde…",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbCustomerSuccess": "Kundesuksess",
-      "backToSupport": "Tilbake til Support",
+      "backToSupport": "Tilbake til kundeservice",
       "accessDenied": "Du har ikke tilgang til Kundesuksess.",
       "organizationMissing": "Organisasjonskontekst mangler. Velg eller konfigurer arbeidsområdet før du bruker Kundesuksess.",
       "subscriptionRequired": "Dette området krever et aktivt organisasjonsabonnement.",
@@ -5156,7 +5156,7 @@
       "loading": "…",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbCustomerHealth": "Kundehelse",
-      "backToSupport": "Tilbake til Support",
+      "backToSupport": "Tilbake til kundeservice",
       "accessDenied": "Du har ikke tilgang til Kundehelse.",
       "organizationMissing": "Organisasjonskontekst mangler. Velg eller konfigurer arbeidsområdet før du bruker Kundehelse.",
       "subscriptionRequired": "Dette området krever et aktivt organisasjonsabonnement.",
