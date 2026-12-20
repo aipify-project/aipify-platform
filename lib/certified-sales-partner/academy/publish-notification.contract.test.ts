@@ -8,10 +8,10 @@ const src = fs.readFileSync(
   "utf8",
 );
 
-test("publish notification reuses presence notifications and skips platform blast until fanout SQL", () => {
+test("publish notification uses Core fanout and fails closed without a client writer", () => {
   assert.match(src, /notify_academy_course_published/);
-  assert.match(src, /record_presence_notification/);
-  assert.match(src, /issuerKind === "platform"/);
-  assert.match(src, /idempotency_key/);
+  assert.match(src, /Core derives issuer/);
+  assert.match(src, /pending: true/);
+  assert.doesNotMatch(src, /record_presence_notification/);
   assert.doesNotMatch(src, /sendEmail|sms|push/i);
 });

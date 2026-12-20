@@ -891,7 +891,21 @@
       "pageStudioSectionFooter": "Нижній колонтитул",
       "publicUnavailableTitle": "Ця програма продавців ще не відкрита",
       "publicUnavailableBody": "Цю сторінку набору не опубліковано. Поверніться пізніше або зверніться до компанії, яка вас запросила.",
-      "publicUnavailableHome": "Назад до Aipify"
+      "publicUnavailableHome": "Назад до Aipify",
+      "publicApplyPhone": "Телефон",
+      "publicApplyCountry": "Країна",
+      "publicApplyAddress": "Адреса",
+      "publicApplyWebsite": "Вебсайт (необов’язково)",
+      "publicApplySalesBackground": "Розкажіть трохи про себе та свій досвід продажів",
+      "publicApplySalesBackgroundHelp": "Розкажіть про досвід, чим ви займалися і чому хочете стати продавцем. Початківці вітаються.",
+      "publicApplyOptional": "необов’язково",
+      "publicApplyGender": "Стать",
+      "publicApplyGenderNone": "Не вибрано",
+      "publicApplyGenderFemale": "Жінка",
+      "publicApplyGenderMale": "Чоловік",
+      "publicApplyGenderOther": "Інше",
+      "publicApplyGenderPreferNot": "Не бажаю вказувати",
+      "publicApplyGenderUseNote": "Використовується лише для особистої та шанобливої комунікації. Поле не впливає на схвалення чи права продажу."
     },
     "overview": {
       "setupRecruitment": "Сторінка рекрутингу",

@@ -4314,8 +4314,9 @@
       "translateWithKompis": "Перекласти з Buddy",
       "jobsTab": "Завдання перекладу",
       "dialogTitle": "Переклад знань із Buddy",
-      "dialogSubtitle": "Плануйте відсутні мовні версії з норвезьких джерел. Лише чернетки — без автопублікації.",
+      "dialogSubtitle": "Плануйте відсутні мовні версії з вибраних вихідних записів. Лише чернетки — без автопублікації.",
       "sourceLanguage": "Мова джерела",
+      "sourceFromSelectedRecords": "Мова вибраних записів",
       "targetLanguages": "Цільові мови",
       "selectAll": "Вибрати всі",
       "clearAll": "Очистити всі",
@@ -10016,7 +10017,13 @@
       "registryStatusCancelled": "Скасовано",
       "registryStatusArchived": "Архівовано",
       "registryStatusSuspended": "Призупинено",
-      "registryStatusActive": "Активний"
+      "registryStatusActive": "Активний",
+      "labelSalesBackground": "Досвід продажів",
+      "labelGender": "Стать",
+      "genderFemale": "Жінка",
+      "genderMale": "Чоловік",
+      "genderOther": "Інше",
+      "genderPreferNot": "Не бажаю вказувати"
     }
   },
   "driftHub": {
@@ -11147,6 +11154,8 @@
       "calendarEmpty": "У вашому авторизованому календарі немає майбутніх зустрічей.",
       "calendarUnavailable": "Не вдалося завантажити календар. Спробуйте ще раз або відкрийте Зустрічі.",
       "calendarForbidden": "У вас немає доступу до зустрічей у цьому робочому просторі.",
+      "calendarNoCompanyWorkspace": "Цей обліковий запис не має робочого простору компанії, тож календар зустрічей недоступний. Я не вигадую зустрічі чи зовнішні календарі.",
+      "calendarAuthorizedIntro": "Це зустрічі у вашому авторизованому календарі:",
       "calendarOpenMeetings": "Відкрити зустрічі",
       "galleryTitle": "Зображення",
       "galleryEmpty": "Для цієї відповіді немає авторизованих зображень.",

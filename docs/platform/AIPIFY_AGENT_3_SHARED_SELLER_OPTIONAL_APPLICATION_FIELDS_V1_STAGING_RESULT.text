@@ -1,0 +1,22 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_3_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING_RESULT
+20 December 2026
+
+SQL apply: NOT APPLIED
+Staging YES token required: YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING
+Production apply: not requested
+
+Candidate commit: bf18d8b8dca94b2ef46d60de766606a162ee9283
+Apply SHA256: 5f31de0a23052dfabdb6561f34d04b58786a2bc2476537ac0286aa0909c7c3df
+Verify SHA256: 254bff14bc1faa4fbdb5513ae6a8408ddc45028a3f2c1d444dc7e1cd5b8bb3ea
+Rollback SHA256: 5b7b3315232ea2efeb2f5d6a6232bbdd6dea2ee90702026fdec8802b3d3d07ef
+
+Read-only Production facts at diagnosis:
+- Owner application SEL-056ABB6D maps to profile 056abb6d-5231-4f9b-8dfa-674ef9cf48bf
+- Customer registry number AIP-000167
+- partner_status certification_required
+- profile_metadata keys empty
+- leftover auth absent; excluded identity present
+
+OVERALL_COMPLETE=false
+Optional fields cannot be proven persisted until this Staging SQL is applied and read back.

@@ -7625,7 +7625,7 @@
       "websiteOptional": "valgfritt",
       "market": "Primærmarked",
       "marketOptional": "valgfritt",
-      "experience": "Relevant erfaring",
+      "experience": "Fortell litt om deg selv og din salgsbakgrunn",
       "experienceOptional": "valgfritt",
       "phoneCountryCode": "Landskode",
       "phoneNumber": "Telefonnummer",
@@ -7676,7 +7676,18 @@
       "onboardingMascotAlt": "Aipify Kompis",
       "onboardingRequest": "Vi sender nå søknaden din.",
       "onboardingRequestKompis": "Vennligst vent litt mens vi behandler forespørselen.",
-      "onboardingReceived": "Søknaden din er mottatt og venter på godkjenning."
+      "onboardingReceived": "Søknaden din er mottatt og venter på godkjenning.",
+      "salesBackground": "Fortell litt om deg selv og din salgsbakgrunn",
+      "salesBackgroundHelp": "Fortell gjerne om erfaring, hva du har jobbet med, og hvorfor du ønsker å bli selger. Nybegynnere er velkomne. Tidligere salgserfaring er ikke et krav.",
+      "salesBackgroundOptional": "valgfritt",
+      "gender": "Kjønn",
+      "genderOptional": "valgfritt",
+      "genderNone": "Ikke valgt",
+      "genderFemale": "Kvinne",
+      "genderMale": "Mann",
+      "genderOther": "Annet",
+      "genderPreferNot": "Ønsker ikke å oppgi",
+      "genderUseNote": "Brukes bare til personlig og respektfull kommunikasjon. Feltet brukes ikke til godkjenning, rangering, sertifisering, provisjon eller salgsrett."
     },
     "split": {
       "youBuild": {
@@ -9333,7 +9344,8 @@
     "applyIntro": {
       "title": "Søk som Certified Aipify Sales Partner",
       "body": "Fortell oss hvem du er og hvilken registrert virksomhet du representerer. Salg starter først etter godkjenning og sertifisering.",
-      "bankLater": "Bankopplysninger for utbetaling hentes senere i en sikker partnerprofil — ikke i dette offentlige skjemaet."
+      "bankLater": "Bankopplysninger for utbetaling hentes senere i en sikker partnerprofil — ikke i dette offentlige skjemaet.",
+      "canonicalApply": "Selgersøknader bruker nå den felles Aipify-selgersøknaden. Fortsett dit for å søke eller gjenoppta en eksisterende søknad."
     },
     "registration": {
       "title": "Partnersøknad",

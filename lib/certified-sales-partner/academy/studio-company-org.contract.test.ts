@@ -24,6 +24,9 @@ test("company org resolver never invents Aipify branding", () => {
   assert.match(src, /_presence_tenant_for_auth/);
   assert.match(src, /organization_users/);
   assert.match(src, /server-only/);
+  assert.match(src, /status", "active"/);
+  assert.doesNotMatch(src, /from\("users"\)[\s\S]*company_id/);
+  assert.doesNotMatch(src, /\.eq\("company_id"/);
   assert.doesNotMatch(src, /Aipify Group AS/);
 });
 

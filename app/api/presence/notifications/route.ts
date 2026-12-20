@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { filterAcademyPublicationNotifications } from "@/lib/certified-sales-partner/academy/filter-publication-notifications";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
@@ -25,7 +26,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
-    return NextResponse.json(data);
+    return NextResponse.json(await filterAcademyPublicationNotifications(supabase, data));
   } catch {
     return NextResponse.json(
       { error: "Failed to load notifications" },

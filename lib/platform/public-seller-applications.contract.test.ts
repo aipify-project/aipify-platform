@@ -27,7 +27,8 @@ test("platform sellers overview loads public seller applications", () => {
   assert.match(detailPage, /PublicSellerApplicationDetailPanel/);
   assert.match(decide, /decide_platform_public_seller_application/);
   assert.match(decide, /promoteCanonicalCspAfterPublicApproval/);
-  assert.doesNotMatch(decide, /deliverGpSellerConfirmationEmail/);
+  assert.match(decide, /deliverPublicSellerDecisionEmail/);
+  assert.doesNotMatch(decide, /lastDecisionReason|last_decision_reason/);
   const signup = readFileSync(join(ROOT, "app/api/marketing/growth-partner-signup/route.ts"), "utf8");
   assert.match(signup, /ensureCanonicalCspPartnerForPublicSeller/);
   const academy = readFileSync(join(ROOT, "app/api/certified-sales-partner/academy/courses/route.ts"), "utf8");
@@ -85,6 +86,12 @@ test("public seller application labels exist in every active platform locale", (
       "requestInfo",
       "reject",
       "notProvided",
+      "labelSalesBackground",
+      "labelGender",
+      "genderFemale",
+      "genderMale",
+      "genderOther",
+      "genderPreferNot",
       "reasonRequired",
       "approveBlockedRegistry",
       "registryUnavailable",

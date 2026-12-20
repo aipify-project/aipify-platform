@@ -108,7 +108,7 @@ function WorkspaceBody({ labels, children }: Props) {
         <section className={PANEL} role="status">
           <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.notRegisteredTitle}</h2>
           <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.notRegisteredBody}</p>
-          <Link href="/certified-sales-partner#apply" className={`mt-4 ${PRIMARY_LINK}`}>
+          <Link href="/growth-partners#apply" className={`mt-4 ${PRIMARY_LINK}`}>
             {labels.applyCta}
           </Link>
         </section>

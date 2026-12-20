@@ -9,12 +9,16 @@ import {
 import { isCspPublicSellingStatus } from "../public-csp-referral-status";
 import { isCspPartnerPortalStatusAllowed } from "../partner-access";
 
-test("pending applicants may train in Academy without sales or portal rights", () => {
-  assert.equal(isCspAcademyTrainingStatus("certification_required"), true);
-  assert.equal(isCspAcademyTrainingStatus("applied"), true);
+test("pending applicants cannot train in seller Academy before approval", () => {
+  assert.equal(isCspAcademyTrainingStatus("certification_required"), false);
+  assert.equal(isCspAcademyTrainingStatus("applied"), false);
+  assert.equal(isCspAcademyTrainingStatus("pending"), false);
+  assert.equal(isCspAcademyTrainingStatus("under_review"), false);
+  assert.equal(isCspAcademyTrainingStatus("needs_information"), false);
+  assert.equal(isCspAcademyTrainingStatus("approved"), true);
   assert.equal(isCspAcademyTrainingStatus("in_academy"), true);
-  assert.equal(isCspAcademyTrainingStatus("under_review"), true);
-  assert.equal(isCspAcademyTrainingStatus("needs_information"), true);
+  assert.equal(isCspAcademyTrainingStatus("active"), true);
+  assert.equal(isCspAcademyTrainingStatus("certified"), true);
   assert.equal(isCspPartnerPortalStatusAllowed("certification_required"), false);
   assert.equal(isCspPartnerPortalStatusAllowed("applied"), false);
   assert.equal(isCspPublicSellingStatus("certification_required"), false);
@@ -39,4 +43,5 @@ test("blocked Aipify status does not globally deny a separate company membership
   assert.match(src, /aipifyBlocked/);
   assert.match(src, /registryCancelled/);
   assert.match(src, /publicSellerRegistryBlocksApproval/);
+  assert.doesNotMatch(src, /"certification_required"/);
 });

@@ -7610,7 +7610,7 @@
       "websiteOptional": "valfritt",
       "market": "Primär marknad",
       "marketOptional": "valfritt",
-      "experience": "Relevant erfarenhet",
+      "experience": "Berätta lite om dig själv och din säljbakgrund",
       "experienceOptional": "valfritt",
       "phoneCountryCode": "Landskod",
       "phoneNumber": "Telefonnummer",
@@ -7661,7 +7661,18 @@
       "onboardingMascotAlt": "Aipify Kompis",
       "onboardingRequest": "Vi skickar nu din säljaransökan.",
       "onboardingRequestKompis": "Vänta en liten stund medan vi behandlar förfrågan.",
-      "onboardingReceived": "Din ansökan är mottagen och väntar på granskning."
+      "onboardingReceived": "Din ansökan är mottagen och väntar på granskning.",
+      "salesBackground": "Berätta lite om dig själv och din säljbakgrund",
+      "salesBackgroundHelp": "Berätta gärna om erfarenhet, vad du har arbetat med och varför du vill bli säljare. Nybörjare är välkomna. Tidigare säljerfarenhet krävs inte.",
+      "salesBackgroundOptional": "valfritt",
+      "gender": "Kön",
+      "genderOptional": "valfritt",
+      "genderNone": "Inget val",
+      "genderFemale": "Kvinna",
+      "genderMale": "Man",
+      "genderOther": "Annat",
+      "genderPreferNot": "Vill inte uppge",
+      "genderUseNote": "Används bara för personlig och respektfull kommunikation. Fältet används inte för godkännande, rangordning, certifiering, provision eller säljrätt."
     },
     "split": {
       "youBuild": {
@@ -9318,7 +9329,8 @@
     "applyIntro": {
       "title": "Ansök som Certified Aipify Sales Partner",
       "body": "Berätta vem du är och vilket registrerat företag du representerar. Försäljning börjar först efter godkännande och certifiering.",
-      "bankLater": "Bankuppgifter för utbetalning samlas in senare i en säker partnerprofil — inte i det här offentliga formuläret."
+      "bankLater": "Bankuppgifter för utbetalning samlas in senare i en säker partnerprofil — inte i det här offentliga formuläret.",
+      "canonicalApply": "Säljaransökningar använder nu den gemensamma Aipify-säljaransökan. Fortsätt dit för att ansöka eller återuppta en befintlig ansökan."
     },
     "registration": {
       "title": "Partneransökan",

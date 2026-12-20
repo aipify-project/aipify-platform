@@ -4,7 +4,7 @@
  */
 
 import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES } from "@/lib/certified-sales-partner/partner-overview";
-import { CSP_APPLY_NEXT_PATH } from "@/lib/certified-sales-partner/registration-outcome";
+import { CANONICAL_SELLER_APPLY_HREF } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 
 export type SellerAipifyLifecycleState =
@@ -80,6 +80,6 @@ export function sellerAipifyCanShowCommission(
 }
 
 /** Existing authenticated application destination — never a decorative dead button. */
-export const SELLER_AIPIFY_APPLY_HREF = `/login?portal=partner&next=${encodeURIComponent(CSP_APPLY_NEXT_PATH)}`;
+export const SELLER_AIPIFY_APPLY_HREF = `/login?portal=partner&next=${encodeURIComponent(CANONICAL_SELLER_APPLY_HREF)}`;
 
 export const SELLER_AIPIFY_ACADEMY_HREF = FOUNDATION_NAV_BINDINGS.salesPartnerAcademy;

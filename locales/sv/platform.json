@@ -4314,8 +4314,9 @@
       "translateWithKompis": "Översätt med Kompis",
       "jobsTab": "Översättningsjobb",
       "dialogTitle": "Översätt kunskap med Kompis",
-      "dialogSubtitle": "Planera saknade språkversioner från norska källor. Endast utkast — aldrig auto-publicering.",
+      "dialogSubtitle": "Planera saknade språkversioner från de valda källorna. Endast utkast — aldrig auto-publicering.",
       "sourceLanguage": "Källspråk",
+      "sourceFromSelectedRecords": "Språket i de valda posterna",
       "targetLanguages": "Målspråk",
       "selectAll": "Välj alla",
       "clearAll": "Rensa alla",
@@ -10016,7 +10017,13 @@
       "registryStatusCancelled": "Avslutad",
       "registryStatusArchived": "Arkiverad",
       "registryStatusSuspended": "Avstängd",
-      "registryStatusActive": "Aktiv"
+      "registryStatusActive": "Aktiv",
+      "labelSalesBackground": "Säljbakgrund",
+      "labelGender": "Kön",
+      "genderFemale": "Kvinna",
+      "genderMale": "Man",
+      "genderOther": "Annat",
+      "genderPreferNot": "Vill inte uppge"
     }
   },
   "driftHub": {
@@ -11147,6 +11154,8 @@
       "calendarEmpty": "Inga kommande möten är tillgängliga i din auktoriserade kalender.",
       "calendarUnavailable": "Kalendern kunde inte laddas. Försök igen eller öppna Möten.",
       "calendarForbidden": "Du har inte åtkomst till möten i den här arbetsytan.",
+      "calendarNoCompanyWorkspace": "Det här kontot har ingen företagsarbetsyta, så möteskalendern är otillgänglig. Jag hittar inte på möten eller externa kalendrar.",
+      "calendarAuthorizedIntro": "Det här är mötena i din auktoriserade kalender:",
       "calendarOpenMeetings": "Öppna möten",
       "galleryTitle": "Bilder",
       "galleryEmpty": "Inga auktoriserade bilder är tillgängliga för det här svaret.",

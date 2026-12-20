@@ -684,7 +684,7 @@
       "websiteOptional": "opcjonalnie",
       "market": "Główny rynek",
       "marketOptional": "opcjonalnie",
-      "experience": "Odpowiednie doświadczenie",
+      "experience": "Opowiedz trochę o sobie i swoim doświadczeniu sprzedażowym",
       "experienceOptional": "opcjonalnie",
       "phoneCountryCode": "Kierunkowy kraju",
       "phoneNumber": "Numer telefonu",
@@ -735,7 +735,18 @@
       "onboardingMascotAlt": "Aipify Buddy",
       "onboardingRequest": "Wysyłamy teraz Twoje zgłoszenie sprzedawcy.",
       "onboardingRequestKompis": "Poczekaj chwilę, aż przetworzymy prośbę.",
-      "onboardingReceived": "Twoje zgłoszenie zostało przyjęte i oczekuje na weryfikację."
+      "onboardingReceived": "Twoje zgłoszenie zostało przyjęte i oczekuje na weryfikację.",
+      "salesBackground": "Opowiedz trochę o sobie i swoim doświadczeniu sprzedażowym",
+      "salesBackgroundHelp": "Napisz o doświadczeniu, czym się zajmowałeś i dlaczego chcesz zostać sprzedawcą. Początkujący są mile widziani. Wcześniejsze doświadczenie sprzedażowe nie jest wymagane.",
+      "salesBackgroundOptional": "opcjonalnie",
+      "gender": "Płeć",
+      "genderOptional": "opcjonalnie",
+      "genderNone": "Brak wyboru",
+      "genderFemale": "Kobieta",
+      "genderMale": "Mężczyzna",
+      "genderOther": "Inna",
+      "genderPreferNot": "Wolę nie podawać",
+      "genderUseNote": "Służy wyłącznie do osobistej i pełnej szacunku komunikacji. Nie jest używane przy akceptacji, rankingu, certyfikacji, prowizji ani prawach sprzedaży."
     },
     "split": {
       "youBuild": {
@@ -1525,7 +1536,8 @@
     "applyIntro": {
       "title": "Aplikuj jako Certified Aipify Sales Partner",
       "body": "Powiedz nam, kim jesteś i jaką zarejestrowaną firmę reprezentujesz. Sprzedaż zaczyna się dopiero po zatwierdzeniu i certyfikacji.",
-      "bankLater": "Dane bankowe do wypłat zbieramy później w bezpiecznym profilu partnera — nie w tym publicznym formularzu."
+      "bankLater": "Dane bankowe do wypłat zbieramy później w bezpiecznym profilu partnera — nie w tym publicznym formularzu.",
+      "canonicalApply": "Wnioski sprzedawców korzystają teraz ze wspólnego wniosku sprzedawcy Aipify. Przejdź tam, aby złożyć lub wznowić istniejący wniosek."
     },
     "registration": {
       "title": "Wniosek partnerski",

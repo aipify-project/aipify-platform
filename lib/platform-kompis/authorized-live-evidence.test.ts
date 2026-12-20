@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   buildAcademyStartEvidence,
+  buildAipifyOverviewEvidence,
   buildAppDeniedLifetimeLicenseCustomersEvidence,
   buildAppDeniedPlatformSellerCountsEvidence,
   buildExtraDomainPricingEvidence,
@@ -10,6 +11,7 @@ import {
   buildSellerPayoutTimingDraft,
   buildWebVsBedriftEvidence,
   isAcademyStartQuery,
+  isAipifyOverviewQuery,
   isEcommerceHelpQuery,
   isExtraDomainPricingQuery,
   isKompisWebPlanDiffQuery,
@@ -122,9 +124,11 @@ assert.match(askSource, /uniqueSourcesById/);
 assert.match(askSource, /buildAppDeniedPlatformSellerCountsEvidence/);
 assert.match(askSource, /buildAppDeniedLifetimeLicenseCustomersEvidence/);
 assert.match(askSource, /isAcademyStartQuery/);
+assert.match(askSource, /isAipifyOverviewQuery/);
 assert.match(askSource, /preferAuthorizedLiveDraft/);
 assert.match(askSource, /authorizedCatalogToLivePack/);
 assert.match(askSource, /add-team-members/);
+assert.match(askSource, /aipify-overview/);
 
 const deniedCounts = buildAppDeniedPlatformSellerCountsEvidence("no", "app");
 assert.match(deniedCounts.naturalDraft ?? "", /kan ikke oppgi antall aktive selgere/);
@@ -161,6 +165,35 @@ assert.equal(
     sourceId: "denied-platform-seller-counts",
     naturalDraft: deniedCounts.naturalDraft,
   }),
+  true,
+);
+
+assert.equal(
+  isAipifyOverviewQuery("Hva er Aipify, og hva kan jeg gjøre i denne kontoen?"),
+  true,
+);
+assert.equal(isAipifyOverviewQuery("Hva er Aipify?"), true);
+assert.equal(
+  isAipifyOverviewQuery("Hva er Aipify Academy, og hvordan starter jeg opplæringen?"),
+  false,
+);
+assert.equal(
+  isAipifyOverviewQuery("Hva er forskjellen mellom Kompis Web og Kompis Bedrift?"),
+  false,
+);
+const overview = buildAipifyOverviewEvidence("no", "app");
+assert.match(overview.naturalDraft ?? "", /arbeidsområdet ditt/);
+assert.doesNotMatch(overview.naturalDraft ?? "", /Command Center|Business Operating System|Companion|ABOS/);
+assert.ok(overview.actionKeys.includes("license"));
+assert.equal(overview.sourceId, "aipify-overview");
+assert.equal(
+  preferAuthorizedLiveDraft(
+    "Aipify er et Business Operating System (ABOS). Åpne Command Center og Aipify Companion.",
+    {
+      sourceId: "aipify-overview",
+      naturalDraft: overview.naturalDraft,
+    },
+  ),
   true,
 );
 

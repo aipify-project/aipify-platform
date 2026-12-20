@@ -2,8 +2,9 @@
  * Seller Academy API gate.
  * Suspended / rejected / terminated partners must not start exams,
  * submit certification, download certificates, or list seller courses.
- * Authorized merchant-company sellers and pending applicants may train
- * without opening sales rights or the seller portal.
+ * Authorized merchant-company sellers and approved sellers may train
+ * without opening sales rights. Pending applicants stay on application
+ * status until approval. Previously earned certificates remain readable.
  */
 import { NextResponse } from "next/server";
 import {
@@ -15,6 +16,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { resolveAcademyLearnerAccess } from "./learner-access";
+import { listCallerAcademyCertificates } from "./caller-certificate";
 
 type AcademyApiAccess = {
   userId: string;
@@ -60,4 +62,32 @@ export async function requireCspAcademyApiAccess(): Promise<
   }
 
   return { ok: true, access: { userId, supabase, learner } };
+}
+
+export async function requireCspAcademyCertificateAccess(): Promise<
+  | { ok: true; access: AcademyApiAccess }
+  | { ok: false; response: NextResponse }
+> {
+  const training = await requireCspAcademyApiAccess();
+  if (training.ok) return training;
+  if (training.response.status !== 403) return training;
+
+  const supabase = await createClient();
+  const userId = (await getAuthenticatedUserFromSession(supabase))?.id ?? "";
+  if (!userId) {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+    };
+  }
+
+  const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: userId });
+  const listed = await listCallerAcademyCertificates({
+    supabase,
+    authUserId: userId,
+  });
+  if (listed.certificates.length > 0) {
+    return { ok: true, access: { userId, supabase, learner } };
+  }
+  return training;
 }

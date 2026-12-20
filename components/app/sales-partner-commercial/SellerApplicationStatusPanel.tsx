@@ -11,6 +11,7 @@ import {
   formatLedgerPercent,
   ledgerNumericText,
 } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
+import { sellerApplicationVisibleStatusKey } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 import { SellerWelcomeKompisButton } from "./SellerWelcomeKompisButton";
 
 export type SellerApplicationStatusLabels = {
@@ -19,6 +20,7 @@ export type SellerApplicationStatusLabels = {
   greeting: string;
   greetingFallback: string;
   statusLabel: string;
+  pendingStatus: string;
   referenceLabel: string;
   companyLabel: string;
   companyUnavailable: string;
@@ -35,6 +37,7 @@ export type SellerApplicationStatusLabels = {
   payoutCta: string;
   academyTitle: string;
   academyBody: string;
+  academyBodyPending: string;
   academyProgress: string;
   academyCta: string;
   salesTitle: string;
@@ -55,7 +58,9 @@ export type SellerApplicationStatusLabels = {
 
 function statusKind(status: string | null): "completed" | "waiting" | "needs_attention" | "restricted" {
   const value = (status ?? "").toLowerCase();
-  if (value === "approved" || value === "active" || value === "certified") return "completed";
+  if (value === "approved" || value === "active" || value === "certified" || value === "in_academy") {
+    return "completed";
+  }
   if (value === "needs_information") return "needs_attention";
   if (value === "rejected" || value === "suspended" || value === "cancelled") return "restricted";
   return "waiting";
@@ -68,7 +73,7 @@ function certificationPassed(status: string | null): boolean {
 
 function programApproved(status: string | null): boolean {
   const value = (status ?? "").toLowerCase();
-  return value === "approved" || value === "active" || value === "certified";
+  return value === "approved" || value === "active" || value === "certified" || value === "in_academy";
 }
 
 function DetailRow({ label, value, unavailable }: { label: string; value: string | null; unavailable: string }) {
@@ -191,6 +196,8 @@ export function SellerApplicationStatusPanel({
   const certPassed = certificationPassed(certificationStatus ?? null);
   const approved = programApproved(partnerStatus);
   const blockedStatus = (partnerStatus ?? "").toLowerCase();
+  const visibleStatusKey = sellerApplicationVisibleStatusKey(partnerStatus);
+  const badgeLabel = visibleStatusKey === "pending" ? labels.pendingStatus : statusLabel;
   const next =
     blockedStatus === "rejected" || blockedStatus === "suspended" || blockedStatus === "cancelled"
       ? labels.nextRejected
@@ -215,7 +222,7 @@ export function SellerApplicationStatusPanel({
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <AipifyStatusBadge kind={statusKind(partnerStatus)} label={statusLabel} />
+          <AipifyStatusBadge kind={statusKind(visibleStatusKey === "pending" ? "pending" : partnerStatus)} label={badgeLabel} />
           {applicationReference ? (
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">
               {labels.referenceLabel.replace("{reference}", applicationReference)}
@@ -258,16 +265,22 @@ export function SellerApplicationStatusPanel({
         </section>
         <section className={AppLayoutClasses.card}>
           <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.academyTitle}</h2>
-          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.academyBody}</p>
-          <p className="mt-2 text-sm font-medium text-[color:var(--aipify-text-primary)]">
-            {labels.academyProgress.replace("{progress}", progress)}
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+            {approved ? labels.academyBody : labels.academyBodyPending}
           </p>
-          <Link
-            href={SELLER_ACADEMY_ROUTE}
-            className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)]"
-          >
-            {labels.academyCta}
-          </Link>
+          {approved ? (
+            <>
+              <p className="mt-2 text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.academyProgress.replace("{progress}", progress)}
+              </p>
+              <Link
+                href={SELLER_ACADEMY_ROUTE}
+                className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)]"
+              >
+                {labels.academyCta}
+              </Link>
+            </>
+          ) : null}
         </section>
       </div>
 

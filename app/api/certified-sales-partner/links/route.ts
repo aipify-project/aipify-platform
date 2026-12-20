@@ -12,7 +12,7 @@ import { evaluateCspCopyLinkEligibility } from "@/lib/certified-sales-partner/co
 import { loadOwnLinkVisitCounts, type CspLinkStatsClient } from "@/lib/certified-sales-partner/partner-link-stats";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { CSP_CATALOG_PRODUCT_KEYS } from "@/lib/certified-sales-partner/product-catalog-display";
-import { createClient } from "@/lib/supabase/server";
+import { requireApprovedCspOperationalSessionAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 /**
@@ -22,11 +22,9 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
  */
 export async function GET() {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const gate = await requireApprovedCspOperationalSessionAccess();
+    if (!gate.ok) return gate.response;
+    const supabase = gate.access.supabase;
 
     const overview = await callCspRpc(supabase, "csp_get_partner_overview");
     if (!overview.ready) {
@@ -77,11 +75,9 @@ export async function GET() {
  */
 export async function POST(request: Request) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const gate = await requireApprovedCspOperationalSessionAccess();
+    if (!gate.ok) return gate.response;
+    const supabase = gate.access.supabase;
 
     const body = (await request.json().catch(() => ({}))) as {
       product_id?: unknown;
@@ -151,11 +147,9 @@ export async function POST(request: Request) {
  */
 export async function PATCH(request: Request) {
   try {
-    const supabase = await createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const gate = await requireApprovedCspOperationalSessionAccess();
+    if (!gate.ok) return gate.response;
+    const supabase = gate.access.supabase;
 
     const body = (await request.json().catch(() => ({}))) as {
       code?: unknown;

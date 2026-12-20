@@ -397,6 +397,44 @@ export function isAcademyStartQuery(message: string): boolean {
   return academyCue && startCue;
 }
 
+/** Personal/APP overview — Aipify APP language, never Command Center or ABOS routing. */
+export function isAipifyOverviewQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  if (isAcademyStartQuery(q)) return false;
+  if (/\b(kompis\s*web|kompis\s*bedrift|academy|selger|seller)\b/.test(q) && !/\bhva er aipify\b|\bwhat is aipify\b/.test(q)) {
+    return false;
+  }
+  return (
+    /\b(hva er aipify|what is aipify|vad är aipify|hvad er aipify|czym jest aipify|що таке aipify)\b/.test(
+      q,
+    ) ||
+    (/\baipify\b/.test(q) &&
+      /\b(denne kontoen|this account|hva kan jeg gjøre|what can i do)\b/.test(q))
+  );
+}
+
+export function buildAipifyOverviewEvidence(locale: string, workspace: string): LiveEvidencePack {
+  const appShell = workspace === "app";
+  const draft = isNoFamily(locale)
+    ? appShell
+      ? "Aipify er arbeidsområdet ditt. I denne kontoen kan du åpne Kompis, se produkter og lisens, og fullføre arbeidsområdeoppsett når du er klar."
+      : "Aipify hjelper deg med produkter og veiledning i det aktuelle arbeidsområdet."
+    : appShell
+      ? "Aipify is your workspace. In this account you can open Kompis, review products and license, and finish workspace setup when you are ready."
+      : "Aipify helps with products and guidance in the current workspace.";
+  return pack({
+    facts: [
+      "aipify_overview: app_workspace",
+      "rule=never invent Command Center, Companion, or ABOS routing on APP overview",
+    ],
+    naturalDraft: draft,
+    sourceId: "aipify-overview",
+    sourceLabel: "Aipify",
+    actionKeys: appShell ? ["license"] : [],
+  });
+}
+
 export function buildAcademyStartEvidence(locale: string, workspace: string): LiveEvidencePack {
   const appShell = workspace === "app";
   const draft = isNoFamily(locale)
@@ -692,6 +730,15 @@ export function preferAuthorizedLiveDraft(
       /3[\s.\u00a0]?594/.test(draft) &&
       /år|year|annual/i.test(text) &&
       !/3[\s.\u00a0]?594|3594/.test(text)
+    ) {
+      return true;
+    }
+    return false;
+  }
+  if (pack.sourceId === "aipify-overview") {
+    if (!text) return true;
+    if (
+      /command center|business operating system|aipify companion|\babos\b/i.test(text)
     ) {
       return true;
     }

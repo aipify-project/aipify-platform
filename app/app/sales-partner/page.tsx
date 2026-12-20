@@ -19,10 +19,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-product/seller-application-labels";
-import {
-  sellerApplicationPanelView,
-  sellerApplicationStatusKey,
-} from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
+import { sellerApplicationPanelView } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
+import { sellerApplicationVisibleStatusKey } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
@@ -30,7 +28,7 @@ type PageProps = {
 
 export default async function SalesPartnerOverviewPage({ searchParams }: PageProps) {
   const ctx = await loadCommercialSalesPartnerPage();
-  if (ctx.mode === "unauthorized") {
+  if (ctx.mode === "unauthorized" || ctx.mode === "temporarily_unavailable") {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) {
@@ -42,7 +40,7 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
       const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
       const t = createTranslator(dict);
       const view = sellerApplicationPanelView(profile);
-      const statusKey = sellerApplicationStatusKey(profile);
+      const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
       const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
       return (
         <SellerApplicationStatusPanel
@@ -56,6 +54,9 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
           {...view}
         />
       );
+    }
+    if (ctx.mode === "temporarily_unavailable") {
+      return null;
     }
     const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
     if (learner.allowed) {
@@ -76,7 +77,7 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     const labels = buildSalesPartnerCommercialLabels(t);
     const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
     if (profile) {
-      const statusKey = sellerApplicationStatusKey(profile);
+      const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
       const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
       return (
         <div className="space-y-6">

@@ -71,7 +71,10 @@ export function DesktopPresenceFoundationPanel({
     const supabase = createClient();
     const [bundleRes, notifRes, prefsRes] = await Promise.all([
       supabase.rpc("get_desktop_presence_bundle"),
-      supabase.rpc("list_presence_notifications", { p_limit: 15, p_unread_only: false }),
+      fetch("/api/presence/notifications?limit=15").then(async (response) => ({
+        error: response.ok ? null : { message: "notifications_unavailable" },
+        data: response.ok ? await response.json() : null,
+      })),
       supabase.rpc("get_presence_notification_preferences"),
     ]);
 

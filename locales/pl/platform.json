@@ -4314,8 +4314,9 @@
       "translateWithKompis": "Przetłumacz z Buddy",
       "jobsTab": "Zadania tłumaczenia",
       "dialogTitle": "Tłumacz wiedzę z Buddy",
-      "dialogSubtitle": "Zaplanuj brakujące wersje językowe z norweskich źródeł. Tylko szkice — bez auto-publikacji.",
+      "dialogSubtitle": "Zaplanuj brakujące wersje językowe z wybranych rekordów źródłowych. Tylko szkice — bez auto-publikacji.",
       "sourceLanguage": "Język źródłowy",
+      "sourceFromSelectedRecords": "Język wybranych rekordów",
       "targetLanguages": "Języki docelowe",
       "selectAll": "Zaznacz wszystkie",
       "clearAll": "Wyczyść wszystkie",
@@ -10016,7 +10017,13 @@
       "registryStatusCancelled": "Anulowany",
       "registryStatusArchived": "Zarchiwizowany",
       "registryStatusSuspended": "Zawieszony",
-      "registryStatusActive": "Aktywny"
+      "registryStatusActive": "Aktywny",
+      "labelSalesBackground": "Doświadczenie sprzedażowe",
+      "labelGender": "Płeć",
+      "genderFemale": "Kobieta",
+      "genderMale": "Mężczyzna",
+      "genderOther": "Inna",
+      "genderPreferNot": "Wolę nie podawać"
     }
   },
   "driftHub": {
@@ -11147,6 +11154,8 @@
       "calendarEmpty": "W autoryzowanym kalendarzu nie ma nadchodzących spotkań.",
       "calendarUnavailable": "Nie udało się wczytać kalendarza. Spróbuj ponownie lub otwórz Spotkania.",
       "calendarForbidden": "Nie masz dostępu do spotkań w tym obszarze roboczym.",
+      "calendarNoCompanyWorkspace": "To konto nie ma firmowego obszaru roboczego, więc kalendarz spotkań jest niedostępny. Nie wymyślam spotkań ani zewnętrznych kalendarzy.",
+      "calendarAuthorizedIntro": "To są spotkania w Twoim autoryzowanym kalendarzu:",
       "calendarOpenMeetings": "Otwórz spotkania",
       "galleryTitle": "Obrazy",
       "galleryEmpty": "Dla tej odpowiedzi nie ma autoryzowanych obrazów.",

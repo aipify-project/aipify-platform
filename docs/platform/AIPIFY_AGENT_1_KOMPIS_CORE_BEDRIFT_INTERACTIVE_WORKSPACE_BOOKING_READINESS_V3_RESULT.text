@@ -3,8 +3,8 @@ AIPIFY_AGENT_1_KOMPIS_CORE_BEDRIFT_INTERACTIVE_WORKSPACE_BOOKING_READINESS_V3
 RESULT — implementation in progress; OVERALL_COMPLETE=false
 
 Repo: aipify-project/aipify-platform
-Branch: agent1/kompis-app-owned-products-honesty
-Worktree: isolated from origin/main after #1274
+Branch: agent1/kompis-app-calendar-gallery-overview
+Worktree: isolated from origin/main after #1279
 #1262 merge SHA: b4a612b3b233d3a7b44617612e0f6271c21e8b43
 #1263 merge SHA: 252665c85c73bcdbdeff40e47400bc2eacc1070d
 #1265 merge SHA: 8be62648b91efbe69646e22b07ad10ecaecddc4f
@@ -19,6 +19,8 @@ PR: https://github.com/aipify-project/aipify-platform/pull/1268 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1269 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1271 (merged)
 PR: https://github.com/aipify-project/aipify-platform/pull/1274 (merged)
+#1276 merge SHA: 8cbb07711b99bd310e1a5144f1f022143a896b05
+PR: https://github.com/aipify-project/aipify-platform/pull/1276 (merged)
 Follow-up: calendar timezone/month-week-day navigation, gallery prev/next,
 Bedrift help-today questions, document file name/preview link.
 Follow-up: personal APP Kompis ask without a company workspace.
@@ -34,6 +36,9 @@ learner path without Command Center / ABOS routing.
 Follow-up: owned/licensed product asks attach an honest catalog draft so
 unverified Core reads stay distinct from a confirmed empty list, and
 unrelated team-member sources are dropped when catalog/live packs attach.
+Follow-up: personal calendar/gallery text now matches the typed unavailable
+component, and APP overview answers stay on the personal workspace instead of
+Command Center / Companion / ABOS language.
 Seller V5 owner E2E: preserved, not reopened
 Booking module: NOT started
 Frozen Website Kompis Public Chain: untouched
@@ -106,6 +111,13 @@ Missing runtime links found and repaired in ordinary code:
      or presents a confirmed empty catalog. Extra-domain asks prefer the
      sealed price draft when monthly/annual amounts are omitted. Catalog
      and live packs drop unrelated add-team-members sources.
+ 11. After #1276 LIVE, personal calendar answers still pointed to Outlook
+     or Google even though the typed calendar was honestly unavailable.
+     Gallery answers asked which page even though the gallery component
+     was unavailable. A general Aipify overview still used Command Center /
+     Companion / ABOS language. Calendar and gallery text now follow the
+     typed component state. APP overview attaches a workspace draft and
+     prefers it when the model invents those operator terms.
 
 Original knowledge coverage:
   Core retrieval still uses companion-platform-knowledge search + authorized
@@ -149,8 +161,20 @@ Original knowledge coverage:
     - Owned/licensed products still answered “ikke tilgang” despite catalog
       source. Recommendation and extra-domain answers were usable, with an
       extra add-team-members source; extra-domain annual copy was garbled.
-    This follow-up repairs owned-product honesty, unrelated catalog sources,
-    and sealed extra-domain draft preference. Production retest pending.
+    After #1276 LIVE on app.aipify.ai dpl_8vmJTmQAhixkPDCcADLENVToqmgo and
+    aipify.ai dpl_mDBKeKRVnE6PjDsC9fQQHTmnZ1Qf:
+    - Owned/licensed products: unverified Core read, not “ikke tilgang”.
+    - Product recommendation: catalog source only; no add-team-members.
+    - Extra domains: 359/719 month and annual 3 594 / 7 194.
+    - Seller counts, lifetime lookup, Standard vs Pro, Academy start,
+      eligible/commission/payout, Web vs Bedrift, and ecommerce remain honest.
+    - Unauthenticated APP ask remains 401.
+    - Calendar component: unavailable / Europe/Oslo / 0 events; text still
+      pointed to Outlook or Google.
+    - Gallery component: unavailable; text still asked which page.
+    - Overview: still used Command Center / Companion / ABOS language.
+    This follow-up repairs calendar/gallery text honesty and APP overview
+    language. Production retest pending.
   No leftover identity was used.
 
 ════════════════════════════════════════════════════════════════════════
@@ -213,7 +237,7 @@ BOOKING_MODULE_STARTED=false
 ════════════════════════════════════════════════════════════════════════
 FLAGS
 ════════════════════════════════════════════════════════════════════════
-CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (#1274 fail-closed LIVE; owned-product honesty follow-up pending)
+CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (#1276 owned-product honesty LIVE; calendar/gallery/overview follow-up pending)
 ORIGINAL_KNOWLEDGE_RUNTIME_PASS ....... PARTIAL (Academy/Aipify overview answered on personal APP; file inventory not claimed)
 AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (#1268 APP catalog LIVE; #1269/#1271 seller eligible/payout LIVE)
 KOMPIS_PERSONALITY_LANGUAGE_PASS ...... PARTIAL (Norwegian personal APP answers observed)
@@ -233,7 +257,7 @@ BOOKING_PRESENTATION_READINESS ........ CODE_PATH (canConfirm=false)
 BOOKING_MODULE_STARTED ................ false
 AUTHENTICATED_PRODUCTION_E2E .......... PARTIAL (personal APP session; licensed Bedrift/seller/platform still needed)
 VISUAL_QA ............................. PARTIAL (desktop compact/expanded/fullscreen + 375 mobile; #1268 logo hide keeps Kompis title visible at 375)
-CODE_LIVE ............................. PARTIAL (#1262 #1263 #1265 #1268 #1269 #1271 #1274 LIVE; owned-product follow-up pending)
+CODE_LIVE ............................. PARTIAL (#1262 #1263 #1265 #1268 #1269 #1271 #1274 #1276 LIVE; calendar/gallery/overview follow-up pending)
 OVERALL_COMPLETE ...................... false
 
 Owner action still required:

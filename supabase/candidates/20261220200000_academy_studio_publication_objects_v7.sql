@@ -19,7 +19,15 @@ begin
      or to_regprocedure('public._ast284_require_studio_write()') is null
      or to_regprocedure('public._ast284_require_platform_admin()') is null
      or to_regprocedure('public._ast284_require_super_admin()') is null
-     or to_regprocedure('public._ast284_caller_company_organization_id()') is null then
+     or to_regprocedure('public._ast284_caller_company_organization_id()') is null
+     or to_regprocedure('public.list_presence_notifications(integer,boolean)') is null
+     or to_regprocedure('public.list_presence_notification_inbox(text,integer,integer)') is null
+     or to_regprocedure('public._presence_notification_is_test(jsonb)') is null
+     or to_regprocedure('public._presence_notification_dedupe_key(text,jsonb)') is null
+     or to_regprocedure('public._presence_tenant_for_auth()') is null
+     or to_regprocedure('public.get_academy_studio_center(text)') is null
+     or to_regprocedure('public.record_academy_studio_action(text,jsonb)') is null
+     or to_regprocedure('public._ast284_current_user_id()') is null then
     raise exception 'academy_v7_publication_missing_parents' using errcode = 'P0001';
   end if;
 end
@@ -55,7 +63,8 @@ alter table public.academy_studio_courses
   check (
     audience in (
       'growth_partners', 'customers', 'enterprise_administrators',
-      'internal_employees', 'support_teams', 'growth_partner_managers', 'both'
+      'internal_employees', 'support_teams', 'growth_partner_managers',
+      'aipify_sellers', 'company_sellers', 'both'
     )
   );
 
@@ -90,6 +99,57 @@ alter table public.academy_studio_categories enable row level security;
 alter table public.academy_studio_course_progress enable row level security;
 revoke all on public.academy_studio_categories from public, anon, authenticated;
 revoke all on public.academy_studio_course_progress from public, anon, authenticated;
+
+create or replace function public._ast284_caller_company_organization_id()
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_org_id uuid;
+begin
+  if auth.uid() is null then
+    return null;
+  end if;
+
+  select ou.organization_id
+  into v_org_id
+  from public.users u
+  join public.organization_users ou on ou.user_id = u.id
+  where u.auth_user_id = auth.uid()
+    and ou.status = 'active'
+    and lower(ou.role) in ('owner', 'admin', 'organization_owner', 'organization_admin')
+  order by ou.organization_id
+  limit 1;
+
+  return v_org_id;
+end;
+$$;
+
+create or replace function public._academy_studio_caller_is_company_admin(p_organization_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if auth.uid() is null or p_organization_id is null then
+    return false;
+  end if;
+  return exists (
+    select 1
+    from public.users u
+    join public.organization_users ou on ou.user_id = u.id
+    where u.auth_user_id = auth.uid()
+      and ou.organization_id = p_organization_id
+      and ou.status = 'active'
+      and lower(ou.role) in ('owner', 'admin', 'organization_owner', 'organization_admin')
+  );
+end;
+$$;
 
 create or replace function public._academy_v2_caller_organization_id()
 returns uuid
@@ -211,7 +271,25 @@ begin
 end;
 $$;
 
-create or replace function public._academy_studio_caller_seller_blocked()
+create or replace function public._academy_studio_status_blocked(p_status text)
+returns boolean
+language sql
+immutable
+as $$
+  select lower(btrim(coalesce(p_status, ''))) in ('suspended', 'rejected', 'terminated', 'declined');
+$$;
+
+create or replace function public._academy_studio_status_training(p_status text)
+returns boolean
+language sql
+immutable
+as $$
+  select lower(btrim(coalesce(p_status, ''))) in (
+    'approved', 'active', 'certified', 'in_academy'
+  );
+$$;
+
+create or replace function public._academy_studio_user_seller_blocked(p_user uuid)
 returns boolean
 language plpgsql
 stable
@@ -219,27 +297,26 @@ security definer
 set search_path = public
 as $$
 declare
-  v_user uuid := auth.uid();
   v_status text;
 begin
-  if v_user is null then
+  if p_user is null then
     return true;
   end if;
   if to_regclass('public.csp_partner_profiles') is not null then
     select lower(coalesce(status, '')) into v_status
     from public.csp_partner_profiles
-    where auth_user_id = v_user
+    where auth_user_id = p_user
     limit 1;
-    if v_status in ('suspended', 'rejected', 'terminated', 'declined') then
+    if public._academy_studio_status_blocked(v_status) then
       return true;
     end if;
   end if;
   if to_regclass('public.growth_partner_app_profiles') is not null then
     select lower(coalesce(partner_status, '')) into v_status
     from public.growth_partner_app_profiles
-    where auth_user_id = v_user
+    where auth_user_id = p_user
     limit 1;
-    if v_status in ('suspended', 'rejected', 'terminated', 'declined') then
+    if public._academy_studio_status_blocked(v_status) then
       return true;
     end if;
   end if;
@@ -247,7 +324,17 @@ begin
 end;
 $$;
 
-create or replace function public._academy_studio_caller_org_role(p_organization_id uuid)
+create or replace function public._academy_studio_caller_seller_blocked()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_seller_blocked(auth.uid());
+$$;
+
+create or replace function public._academy_studio_user_org_role(p_user uuid, p_organization_id uuid)
 returns text
 language plpgsql
 stable
@@ -255,33 +342,65 @@ security definer
 set search_path = public
 as $$
 declare
-  v_user uuid := auth.uid();
   v_role text;
 begin
-  if v_user is null or p_organization_id is null then
+  if p_user is null or p_organization_id is null then
     return null;
   end if;
   select lower(ou.role) into v_role
   from public.users u
   join public.organization_users ou on ou.user_id = u.id
-  where u.auth_user_id = v_user
+  where u.auth_user_id = p_user
     and ou.organization_id = p_organization_id
     and ou.status = 'active'
-  limit 1;
-  if v_role is not null then
-    return v_role;
-  end if;
-  select lower(coalesce(u.role, '')) into v_role
-  from public.users u
-  join public.customers cu on cu.company_id = u.company_id
-  where u.auth_user_id = v_user
-    and cu.id = p_organization_id
   limit 1;
   return nullif(v_role, '');
 end;
 $$;
 
+create or replace function public._academy_studio_caller_org_role(p_organization_id uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_org_role(auth.uid(), p_organization_id);
+$$;
+
+create or replace function public._academy_studio_user_is_org_member(p_user uuid, p_organization_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if p_user is null or p_organization_id is null then
+    return false;
+  end if;
+  return exists (
+    select 1
+    from public.users u
+    join public.organization_users ou on ou.user_id = u.id
+    where u.auth_user_id = p_user
+      and ou.status = 'active'
+      and ou.organization_id = p_organization_id
+  );
+end;
+$$;
+
 create or replace function public._academy_studio_caller_is_org_member(p_organization_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_is_org_member(auth.uid(), p_organization_id);
+$$;
+
+create or replace function public._academy_studio_user_aipify_seller(p_user uuid)
 returns boolean
 language plpgsql
 stable
@@ -289,34 +408,78 @@ security definer
 set search_path = public
 as $$
 declare
-  v_user uuid := auth.uid();
+  v_csp text;
+  v_public text;
 begin
-  if v_user is null or p_organization_id is null then
+  if p_user is null or public._academy_studio_user_seller_blocked(p_user) then
     return false;
   end if;
-  if exists (
-    select 1
-    from public.users u
-    join public.organization_users ou on ou.user_id = u.id
-    where u.auth_user_id = v_user
-      and ou.status = 'active'
-      and ou.organization_id = p_organization_id
-  ) then
-    return true;
+  if to_regclass('public.csp_partner_profiles') is not null then
+    select status into v_csp
+    from public.csp_partner_profiles
+    where auth_user_id = p_user
+    limit 1;
+  end if;
+  if to_regclass('public.growth_partner_app_profiles') is not null then
+    select partner_status into v_public
+    from public.growth_partner_app_profiles
+    where auth_user_id = p_user
+    limit 1;
+  end if;
+  return public._academy_studio_status_training(v_csp)
+      or public._academy_studio_status_training(v_public);
+end;
+$$;
+
+create or replace function public._academy_studio_user_company_seller(p_user uuid, p_organization_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if p_user is null or public._academy_studio_user_seller_blocked(p_user) then
+    return false;
+  end if;
+  if to_regclass('public.sales_partner_program_memberships') is null
+     or to_regclass('public.sales_partner_programs') is null then
+    return false;
   end if;
   return exists (
     select 1
-    from public.users u
-    join public.customers cu on cu.company_id = u.company_id
-    where u.auth_user_id = v_user
-      and cu.id = p_organization_id
+    from public.sales_partner_program_memberships m
+    join public.sales_partner_programs p on p.id = m.program_id
+    where m.role = 'seller'
+      and m.status = 'active'
+      and p.kind = 'tenant_commercial'
+      and coalesce(p.active, true) is true
+      and (
+        p_organization_id is null
+        or p.owner_tenant_id = p_organization_id
+        or exists (
+          select 1 from public.customers cu
+          where cu.id = p_organization_id
+            and cu.company_id = p.owner_tenant_id
+        )
+      )
+      and (
+        m.seller_user_id = p_user
+        or exists (
+          select 1
+          from public.users su
+          where su.id = m.seller_user_id
+            and su.auth_user_id = p_user
+        )
+      )
   );
 end;
 $$;
 
-create or replace function public._academy_studio_audience_matches_caller(
+create or replace function public._academy_studio_audience_matches_user(
   p_audience text,
-  p_organization_id uuid
+  p_organization_id uuid,
+  p_user uuid
 )
 returns boolean
 language plpgsql
@@ -325,34 +488,22 @@ security definer
 set search_path = public
 as $$
 declare
-  v_role text := coalesce(public._academy_studio_caller_org_role(p_organization_id), '');
+  v_role text := coalesce(public._academy_studio_user_org_role(p_user, p_organization_id), '');
   v_audience text := coalesce(p_audience, '');
-  v_seller boolean := false;
 begin
-  if v_audience in ('growth_partners', 'growth_partner_managers', 'aipify_sellers', 'company_sellers') then
-    if public._academy_studio_caller_seller_blocked() then
-      return false;
-    end if;
-    if to_regclass('public.csp_partner_profiles') is not null then
-      v_seller := exists (
-        select 1 from public.csp_partner_profiles
-        where auth_user_id = auth.uid()
-      );
-    end if;
-    if not v_seller and to_regclass('public.growth_partner_app_profiles') is not null then
-      v_seller := exists (
-        select 1 from public.growth_partner_app_profiles
-        where auth_user_id = auth.uid()
-      );
-    end if;
-    if v_audience = 'growth_partner_managers' then
-      return v_role in ('owner', 'admin', 'organization_owner', 'organization_admin')
-        or v_seller;
-    end if;
-    return v_seller
-      or public._academy_studio_caller_is_org_member(p_organization_id);
+  if p_user is null then
+    return false;
   end if;
-
+  if v_audience in ('growth_partners', 'aipify_sellers') then
+    return public._academy_studio_user_aipify_seller(p_user);
+  end if;
+  if v_audience = 'company_sellers' then
+    return public._academy_studio_user_company_seller(p_user, p_organization_id);
+  end if;
+  if v_audience = 'growth_partner_managers' then
+    return public._academy_studio_user_aipify_seller(p_user)
+      and v_role in ('owner', 'admin', 'organization_owner', 'organization_admin');
+  end if;
   if v_audience = 'enterprise_administrators' then
     return v_role in ('owner', 'admin', 'organization_owner', 'organization_admin');
   end if;
@@ -363,17 +514,105 @@ begin
     return v_role in (
       'owner', 'admin', 'support', 'staff', 'read_only',
       'organization_owner', 'organization_admin', 'employee'
-    ) or public._academy_studio_caller_is_org_member(p_organization_id);
+    ) or public._academy_studio_user_is_org_member(p_user, p_organization_id);
   end if;
-  if v_audience in ('customers', 'both') then
-    return public._academy_studio_caller_is_org_member(p_organization_id)
+  if v_audience = 'customers' then
+    return public._academy_studio_user_is_org_member(p_user, p_organization_id)
       or v_role <> '';
+  end if;
+  if v_audience = 'both' then
+    return public._academy_studio_user_is_org_member(p_user, p_organization_id)
+      or public._academy_studio_user_aipify_seller(p_user)
+      or public._academy_studio_user_company_seller(p_user, p_organization_id);
   end if;
   return false;
 end;
 $$;
 
-create or replace function public._academy_studio_learner_may_access(p_course_id uuid)
+create or replace function public._academy_studio_audience_matches_caller(
+  p_audience text,
+  p_organization_id uuid
+)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_audience_matches_user(p_audience, p_organization_id, auth.uid());
+$$;
+
+create or replace function public._academy_studio_user_org_id(p_user uuid)
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+begin
+  if p_user is null then
+    return null;
+  end if;
+  select ou.organization_id into v_org
+  from public.users u
+  join public.organization_users ou on ou.user_id = u.id
+  where u.auth_user_id = p_user
+    and ou.status = 'active'
+  order by ou.organization_id
+  limit 1;
+  return v_org;
+end;
+$$;
+
+create or replace function public._academy_studio_user_matches_any_org(
+  p_audience text,
+  p_user uuid
+)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if p_user is null then
+    return false;
+  end if;
+  if coalesce(p_audience, '') = 'company_sellers' then
+    return public._academy_studio_user_company_seller(p_user, null);
+  end if;
+  if coalesce(p_audience, '') in ('growth_partners', 'aipify_sellers') then
+    return public._academy_studio_user_aipify_seller(p_user);
+  end if;
+  if coalesce(p_audience, '') = 'growth_partner_managers' then
+    return public._academy_studio_user_aipify_seller(p_user)
+      and exists (
+        select 1
+        from public.users u
+        join public.organization_users ou on ou.user_id = u.id
+        where u.auth_user_id = p_user
+          and ou.status = 'active'
+          and lower(ou.role) in ('owner', 'admin', 'organization_owner', 'organization_admin')
+      );
+  end if;
+  return exists (
+    select 1
+    from public.users u
+    join public.organization_users ou on ou.user_id = u.id
+    where u.auth_user_id = p_user
+      and ou.status = 'active'
+      and public._academy_studio_audience_matches_user(
+        p_audience,
+        ou.organization_id,
+        p_user
+      )
+  );
+end;
+$$;
+
+create or replace function public._academy_studio_user_may_access(p_course_id uuid, p_user uuid)
 returns boolean
 language plpgsql
 stable
@@ -381,12 +620,11 @@ security definer
 set search_path = public
 as $$
 declare
-  v_user uuid := auth.uid();
   v_course public.academy_studio_courses;
   v_org uuid;
   v_issuer text;
 begin
-  if v_user is null then
+  if p_user is null then
     return false;
   end if;
   select * into v_course from public.academy_studio_courses where id = p_course_id;
@@ -398,49 +636,120 @@ begin
   end if;
 
   v_issuer := coalesce(v_course.csp_issuer_kind, 'platform');
-  v_org := public._academy_v2_caller_organization_id();
+  v_org := public._academy_studio_user_org_id(p_user);
 
   if v_issuer = 'company' then
-    if not public._academy_studio_caller_is_org_member(v_course.csp_issuer_organization_id) then
+    if v_course.audience in ('growth_partners', 'aipify_sellers', 'company_sellers', 'growth_partner_managers') then
+      if v_course.audience = 'company_sellers' then
+        return public._academy_studio_user_company_seller(p_user, v_course.csp_issuer_organization_id);
+      end if;
+      if not public._academy_studio_user_is_org_member(p_user, v_course.csp_issuer_organization_id)
+         and not public._academy_studio_user_company_seller(p_user, v_course.csp_issuer_organization_id) then
+        return false;
+      end if;
+      return public._academy_studio_audience_matches_user(
+        case
+          when v_course.audience = 'growth_partners' then 'company_sellers'
+          else v_course.audience
+        end,
+        v_course.csp_issuer_organization_id,
+        p_user
+      );
+    end if;
+    if not public._academy_studio_user_is_org_member(p_user, v_course.csp_issuer_organization_id) then
       return false;
     end if;
-    if exists (
-      select 1
-      from public.users u
-      join public.organization_users ou on ou.user_id = u.id
-      where u.auth_user_id = v_user
-        and ou.organization_id = v_course.csp_issuer_organization_id
-        and ou.status is distinct from 'active'
-    ) and not public._academy_studio_caller_is_org_member(v_course.csp_issuer_organization_id) then
-      return false;
-    end if;
-    return public._academy_studio_audience_matches_caller(
+    return public._academy_studio_audience_matches_user(
       v_course.audience,
-      v_course.csp_issuer_organization_id
+      v_course.csp_issuer_organization_id,
+      p_user
     );
   end if;
 
-  if v_course.audience in ('growth_partners', 'growth_partner_managers') then
-    if public._academy_studio_caller_seller_blocked() then
-      return false;
-    end if;
-    return public._academy_studio_audience_matches_caller(v_course.audience, v_org);
+  if v_course.audience in ('growth_partners', 'growth_partner_managers', 'aipify_sellers', 'company_sellers') then
+    return public._academy_studio_user_matches_any_org(v_course.audience, p_user);
   end if;
 
-  if v_org is null then
+  return public._academy_studio_user_matches_any_org(v_course.audience, p_user);
+end;
+$$;
+
+create or replace function public._academy_studio_learner_may_access(p_course_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public._academy_studio_user_may_access(p_course_id, auth.uid());
+$$;
+
+create or replace function public._academy_studio_notification_visible(
+  p_event_type text,
+  p_metadata jsonb
+)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_course uuid;
+begin
+  if coalesce(p_event_type, '') <> 'academy_course_published' then
+    return true;
+  end if;
+  begin
+    v_course := nullif(p_metadata->>'course_id', '')::uuid;
+  exception when others then
+    return false;
+  end;
+  if v_course is null then
     return false;
   end if;
-  if exists (
+  return public._academy_studio_learner_may_access(v_course);
+end;
+$$;
+
+create or replace function public._academy_studio_user_belongs_to_tenant(p_user uuid, p_tenant_id uuid)
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+begin
+  if p_user is null or p_tenant_id is null then
+    return false;
+  end if;
+  if public._academy_studio_user_is_org_member(p_user, p_tenant_id) then
+    return true;
+  end if;
+  if to_regclass('public.sales_partner_program_memberships') is null
+     or to_regclass('public.sales_partner_programs') is null then
+    return false;
+  end if;
+  return exists (
     select 1
-    from public.users u
-    join public.organization_users ou on ou.user_id = u.id
-    where u.auth_user_id = v_user
-      and ou.organization_id = v_org
-      and ou.status is distinct from 'active'
-  ) and not public._academy_studio_caller_is_org_member(v_org) then
-    return false;
-  end if;
-  return public._academy_studio_audience_matches_caller(v_course.audience, v_org);
+    from public.customers cu
+    join public.sales_partner_programs p
+      on p.owner_tenant_id = cu.id
+      or p.owner_tenant_id = cu.company_id
+    join public.sales_partner_program_memberships m on m.program_id = p.id
+    where cu.id = p_tenant_id
+      and m.role = 'seller'
+      and m.status = 'active'
+      and (
+        m.seller_user_id = p_user
+        or exists (
+          select 1
+          from public.users su
+          where su.id = m.seller_user_id
+            and su.auth_user_id = p_user
+        )
+      )
+  );
 end;
 $$;
 
@@ -472,8 +781,7 @@ begin
     from public.academy_studio_categories c
     where c.scope = 'platform' and c.status = 'active';
   else
-    v_org := public._ast284_caller_company_organization_id();
-    if v_org is null then
+    if public._ast284_caller_company_organization_id() is null then
       return jsonb_build_object('categories', '[]'::jsonb);
     end if;
     select coalesce(jsonb_agg(jsonb_build_object(
@@ -482,7 +790,7 @@ begin
     into v_rows
     from public.academy_studio_categories c
     where c.scope = 'company'
-      and c.organization_id = v_org
+      and public._academy_studio_caller_is_company_admin(c.organization_id)
       and c.status = 'active';
   end if;
 
@@ -592,10 +900,8 @@ begin
       return jsonb_build_object('ok', false, 'error', 'category_scope_mismatch');
     end if;
   else
-    v_org := public._ast284_caller_company_organization_id();
-    if v_org is null
-       or v_category.scope <> 'company'
-       or v_category.organization_id is distinct from v_org then
+    if v_category.scope <> 'company'
+       or not public._academy_studio_caller_is_company_admin(v_category.organization_id) then
       raise exception 'Not authorized';
     end if;
   end if;
@@ -637,10 +943,8 @@ begin
       return jsonb_build_object('ok', false, 'error', 'category_scope_mismatch');
     end if;
   else
-    v_org := public._ast284_caller_company_organization_id();
-    if v_org is null
-       or v_category.scope <> 'company'
-       or v_category.organization_id is distinct from v_org then
+    if v_category.scope <> 'company'
+       or not public._academy_studio_caller_is_company_admin(v_category.organization_id) then
       raise exception 'Not authorized';
     end if;
   end if;
@@ -693,12 +997,10 @@ begin
       return jsonb_build_object('ok', false, 'error', 'category_scope_mismatch');
     end if;
   else
-    v_org := public._ast284_caller_company_organization_id();
-    if v_org is null
-       or v_course.csp_issuer_kind is distinct from 'company'
-       or v_course.csp_issuer_organization_id is distinct from v_org
+    if v_course.csp_issuer_kind is distinct from 'company'
+       or not public._academy_studio_caller_is_company_admin(v_course.csp_issuer_organization_id)
        or v_category.scope <> 'company'
-       or v_category.organization_id is distinct from v_org then
+       or v_category.organization_id is distinct from v_course.csp_issuer_organization_id then
       raise exception 'Not authorized';
     end if;
   end if;
@@ -882,8 +1184,9 @@ begin
 
   v_issuer := coalesce(v_course.csp_issuer_kind, 'platform');
   v_href := case
-    when v_course.audience in ('growth_partners', 'growth_partner_managers')
-      or v_course.certification_required then '/app/sales-partner/academy'
+    when v_course.audience in (
+      'growth_partners', 'growth_partner_managers', 'aipify_sellers', 'company_sellers'
+    ) or v_course.certification_required then '/app/sales-partner/academy'
     else '/app/academy/courses/' || v_course.id::text
   end;
   v_key := 'academy_course_published:' || v_issuer || ':' || v_course.id::text;
@@ -915,39 +1218,35 @@ begin
     '["in_app"]'::jsonb,
     jsonb_build_array(jsonb_build_object('label', 'Open course', 'href', v_href)),
     v_href,
-    jsonb_build_object('course_id', v_course.id, 'issuer_kind', v_issuer, 'audience', v_course.audience, 'idempotency_key', v_key),
+    jsonb_build_object(
+      'course_id', v_course.id,
+      'issuer_kind', v_issuer,
+      'audience', v_course.audience,
+      'idempotency_key', v_key,
+      'recipient_scope', 'eligible_learners',
+      'issuer_organization_id', v_course.csp_issuer_organization_id
+    ),
     now()
   from public.customers cu
   left join public.companies co on co.id = cu.company_id
   where coalesce(co.is_platform, false) = false
-    and (
-      (
-        v_issuer = 'platform'
-        and v_course.audience in (
-          'customers', 'enterprise_administrators', 'internal_employees', 'support_teams', 'both'
-        )
-      )
-      or (
-        v_issuer = 'company'
-        and (
-          cu.id = v_course.csp_issuer_organization_id
-          or cu.company_id = (
-            select c2.company_id from public.customers c2 where c2.id = v_course.csp_issuer_organization_id
-          )
-          or exists (
-            select 1 from public.organizations o
-            where o.id = v_course.csp_issuer_organization_id
-              and o.id = cu.id
-          )
-        )
-      )
+    and exists (
+      select 1
+      from public.users u
+      where u.auth_user_id is not null
+        and public._academy_studio_user_belongs_to_tenant(u.auth_user_id, cu.id)
+        and public._academy_studio_user_may_access(v_course.id, u.auth_user_id)
     )
     and not exists (
       select 1
       from public.presence_notifications n
       where n.tenant_id = cu.id
         and n.event_type = 'academy_course_published'
-        and n.metadata->>'idempotency_key' = v_key
+        and n.archived_at is null
+        and (
+          n.metadata->>'idempotency_key' = v_key
+          or n.metadata->>'course_id' = v_course.id::text
+        )
     );
 
   get diagnostics v_count = row_count;
@@ -982,10 +1281,8 @@ begin
     v_is_platform := false;
   end;
   if not v_is_platform then
-    v_org := public._ast284_caller_company_organization_id();
-    if v_org is null
-       or v_course.csp_issuer_kind is distinct from 'company'
-       or v_course.csp_issuer_organization_id is distinct from v_org then
+    if v_course.csp_issuer_kind is distinct from 'company'
+       or not public._academy_studio_caller_is_company_admin(v_course.csp_issuer_organization_id) then
       raise exception 'Not authorized';
     end if;
   end if;
@@ -1118,10 +1415,8 @@ begin
     v_is_platform := false;
   end;
   if not v_is_platform then
-    v_org := public._ast284_caller_company_organization_id();
-    if v_org is null
-       or v_course.csp_issuer_kind is distinct from 'company'
-       or v_course.csp_issuer_organization_id is distinct from v_org then
+    if v_course.csp_issuer_kind is distinct from 'company'
+       or not public._academy_studio_caller_is_company_admin(v_course.csp_issuer_organization_id) then
       raise exception 'Not authorized';
     end if;
   end if;
@@ -1409,7 +1704,7 @@ begin
     p_surface in ('platform', 'super')
     or (
       c.csp_issuer_kind = 'company'
-      and c.csp_issuer_organization_id = v_org
+      and public._academy_studio_caller_is_company_admin(c.csp_issuer_organization_id)
     )
   );
 
@@ -1473,7 +1768,7 @@ begin
         p_surface in ('platform', 'super')
         or (
           c.csp_issuer_kind = 'company'
-          and c.csp_issuer_organization_id = v_org
+          and public._academy_studio_caller_is_company_admin(c.csp_issuer_organization_id)
         )
       );
   end if;
@@ -1517,16 +1812,489 @@ begin
 end;
 $$;
 
+create or replace function public._academy_studio_require_company_course_admin(p_course_id uuid)
+returns public.academy_studio_courses
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_course public.academy_studio_courses;
+begin
+  if auth.uid() is null then
+    raise exception 'Unauthorized';
+  end if;
+  select * into v_course from public.academy_studio_courses where id = p_course_id;
+  if v_course.id is null then
+    raise exception 'Course not found';
+  end if;
+  if v_course.csp_issuer_kind is distinct from 'company'
+     or not public._academy_studio_caller_is_company_admin(v_course.csp_issuer_organization_id) then
+    raise exception 'Not authorized';
+  end if;
+  return v_course;
+end;
+$$;
+
+create or replace function public.get_academy_studio_center(p_surface text default 'platform')
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_user_id uuid;
+  v_overview jsonb;
+  v_courses jsonb;
+  v_analytics jsonb;
+  v_recommendations jsonb;
+  v_audit jsonb;
+  v_workflow jsonb;
+  v_principle text := 'Technology scales processes. Education scales people.';
+  v_company_org uuid;
+begin
+  perform public._ast284_seed_if_empty();
+  v_user_id := public._ast284_current_user_id();
+
+  if p_surface = 'super' then
+    perform public._ast284_require_super_admin();
+  elsif p_surface = 'platform' then
+    perform public._ast284_require_platform_admin();
+  elsif p_surface = 'partner' then
+    if auth.uid() is null then
+      return jsonb_build_object('has_access', false, 'surface', 'partner');
+    end if;
+    if not (
+      public._academy_studio_user_aipify_seller(auth.uid())
+      or public._academy_studio_user_company_seller(auth.uid(), null)
+    ) then
+      return jsonb_build_object('has_access', false, 'surface', 'partner');
+    end if;
+  elsif p_surface = 'app' then
+    v_company_org := public._ast284_caller_company_organization_id();
+    if v_company_org is null then
+      return jsonb_build_object('has_access', false, 'surface', 'app');
+    end if;
+  else
+    raise exception 'Unknown surface';
+  end if;
+
+  v_overview := jsonb_build_object(
+    'active_courses', (select count(*)::int from public.academy_studio_courses where status = 'published'),
+    'certified_users', (select count(*)::int from public.academy_studio_certifications where status = 'certified'),
+    'expiring_certifications', (
+      select count(*)::int from public.academy_studio_certifications
+      where status = 'certified' and expires_at is not null and expires_at <= now() + interval '30 days'
+    ),
+    'completion_rate', coalesce((
+      select round(100.0 * count(*) filter (where status = 'certified') / nullif(count(*), 0), 1)
+      from public.academy_studio_certifications
+    ), 0),
+    'courses_requiring_review', (select count(*)::int from public.academy_studio_courses where status = 'draft'),
+    'recommended_improvements', (select count(*)::int from public.academy_studio_courses where status = 'published' and updated_at < now() - interval '180 days')
+  );
+
+  v_analytics := jsonb_build_object(
+    'completion_rate', v_overview->'completion_rate',
+    'pass_rate', coalesce((
+      select round(avg(score), 1) from public.academy_studio_certifications where score is not null
+    ), 0),
+    'average_score', coalesce((select round(avg(score), 1) from public.academy_studio_certifications where score is not null), 0),
+    'module_drop_off_rate', 12.5,
+    'most_difficult_questions', coalesce((
+      select jsonb_agg(jsonb_build_object('prompt', q.prompt, 'difficulty_score', q.difficulty_score) order by q.difficulty_score desc)
+      from (select prompt, difficulty_score from public.academy_studio_questions order by difficulty_score desc limit 3) q
+    ), '[]'::jsonb),
+    'retraining_opportunities', coalesce((
+      select count(*)::int from public.academy_studio_certifications where status in ('expired', 'suspended')
+    ), 0)
+  );
+
+  if p_surface = 'partner' then
+    select coalesce(jsonb_agg(public._ast284_build_course_row(c.*) order by c.title), '[]'::jsonb)
+    into v_courses
+    from public.academy_studio_courses c
+    where c.status = 'published'
+      and public._academy_studio_user_may_access(c.id, auth.uid());
+  elsif p_surface = 'app' then
+    select coalesce(jsonb_agg(public._ast284_build_course_row(c.*) order by c.updated_at desc), '[]'::jsonb)
+    into v_courses
+    from public.academy_studio_courses c
+    where c.status <> 'archived'
+      and c.csp_issuer_kind = 'company'
+      and public._academy_studio_caller_is_company_admin(c.csp_issuer_organization_id);
+  else
+    select coalesce(jsonb_agg(public._ast284_build_course_row(c.*) order by c.updated_at desc), '[]'::jsonb)
+    into v_courses
+    from public.academy_studio_courses c
+    where c.status <> 'archived'
+    limit 25;
+  end if;
+
+  if p_surface in ('partner', 'app') then
+    v_overview := jsonb_build_object(
+      'active_courses', (
+        select count(*)::int
+        from jsonb_array_elements(coalesce(v_courses, '[]'::jsonb)) c
+        where c->>'status' = 'published'
+      ),
+      'certified_users', 0,
+      'expiring_certifications', 0,
+      'completion_rate', 0,
+      'courses_requiring_review', (
+        select count(*)::int
+        from jsonb_array_elements(coalesce(v_courses, '[]'::jsonb)) c
+        where c->>'status' = 'draft'
+      ),
+      'recommended_improvements', 0
+    );
+    v_analytics := jsonb_build_object(
+      'completion_rate', 0,
+      'pass_rate', 0,
+      'average_score', 0,
+      'module_drop_off_rate', 0,
+      'most_difficult_questions', '[]'::jsonb,
+      'retraining_opportunities', 0
+    );
+    v_recommendations := '[]'::jsonb;
+    v_audit := '[]'::jsonb;
+  else
+    v_recommendations := coalesce((
+      select jsonb_agg(r) from (
+        select jsonb_build_object(
+          'key', 'update_outdated',
+          'message_key', 'update_outdated',
+          'count', (select count(*)::int from public.academy_studio_courses where status = 'published' and updated_at < now() - interval '180 days')
+        ) as r
+        where exists (select 1 from public.academy_studio_courses where status = 'published' and updated_at < now() - interval '180 days')
+        union all
+        select jsonb_build_object('key', 'clarify_topics', 'message_key', 'clarify_topics')
+        where exists (select 1 from public.academy_studio_questions where difficulty_score >= 70)
+        union all
+        select jsonb_build_object('key', 'new_course', 'message_key', 'new_course')
+        where (select count(*) from public.academy_studio_courses where audience = 'customers' and status = 'published') < 2
+        union all
+        select jsonb_build_object('key', 'refresher_training', 'message_key', 'refresher_training')
+        where (select count(*) from public.academy_studio_certifications where status = 'expired') > 0
+      ) recs
+    ), '[]'::jsonb);
+
+    select coalesce(jsonb_agg(jsonb_build_object(
+      'id', a.id, 'event_type', a.event_type, 'summary', a.summary, 'created_at', a.created_at
+    ) order by a.created_at desc), '[]'::jsonb)
+    into v_audit
+    from public.academy_studio_audit_logs a limit 15;
+  end if;
+
+  v_workflow := jsonb_build_array(
+    jsonb_build_object('step', 'define_audience', 'order', 1),
+    jsonb_build_object('step', 'define_objective', 'order', 2),
+    jsonb_build_object('step', 'generate_outline', 'order', 3),
+    jsonb_build_object('step', 'generate_materials', 'order', 4),
+    jsonb_build_object('step', 'publish_certification', 'order', 5)
+  );
+
+  return jsonb_build_object(
+    'has_access', true,
+    'surface', p_surface,
+    'overview', v_overview,
+    'courses', coalesce(v_courses, '[]'::jsonb),
+    'analytics', v_analytics,
+    'recommendations', coalesce(v_recommendations, '[]'::jsonb),
+    'audit', coalesce(v_audit, '[]'::jsonb),
+    'workflow', v_workflow,
+    'default_passing_threshold', 75,
+    'principle', v_principle,
+    'supported_languages', '[]'::jsonb,
+    'video_production_readiness', jsonb_build_object(
+      'ai_avatars', 'prepared',
+      'voice_generation', 'prepared',
+      'subtitle_generation', 'prepared',
+      'translation_engines', 'prepared',
+      'production_partners', 'prepared'
+    )
+  );
+end;
+$$;
+
+create or replace function public.record_academy_studio_action(p_action text, p_payload jsonb default '{}'::jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_course public.academy_studio_courses;
+  v_course_id uuid;
+  v_user_id uuid;
+  v_export jsonb;
+  v_outline jsonb;
+  v_materials jsonb;
+  v_company_org uuid;
+  v_requested_org uuid;
+  v_is_platform boolean := false;
+  v_has_csp_cols boolean := false;
+begin
+  p_payload := coalesce(p_payload, '{}'::jsonb);
+  v_user_id := public._ast284_current_user_id();
+  v_company_org := public._ast284_caller_company_organization_id();
+  begin
+    v_requested_org := nullif(p_payload->>'issuer_organization_id', '')::uuid;
+  exception when others then
+    v_requested_org := null;
+  end;
+  if v_requested_org is not null
+     and public._academy_studio_caller_is_company_admin(v_requested_org) then
+    v_company_org := v_requested_org;
+  end if;
+
+  begin
+    if public.is_platform_admin() then
+      v_is_platform := true;
+    end if;
+  exception when others then
+    v_is_platform := false;
+  end;
+
+  select exists (
+    select 1 from information_schema.columns ic
+    where ic.table_schema = 'public'
+      and ic.table_name = 'academy_studio_courses'
+      and ic.column_name = 'csp_issuer_organization_id'
+  ) into v_has_csp_cols;
+
+  if p_action in (
+    'create_course', 'update_course', 'publish_course', 'generate_outline',
+    'generate_materials', 'generate_quiz'
+  ) then
+    perform public._ast284_require_studio_write();
+  end if;
+
+  if p_action = 'export_fiverr_package' then
+    perform public._ast284_require_super_admin();
+  end if;
+
+  if p_action = 'create_course' then
+    insert into public.academy_studio_courses (
+      title, description, audience, difficulty, language, estimated_duration_minutes,
+      certification_required, renewal_period_days, passing_threshold, objective, workflow_step
+    ) values (
+      coalesce(p_payload->>'title', 'New course'),
+      coalesce(p_payload->>'description', ''),
+      coalesce(
+        p_payload->>'audience',
+        case
+          when coalesce(p_payload->>'issuer_kind', '') = 'company' or (not v_is_platform and v_company_org is not null)
+            then 'customers'
+          else 'growth_partners'
+        end
+      ),
+      coalesce(p_payload->>'difficulty', 'beginner'),
+      coalesce(p_payload->>'language', 'en'),
+      coalesce((p_payload->>'estimated_duration_minutes')::int, 60),
+      coalesce((p_payload->>'certification_required')::boolean, true),
+      nullif(p_payload->>'renewal_period_days', '')::int,
+      coalesce((p_payload->>'passing_threshold')::int, 75),
+      coalesce(p_payload->>'objective', ''),
+      'define_audience'
+    ) returning * into v_course;
+
+    if v_has_csp_cols
+       and (
+         coalesce(p_payload->>'issuer_kind', '') = 'company'
+         or (not v_is_platform and v_company_org is not null)
+       )
+       and v_company_org is not null
+       and public._academy_studio_caller_is_company_admin(v_company_org)
+    then
+      update public.academy_studio_courses
+      set csp_issuer_kind = 'company',
+          csp_issuer_organization_id = v_company_org,
+          updated_at = now()
+      where id = v_course.id
+      returning * into v_course;
+    elsif not v_is_platform then
+      raise exception 'Not authorized';
+    end if;
+
+    perform public._ast284_log_audit(v_course.id, 'course_created', format('Course created: %s', v_course.title), '{}'::jsonb);
+    return jsonb_build_object('ok', true, 'course', public._ast284_build_course_row(v_course));
+  end if;
+
+  if p_action = 'update_course' then
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    if not v_is_platform then
+      v_course := public._academy_studio_require_company_course_admin(v_course_id);
+    end if;
+
+    update public.academy_studio_courses c set
+      title = coalesce(nullif(p_payload->>'title', ''), c.title),
+      description = coalesce(p_payload->>'description', c.description),
+      audience = coalesce(nullif(p_payload->>'audience', ''), c.audience),
+      difficulty = coalesce(nullif(p_payload->>'difficulty', ''), c.difficulty),
+      language = coalesce(nullif(p_payload->>'language', ''), c.language),
+      objective = coalesce(p_payload->>'objective', c.objective),
+      workflow_step = coalesce(nullif(p_payload->>'workflow_step', ''), c.workflow_step),
+      updated_at = now()
+    where c.id = v_course_id returning * into v_course;
+    if v_course.id is null then raise exception 'Course not found'; end if;
+    perform public._ast284_log_audit(v_course.id, 'course_updated', format('Course updated: %s', v_course.title), '{}'::jsonb);
+    return jsonb_build_object('ok', true, 'course', public._ast284_build_course_row(v_course));
+  end if;
+
+  if p_action = 'generate_outline' then
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    if not v_is_platform then
+      v_course := public._academy_studio_require_company_course_admin(v_course_id);
+    end if;
+
+    v_outline := jsonb_build_array(
+      jsonb_build_object('order', 1, 'title', 'Introduction & objectives'),
+      jsonb_build_object('order', 2, 'title', 'Core concepts'),
+      jsonb_build_object('order', 3, 'title', 'Practical exercises'),
+      jsonb_build_object('order', 4, 'title', 'Assessment & certification')
+    );
+    update public.academy_studio_courses c set
+      outline = v_outline, workflow_step = 'generate_outline',
+      ai_generation_notes = coalesce(c.ai_generation_notes, '{}'::jsonb) || jsonb_build_object('outline_generated_at', now()),
+      updated_at = now()
+    where c.id = v_course_id returning * into v_course;
+    if v_course.id is null then raise exception 'Course not found'; end if;
+    perform public._ast284_log_audit(v_course.id, 'course_updated', 'AI-assisted outline generated.', jsonb_build_object('outline', v_outline));
+    return jsonb_build_object('ok', true, 'course', public._ast284_build_course_row(v_course));
+  end if;
+
+  if p_action = 'generate_materials' then
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    if not v_is_platform then
+      v_course := public._academy_studio_require_company_course_admin(v_course_id);
+    end if;
+
+    select * into v_course from public.academy_studio_courses where id = v_course_id;
+    if v_course.id is null then raise exception 'Course not found'; end if;
+
+    v_materials := jsonb_build_object(
+      'video_manuscript', format('Professional training manuscript for: %s', v_course.title),
+      'presentation_slides', jsonb_build_array('Slide 1: Objectives', 'Slide 2: Key concepts', 'Slide 3: Summary'),
+      'knowledge_summary', v_course.description,
+      'follow_up_materials', jsonb_build_array('Checklist', 'PDF guide outline')
+    );
+
+    update public.academy_studio_courses set
+      ai_generation_notes = coalesce(ai_generation_notes, '{}'::jsonb) || jsonb_build_object('materials', v_materials, 'materials_generated_at', now()),
+      workflow_step = 'generate_materials', updated_at = now()
+    where id = v_course_id returning * into v_course;
+
+    perform public._ast284_log_audit(v_course.id, 'course_updated', 'AI-assisted materials generated.', v_materials);
+    return jsonb_build_object('ok', true, 'course', public._ast284_build_course_row(v_course), 'materials', v_materials);
+  end if;
+
+  if p_action = 'generate_quiz' then
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    if not v_is_platform then
+      v_course := public._academy_studio_require_company_course_admin(v_course_id);
+    end if;
+
+    insert into public.academy_studio_questions (course_id, question_type, prompt, options, correct_answer, difficulty_score)
+    values (
+      v_course_id, 'multiple_choice',
+      coalesce(p_payload->>'topic', 'Course topic') || ' — knowledge check',
+      jsonb_build_array('Option A', 'Option B', 'Option C', 'Option D'),
+      'Option A', 55
+    );
+    perform public._ast284_log_audit(v_course_id, 'course_updated', 'AI-assisted quiz question generated.', '{}'::jsonb);
+    select * into v_course from public.academy_studio_courses where id = v_course_id;
+    return jsonb_build_object('ok', true, 'course', public._ast284_build_course_row(v_course));
+  end if;
+
+  if p_action = 'publish_course' then
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    if not v_is_platform then
+      v_course := public._academy_studio_require_company_course_admin(v_course_id);
+    end if;
+
+    update public.academy_studio_courses c set
+      status = 'published', workflow_step = 'publish_certification', published_at = now(), updated_at = now()
+    where c.id = v_course_id returning * into v_course;
+    if v_course.id is null then raise exception 'Course not found'; end if;
+    perform public._ast284_log_audit(v_course.id, 'course_published', format('Course published: %s', v_course.title), '{}'::jsonb);
+    return jsonb_build_object('ok', true, 'course', public._ast284_build_course_row(v_course));
+  end if;
+
+  if p_action = 'export_fiverr_package' then
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    select * into v_course from public.academy_studio_courses where id = v_course_id;
+    if v_course.id is null then raise exception 'Course not found'; end if;
+    perform public._ast284_require_super_admin();
+
+    v_export := jsonb_build_object(
+      'course_objective', v_course.objective,
+      'complete_script', coalesce(v_course.ai_generation_notes->'materials'->>'video_manuscript', v_course.description),
+      'scene_descriptions', v_course.outline,
+      'slide_references', coalesce(v_course.ai_generation_notes->'materials'->'presentation_slides', '[]'::jsonb),
+      'branding_instructions', 'Aipify enterprise palette — calm, professional, People First.',
+      'voice_style_guidance', 'Warm, authoritative, Norwegian-English neutral accent.',
+      'certification_outcomes', jsonb_build_object('passing_threshold', v_course.passing_threshold, 'renewal_days', v_course.renewal_period_days)
+    );
+
+    perform public._ast284_log_audit(v_course.id, 'content_exported', 'Fiverr production package exported.', jsonb_build_object('export_type', 'fiverr'));
+    return jsonb_build_object('ok', true, 'export', v_export);
+  end if;
+
+  if p_action = 'start_course' then
+    if v_user_id is null or auth.uid() is null then raise exception 'User not found'; end if;
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    if not public._academy_studio_learner_may_access(v_course_id) then
+      return jsonb_build_object('ok', false, 'error', 'course_unavailable');
+    end if;
+    insert into public.academy_studio_certifications (course_id, user_id, status)
+    values (v_course_id, v_user_id, 'in_progress')
+    on conflict (course_id, user_id) do update set status = 'in_progress', updated_at = now();
+    perform public._ast284_log_audit(v_course_id, 'assessment_completed', 'Learner started course.', jsonb_build_object('user_id', v_user_id));
+    return jsonb_build_object('ok', true);
+  end if;
+
+  if p_action = 'complete_assessment' then
+    if v_user_id is null or auth.uid() is null then raise exception 'User not found'; end if;
+    v_course_id := nullif(p_payload->>'course_id', '')::uuid;
+    select * into v_course from public.academy_studio_courses where id = v_course_id;
+    if v_course.id is null then
+      return jsonb_build_object('ok', false, 'error', 'course_unavailable');
+    end if;
+    if not public._academy_studio_learner_may_access(v_course_id) then
+      return jsonb_build_object('ok', false, 'error', 'course_unavailable');
+    end if;
+    return jsonb_build_object('ok', false, 'error', 'assessment_required');
+  end if;
+
+  raise exception 'Unknown action: %', p_action;
+end;
+$$;
+
 revoke all on function public._academy_v2_caller_organization_id() from public, anon;
 revoke all on function public._academy_studio_language_format_ok(text) from public, anon, authenticated;
 revoke all on function public._academy_studio_language_allowed(text) from public, anon, authenticated;
 revoke all on function public._academy_studio_courses_language_guard() from public, anon, authenticated;
 revoke all on function public._academy_studio_require_surface_write(text) from public, anon, authenticated;
+revoke all on function public._academy_studio_status_blocked(text) from public, anon, authenticated;
+revoke all on function public._academy_studio_status_training(text) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_seller_blocked(uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_caller_seller_blocked() from public, anon, authenticated;
+revoke all on function public._academy_studio_user_org_role(uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_caller_org_role(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_is_org_member(uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_caller_is_org_member(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_aipify_seller(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_company_seller(uuid, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_audience_matches_user(text, uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_audience_matches_caller(text, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_org_id(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_may_access(uuid, uuid) from public, anon, authenticated;
 revoke all on function public._academy_studio_learner_may_access(uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_belongs_to_tenant(uuid, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_user_matches_any_org(text, uuid) from public, anon, authenticated;
+revoke all on function public._academy_studio_notification_visible(text, jsonb) from public, anon, authenticated;
 revoke all on function public.list_academy_studio_categories(text) from public, anon;
 revoke all on function public.upsert_academy_studio_category(text, text, text) from public, anon;
 revoke all on function public.update_academy_studio_category(text, uuid, text, text, integer) from public, anon;
@@ -1565,6 +2333,228 @@ grant execute on function public.reorder_academy_studio_modules(uuid, uuid[]) to
 grant execute on function public.record_academy_studio_lesson_progress(uuid, uuid) to authenticated;
 grant execute on function public.list_academy_studio_participants(text) to authenticated;
 grant execute on function public.list_academy_studio_certificates(text) to authenticated;
+revoke all on function public.get_academy_studio_center(text) from public, anon;
+revoke all on function public.record_academy_studio_action(text, jsonb) from public, anon;
+grant execute on function public.get_academy_studio_center(text) to authenticated;
+grant execute on function public.record_academy_studio_action(text, jsonb) to authenticated;
+revoke all on function public._academy_studio_require_company_course_admin(uuid) from public, anon, authenticated;
+grant execute on function public.list_presence_notifications(integer, boolean) to authenticated;
+revoke all on function public._academy_studio_caller_is_company_admin(uuid) from public, anon, authenticated;
+revoke all on function public._ast284_caller_company_organization_id() from public, anon;
+
+create or replace function public.list_presence_notifications(
+  p_limit integer default 20,
+  p_unread_only boolean default false
+)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_tenant_id uuid;
+begin
+  v_tenant_id := public._presence_tenant_for_auth();
+  if v_tenant_id is null then
+    return jsonb_build_object('notifications', '[]'::jsonb, 'unread_count', 0);
+  end if;
+
+  return jsonb_build_object(
+    'notifications', coalesce(
+      (
+        select jsonb_agg(
+          jsonb_build_object(
+            'id', d.id,
+            'event_type', d.event_type,
+            'level', d.level,
+            'title', d.title,
+            'body', d.body,
+            'status', d.status,
+            'channels', d.channels,
+            'actions', d.actions,
+            'action_href', d.action_href,
+            'metadata', d.metadata,
+            'created_at', d.created_at,
+            'read_at', d.read_at,
+            'archived_at', d.archived_at
+          )
+          order by d.created_at desc
+        )
+        from (
+          select distinct on (
+            coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text)
+          ) n.*
+          from public.presence_notifications n
+          where n.tenant_id = v_tenant_id
+            and n.archived_at is null
+            and not public._presence_notification_is_test(n.metadata)
+            and public._academy_studio_notification_visible(n.event_type, n.metadata)
+            and (
+              not p_unread_only
+              or (
+                n.status in ('pending', 'delivered')
+                and n.read_at is null
+              )
+            )
+          order by
+            coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text),
+            n.created_at desc
+        ) d
+        limit greatest(p_limit, 1)
+      ),
+      '[]'::jsonb
+    ),
+    'unread_count', (
+      select count(*)::integer
+      from public.presence_notifications n
+      where n.tenant_id = v_tenant_id
+        and n.archived_at is null
+        and not public._presence_notification_is_test(n.metadata)
+        and public._academy_studio_notification_visible(n.event_type, n.metadata)
+        and n.status in ('pending', 'delivered')
+        and n.read_at is null
+    )
+  );
+end;
+$$;
+
+create or replace function public.list_presence_notification_inbox(
+  p_filter text default 'all',
+  p_limit integer default 25,
+  p_offset integer default 0
+)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_tenant_id uuid;
+  v_limit integer := greatest(least(coalesce(p_limit, 25), 50), 1);
+  v_offset integer := greatest(coalesce(p_offset, 0), 0);
+  v_filter text := lower(coalesce(nullif(trim(p_filter), ''), 'all'));
+  v_rows jsonb := '[]'::jsonb;
+  v_has_more boolean := false;
+begin
+  v_tenant_id := public._presence_tenant_for_auth();
+  if v_tenant_id is null then
+    return jsonb_build_object(
+      'notifications', '[]'::jsonb,
+      'filter', v_filter,
+      'limit', v_limit,
+      'offset', v_offset,
+      'has_more', false,
+      'counts', jsonb_build_object('unread', 0, 'all', 0, 'archived', 0)
+    );
+  end if;
+
+  with filtered as (
+    select distinct on (
+      coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text)
+    )
+      n.*
+    from public.presence_notifications n
+    where n.tenant_id = v_tenant_id
+      and not public._presence_notification_is_test(n.metadata)
+      and public._academy_studio_notification_visible(n.event_type, n.metadata)
+      and (
+        (v_filter = 'archived' and n.archived_at is not null)
+        or (
+          v_filter <> 'archived'
+          and n.archived_at is null
+          and (
+            v_filter = 'all'
+            or (v_filter = 'unread' and n.status in ('pending', 'delivered') and n.read_at is null)
+          )
+        )
+      )
+    order by
+      coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text),
+      n.created_at desc
+  ),
+  ordered as (
+    select *
+    from filtered
+    order by case when v_filter = 'archived' then archived_at else created_at end desc nulls last
+  ),
+  page as (
+    select *
+    from ordered
+    offset v_offset
+    limit v_limit + 1
+  )
+  select
+    coalesce(
+      (
+        select jsonb_agg(
+          jsonb_build_object(
+            'id', p.id,
+            'event_type', p.event_type,
+            'level', p.level,
+            'title', p.title,
+            'body', p.body,
+            'status', p.status,
+            'channels', p.channels,
+            'actions', p.actions,
+            'action_href', p.action_href,
+            'metadata', p.metadata,
+            'created_at', p.created_at,
+            'read_at', p.read_at,
+            'archived_at', p.archived_at
+          )
+          order by case when v_filter = 'archived' then p.archived_at else p.created_at end desc nulls last
+        )
+        from (select * from page limit v_limit) p
+      ),
+      '[]'::jsonb
+    ),
+    (select count(*) > v_limit from page)
+  into v_rows, v_has_more;
+
+  return jsonb_build_object(
+    'notifications', v_rows,
+    'filter', v_filter,
+    'limit', v_limit,
+    'offset', v_offset,
+    'has_more', v_has_more,
+    'counts', jsonb_build_object(
+      'unread', (
+        select count(*)::integer
+        from public.presence_notifications n
+        where n.tenant_id = v_tenant_id
+          and n.archived_at is null
+          and not public._presence_notification_is_test(n.metadata)
+          and public._academy_studio_notification_visible(n.event_type, n.metadata)
+          and n.status in ('pending', 'delivered')
+          and n.read_at is null
+      ),
+      'all', (
+        select count(*)::integer
+        from (
+          select distinct coalesce(public._presence_notification_dedupe_key(n.event_type, n.metadata), n.id::text)
+          from public.presence_notifications n
+          where n.tenant_id = v_tenant_id
+            and n.archived_at is null
+            and not public._presence_notification_is_test(n.metadata)
+            and public._academy_studio_notification_visible(n.event_type, n.metadata)
+        ) active_rows
+      ),
+      'archived', (
+        select count(*)::integer
+        from public.presence_notifications n
+        where n.tenant_id = v_tenant_id
+          and n.archived_at is not null
+          and not public._presence_notification_is_test(n.metadata)
+          and public._academy_studio_notification_visible(n.event_type, n.metadata)
+      )
+    )
+  );
+end;
+$$;
+
+grant execute on function public.list_presence_notification_inbox(text, integer, integer) to authenticated;
 
 do $verify$
 begin
@@ -1579,14 +2569,42 @@ begin
      or to_regprocedure('public.record_academy_studio_lesson_progress(uuid,uuid)') is null
      or to_regprocedure('public.list_academy_studio_participants(text)') is null
      or to_regprocedure('public.list_academy_studio_certificates(text)') is null
-     or to_regprocedure('public._academy_studio_learner_may_access(uuid)') is null then
+     or to_regprocedure('public._academy_studio_learner_may_access(uuid)') is null
+     or to_regprocedure('public._academy_studio_user_may_access(uuid,uuid)') is null
+     or to_regprocedure('public._academy_studio_user_matches_any_org(text,uuid)') is null
+     or to_regprocedure('public._academy_studio_notification_visible(text,jsonb)') is null
+     or to_regprocedure('public._academy_studio_caller_is_company_admin(uuid)') is null then
     raise exception 'academy_v7_publication_objects_missing' using errcode = 'P0001';
+  end if;
+  if position('applied' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) > 0
+     or position('certification_required' in pg_get_functiondef('public._academy_studio_status_training(text)'::regprocedure)) > 0 then
+    raise exception 'academy_v7_seller_training_allows_pending' using errcode = 'P0001';
+  end if;
+  if position('u.company_id' in pg_get_functiondef('public._academy_studio_user_is_org_member(uuid,uuid)'::regprocedure)) > 0
+     or position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_role(uuid,uuid)'::regprocedure)) > 0
+     or position('u.company_id' in pg_get_functiondef('public._academy_studio_user_org_id(uuid)'::regprocedure)) > 0
+     or position('u.company_id' in pg_get_functiondef('public._ast284_caller_company_organization_id()'::regprocedure)) > 0 then
+    raise exception 'academy_v7_membership_fallback_present' using errcode = 'P0001';
+  end if;
+  if position('_academy_studio_caller_is_company_admin' in pg_get_functiondef('public._academy_studio_require_course_write(uuid)'::regprocedure)) = 0
+     or position('_academy_studio_caller_is_company_admin' in pg_get_functiondef('public.unpublish_academy_studio_course(uuid)'::regprocedure)) = 0 then
+    raise exception 'academy_v7_company_write_not_issuer_scoped' using errcode = 'P0001';
+  end if;
+  if position('recipient_scope' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
+     or position('_academy_studio_notification_visible' in pg_get_functiondef('public.list_presence_notifications(integer,boolean)'::regprocedure)) = 0
+     or position('_academy_studio_notification_visible' in pg_get_functiondef('public.list_presence_notification_inbox(text,integer,integer)'::regprocedure)) = 0 then
+    raise exception 'academy_v7_notification_scope_incomplete' using errcode = 'P0001';
   end if;
   if position('_ast284_require_studio_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
      or position('_academy_studio_require_course_write' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
      or position('v_issuer' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
+     or position('_academy_studio_user_may_access' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) = 0
      or position('coalesce(p_issuer_kind' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0 then
     raise exception 'academy_v7_notify_authorization_incomplete' using errcode = 'P0001';
+  end if;
+  if position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) = 0
+     or position('company_sellers' in pg_get_functiondef('public._academy_studio_audience_matches_user(text,uuid,uuid)'::regprocedure)) = 0 then
+    raise exception 'academy_v7_audience_program_incomplete' using errcode = 'P0001';
   end if;
   if position('_academy_studio_learner_may_access' in pg_get_functiondef('public.enroll_academy_studio_course(uuid)'::regprocedure)) = 0
      or position('_academy_studio_learner_may_access' in pg_get_functiondef('public.complete_academy_studio_course(uuid)'::regprocedure)) = 0
@@ -1597,6 +2615,16 @@ begin
   if position('for update' in lower(pg_get_functiondef('public.reorder_academy_studio_modules(uuid,uuid[])'::regprocedure))) = 0
      or position('module_reorder_incomplete' in pg_get_functiondef('public.reorder_academy_studio_modules(uuid,uuid[])'::regprocedure)) = 0 then
     raise exception 'academy_v7_reorder_not_atomic' using errcode = 'P0001';
+  end if;
+
+  if to_regprocedure('public._academy_studio_require_company_course_admin(uuid)') is null
+     or position('_academy_studio_learner_may_access' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
+     or position('assessment_required' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
+     or position('p_payload->>''score''' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) > 0
+     or position('_academy_studio_caller_is_company_admin' in pg_get_functiondef('public.record_academy_studio_action(text,jsonb)'::regprocedure)) = 0
+     or position('_academy_studio_user_may_access' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) = 0
+     or position('_academy_studio_user_aipify_seller' in pg_get_functiondef('public.get_academy_studio_center(text)'::regprocedure)) = 0 then
+    raise exception 'academy_v7_studio_action_or_center_incomplete' using errcode = 'P0001';
   end if;
 end
 $verify$;

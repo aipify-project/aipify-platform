@@ -1,6 +1,6 @@
-AIPIFY — AGENT 7 — ACADEMY STUDIO PUBLICATION OBJECTS V7 CORRECTION RESULT
+AIPIFY — AGENT 7 — ACADEMY STUDIO PUBLICATION OBJECTS V7 AUTHORIZATION CORRECTION RESULT
 20 December 2026
-Assignment: P0 Academy Studio Publication Objects V6 correction
+Assignment: CONTINUE EXISTING ASSIGNMENT — seller lifecycle V6 + V7 authorization
 Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
 
 ACADEMY_PLATFORM_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
@@ -26,94 +26,136 @@ CODE_LIVE=PENDING_MERGE
 OVERALL_COMPLETE=false
 
 ================================================================================
-1. P0 DECISION
+1. WHY THE PREVIOUS V7 PACKS WERE NOT ACCEPTED
 ================================================================================
-The current V6 publication-objects pack is rejected.
-Do not apply V6 to Production.
-Production qbcqoixhrvhnuwphefvw was not written this round.
-Production still lacks V6/V7 notify, unpublish, learner catalog, enroll,
-progress, and certificate listing objects.
-Production canonical questions remain 65. Courses remain 4.
+The unapplied V7 pack at hashes 47045bc4 / c80df45b / 8c4eb6f1 / aaad652a
+and the later first-correction hashes 46fd8767 / fa7bff95 / c87c8f69 /
+baf567a9 still left remaining authorization holes:
 
-Staging auedugihkduoaikfusqe already received the earlier V6 pack after the
-prior Staging token, before this P0 correction. That Staging apply is not
-accepted as functional closure. Object-existence VERIFY was insufficient.
-Staging still has the rejected V6 authorization bodies until V7 is applied.
-Staging questions remain 80. Courses remain 6. Modules remain 4.
+  pending seller training in live CSP helper and Studio center/action
+  users.company_id membership fallback on caller organization
+  company Studio writes scoped to a single first organization
+  start_course / complete_assessment without learner-access recheck
+  complete_assessment certifying from a client-supplied score
+  partner Studio center listing published seller courses for any
+    authenticated user
+  tenant-wide academy publication notifications, including inbox
+  Staging plan that did not prove JWT subject switching, pending-seller
+    denial, inactive membership, notify deduplication, Studio action
+    denial, or cross-tenant Studio update
 
-PR recording the earlier Staging object VERIFY was closed without merge.
-
-================================================================================
-2. WHY V6 FAILED
-================================================================================
-notify_academy_course_published required only auth.uid(). Ordinary learners
-could publish notifications. Issuer, title, href, and recipient scope used
-client arguments.
-
-Learner catalog and enrollment checked only coarse audience buckets and
-company membership. Role and program eligibility were not enforced.
-
-Progress and completion did not recheck current access. A suspended or
-unauthorized learner who was already enrolled could continue.
-
-Company category writes used studio-write only. A company administrator
-could target the platform category surface.
-
-Language enablement was a hardcoded locale array, not the Global Language
-Center contract.
-
-Module reorder updated rows one by one and returned after a missing module,
-so a partial reorder could persist.
+Do not apply those superseded packs.
+Do not apply rejected V6.
 
 ================================================================================
-3. V7 CORRECTION
+2. CORRECTION
 ================================================================================
-FORWARD replaces the rejected bodies:
-  publisher-only notify, issuer/scope derived from the stored course
-  audience/role/program helper used by catalog, enroll, progress, complete
-  suspended seller and inactive membership fail closed
-  platform category writes require platform admin
-  GLC language handling; format-only SQL check; durable GLC rows used when
-    published customer-active locales exist
-  atomic complete module reorder with row lock
+V7 FORWARD now:
+  requires approved/active/certified/in_academy for seller training
+  requires active organization_users membership
+  removes the caller-organization company-field fallback
+  matches platform company-seller audiences against any authorized
+    seller membership, not the first organization
+  authorizes company Studio writes against the stored issuer organization
+  rechecks learner access on Studio start and completion
+  refuses any Studio complete_assessment certification from a client-supplied score
+  scopes partner and app Studio center listings to current eligibility
+  writes notification recipient_scope=eligible_learners
+  skips a second notify row for the same published course
+  filters list_presence_notifications and list_presence_notification_inbox
+    so academy publication rows are visible only to callers who can
+    currently access the course
 
-Ordinary code now loads Studio languages from the Global Language Center
-consumer and rejects create/update languages outside that set.
+Ordinary code now:
+  keeps pending applicants on application status
+  opens seller Academy training only after approval
+  treats in_academy as an approved Academy phase
+  preserves membership-only company Academy access
+  keeps previously earned certificate reads available
+  hides Academy CTA until approval
+  resolves company Studio organization from active admin membership only
+  filters academy publication notifications in APP inbox, desktop,
+    Kompis, and companion consumers
+  maps /partners/academy to the APP seller Academy route
+  keeps pending applicants off operational materials, favorites,
+    downloads, marketing send, sales presentation, and personal sales links
 
-Independent Marketing listing, preview, download, copy, and fail-closed
-unavailable states remain LIVE from the prior ordinary merge. Production
+A separate CSP Academy approval-gate candidate replaces
+_csp_academy_status_training. Combined Academy SQL is not reapplied.
+
+Company A4/QR certificate ordinary paths remain present. Production
 marketing writers, storage, and public embed remain separately gated.
+Marketing V8 records the remaining flag/embed YES items and does not
+reapply existing marketing readers.
 
 ================================================================================
-4. PROTECTED GATES
+3. PROTECTED GATES
 ================================================================================
 V7 pack is candidate only. Not applied.
+CSP Academy approval-gate pack is candidate only. Not applied.
 
-FORWARD SHA256 f394fd50d1f0e90ca3ca7bcf422f91c154cfee2fde5465566d125051521c73e3
-VERIFY SHA256 81ad28303510287a16757bb5bd0520f037f5fa3027d44fc94f64188cb100d5af
-ROLLBACK SHA256 da4a2520ec37f94c3421627cface90ff3165637acefdda76136f66214bb3e6b8
-STAGING AUTHZ PLAN SHA256 dae58f575dd767b79f58735e77ecf5a891f15c713b638d6a11cf9adfdcab2d01
-YES PACK SHA256 047be3af7bffd34c5a2b8ff82b96ad632f664e691a539954b3ae89f2894ae341
-SQL artifacts commit cb5648b7228c8fc053101f9ef595e7289d1a7081
-YES pack commit 77dc176451824fea8877c5c3fe0acdef106b62d5
+V7 FORWARD SHA256 5193eaa25c2517ffa75b0d3d9a894302725b1ccc8f72d4bb4519ca5ae64b5261
+V7 VERIFY SHA256 80b69eb39a754d84552728e3f8020d1311778a172a45cfdc195a5d29422ab00e
+V7 ROLLBACK SHA256 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
+V7 STAGING AUTHZ PLAN SHA256 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
 
-Staging token:
+CSP GATE FORWARD SHA256 5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f18b01b1c2
+CSP GATE VERIFY SHA256 5126b07826d4c1bfc5c5174c20c412578d2a8eb33a5d36fb76cc1b6a45322b79
+CSP GATE ROLLBACK SHA256 14a2c131699ed624f85ac8068a990e78dec58587fe2b7ea5633509057377cc08
+CSP GATE STAGING AUTHZ PLAN SHA256 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
+V7 YES PACK SHA256 91582a96c5b387d88900876be43da20f846334a6bda78f5031a904863294c6be
+CSP GATE YES PACK SHA256 37c9047600a03b28c12a14d6087840b59bb375b5668edd18698576494f9df641
+MARKETING V8 PACK SHA256 d0d8b616c90f2c65665b856fee5005ab426d5f60e41b42a0fec8b5e76201daaa
+MARKETING PUBLIC EMBED V7 PACK SHA256 e9e95c8bf9c534375f8d613c8c99debc549b45b78053b421ac1dfcc88df45e13
+SQL artifacts commit c3e0e8a7399fd073914f1527776d9b8cf4ded758
+
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+
+Staging tokens:
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
-Production token, only after Staging VERIFY and authz tests:
+  YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
+Production tokens, only after Staging VERIFY and authz tests:
   YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+  YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1
+
+Marketing remaining YES:
+  YES PRODUCTION WRITERS/STORAGE FLAGS
+  YES MARKETING MATERIALS PUBLIC EMBED V7
 
 Do not apply V6.
+Do not apply superseded V7 hashes 47045bc4 / c80df45b / 8c4eb6f1 / aaad652a.
+Do not apply superseded first-correction hashes 46fd8767 / fa7bff95 / c87c8f69 / baf567a9.
+Do not apply superseded correction hashes 47f95706 / d595f69d / 7c443493 / 50636add.
 Do not reapply combined/V3/V2 Academy SQL or marketing ledgers.
 Do not create Production test accounts.
 Do not restore cancelled applicants.
+Do not auto-approve the current pending seller application.
+
+================================================================================
+4. COORDINATION
+================================================================================
+Agent 1 owns commercial approval, product/commission/entitlement, shell,
+and the combined seller lifecycle RESULT.
+Agent 2 owns leftover identity cleanup and application status writers.
+Agent 3 owns FAQ/Articles and shared publication transport.
+Agent 7 does not write the combined RESULT and does not rewrite
+registration SQL.
 
 ================================================================================
 5. NEXT ACTION
 ================================================================================
-Ordinary V7 language and notification-consumer corrections must merge and
-deploy LIVE when CI is green.
+Ordinary Academy approval-gate corrections must merge and deploy LIVE
+when CI is green.
 
 Owner next action for protected SQL:
   Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+  Quote YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
 
 OVERALL_COMPLETE=false

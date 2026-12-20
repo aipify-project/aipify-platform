@@ -12,7 +12,7 @@ import {
 import { createReplyToken, hashReplyToken, replyTokenLocalPart } from "@/lib/certified-sales-partner/email-crm/token";
 import { readProfileSignature, buildSalesReferralUrl, resolveSellerCompany } from "@/lib/certified-sales-partner/email-crm/signature";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
-import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
+import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 
 export const runtime = "nodejs";
 
@@ -33,7 +33,7 @@ function metaString(meta: Record<string, unknown>, ...keys: string[]): string {
  */
 export async function POST(request: Request) {
   try {
-    const gate = await requirePartnersPortalApiAccess();
+    const gate = await requireApprovedCspOperationalApiAccess();
     if (!gate.ok) return gate.response;
 
     const body = (await request.json().catch(() => null)) as {

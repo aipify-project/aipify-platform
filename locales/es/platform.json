@@ -2576,7 +2576,13 @@
       "registryStatusCancelled": "Cancelado",
       "registryStatusArchived": "Archivado",
       "registryStatusSuspended": "Suspendido",
-      "registryStatusActive": "Activo"
+      "registryStatusActive": "Activo",
+      "labelSalesBackground": "Experiencia comercial",
+      "labelGender": "Género",
+      "genderFemale": "Mujer",
+      "genderMale": "Hombre",
+      "genderOther": "Otro",
+      "genderPreferNot": "Prefiero no decirlo"
     }
   },
   "overview": {
@@ -4069,6 +4075,8 @@
       "calendarEmpty": "No hay reuniones próximas en tu calendario autorizado.",
       "calendarUnavailable": "No se pudo cargar el calendario. Inténtalo de nuevo o abre Reuniones.",
       "calendarForbidden": "No tienes acceso a las reuniones en este espacio de trabajo.",
+      "calendarNoCompanyWorkspace": "Esta cuenta no tiene un espacio de trabajo de empresa, así que el calendario de reuniones no está disponible. No inventaré reuniones ni calendarios externos.",
+      "calendarAuthorizedIntro": "Estas son las reuniones de tu calendario autorizado:",
       "calendarOpenMeetings": "Abrir reuniones",
       "galleryTitle": "Imágenes",
       "galleryEmpty": "No hay imágenes autorizadas para esta respuesta.",
@@ -4419,8 +4427,9 @@
       "translateWithKompis": "Traducir con Buddy",
       "jobsTab": "Trabajos de traducción",
       "dialogTitle": "Traducir conocimiento con Buddy",
-      "dialogSubtitle": "Planifique versiones de idioma faltantes desde fuentes noruegas. Solo borradores — nunca publicación automática.",
+      "dialogSubtitle": "Planifique versiones de idioma faltantes desde los registros de origen seleccionados. Solo borradores — nunca publicación automática.",
       "sourceLanguage": "Idioma de origen",
+      "sourceFromSelectedRecords": "Idioma de los registros seleccionados",
       "targetLanguages": "Idiomas de destino",
       "selectAll": "Seleccionar todos",
       "clearAll": "Borrar todos",

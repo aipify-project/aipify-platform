@@ -146,7 +146,8 @@ export async function publicSellerApprovedPortalAccess(authUserId: string): Prom
 }
 
 /**
- * Pending public applicants may open the seller panel, Academy, and payout setup.
+ * Pending public applicants may open application status, profile, and payout setup.
+ * Operational seller Academy for this new journey opens after approval.
  * Cancelled or removed registry rows stay closed. Sales rights stay separate.
  */
 export async function publicSellerApplicantPanelAccess(authUserId: string): Promise<boolean> {
@@ -356,10 +357,23 @@ export async function ensureCanonicalCspPartnerForPublicSeller(input: {
     return { partnerId: null, status: null };
   }
 
+  // Production register writer requires submitted company identity from the
+  // canonical application. Name and country alone leave the partner row missing,
+  // so payout bank save cannot start while the application is under review.
+  const legalBusinessName = profile.companyName ?? "";
+  const businessRegistrationNumber = profile.registrationNumber ?? "";
+  if (legalBusinessName.length < 2 || businessRegistrationNumber.length < 2) {
+    return { partnerId: null, status: null };
+  }
+
   const registered = await callCspRpc(input.supabase, "csp_register_partner_application", {
     p_payload: {
       fullName,
       country,
+      legalBusinessName,
+      businessRegistrationNumber,
+      address: profile.address,
+      phone: profile.phone,
       termsAccepted: true,
       certificationUnderstood: true,
       infoAccurateConfirmed: true,

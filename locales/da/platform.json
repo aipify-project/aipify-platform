@@ -6011,8 +6011,9 @@
       "translateWithKompis": "Oversæt med Kompis",
       "jobsTab": "Oversættelsesjob",
       "dialogTitle": "Oversæt viden med Kompis",
-      "dialogSubtitle": "Planlæg manglende sprogversioner fra norske kilder. Kun kladder — aldrig auto-publicering.",
+      "dialogSubtitle": "Planlæg manglende sprogversioner fra de valgte kilder. Kun kladder — aldrig auto-publicering.",
       "sourceLanguage": "Kildesprog",
+      "sourceFromSelectedRecords": "Sproget i de valgte poster",
       "targetLanguages": "Målsprog",
       "selectAll": "Vælg alle",
       "clearAll": "Ryd alle",
@@ -9497,7 +9498,13 @@
       "registryStatusCancelled": "Annulleret",
       "registryStatusArchived": "Arkiveret",
       "registryStatusSuspended": "Suspenderet",
-      "registryStatusActive": "Aktiv"
+      "registryStatusActive": "Aktiv",
+      "labelSalesBackground": "Salgsbaggrund",
+      "labelGender": "Køn",
+      "genderFemale": "Kvinde",
+      "genderMale": "Mand",
+      "genderOther": "Andet",
+      "genderPreferNot": "Ønsker ikke at oplyse"
     }
   },
   "driftHub": {
@@ -10651,6 +10658,8 @@
       "calendarEmpty": "Ingen kommende møder er tilgængelige i din autoriserede kalender.",
       "calendarUnavailable": "Kalenderen kunne ikke indlæses. Prøv igen eller åbn Møder.",
       "calendarForbidden": "Du har ikke adgang til møder i dette arbejdsområde.",
+      "calendarNoCompanyWorkspace": "Denne konto har ikke et virksomhedsarbejdsområde, så mødekalenderen er utilgængelig. Jeg finder ikke på møder eller eksterne kalendere.",
+      "calendarAuthorizedIntro": "Dette er møderne i din autoriserede kalender:",
       "calendarOpenMeetings": "Åbn møder",
       "galleryTitle": "Billeder",
       "galleryEmpty": "Ingen autoriserede billeder er tilgængelige for dette svar.",

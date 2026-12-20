@@ -30,6 +30,17 @@ export type GrowthPartnerFormLabels = {
   marketOptional: string;
   experience: string;
   experienceOptional: string;
+  salesBackground: string;
+  salesBackgroundHelp: string;
+  salesBackgroundOptional: string;
+  gender: string;
+  genderOptional: string;
+  genderNone: string;
+  genderFemale: string;
+  genderMale: string;
+  genderOther: string;
+  genderPreferNot: string;
+  genderUseNote: string;
   phoneCountryCode: string;
   phoneNumber: string;
   email: string;

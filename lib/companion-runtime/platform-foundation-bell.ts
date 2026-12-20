@@ -49,7 +49,10 @@ async function hasExistingDedupeNotification(
     p_limit: 40,
     p_unread_only: false,
   });
-  const payload = asRecord(data);
+  const { filterAcademyPublicationNotifications } = await import(
+    "@/lib/certified-sales-partner/academy/filter-publication-notifications"
+  );
+  const payload = asRecord(await filterAcademyPublicationNotifications(supabase, data));
   const notifications = Array.isArray(payload?.notifications) ? payload.notifications : [];
   return notifications.some((entry) => {
     const row = asRecord(entry);

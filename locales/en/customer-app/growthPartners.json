@@ -1316,7 +1316,21 @@
       "pageStudioSectionFooter": "Footer",
       "publicUnavailableTitle": "This seller program is not open yet",
       "publicUnavailableBody": "This recruitment page is not published. Check back later, or contact the company that invited you.",
-      "publicUnavailableHome": "Back to Aipify"
+      "publicUnavailableHome": "Back to Aipify",
+      "publicApplyPhone": "Phone",
+      "publicApplyCountry": "Country",
+      "publicApplyAddress": "Address",
+      "publicApplyWebsite": "Website (optional)",
+      "publicApplySalesBackground": "Tell us a little about yourself and your sales background",
+      "publicApplySalesBackgroundHelp": "Share any experience, what you have worked with, and why you want to become a seller. Beginners are welcome.",
+      "publicApplyOptional": "optional",
+      "publicApplyGender": "Gender",
+      "publicApplyGenderNone": "No selection",
+      "publicApplyGenderFemale": "Female",
+      "publicApplyGenderMale": "Male",
+      "publicApplyGenderOther": "Other",
+      "publicApplyGenderPreferNot": "Prefer not to say",
+      "publicApplyGenderUseNote": "Used only for personal and respectful communication. It is not used for approval or selling rights."
     },
     "overview": {
       "setupRecruitment": "Recruitment page",

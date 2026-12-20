@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { filterAcademyPublicationNotifications } from "@/lib/certified-sales-partner/academy/filter-publication-notifications";
 import { createKompisOperatorIdempotencyKey } from "./ids";
 import type { KompisOperatorPlan, KompisOperatorPlanStep } from "./planner";
 import { getKompisOperatorTool } from "./tools-registry";
@@ -173,7 +174,9 @@ async function executeTool(
       if (error) {
         return { ok: false, verified: false, summary: "Notifications could not be loaded.", errorCode: "notifications_read_failed" };
       }
-      const items = asArray(data).slice(0, 20).map((item) => {
+      const filtered = await filterAcademyPublicationNotifications(supabase, data);
+      const payload = asRecord(filtered);
+      const items = asArray(payload.notifications ?? filtered).slice(0, 20).map((item) => {
         const row = asRecord(item);
         return {
           id: row.id ?? null,

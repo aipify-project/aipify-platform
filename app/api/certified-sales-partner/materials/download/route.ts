@@ -3,7 +3,7 @@ import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
 import { isMarketingMaterialsStorageActivated } from "@/lib/marketing-materials/activation-gates";
 import { MARKETING_MATERIALS_SIGNED_URL_TTL_SECONDS } from "@/lib/marketing-materials/constants";
 import { MARKETING_MATERIALS_STORAGE } from "@/lib/marketing-materials/storage-contract";
-import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
+import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -13,7 +13,7 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
  */
 export async function POST(request: Request) {
   try {
-    const gate = await requirePartnersPortalApiAccess();
+    const gate = await requireApprovedCspOperationalApiAccess();
     if (!gate.ok) return gate.response;
 
     if (!isMarketingMaterialsStorageActivated()) {
