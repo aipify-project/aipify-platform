@@ -1942,14 +1942,14 @@
         "category": "Kategori",
         "status": "Tilstand",
         "priority": "Prioritet",
-        "search": "Søk",
+        "search": "Søg",
         "searchPlaceholder": "Søg i emne eller reference…",
         "all": "Alle"
       },
       "card": {
-        "createdBy": "Opprettet av",
-        "created": "Opprettet",
-        "updated": "Oppdatert",
+        "createdBy": "Oprettet af",
+        "created": "Oprettet",
+        "updated": "Opdateret",
         "status": "Tilstand",
         "priority": "Prioritet",
         "category": "Kategori",
@@ -1967,9 +1967,9 @@
         "replyError": "Svaret kunne ikke gemmes. Teksten er her stadig — prøv igen.",
         "replyHint": "Dit svar gemmes i denne Aipify-sag.",
         "closeCase": "Luk sag",
-        "reopenCase": "Gjenåpne sak",
-        "attachments": "Vedlegg",
-        "noAttachments": "Ingen vedlegg",
+        "reopenCase": "Genåbn sag",
+        "attachments": "Vedhæftninger",
+        "noAttachments": "Ingen vedhæftninger",
         "metaCreated": "Oprettet",
         "metaUpdated": "Opdateret",
         "metaProduct": "Produkt",
@@ -1980,23 +1980,23 @@
       "categories": {
         "technical": "Teknisk",
         "billing": "Fakturering",
-        "integrations": "Integrasjoner",
+        "integrations": "Integrationer",
         "businessPacks": "Produkter",
         "account": "Konto",
-        "security": "Sikkerhet",
+        "security": "Sikkerhed",
         "general": "Generelt"
       },
       "priorities": {
         "low": "Lav",
         "medium": "Almindelig",
-        "high": "Høy",
+        "high": "Høj",
         "urgent": "Haster"
       },
       "priorityHints": {
-        "low": "Passende når saken ikke stopper daglig arbeid.",
-        "medium": "Vanlig prioritet for de fleste henvendelser.",
-        "high": "Merkbar påvirkning for organisasjonen — uten lovet svartid.",
-        "urgent": "Alvorlig påvirkning — Aipify prioriterer, uten fast svartid."
+        "low": "Passende, når sagen ikke stopper det daglige arbejde.",
+        "medium": "Almindelig prioritet for de fleste henvendelser.",
+        "high": "Mærkbar påvirkning for organisationen — uden lovet svartid.",
+        "urgent": "Alvorlig påvirkning — Aipify prioriterer uden fast svartid."
       },
       "statuses": {
         "open": "Åben",
@@ -2012,13 +2012,13 @@
         "title": "Ny henvendelse",
         "subtitle": "Beskriv, hvad du har brug for hjælp til. Aipify åbner en sag i dit arbejdsområde.",
         "titleLabel": "Emne",
-        "titlePlaceholder": "Kort oppsummering",
+        "titlePlaceholder": "Kort opsummering",
         "descriptionLabel": "Beskrivelse",
-        "descriptionPlaceholder": "Hva skjedde, hva forventet du, og andre nyttige detaljer…",
+        "descriptionPlaceholder": "Hvad skete der, hvad forventede du, og andre nyttige detaljer…",
         "category": "Kategori",
         "priority": "Prioritet",
         "product": "Produkt / modul",
-        "productNone": "Ikke spesifisert",
+        "productNone": "Ikke specificeret",
         "productUnavailable": "Ingen licenserede produkter er listet endnu — du kan stadig sende henvendelsen.",
         "productReadUnavailable": "Licenserede produkter kunne ikke hentes lige nu — du kan stadig sende henvendelsen.",
         "senderTitle": "Afsender",
@@ -2550,13 +2550,13 @@
         "noneRecommended": "Ingen flere funktioner anbefales lige nu."
       },
       "faq": {
-        "title": "Getting Started FAQ",
-        "whatIs": "What is Getting Started?",
-        "whatIsAnswer": "Getting Started helps organizations configure Aipify correctly and accelerate adoption through guided onboarding.",
-        "requiredSteps": "Do I need to complete every onboarding step?",
-        "requiredStepsAnswer": "Some onboarding steps are optional, while others help improve security, collaboration and long-term success.",
-        "revisit": "Can onboarding be revisited later?",
-        "revisitAnswer": "Yes. Organizations can return to Getting Started at any time to complete remaining setup tasks."
+        "title": "Ofte stillede spørgsmål om Kom i gang",
+        "whatIs": "Hvad er Kom i gang?",
+        "whatIsAnswer": "Kom i gang hjælper organisationer med at konfigurere Aipify korrekt og øge brugen gennem vejledt introduktion.",
+        "requiredSteps": "Skal jeg gennemføre hvert introduktionstrin?",
+        "requiredStepsAnswer": "Nogle introduktionstrin er valgfrie, mens andre styrker sikkerhed, samarbejde og langsigtet succes.",
+        "revisit": "Kan introduktionen genoptages senere?",
+        "revisitAnswer": "Ja. Organisationer kan vende tilbage til Kom i gang når som helst for at fuldføre resterende opgaver."
       },
       "actions": {
         "markComplete": "Markér som fuldført",

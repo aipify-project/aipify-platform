@@ -129,4 +129,69 @@ assert.equal(
   "Kontakt kundeservice",
 );
 
+const daSupport = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/da/customer-app/portalStructure.json"), "utf8"),
+) as {
+  portalStructure: {
+    supportRequests: {
+      filters: { search: string };
+      card: { createdBy: string; created: string; updated: string };
+      detail: { reopenCase: string; attachments: string; noAttachments: string };
+      priorities: { high: string };
+      priorityHints: { medium: string };
+      form: { titlePlaceholder: string; productNone: string };
+    };
+  };
+};
+assert.equal(daSupport.portalStructure.supportRequests.filters.search, "Søg");
+assert.equal(daSupport.portalStructure.supportRequests.card.createdBy, "Oprettet af");
+assert.equal(daSupport.portalStructure.supportRequests.detail.reopenCase, "Genåbn sag");
+assert.equal(daSupport.portalStructure.supportRequests.detail.noAttachments, "Ingen vedhæftninger");
+assert.equal(daSupport.portalStructure.supportRequests.priorities.high, "Høj");
+assert.equal(
+  daSupport.portalStructure.supportRequests.priorityHints.medium,
+  "Almindelig prioritet for de fleste henvendelser.",
+);
+assert.doesNotMatch(daSupport.portalStructure.supportRequests.card.createdBy, /Opprettet/);
+assert.doesNotMatch(daSupport.portalStructure.supportRequests.form.titlePlaceholder, /oppsummering/);
+
+const svSupport = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/sv/customer-app/portalStructure.json"), "utf8"),
+) as {
+  portalStructure: {
+    supportRequests: {
+      detail: { description: string; reopenCase: string; noAttachments: string };
+    };
+  };
+};
+assert.equal(svSupport.portalStructure.supportRequests.detail.description, "Beskrivning");
+assert.equal(svSupport.portalStructure.supportRequests.detail.reopenCase, "Återöppna ärende");
+assert.equal(svSupport.portalStructure.supportRequests.detail.noAttachments, "Inga bilagor");
+
+const gettingStartedFaqByLocale = {
+  no: "Vanlige spørsmål om Kom i gang",
+  sv: "Vanliga frågor om Kom igång",
+  da: "Ofte stillede spørgsmål om Kom i gang",
+  es: "Preguntas frecuentes de Primeros pasos",
+  pl: "Najczęstsze pytania o Pierwsze kroki",
+  uk: "Поширені запитання про початок роботи",
+} as const;
+
+for (const [locale, expected] of Object.entries(gettingStartedFaqByLocale)) {
+  const portal = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
+  ) as {
+    portalStructure: {
+      gettingStarted: {
+        faq: { title: string; whatIs: string; whatIsAnswer: string; revisitAnswer: string };
+      };
+    };
+  };
+  assert.equal(portal.portalStructure.gettingStarted.faq.title, expected, locale);
+  assert.doesNotMatch(portal.portalStructure.gettingStarted.faq.title, /Getting Started/);
+  assert.doesNotMatch(portal.portalStructure.gettingStarted.faq.whatIs, /What is Getting Started/);
+  assert.doesNotMatch(portal.portalStructure.gettingStarted.faq.whatIsAnswer, /helps organizations/);
+  assert.doesNotMatch(portal.portalStructure.gettingStarted.faq.revisitAnswer, /^Yes\./);
+}
+
 console.log("pending-seller-route-access.test.ts: ok");

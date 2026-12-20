@@ -1116,13 +1116,13 @@
         "noneRecommended": "Obecnie nie rekomendujemy dodatkowych funkcji."
       },
       "faq": {
-        "title": "Getting Started FAQ",
-        "whatIs": "What is Getting Started?",
-        "whatIsAnswer": "Getting Started helps organizations configure Aipify correctly and accelerate adoption through guided onboarding.",
-        "requiredSteps": "Do I need to complete every onboarding step?",
-        "requiredStepsAnswer": "Some onboarding steps are optional, while others help improve security, collaboration and long-term success.",
-        "revisit": "Can onboarding be revisited later?",
-        "revisitAnswer": "Yes. Organizations can return to Getting Started at any time to complete remaining setup tasks."
+        "title": "Najczęstsze pytania o Pierwsze kroki",
+        "whatIs": "Czym są Pierwsze kroki?",
+        "whatIsAnswer": "Pierwsze kroki pomagają organizacjom poprawnie skonfigurować Aipify i przyspieszyć wdrożenie dzięki prowadzonemu wprowadzeniu.",
+        "requiredSteps": "Czy muszę ukończyć każdy krok wdrożenia?",
+        "requiredStepsAnswer": "Niektóre kroki wdrożenia są opcjonalne, a inne pomagają zwiększyć bezpieczeństwo, współpracę i długoterminowy sukces.",
+        "revisit": "Czy wdrożenie można wznowić później?",
+        "revisitAnswer": "Tak. Organizacje mogą wrócić do Pierwszych kroków w dowolnym momencie, aby dokończyć pozostałe zadania konfiguracyjne."
       },
       "actions": {
         "markComplete": "Oznacz jako ukończone",
