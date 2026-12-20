@@ -1420,9 +1420,9 @@
       "personalLinkLabel": "Personal sales link"
     },
     "settlementLinks": {
-      "payoutTitle": "Payout details",
-      "payoutBody": "Edit bank details once under My profile → Payout. This page keeps sales and commission history.",
-      "editPayoutCta": "Edit payout details",
+      "payoutTitle": "Bank details for commission payout",
+      "payoutBody": "Register the account you want to receive earned commission on. This page keeps sales and commission history.",
+      "editPayoutCta": "Edit commission bank details",
       "howCommissionCta": "How commission works"
     },
     "salesExperience": {

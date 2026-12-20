@@ -122,18 +122,65 @@ export function SellerApplicationStatusPanel({
 
   if (registryCancelled) {
     return (
-      <section className={AppLayoutClasses.card} role="status">
-        <h1 className="text-2xl font-semibold text-[color:var(--aipify-text-primary)]">
-          {labels.cancelledTitle}
-        </h1>
-        <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.cancelledBody}</p>
-        <Link
-          href={SELLER_PAYOUT_ROUTE}
-          className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)]"
-        >
-          {labels.payoutCta}
-        </Link>
-      </section>
+      <div className="space-y-5">
+        <section className={AppLayoutClasses.card} role="status">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-companion-purple)]">
+            {labels.statusLabel}
+          </p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
+            {greeting}
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.cancelledTitle}
+          </p>
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.cancelledBody}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <AipifyStatusBadge kind="restricted" label={statusLabel} />
+            {applicationReference ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.referenceLabel.replace("{reference}", applicationReference)}
+              </p>
+            ) : null}
+          </div>
+          <div className="mt-4">
+            <SellerWelcomeKompisButton label={labels.askKompis} />
+          </div>
+        </section>
+
+        <section className={AppLayoutClasses.card}>
+          <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.companyLabel}</h2>
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.submittedNote}</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <DetailRow label={labels.submittedName} value={fullName ?? null} unavailable={labels.companyUnavailable} />
+            <DetailRow label={labels.submittedCompany} value={companyName} unavailable={labels.companyUnavailable} />
+            <DetailRow
+              label={labels.submittedRegistration}
+              value={registrationNumber ?? null}
+              unavailable={labels.companyUnavailable}
+            />
+            <DetailRow label={labels.submittedAddress} value={address ?? null} unavailable={labels.companyUnavailable} />
+            <DetailRow label={labels.submittedPhone} value={phone ?? null} unavailable={labels.companyUnavailable} />
+            <DetailRow label={labels.submittedCountry} value={country ?? null} unavailable={labels.companyUnavailable} />
+            <DetailRow label={labels.submittedWebsite} value={website ?? null} unavailable={labels.companyUnavailable} />
+          </div>
+        </section>
+
+        <section className={AppLayoutClasses.card}>
+          <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.payoutTitle}</h2>
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.payoutBody}</p>
+          <Link
+            href={SELLER_PAYOUT_ROUTE}
+            className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)]"
+          >
+            {labels.payoutCta}
+          </Link>
+        </section>
+
+        <section className={AppLayoutClasses.card}>
+          <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.salesTitle}</h2>
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.salesClosed}</p>
+        </section>
+      </div>
     );
   }
 

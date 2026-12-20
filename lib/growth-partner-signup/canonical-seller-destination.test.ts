@@ -14,6 +14,9 @@ assert.equal(canonicalizeSellerJourneyPath("/app/growth-partner/payouts"), SELLE
 assert.equal(canonicalizeSellerJourneyPath("/app/growth-partner-operations"), SELLER_PANEL_ROUTE);
 assert.equal(canonicalizeSellerJourneyPath("/partners"), SELLER_PANEL_ROUTE);
 assert.equal(canonicalizeSellerJourneyPath("/partners/account/profile?tab=payout"), SELLER_PAYOUT_ROUTE);
+assert.equal(canonicalizeSellerJourneyPath("/partners/settlement"), "/app/sales-partner/commissions");
+assert.equal(canonicalizeSellerJourneyPath("/partners/academy/training"), SELLER_ACADEMY_ROUTE);
+assert.equal(canonicalizeSellerJourneyPath("/partners/referrals/links"), "/app/sales-partner/links");
 assert.equal(canonicalizeSellerJourneyPath("/register/workspace"), SELLER_PANEL_ROUTE);
 assert.equal(canonicalizeSellerJourneyPath("/app/account/invoices"), SELLER_PAYOUT_ROUTE);
 assert.equal(
