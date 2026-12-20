@@ -85,4 +85,48 @@ for (const [locale, expected] of Object.entries(pendingStatusByLocale)) {
   }
 }
 
+const academyDeniedByLocale = {
+  no: "Du har ikke tilgang til kundeakademiet.",
+  sv: "Du har inte behörighet att öppna kundakademin.",
+  da: "Du har ikke adgang til kundeakademiet.",
+  es: "No tiene permiso para acceder a la academia de clientes.",
+  pl: "Nie masz uprawnień do akademii klienta.",
+  uk: "У вас немає дозволу на доступ до академії клієнта.",
+} as const;
+
+for (const [locale, expected] of Object.entries(academyDeniedByLocale)) {
+  const portal = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
+  ) as {
+    portalStructure: {
+      customerAcademy: {
+        title: string;
+        accessDenied: string;
+        backToSupport: string;
+        sections: { gettingStarted: string };
+      };
+      supportRequests: { back: string; filters: { status: string }; priorities: { medium: string } };
+    };
+  };
+  assert.equal(portal.portalStructure.customerAcademy.accessDenied, expected, locale);
+  assert.doesNotMatch(portal.portalStructure.customerAcademy.accessDenied, /You do not have permission/);
+  assert.doesNotMatch(portal.portalStructure.customerAcademy.sections.gettingStarted, /Getting Started/);
+  assert.doesNotMatch(portal.portalStructure.customerAcademy.backToSupport, /\bSupport\b/);
+  assert.doesNotMatch(portal.portalStructure.customerAcademy.title, /Learning & Academy/);
+  assert.doesNotMatch(portal.portalStructure.customerAcademy.title, /Customer Academy/);
+  assert.doesNotMatch(portal.portalStructure.supportRequests.filters.status, /^Status$/);
+  if (locale === "sv") assert.equal(portal.portalStructure.supportRequests.back, "Tillbaka");
+  if (locale === "da") assert.equal(portal.portalStructure.supportRequests.back, "Tilbage");
+  if (locale === "no") assert.equal(portal.portalStructure.supportRequests.back, "Tilbake");
+}
+
+const noSupport = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/no/customer-app/portalStructure.json"), "utf8"),
+) as { portalStructure: { supportRequests: { priorities: { medium: string } } } };
+assert.equal(noSupport.portalStructure.supportRequests.priorities.medium, "Vanlig");
+assert.equal(
+  JSON.parse(readFileSync(join(process.cwd(), "locales/no/common.json"), "utf8")).systemNotice.contactSupport,
+  "Kontakt kundeservice",
+);
+
 console.log("pending-seller-route-access.test.ts: ok");

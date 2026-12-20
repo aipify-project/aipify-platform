@@ -25,9 +25,9 @@ i18n LIVE:
 - PR 1298 and PR 1306 repaired the official baseline against then-current main
 - PR 1311 merge 508639e6ee34c2b5010aaa002a5b0a967e81fd58 filled remaining APP locale debt
 - Agent 1 PR 1313 merge e7dc72c8d0b995bedc1e33ebf00afea37e116899 restored readable leftover owner-QA labels
-- PR 1314 merge 8b14a2033830f1097bd38e4bfca78bdec4a24e83 repaired remaining LIVE locale artifacts
-- APP app.aipify.ai dpl_GKFMC1ysvGrGHxijUN5hfCaoK4i3 Ready on 8b14a2033
-- Marketing aipify.ai / www.aipify.ai dpl_DbVLu7sHggCbEL7UivGeUb4n6JEB Ready on 8b14a2033
+- PR 1314 merge 8b14a2033830f1097bd38e4bfca78bdec4a24e83 left locale-suffixed Unonight display names
+- Agent 1 PR 1315 merge c21d5baed restored the identical Unonight display names
+- Current main 1c60ce14b665052a5dedcb3356033e36bb393c62 Production Vercel checks SUCCESS on both projects
 - Active locales verified from CUSTOMER_ACTIVE_LOCALE_ORDER: no, sv, da, en, es, pl, uk
 - Production platform_language_definitions rows=0 customer_active_rows=0; runtime uses the bootstrap registry
 - Official validate:app-i18n:release --base 8b14a2033830f1097bd38e4bfca78bdec4a24e83 PASS · 0 known missing keys
@@ -36,14 +36,15 @@ i18n LIVE:
 - Agent 1 PR 1309 and PR 1313 copy retained
 - Agent 3 Knowledge Center keys present in all active locales, including missingTranslation and originalMarked
 - Kompis used in no/sv/da; Buddy used in es/pl/uk
-- Unonight proper name restored in active APP locales without adding Unonight to brand keys
+- Unonight uniquify leftovers from PR 1314 were restored by Agent 1 PR 1315
+  merge c21d5baed87cbbf5800d62a223e4f6f1d785c5f1, with Unonight listed in brand keys
 - Paid KC translation remains closed; paidCallsAllowed=false
 
 Production read-only 2026-12-20 after artifact-repair LIVE:
 - partner_status=certification_required certification_status=pending
 - customer AIP-000167 status active
 - subscriptions for applicant customer_id: 0
-- published customer knowledge_articles: 2, language en
+- classified published APP FAQ (app_customer + faq_display): en 2, sv 1
 - Agent did not approve, reject, or rewrite this Production application.
 
 Q14 catalog coverage: official and strict APP dictionary gates PASS for all 7 active locales.

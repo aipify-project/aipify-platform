@@ -1920,7 +1920,7 @@
       "emptyBody": "Når du kontakter Aipify, vises sagerne her, så du kan følge samtalen.",
       "emptyAction": "Opret sag",
       "createRequest": "Opret sag",
-      "back": "Tilbake",
+      "back": "Tilbage",
       "backToInbox": "Tilbage til indbakken",
       "notFound": "Sagen blev ikke fundet.",
       "reference": "Reference",
@@ -1940,7 +1940,7 @@
       "filters": {
         "title": "Søg og filtre",
         "category": "Kategori",
-        "status": "Status",
+        "status": "Tilstand",
         "priority": "Prioritet",
         "search": "Søk",
         "searchPlaceholder": "Søg i emne eller reference…",
@@ -1950,7 +1950,7 @@
         "createdBy": "Opprettet av",
         "created": "Opprettet",
         "updated": "Oppdatert",
-        "status": "Status",
+        "status": "Tilstand",
         "priority": "Prioritet",
         "category": "Kategori",
         "assignee": "Tildelt",
@@ -1988,7 +1988,7 @@
       },
       "priorities": {
         "low": "Lav",
-        "medium": "Normal",
+        "medium": "Almindelig",
         "high": "Høy",
         "urgent": "Haster"
       },
@@ -2083,7 +2083,7 @@
       "filters": {
         "search": "Søg",
         "searchPlaceholder": "Søg historiske sager…",
-        "status": "Status",
+        "status": "Tilstand",
         "category": "Kategori",
         "priority": "Prioritet",
         "channel": "Kanal",
@@ -2109,7 +2109,7 @@
         "created": "Oprettet",
         "updated": "Sidst opdateret",
         "resolved": "Løst",
-        "status": "Status",
+        "status": "Tilstand",
         "priority": "Prioritet",
         "category": "Kategori",
         "channel": "Kanal",
@@ -2257,7 +2257,7 @@
       "loading": "Aipify gennemgår organisationens succesindikatorer…",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbSuccessCenter": "Succescenter",
-      "backToSupport": "Tilbage til Support",
+      "backToSupport": "Tilbage til kundeservice",
       "purposeSummary": {
         "healthy": "Organisationen viser stærk adoption og engagement. Aipify anbefaler at fastholde momentum og udforske flere Business Packs, hvor de tilfører værdi.",
         "moderate": "Organisationen gør fremskridt, men adoption og teamengagement kan styrkes. Gennemgå anbefalingerne nedenfor for de vigtigste næste skridt.",
@@ -4745,18 +4745,18 @@
     "customerAcademy": {
       "title": "Kundeakademi",
       "subtitle": "Uddann medarbejdere, forbedre adoption og byg operationel modenhed med strukturerede læringsstier.",
-      "loading": "Aipify er at forberede din læring experienceched",
-      "principle": "Aipify helps customers become successful — product education, onboarding and continuous learning.",
-      "emptyTitle": "No learning activity has started yet.",
-      "emptyBody": "Help your organization succeed by building knowledge through Aipify Academy.",
-      "emptyCta": "Start Learning",
-      "accessDenied": "You do not have permission to access Aipify Academy.",
+      "loading": "Aipify forbereder din læringsoplevelse…",
+      "principle": "Aipify hjælper kunder med at lykkes gennem produktoplæring, introduktion og løbende læring.",
+      "emptyTitle": "Ingen læringsaktivitet er startet endnu.",
+      "emptyBody": "Hjælp organisationen med at lykkes ved at opbygge viden gennem Aipify Academy.",
+      "emptyCta": "Start læring",
+      "accessDenied": "Du har ikke adgang til kundeakademiet.",
       "filters": {
         "search": "Søgeundervisning",
         "category": "Kategori",
         "completionStatus": "Fuldførelsesstatus",
-        "certificationType": "Certification type",
-        "department": "Department",
+        "certificationType": "Certificeringstype",
+        "department": "Afdeling",
         "difficulty": "Vanskelighedsniveau",
         "all": "Alle",
         "notStarted": "Ikke påbegyndt",
@@ -4770,7 +4770,7 @@
         "inProgress": "I gang"
       },
       "dashboard": {
-        "progress": "Learning progress",
+        "progress": "Læringsfremskridt",
         "completionRate": "Completion percentage",
         "recommended": "Recommended courses",
         "assigned": "Assigned training",
@@ -4783,15 +4783,15 @@
         "outstanding": "Outstanding assignments"
       },
       "sections": {
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Kom i gang",
         "productTraining": "Produktuddannelse",
-        "teamTraining": "Team Training",
+        "teamTraining": "Holdtræning",
         "certifications": "Certificeringer",
         "knowledgeCenter": "Videnscenter",
-        "teamReporting": "Team reporting",
+        "teamReporting": "Holdrapportering",
         "continueLearning": "Fortsætte med at lære",
         "recommended": "Anbefalet til dig",
-        "teamLearning": "Team Learning",
+        "teamLearning": "Holdets læring",
         "suggestedPaths": "Foreslåede læringstider",
         "understanding": "Forståelse af Kundeakademi"
       },
@@ -4801,7 +4801,7 @@
         "department": "Afdeling",
         "required": "Krævet uddannelse",
         "dueDate": "Forfaldsdato",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Tildel træning",
         "cancel": "Annuller",
         "supportTeam": "Støttehold",
@@ -4810,29 +4810,29 @@
         "action": "Tildel læring"
       },
       "course": {
-        "complete": "Mark complete",
-        "completed": "Completed",
+        "complete": "Markér som fuldført",
+        "completed": "Fuldført",
         "minutes": "min",
-        "required": "Required",
-        "optional": "Optional",
-        "overdue": "Overdue"
+        "required": "Påkrævet",
+        "optional": "Valgfri",
+        "overdue": "Forfalden"
       },
       "team": {
         "assigned": "Tildelt træning",
         "completionRate": "Fuldførelsesgrad",
         "overdue": "Overførselsopgaver",
-        "recommendedActions": "Recommended actions",
+        "recommendedActions": "Anbefalede handlinger",
         "noAssignments": "Ingen teamindlæring"
       },
       "certifications": {
-        "certifiedUser": "Aipify Certified User",
+        "certifiedUser": "Aipify-certificeret bruger",
         "operationsUser": "Aipify Operations bruger",
         "supportUser": "Aipify kundeservice User",
-        "executiveUser": "Aipify Executive User",
-        "aipify_certified_user": "Aipify Certified User",
+        "executiveUser": "Aipify-lederbruger",
+        "aipify_certified_user": "Aipify-certificeret bruger",
         "aipify_operations_user": "Aipify Operations bruger",
         "aipify_support_user": "Aipify kundeservice User",
-        "aipify_executive_user": "Aipify Executive User"
+        "aipify_executive_user": "Aipify-lederbruger"
       },
       "difficulties": {
         "beginner": "Begynder",
@@ -4841,24 +4841,24 @@
       },
       "contentTypes": {
         "course": "Kursus",
-        "faq": "FAQ",
+        "faq": "Ofte stillede spørgsmål",
         "article": "Artikel",
-        "video": "Video",
+        "video": "Videoer",
         "guide": "Vejledning"
       },
       "faq": {
-        "title": "Aipify Academy FAQ",
-        "whatIs": "What is Aipify Academy?",
-        "whatIsAnswer": "Aipify Academy helps organizations educate employees, improve adoption and maximize the value of Aipify.",
+        "title": "Ofte stillede spørgsmål om Aipify Academy",
+        "whatIs": "Hvad er Aipify Academy?",
+        "whatIsAnswer": "Aipify Academy hjælper organisationer med at uddanne medarbejdere, forbedre brug og øge værdien af Aipify.",
         "managersAssign": "Can managers assign learning?",
-        "managersAssignAnswer": "Yes. Managers can assign learning paths, monitor completion and support employee development.",
-        "partnerAcademy": "Is Aipify Academy the same as the Partner Academy?",
-        "partnerAcademyAnswer": "No. Aipify Academy is designed for customers using Aipify internally. Growth Partner training is provided through the Partner Portal."
+        "managersAssignAnswer": "Ja. Ledere kan tildele læringsforløb, følge fuldførelse og støtte medarbejderudvikling.",
+        "partnerAcademy": "Er Aipify Academy det samme som partnerakademiet?",
+        "partnerAcademyAnswer": "Nej. Aipify Academy er for kunder, der bruger Aipify internt. Uddannelse for Sales Partner sker i partnerportalen."
       },
-      "eyebrow": "AKADEMY",
+      "eyebrow": "AIPIFY ACADEMY",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbAcademy": "Kundeakademi",
-      "backToSupport": "Tilbage til Support",
+      "backToSupport": "Tilbage til kundeservice",
       "overview": {
         "available": "Disponible kurser",
         "assigned": "Tildelt",
@@ -4898,13 +4898,13 @@
         "whatIs": "Hvad er Kundeakademiet?",
         "whatIsAnswer": "Kundeakademiet hjælper organisationer med at uddanne medarbejdere, forbedre adoption og maksimere værdien af Aipify gennem strukturerede kurser og certificeringer.",
         "managersAssign": "Kan ledere tildele læring?",
-        "managersAssignAnswer": "Yes. Managere kan tildele læringspaths, overvåge komplettering, og støtte medarbejderudvikling i din organisation.",
+        "managersAssignAnswer": "Ja. Ledere kan tildele læringsforløb, følge fuldførelse og støtte medarbejderudvikling i organisationen.",
         "partnerAcademy": "Er det her Partner Akademiet?",
-        "partnerAcademyAnswer": "Nr. Kundeakademiet er for organisationer, der bruger Aipify internt. Vækst Partner uddannelse bor i Partner Portal ikke i kunden APP"
+        "partnerAcademyAnswer": "Nej. Kundeakademiet er for organisationer, der bruger Aipify internt. Uddannelse for Sales Partner ligger i partnerportalen, ikke i kundens APP."
       },
       "empty": {
-        "continueLearning": "Ingen kurser i progressions. start et kursus fra at få startet eller produkt.",
-        "teamLearning": "Tildel læring til dit team til at spore færdiggørelse og forfaldne overdragelser."
+        "continueLearning": "Ingen kurser er i gang. Start et kursus under Kom i gang eller Produktoptræning.",
+        "teamLearning": "Tildel læring til dit team for at følge fuldførelse og forfaldne opgaver."
       },
       "error": {
         "title": "Kundeakademi ikke tilgængelig",
@@ -4919,7 +4919,7 @@
       "loading": "Aipify gennemgår organisationens kundesucces-arbejdsområde…",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbCustomerSuccess": "Kundesucces",
-      "backToSupport": "Tilbage til Support",
+      "backToSupport": "Tilbage til kundeservice",
       "accessDenied": "Du har ikke adgang til Kundesucces.",
       "organizationMissing": "Organisationskontekst mangler. Vælg eller konfigurer arbejdsområdet, før du bruger Kundesucces.",
       "subscriptionRequired": "Dette område kræver et aktivt organisationsabonnement.",
@@ -5160,7 +5160,7 @@
       "loading": "…",
       "breadcrumbSupport": "Kundeservice",
       "breadcrumbCustomerHealth": "Kundehelse",
-      "backToSupport": "Tilbage til Support",
+      "backToSupport": "Tilbage til kundeservice",
       "accessDenied": "Du har ikke adgang til Kundehelse.",
       "organizationMissing": "Organisationskontekst mangler. Vælg eller konfigurer arbejdsområdet, før du bruger Kundehelse.",
       "subscriptionRequired": "Dette område kræver et aktivt organisationsabonnement.",

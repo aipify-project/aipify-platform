@@ -494,7 +494,7 @@
       "emptyBody": "Cuando contactes a Aipify, tus casos aparecerán aquí.",
       "emptyAction": "Crear un caso",
       "createRequest": "Crear un caso",
-      "back": "Retrocede",
+      "back": "Volver",
       "backToInbox": "Volver a la bandeja",
       "notFound": "No se encontró el caso.",
       "reference": "Ref.",
@@ -562,7 +562,7 @@
       },
       "priorities": {
         "low": "Baja",
-        "medium": "Normalizado",
+        "medium": "Media",
         "high": "Alta",
         "urgent": "Urgente"
       },
@@ -860,7 +860,7 @@
       "eyebrow": "ÉXITO DE LOS CLIENTES",
       "breadcrumbSupport": "Soporte",
       "breadcrumbSuccessCenter": "Success Centro",
-      "backToSupport": "Volver a Soporte técnico",
+      "backToSupport": "Volver a atención al cliente",
       "purposeSummary": {
         "healthy": "Su organización muestra una fuerte adopción y compromiso. Aipify recomienda mantener el impulso y explorar Business Packs adicional donde añaden valor.",
         "moderate": "Su organización está progresando con el margen para fortalecer la adopción y el compromiso de equipo. Revise las recomendaciones siguientes para los próximos pasos de mayor impacto.",
@@ -3200,20 +3200,20 @@
       }
     },
     "customerAcademy": {
-      "title": "Learning & Academy",
-      "subtitle": "Educate employees, improve adoption and build operational maturity with Aipify Academy.",
+      "title": "Academia de clientes",
+      "subtitle": "Forme a los empleados, mejore la adopción y construya madurez operativa con rutas de aprendizaje estructuradas.",
       "loading": "Aipify está preparando su experiencia de aprendizaje...",
-      "principle": "Aipify helps customers become successful — product education, onboarding and continuous learning.",
-      "emptyTitle": "No learning activity has started yet.",
-      "emptyBody": "Help your organization succeed by building knowledge through Aipify Academy.",
-      "emptyCta": "Start Learning",
-      "accessDenied": "You do not have permission to access Aipify Academy.",
+      "principle": "Aipify ayuda a los clientes a tener éxito mediante formación de producto, incorporación y aprendizaje continuo.",
+      "emptyTitle": "Todavía no ha comenzado ninguna actividad de aprendizaje.",
+      "emptyBody": "Ayude a su organización a tener éxito construyendo conocimiento con Aipify Academy.",
+      "emptyCta": "Empezar a aprender",
+      "accessDenied": "No tiene permiso para acceder a la academia de clientes.",
       "filters": {
         "search": "Aprender búsqueda...",
         "category": "Categoría",
         "completionStatus": "Estado de terminación",
-        "certificationType": "Certification type",
-        "department": "Department",
+        "certificationType": "Tipo de certificación",
+        "department": "Departamento",
         "difficulty": "Dificultad nivel superior",
         "all": "Todos",
         "notStarted": "No comenzó",
@@ -3227,7 +3227,7 @@
         "inProgress": "En curso"
       },
       "dashboard": {
-        "progress": "Learning progress",
+        "progress": "Progreso de aprendizaje",
         "completionRate": "Completion percentage",
         "recommended": "Recommended courses",
         "assigned": "Assigned training",
@@ -3240,17 +3240,17 @@
         "outstanding": "Outstanding assignments"
       },
       "sections": {
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Primeros pasos",
         "productTraining": "Capacitación de productos",
-        "teamTraining": "Team Training",
+        "teamTraining": "Formación del equipo",
         "certifications": "Certificaciones",
         "knowledgeCenter": "Recursos del centro de conocimiento",
-        "teamReporting": "Team reporting",
+        "teamReporting": "Informes del equipo",
         "continueLearning": "Seguir leyendo",
         "recommended": "Recomendado para usted",
         "teamLearning": "Aprendizaje del equipo",
         "suggestedPaths": "Senderos de aprendizaje sugeridos",
-        "understanding": "Comprensión del cliente Academy"
+        "understanding": "Comprender la academia de clientes"
       },
       "assign": {
         "title": "Asignar formación",
@@ -3258,7 +3258,7 @@
         "department": "Departamento",
         "required": "Formación necesaria",
         "dueDate": "Fecha prevista",
-        "notes": "Notes",
+        "notes": "Notas",
         "submit": "Asignar formación",
         "cancel": "Cancelar",
         "supportTeam": "Equipo de apoyo",
@@ -3267,25 +3267,25 @@
         "action": "Asignación aprendizaje"
       },
       "course": {
-        "complete": "Mark complete",
-        "completed": "Completed",
+        "complete": "Marcar como completado",
+        "completed": "Completado",
         "minutes": "min",
-        "required": "Required",
-        "optional": "Optional",
-        "overdue": "Overdue"
+        "required": "Obligatorio",
+        "optional": "Opcional",
+        "overdue": "Vencido"
       },
       "team": {
         "assigned": "Formación asignada",
         "completionRate": "Tasa de finalización",
         "overdue": "Atrasos pendientes",
-        "recommendedActions": "Recommended actions",
+        "recommendedActions": "Acciones recomendadas",
         "noAssignments": "No hay aprendizaje en equipo asignado"
       },
       "certifications": {
-        "certifiedUser": "Aipify Certified User",
+        "certifiedUser": "Usuario certificado de Aipify",
         "operationsUser": "Usuario de operaciones de Aipify",
         "supportUser": "Aipify Soporte Usuario",
-        "executiveUser": "Aipify Executive User",
+        "executiveUser": "Usuario ejecutivo de Aipify",
         "aipify_certified_user": "Usuario certificado de Aipify",
         "aipify_operations_user": "Usuario de operaciones de Aipify",
         "aipify_support_user": "Aipify Soporte Usuario",
@@ -3298,24 +3298,24 @@
       },
       "contentTypes": {
         "course": "Curso",
-        "faq": "FAQ",
+        "faq": "Preguntas frecuentes",
         "article": "Artículo",
         "video": "Vídeo",
         "guide": "Guía"
       },
       "faq": {
-        "title": "Aipify Academy FAQ",
-        "whatIs": "What is Aipify Academy?",
-        "whatIsAnswer": "Aipify Academy helps organizations educate employees, improve adoption and maximize the value of Aipify.",
+        "title": "Preguntas frecuentes de Aipify Academy",
+        "whatIs": "¿Qué es Aipify Academy?",
+        "whatIsAnswer": "Aipify Academy ayuda a las organizaciones a formar empleados, mejorar la adopción y aumentar el valor de Aipify.",
         "managersAssign": "Can managers assign learning?",
-        "managersAssignAnswer": "Yes. Managers can assign learning paths, monitor completion and support employee development.",
-        "partnerAcademy": "Is Aipify Academy the same as the Partner Academy?",
-        "partnerAcademyAnswer": "No. Aipify Academy is designed for customers using Aipify internally. Growth Partner training is provided through the Partner Portal."
+        "managersAssignAnswer": "Sí. Los responsables pueden asignar itinerarios, supervisar la finalización y apoyar el desarrollo del equipo.",
+        "partnerAcademy": "¿Aipify Academy es lo mismo que la academia de partners?",
+        "partnerAcademyAnswer": "No. Aipify Academy es para clientes que usan Aipify internamente. La formación de Sales Partner se imparte en el portal de partners."
       },
       "eyebrow": "ACADEMIA AIPIFY",
-      "breadcrumbSupport": "Soporte",
-      "breadcrumbAcademy": "Learning & Academy",
-      "backToSupport": "Volver a Soporte técnico",
+      "breadcrumbSupport": "Atención al cliente",
+      "breadcrumbAcademy": "Academia de clientes",
+      "backToSupport": "Volver a atención al cliente",
       "overview": {
         "available": "Cursos disponibles",
         "assigned": "Asignado",
@@ -3352,19 +3352,19 @@
         "adoption": "Mejorar la adopción en toda su organización."
       },
       "understanding": {
-        "whatIs": "¿Qué es el cliente Academy ?",
-        "whatIsAnswer": "El cliente Academy ayuda a las organizaciones a educar a los empleados, mejorar la adopción y maximizar el valor de Aipify a través de cursos estructurados y certificaciones.",
+        "whatIs": "¿Qué es la academia de clientes?",
+        "whatIsAnswer": "La academia de clientes ayuda a las organizaciones a formar a los empleados, mejorar la adopción y maximizar el valor de Aipify mediante cursos estructurados y certificaciones.",
         "managersAssign": "¿Pueden los gerentes asignar aprendizaje?",
         "managersAssignAnswer": "Sí. Los administradores pueden asignar caminos de aprendizaje, supervisar la terminación y apoyar el desarrollo de los empleados dentro de su organización.",
-        "partnerAcademy": "¿Es este el socio Academy ?",
-        "partnerAcademyAnswer": "No. El cliente Academy es para organizaciones que usan Aipify internamente. Growth Partner forma parte del Portal de Socios, no en el cliente APP."
+        "partnerAcademy": "¿Es esta la academia de partners?",
+        "partnerAcademyAnswer": "No. La academia de clientes es para organizaciones que usan Aipify internamente. La formación de Sales Partner está en el portal de partners, no en la APP del cliente."
       },
       "empty": {
         "continueLearning": "No hay cursos en curso. Comience un curso desde Cómo iniciarse o entrenamiento de productos.",
         "teamLearning": "Asignar el aprendizaje a su equipo para realizar un seguimiento de la terminación y las tareas pendientes."
       },
       "error": {
-        "title": "Cliente Academy no disponible",
+        "title": "La academia de clientes no está disponible",
         "body": "Aipify no pudo cargar datos de academia. Confirme sus permisos e inténtelo de nuevo.",
         "retry": "Intentar de nuevo"
       }
@@ -3506,7 +3506,7 @@
       "eyebrow": "ÉXITO DE LOS CLIENTES",
       "breadcrumbSupport": "Soporte",
       "breadcrumbCustomerSuccess": "Éxito del cliente",
-      "backToSupport": "Volver a Soporte técnico",
+      "backToSupport": "Volver a atención al cliente",
       "organizationMissing": "No existe el contexto de la organización. Seleccione o configure su espacio de trabajo antes de utilizar el éxito del cliente.",
       "subscriptionRequired": "Este área requiere una suscripción activa de organización.",
       "permissionMissing": "Usted no tiene permiso para acceder a esta área. Contacte con su administrador de organización.",
@@ -3831,7 +3831,7 @@
       "eyebrow": "ORGANIZACIÓN HEALTH",
       "breadcrumbSupport": "Soporte",
       "breadcrumbCustomerHealth": "Salud del cliente",
-      "backToSupport": "Volver a Soporte técnico",
+      "backToSupport": "Volver a atención al cliente",
       "organizationMissing": "No existe el contexto de la organización. Seleccione o configure su espacio de trabajo antes de utilizar la salud del cliente.",
       "subscriptionRequired": "Este área requiere una suscripción activa de organización.",
       "permissionMissing": "Usted no tiene permiso para acceder a esta área. Contacte con su administrador de organización.",

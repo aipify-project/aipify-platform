@@ -969,7 +969,7 @@
       "eyebrow": "УСПІХ КЛІЄНТА",
       "breadcrumbSupport": "Підтримка",
       "breadcrumbSuccessCenter": "Центр успіху",
-      "backToSupport": "Назад до Support",
+      "backToSupport": "Назад до служби підтримки",
       "purposeSummary": {
         "healthy": "Ваша організація показує сильні прийняття та залучення. Aipify рекомендує підтримувати імпульс та вивчити додаткові Business Packs, де вони додають значення.",
         "moderate": "Ваша організація веде прогрес з приміщенням для зміцнення прийняття та взаємодії з командою. Огляд рекомендацій нижче за найвищими показниками наступних кроків.",
@@ -3309,20 +3309,20 @@
       }
     },
     "customerAcademy": {
-      "title": "Learning & Academy",
-      "subtitle": "Educate employees, improve adoption and build operational maturity with Aipify Academy.",
+      "title": "Академія клієнта",
+      "subtitle": "Навчайте співробітників, підвищуйте використання та операційну зрілість за допомогою структурованих навчальних маршрутів.",
       "loading": "Aipify готує ваш досвід навчання...",
-      "principle": "Aipify helps customers become successful — product education, onboarding and continuous learning.",
-      "emptyTitle": "No learning activity has started yet.",
-      "emptyBody": "Help your organization succeed by building knowledge through Aipify Academy.",
-      "emptyCta": "Start Learning",
-      "accessDenied": "You do not have permission to access Aipify Academy.",
+      "principle": "Aipify допомагає клієнтам досягати успіху через навчання продукту, адаптацію та безперервне навчання.",
+      "emptyTitle": "Навчальна активність ще не розпочалася.",
+      "emptyBody": "Допоможіть організації досягти успіху, накопичуючи знання в Aipify Academy.",
+      "emptyCta": "Почати навчання",
+      "accessDenied": "У вас немає дозволу на доступ до академії клієнта.",
       "filters": {
         "search": "Пошук навчання...",
         "category": "Категорія",
         "completionStatus": "Складання статусів",
-        "certificationType": "Certification type",
-        "department": "Department",
+        "certificationType": "Тип сертифікації",
+        "department": "Відділ",
         "difficulty": "Диффікултетний рівень",
         "all": "Усе",
         "notStarted": "Не розпочати",
@@ -3336,7 +3336,7 @@
         "inProgress": "В процесі"
       },
       "dashboard": {
-        "progress": "Learning progress",
+        "progress": "Прогрес навчання",
         "completionRate": "Completion percentage",
         "recommended": "Recommended courses",
         "assigned": "Assigned training",
@@ -3349,17 +3349,17 @@
         "outstanding": "Outstanding assignments"
       },
       "sections": {
-        "gettingStarted": "Getting Started",
+        "gettingStarted": "Перші кроки",
         "productTraining": "Навчання продукту",
-        "teamTraining": "Team Training",
+        "teamTraining": "Навчання команди",
         "certifications": "Сертифікати",
         "knowledgeCenter": "Ресурси центру знань",
-        "teamReporting": "Team reporting",
+        "teamReporting": "Звітність команди",
         "continueLearning": "Продовжити навчання",
         "recommended": "Рекомендовано для Вас",
         "teamLearning": "Навчання персоналу",
         "suggestedPaths": "Найсучасніший навчальний шлях",
-        "understanding": "Розуміння клієнтів Academy"
+        "understanding": "Розуміння академії клієнта"
       },
       "assign": {
         "title": "Призначте навчання",
@@ -3367,7 +3367,7 @@
         "department": "Про компанію",
         "required": "Обов'язкове навчання",
         "dueDate": "Дата виходу",
-        "notes": "Notes",
+        "notes": "Нотатки",
         "submit": "Призначте навчання",
         "cancel": "Смоктати",
         "supportTeam": "Підтримка команди",
@@ -3376,18 +3376,18 @@
         "action": "Призначте навчання"
       },
       "course": {
-        "complete": "Mark complete",
-        "completed": "Completed",
+        "complete": "Позначити як завершене",
+        "completed": "Завершено",
         "minutes": "min",
-        "required": "Required",
-        "optional": "Optional",
-        "overdue": "Overdue"
+        "required": "Обов’язково",
+        "optional": "Необов’язково",
+        "overdue": "Прострочено"
       },
       "team": {
         "assigned": "Призначена підготовка",
         "completionRate": "Завершення роботи",
         "overdue": "Надсувні завдання",
-        "recommendedActions": "Recommended actions",
+        "recommendedActions": "Рекомендовані дії",
         "noAssignments": "Немає командного навчання призначеного для користувача"
       },
       "certifications": {
@@ -3407,24 +3407,24 @@
       },
       "contentTypes": {
         "course": "Про нас",
-        "faq": "FAQ",
-        "article": "Article",
+        "faq": "Поширені запитання",
+        "article": "Стаття",
         "video": "Відео",
         "guide": "Посібник"
       },
       "faq": {
-        "title": "Aipify Academy FAQ",
-        "whatIs": "What is Aipify Academy?",
-        "whatIsAnswer": "Aipify Academy helps organizations educate employees, improve adoption and maximize the value of Aipify.",
+        "title": "Поширені запитання про Aipify Academy",
+        "whatIs": "Що таке Aipify Academy?",
+        "whatIsAnswer": "Aipify Academy допомагає організаціям навчати співробітників, підвищувати використання та отримувати більше цінності від Aipify.",
         "managersAssign": "Can managers assign learning?",
-        "managersAssignAnswer": "Yes. Managers can assign learning paths, monitor completion and support employee development.",
-        "partnerAcademy": "Is Aipify Academy the same as the Partner Academy?",
-        "partnerAcademyAnswer": "No. Aipify Academy is designed for customers using Aipify internally. Growth Partner training is provided through the Partner Portal."
+        "managersAssignAnswer": "Так. Керівники можуть призначати навчальні маршрути, відстежувати завершення та підтримувати розвиток співробітників.",
+        "partnerAcademy": "Чи є Aipify Academy тією самою академією, що й партнерська академія?",
+        "partnerAcademyAnswer": "Ні. Aipify Academy призначена для клієнтів, які використовують Aipify внутрішньо. Навчання Sales Partner відбувається в партнерському порталі."
       },
-      "eyebrow": "АІПІФІЯ АКАДЕМІЯ",
-      "breadcrumbSupport": "Підтримка",
-      "breadcrumbAcademy": "Learning & Academy",
-      "backToSupport": "Назад до Support",
+      "eyebrow": "АКАДЕМІЯ AIPIFY",
+      "breadcrumbSupport": "Служба підтримки",
+      "breadcrumbAcademy": "Академія клієнта",
+      "backToSupport": "Назад до служби підтримки",
       "overview": {
         "available": "Доступні курси",
         "assigned": "Призначене",
@@ -3461,19 +3461,19 @@
         "adoption": "Покращити прийняття через вашу організацію."
       },
       "understanding": {
-        "whatIs": "Що таке Клієнт Academy ?",
-        "whatIsAnswer": "Клієнт Academy допомагає організаціям, які навчають співробітників, покращують прийняття та максимізують значення Aipify через структуровані курси та сертифікати.",
+        "whatIs": "Що таке академія клієнта?",
+        "whatIsAnswer": "Академія клієнта допомагає організаціям навчати співробітників, підвищувати використання та отримувати більше цінності від Aipify через структуровані курси та сертифікати.",
         "managersAssign": "Чи може менеджери призначити навчання?",
         "managersAssignAnswer": "Так. Менеджери можуть призначити шляхи навчання, контроль завершення та підтримка розвитку співробітників в межах вашої організації.",
-        "partnerAcademy": "Чи є це Партнер Academy ?",
-        "partnerAcademyAnswer": "No. Клієнт Academy призначений для організацій, які використовують Aipify внутрішнє. Growth Partner працює в партнерському порталі — не у замовника APP."
+        "partnerAcademy": "Чи є це партнерською академією?",
+        "partnerAcademyAnswer": "Ні. Академія клієнта призначена для організацій, які використовують Aipify внутрішньо. Навчання Sales Partner відбувається в партнерському порталі, а не в APP клієнта."
       },
       "empty": {
-        "continueLearning": "Немає курсів в прогресі. Почати курс від Get Started або Product Training.",
+        "continueLearning": "Немає курсів у процесі. Почніть курс у розділі «Перші кроки» або «Навчання з продукту».",
         "teamLearning": "Призначте навчання команді, щоб відстежити завершення та перезамовити завдання."
       },
       "error": {
-        "title": "Клієнт Academy неробочий",
+        "title": "Академія клієнта недоступна",
         "body": "Aipify не може завантажувати дані академії. Підтвердіть свої дозволи і спробуйте знову.",
         "retry": "Спробувати знову"
       }
@@ -3625,7 +3625,7 @@
       "eyebrow": "УСПІХ КЛІЄНТА",
       "breadcrumbSupport": "Підтримка",
       "breadcrumbCustomerSuccess": "Успіх клієнта",
-      "backToSupport": "Назад до Support",
+      "backToSupport": "Назад до служби підтримки",
       "sections": {
         "overview": "Огляд успіху клієнтів",
         "nextAction": "Рекомендовані наступні дії",
@@ -3787,7 +3787,7 @@
       "errorTitle": "Customer Health недоступний",
       "errorBody": "Aipify не вдалося завантажити дані про здоров'я організації. Перевірте дозволи та спробуйте знову.",
       "retry": "Спробувати знову",
-      "backToSupport": "Назад до Support",
+      "backToSupport": "Назад до служби підтримки",
       "filters": {
         "search": "Search health insights…",
         "category": "Health category",
