@@ -146,8 +146,21 @@ export function validateRelease(current: Catalogs, previous: Catalogs, allowed: 
   for (const [file, keys] of previous) {
     const candidate = current.get(file);
     if (!candidate) errors.push(`Removed dictionary: ${file}`);
-    else for (const key of keys.keys()) {
-      if (!candidate.has(key)) errors.push(`Removed dictionary key: ${file}:${key}`);
+    else {
+      const slash = file.indexOf("/");
+      const english = current.get(`en/${file.slice(slash + 1)}`);
+      for (const key of keys.keys()) {
+        if (candidate.has(key)) continue;
+        // Locale catalogs may still hold an obsolete string where English now
+        // publishes a nested object. Allow that leaf to be replaced only when
+        // every current English descendant key is present in the candidate.
+        const prefix = `${key}.`;
+        const englishHasLeaf = Boolean(english?.has(key));
+        const englishDescendants = english ? [...english.keys()].filter(item => item.startsWith(prefix)) : [];
+        const alignedToEnglishObject = !englishHasLeaf && englishDescendants.length > 0 &&
+          englishDescendants.every(item => candidate.has(item));
+        if (!alignedToEnglishObject) errors.push(`Removed dictionary key: ${file}:${key}`);
+      }
     }
   }
 
