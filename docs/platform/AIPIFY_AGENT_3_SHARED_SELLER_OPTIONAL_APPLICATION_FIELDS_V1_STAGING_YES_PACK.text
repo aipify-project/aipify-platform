@@ -44,10 +44,10 @@ EXACT YES TOKEN
 YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING
 
 COMMIT AND LINKS
-Code commit: 462d4298993eecb7a1900216b7ba674ac68277ef
-https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
-https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
+Code commit: 53eed56d51811269fc8ad5d0c128b434abe15714
+https://github.com/aipify-project/aipify-platform/blob/53eed56d51811269fc8ad5d0c128b434abe15714/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/53eed56d51811269fc8ad5d0c128b434abe15714/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/53eed56d51811269fc8ad5d0c128b434abe15714/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
 
 STATUS
 NOT APPLIED
