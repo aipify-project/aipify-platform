@@ -11817,6 +11817,23 @@
       "enrolled": "Enrolled",
       "in_progress": "In progress",
       "completed": "Completed"
-    }
+    },
+    "certificatesUnavailable": "Issued certificate records are not available until Academy credentials are enabled.",
+    "certificatesEmpty": "No issued certificates yet.",
+    "certificatesCourse": "Course",
+    "certificatesStatus": "Status",
+    "certificatesScore": "Score",
+    "certificatesIssued": "Issued",
+    "certificatesLearner": "Learner",
+    "materialsEmpty": "No course files or links have been added yet.",
+    "materialsCourse": "Course",
+    "materialsChapter": "Chapter",
+    "materialsFiles": "Files",
+    "materialsLinks": "Links",
+    "settingsPassingThreshold": "Default passing score",
+    "settingsLanguages": "Course languages",
+    "settingsCertificationCourses": "Certification courses",
+    "settingsIssuerReady": "Company issuer details are ready for certificates.",
+    "settingsIssuerIncomplete": "Add the missing company details before certificates can be issued."
   }
 }

@@ -279,7 +279,24 @@
       "enrolled": "Записаний",
       "in_progress": "У процесі",
       "completed": "Завершено"
-    }
+    },
+    "certificatesUnavailable": "Видані сертифікати стануть доступними після ввімкнення облікових даних Academy.",
+    "certificatesEmpty": "Ще немає виданих сертифікатів.",
+    "certificatesCourse": "Курс",
+    "certificatesStatus": "Статус",
+    "certificatesScore": "Бал",
+    "certificatesIssued": "Видано",
+    "certificatesLearner": "Учасник",
+    "materialsEmpty": "Файли або посилання курсу ще не додано.",
+    "materialsCourse": "Курс",
+    "materialsChapter": "Розділ",
+    "materialsFiles": "Файли",
+    "materialsLinks": "Посилання",
+    "settingsPassingThreshold": "Типовий прохідний бал",
+    "settingsLanguages": "Мови курсу",
+    "settingsCertificationCourses": "Сертифікаційні курси",
+    "settingsIssuerReady": "Дані компанії готові для сертифікатів.",
+    "settingsIssuerIncomplete": "Додайте відсутні дані компанії, перш ніж можна буде видавати сертифікати."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

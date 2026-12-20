@@ -11814,6 +11814,23 @@
       "enrolled": "Zapisany",
       "in_progress": "W toku",
       "completed": "Ukończony"
-    }
+    },
+    "certificatesUnavailable": "Wydane certyfikaty będą dostępne po włączeniu poświadczeń Academy.",
+    "certificatesEmpty": "Brak wydanych certyfikatów.",
+    "certificatesCourse": "Kurs",
+    "certificatesStatus": "Status",
+    "certificatesScore": "Wynik",
+    "certificatesIssued": "Wydano",
+    "certificatesLearner": "Uczestnik",
+    "materialsEmpty": "Nie dodano jeszcze plików ani linków kursu.",
+    "materialsCourse": "Kurs",
+    "materialsChapter": "Rozdział",
+    "materialsFiles": "Pliki",
+    "materialsLinks": "Linki",
+    "settingsPassingThreshold": "Domyślny próg zaliczenia",
+    "settingsLanguages": "Języki kursu",
+    "settingsCertificationCourses": "Kursy certyfikacyjne",
+    "settingsIssuerReady": "Dane firmy są gotowe do wystawiania certyfikatów.",
+    "settingsIssuerIncomplete": "Uzupełnij brakujące dane firmy, zanim będzie można wystawić certyfikaty."
   }
 }

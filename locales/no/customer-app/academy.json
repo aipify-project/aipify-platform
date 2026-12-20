@@ -279,7 +279,24 @@
       "enrolled": "Påmeldt",
       "in_progress": "Pågår",
       "completed": "Fullført"
-    }
+    },
+    "certificatesUnavailable": "Utstedte sertifikatoppføringer er ikke tilgjengelige før Academy-legitimasjon er aktivert.",
+    "certificatesEmpty": "Ingen utstedte sertifikater ennå.",
+    "certificatesCourse": "Kurs",
+    "certificatesStatus": "Status",
+    "certificatesScore": "Poeng",
+    "certificatesIssued": "Utstedt",
+    "certificatesLearner": "Deltaker",
+    "materialsEmpty": "Ingen kursfiler eller lenker er lagt til ennå.",
+    "materialsCourse": "Kurs",
+    "materialsChapter": "Kapittel",
+    "materialsFiles": "Filer",
+    "materialsLinks": "Lenker",
+    "settingsPassingThreshold": "Standard beståttgrense",
+    "settingsLanguages": "Kursspråk",
+    "settingsCertificationCourses": "Sertifiseringskurs",
+    "settingsIssuerReady": "Selskapsopplysningene er klare for sertifikater.",
+    "settingsIssuerIncomplete": "Legg til de manglende selskapsopplysningene før sertifikater kan utstedes."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

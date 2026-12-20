@@ -279,7 +279,24 @@
       "enrolled": "Anmäld",
       "in_progress": "Pågår",
       "completed": "Slutförd"
-    }
+    },
+    "certificatesUnavailable": "Utfärdade intygsposter är inte tillgängliga förrän Academy-behörighet är aktiverad.",
+    "certificatesEmpty": "Inga utfärdade intyg ännu.",
+    "certificatesCourse": "Kurs",
+    "certificatesStatus": "Status",
+    "certificatesScore": "Poäng",
+    "certificatesIssued": "Utfärdat",
+    "certificatesLearner": "Deltagare",
+    "materialsEmpty": "Inga kursfiler eller länkar har lagts till ännu.",
+    "materialsCourse": "Kurs",
+    "materialsChapter": "Kapitel",
+    "materialsFiles": "Filer",
+    "materialsLinks": "Länkar",
+    "settingsPassingThreshold": "Standardgräns för godkänt",
+    "settingsLanguages": "Kursspråk",
+    "settingsCertificationCourses": "Certifieringskurser",
+    "settingsIssuerReady": "Företagsuppgifterna är klara för intyg.",
+    "settingsIssuerIncomplete": "Lägg till de saknade företagsuppgifterna innan intyg kan utfärdas."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

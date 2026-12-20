@@ -19,6 +19,7 @@ const modulesApi = read("app/api/academy-studio/modules/route.ts");
 const participantsApi = read("app/api/academy-studio/participants/route.ts");
 const progressApi = read("app/api/aipify/academy/courses/[courseId]/progress/route.ts");
 const catalogApi = read("app/api/aipify/academy/learner-catalog/route.ts");
+const certificatesApi = read("app/api/academy-studio/certificates/route.ts");
 
 assert.match(studio, /searchCourses/);
 assert.match(studio, /unpublish_course/);
@@ -51,6 +52,7 @@ assert.match(sql, /list_academy_learner_studio_courses/);
 assert.match(sql, /upsert_academy_studio_module/);
 assert.match(sql, /record_academy_studio_lesson_progress/);
 assert.match(sql, /list_academy_studio_participants/);
+assert.match(sql, /list_academy_studio_certificates/);
 assert.match(sql, /language in \('en', 'no', 'sv', 'da', 'pl', 'uk', 'es'\)/);
 assert.match(sql, /'content', m.content/);
 assert.doesNotMatch(sql, /create or replace function public\.get_academy_dashboard/);
@@ -68,5 +70,9 @@ assert.match(player, /AcademyModuleContentView/);
 assert.match(player, /\/progress/);
 assert.match(catalogApi, /last_module_order/);
 assert.match(catalogApi, /content: asRecord\(item.content\)/);
+assert.match(studio, /\/api\/academy-studio\/certificates/);
+assert.match(studio, /parseAcademyModuleContent/);
+assert.match(studio, /settingsPassingThreshold/);
+assert.match(certificatesApi, /list_academy_studio_certificates/);
 
 console.log("v6-functional-closure.contract.test.ts: ok");

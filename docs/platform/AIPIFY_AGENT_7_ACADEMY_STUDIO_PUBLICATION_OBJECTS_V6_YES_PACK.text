@@ -20,7 +20,7 @@ APPROVAL TOKENS (owner must quote exactly)
 Staging (apply first, even though Staging already has the V3 publication
 objects; this pack is additive and idempotent and adds unpublish/archive,
 category edit, chapter authoring, persisted lesson progress, participant
-listing, and GLC language constraint expansion):
+listing, certificate listing, and GLC language constraint expansion):
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
 
 Production (only after Staging VERIFY):
@@ -35,10 +35,11 @@ PURPOSE
    enroll/complete, and internal publication notify objects.
 2) Add unpublish/archive for Studio courses and category edit/archive.
 3) Add chapter create/edit/order/remove, learner module content, persisted
-   lesson position, and authorized participant listing.
+   lesson position, authorized participant listing, and issued certificate
+   listing.
 4) Expand Studio course language constraint to en/no/sv/da/pl/uk/es.
-5) Keep get_academy_dashboard, exam sessions, dual-gate, certificates,
-   canonical questions, and seller catalog sync unchanged.
+5) Keep get_academy_dashboard, exam sessions, dual-gate, existing certificate
+   issue/sync, canonical questions, and seller catalog sync unchanged.
 
 Does not seed courses.
 Does not delete certificates, progress, or seller status.
@@ -51,15 +52,15 @@ SQL ARTIFACTS
 ================================================================================
 FORWARD
   Path: supabase/candidates/20261220120000_academy_studio_publication_objects_v6.sql
-  SHA256: e54398a709234384b1312c35fe82ffd02e9a1138cd1aac81697e4859f95293dd
+  SHA256: 150cb8654ce67a9e4a6467110426c50bc7b5f4d5faf8dce98e4a59b63973a5c4
 
 VERIFY
   Path: supabase/candidates/20261220120000_academy_studio_publication_objects_v6_verify.sql
-  SHA256: 34ce1adf7e7a965ec05238c5c489a9835da7c17e0dd2e573b4733722366dadec
+  SHA256: 0ed872c515bcd5a0b450287ed43e0241864fc41a93de2da281dea0130ec606f6
 
 ROLLBACK
   Path: supabase/candidates/20261220120000_academy_studio_publication_objects_v6_rollback.sql
-  SHA256: 7d7625730768c29cf9e8a051b268038441b085c45e37d981be0be445460dddcb
+  SHA256: 4afa98037d23fadcecc3a06d24eda4e3432948313e8ab0b75174485bc0d3298c
 
 SHA256 values above were recalculated from the candidate files after
 readonly Production and Staging preflight. Recalculate again from the

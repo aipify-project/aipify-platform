@@ -2,8 +2,8 @@
 -- Purpose: install missing Academy Studio publication objects on Production
 -- (and remain idempotent on Staging): categories, learner catalog, enroll,
 -- complete, internal publication notify, unpublish/archive, category edit,
--- chapter authoring, persisted lesson progress, participant listing, and
--- GLC language constraint expansion (en/no/sv/da/pl/uk/es).
+-- chapter authoring, persisted lesson progress, participant listing,
+-- certificate listing, and GLC language constraint expansion (en/no/sv/da/pl/uk/es).
 -- Does NOT rewrite get_academy_dashboard, exam sessions, dual-gate, or
 -- canonical questions. Does NOT seed courses. Does NOT reapply V2/V3/combined.
 
@@ -1112,6 +1112,106 @@ begin
 end;
 $$;
 
+create or replace function public.list_academy_studio_certificates(p_surface text default 'platform')
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_org uuid;
+  v_studio jsonb := '[]'::jsonb;
+  v_seller jsonb := '[]'::jsonb;
+begin
+  if auth.uid() is null then
+    return jsonb_build_object('certificates', '[]'::jsonb);
+  end if;
+  perform public._ast284_require_studio_write();
+
+  if p_surface in ('platform', 'super') then
+    if p_surface = 'super' then
+      perform public._ast284_require_super_admin();
+    else
+      perform public._ast284_require_platform_admin();
+    end if;
+  else
+    v_org := public._ast284_caller_company_organization_id();
+    if v_org is null then
+      raise exception 'Not authorized';
+    end if;
+  end if;
+
+  if to_regclass('public.academy_studio_certifications') is not null then
+    select coalesce(jsonb_agg(jsonb_build_object(
+      'id', cert.id,
+      'kind', 'studio',
+      'course_id', c.id,
+      'course_title', c.title,
+      'learner_name', coalesce(nullif(btrim(u.full_name), ''), 'Learner'),
+      'status', cert.status,
+      'score', cert.score,
+      'issued_at', cert.certified_at,
+      'expires_at', cert.expires_at
+    ) order by c.title, cert.updated_at desc), '[]'::jsonb)
+    into v_studio
+    from public.academy_studio_certifications cert
+    join public.academy_studio_courses c on c.id = cert.course_id
+    left join lateral (
+      select full_name
+      from public.users
+      where id = cert.user_id or auth_user_id = cert.user_id
+      limit 1
+    ) u on true
+    where cert.status in ('certified', 'expired', 'suspended')
+      and (
+        p_surface in ('platform', 'super')
+        or (
+          c.csp_issuer_kind = 'company'
+          and c.csp_issuer_organization_id = v_org
+        )
+      );
+  end if;
+
+  if p_surface in ('platform', 'super')
+     and to_regclass('public.csp_product_certifications') is not null
+     and to_regclass('public.csp_sales_products') is not null then
+    select coalesce(jsonb_agg(jsonb_build_object(
+      'id', cert.id,
+      'kind', 'seller',
+      'course_id', cert.product_id,
+      'course_title', coalesce(nullif(btrim(prod.product_key), ''), 'Course'),
+      'product_key', prod.product_key,
+      'learner_name', coalesce(
+        nullif(btrim(p.display_name), ''),
+        nullif(btrim(u.full_name), ''),
+        'Learner'
+      ),
+      'status', cert.status,
+      'score', cert.score,
+      'issued_at', cert.passed_at,
+      'expires_at', null
+    ) order by prod.product_key, cert.passed_at desc nulls last), '[]'::jsonb)
+    into v_seller
+    from public.csp_product_certifications cert
+    left join public.csp_sales_products prod on prod.id = cert.product_id
+    left join public.csp_partner_profiles p on p.id = cert.partner_id
+    left join lateral (
+      select full_name
+      from public.users
+      where auth_user_id = cert.learner_auth_user_id
+      limit 1
+    ) u on true
+    where cert.status in ('passed', 'expired', 'revoked');
+  end if;
+
+  return jsonb_build_object(
+    'certificates',
+    coalesce(v_studio, '[]'::jsonb) || coalesce(v_seller, '[]'::jsonb)
+  );
+end;
+$$;
+
 revoke all on function public._academy_v2_caller_organization_id() from public, anon;
 revoke all on function public.list_academy_studio_categories(text) from public, anon;
 revoke all on function public.upsert_academy_studio_category(text, text, text) from public, anon;
@@ -1132,6 +1232,7 @@ revoke all on function public.delete_academy_studio_module(uuid) from public, an
 revoke all on function public.reorder_academy_studio_modules(uuid, uuid[]) from public, anon;
 revoke all on function public.record_academy_studio_lesson_progress(uuid, uuid) from public, anon;
 revoke all on function public.list_academy_studio_participants(text) from public, anon;
+revoke all on function public.list_academy_studio_certificates(text) from public, anon;
 
 grant execute on function public.list_academy_studio_categories(text) to authenticated;
 grant execute on function public.upsert_academy_studio_category(text, text, text) to authenticated;
@@ -1149,6 +1250,7 @@ grant execute on function public.delete_academy_studio_module(uuid) to authentic
 grant execute on function public.reorder_academy_studio_modules(uuid, uuid[]) to authenticated;
 grant execute on function public.record_academy_studio_lesson_progress(uuid, uuid) to authenticated;
 grant execute on function public.list_academy_studio_participants(text) to authenticated;
+grant execute on function public.list_academy_studio_certificates(text) to authenticated;
 
 do $verify$
 begin
@@ -1161,7 +1263,8 @@ begin
      or to_regprocedure('public.unpublish_academy_studio_course(uuid)') is null
      or to_regprocedure('public.upsert_academy_studio_module(uuid,text,uuid,text,jsonb,integer,integer)') is null
      or to_regprocedure('public.record_academy_studio_lesson_progress(uuid,uuid)') is null
-     or to_regprocedure('public.list_academy_studio_participants(text)') is null then
+     or to_regprocedure('public.list_academy_studio_participants(text)') is null
+     or to_regprocedure('public.list_academy_studio_certificates(text)') is null then
     raise exception 'academy_v6_publication_objects_missing' using errcode = 'P0001';
   end if;
 end

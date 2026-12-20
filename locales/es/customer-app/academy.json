@@ -279,7 +279,24 @@
       "enrolled": "Inscrito",
       "in_progress": "En curso",
       "completed": "Completado"
-    }
+    },
+    "certificatesUnavailable": "Los certificados emitidos no están disponibles hasta que se activen las credenciales de Academy.",
+    "certificatesEmpty": "Aún no hay certificados emitidos.",
+    "certificatesCourse": "Curso",
+    "certificatesStatus": "Estado",
+    "certificatesScore": "Puntuación",
+    "certificatesIssued": "Emitido",
+    "certificatesLearner": "Participante",
+    "materialsEmpty": "Aún no se han añadido archivos ni enlaces del curso.",
+    "materialsCourse": "Curso",
+    "materialsChapter": "Capítulo",
+    "materialsFiles": "Archivos",
+    "materialsLinks": "Enlaces",
+    "settingsPassingThreshold": "Puntuación mínima predeterminada",
+    "settingsLanguages": "Idiomas del curso",
+    "settingsCertificationCourses": "Cursos de certificación",
+    "settingsIssuerReady": "Los datos de la empresa están listos para los certificados.",
+    "settingsIssuerIncomplete": "Añada los datos de empresa que faltan antes de poder emitir certificados."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

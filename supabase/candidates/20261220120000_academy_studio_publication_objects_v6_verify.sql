@@ -18,6 +18,7 @@ select
   (to_regprocedure('public.reorder_academy_studio_modules(uuid,uuid[])') is not null) as reorder_modules,
   (to_regprocedure('public.record_academy_studio_lesson_progress(uuid,uuid)') is not null) as lesson_progress,
   (to_regprocedure('public.list_academy_studio_participants(text)') is not null) as list_participants,
+  (to_regprocedure('public.list_academy_studio_certificates(text)') is not null) as list_certificates,
   (
     select pg_get_constraintdef(oid)
     from pg_constraint

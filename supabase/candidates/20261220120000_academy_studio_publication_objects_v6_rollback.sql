@@ -4,6 +4,7 @@
 -- Restores the original four-locale language check only when no extra
 -- languages have been stored.
 
+drop function if exists public.list_academy_studio_certificates(text);
 drop function if exists public.list_academy_studio_participants(text);
 drop function if exists public.record_academy_studio_lesson_progress(uuid, uuid);
 drop function if exists public.reorder_academy_studio_modules(uuid, uuid[]);
