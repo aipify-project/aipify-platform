@@ -1,0 +1,8 @@
+-- Recovery for Production cleanup V4.
+-- Permanent delete cannot be reconstructed from this repository.
+-- If prepare, drop, child cleanup, or finalize fails, restore foreign keys from
+-- public.aipify_unused_cleanup_v4_fks where dropped = true and restored = false,
+-- one constraint at a time, then drop the V4 state tables.
+-- If unused rows were already deleted, restore the affected rows from the
+-- environment backup taken immediately before apply. Do not recreate dummy companies.
+-- Ensure trust_audit_events_immutable remains enabled after any recovery.

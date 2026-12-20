@@ -1,5 +1,5 @@
 AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT
-Date: 19.12.2026
+Date: 20.12.2026
 OVERALL_COMPLETE=false
 CODE_LIVE=true
 OWNER_E2E=false
@@ -108,10 +108,21 @@ Apply results:
 The leftover Bedriftsystem test identity is not completely gone. Clean registration is not ready. Next registration must wait until leftover auth, membership, growth-partner profile, and leftover company are deleted.
 A follow-up cleanup V3 pack is required. V3 deletes only unused fixture trust audit rows, re-enables the immutable trigger, then continues the same seller-preserving deletes. Preserved customer audit history is not deleted.
 
+Cleanup V3 apply 20.12.2026
+YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V3 executed after unchanged checksum, target, audit-scope, preserved-row, shared-relation, and backup checks.
+Checksums matched the approved V3 pack:
+- production_unused_test_account_cleanup_v3.sql 10ac1c6b2c3c48b3f458b617c4c31131ae62d0f0570de8ad116518290dc637be
+- production_unused_test_account_cleanup_v3.recovery.sql 5d4bddd8cc9cb74c87d2290c2178c757eaf7d4b2e84b00ef16593d8594a8d76e
+Eight unused customer targets were unchanged. Targeted trust audit rows were 2, both on unused fixture AIP-000045, actions platform_customer_lifecycle_suspend and platform_customer_lifecycle_reactivate. Leftover identity had 0 trust audit user rows. Preserved customers had 165 trust audit rows that V3 must not delete. No targeted company or user was shared with a preserved customer. Platform admins remained 3. Three seller relations remained.
+Fresh completed logical backup was taken immediately before apply: schema, data, and role dumps completed 2026-12-20T00:35:23Z. Latest completed physical backup remains 2026-12-19T05:26:11Z. PITR disabled. WAL-G enabled.
+Unchanged cleanup V3 failed closed twice. Customer delete cascaded across 2487 customer foreign-key children while max_locks_per_transaction is 64. PostgreSQL raised out of shared memory on public.aipify_action_center_execution_reflections. Both attempts rolled back. Post-failure counts remain customers 11, auth users 18, company users 13, companies 25, seller relations 3, invoices 1. The eight unused customer targets remain. AIP-000045 still has the 2 fixture audit rows. Leftover auth, leftover company, leftover membership, and leftover growth-partner profile remain. Trust audit immutable trigger remains enabled. Preserved AIP-000001/000002/000003 remain active. Paying-customer invoice and subscriptions remain. Preserved trust audit rows remain 162 / 0 / 3.
+The leftover Bedriftsystem test identity is not completely gone. Clean registration is not ready. Next registration must wait until leftover auth, membership, growth-partner profile, and leftover company are deleted.
+A follow-up cleanup V4 pack is required. V4 keeps the same eight targets and leftover identity, drops customer and organization foreign keys in small batches, deletes unused fixture child rows without a single cascade, then deletes the unused parents and leftover identity, and restores the foreign keys.
+
 Cleanup status
-Production: lifecycle, success, registry, and recategorize V2 applied. Unused cleanup V2 failed closed on immutable trust audit rows. Follow-up cleanup V3 pack required.
+Production: lifecycle, success, registry, and recategorize V2 applied. Unused cleanup V2 failed closed on immutable trust audit rows. Unused cleanup V3 failed closed on cascade lock exhaustion. Follow-up cleanup V4 pack required.
 Staging: applied. 4 unused fixtures deleted. Remaining commercial fixture preserved. Two onboarding fixtures remain held pending unused-proof.
-Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Leftover identity remains because cleanup V2 failed closed. Clean registration is not ready.
+Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Leftover identity remains because cleanup V3 failed closed. Clean registration is not ready.
 
 Staging / Production gates
 Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger. Those Production-only replacements were not invented on Staging. Representative environment remains Production live reads.
@@ -135,13 +146,13 @@ Verification so far
 - LEFTOVER_TEST_IDENTITY_GONE and CLEAN_REGISTRATION_READY remain false.
 
 OPEN
-1. Owner YES for Production cleanup V3 that removes unused fixture trust audit rows, then deletes the eight unused customers and leftover identity while preserving seller relations
+1. Owner YES for Production cleanup V4 that batches foreign-key and child-row cleanup, then deletes the eight unused customers and leftover identity while preserving seller relations
 2. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
 3. Agent 3 free-customer writer/license candidate before free accounts receive a customer row without a paid subscription
 4. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish
 5. General Academy learning for accounts without a customer still depends on the existing Academy customer contract
 6. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces
-7. Agent 1 seller relations remain three suspended partners. Agent 3 Production writers remain absent. Agent 7 remaining certificate stays on a suspended partner that cleanup V3 must preserve.
+7. Agent 1 seller relations remain three suspended partners. Agent 3 Production writers remain absent. Agent 7 remaining certificate stays on a suspended partner that cleanup V4 must preserve.
 
 
 Welcome/security onboarding remains queued.

@@ -1,7 +1,7 @@
 AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V3_YES_PACK
 Owner: Agent 2
-This pack is a request only. It is not an owner YES.
-Protected Production SQL in this pack is not applied.
+This pack was the cleanup V3 request. Owner YES YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V3 was granted 20.12.2026.
+Unchanged cleanup V3 failed closed on cascade lock exhaustion and made no partial delete. See cleanup V4 pack.
 
 Environment: Production Core qbcqoixhrvhnuwphefvw
 
