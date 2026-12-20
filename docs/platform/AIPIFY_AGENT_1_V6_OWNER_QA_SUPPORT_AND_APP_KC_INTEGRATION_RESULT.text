@@ -29,6 +29,7 @@ PRODUCTION READ-ONLY FACTS
   because marketing-public rows are excluded entirely.
 
 PROTECTED
+SQL artifact commit: 77310a4d186e61883b6e8273572ff2fedc3246a0
 Staging SQL remains unapplied. YES tokens stay closed until owner YES.
 Support two-way LIVE and APP knowledge LIVE content remain blocked on those tokens.
 FAQ closure cannot be claimed while Norwegian published APP FAQ is empty.
