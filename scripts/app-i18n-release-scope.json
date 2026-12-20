@@ -200,6 +200,7 @@
     "customer-app/portalStructure.json:portalStructure.customerAcademy.eyebrow": "AIPIFY ACADEMY",
     "customer-app/portalStructure.json:portalStructure.integrations.providerNames.unonight": "Unonight",
     "customer-app/companionPlatformKnowledge.json:companionPlatformKnowledge.integrationIntelligence.providers.unonight.displayName": "Unonight",
+    "customer-app/companionPlatformKnowledge.json:companionPlatformKnowledge.proactive.signalLine": "{title} — {severity} ({sourceModule})",
     "customer-app/settings.json:billingCommercial.unonight": "Unonight",
     "customer-app/dashboard.json:globalExpansion.unonight": "Unonight",
     "customer-app/dashboard.json:enterpriseReadinessEngine.unonight": "Unonight",
