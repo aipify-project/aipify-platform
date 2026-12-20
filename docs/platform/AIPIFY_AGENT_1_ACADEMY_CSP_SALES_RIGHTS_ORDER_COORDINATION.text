@@ -63,12 +63,18 @@ CURRENT PRODUCTION READONLY FACTS
 Production Core: qbcqoixhrvhnuwphefvw
 V4.1 writer and link gate remain live. Not reapplied.
 Agent 7 combined pack remains live. Not reapplied.
+PR #1233 ordinary sales-rights order repair is Production LIVE on both
+aliases. Follow-up catalog delivery reuses csp_get_partner_overview and
+published csp_sales_products. It does not create a parallel catalog.
 get_growth_portal_access is absent; approved public sellers now enter
 through the growth profile gate.
 Owner application remains certification_required / pending.
 Linked registry remains cancelled and marked removed.
 Owner has no CSP partner. Sales link remains closed.
 Existing owner application was not approved or restored.
+Published SALE products: 2. Selling CSP partners: 0.
+Agent 7 bind helper remains live and binds learner certificates only
+to an existing non-blocked CSP partner.
 
 ================================================================================
 AGENT 7 REMAINING

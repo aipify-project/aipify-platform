@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { listCallerAcademyCertificates } from "@/lib/certified-sales-partner/academy/caller-certificate";
+import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
 import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations-center/certification-gate";
-import { publicSellerProductSalesRightsGranted } from "@/lib/platform/public-seller-application-review";
+import { growthPartnerProductCertificationAllowsSale } from "@/lib/growth-partner-attribution/product-certification";
 import {
   loadPublicSellerProductSaleState,
   preparePublicSellerSalesJourney,
@@ -45,16 +46,9 @@ export async function GET(request: Request) {
     const sale = await loadPublicSellerProductSaleState(user.id);
     const partnerStatus = sale.profile?.partnerStatus ?? listed.partner.status;
     const certificationStatus = sale.profile?.certificationStatus ?? null;
-    const salesRightsGranted = sale.profile
-      ? publicSellerProductSalesRightsGranted({
-          partnerStatus,
-          certificationStatus,
-          cspStatus: sale.cspStatus,
-          productCertificationStatus: sale.productCertificationPassed ? "passed" : null,
-        })
-      : growthPartnerSalesRightsGranted(listed.partner.status, certificationStatus);
 
     const certificates = [];
+    let anyProductSaleOpen = false;
     for (const row of listed.certificates) {
       let issuerKind: "platform" | "company" = row.issuerKind;
       let issuerName = "";
@@ -72,6 +66,13 @@ export async function GET(request: Request) {
       } else {
         continue;
       }
+      const productSalesRightsGranted =
+        issuerKind !== "platform"
+          ? false
+          : sale.profile
+            ? await growthPartnerProductCertificationAllowsSale(sale.profile.profileId, row.productKey)
+            : isCspPublicSellingStatus(sale.cspStatus ?? listed.partner.status);
+      if (productSalesRightsGranted) anyProductSaleOpen = true;
       certificates.push({
         productKey: row.productKey,
         status: "passed",
@@ -87,8 +88,14 @@ export async function GET(request: Request) {
         certificateId: row.certificateId,
         verifyPath: `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${row.certificateId}`,
         downloadPath: `/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(row.productKey)}`,
+        productSalesRightsGranted,
       });
     }
+
+    const salesRightsGranted = sale.profile
+      ? anyProductSaleOpen
+      : anyProductSaleOpen ||
+        growthPartnerSalesRightsGranted(listed.partner.status, certificationStatus);
 
     return NextResponse.json(
       {

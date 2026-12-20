@@ -32,6 +32,29 @@ test("platform sellers overview loads public seller applications", () => {
   assert.match(signup, /ensureCanonicalCspPartnerForPublicSeller/);
   const academy = readFileSync(join(ROOT, "app/api/certified-sales-partner/academy/courses/route.ts"), "utf8");
   assert.match(academy, /preparePublicSellerSalesJourney/);
+  const catalog = readFileSync(
+    join(ROOT, "lib/sales-partner-commercial-product/seller-aipify-catalog-load.ts"),
+    "utf8",
+  );
+  const overlay = readFileSync(
+    join(ROOT, "lib/sales-partner-commercial-product/public-seller-catalog-overlay.ts"),
+    "utf8",
+  );
+  const certificates = readFileSync(
+    join(ROOT, "app/api/certified-sales-partner/academy/certificates/route.ts"),
+    "utf8",
+  );
+  const canonical = readFileSync(join(ROOT, "lib/platform/public-seller-canonical-csp.ts"), "utf8");
+  assert.match(catalog, /preparePublicSellerSalesJourney/);
+  assert.match(catalog, /loadEligiblePublicSellerPublishedCatalogSeed/);
+  assert.match(catalog, /csp_get_partner_overview/);
+  assert.match(canonical, /csp_sales_products/);
+  assert.match(canonical, /publicSellerRegistryEligible/);
+  assert.match(canonical, /learner_auth_user_id/);
+  assert.match(overlay, /growthPartnerProductCertificationAllowsSale/);
+  assert.match(overlay, /loadPublicSellerCertificationStatusByProductKey/);
+  assert.match(certificates, /growthPartnerProductCertificationAllowsSale/);
+  assert.match(certificates, /productSalesRightsGranted/);
 });
 
 test("public seller application labels exist in every active platform locale", () => {

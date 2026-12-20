@@ -4,6 +4,7 @@
  * Never silently omits published SALE products when variant lookup fails.
  */
 
+import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { isCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
@@ -11,8 +12,9 @@ import { evaluateCspCopyLinkEligibility } from "@/lib/certified-sales-partner/co
 import {
   CSP_LINK_ELIGIBLE_PARTNER_STATUSES,
   parsePartnerOverview,
+  type CspParsedOverview,
 } from "@/lib/certified-sales-partner/partner-overview";
-import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
+import { parseCspPortalView, type CspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { enrichCatalogProductsWithApprovedMedia } from "@/lib/product-catalog/content-media-enrich";
 import { buildPartnerStorefrontViewModel } from "@/lib/product-catalog/partner-storefront-view-model";
 import {
@@ -43,7 +45,10 @@ import type {
   SellerSalesProductInput,
 } from "./seller-sales-products";
 import { overlayPublicSellerCatalog } from "./public-seller-catalog-overlay";
-import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  loadEligiblePublicSellerPublishedCatalogSeed,
+  preparePublicSellerSalesJourney,
+} from "@/lib/platform/public-seller-canonical-csp";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import type {
   SellerAipifyCatalogLoadResult,
@@ -169,8 +174,61 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   if (user) {
     await preparePublicSellerSalesJourney({ supabase: input.supabase, authUserId: user.id });
   }
-  const catalog = await loadCspSellerAipifyCatalogForPanel(input);
+  let catalog = await loadCspSellerAipifyCatalogForPanel(input);
+  if (user && catalog.notice === "partner_not_found") {
+    catalog = await loadCspSellerAipifyCatalogForPanel(input);
+  }
+  if (user && catalog.notice === "partner_not_found") {
+    const published = await loadPublishedPublicSellerCatalogForPanel(input, user.id);
+    if (published) catalog = published;
+  }
   return overlayPublicSellerCatalog({ supabase: input.supabase, catalog });
+}
+
+async function loadPublishedPublicSellerCatalogForPanel(
+  input: { supabase: SupabaseClient; locale: string },
+  authUserId: string,
+): Promise<SellerAipifyCatalogLoadResult | null> {
+  const seed = await loadEligiblePublicSellerPublishedCatalogSeed(authUserId);
+  if (!seed) return null;
+  const overview: CspParsedOverview = {
+    partnerId: seed.partnerId,
+    partnerStatus: seed.partnerStatus,
+    displayName: null,
+    country: null,
+    legalBusinessName: null,
+    agreementAccepted: null,
+    products: seed.products.map((row) => ({
+      id: row.id,
+      productKey: row.productKey,
+      fixedCommissionAmount: row.fixedCommissionAmount,
+      currency: row.currency,
+      certificationStatus: row.certificationStatus,
+    })),
+    certifications: seed.certifications.map((row) => ({
+      productId: row.productId,
+      productKey: row.productKey,
+      status: row.status,
+      score: null,
+      passedAt: null,
+    })),
+  };
+  const portal: CspPortalView = parseCspPortalView({
+    found: true,
+    partner: { id: seed.partnerId, status: seed.partnerStatus },
+    products: seed.products.map((row) => ({
+      id: row.id,
+      product_key: row.productKey,
+      certification_status: row.certificationStatus,
+    })),
+    certifications: seed.certifications.map((row) => ({
+      product_id: row.productId,
+      product_key: row.productKey,
+      status: row.status,
+    })),
+    links: [],
+  });
+  return projectSellerAipifyCatalogFromOverview(input, overview, portal);
 }
 
 async function loadCspSellerAipifyCatalogForPanel(input: {
@@ -225,6 +283,14 @@ async function loadCspSellerAipifyCatalogForPanel(input: {
     });
   }
 
+  return projectSellerAipifyCatalogFromOverview(input, overview, portal);
+}
+
+async function projectSellerAipifyCatalogFromOverview(
+  input: { supabase: SupabaseClient; locale: string },
+  overview: CspParsedOverview,
+  portal: CspPortalView,
+): Promise<SellerAipifyCatalogLoadResult> {
   const sellerActive =
     overview.partnerStatus !== null &&
     (CSP_LINK_ELIGIBLE_PARTNER_STATUSES as readonly string[]).includes(overview.partnerStatus);
