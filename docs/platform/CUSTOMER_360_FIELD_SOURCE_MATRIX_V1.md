@@ -15,9 +15,9 @@ Branch: `fix/customer-360-core-profile-product-truth-v1-20261127`
 | Sign-in email | Auth identity | Read-only | Identity panel (`get_platform_portal_customer_identity`) | High-risk `update_platform_portal_customer_contact_email` | Super Admin high-risk gate | LIVE (high-risk) |
 | Operational contact email | Customer / identity contact email | Read-only | Detail + identity | Same high-risk contact-email RPC | Super Admin high-risk gate | LIVE (high-risk) |
 | Workspace / display name | Organization / customer name | Company + hero | `customer.name` | No APP write; Platform commercial flows | Platform admin | LIVE read; write via existing commercial paths |
-| Legal company name | Customer legal name / registration profile | Company tab read-only | `customer.legalName` | **No ordinary write** — Support ticket → Platform high-risk | High-risk / Core gate | CORE_GATE_PENDING for ordinary Platform edit |
-| Organization number | Registration / customer | Company tab read-only | `organizationNumber` | High-risk only | High-risk | CORE_GATE_PENDING ordinary edit |
-| Company website / company phone / company address | `organization_registration_profiles` (when present) | Company tab when stored | Detail when present | Candidate: `docs/platform/NOT_APPLIED_company_profile_contact_write_v2.sql` | Owner YES + apply | CORE_GATE_PENDING |
+| Legal company name | Customer legal name / registration profile | Company tab read-only | `customer.legalName` | Candidate writer `update_platform_portal_customer_legal_identity` | Authorized Platform Admin + confirmation | CORE_GATE_PENDING until YES apply |
+| Organization number | Registration / customer | Company tab read-only | `organizationNumber` | Same legal-identity writer; country-aware | Authorized Platform Admin + confirmation | CORE_GATE_PENDING until YES apply |
+| Company website / company phone / company address | `organization_registration_profiles` (when present) | Company tab when stored | Detail when present | Live RPC `update_platform_portal_customer_company_address` | Authorized Platform Admin + confirmation | Writer LIVE; save still fails without registration profile until ensure V2 YES |
 | Invoice address | Billing / invoicing tables when present | Relationship / invoices | Commercial / invoicing panels | Billing-owned — not this job | Billing auth | Not invented here |
 | Domains | `customer_domains` / portal detail | Install / domains | Detail domains | Domain installation panel | Platform admin | LIVE |
 | Installations | Installation rows | Install surfaces | Detail + runtime delivery | Domain/install panels | Platform admin | LIVE |
@@ -44,4 +44,4 @@ They are intentionally different layers. UI now labels Success as a provisioning
 - Platform: existing commercial plan, license provisioning, domain installation, Website Kompis activation (when eligible), high-risk contact email  
 - APP → Support: real ticket create with account category + prefill for locked company/legal fields  
 
-Not operative without owner YES: ordinary Platform edit of legal name, org.nr, company address/phone/website (SQL candidates under `docs/platform/NOT_APPLIED_*`).
+Not operative without owner YES: legal name / org.nr writer, organization administrator invite writer, and company-address ensure V2. See `docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_PROTECTED_WRITERS_V1_YES_PACK.text`.

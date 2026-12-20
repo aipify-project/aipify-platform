@@ -1,0 +1,52 @@
+# RESULT — AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3
+Date: 2026-12-20
+Agent: 2
+Branch: agent2/customer-360-core-truth-v3
+Commit: 8fb04222af3ea23eb4f3055a6a79fe060700d2c0
+Comparison customer: AIP-000001 (read-only). No customer-specific patch.
+
+OVERALL_COMPLETE=NO
+PRODUCTION_LIVE=NO
+PROTECTED_SQL_APPLY=NO
+MAIL_SEND=NO
+
+================================================================================
+CORE FACTS USED (Production read-only, no PII copied)
+================================================================================
+Registered memberships on the comparison customer company: 5 real users.
+Organization memberships on the customer id: 5.
+Show 5 with list and definition. Do not fake 1.
+Last recorded sign-in remains the Core last_login_at source.
+Website Kompis, Kompis Bedrift, and Sales Partner commercial modules are licensed/enabled.
+Sales Partner program license is starter/active. Seller setup/zero sellers is not suspension.
+Kompis Bedrift grant is time-limited admin_manual, capacity 15, expires 2027-01-02.
+Invoice and subscription snapshots store EUR 299 lifetime. Do not relabel to NOK.
+Paid KPI 0 is placeholder exclusion (KID placeholder, no provider payment id).
+Support tickets for this customer are stored on company_id: 8 tickets, 0 open.
+CSP/merchant ledger counts for this customer: 0.
+Legal name is present. Organization number is not registered.
+Company-address ensure in Production still uses invalid CHECK literals.
+
+================================================================================
+ORDINARY CODE IN THIS COMMIT
+================================================================================
+A01–A05 User counts overlay company users and organization memberships. Card shows list.
+B01–B06 Platform company reads now follow APP identity fallback. Address/contact writers already exist; save still blocked by ensure V2 until YES.
+B03 Legal-identity UI and API are wired and fail closed until the writer is applied.
+B07 Invite prepare/execute is wired to the candidate writer and fail closed if missing. Mail disconnected.
+C01–C08 Product truth uses licensed module keys, Sales Partner license snapshot, and grant window trial/expired.
+C09 Invoice UI keeps stored EUR snapshot and distinguishes document-paid vs verified cash.
+D01–D04 Sales merchant + CSP ledger, support list, and support company_id filter are on the customer card.
+E01–E06 Sellers tab is Aipify seller register. Common product filter. Applications-to-review loads on overview and sellers.
+S01–S09 Merchant sellers stay on the customer card. No Sales Partner customer overview created.
+
+================================================================================
+REMAINING GATES
+================================================================================
+YES_STAGING_CUSTOMER_360_PROTECTED_WRITERS_V1
+YES_PRODUCTION_CUSTOMER_360_PROTECTED_WRITERS_V1
+Mail send: separate YES after invite writer is live.
+CI / merge / both Production aliases / owner journey: not yet recorded in this RESULT.
+
+YES pack:
+docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_PROTECTED_WRITERS_V1_YES_PACK.text
