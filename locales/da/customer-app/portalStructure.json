@@ -217,7 +217,7 @@
       "exploreAvailable": "Udforsk tilgængelige Business Packs",
       "viewUpgradeOptions": "Se opgraderingsmuligheder",
       "contactSales": "Kontakt salg",
-      "contactSupport": "Kontakt support",
+      "contactSupport": "Kontakt kundeservice",
       "currentPlan": "Nuværende plan",
       "requiredPlan": "Tilgængelig fra",
       "requiredPlanValue": "Business",
@@ -997,61 +997,61 @@
       "errorGuidance": {
         "actions": {
           "retry": "Prøv igen",
-          "findKey": "Hjælp med at finde min nøgle",
-          "contactSupport": "Kontaktstøtte"
+          "findKey": "Hjælp til at finde min nøgle",
+          "contactSupport": "Kontakt kundeservice"
         },
         "findKeyHref": "/app/support/knowledge",
-        "contactSupportHref": "/app/support/contact",
+        "contactSupportHref": "/app/support/requests?new=1",
         "unauthorized": {
           "title": "Forbindelsesnøglen blev ikke accepteret",
-          "body": "Det eksterne system afviste de to. Det betyder normalt, at nøglen er forkert, forkert eller mangler nødvendige læsereferencer.",
+          "body": "Det eksterne system afviste legitimationsoplysningerne. Det betyder som regel, at nøglen er forkert, udløbet eller mangler nødvendige læserettigheder.",
           "checklist": {
-            "verifyKey": "Verificér at du kopierede den fulde tilslutningsnøgle uden ekstra mellemrum.",
-            "readOnly": "Bekræft, at nøglen kun har read- kun tilladelser til de scope Aipify liste.",
-            "notRevoked": "Check nøglen er ikke blevet tilbagekaldt i din eksterne platform.",
-            "correctProject": "Sørg for at vælge den korrekte lager. site. eller projekter."
+            "verifyKey": "Kontrollér, at du kopierede hele forbindelsesnøglen uden ekstra mellemrum.",
+            "readOnly": "Bekræft, at nøglen har skrivebeskyttede rettigheder til de omfang, Aipify angav.",
+            "notRevoked": "Kontrollér, at nøglen ikke er tilbagekaldt i den eksterne platform.",
+            "correctProject": "Sørg for, at du valgte den rigtige butik, det rigtige websted eller projekt."
           }
         },
         "network": {
           "title": "Kunne ikke nå det eksterne system",
-          "body": "Aipify kunne ikke oprette forbindelse til leverandøren. Dette kan være et midlertidigt netværksproblem, eller udbyderen kan være utilgængelig.",
+          "body": "Aipify kunne ikke oprette forbindelse til udbyderen. Det kan være et midlertidigt netværksproblem, eller udbyderen kan være utilgængelig.",
           "checklist": {
-            "connectivity": "Tjek din internetforbindelse og prøv igen.",
-            "providerStatus": "Verificér den eksterne platform er online og tilgængelig.",
-            "retryLater": "Vent et par minutter og køre Test forbindelsen igen."
+            "connectivity": "Kontrollér internetforbindelsen, og prøv igen.",
+            "providerStatus": "Bekræft, at den eksterne platform er online og tilgængelig.",
+            "retryLater": "Vent et par minutter, og kør Test forbindelsen igen."
           }
         },
         "invalidScope": {
-          "title": "De godkendte tilladelser matcher ikke",
-          "body": "Aipify Forbindelsesnøglen omfatter ikke læsetilladelser til brug for denne integration.",
+          "title": "De godkendte rettigheder stemmer ikke",
+          "body": "Forbindelsesnøglen indeholder ikke de læserettigheder, Aipify har brug for til denne integration.",
           "checklist": {
-            "readOnly": "Opret en ny nøgle med read- only scope, der er opført i opsætningsguiden.",
-            "approvedScopes": "Sammenlign godkendte skoper i Aipify med tilladelser på den eksterne nøgle.",
-            "regenerateKey": "Regenerér nøglen efter opdatering af opgaver, og indsæt derefter den nye nøgle."
+            "readOnly": "Opret en ny nøgle med skrivebeskyttede omfang, der er angivet i opsætningsguiden.",
+            "approvedScopes": "Sammenlign godkendte omfang i Aipify med rettighederne på den eksterne nøgle.",
+            "regenerateKey": "Generér nøglen igen, når rettighederne er opdateret, og indsæt den nye nøgle."
           }
         },
         "missingEnv": {
-          "title": "Integrationskonfiguration er ufuldstændig",
-          "body": "En nødvendig platformindstilling er forkert. Din organisation admin eller Aipify kundeservice kan være nødt til at fuldføre konfiguration.",
+          "title": "Integrationsopsætningen er ufuldstændig",
+          "body": "En påkrævet platformsindstilling mangler. Organisationens administrator eller Aipifys kundeservice kan skulle fuldføre opsætningen.",
           "checklist": {
-            "contactAdmin": "Kontakt din organisationsadministrator for at verificere integration.",
-            "supportTicket": "Åbn en supportanmodning med din udbyder navn og setup step."
+            "contactAdmin": "Kontakt organisationens administrator for at kontrollere integrationsindstillingerne.",
+            "supportTicket": "Opret en kundeservicesag med udbydernavn og opsætningstrin."
           }
         },
         "validationPending": {
-          "title": "Forbindelsesvalidering er stadig i gang",
-          "body": "Aipify er stadig at kontrollere forbindelsen. Dette kan tage et øjeblik efter at have gemt.",
+          "title": "Forbindelseskontrollen er stadig i gang",
+          "body": "Aipify kontrollerer stadig forbindelsen. Det kan tage et øjeblik, efter legitimationsoplysningerne er gemt.",
           "checklist": {
-            "wait": "Vent et par sekunder og prøv igen.",
-            "retryTest": "Klik på Test forbindelsen en gang mere."
+            "wait": "Vent et par sekunder, og prøv igen.",
+            "retryTest": "Klik på Test forbindelsen én gang mere."
           }
         },
         "unknown": {
-          "title": "Der skete noget uventet.",
-          "body": "Forbindelsestesten lykkedes ikke. Gennemgå din opsætning og prøv igen, eller kontakt support, hvis problemet fortsætter.",
+          "title": "Der skete noget uventet",
+          "body": "Forbindelsestesten lykkedes ikke. Gennemgå opsætningen, og prøv igen, eller kontakt kundeservice, hvis problemet fortsætter.",
           "checklist": {
-            "verifySetup": "Gå gennem opsætningstrin og bekræfte read- only permissions.",
-            "retryTest": "Kør Test forbindelsen igen efter kontrol af din nøgle."
+            "verifySetup": "Gennemgå opsætningstrinnene, og bekræft skrivebeskyttede rettigheder.",
+            "retryTest": "Kør Test forbindelsen igen, når nøglen er kontrolleret."
           }
         }
       },
@@ -1083,80 +1083,80 @@
         "contractIncompleteBody": "Integrationsopsætningen er ikke komplet. Kontakt administrator.",
         "panels": {
           "invalid_token": {
-            "title": "Forbindelsesnøgle er ikke gyldig",
-            "body": "Den gemte nøgle er ikke længere valid. create a new {credentialName} til {adminName} og prøv igen."
+            "title": "Forbindelsesnøglen er ikke gyldig",
+            "body": "Den gemte nøgle er ikke længere gyldig. Opret en ny {credentialName} i {adminName}, og prøv igen."
           },
           "revoked_token": {
-            "title": "Forbindelsesnøgle blev tilbagekaldt",
-            "body": "Denne nøgle blev tilbagekaldt i {adminName}. Opret en ny {credentialName} og prøv igen."
+            "title": "Forbindelsesnøglen er tilbagekaldt",
+            "body": "Denne nøgle blev tilbagekaldt i {adminName}. Opret en ny {credentialName}, og prøv igen."
           },
           "credential_unavailable": {
-            "title": "Forbindelsesnøgle ikke tilgængelig",
-            "body": "Aipify kunne ikke bruge den gemte forbindelsesnøgle. Opdatér nøglen og prøv igen."
+            "title": "Forbindelsesnøglen er utilgængelig",
+            "body": "Aipify kunne ikke bruge den gemte forbindelsesnøgle. Opdater nøglen, og prøv igen."
           },
           "rotation_required": {
-            "title": "Ny tilslutningsnøgle påkrævet",
-            "body": "Opret en ny {credentialName} til {adminName}Så sæt den her og test igen."
+            "title": "Ny forbindelsesnøgle kræves",
+            "body": "Opret en ny {credentialName} i {adminName}, indsæt den her, og test igen."
           },
           "unreachable": {
             "title": "{providerName} svarede ikke",
-            "body": "Aipify fik ikke kontakt med {providerName} lige nu. Tjek base-URL og prøv igen."
+            "body": "Aipify kunne ikke nå {providerName} lige nu. Kontrollér basis-URL'en, og prøv igen."
           },
           "server_error": {
-            "title": "{providerName} returneret serverfejl",
+            "title": "{providerName} returnerede en serverfejl",
             "body": "{providerName} returnerede en serverfejl under forbindelsestesten. Prøv igen senere."
           },
           "org_mismatch": {
-            "title": "Organisationsfejl",
-            "body": "Aipify Nøglen tilhører en anden organisation end denne."
+            "title": "Organisationen stemmer ikke",
+            "body": "Nøglen tilhører en anden organisation end dette Aipify-arbejdsområde."
           },
           "scope_mismatch": {
-            "title": "Nødvendig adgang mangler",
-            "body": "Forbindelsesnøglen indeholder ikke de nødvendige oplæse- only scop. create a new key with the appropried scop. color"
+            "title": "Påkrævet adgang mangler",
+            "body": "Forbindelsesnøglen indeholder ikke de påkrævede skrivebeskyttede omfang. Opret en ny nøgle med de godkendte omfang."
           },
           "unsupported_response": {
-            "title": "Uventet respons",
-            "body": "{providerName} respondentmen nyttelasten svarede ikke til den forventede tilslutningsaftale."
+            "title": "Uventet svar",
+            "body": "{providerName} svarede, men svaret matchede ikke den forventede forbindelseskontrakt."
           },
           "timeout": {
-            "title": "Tilslutning timet ud",
-            "body": "Forbindelsestesten er udløbet. Prøv igen kort."
+            "title": "Forbindelsen fik timeout",
+            "body": "Forbindelsestesten fik timeout. Prøv igen om lidt."
           },
           "bad_certificate": {
-            "title": "Certifikatet kunne ikke verificeres",
-            "body": "API @-@ certifikatet kunne ikke verificeres."
+            "title": "Certifikatet kunne ikke bekræftes",
+            "body": "API-certifikatet kunne ikke bekræftes. Kontakt kundeservice, hvis dette fortsætter."
           },
           "unsupported_api_version": {
-            "title": "API @-@ version ikke understøttet",
-            "body": "Denne API @-@ version er ikke understøttet ye. Contact Aipify kundeservice."
+            "title": "API-versionen understøttes ikke",
+            "body": "Denne API-version understøttes ikke endnu. Kontakt Aipifys kundeservice."
           },
           "malformed_response": {
-            "title": "Uventet respons",
-            "body": "{providerName} returnerede et uventet svar. Tjek base-URL og nøgle."
+            "title": "Uventet svar",
+            "body": "{providerName} returnerede et uventet svar. Kontrollér API-basis-URL'en og nøglen."
           },
           "placeholder_not_configured": {
-            "title": "Placeholder @-@ nøgle detekteret",
-            "body": "En pladsholder @-@ tilslutningsnøgle er konfigureret. Erstat den med en live {credentialName}."
+            "title": "Pladsholdernøgle registreret",
+            "body": "En pladsholder for forbindelsesnøgle er konfigureret. Erstat den med en rigtig {credentialName}."
           },
           "invalid_base_url": {
-            "title": "Ugyldig API @-@ adresse",
-            "body": "Angiv en gyldig HTTPS-adresse til dit {providerName}-miljø."
+            "title": "Ugyldig API-adresse",
+            "body": "Indtast en gyldig HTTPS-adresse til dit {providerName}-miljø."
           },
           "invalid_base_url_https": {
-            "title": "HTTPS påkrævet",
-            "body": "Den {providerName} Adresse skal begynde med httpsumbu."
+            "title": "HTTPS kræves",
+            "body": "{providerName}-adressen skal begynde med https://."
           },
           "invalid_base_url_email": {
-            "title": "URL påkrævet",
+            "title": "URL kræves",
             "body": "{providerName}-adressen skal være en URL, ikke en e-mailadresse."
           },
           "host_not_allowlisted": {
-            "title": "Adresse ikke tilladt",
-            "body": "Denne API @-@ adresse er ikke godkendt til {providerName}. Brug adressen fra din administrator."
+            "title": "Adressen er ikke tilladt",
+            "body": "Denne API-adresse er ikke godkendt til {providerName}. Brug adressen fra din administrator."
           },
           "contract_incomplete": {
-            "title": "Integrationsopsætningen er ufuldstændig",
-            "body": "Integrationsopsætningen er ikke komplet. Kontakt administrator."
+            "title": "Integrationsopsætningen er ikke komplet",
+            "body": "Integrationsopsætningen er ikke komplet. Kontakt din administrator."
           }
         }
       },
@@ -1405,7 +1405,7 @@
           "invitePartner": "Send invitation til partner",
           "selfService": "Gør det selv",
           "changeMethod": "Skift opsætningsmetode",
-          "contactSupport": "Kontakt supportteamet",
+          "contactSupport": "Kontakt kundeservice",
           "continueLater": "Fortsæt senere"
         },
         "responsibleParties": {
@@ -1426,7 +1426,7 @@
           "emptyTitle": "Har du brug for hjælp til opsætningen?",
           "emptyBody": "Åbn Kompis for vejledning, eller kontakt Aipify-support, hvis du foretrækker hjælp fra en person.",
           "openCompanion": "Åbn Kompis",
-          "contactSupport": "Kontakt support"
+          "contactSupport": "Kontakt kundeservice"
         },
         "steps": {
           "introduction": {
@@ -8972,8 +8972,8 @@
         "nextActionsTitle": "Anbefalede næste trin",
         "nextSubscription": "Se abonnement",
         "nextSubscriptionBody": "Kompis Bedrift er ikke licenseret her endnu. Åbn abonnement for plandetaljer.",
-        "nextSupport": "Kontakt support",
-        "nextSupportBody": "Spørg Aipify-support, hvis licens eller adgang har brug for hjælp.",
+        "nextSupport": "Kontakt kundeservice",
+        "nextSupportBody": "Spørg Aipifys kundeservice, hvis licens eller adgang har brug for hjælp.",
         "nextConnection": "Tjek produktberedskab",
         "nextConnectionBody": "Licensstatus kunne ikke bekræftes. Se forbindelsesdetaljer.",
         "nextEmployeesAdmin": "Gennemgå teamadgang",

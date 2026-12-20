@@ -1159,7 +1159,7 @@
       "noPendingEnrollment": "Starta installationen igen för att generera en ny QR-kod.",
       "notEnabled": "Inloggningsverifiering är inte aktiverad för detta konto.",
       "requiredByPolicy": "Din organisation kräver inloggningsverifiering. Den kan inte inaktiveras.",
-      "configError": "Inloggningsverifiering är tillfälligt otillgänglig. Kontakta support om detta kvarstår."
+      "configError": "Inloggningsverifiering är tillfälligt otillgänglig. Kontakta kundservice om detta kvarstår."
     },
     "googleAuthenticatorHint": "I Google Authenticator: kran + → Skanna QR-kod → välj Aipify-posten för att se din 6-siffriga kod.",
     "resetEnrollment": "Skapa nya QR-koder",
@@ -1327,7 +1327,7 @@
       "currentLicense": "Din nuvarande licens",
       "registeredLegacy": "Registrerat paket (tidigare avtal)",
       "myProducts": "Mina produkter",
-      "exploreProducts": "Utforska produkter",
+      "exploreProducts": "Produktbutik",
       "packagesTitle": "Paket och åtkomst",
       "packagesIntro": "Utforska Kompis-produkterna, se vad arbetsytan har åtkomst till och hitta rätt nästa steg.",
       "subscriptionIntro": "Se licensen, produkterna och kapaciteten som hör till din arbetsyta.",
@@ -1389,7 +1389,7 @@
       "viewSubscriptionDetails": "Visa abonnemang",
       "viewInvoices": "Öppna fakturor",
       "viewLicenseCenter": "Licenscenter",
-      "exploreProductsCta": "Utforska produkter",
+      "exploreProductsCta": "Utforska produktbutiken",
       "workspaceLabel": "Arbetsyta",
       "overallStatus": "Status",
       "tabOverview": "Översikt",

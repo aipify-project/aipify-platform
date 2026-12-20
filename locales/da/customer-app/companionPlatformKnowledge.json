@@ -259,11 +259,11 @@
       "connectIntegration": "Connect integration",
       "integrations": "Åbn Integrationer",
       "connectedIntegrations": "Vis tilsluttede integreringer",
-      "contactSupport": "Kontakt support",
-      "supportRequests": "Se supportforespørgsler",
+      "contactSupport": "Kontakt kundeservice",
+      "supportRequests": "Se kundeservicesager",
       "knowledgeCenter": "Læs om sikker forbindelse",
       "gettingStarted": "Kom i gang",
-      "aipifyCompanion": "Åbn Aipify Companion",
+      "aipifyCompanion": "Åbn Kompis",
       "commandBrief": "Åbn kommandokort",
       "sinceLastLogin": "Siden sidste login",
       "appNotifications": "Notifications",
@@ -1732,10 +1732,10 @@
         "description": "Godkendte vejledninger og FAQ artikler."
       },
       "contactSupport": {
-        "description": "Ræk op til Aipify @-@ støtten."
+        "description": "Kontakt Aipifys kundeservice."
       },
       "supportRequests": {
-        "description": "Spor åbne støtteanmodninger."
+        "description": "Følg åbne kundeservicesager."
       },
       "accountSecurity": {
         "description": "Password, to @-@ faktor autentificering, og sikkerhed bosættelser."
@@ -1884,12 +1884,12 @@
         "searchTerms": "web appinginstaller appinginstaller aipifypwatt- installer aipify webadmobilapp"
       },
       "contactSupport": {
-        "title": "Kontaktstøtte",
-        "directAnswer": "Aipify Få støtte fra Support → Kontakt support eller opret en anmodning under Support Requests.",
-        "explanation": "Inkludér kontekst fra Kompis når eskalerer dit spørgsmål er videresendt for at hjælpe holdet med at reagere hurtigt.",
-        "step1": "Åbn support → Kontakt Support.",
-        "step2": "Eller opret en sporede anmodning under Support Requests.",
-        "searchTerms": "kontakt supportName"
+        "title": "Kontakt kundeservice",
+        "directAnswer": "Kontakt Aipifys kundeservice, eller opret en sag under Kundeservice.",
+        "explanation": "Tag kontekst fra Kompis med ved eskalering, så spørgsmålet kan besvares hurtigere.",
+        "step1": "Åbn Kundeservice.",
+        "step2": "Eller opret en sag under Kundeservice.",
+        "searchTerms": "kontakt kundeservice|kundeservice|hjælp|support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS @-@ placering",

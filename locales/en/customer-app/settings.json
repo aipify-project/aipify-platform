@@ -816,7 +816,7 @@
       "currentLicense": "Your current license",
       "registeredLegacy": "Registered package (earlier agreement)",
       "myProducts": "My products",
-      "exploreProducts": "Explore products",
+      "exploreProducts": "Product store",
       "packagesTitle": "Packages and access",
       "packagesIntro": "Explore the Buddy products, see what this workspace can access, and find the right next step.",
       "subscriptionIntro": "See the license, products, and capacity linked to your workspace.",
@@ -878,7 +878,7 @@
       "viewSubscriptionDetails": "View subscription",
       "viewInvoices": "Open invoices",
       "viewLicenseCenter": "License center",
-      "exploreProductsCta": "Explore products",
+      "exploreProductsCta": "Explore the product store",
       "workspaceLabel": "Workspace",
       "overallStatus": "Status",
       "tabOverview": "Overview",
@@ -1722,7 +1722,7 @@
       "noPendingEnrollment": "Start setup again to generate a new QR code.",
       "notEnabled": "Sign-in verification is not enabled for this account.",
       "requiredByPolicy": "Your organization requires sign-in verification. It cannot be disabled.",
-      "configError": "Sign-in verification is temporarily unavailable. Contact support if this persists."
+      "configError": "Sign-in verification is temporarily unavailable. Contact customer service if this persists."
     }
   },
   "personalityEngine": {

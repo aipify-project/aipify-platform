@@ -151,6 +151,28 @@ const articlePage = readFileSync(
 assert.doesNotMatch(articlePage, /getPublicKnowledgeArticle|marketingArticle/);
 assert.match(articlePage, /renderAppPortalKnowledgePage/);
 
+const companionOverlay = readFileSync(
+  join(process.cwd(), "lib/app-portal/published-knowledge/companion.ts"),
+  "utf8",
+);
+const companionTurn = readFileSync(
+  join(process.cwd(), "lib/app/companion/chat-queue/execute-turn.ts"),
+  "utf8",
+);
+const supportAssistantSearch = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-assistant/search/route.ts"),
+  "utf8",
+);
+assert.match(companionOverlay, /listPublishedAppKnowledgeFromCore/);
+assert.doesNotMatch(companionOverlay, /APP_PORTAL_FAQ_ARTICLES|public_aipify/);
+assert.match(companionTurn, /overlayPublishedAppKnowledgeAnswer/);
+assert.match(supportAssistantSearch, /overlayPublishedAppKnowledgeAnswer/);
+assert.match(companionOverlay, /\/app\/support\/knowledge\//);
+assert.match(
+  readFileSync(join(process.cwd(), "lib/companion-platform-knowledge/route-registry.ts"), "utf8"),
+  /\/app\/support\/requests\?new=1/,
+);
+
 for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   const dict = JSON.parse(
     readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),

@@ -1159,7 +1159,7 @@
       "noPendingEnrollment": "Start opsætningen igen for at generere en ny QR-kode.",
       "notEnabled": "Loginbekræftelse er ikke aktiveret for denne konto.",
       "requiredByPolicy": "Din organisation kræver loginbekræftelse. Den kan ikke deaktiveres.",
-      "configError": "Loginbekræftelse er midlertidigt utilgængelig. Kontakt support, hvis dette fortsætter."
+      "configError": "Loginbekræftelse er midlertidigt utilgængelig. Kontakt kundeservice, hvis dette fortsætter."
     },
     "googleAuthenticatorHint": "I Google Authenticator: skal du trykke på + → Scan QR @-@ kode → vælge Aipify @-@ indgangen for at se din 6 @-@ cifrede kode.",
     "resetEnrollment": "Generér ny QR kode",
@@ -1327,7 +1327,7 @@
       "currentLicense": "Din nuværende licens",
       "registeredLegacy": "Registreret pakke (tidligere aftale)",
       "myProducts": "Mine produkter",
-      "exploreProducts": "Udforsk produkter",
+      "exploreProducts": "Produktbutik",
       "packagesTitle": "Pakker og adgang",
       "packagesIntro": "Udforsk Kompis-produkterne, se hvad arbejdsområdet har adgang til, og find det rigtige næste skridt.",
       "subscriptionIntro": "Se licensen, produkterne og kapaciteten, der er knyttet til dit arbejdsområde.",
@@ -1389,7 +1389,7 @@
       "viewSubscriptionDetails": "Se abonnement",
       "viewInvoices": "Åbn fakturaer",
       "viewLicenseCenter": "Licenscenter",
-      "exploreProductsCta": "Udforsk produkter",
+      "exploreProductsCta": "Udforsk produktbutikken",
       "workspaceLabel": "Arbejdsområde",
       "overallStatus": "Status",
       "tabOverview": "Oversigt",

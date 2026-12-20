@@ -217,7 +217,7 @@
       "exploreAvailable": "Utforska tillgängliga Business Packs",
       "viewUpgradeOptions": "Visa uppgraderingsalternativ",
       "contactSales": "Kontakta försäljning",
-      "contactSupport": "Kontakta support",
+      "contactSupport": "Kontakta kundservice",
       "currentPlan": "Nuvarande plan",
       "requiredPlan": "Tillgänglig från",
       "requiredPlanValue": "Business",
@@ -998,60 +998,60 @@
         "actions": {
           "retry": "Försök igen",
           "findKey": "Hjälp att hitta min nyckel",
-          "contactSupport": "Kontaktstöd"
+          "contactSupport": "Kontakta kundservice"
         },
         "findKeyHref": "/app/support/knowledge",
-        "contactSupportHref": "/app/support/contact",
+        "contactSupportHref": "/app/support/requests?new=1",
         "unauthorized": {
-          "title": "Anslutningsnyckeln var inte accepterad.",
-          "body": "Det externa systemet avvisade referenserna. Detta innebär vanligtvis att nyckeln är fel, utgången eller saknas nödvändiga läsbehörigheter.",
+          "title": "Anslutningsnyckeln godkändes inte",
+          "body": "Det externa systemet avvisade inloggningsuppgifterna. Det betyder oftast att nyckeln är fel, har gått ut eller saknar nödvändiga läsbehörigheter.",
           "checklist": {
-            "verifyKey": "Kontrollera att du kopierade hela anslutningsnyckeln utan extra utrymmen.",
-            "readOnly": "Bekräfta att nyckeln endast har behörigheter för de omfattningar Aipify listade.",
-            "notRevoked": "Kontrollera att nyckeln inte har återkallats i din externa plattform.",
-            "correctProject": "Se till att du valde rätt butik, plats eller projekt."
+            "verifyKey": "Kontrollera att du kopierade hela anslutningsnyckeln utan extra mellanslag.",
+            "readOnly": "Bekräfta att nyckeln har skrivskyddade behörigheter för de omfattningar Aipify listade.",
+            "notRevoked": "Kontrollera att nyckeln inte har återkallats i den externa plattformen.",
+            "correctProject": "Se till att du valde rätt butik, webbplats eller projekt."
           }
         },
         "network": {
-          "title": "Kunde inte nå det yttre systemet",
-          "body": "Aipify kunde inte ansluta till leverantören. Detta kan vara en tillfällig nätverksfråga eller leverantören kan vara otillgänglig.",
+          "title": "Kunde inte nå det externa systemet",
+          "body": "Aipify kunde inte ansluta till leverantören. Det kan vara ett tillfälligt nätverksproblem, eller så kan leverantören vara otillgänglig.",
           "checklist": {
-            "connectivity": "Kontrollera din internetanslutning och försök igen.",
-            "providerStatus": "Kontrollera att den externa plattformen är online och tillgänglig.",
+            "connectivity": "Kontrollera internetanslutningen och försök igen.",
+            "providerStatus": "Bekräfta att den externa plattformen är online och tillgänglig.",
             "retryLater": "Vänta några minuter och kör Testa anslutningen igen."
           }
         },
         "invalidScope": {
-          "title": "De godkända behörigheterna matchar inte",
-          "body": "Anslutningsnyckeln innehåller inte de läsbehörigheter Aipify behöver för denna integration.",
+          "title": "De godkända behörigheterna stämmer inte",
+          "body": "Anslutningsnyckeln innehåller inte de läsbehörigheter Aipify behöver för den här integrationen.",
           "checklist": {
-            "readOnly": "Skapa en ny nyckel med lätta omfattningar som anges i installationsguiden.",
-            "approvedScopes": "Jämför godkända omfattningar i Aipify med tillstånd på den externa nyckeln.",
-            "regenerateKey": "Regenerera nyckeln efter uppdatering av behörigheter, klistra sedan in den nya nyckeln."
+            "readOnly": "Skapa en ny nyckel med skrivskyddade omfattningar som listas i installationsguiden.",
+            "approvedScopes": "Jämför godkända omfattningar i Aipify med behörigheterna på den externa nyckeln.",
+            "regenerateKey": "Skapa nyckeln på nytt efter att behörigheterna har uppdaterats och klistra in den nya nyckeln."
           }
         },
         "missingEnv": {
-          "title": "Integrationskonfiguration är ofullständig",
-          "body": "En nödvändig plattformsinställning saknas. Din organisation admin eller Aipify kundservice kan behöva slutföra konfiguration.",
+          "title": "Integrationskonfigurationen är ofullständig",
+          "body": "En nödvändig plattformsinställning saknas. Organisationens administratör eller Aipifys kundservice kan behöva slutföra konfigurationen.",
           "checklist": {
-            "contactAdmin": "Kontakta din organisationsadministratör för att verifiera integrationsinställningarna.",
-            "supportTicket": "Öppna en supportbegäran med ditt leverantörsnamn och konfigurationssteg."
+            "contactAdmin": "Kontakta organisationens administratör för att kontrollera integrationsinställningarna.",
+            "supportTicket": "Öppna ett kundserviceärende med leverantörsnamn och installationssteg."
           }
         },
         "validationPending": {
-          "title": "Anslutningsvalidering är fortfarande i framsteg",
-          "body": "Aipify verifierar fortfarande anslutningen. Detta kan ta ett ögonblick efter att ha sparat referenser.",
+          "title": "Anslutningskontrollen pågår fortfarande",
+          "body": "Aipify verifierar fortfarande anslutningen. Det kan ta en stund efter att inloggningsuppgifterna har sparats.",
           "checklist": {
             "wait": "Vänta några sekunder och försök igen.",
-            "retryTest": "Klicka på Testa anslutningen igen."
+            "retryTest": "Klicka på Testa anslutningen en gång till."
           }
         },
         "unknown": {
-          "title": "Något oväntat inträffade",
-          "body": "Anslutningstestet lyckades inte. Granska din inställning och försök igen, eller kontakta support om problemet fortsätter.",
+          "title": "Något oväntat hände",
+          "body": "Anslutningstestet lyckades inte. Gå igenom installationen och försök igen, eller kontakta kundservice om problemet kvarstår.",
           "checklist": {
-            "verifySetup": "Gå igenom installationsstegen och bekräfta läsbara behörigheter.",
-            "retryTest": "Kör Testa anslutningen igen efter att ha verifierat din nyckel."
+            "verifySetup": "Gå igenom installationsstegen och bekräfta skrivskyddade behörigheter.",
+            "retryTest": "Kör Testa anslutningen igen efter att nyckeln har kontrollerats."
           }
         }
       },
@@ -1084,59 +1084,59 @@
         "panels": {
           "invalid_token": {
             "title": "Anslutningsnyckeln är inte giltig",
-            "body": "Den sparade nyckeln är inte längre giltig. Skapa en ny → {credentialName} i || {adminName} Och försök igen."
+            "body": "Den sparade nyckeln är inte längre giltig. Skapa en ny {credentialName} i {adminName} och försök igen."
           },
           "revoked_token": {
-            "title": "Anslutningsnyckeln återkallades",
-            "body": "Denna nyckel återkallades i {adminName}Skapa en ny {credentialName} Och försök igen."
+            "title": "Anslutningsnyckeln har återkallats",
+            "body": "Den här nyckeln återkallades i {adminName}. Skapa en ny {credentialName} och försök igen."
           },
           "credential_unavailable": {
-            "title": "Anslutningsnyckeln otillgänglig",
+            "title": "Anslutningsnyckeln är otillgänglig",
             "body": "Aipify kunde inte använda den sparade anslutningsnyckeln. Uppdatera nyckeln och försök igen."
           },
           "rotation_required": {
             "title": "Ny anslutningsnyckel krävs",
-            "body": "Skapa en ny {credentialName} i || {adminName}Och sedan klistra in det här och testa igen."
+            "body": "Skapa en ny {credentialName} i {adminName}, klistra in den här och testa igen."
           },
           "unreachable": {
-            "title": "{providerName} Svarade inte på",
-            "body": "Aipify kunde inte nå {providerName} just nu. Kontrollera bas-URL och försök igen."
+            "title": "{providerName} svarade inte",
+            "body": "Aipify kunde inte nå {providerName} just nu. Kontrollera bas-URL:en och försök igen."
           },
           "server_error": {
             "title": "{providerName} returnerade ett serverfel",
-            "body": "{providerName} returnerade ett serverfel under anslutningstesten. Försök igen senare."
+            "body": "{providerName} returnerade ett serverfel under anslutningstestet. Försök igen senare."
           },
           "org_mismatch": {
-            "title": "Organisationen mismatch",
-            "body": "Nyckeln hör till en annan organisation än denna Aipify arbetsyta."
+            "title": "Organisationen stämmer inte",
+            "body": "Nyckeln tillhör en annan organisation än den här Aipify-arbetsytan."
           },
           "scope_mismatch": {
-            "title": "Obligatorisk åtkomst saknas",
-            "body": "Anslutningsnyckeln omfattar inte de nödvändiga läsbara omfattningarna. Skapa en ny nyckel med de godkända omfattningarna."
+            "title": "Nödvändig åtkomst saknas",
+            "body": "Anslutningsnyckeln innehåller inte de nödvändiga skrivskyddade omfattningarna. Skapa en ny nyckel med de godkända omfattningarna."
           },
           "unsupported_response": {
-            "title": "Oväntad respons",
-            "body": "{providerName} svarade, men nyttolast matchade inte det förväntade anslutningsavtalet."
+            "title": "Oväntat svar",
+            "body": "{providerName} svarade, men svaret matchade inte det förväntade anslutningskontraktet."
           },
           "timeout": {
-            "title": "Anslutning timed out",
-            "body": "Anslutningstestet ställdes ut igen kort."
+            "title": "Anslutningen tog för lång tid",
+            "body": "Anslutningstestet tog för lång tid. Försök igen om en stund."
           },
           "bad_certificate": {
-            "title": "Certifikat kan inte verifieras",
-            "body": "API-certifikatet kunde inte verifieras. Kontaktstöd om detta fortsätter."
+            "title": "Certifikatet kunde inte verifieras",
+            "body": "API-certifikatet kunde inte verifieras. Kontakta kundservice om detta fortsätter."
           },
           "unsupported_api_version": {
             "title": "API-versionen stöds inte",
-            "body": "Denna API-version stöds ännu inte. Kontakta Aipify kundservice."
+            "body": "Den här API-versionen stöds inte ännu. Kontakta Aipifys kundservice."
           },
           "malformed_response": {
-            "title": "Oväntad respons",
-            "body": "{providerName} returnerade ett oväntat svar. Kontrollera bas-URL och nyckel."
+            "title": "Oväntat svar",
+            "body": "{providerName} returnerade ett oväntat svar. Kontrollera API-bas-URL:en och nyckeln."
           },
           "placeholder_not_configured": {
-            "title": "Placeholder key detected",
-            "body": "En platshållaranslutningsnyckel är konfigurerad. Byt ut den med en live ̧ 3. {credentialName}."
+            "title": "Platshållarnyckel upptäckt",
+            "body": "En platshållare för anslutningsnyckel är konfigurerad. Ersätt den med en riktig {credentialName}."
           },
           "invalid_base_url": {
             "title": "Ogiltig API-adress",
@@ -1151,12 +1151,12 @@
             "body": "{providerName}-adressen måste vara en URL, inte en e-postadress."
           },
           "host_not_allowlisted": {
-            "title": "Adressera inte tillåtet",
-            "body": "Denna API-adress godkänns inte för {providerName}Använd adressen från din administratör."
+            "title": "Adressen är inte tillåten",
+            "body": "Den här API-adressen är inte godkänd för {providerName}. Använd adressen från din administratör."
           },
           "contract_incomplete": {
             "title": "Integrationsinställningen är ofullständig",
-            "body": "Integrationsinställningen är inte komplett. Kontakta administratören."
+            "body": "Integrationsinställningen är inte komplett. Kontakta din administratör."
           }
         }
       },
@@ -1405,7 +1405,7 @@
           "invitePartner": "Bjud in partner",
           "selfService": "Gör det själv",
           "changeMethod": "Byt installationsmetod",
-          "contactSupport": "Kontakta support",
+          "contactSupport": "Kontakta kundservice",
           "continueLater": "Fortsätt senare"
         },
         "responsibleParties": {
@@ -1426,7 +1426,7 @@
           "emptyTitle": "Behöver du hjälp med installationen?",
           "emptyBody": "Öppna Kompis för vägledning, eller kontakta Aipify-support om du vill ha hjälp av en person.",
           "openCompanion": "Öppna Kompis",
-          "contactSupport": "Kontakta support"
+          "contactSupport": "Kontakta kundservice"
         },
         "steps": {
           "introduction": {
@@ -5125,7 +5125,7 @@
         "shadowPrepared": "Rekommendation utarbetad av Aipify",
         "shadowNoAction": "Ingen åtgärd har utförts.",
         "viewDataStatus": "Visa datastatus",
-        "contactSupport": "Kontakta Support"
+        "contactSupport": "Kontakta kundservice"
       },
       "workflowStates": {
         "open": "Öppen",
@@ -8972,8 +8972,8 @@
         "nextActionsTitle": "Rekommenderade nästa steg",
         "nextSubscription": "Granska prenumeration",
         "nextSubscriptionBody": "Kompis Bedrift är inte licensierad här ännu. Öppna prenumerationen för plandetaljer.",
-        "nextSupport": "Kontakta support",
-        "nextSupportBody": "Fråga Aipify-support om licens eller åtkomst behöver hjälp.",
+        "nextSupport": "Kontakta kundservice",
+        "nextSupportBody": "Fråga Aipifys kundservice om licens eller åtkomst behöver hjälp.",
         "nextConnection": "Kontrollera produktberedskap",
         "nextConnectionBody": "Licensstatus kunde inte bekräftas. Granska anslutningsdetaljer.",
         "nextEmployeesAdmin": "Granska teamåtkomst",

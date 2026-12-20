@@ -243,11 +243,11 @@
       "connectIntegration": "Conectar integración",
       "integrations": "Integración abierta",
       "connectedIntegrations": "Ver integración conectada",
-      "contactSupport": "Contactar soporte",
-      "supportRequests": "Ver solicitudes de soporte",
+      "contactSupport": "Contactar con atención al cliente",
+      "supportRequests": "Ver solicitudes de atención al cliente",
       "knowledgeCenter": "Leer sobre conexión segura",
       "gettingStarted": "Primeros pasos",
-      "aipifyCompanion": "Abrir Aipify Companion",
+      "aipifyCompanion": "Abrir Buddy",
       "commandBrief": "Comando abierto breve",
       "sinceLastLogin": "Desde el último inicio de sesión",
       "appNotifications": "Notificaciones",
@@ -1716,10 +1716,10 @@
         "description": "Guías aprobadas y artículos de FAQ."
       },
       "contactSupport": {
-        "description": "Alcance Aipify soporte."
+        "description": "Contacta con la atención al cliente de Aipify."
       },
       "supportRequests": {
-        "description": "Seguimiento de solicitudes de soporte abierto."
+        "description": "Sigue las solicitudes abiertas de atención al cliente."
       },
       "accountSecurity": {
         "description": "Contraseña, autenticación de dos factores y configuración de seguridad."
@@ -1868,12 +1868,12 @@
         "searchTerms": "web app princesainstaller aipify aipify aipify web prevenciónmobile app"
       },
       "contactSupport": {
-        "title": "Apoyo de contacto",
-        "directAnswer": "Reach Aipify Soporte de Soporte → Contacto Soporte o crear una solicitud bajo Solicitudes de soporte.",
-        "explanation": "Incluya el contexto de Companion cuando se intensifica — su pregunta se envía para ayudar al equipo a responder más rápido.",
-        "step1": "Soporte abierto → Contacto Soporte.",
-        "step2": "O crear una solicitud rastreada bajo Solicitudes de Apoyo.",
-        "searchTerms": "soporte de contacto soporte de soporte de soporte de contacto soporte de soporte de soporte de mantenimiento"
+        "title": "Contactar con atención al cliente",
+        "directAnswer": "Contacta con atención al cliente de Aipify o crea una solicitud en Atención al cliente.",
+        "explanation": "Incluye el contexto de Buddy al escalar para que la pregunta pueda responderse más rápido.",
+        "step1": "Abre Atención al cliente.",
+        "step2": "O crea una solicitud en Atención al cliente.",
+        "searchTerms": "atención al cliente|contacto|ayuda|support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS localización",

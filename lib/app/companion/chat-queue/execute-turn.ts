@@ -1008,6 +1008,18 @@ export async function executeCompanionTurn(
 
   let answer = result.answer;
 
+  const { overlayPublishedAppKnowledgeAnswer } = await import(
+    "@/lib/app-portal/published-knowledge/companion"
+  );
+  answer = await overlayPublishedAppKnowledgeAnswer({
+    query,
+    locale: answerLocale,
+    answer,
+    knowledgeCenterLabel: t("customerApp.portalStructure.knowledge.title"),
+    missingTranslationLabel: t("customerApp.portalStructure.knowledge.missingTranslation"),
+    originalMarkedLabel: t("customerApp.portalStructure.knowledge.originalMarked"),
+  });
+
   if (artifactContextBundle) {
     const att = companionLabels.attachments;
     const externalApps = companionLabels.externalApplications;

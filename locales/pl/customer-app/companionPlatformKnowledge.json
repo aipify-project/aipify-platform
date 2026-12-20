@@ -259,11 +259,11 @@
       "connectIntegration": "Połącz integrację",
       "integrations": "Otwarte integracje",
       "connectedIntegrations": "Widok połączonych całek",
-      "contactSupport": "Skontaktuj się z pomocą",
-      "supportRequests": "Zobacz zgłoszenia do pomocy",
+      "contactSupport": "Skontaktuj się z obsługą klienta",
+      "supportRequests": "Zobacz sprawy obsługi klienta",
       "knowledgeCenter": "Przeczytaj o bezpiecznym połączeniu",
       "gettingStarted": "Pierwsze kroki",
-      "aipifyCompanion": "Otwórz Aipify Companion",
+      "aipifyCompanion": "Otwórz Buddy",
       "commandBrief": "Otwórz polecenie",
       "sinceLastLogin": "Od ostatniego logowania",
       "appNotifications": "Powiadomienia",
@@ -1732,10 +1732,10 @@
         "description": "Zatwierdzone przewodniki i artykuły FAQ."
       },
       "contactSupport": {
-        "description": "Osiągnij wsparcie Aipify."
+        "description": "Skontaktuj się z obsługą klienta Aipify."
       },
       "supportRequests": {
-        "description": "Namierzaj odpowiedzi na pytania."
+        "description": "Śledź otwarte sprawy obsługi klienta."
       },
       "accountSecurity": {
         "description": "Hasło, uwierzytelnianie dwóch czynników i ustalanie zabezpieczeń."
@@ -1884,12 +1884,12 @@
         "searchTerms": "web applications install applications installer aipifyAdvisation install aipify website mobile app"
       },
       "contactSupport": {
-        "title": "Wsparcie dla kontaktów",
-        "directAnswer": "Osiągnij wsparcie Aipify od Support → Skontaktuj się z obsługą lub utworzyć wniosek w ramach Support Requests.",
-        "explanation": "Wpisz kontekst z Companion, gdy eskalacja pytanie jest przekazywane, aby pomóc zespołowi reagować szybko.",
-        "step1": "Open Support → Kontakt Wsparcie.",
-        "step2": "Lub utworzyć śledzony wniosek w ramach Support Requests.",
-        "searchTerms": "contact supports contact supports supports hjelphagen help control"
+        "title": "Skontaktuj się z obsługą klienta",
+        "directAnswer": "Skontaktuj się z obsługą klienta Aipify albo utwórz sprawę w Obsłudze klienta.",
+        "explanation": "Dołącz kontekst z Buddy przy eskalacji, aby pytanie mogło zostać szybciej rozpatrzone.",
+        "step1": "Otwórz Obsługę klienta.",
+        "step2": "Albo utwórz sprawę w Obsłudze klienta.",
+        "searchTerms": "obsługa klienta|kontakt|pomoc|support"
       },
       "aipifyGroupLocation": {
         "title": "Lokalizacja Aipify Group AS",

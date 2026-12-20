@@ -7773,62 +7773,62 @@
       },
       "errorGuidance": {
         "actions": {
-          "retry": "Spróbuj jeszcze raz.",
-          "findKey": "Pomoc w znalezieniu mojego klucza",
-          "contactSupport": "Wsparcie dla kontaktów"
+          "retry": "Spróbuj ponownie",
+          "findKey": "Pomoc w znalezieniu klucza",
+          "contactSupport": "Skontaktuj się z obsługą klienta"
         },
         "findKeyHref": "/app/support/knowledge",
-        "contactSupportHref": "/app/support/contact",
+        "contactSupportHref": "/app/support/requests?new=1",
         "unauthorized": {
-          "title": "Klucz nie został zaakceptowany",
-          "body": "Zewnętrzny system odrzucił kredytów. to zwykle oznacza, że klucz jest nieprawidłowy, zatrzymany lub brakuje wymaganego prawa do odczytu.",
+          "title": "Klucz połączenia nie został zaakceptowany",
+          "body": "System zewnętrzny odrzucił dane logowania. Zwykle oznacza to, że klucz jest nieprawidłowy, wygasł albo nie ma wymaganych uprawnień odczytu.",
           "checklist": {
-            "verifyKey": "Sprawdzić, czy skopiowałeś pełny klawisz połączenia bez dodatkowych spacji. color",
-            "readOnly": "Potwierdź, że klucz posiada tylko uprawnienia do przeglądania wybranych zakresów Aipify.",
-            "notRevoked": "Sprawdź klucz nie został cofnięty na zewnętrznej platformie.",
-            "correctProject": "Upewnij się, że wybrałeś odpowiedni magazyn, miejsce lub projekt. a następnie"
+            "verifyKey": "Sprawdź, czy skopiowano cały klucz połączenia bez dodatkowych spacji.",
+            "readOnly": "Potwierdź, że klucz ma uprawnienia tylko do odczytu dla zakresów wskazanych przez Aipify.",
+            "notRevoked": "Sprawdź, czy klucz nie został unieważniony na zewnętrznej platformie.",
+            "correctProject": "Upewnij się, że wybrano właściwy sklep, witrynę lub projekt."
           }
         },
         "network": {
-          "title": "Nie można dotrzeć do systemu zewnętrznego",
-          "body": "Aipify nie mógł połączyć się z dostawcą. Może to być tymczasowe wydanie sieci lub dostawca może być niedostępny.",
+          "title": "Nie można połączyć się z systemem zewnętrznym",
+          "body": "Aipify nie mogło połączyć się z dostawcą. Może to być tymczasowy problem z siecią albo dostawca może być niedostępny.",
           "checklist": {
-            "connectivity": "Sprawdź połączenie z Internetem i spróbuj jeszcze raz.",
-            "providerStatus": "Weryfikacja platformy zewnętrznej jest online i przystępna.",
-            "retryLater": "Poczekajcie kilka minut i sprawdźcie jeszcze raz połączenie."
+            "connectivity": "Sprawdź połączenie z internetem i spróbuj ponownie.",
+            "providerStatus": "Potwierdź, że zewnętrzna platforma jest dostępna online.",
+            "retryLater": "Odczekaj kilka minut i ponownie uruchom Test połączenia."
           }
         },
         "invalidScope": {
-          "title": "Zatwierdzone uprawnienia nie pasują",
-          "body": "Klucz nie zawiera odczytu uprawnień Aipify dla tej integracji.",
+          "title": "Zatwierdzone uprawnienia nie są zgodne",
+          "body": "Klucz połączenia nie zawiera uprawnień odczytu, których Aipify potrzebuje do tej integracji.",
           "checklist": {
-            "readOnly": "Utwórz nowy klucz z użyciem tylko read- sops wymienionych w czarodziejce konfiguracji.",
-            "approvedScopes": "Porównaj zatwierdzone zakresy w Aipify z uprawnieniami na klawiszu zewnętrznym.",
-            "regenerateKey": "Regeneruj klucz po aktualizacji uprawnień, a następnie wklej nowy klucz."
+            "readOnly": "Utwórz nowy klucz z zakresami tylko do odczytu wskazanymi w kreatorze konfiguracji.",
+            "approvedScopes": "Porównaj zatwierdzone zakresy w Aipify z uprawnieniami klucza zewnętrznego.",
+            "regenerateKey": "Wygeneruj klucz ponownie po aktualizacji uprawnień i wklej nowy klucz."
           }
         },
         "missingEnv": {
           "title": "Konfiguracja integracji jest niekompletna",
-          "body": "Wymagane ustawienie platformy jest mixing. Twoja organizacja admin lub Aipify Wsparcie może wymagać zakończenia konfiguracji.",
+          "body": "Brakuje wymaganego ustawienia platformy. Administrator organizacji albo obsługa klienta Aipify może musieć dokończyć konfigurację.",
           "checklist": {
-            "contactAdmin": "Skontaktuj się z administratorem organizacji, aby zweryfikować ustawienia integracyjne. kgm",
-            "supportTicket": "Otwórz wniosek o wsparcie za pomocą nazwy dostawcy i krok konfiguracji."
+            "contactAdmin": "Skontaktuj się z administratorem organizacji, aby sprawdzić ustawienia integracji.",
+            "supportTicket": "Otwórz sprawę w obsłudze klienta z nazwą dostawcy i krokiem konfiguracji."
           }
         },
         "validationPending": {
-          "title": "Walidacja połączenia jest nadal w toku",
-          "body": "Aipify nadal sprawdza połączenia. To może zająć chwilę po zapisywaniu kredytów.",
+          "title": "Weryfikacja połączenia nadal trwa",
+          "body": "Aipify nadal weryfikuje połączenie. Może to chwilę potrwać po zapisaniu danych logowania.",
           "checklist": {
-            "wait": "Poczekaj kilka sekund i spróbuj jeszcze raz.",
-            "retryTest": "Kliknij jeszcze raz."
+            "wait": "Odczekaj kilka sekund i spróbuj ponownie.",
+            "retryTest": "Kliknij Test połączenia jeszcze raz."
           }
         },
         "unknown": {
-          "title": "Stało się coś nieoczekiwanego.",
-          "body": "Test połączenia nie został zakończony. Sprawdź konfigurację i spróbuj ponownie, lub skontaktuj się z obsługą, jeśli problem trwa.",
+          "title": "Wystąpił nieoczekiwany błąd",
+          "body": "Test połączenia nie powiódł się. Sprawdź konfigurację i spróbuj ponownie albo skontaktuj się z obsługą klienta, jeśli problem będzie się powtarzał.",
           "checklist": {
-            "verifySetup": "Przejdź przez kroki konfiguracji i potwierdzić read- tylko uprawnień.",
-            "retryTest": "Uruchom ponownie testowanie połączenia po sprawdzeniu klucza."
+            "verifySetup": "Przejdź przez kroki konfiguracji i potwierdź uprawnienia tylko do odczytu.",
+            "retryTest": "Uruchom Test połączenia ponownie po sprawdzeniu klucza."
           }
         }
       },
@@ -7860,80 +7860,80 @@
         "contractIncompleteBody": "Konfiguracja integracji nie jest kompletna. Skontaktuj się z administratorem.",
         "panels": {
           "invalid_token": {
-            "title": "Klucz połączenia nie jest poprawny",
-            "body": "Zapisany klucz nie jest już wale. utworzyć nowy {credentialName} w {adminName} i spróbować ponownie."
+            "title": "Klucz połączenia jest nieprawidłowy",
+            "body": "Zapisany klucz nie jest już ważny. Utwórz nowy {credentialName} w {adminName} i spróbuj ponownie."
           },
           "revoked_token": {
-            "title": "Klucz przyłączeniowy został cofnięty",
-            "body": "Ten klucz został cofnięty w {adminName}. Stwórz nowy {credentialName} i spróbuj ponownie."
+            "title": "Klucz połączenia został unieważniony",
+            "body": "Ten klucz został unieważniony w {adminName}. Utwórz nowy {credentialName} i spróbuj ponownie."
           },
           "credential_unavailable": {
-            "title": "Klucz przyłączeniowy niedostępny",
-            "body": "Aipify nie mógł użyć zapisanego klawisza podłączenia."
+            "title": "Klucz połączenia jest niedostępny",
+            "body": "Aipify nie mogło użyć zapisanego klucza połączenia. Zaktualizuj klucz i spróbuj ponownie."
           },
           "rotation_required": {
-            "title": "Wymagany nowy klucz połączenia",
-            "body": "Utwórz nowy {credentialName} w {adminName}, a następnie wklej go tutaj i ponownie przetestuj."
+            "title": "Wymagany jest nowy klucz połączenia",
+            "body": "Utwórz nowy {credentialName} w {adminName}, wklej go tutaj i przetestuj ponownie."
           },
           "unreachable": {
-            "title": "{providerName} nie odpowiedział",
-            "body": "Aipify nie mógł teraz dotrzeć do {providerName}."
+            "title": "{providerName} nie odpowiedziało",
+            "body": "Aipify nie mogło teraz połączyć się z {providerName}. Sprawdź bazowy adres URL i spróbuj ponownie."
           },
           "server_error": {
-            "title": "{providerName} zwrócił błąd serwera",
-            "body": "{providerName} zwrócił błąd serwera podczas testu połączenia."
+            "title": "{providerName} zwróciło błąd serwera",
+            "body": "{providerName} zwróciło błąd serwera podczas testu połączenia. Spróbuj ponownie później."
           },
           "org_mismatch": {
-            "title": "Niezgodność organizacji",
-            "body": "Klucz należy do innej organizacji niż ta przestrzeń pracy Aipify."
+            "title": "Organizacja się nie zgadza",
+            "body": "Klucz należy do innej organizacji niż ta przestrzeń robocza Aipify."
           },
           "scope_mismatch": {
-            "title": "Brak wymaganego dostępu",
-            "body": "Klucz podłączenia nie zawiera wymaganych zakresów tylko do odczytu. Stwórz nowy klucz z zatwierdzonymi zakresami."
+            "title": "Brakuje wymaganego dostępu",
+            "body": "Klucz połączenia nie zawiera wymaganych zakresów tylko do odczytu. Utwórz nowy klucz z zatwierdzonymi zakresami."
           },
           "unsupported_response": {
             "title": "Nieoczekiwana odpowiedź",
-            "body": "{providerName} odpowiada, ale ładunek nie pasuje do oczekiwanego połączenia."
+            "body": "{providerName} odpowiedziało, ale odpowiedź nie pasowała do oczekiwanego kontraktu połączenia."
           },
           "timeout": {
-            "title": "Czas połączenia",
-            "body": "Próba połączenia się skończyła."
+            "title": "Przekroczono czas połączenia",
+            "body": "Test połączenia przekroczył limit czasu. Spróbuj ponownie za chwilę."
           },
           "bad_certificate": {
-            "title": "Certyfikat nie mógł zostać zweryfikowany",
-            "body": "Nie można zweryfikować certyfikatu API."
+            "title": "Nie można zweryfikować certyfikatu",
+            "body": "Nie można zweryfikować certyfikatu API. Skontaktuj się z obsługą klienta, jeśli problem będzie się powtarzał."
           },
           "unsupported_api_version": {
             "title": "Wersja API nie jest obsługiwana",
-            "body": "Ta wersja API nie jest jeszcze obsługiwane. skontaktuj się z Aipify Support."
+            "body": "Ta wersja API nie jest jeszcze obsługiwana. Skontaktuj się z obsługą klienta Aipify."
           },
           "malformed_response": {
             "title": "Nieoczekiwana odpowiedź",
-            "body": "{providerName} zwrócił nieoczekiwaną odpowiedź."
+            "body": "{providerName} zwróciło nieoczekiwaną odpowiedź. Sprawdź bazowy adres URL API i klucz."
           },
           "placeholder_not_configured": {
-            "title": "Wykryto klucz do uchwytu",
-            "body": "Klucz do połączenia z zakładką jest konfigurowany. Zastąp go żywym {credentialName}."
+            "title": "Wykryto klucz zastępczy",
+            "body": "Skonfigurowano zastępczy klucz połączenia. Zastąp go prawdziwym {credentialName}."
           },
           "invalid_base_url": {
             "title": "Nieprawidłowy adres API",
-            "body": "Wprowadź poprawny adres HTTPS dla środowiska {providerName}."
+            "body": "Wprowadź prawidłowy adres HTTPS dla środowiska {providerName}."
           },
           "invalid_base_url_https": {
-            "title": "Wymagane HTTPS",
-            "body": "Adres {providerName} musi zacząć się od httpsaden."
+            "title": "Wymagane jest HTTPS",
+            "body": "Adres {providerName} musi zaczynać się od https://."
           },
           "invalid_base_url_email": {
-            "title": "Wymagany adres URL",
-            "body": "Adres {providerName} musi być adresem URL, a nie adresem e @-@ mail."
+            "title": "Wymagany jest adres URL",
+            "body": "Adres {providerName} musi być adresem URL, a nie adresem e-mail."
           },
           "host_not_allowlisted": {
-            "title": "Adres niedozwolony",
-            "body": "Ten adres API nie jest zatwierdzony dla {providerName}."
+            "title": "Adres jest niedozwolony",
+            "body": "Ten adres API nie jest zatwierdzony dla {providerName}. Użyj adresu od administratora."
           },
           "contract_incomplete": {
             "title": "Konfiguracja integracji jest niekompletna",
-            "body": "Konfiguracja integracyjna nie jest kompletna. Skontaktuj się z administratorem."
+            "body": "Konfiguracja integracji nie jest kompletna. Skontaktuj się z administratorem."
           }
         }
       },
@@ -8182,7 +8182,7 @@
           "invitePartner": "Zaproszenie partnera",
           "selfService": "Zrób to sam.",
           "changeMethod": "Zmień metodę konfiguracji",
-          "contactSupport": "Wsparcie dla kontaktów",
+          "contactSupport": "Skontaktuj się z obsługą klienta",
           "continueLater": "Kontynuuj później"
         },
         "responsibleParties": {
@@ -8674,8 +8674,8 @@
         "nextActionsTitle": "Zalecane następne kroki",
         "nextSubscription": "Sprawdź subskrypcję",
         "nextSubscriptionBody": "Buddy Business nie ma jeszcze licencji tutaj. Otwórz subskrypcję, aby zobaczyć plan.",
-        "nextSupport": "Kontakt z pomocą",
-        "nextSupportBody": "Zapytaj wsparcie Aipify, jeśli licencja lub dostęp wymaga pomocy.",
+        "nextSupport": "Skontaktuj się z obsługą klienta",
+        "nextSupportBody": "Zapytaj obsługę klienta Aipify, jeśli licencja lub dostęp wymaga pomocy.",
         "nextConnection": "Sprawdź gotowość produktu",
         "nextConnectionBody": "Nie udało się potwierdzić statusu licencji. Sprawdź szczegóły połączenia.",
         "nextEmployeesAdmin": "Przeglądaj dostęp zespołu",

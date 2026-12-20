@@ -259,11 +259,11 @@
       "connectIntegration": "Connect Integrering",
       "integrations": "Öppna Integrations",
       "connectedIntegrations": "Visa uppkopplade integrationer →",
-      "contactSupport": "Kontakta support",
-      "supportRequests": "Visa supportförfrågningar",
+      "contactSupport": "Kontakta kundservice",
+      "supportRequests": "Se kundserviceärenden",
       "knowledgeCenter": "Läs om säker anslutning",
       "gettingStarted": "Kom igång",
-      "aipifyCompanion": "Öppna Aipify Companion",
+      "aipifyCompanion": "Öppna Kompis",
       "commandBrief": "Open Command Brief",
       "sinceLastLogin": "Sedan Last Login",
       "appNotifications": "Notifications",
@@ -1732,10 +1732,10 @@
         "description": "Godkända guider och FAQ artiklar."
       },
       "contactSupport": {
-        "description": "Nå Aipify stöd."
+        "description": "Kontakta Aipifys kundservice."
       },
       "supportRequests": {
-        "description": "Spåra öppna supportförfrågningar."
+        "description": "Följ öppna kundserviceärenden."
       },
       "accountSecurity": {
         "description": "Lösenord, tvåfaktorsautentisering och säkerhetsinställningar."
@@ -1884,12 +1884,12 @@
         "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile appś"
       },
       "contactSupport": {
-        "title": "Kontaktstöd",
-        "directAnswer": "Nå Aipify stöd från Support → Kontakta support eller skapa en förfrågan under Supportförfrågningar.",
-        "explanation": "Inkludera sammanhang från Kompis när du eskalerar - din fråga vidarebefordras för att hjälpa laget att svara snabbare.",
-        "step1": "Öppet stöd → Kontaktstöd.",
-        "step2": "Eller skapa en spårad förfrågan under Supportförfrågningar.",
-        "searchTerms": "kontaktsupport|kontakt support|support|hjelp|help|customer support"
+        "title": "Kontakta kundservice",
+        "directAnswer": "Kontakta Aipifys kundservice, eller skapa ett ärende under Kundservice.",
+        "explanation": "Ta med sammanhang från Kompis vid eskalering så att frågan kan besvaras snabbare.",
+        "step1": "Öppna Kundservice.",
+        "step2": "Eller skapa ett ärende under Kundservice.",
+        "searchTerms": "kontakta kundservice|kundservice|hjälp|support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS plats",
