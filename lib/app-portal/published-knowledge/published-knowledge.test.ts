@@ -314,4 +314,23 @@ const noShell = JSON.parse(readFileSync(join(process.cwd(), "locales/no/shell.js
   commandBar: { actions: { searchKnowledgeCenter: string } };
 };
 assert.equal(noShell.commandBar.actions.searchKnowledgeCenter, "Søk i kunnskapssenteret");
+
+const noDashboard = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/no/customer-app/dashboard.json"), "utf8"),
+) as {
+  aipifyInstallEngine: {
+    approvePermissions: string;
+    acceptRecommendations: string;
+    permissionReviews: string;
+    noPermissions: string;
+  };
+  launchReadinessEngine: { engineTitle: string };
+  learningTrainingEngine: { knowledgeCenterConnection: string };
+};
+assert.equal(noDashboard.aipifyInstallEngine.approvePermissions, "Godkjenn tillatelser");
+assert.equal(noDashboard.aipifyInstallEngine.acceptRecommendations, "Godta anbefalinger");
+assert.equal(noDashboard.aipifyInstallEngine.permissionReviews, "Gjennomgang av tillatelser");
+assert.equal(noDashboard.aipifyInstallEngine.noPermissions, "Ingen tillatelser å gjennomgå.");
+assert.equal(noDashboard.launchReadinessEngine.engineTitle, "Motor for oppstartsberedskap");
+assert.equal(noDashboard.learningTrainingEngine.knowledgeCenterConnection, "Kunnskapssenter-tilknytning");
 console.log("published knowledge pass");
