@@ -1,5 +1,5 @@
 -- Restore leftover Auth lock if V5 apply stops before leftover auth deletion.
--- Does not recreate revoked leftover sessions or refresh tokens.
+-- Auth lock does not delete leftover sessions or refresh tokens.
 -- Does not change the excluded new identity.
 -- Not applied. Requires owner YES if a stopped apply left the leftover ban in place.
 

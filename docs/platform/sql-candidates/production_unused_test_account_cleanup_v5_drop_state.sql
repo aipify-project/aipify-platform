@@ -21,6 +21,11 @@ begin
     raise exception 'GUARD FAIL: session_replication_role is not origin';
   end if;
 
+  if to_regclass('public.aipify_unused_cleanup_v5_meta') is null
+     or not exists (select 1 from public.aipify_unused_cleanup_v5_meta where orphan_rechecked) then
+    raise exception 'GUARD FAIL: leftover orphan FK/non-FK recheck is incomplete';
+  end if;
+
   drop table if exists public.aipify_unused_cleanup_v5_jobs;
   drop table if exists public.aipify_unused_cleanup_v5_ref_cols;
   drop table if exists public.aipify_unused_cleanup_v5_scope_cols;

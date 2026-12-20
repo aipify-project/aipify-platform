@@ -22,6 +22,38 @@ begin
     raise exception 'GUARD FAIL: leftover manifest is not frozen or leftover Auth lock is missing';
   end if;
 
+  if not exists (
+    select 1 from public.aipify_unused_cleanup_v5_meta
+    where parent_rechecked
+  ) then
+    raise exception 'GUARD FAIL: leftover parent FK/non-FK recheck is incomplete';
+  end if;
+
+  perform 1 from auth.users where id = 'f010df47-705d-4fd8-84b7-8e4d91f33dae' for update;
+  if not found then
+    raise exception 'GUARD FAIL: leftover auth identity missing before finalize';
+  end if;
+  perform 1 from public.users where id = 'b08f60f9-320b-42e3-aecc-42fc24a2c797' for update;
+  if not found then
+    raise exception 'GUARD FAIL: leftover company user missing before finalize';
+  end if;
+  perform 1 from public.customers where id = '23406714-a07e-46df-a465-7e62c4134bfc' for update;
+  if not found then
+    raise exception 'GUARD FAIL: leftover cancelled customer missing before finalize';
+  end if;
+  perform 1 from public.organizations where id = '23406714-a07e-46df-a465-7e62c4134bfc' for update;
+  if not found then
+    raise exception 'GUARD FAIL: leftover organization missing before finalize';
+  end if;
+  perform 1 from public.companies where id = '77bdb851-a213-4b4a-9426-9fdfbe8c1321' for update;
+  if not found then
+    raise exception 'GUARD FAIL: leftover company my-company-14 missing before finalize';
+  end if;
+  perform 1 from public.companies where id = '91c82947-3e29-4bd1-b9fb-78203e9eab9e' for update;
+  if not found then
+    raise exception 'GUARD FAIL: leftover cancelled customer company missing before finalize';
+  end if;
+
   if not exists (select 1 from auth.users where id = '3ed275a4-37e5-4d28-973f-5fe93979326e')
      or not exists (select 1 from public.companies where id = '6f8b5dac-5ea4-4846-86c9-9eb3b20c4a86')
      or not exists (select 1 from public.users where id = 'aa609aba-673d-4f2d-89b9-8ce247966019') then
@@ -97,6 +129,18 @@ begin
 
   if exists (select 1 from public.companies where id = '77bdb851-a213-4b4a-9426-9fdfbe8c1321') then
     raise exception 'GUARD FAIL: leftover company still present';
+  end if;
+
+  if exists (select 1 from public.companies where id = '91c82947-3e29-4bd1-b9fb-78203e9eab9e') then
+    raise exception 'GUARD FAIL: leftover cancelled customer company still present';
+  end if;
+
+  if exists (select 1 from public.users where id = 'b08f60f9-320b-42e3-aecc-42fc24a2c797') then
+    raise exception 'GUARD FAIL: leftover company user still present';
+  end if;
+
+  if exists (select 1 from public.organizations where id = '23406714-a07e-46df-a465-7e62c4134bfc') then
+    raise exception 'GUARD FAIL: leftover organization still present';
   end if;
 
   if not exists (select 1 from auth.users where id = '3ed275a4-37e5-4d28-973f-5fe93979326e')

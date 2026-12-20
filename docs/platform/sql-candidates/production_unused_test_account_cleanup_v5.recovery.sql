@@ -5,7 +5,8 @@
 -- later legitimate writes, including the excluded new identity and my-company-17.
 -- If apply stops after the leftover Auth lock and before leftover auth deletion,
 -- run production_unused_test_account_cleanup_v5_auth_unlock.sql.
--- Revoked leftover sessions and refresh tokens are not recreated as live tokens.
+-- Auth lock bans leftover auth only and does not delete leftover sessions,
+-- refresh tokens, or MFA claims. Any such row outside the frozen manifest stops apply.
 -- If apply stops after unused rows were deleted, reinsert only the exact
 -- snapshotted leftover primary keys. Omit generated columns on reinsert.
 -- Drop leftover V4/V5 state tables only after restore or after a completed cleanup.
