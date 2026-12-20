@@ -49,7 +49,7 @@ SHA256: 3a1ebffbf707ac4951ab33acfe56c7739697f665879b93fea7fc9bc8f3d9c2e8
 
 2. Expand unused fixture row IDs
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_expand_batch.sql
-SHA256: 9c7afb3b34bd06b82079e976a19e4c96e10f9d0b323be1cf30d429541a40af91
+SHA256: 7837f9cacbbbe887e48ffc7e5a60849961f3cee2bdf4a543e65d7db0f4ac5c98
 
 3. Build delete jobs
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_build_jobs.sql
@@ -57,7 +57,7 @@ SHA256: b57d1c83bab8bc26ba596ad90634b38d10fe962d7a079655c89aded717c9e5d7
 
 4. Delete unused child-row batch
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_delete_batch.sql
-SHA256: 5b9702f8cc826ff6860bbfa8389f2012c22a87f66cd96691374d6db6ecb313a7
+SHA256: 6b85504f8f0eafd8da25fd60a6bd48bd83336469330d08a05481bc4c7b821d3b
 
 5. Finalize parent and leftover deletes
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_finalize.sql

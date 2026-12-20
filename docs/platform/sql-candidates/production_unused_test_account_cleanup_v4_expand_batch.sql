@@ -78,6 +78,30 @@ begin
       end if;
     end loop;
 
+    for r in
+      select child_schema, child_table, child_column
+      from public.aipify_unused_cleanup_v4_fks
+      where parent_schema = 'auth'
+        and parent_table = 'users'
+        and child_column = 'user_id'
+        and child_schema = 'public'
+    loop
+      if exists (
+        select 1 from information_schema.columns
+        where table_schema = r.child_schema
+          and table_name = r.child_table
+          and column_name = 'id'
+      ) then
+        execute format(
+          'insert into public.aipify_unused_cleanup_v4_ids (schema_name, table_name, row_id)
+           select %L, %L, id::text from %I.%I
+           where %I in (select auth_user_id from public.aipify_unused_cleanup_v4_auth)
+           on conflict do nothing',
+          r.child_schema, r.child_table, r.child_schema, r.child_table, r.child_column
+        );
+      end if;
+    end loop;
+
     update public.aipify_unused_cleanup_v4_meta set scoped_seeded = true;
   else
     for r in
@@ -93,23 +117,52 @@ begin
           and table_name = r.child_table
           and column_name = 'id'
       ) then
-        execute format(
-          'insert into public.aipify_unused_cleanup_v4_ids (schema_name, table_name, row_id)
-           select %L, %L, c.id::text
-           from %I.%I c
-           where c.%I::text in (
-             select row_id from public.aipify_unused_cleanup_v4_ids
-             where schema_name = %L and table_name = %L
-           )
-           on conflict do nothing',
-          r.child_schema,
-          r.child_table,
-          r.child_schema,
-          r.child_table,
-          r.child_column,
-          r.parent_schema,
-          r.parent_table
-        );
+        if exists (
+          select 1 from information_schema.columns
+          where table_schema = r.parent_schema
+            and table_name = r.parent_table
+            and column_name = 'id'
+        ) then
+          execute format(
+            'insert into public.aipify_unused_cleanup_v4_ids (schema_name, table_name, row_id)
+             select %L, %L, c.id::text
+             from %I.%I c
+             join %I.%I p on c.%I = p.%I
+             where p.id::text in (
+               select row_id from public.aipify_unused_cleanup_v4_ids
+               where schema_name = %L and table_name = %L
+             )
+             on conflict do nothing',
+            r.child_schema,
+            r.child_table,
+            r.child_schema,
+            r.child_table,
+            r.parent_schema,
+            r.parent_table,
+            r.child_column,
+            r.parent_column,
+            r.parent_schema,
+            r.parent_table
+          );
+        else
+          execute format(
+            'insert into public.aipify_unused_cleanup_v4_ids (schema_name, table_name, row_id)
+             select %L, %L, c.id::text
+             from %I.%I c
+             where c.%I::text in (
+               select row_id from public.aipify_unused_cleanup_v4_ids
+               where schema_name = %L and table_name = %L
+             )
+             on conflict do nothing',
+            r.child_schema,
+            r.child_table,
+            r.child_schema,
+            r.child_table,
+            r.child_column,
+            r.parent_schema,
+            r.parent_table
+          );
+        end if;
       end if;
 
       update public.aipify_unused_cleanup_v4_fks
