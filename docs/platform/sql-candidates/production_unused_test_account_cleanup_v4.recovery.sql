@@ -5,3 +5,4 @@
 -- backup taken immediately before apply. Do not recreate dummy companies.
 -- Drop leftover V4 state tables only after restore or after a completed cleanup.
 -- Ensure trust_audit_events_immutable remains enabled after any recovery.
+-- Ensure session_replication_role is origin after any recovery.

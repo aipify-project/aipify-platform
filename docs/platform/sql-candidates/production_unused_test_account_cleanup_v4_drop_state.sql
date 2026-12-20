@@ -17,8 +17,17 @@ begin
     raise exception 'GUARD FAIL: leftover auth identity still present';
   end if;
 
+  if current_setting('session_replication_role') <> 'origin' then
+    raise exception 'GUARD FAIL: session_replication_role is not origin';
+  end if;
+
   drop table if exists public.aipify_unused_cleanup_v4_jobs;
+  drop table if exists public.aipify_unused_cleanup_v4_fks;
+  drop table if exists public.aipify_unused_cleanup_v4_ids;
+  drop table if exists public.aipify_unused_cleanup_v4_auth;
+  drop table if exists public.aipify_unused_cleanup_v4_users;
   drop table if exists public.aipify_unused_cleanup_v4_companies;
   drop table if exists public.aipify_unused_cleanup_v4_targets;
+  drop table if exists public.aipify_unused_cleanup_v4_meta;
 end;
 $drop_state$;

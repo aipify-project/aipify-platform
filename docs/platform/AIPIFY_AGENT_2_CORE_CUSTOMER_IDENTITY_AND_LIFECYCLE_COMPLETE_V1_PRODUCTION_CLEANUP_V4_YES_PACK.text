@@ -10,11 +10,16 @@ Unchanged cleanup V3 failed closed twice. Customer delete cascaded across 2487 c
 PostgreSQL raised out of shared memory. Both attempts rolled back. No unused customer, leftover identity, preserved customer, seller relation, or invoice was deleted.
 Resume recheck 20.12.2026 confirmed the same live state. Unchanged V3 cannot complete. A changed candidate is required.
 
+The earlier V4 draft that dropped thousands of foreign keys is withdrawn. This pack replaces it.
+V4 now expands only unused fixture row IDs, deletes those child rows leaf-first in replica-role batches, then deletes unused parents and the leftover identity. Shared catalog parents are not collected.
+
 Apply order:
-1. Prepare V4 target, company, and child-row job state
-2. Delete unused fixture child rows in replica-role batches of 8 until remaining_to_clean = 0
-3. Finalize unused customer, leftover company, leftover membership, and leftover auth deletes
-4. Drop V4 state tables
+1. Prepare V4 target, company, user, auth, unused-ID, and foreign-key snapshot state
+2. Expand unused fixture row IDs until remaining_to_expand = 0 and no new unused IDs appear
+3. Build leaf-first delete jobs
+4. Delete unused fixture child rows in replica-role batches until remaining_to_clean = 0
+5. Finalize unused customer, leftover company, leftover membership, leftover company user, and leftover auth deletes
+6. Drop V4 state tables
 
 YES token requested: YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V4
 
@@ -23,30 +28,39 @@ Staging evidence
 - Staging cannot host this Production foreign-key fanout. Representative environment: Production Core live reads.
 - Production after fail-closed V3: eight unused customer targets remain; leftover identity remains; preserved AIP-000001/000002/000003 remain active; three seller relations remain; paying-customer invoice remains; trust audit immutable trigger remains enabled.
 - Unused fixture AIP-000045 still has 2 trust audit rows. Leftover identity has 0 trust audit user rows. Preserved customers have 165 trust audit rows that V4 must not delete.
-- Production customer foreign-key children: 2487. Organization foreign-key children: 2359. Company foreign-key children: 238. Nested foreign keys on customer children: 2813. max_locks_per_transaction: 64. max_connections: 90.
+- Production customer foreign-key children: 2487. Organization foreign-key children: 2359. Company foreign-key children: 238. public.users foreign-key children: 953. auth.users foreign-key children: 86. max_locks_per_transaction: 64. max_connections: 90.
+- Six Production tables have more than 64 foreign-key children: customers, organizations, users, companies, organization_domains, organization_departments.
 - Production postgres can set session_replication_role to replica for a request and the following request returns origin.
 
 1. Prepare
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_prepare.sql
-SHA256: 4e0300cc12857df925af9d8d4e67c3270db9031351b7e5b160f526fe5bbed527
+SHA256: 3a1ebffbf707ac4951ab33acfe56c7739697f665879b93fea7fc9bc8f3d9c2e8
 
-2. Delete unused child-row batch
+2. Expand unused fixture row IDs
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_expand_batch.sql
+SHA256: 9c7afb3b34bd06b82079e976a19e4c96e10f9d0b323be1cf30d429541a40af91
+
+3. Build delete jobs
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_build_jobs.sql
+SHA256: b57d1c83bab8bc26ba596ad90634b38d10fe962d7a079655c89aded717c9e5d7
+
+4. Delete unused child-row batch
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_delete_batch.sql
-SHA256: 79b2cd9ed047a004acc3623ebfc628f2cdd25fa04095e69f44159777b1d2de2b
+SHA256: 5b9702f8cc826ff6860bbfa8389f2012c22a87f66cd96691374d6db6ecb313a7
 
-3. Finalize parent and leftover deletes
+5. Finalize parent and leftover deletes
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_finalize.sql
-SHA256: 52055fbebd25bd2df662d9f8df7dd3a3b006837079d3cbbd8d8806172d14496c
+SHA256: 164eb93c6fb7d2e8b4d602ee689b4835ec3646b841f61938f77adc7094a2879c
 
-4. Drop V4 state tables
+6. Drop V4 state tables
 Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4_drop_state.sql
-SHA256: 4c3a6e4bcd01d55b31a19ea42b1632414d2918537ffc51e6ae0a7ccaabdc89d0
+SHA256: f93dfea63b33a112ed15d18931b495ae0a700e825536c8ade9c60e277da75f3b
 
 Recovery: docs/platform/sql-candidates/production_unused_test_account_cleanup_v4.recovery.sql
-SHA256: 1fc560528f9edd07a7ec40f2a87eb93422cfdca6e91ba7ef3321a46c089b216b
+SHA256: 192a21103eede07df3fb46c888baf50afbf7359599b562d165093fadcc66c4a7
 
 Effect: same eight unused customer targets and leftover auth/company identity as V3. Avoids a single customer-delete cascade. Each batch restores session_replication_role to origin. Preserves AIP-000001, AIP-000002, AIP-000003, platform companies, invoices of preserved customers, seller auth identities that still hold a CSP partner profile, and preserved customer trust audit history.
-Verify: target customer numbers absent; leftover auth id absent; leftover cancelled growth-partner membership absent; preserved customers remain; 3 seller relations remain; preserved customer trust audit rows remain; trust audit immutable trigger enabled; session_replication_role origin; V4 state tables absent; no [removed] rename remains as a substitute for delete.
+Verify: target customer numbers absent; leftover auth id absent; leftover cancelled growth-partner membership absent; leftover company absent; preserved customers remain; 3 seller relations remain; preserved customer trust audit rows remain; trust audit immutable trigger enabled; session_replication_role origin; V4 state tables absent; no [removed] rename remains as a substitute for delete.
 Recovery: restore deleted rows from a fresh Production backup taken immediately before apply. Permanent delete is not reconstructable from SQL.
 
 Preserved:
