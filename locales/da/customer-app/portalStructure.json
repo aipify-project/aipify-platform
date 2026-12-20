@@ -568,7 +568,7 @@
       },
       "providerNames": {
         "custom_api": "Brugerdefineret API",
-        "unonight": "Unonight (da)",
+        "unonight": "Unonight",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",

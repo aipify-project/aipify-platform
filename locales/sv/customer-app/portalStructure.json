@@ -568,7 +568,7 @@
       },
       "providerNames": {
         "custom_api": "Anpassat API",
-        "unonight": "Unonight (sv)",
+        "unonight": "Unonight",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",

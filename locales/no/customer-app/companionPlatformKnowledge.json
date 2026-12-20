@@ -1858,7 +1858,7 @@
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "Unonight (no)"
+          "displayName": "Unonight"
         }
       },
       "directAnswers": {

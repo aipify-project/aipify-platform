@@ -2021,7 +2021,7 @@
     "integrationIntelligence": {
       "providers": {
         "unonight": {
-          "displayName": "Unonight (sv)"
+          "displayName": "Unonight"
         }
       },
       "directAnswers": {

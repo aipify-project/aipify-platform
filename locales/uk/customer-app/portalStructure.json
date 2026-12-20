@@ -7345,7 +7345,7 @@
       },
       "providerNames": {
         "custom_api": "Користувацьке API",
-        "unonight": "Unonight (uk)",
+        "unonight": "Unonight",
         "shopify": "Shopify",
         "wordpress": "WordPress",
         "stripe": "Stripe",
