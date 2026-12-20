@@ -1,0 +1,76 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK
+STATUS: APPROVAL_READY · NOT APPLIED
+
+Environment: Staging only
+Core: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw is excluded.
+This task is not YES. Do not apply without the exact tokens below.
+
+PARENT
+AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
+
+TOKENS
+YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_STAGING
+YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING
+
+SUPPORT ACCESS ARTIFACTS
+1. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.sql
+   SHA256 46d5cdedbeb6b6d4ee26c2a13ad643004bbe4d6d97051d538169fc9a0533ef47
+2. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.verify.sql
+   SHA256 3731e6e5fdfb4f9a4ab270e82f6c37df8f9581c345577fd1c48cc804ada2c780
+3. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.rollback.sql
+   SHA256 3c63a5a56f3a28e8bc53e46d593730c1d00f7e70aa1f09a209e57b1454f14e62
+4. docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.authz.sql
+   SHA256 62c3eb34f4607247c9a1ae3ff7e883ef93edb41464902580e093d14751c7160b
+
+APP KNOWLEDGE READER ARTIFACTS
+1. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.sql
+   SHA256 3bd15d7b30a5f9dbc54242df7b8443512a2036b2172d77725fa06404a6c9d3ae
+2. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.verify.sql
+   SHA256 ee860bc192aa98dbbda64022ae4fb267b26061721017da4324347a041337e4d3
+3. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.rollback.sql
+   SHA256 144266da3524a66a8c4c4c483452fcd9678676148013107d5c2797db2bc4ffd3
+4. docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.authz.sql
+   SHA256 6855ecdf91c636bb67828d637eb743625062f67b8aeddb7bc7ace568d8fa894b
+
+COMMIT
+Pending push. Direct file links will be recorded after the GitHub commit SHA exists.
+
+SCOPE
+Support: replace _apsr271_access_context so customer-service list/create/get/reply
+no longer require a paid APP license. Keep own-ticket visibility unless org manager.
+Reuse ready customer tenant, or existing seller-profile organization/customer, or
+existing users.company_id. Do not create organizations or licenses. Do not widen
+_apsf260_require_app_access.
+
+APP Knowledge: add bounded published reader for app_customer and already-public
+general help. Exclude platform_admin and platform_support. No seed, no paid
+translation, no RLS widening, no worker/list/paid pack apply.
+
+PREFLIGHT 20.12.2026
+- Production and Staging support context still call _apsf260_require_app_access
+- Paid APP access still requires active/grace license; missing subscription is paused
+- Support tickets require company_id
+- Production published articles 668; app_customer 3; public_aipify 662; platform_admin 3
+- Production published locales no 638 / en 8 / others 4–5
+- Staging published articles 7
+- list_app_portal_published_knowledge absent on both environments
+- Seller profile organization maps to an existing customer; no fake org required
+- The current Production seller relation has no subscription; license status is paused
+- That seller company has one member and zero tickets; no other-tenant listing is required
+
+APPLY ORDER
+1. Apply support access SQL on Staging after the exact token
+2. Run support verify SQL; all six flags true
+3. Staging authenticated test: unpaid/pending account can list own cases; other tenant cases remain hidden
+4. Apply APP knowledge reader SQL on Staging after the exact token
+5. Run knowledge verify SQL; all flags true
+6. Staging authenticated APP knowledge page shows published locale-correct help
+
+ROLLBACK
+Apply the matching rollback SQL. Existing tickets, articles, and paid APP access remain.
+
+NOT IN THIS PACK
+Existing V6 seller optional fields, KC worker, bounded admin list, paid translation,
+Production SQL, Production writes, mail, payments, owner seller approval.

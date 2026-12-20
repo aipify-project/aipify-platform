@@ -27,6 +27,7 @@ import {
   CUSTOMER_PROFILE_CHANGE_CATEGORY,
   isCustomerProfileChangeIntent,
 } from "@/lib/app-portal/support-requests/profile-change-intent";
+import type { SupportRequestErrorCode } from "@/lib/app-portal/support-requests/error-codes";
 import type { SupportRequestContextDto } from "@/lib/app-portal/support-requests/context-dto";
 
 type Props = {
@@ -52,6 +53,7 @@ type SenderContext = {
 export function SupportRequestsCenterPanel({ labels, locale }: Props) {
   const [data, setData] = useState<SupportRequestListResponse | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [loadErrorCode, setLoadErrorCode] = useState<SupportRequestErrorCode | "read_failed">("read_failed");
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<SupportInboxView>("all");
   const [category, setCategory] = useState("");
@@ -85,6 +87,12 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
     } else {
       setData(null);
       setLoadFailed(true);
+      try {
+        const payload = (await res.json()) as { error_code?: SupportRequestErrorCode };
+        setLoadErrorCode(payload.error_code ?? "read_failed");
+      } catch {
+        setLoadErrorCode("read_failed");
+      }
     }
     setLoading(false);
   }, [category, priority, search]);
@@ -285,7 +293,17 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       <div className={`${AppLayoutClasses.pageWidth} space-y-5`}>
         <PlatformEmptyState
           title={labels.loadErrorTitle}
-          message={labels.loadErrorBody}
+          message={
+            loadErrorCode === "permission_denied"
+              ? labels.loadErrorPermission
+              : loadErrorCode === "customer_link_missing"
+                ? labels.loadErrorCustomerLink
+                : loadErrorCode === "organization_selection_required"
+                  ? labels.loadErrorSelection
+                  : loadErrorCode === "contract_missing"
+                    ? labels.loadErrorContract
+                    : labels.loadErrorBody
+          }
           primaryAction={{ label: labels.retry, onClick: () => void load() }}
         />
       </div>

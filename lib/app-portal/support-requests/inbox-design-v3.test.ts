@@ -35,7 +35,10 @@ const forbiddenEnInNo = [
 {
   const no = loadPortal("no").portalStructure.supportRequests as Record<string, unknown>;
   assert.equal(no.title, "Kundeservice");
-  assert.equal(no.createRequest, "Ny henvendelse");
+  assert.equal(no.createRequest, "Opprett sak");
+  assert.equal(no.emptyTitle, "Du har ingen kundeservicesaker ennå");
+  assert.equal(no.emptyAction, "Opprett sak");
+  assert.equal(no.loadErrorBody, "Kundeservicesakene kunne ikke lastes. Prøv igjen.");
   const detail = no.detail as Record<string, string>;
   const views = no.views as Record<string, string>;
   assert.equal(detail.sendReply, "Send svar");

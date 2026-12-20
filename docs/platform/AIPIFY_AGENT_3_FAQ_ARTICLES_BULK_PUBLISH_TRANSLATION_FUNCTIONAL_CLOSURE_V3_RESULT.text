@@ -107,8 +107,16 @@ V4/V6 CONTINUATION 20.12.2026
   This continuation code is not yet on Production.
   Read-only Staging/Production preflight: worker RPCs absent · bounded list RPCs absent.
 
+OWNER QA 20.12.2026 — APP KNOWLEDGE CENTER
+  /app/support/knowledge now reads published Platform Knowledge Center articles
+  through a dedicated APP reader API. The competing static English FAQ list is
+  removed from this route. Missing translations are marked. Paid translation,
+  worker, and bounded-list SQL remain closed.
+  The published APP reader SQL is not applied. Staging YES pack:
+  docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK.text
+
 REMAINING
   Authenticated FAQ/article CRUD, bulk publish, translation, CSV roundtrip, runtime retrieval, and deny tests are unverified.
-  Staging worker SQL, bounded list SQL, and paid FAQ/article translation are not authorized.
+  Staging worker SQL, bounded list SQL, APP published reader SQL, and paid FAQ/article translation are not authorized.
   Platform Admin session is required for one consolidated owner test after those gates.
   OVERALL_COMPLETE remains false.

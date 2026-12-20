@@ -1,0 +1,64 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_RESULT
+Parent: AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
+Agent 1 collects the shared V6 RESULT. This file is Agent 3 evidence only.
+
+OVERALL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+No Production SQL, no Production mail, no owner approval, no account cleanup.
+
+ROOT CAUSE
+/app/support/requests failed because list_app_portal_support_requests calls
+_apsr271_access_context, which calls _apsf260_require_app_access. That helper
+requires an active/grace license. Customers without a paid subscription resolve
+to paused and the page showed a generic load error.
+
+/app/support/knowledge still rendered the static English APP_PORTAL_FAQ_ARTICLES
+list instead of published Platform Knowledge Center articles.
+
+ORDINARY CODE
+Production preflight confirmed the current seller relation has no subscription and
+license status paused, which is why the paid APP gate blocked customer service.
+Support APIs now return stable error codes instead of raw permission text.
+The inbox distinguishes empty queue, permission, missing customer link,
+organization selection, missing contract, and read failure.
+Empty copy is localized. Norwegian empty state is
+"Du har ingen kundeservicesaker ennå" with "Opprett sak".
+Norwegian error copy is "Kundeservicesakene kunne ikke lastes. Prøv igjen."
+Topbar contact uses the localized customer-service label.
+Profile-change tickets still open the existing create flow without bank data.
+Reopen no longer requires the paid APP access helper.
+
+APP Knowledge Center now reads published Platform KC through a dedicated API.
+The competing static English FAQ list is removed from this route.
+Search, categories from published taxonomy, accordion, missing-translation
+marking, Kompis in-place help, and customer-service CTA are in place.
+Until the reader SQL is applied, the page fail-closes to a localized retry state.
+
+GLC
+Active customer locales no/en/sv/da/pl/uk/es received the touched support
+and knowledge keys. Norwegian APP copy for these surfaces is Norwegian.
+Paid KC translation remains closed, so published article coverage outside
+Norwegian is an open content blocker.
+Focused locale assertions passed for the new support and knowledge keys.
+`npm run validate:app-i18n` still fails on pre-existing global debt.
+`npm run validate:app-i18n:release -- --base 0698e84f56c4ea6065a32461571ec2ce8c3f1da8`
+fails because origin/main baseline does not match its catalog debt.
+
+PROTECTED
+Staging SQL is not applied.
+docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK.text
+Tokens:
+YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_STAGING
+YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING
+Existing seller optional-field, KC worker, bounded-list, and paid packs remain closed.
+
+REMAINING
+Support list/create LIVE proof requires Staging YES, apply, and authorized APP tests.
+APP Knowledge LIVE content requires the reader SQL YES and published APP-audience articles.
+Only 3 Production published app_customer articles exist; public general help is the
+current published source. No FAQ was seeded.
+Authenticated Production owner test remains with the owner. Do not approve the pending seller.
+V6 optional-field persistence, decision mail, merchant apply, KC worker, bounded list,
+and paid translation remain unproven.
+OVERALL_COMPLETE remains false.
