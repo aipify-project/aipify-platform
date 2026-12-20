@@ -129,4 +129,43 @@ assert.equal(
   "Kontakt kundeservice",
 );
 
+const daSupport = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/da/customer-app/portalStructure.json"), "utf8"),
+) as {
+  portalStructure: {
+    supportRequests: {
+      filters: { search: string };
+      card: { createdBy: string; created: string; updated: string };
+      detail: { reopenCase: string; attachments: string; noAttachments: string };
+      priorities: { high: string };
+      priorityHints: { medium: string };
+      form: { titlePlaceholder: string; productNone: string };
+    };
+  };
+};
+assert.equal(daSupport.portalStructure.supportRequests.filters.search, "Søg");
+assert.equal(daSupport.portalStructure.supportRequests.card.createdBy, "Oprettet af");
+assert.equal(daSupport.portalStructure.supportRequests.detail.reopenCase, "Genåbn sag");
+assert.equal(daSupport.portalStructure.supportRequests.detail.noAttachments, "Ingen vedhæftninger");
+assert.equal(daSupport.portalStructure.supportRequests.priorities.high, "Høj");
+assert.equal(
+  daSupport.portalStructure.supportRequests.priorityHints.medium,
+  "Almindelig prioritet for de fleste henvendelser.",
+);
+assert.doesNotMatch(daSupport.portalStructure.supportRequests.card.createdBy, /Opprettet/);
+assert.doesNotMatch(daSupport.portalStructure.supportRequests.form.titlePlaceholder, /oppsummering/);
+
+const svSupport = JSON.parse(
+  readFileSync(join(process.cwd(), "locales/sv/customer-app/portalStructure.json"), "utf8"),
+) as {
+  portalStructure: {
+    supportRequests: {
+      detail: { description: string; reopenCase: string; noAttachments: string };
+    };
+  };
+};
+assert.equal(svSupport.portalStructure.supportRequests.detail.description, "Beskrivning");
+assert.equal(svSupport.portalStructure.supportRequests.detail.reopenCase, "Återöppna ärende");
+assert.equal(svSupport.portalStructure.supportRequests.detail.noAttachments, "Inga bilagor");
+
 console.log("pending-seller-route-access.test.ts: ok");
