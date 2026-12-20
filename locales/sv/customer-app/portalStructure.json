@@ -2550,13 +2550,13 @@
         "noneRecommended": "Inga fler funktioner rekommenderas just nu."
       },
       "faq": {
-        "title": "Getting Started FAQ",
-        "whatIs": "What is Getting Started?",
-        "whatIsAnswer": "Getting Started helps organizations configure Aipify correctly and accelerate adoption through guided onboarding.",
-        "requiredSteps": "Do I need to complete every onboarding step?",
-        "requiredStepsAnswer": "Some onboarding steps are optional, while others help improve security, collaboration and long-term success.",
-        "revisit": "Can onboarding be revisited later?",
-        "revisitAnswer": "Yes. Organizations can return to Getting Started at any time to complete remaining setup tasks."
+        "title": "Vanliga frågor om Kom igång",
+        "whatIs": "Vad är Kom igång?",
+        "whatIsAnswer": "Kom igång hjälper organisationer att konfigurera Aipify korrekt och öka användningen genom vägledd introduktion.",
+        "requiredSteps": "Måste jag slutföra varje introduktionssteg?",
+        "requiredStepsAnswer": "Vissa introduktionssteg är valfria, medan andra stärker säkerhet, samarbete och långsiktig framgång.",
+        "revisit": "Kan introduktionen återupptas senare?",
+        "revisitAnswer": "Ja. Organisationer kan återvända till Kom igång när som helst för att slutföra återstående uppgifter."
       },
       "actions": {
         "markComplete": "Markera som slutförd",
