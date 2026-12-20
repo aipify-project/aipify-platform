@@ -21,6 +21,7 @@ import {
   type PublicFooterEnabledLocale,
 } from "@/lib/i18n/public-locales";
 import { buildClientAuthCallbackRedirectUrl } from "@/lib/auth/auth-redirect-urls";
+import { resolvePostRegistrationContinueHref } from "@/lib/registration/post-registration-continue";
 import { createClient } from "@/lib/supabase/client";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
 import {
@@ -297,6 +298,12 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
       }
 
       clearSignupHandoff();
+      if (data.session) {
+        window.location.assign(
+          resolvePostRegistrationContinueHref("/app", window.location.hostname),
+        );
+        return;
+      }
       setStep("success");
     } catch {
       setError(start.errorGeneric);
@@ -437,6 +444,7 @@ export default function KompisWebStartPage({ labels, checkoutLabels, locale, app
           <div className="kompis-web-sales-panel kompis-web-sales-signup">
             <h1 style={{ fontSize: "1.55rem", margin: "0 0 8px" }}>{start.successTitle}</h1>
             <p className="kompis-web-sales-hint">{successBody}</p>
+            <p className="kompis-web-sales-hint">{start.helpHint}</p>
             <Link
               href={`${labels.hrefs.login}${labels.hrefs.login.includes("?") ? "&" : "?"}next=${encodeURIComponent("/app")}`}
               className="kompis-web-sales-primary"

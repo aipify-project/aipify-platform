@@ -110,7 +110,11 @@ assert.match(growthV3, /archived/);
 assert.match(callback, /ensureDirectFreeAipifyCustomer/);
 assert.match(layout, /ensureDirectFreeAipifyCustomer/);
 assert.match(registerForm, /product_intent: "kompis_web"/);
+assert.match(registerForm, /resolvePostRegistrationContinueHref\("\/app"/);
 assert.match(startPage, /product_intent: "kompis_web"/);
+assert.match(startPage, /resolvePostRegistrationContinueHref\("\/app"/);
+assert.match(sellerForm, /remainingSellerOnboardingWaitMs/);
+assert.match(sellerForm, /setOnboardingOpen\(false\)/);
 assert.match(startPage, /companyRequired=\{false\}/);
 assert.match(startPage, /companyLabel: `\$\{checkoutLabels.companyLabel\} \(\$\{labels.signupCard.websiteOptional\}\)`/);
 assert.match(

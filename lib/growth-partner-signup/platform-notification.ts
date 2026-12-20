@@ -4,13 +4,19 @@
  * Deep-links to Sellers administration with the application reference.
  */
 
+import { publicSellerApplicationDetailHref } from "@/lib/platform/public-seller-application-review";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 export type PlatformSellerApplicationNotifyResult =
   | { ok: true; notificationId: string; href: string; dedupeKey: string }
   | { ok: false; reason: string; href: string };
 
-export function buildSellerApplicationAdminHref(applicationReference: string): string {
+export function buildSellerApplicationAdminHref(
+  applicationReference: string,
+  profileId?: string | null,
+): string {
+  const id = profileId?.trim() ?? "";
+  if (id) return publicSellerApplicationDetailHref(id);
   const ref = applicationReference.trim();
   if (!ref) return "/platform/sellers";
   return `/platform/sellers?application=${encodeURIComponent(ref)}`;
@@ -44,10 +50,11 @@ async function resolvePlatformTenantId(
  */
 export async function recordPlatformSellerApplicationNotification(input: {
   applicationReference: string;
+  profileId?: string | null;
   displayName?: string | null;
   country?: string | null;
 }): Promise<PlatformSellerApplicationNotifyResult> {
-  const href = buildSellerApplicationAdminHref(input.applicationReference);
+  const href = buildSellerApplicationAdminHref(input.applicationReference, input.profileId);
   const ref = input.applicationReference.trim();
   if (!ref) {
     return { ok: false, reason: "missing_application_reference", href };
@@ -59,6 +66,18 @@ export async function recordPlatformSellerApplicationNotification(input: {
     const tenantId = await resolvePlatformTenantId(admin);
     if (!tenantId) {
       return { ok: false, reason: "platform_tenant_unavailable", href };
+    }
+
+    const { data: existing } = await admin
+      .from("presence_notifications")
+      .select("id")
+      .eq("tenant_id", tenantId)
+      .contains("metadata", { dedupe_key: dedupeKey })
+      .is("archived_at", null)
+      .limit(1)
+      .maybeSingle();
+    if (existing?.id) {
+      return { ok: true, notificationId: String(existing.id), href, dedupeKey };
     }
 
     const applicant = (input.displayName ?? "").trim().slice(0, 120);

@@ -8976,6 +8976,8 @@
       "successTitle": "Check your email",
       "successBody": "We sent a confirmation link to {email}. After confirming, sign in to continue with Buddy Web.",
       "loginCta": "Go to login",
+      "continueCta": "Continue to your account",
+      "helpHint": "Buddy can help you with the next step after you sign in.",
       "homeCta": "Back to home",
       "errorRequired": "Please fill in all required fields.",
       "errorEmail": "Enter a valid work email.",

@@ -16,6 +16,7 @@ import {
   buildSellerApplicationAdminHref,
   recordPlatformSellerApplicationNotification,
 } from "@/lib/growth-partner-signup/platform-notification";
+import { resolvePublicSellerApplicationReference } from "@/lib/growth-partner-signup/application-reference";
 import { sanitizePublicSellerSignupError } from "@/lib/growth-partner-signup/public-signup-errors";
 import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
 import {
@@ -155,9 +156,12 @@ export async function POST(request: Request) {
     }
     const organizationId = typeof result.organization_id === "string" ? result.organization_id : null;
     const profileId = typeof result.profile_id === "string" ? result.profile_id : null;
-    const applicationReference =
-      (await resolveApplicationReference(supabase, organizationId)) ??
-      (profileId ? `SEL-${profileId.slice(0, 8).toUpperCase()}` : null);
+    const applicationReference = resolvePublicSellerApplicationReference({
+      customerNumber: await resolveApplicationReference(supabase, organizationId),
+      applicationReference:
+        typeof result.application_reference === "string" ? result.application_reference : null,
+      profileId,
+    });
 
     // Application is already stored — email/notification problems are reported, never failures.
     const sellerAdminHref = buildSellerApplicationAdminHref(applicationReference ?? "");
@@ -186,6 +190,7 @@ export async function POST(request: Request) {
     if (ok && applicationReference) {
       const platformNotify = await recordPlatformSellerApplicationNotification({
         applicationReference,
+        profileId,
         displayName: payload.full_name,
         country: payload.country,
       });
