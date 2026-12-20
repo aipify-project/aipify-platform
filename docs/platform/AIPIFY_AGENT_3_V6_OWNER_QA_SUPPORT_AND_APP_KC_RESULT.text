@@ -42,11 +42,13 @@ Paid KC translation remains closed, so published article coverage outside
 Norwegian is an open content blocker.
 Focused locale assertions passed for the new support and knowledge keys.
 `npm run validate:app-i18n` still fails on pre-existing global debt.
-`npm run validate:app-i18n:release -- --base 0698e84f56c4ea6065a32461571ec2ce8c3f1da8`
-fails because origin/main baseline does not match its catalog debt.
+`npm run validate:app-i18n:release -- --base c12c3b5398e12c99a89782271e1b8d11c9b99fc6`
+fails because changing English portalStructure marks the whole namespace as touched
+and because newly filled es/pl/uk knowledge title/subtitle keys remain in the baseline.
+The new support and knowledge keys themselves are present in all active locales.
 
 PROTECTED
-Ordinary code commit: 1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609
+Ordinary code commit: 30334df27b40fdbb739d34bff862d502deacaa41
 Staging SQL is not applied.
 docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK.text
 Tokens:
