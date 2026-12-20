@@ -6857,62 +6857,62 @@
       },
       "errorGuidance": {
         "actions": {
-          "retry": "Try again",
-          "findKey": "Help finding my key",
-          "contactSupport": "Contact support"
+          "retry": "Inténtalo de nuevo",
+          "findKey": "Ayuda para encontrar mi clave",
+          "contactSupport": "Contactar con atención al cliente"
         },
         "findKeyHref": "/app/support/knowledge",
-        "contactSupportHref": "/app/support/contact",
+        "contactSupportHref": "/app/support/requests?new=1",
         "unauthorized": {
-          "title": "The connection key was not accepted",
-          "body": "The external system rejected the credentials. This usually means the key is wrong, expired, or missing required read permissions.",
+          "title": "La clave de conexión no fue aceptada",
+          "body": "El sistema externo rechazó las credenciales. Suele significar que la clave es incorrecta, ha caducado o no tiene los permisos de lectura necesarios.",
           "checklist": {
-            "verifyKey": "Verify you copied the full connection key without extra spaces.",
-            "readOnly": "Confirm the key has read-only permissions for the scopes Aipify listed.",
-            "notRevoked": "Check the key has not been revoked in your external platform.",
-            "correctProject": "Make sure you selected the correct store, site, or project."
+            "verifyKey": "Compruebe que copió la clave de conexión completa, sin espacios extra.",
+            "readOnly": "Confirme que la clave tiene permisos de solo lectura para los alcances que Aipify indicó.",
+            "notRevoked": "Compruebe que la clave no se haya revocado en la plataforma externa.",
+            "correctProject": "Asegúrese de haber seleccionado la tienda, el sitio o el proyecto correctos."
           }
         },
         "network": {
-          "title": "Could not reach the external system",
-          "body": "Aipify could not connect to the provider. This may be a temporary network issue or the provider may be unavailable.",
+          "title": "No se pudo acceder al sistema externo",
+          "body": "Aipify no pudo conectarse al proveedor. Puede ser un problema temporal de red o el proveedor puede no estar disponible.",
           "checklist": {
-            "connectivity": "Check your internet connection and try again.",
-            "providerStatus": "Verify the external platform is online and accessible.",
-            "retryLater": "Wait a few minutes and run Test the connection again."
+            "connectivity": "Compruebe su conexión a internet e inténtelo de nuevo.",
+            "providerStatus": "Verifique que la plataforma externa esté en línea y accesible.",
+            "retryLater": "Espere unos minutos y vuelva a ejecutar Probar la conexión."
           }
         },
         "invalidScope": {
-          "title": "The approved permissions do not match",
-          "body": "The connection key does not include the read permissions Aipify needs for this integration.",
+          "title": "Los permisos aprobados no coinciden",
+          "body": "La clave de conexión no incluye los permisos de lectura que Aipify necesita para esta integración.",
           "checklist": {
-            "readOnly": "Create a new key with read-only scopes listed in the setup wizard.",
-            "approvedScopes": "Compare approved scopes in Aipify with permissions on the external key.",
-            "regenerateKey": "Regenerate the key after updating permissions, then paste the new key."
+            "readOnly": "Cree una clave nueva con los alcances de solo lectura indicados en el asistente de configuración.",
+            "approvedScopes": "Compare los alcances aprobados en Aipify con los permisos de la clave externa.",
+            "regenerateKey": "Vuelva a generar la clave después de actualizar los permisos y pegue la nueva clave."
           }
         },
         "missingEnv": {
-          "title": "Integration configuration is incomplete",
-          "body": "A required platform setting is missing. Your organization admin or Aipify Support may need to complete configuration.",
+          "title": "La configuración de la integración está incompleta",
+          "body": "Falta un ajuste de plataforma obligatorio. El administrador de su organización o la atención al cliente de Aipify puede tener que completar la configuración.",
           "checklist": {
-            "contactAdmin": "Contact your organization administrator to verify integration settings.",
-            "supportTicket": "Open a support request with your provider name and setup step."
+            "contactAdmin": "Contacte al administrador de su organización para verificar los ajustes de la integración.",
+            "supportTicket": "Abra un caso de atención al cliente con el nombre del proveedor y el paso de configuración."
           }
         },
         "validationPending": {
-          "title": "Connection validation is still in progress",
-          "body": "Aipify is still verifying the connection. This can take a moment after saving credentials.",
+          "title": "La validación de la conexión sigue en curso",
+          "body": "Aipify todavía está verificando la conexión. Puede tardar un momento después de guardar las credenciales.",
           "checklist": {
-            "wait": "Wait a few seconds and try again.",
-            "retryTest": "Click Test the connection once more."
+            "wait": "Espere unos segundos e inténtelo de nuevo.",
+            "retryTest": "Pulse Probar la conexión una vez más."
           }
         },
         "unknown": {
-          "title": "Something unexpected happened",
-          "body": "The connection test did not succeed. Review your setup and try again, or contact support if the issue continues.",
+          "title": "Ocurrió algo inesperado",
+          "body": "La prueba de conexión no se completó. Revise la configuración e inténtelo de nuevo, o contacte con atención al cliente si el problema continúa.",
           "checklist": {
-            "verifySetup": "Walk through the setup steps and confirm read-only permissions.",
-            "retryTest": "Run Test the connection again after verifying your key."
+            "verifySetup": "Revise los pasos de configuración y confirme los permisos de solo lectura.",
+            "retryTest": "Vuelva a ejecutar Probar la conexión después de verificar la clave."
           }
         }
       },
@@ -6944,80 +6944,80 @@
         "contractIncompleteBody": "La configuración de integración no está completa. Contacte al administrador.",
         "panels": {
           "invalid_token": {
-            "title": "Connection key is not valid",
-            "body": "The saved key is no longer valid. Create a new {credentialName} in {adminName} and try again."
+            "title": "La clave de conexión no es válida",
+            "body": "La clave guardada ya no es válida. Cree una nueva {credentialName} en {adminName} e inténtelo de nuevo."
           },
           "revoked_token": {
-            "title": "Connection key was revoked",
-            "body": "This key was revoked in {adminName}. Create a new {credentialName} and try again."
+            "title": "La clave de conexión fue revocada",
+            "body": "Esta clave se revocó en {adminName}. Cree una nueva {credentialName} e inténtelo de nuevo."
           },
           "credential_unavailable": {
-            "title": "Connection key unavailable",
-            "body": "Aipify could not use the saved connection key. Update the key and try again."
+            "title": "Clave de conexión no disponible",
+            "body": "Aipify no pudo usar la clave de conexión guardada. Actualice la clave e inténtelo de nuevo."
           },
           "rotation_required": {
-            "title": "New connection key required",
-            "body": "Create a new {credentialName} in {adminName}, then paste it here and test again."
+            "title": "Se requiere una nueva clave de conexión",
+            "body": "Cree una nueva {credentialName} en {adminName}, péguela aquí y vuelva a probar."
           },
           "unreachable": {
-            "title": "{providerName} did not respond",
-            "body": "Aipify could not reach {providerName} right now. Verify the base URL and try again."
+            "title": "{providerName} no respondió",
+            "body": "Aipify no pudo acceder a {providerName} ahora mismo. Verifique la URL base e inténtelo de nuevo."
           },
           "server_error": {
-            "title": "{providerName} returned a server error",
-            "body": "{providerName} returned a server error during the connection test. Try again later."
+            "title": "{providerName} devolvió un error del servidor",
+            "body": "{providerName} devolvió un error del servidor durante la prueba de conexión. Inténtelo más tarde."
           },
           "org_mismatch": {
-            "title": "Organization mismatch",
-            "body": "The key belongs to a different organization than this Aipify workspace."
+            "title": "La organización no coincide",
+            "body": "La clave pertenece a una organización distinta de este espacio de trabajo de Aipify."
           },
           "scope_mismatch": {
-            "title": "Required access is missing",
-            "body": "The connection key does not include the required read-only scopes. Create a new key with the approved scopes."
+            "title": "Falta el acceso requerido",
+            "body": "La clave de conexión no incluye los alcances de solo lectura requeridos. Cree una clave nueva con los alcances aprobados."
           },
           "unsupported_response": {
-            "title": "Unexpected response",
-            "body": "{providerName} responded, but the payload did not match the expected connection contract."
+            "title": "Respuesta inesperada",
+            "body": "{providerName} respondió, pero la respuesta no coincidió con el contrato de conexión esperado."
           },
           "timeout": {
-            "title": "Connection timed out",
-            "body": "The connection test timed out. Try again shortly."
+            "title": "La conexión agotó el tiempo de espera",
+            "body": "La prueba de conexión agotó el tiempo de espera. Inténtelo de nuevo en breve."
           },
           "bad_certificate": {
-            "title": "Certificate could not be verified",
-            "body": "The API certificate could not be verified. Contact support if this continues."
+            "title": "No se pudo verificar el certificado",
+            "body": "No se pudo verificar el certificado de la API. Contacte con atención al cliente si esto continúa."
           },
           "unsupported_api_version": {
-            "title": "API version not supported",
-            "body": "This API version is not supported yet. Contact Aipify Support."
+            "title": "Versión de API no compatible",
+            "body": "Esta versión de API aún no es compatible. Contacte con la atención al cliente de Aipify."
           },
           "malformed_response": {
-            "title": "Unexpected response",
-            "body": "{providerName} returned an unexpected response. Verify the API base URL and key."
+            "title": "Respuesta inesperada",
+            "body": "{providerName} devolvió una respuesta inesperada. Verifique la URL base de la API y la clave."
           },
           "placeholder_not_configured": {
-            "title": "Placeholder key detected",
-            "body": "A placeholder connection key is configured. Replace it with a live {credentialName}."
+            "title": "Se detectó una clave provisional",
+            "body": "Hay configurada una clave de conexión provisional. Sustitúyala por una {credentialName} real."
           },
           "invalid_base_url": {
-            "title": "Invalid API address",
-            "body": "Enter a valid HTTPS URL for your {providerName} environment."
+            "title": "Dirección de API no válida",
+            "body": "Introduzca una URL HTTPS válida para su entorno de {providerName}."
           },
           "invalid_base_url_https": {
-            "title": "HTTPS required",
-            "body": "The {providerName} address must begin with https://."
+            "title": "Se requiere HTTPS",
+            "body": "La dirección de {providerName} debe comenzar por https://."
           },
           "invalid_base_url_email": {
-            "title": "URL required",
-            "body": "The {providerName} address must be a URL, not an email address."
+            "title": "Se requiere una URL",
+            "body": "La dirección de {providerName} debe ser una URL, no una dirección de correo."
           },
           "host_not_allowlisted": {
-            "title": "Address not allowed",
-            "body": "This API address is not approved for {providerName}. Use the address from your administrator."
+            "title": "Dirección no permitida",
+            "body": "Esta dirección de API no está aprobada para {providerName}. Use la dirección de su administrador."
           },
           "contract_incomplete": {
-            "title": "Integration setup is incomplete",
-            "body": "The integration setup is not complete. Contact your administrator."
+            "title": "La configuración de la integración está incompleta",
+            "body": "La configuración de la integración no está completa. Contacte a su administrador."
           }
         }
       },
@@ -7266,7 +7266,7 @@
           "invitePartner": "Invite partner",
           "selfService": "Do it yourself",
           "changeMethod": "Change setup method",
-          "contactSupport": "Contact support",
+          "contactSupport": "Contactar con atención al cliente",
           "continueLater": "Continuar más tarde"
         },
         "responsibleParties": {
@@ -7632,8 +7632,8 @@
         "nextActionsTitle": "Próximos pasos recomendados",
         "nextSubscription": "Revisar suscripción",
         "nextSubscriptionBody": "Buddy Business aún no tiene licencia aquí. Abra la suscripción para ver el plan.",
-        "nextSupport": "Contactar soporte",
-        "nextSupportBody": "Consulte a soporte de Aipify si la licencia o el acceso necesitan ayuda.",
+        "nextSupport": "Contactar con atención al cliente",
+        "nextSupportBody": "Pregunta a atención al cliente de Aipify si la licencia o el acceso necesita ayuda.",
         "nextConnection": "Comprobar preparación del producto",
         "nextConnectionBody": "No se pudo confirmar el estado de la licencia. Revise los detalles de conexión.",
         "nextEmployeesAdmin": "Revisar acceso del equipo",

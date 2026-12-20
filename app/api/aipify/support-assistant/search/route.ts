@@ -27,6 +27,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 import { buildCompanionExperienceLabels } from "@/lib/app/companion/labels";
 import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import type { UserRole } from "@/lib/tenant/types";
+import { overlayPublishedAppKnowledgeAnswer } from "@/lib/app-portal/published-knowledge/companion";
 import { createClient } from "@/lib/supabase/server";
 
 function getNestedValue(obj: Record<string, unknown>, path: string): unknown {
@@ -203,6 +204,14 @@ export async function GET(request: Request) {
     }
 
     let answer = result.answer;
+    answer = await overlayPublishedAppKnowledgeAnswer({
+      query,
+      locale: answerLocale,
+      answer,
+      knowledgeCenterLabel: t("customerApp.portalStructure.knowledge.title"),
+      missingTranslationLabel: t("customerApp.portalStructure.knowledge.missingTranslation"),
+      originalMarkedLabel: t("customerApp.portalStructure.knowledge.originalMarked"),
+    });
 
     if (artifactContextBundle) {
       const companionDict = await getCustomerAppDictionaryForSplits(answerLocale, ["companion"]);

@@ -259,11 +259,11 @@
       "connectIntegration": "Connect integration",
       "integrations": "Open Integrations",
       "connectedIntegrations": "View connected integrations",
-      "contactSupport": "Зв’язатися з підтримкою",
-      "supportRequests": "Переглянути запити до підтримки",
+      "contactSupport": "Звернутися до служби підтримки клієнтів",
+      "supportRequests": "Переглянути звернення до підтримки клієнтів",
       "knowledgeCenter": "Дізнатися про безпечне підключення",
       "gettingStarted": "Початок роботи",
-      "aipifyCompanion": "Відкрити Aipify Companion",
+      "aipifyCompanion": "Відкрити Buddy",
       "commandBrief": "Open Command Brief",
       "sinceLastLogin": "Since Last Login",
       "appNotifications": "Notifications",
@@ -1731,10 +1731,10 @@
         "description": "Approved guides and FAQ articles."
       },
       "contactSupport": {
-        "description": "Reach Aipify support."
+        "description": "Зверніться до служби підтримки клієнтів Aipify."
       },
       "supportRequests": {
-        "description": "Track open support requests."
+        "description": "Стежте за відкритими зверненнями до підтримки клієнтів."
       },
       "accountSecurity": {
         "description": "Password, two-factor authentication, and security settings."
@@ -1883,12 +1883,12 @@
         "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app"
       },
       "contactSupport": {
-        "title": "Contact support",
-        "directAnswer": "Reach Aipify support from Support → Contact Support or create a request under Support Requests.",
-        "explanation": "Include context from Companion when escalating — your question is forwarded to help the team respond faster.",
-        "step1": "Open Support → Contact Support.",
-        "step2": "Or create a tracked request under Support Requests.",
-        "searchTerms": "contact support|kontakt support|support|hjelp|help|customer support"
+        "title": "Звернутися до служби підтримки клієнтів",
+        "directAnswer": "Зверніться до служби підтримки клієнтів Aipify або створіть звернення в розділі Підтримка клієнтів.",
+        "explanation": "Додайте контекст від Buddy під час ескалації, щоб на запитання можна було відповісти швидше.",
+        "step1": "Відкрийте Підтримку клієнтів.",
+        "step2": "Або створіть звернення в розділі Підтримка клієнтів.",
+        "searchTerms": "підтримка клієнтів|контакт|допомога|support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS location",

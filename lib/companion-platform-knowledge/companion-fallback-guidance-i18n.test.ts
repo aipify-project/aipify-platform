@@ -6,7 +6,11 @@ import { buildFallbackAnswer } from "@/lib/companion-platform-knowledge/answer-b
 import { buildCompanionExperienceLabels } from "@/lib/app/companion/labels";
 import { COMPANION_COVERAGE_LOCALES } from "@/lib/companion-runtime/companion-foundation-coverage-i18n";
 
-const repoRoot = path.join(import.meta.dirname, "..", "..");
+const repoRoot = path.join(
+  import.meta.dirname ?? path.dirname(new URL(import.meta.url).pathname),
+  "..",
+  "..",
+);
 const require = createRequire(import.meta.url);
 
 function installServerOnlyShim(): void {
@@ -165,9 +169,10 @@ const tNo = createLocaleTranslator("no");
 const fallbackAnswer = buildFallbackAnswer(tNo, { userRole: "owner" });
 assert.equal(fallbackAnswer.steps[0], NO_EXPECTED.step1);
 assert.equal(fallbackAnswer.steps[1], NO_EXPECTED.step2);
-assert.ok(fallbackAnswer.actions.some((action) => action.label === "Åpne Aipify Companion"));
+assert.ok(fallbackAnswer.actions.some((action) => action.label === "Åpne Kompis"));
 assert.ok(fallbackAnswer.actions.some((action) => action.label === "Les om sikker tilkobling"));
-assert.ok(fallbackAnswer.actions.some((action) => action.label === "Kontakt support"));
+assert.ok(fallbackAnswer.actions.some((action) => action.label === "Kontakt kundeservice"));
+assert.ok(fallbackAnswer.actions.some((action) => action.href === "/app/support/requests?new=1"));
 
 for (const locale of COMPANION_COVERAGE_LOCALES) {
   const companion = loadJson(`locales/${locale}/customer-app/companion.json`);
@@ -245,11 +250,11 @@ const portalNav = (
 ).nav;
 
 assert.equal(portalNav.upgradeOptions, "Oppgraderinger");
-assert.equal(portalNav.knowledgeCenter, "Kunnskapssenter");
+assert.equal(portalNav.knowledgeCenter, "Aipify kunnskapssenter");
 assert.equal(portalNav.gettingStarted, "Kom i gang");
 assert.equal(portalNav.availableBusinessPacks, "Tilgjengelige Business Packs");
 assert.equal(portalNav.subscription, "Abonnement");
-assert.equal(portalNav.aipifyCompanion, "Aipify Companion");
+assert.equal(portalNav.aipifyCompanion, "Kompis");
 
 for (const title of Object.values(portalNav)) {
   assert.ok(!FORBIDDEN_ENGLISH_SOURCE_TITLES.has(title), `portal nav title must not be English: ${title}`);

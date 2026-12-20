@@ -217,7 +217,7 @@
       "exploreAvailable": "Utforsk tilgjengelige Business Packs",
       "viewUpgradeOptions": "Se oppgraderingsalternativer",
       "contactSales": "Kontakt salg",
-      "contactSupport": "Kontakt support",
+      "contactSupport": "Kontakt kundeservice",
       "currentPlan": "Nåværende plan",
       "requiredPlan": "Tilgjengelig fra",
       "requiredPlanValue": "Business",
@@ -1002,62 +1002,62 @@
       },
       "errorGuidance": {
         "actions": {
-          "retry": "Try again",
-          "findKey": "Help finding my key",
-          "contactSupport": "Contact support"
+          "retry": "Prøv igjen",
+          "findKey": "Hjelp til å finne nøkkelen",
+          "contactSupport": "Kontakt kundeservice"
         },
         "findKeyHref": "/app/support/knowledge",
-        "contactSupportHref": "/app/support/contact",
+        "contactSupportHref": "/app/support/requests?new=1",
         "unauthorized": {
-          "title": "The connection key was not accepted",
-          "body": "The external system rejected the credentials. This usually means the key is wrong, expired, or missing required read permissions.",
+          "title": "Tilkoblingsnøkkelen ble ikke godtatt",
+          "body": "Det eksterne systemet avviste påloggingsopplysningene. Det betyr vanligvis at nøkkelen er feil, utløpt eller mangler nødvendige leserettigheter.",
           "checklist": {
-            "verifyKey": "Verify you copied the full connection key without extra spaces.",
-            "readOnly": "Confirm the key has read-only permissions for the scopes Aipify listed.",
-            "notRevoked": "Check the key has not been revoked in your external platform.",
-            "correctProject": "Make sure you selected the correct store, site, or project."
+            "verifyKey": "Kontroller at du kopierte hele tilkoblingsnøkkelen uten ekstra mellomrom.",
+            "readOnly": "Bekreft at nøkkelen har skrivebeskyttede rettigheter for omfangene Aipify listet.",
+            "notRevoked": "Kontroller at nøkkelen ikke er tilbakekalt i den eksterne plattformen.",
+            "correctProject": "Pass på at du valgte riktig butikk, nettsted eller prosjekt."
           }
         },
         "network": {
-          "title": "Could not reach the external system",
-          "body": "Aipify could not connect to the provider. This may be a temporary network issue or the provider may be unavailable.",
+          "title": "Kunne ikke nå det eksterne systemet",
+          "body": "Aipify kunne ikke koble til leverandøren. Dette kan være et midlertidig nettverksproblem, eller leverandøren kan være utilgjengelig.",
           "checklist": {
-            "connectivity": "Check your internet connection and try again.",
-            "providerStatus": "Verify the external platform is online and accessible.",
-            "retryLater": "Wait a few minutes and run Test the connection again."
+            "connectivity": "Kontroller internettforbindelsen og prøv igjen.",
+            "providerStatus": "Bekreft at den eksterne plattformen er på nett og tilgjengelig.",
+            "retryLater": "Vent noen minutter og kjør Test tilkoblingen på nytt."
           }
         },
         "invalidScope": {
-          "title": "The approved permissions do not match",
-          "body": "The connection key does not include the read permissions Aipify needs for this integration.",
+          "title": "De godkjente rettighetene stemmer ikke",
+          "body": "Tilkoblingsnøkkelen inneholder ikke leserettighetene Aipify trenger for denne integrasjonen.",
           "checklist": {
-            "readOnly": "Create a new key with read-only scopes listed in the setup wizard.",
-            "approvedScopes": "Compare approved scopes in Aipify with permissions on the external key.",
-            "regenerateKey": "Regenerate the key after updating permissions, then paste the new key."
+            "readOnly": "Opprett en ny nøkkel med skrivebeskyttede omfang som er listet i oppsettsveiviseren.",
+            "approvedScopes": "Sammenlign godkjente omfang i Aipify med rettighetene på den eksterne nøkkelen.",
+            "regenerateKey": "Generer nøkkelen på nytt etter at rettighetene er oppdatert, og lim inn den nye nøkkelen."
           }
         },
         "missingEnv": {
-          "title": "Integration configuration is incomplete",
-          "body": "A required platform setting is missing. Your organization admin or Aipify Support may need to complete configuration.",
+          "title": "Integrasjonsoppsettet er ufullstendig",
+          "body": "En nødvendig plattforminnstilling mangler. Organisasjonens administrator eller Aipifys kundeservice kan måtte fullføre oppsettet.",
           "checklist": {
-            "contactAdmin": "Contact your organization administrator to verify integration settings.",
-            "supportTicket": "Open a support request with your provider name and setup step."
+            "contactAdmin": "Kontakt organisasjonens administrator for å kontrollere integrasjonsinnstillingene.",
+            "supportTicket": "Opprett en kundeservicesak med leverandørnavn og oppsettsteg."
           }
         },
         "validationPending": {
-          "title": "Connection validation is still in progress",
-          "body": "Aipify is still verifying the connection. This can take a moment after saving credentials.",
+          "title": "Tilkoblingskontrollen pågår fortsatt",
+          "body": "Aipify kontrollerer fortsatt tilkoblingen. Dette kan ta et øyeblikk etter at påloggingsopplysningene er lagret.",
           "checklist": {
-            "wait": "Wait a few seconds and try again.",
-            "retryTest": "Click Test the connection once more."
+            "wait": "Vent noen sekunder og prøv igjen.",
+            "retryTest": "Klikk Test tilkoblingen en gang til."
           }
         },
         "unknown": {
-          "title": "Something unexpected happened",
-          "body": "The connection test did not succeed. Review your setup and try again, or contact support if the issue continues.",
+          "title": "Noe uventet skjedde",
+          "body": "Tilkoblingstesten lyktes ikke. Gå gjennom oppsettet og prøv igjen, eller kontakt kundeservice hvis problemet fortsetter.",
           "checklist": {
-            "verifySetup": "Walk through the setup steps and confirm read-only permissions.",
-            "retryTest": "Run Test the connection again after verifying your key."
+            "verifySetup": "Gå gjennom oppsettstegene og bekreft skrivebeskyttede rettigheter.",
+            "retryTest": "Kjør Test tilkoblingen på nytt etter at nøkkelen er kontrollert."
           }
         }
       },
@@ -1079,80 +1079,80 @@
         "contractIncompleteBody": "Integrasjonsoppsettet er ikke komplett. Kontakt administrator.",
         "panels": {
           "invalid_token": {
-            "title": "Connection key is not valid",
-            "body": "The saved key is no longer valid. Create a new {credentialName} in {adminName} and try again."
+            "title": "Tilkoblingsnøkkelen er ikke gyldig",
+            "body": "Den lagrede nøkkelen er ikke lenger gyldig. Opprett en ny {credentialName} i {adminName} og prøv igjen."
           },
           "revoked_token": {
-            "title": "Connection key was revoked",
-            "body": "This key was revoked in {adminName}. Create a new {credentialName} and try again."
+            "title": "Tilkoblingsnøkkelen er tilbakekalt",
+            "body": "Denne nøkkelen ble tilbakekalt i {adminName}. Opprett en ny {credentialName} og prøv igjen."
           },
           "credential_unavailable": {
-            "title": "Connection key unavailable",
-            "body": "Aipify could not use the saved connection key. Update the key and try again."
+            "title": "Tilkoblingsnøkkelen er utilgjengelig",
+            "body": "Aipify kunne ikke bruke den lagrede tilkoblingsnøkkelen. Oppdater nøkkelen og prøv igjen."
           },
           "rotation_required": {
-            "title": "New connection key required",
-            "body": "Create a new {credentialName} in {adminName}, then paste it here and test again."
+            "title": "Ny tilkoblingsnøkkel kreves",
+            "body": "Opprett en ny {credentialName} i {adminName}, lim den inn her og test på nytt."
           },
           "unreachable": {
-            "title": "{providerName} did not respond",
-            "body": "Aipify could not reach {providerName} right now. Verify the base URL and try again."
+            "title": "{providerName} svarte ikke",
+            "body": "Aipify kunne ikke nå {providerName} akkurat nå. Kontroller base-URL-en og prøv igjen."
           },
           "server_error": {
-            "title": "{providerName} returned a server error",
-            "body": "{providerName} returned a server error during the connection test. Try again later."
+            "title": "{providerName} returnerte en serverfeil",
+            "body": "{providerName} returnerte en serverfeil under tilkoblingstesten. Prøv igjen senere."
           },
           "org_mismatch": {
-            "title": "Organization mismatch",
-            "body": "The key belongs to a different organization than this Aipify workspace."
+            "title": "Organisasjonen stemmer ikke",
+            "body": "Nøkkelen tilhører en annen organisasjon enn dette Aipify-arbeidsområdet."
           },
           "scope_mismatch": {
-            "title": "Required access is missing",
-            "body": "The connection key does not include the required read-only scopes. Create a new key with the approved scopes."
+            "title": "Nødvendig tilgang mangler",
+            "body": "Tilkoblingsnøkkelen inneholder ikke de nødvendige skrivebeskyttede omfangene. Opprett en ny nøkkel med de godkjente omfangene."
           },
           "unsupported_response": {
-            "title": "Unexpected response",
-            "body": "{providerName} responded, but the payload did not match the expected connection contract."
+            "title": "Uventet svar",
+            "body": "{providerName} svarte, men svaret samsvarte ikke med den forventede tilkoblingskontrakten."
           },
           "timeout": {
-            "title": "Connection timed out",
-            "body": "The connection test timed out. Try again shortly."
+            "title": "Tilkoblingen fikk tidsavbrudd",
+            "body": "Tilkoblingstesten fikk tidsavbrudd. Prøv igjen om litt."
           },
           "bad_certificate": {
-            "title": "Certificate could not be verified",
-            "body": "The API certificate could not be verified. Contact support if this continues."
+            "title": "Sertifikatet kunne ikke bekreftes",
+            "body": "API-sertifikatet kunne ikke bekreftes. Kontakt kundeservice hvis dette fortsetter."
           },
           "unsupported_api_version": {
-            "title": "API version not supported",
-            "body": "This API version is not supported yet. Contact Aipify Support."
+            "title": "API-versjonen støttes ikke",
+            "body": "Denne API-versjonen støttes ikke ennå. Kontakt Aipifys kundeservice."
           },
           "malformed_response": {
-            "title": "Unexpected response",
-            "body": "{providerName} returned an unexpected response. Verify the API base URL and key."
+            "title": "Uventet svar",
+            "body": "{providerName} returnerte et uventet svar. Kontroller API-base-URL-en og nøkkelen."
           },
           "placeholder_not_configured": {
-            "title": "Placeholder key detected",
-            "body": "A placeholder connection key is configured. Replace it with a live {credentialName}."
+            "title": "Plassholdernøkkel oppdaget",
+            "body": "En plassholder for tilkoblingsnøkkel er konfigurert. Bytt den ut med en ekte {credentialName}."
           },
           "invalid_base_url": {
-            "title": "Invalid API address",
-            "body": "Enter a valid HTTPS URL for your {providerName} environment."
+            "title": "Ugyldig API-adresse",
+            "body": "Skriv inn en gyldig HTTPS-adresse for {providerName}-miljøet ditt."
           },
           "invalid_base_url_https": {
-            "title": "HTTPS required",
-            "body": "The {providerName} address must begin with https://."
+            "title": "HTTPS kreves",
+            "body": "{providerName}-adressen må begynne med https://."
           },
           "invalid_base_url_email": {
-            "title": "URL required",
-            "body": "The {providerName} address must be a URL, not an email address."
+            "title": "URL kreves",
+            "body": "{providerName}-adressen må være en URL, ikke en e-postadresse."
           },
           "host_not_allowlisted": {
-            "title": "Address not allowed",
-            "body": "This API address is not approved for {providerName}. Use the address from your administrator."
+            "title": "Adressen er ikke tillatt",
+            "body": "Denne API-adressen er ikke godkjent for {providerName}. Bruk adressen fra administratoren din."
           },
           "contract_incomplete": {
-            "title": "Integration setup is incomplete",
-            "body": "The integration setup is not complete. Contact your administrator."
+            "title": "Integrasjonsoppsettet er ikke komplett",
+            "body": "Integrasjonsoppsettet er ikke komplett. Kontakt administrator."
           }
         }
       },
@@ -1401,7 +1401,7 @@
           "invitePartner": "Inviter partner",
           "selfService": "Gjør det selv",
           "changeMethod": "Endre oppsettsmetode",
-          "contactSupport": "Kontakt support",
+          "contactSupport": "Kontakt kundeservice",
           "continueLater": "Fortsett senere"
         },
         "responsibleParties": {
@@ -1422,7 +1422,7 @@
           "emptyTitle": "Trenger du hjelp med oppsettet?",
           "emptyBody": "Åpne Kompis for veiledning, eller kontakt Aipify-støtte hvis du ønsker hjelp fra en person.",
           "openCompanion": "Åpne Kompis",
-          "contactSupport": "Kontakt støtte"
+          "contactSupport": "Kontakt kundeservice"
         },
         "steps": {
           "introduction": {
@@ -8968,8 +8968,8 @@
         "nextActionsTitle": "Anbefalte neste steg",
         "nextSubscription": "Se abonnement",
         "nextSubscriptionBody": "Kompis Bedrift er ikke lisensiert her ennå. Åpne abonnement for plandetaljer.",
-        "nextSupport": "Kontakt support",
-        "nextSupportBody": "Spør Aipify-support hvis lisens eller tilgang trenger hjelp.",
+        "nextSupport": "Kontakt kundeservice",
+        "nextSupportBody": "Spør Aipifys kundeservice hvis lisens eller tilgang trenger hjelp.",
         "nextConnection": "Sjekk produktberedskap",
         "nextConnectionBody": "Lisensstatus kunne ikke bekreftes. Se tilkoblingsdetaljer.",
         "nextEmployeesAdmin": "Se teamtilgang",

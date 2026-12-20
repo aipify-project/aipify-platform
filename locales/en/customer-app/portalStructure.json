@@ -217,7 +217,7 @@
       "exploreAvailable": "Explore available Business Packs",
       "viewUpgradeOptions": "View upgrade options",
       "contactSales": "Contact sales",
-      "contactSupport": "Contact support",
+      "contactSupport": "Contact customer service",
       "currentPlan": "Current plan",
       "requiredPlan": "Available from",
       "requiredPlanValue": "Business",
@@ -4007,7 +4007,7 @@
         "shadowPrepared": "Recommendation prepared by Aipify",
         "shadowNoAction": "No action has been performed.",
         "viewDataStatus": "View data status",
-        "contactSupport": "Contact Support"
+        "contactSupport": "Contact customer service"
       },
       "workflowStates": {
         "open": "Open",
@@ -6812,10 +6812,10 @@
         "actions": {
           "retry": "Try again",
           "findKey": "Help finding my key",
-          "contactSupport": "Contact support"
+          "contactSupport": "Contact customer service"
         },
         "findKeyHref": "/app/support/knowledge",
-        "contactSupportHref": "/app/support/contact",
+        "contactSupportHref": "/app/support/requests?new=1",
         "unauthorized": {
           "title": "The connection key was not accepted",
           "body": "The external system rejected the credentials. This usually means the key is wrong, expired, or missing required read permissions.",
@@ -6846,10 +6846,10 @@
         },
         "missingEnv": {
           "title": "Integration configuration is incomplete",
-          "body": "A required platform setting is missing. Your organization admin or Aipify Support may need to complete configuration.",
+          "body": "A required platform setting is missing. Your organization admin or Aipify customer service may need to complete configuration.",
           "checklist": {
             "contactAdmin": "Contact your organization administrator to verify integration settings.",
-            "supportTicket": "Open a support request with your provider name and setup step."
+            "supportTicket": "Open a customer service case with your provider name and setup step."
           }
         },
         "validationPending": {
@@ -6862,7 +6862,7 @@
         },
         "unknown": {
           "title": "Something unexpected happened",
-          "body": "The connection test did not succeed. Review your setup and try again, or contact support if the issue continues.",
+          "body": "The connection test did not succeed. Review your setup and try again, or contact customer service if the issue continues.",
           "checklist": {
             "verifySetup": "Walk through the setup steps and confirm read-only permissions.",
             "retryTest": "Run Test the connection again after verifying your key."
@@ -6938,11 +6938,11 @@
           },
           "bad_certificate": {
             "title": "Certificate could not be verified",
-            "body": "The API certificate could not be verified. Contact support if this continues."
+            "body": "The API certificate could not be verified. Contact customer service if this continues."
           },
           "unsupported_api_version": {
             "title": "API version not supported",
-            "body": "This API version is not supported yet. Contact Aipify Support."
+            "body": "This API version is not supported yet. Contact Aipify customer service."
           },
           "malformed_response": {
             "title": "Unexpected response",
@@ -7219,7 +7219,7 @@
           "invitePartner": "Invite partner",
           "selfService": "Do it yourself",
           "changeMethod": "Change setup method",
-          "contactSupport": "Contact support",
+          "contactSupport": "Contact customer service",
           "continueLater": "Continue later"
         },
         "responsibleParties": {
@@ -7240,7 +7240,7 @@
           "emptyTitle": "Need help with setup?",
           "emptyBody": "Open Kompis for guided help, or contact Aipify support if you prefer a person to assist.",
           "openCompanion": "Open Kompis",
-          "contactSupport": "Contact support"
+          "contactSupport": "Contact customer service"
         },
         "steps": {
           "introduction": {
@@ -8891,8 +8891,8 @@
         "nextActionsTitle": "Recommended next steps",
         "nextSubscription": "Review subscription",
         "nextSubscriptionBody": "Buddy Business is not licensed here yet. Open subscription for plan details.",
-        "nextSupport": "Contact support",
-        "nextSupportBody": "Ask Aipify support if licensing or access needs help.",
+        "nextSupport": "Contact customer service",
+        "nextSupportBody": "Ask Aipify customer service if a license or access question needs help.",
         "nextConnection": "Check product readiness",
         "nextConnectionBody": "License status could not be confirmed. Review connection details.",
         "nextEmployeesAdmin": "Review team access",

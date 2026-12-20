@@ -1150,7 +1150,7 @@
       "noPendingEnrollment": "Start oppsettet på nytt for å generere en ny QR-kode.",
       "notEnabled": "Innloggingsverifisering er ikke aktivert for denne kontoen.",
       "requiredByPolicy": "Organisasjonen krever innloggingsverifisering. Den kan ikke deaktiveres.",
-      "configError": "Innloggingsverifisering er midlertidig utilgjengelig. Kontakt support hvis dette vedvarer."
+      "configError": "Innloggingsverifisering er midlertidig utilgjengelig. Kontakt kundeservice hvis dette vedvarer."
     }
   },
   "personalityEngine": {
@@ -1314,7 +1314,7 @@
       "currentLicense": "Din nåværende lisens",
       "registeredLegacy": "Registrert pakke (eldre avtale)",
       "myProducts": "Mine produkter",
-      "exploreProducts": "Utforsk produkter",
+      "exploreProducts": "Produktbutikk",
       "packagesTitle": "Pakker og tilgang",
       "packagesIntro": "Utforsk Kompis-produktene, se hva arbeidsområdet ditt har tilgang til, og finn riktig neste steg.",
       "subscriptionIntro": "Se lisensen, produktene og kapasiteten som er knyttet til arbeidsområdet ditt.",
@@ -1376,7 +1376,7 @@
       "viewSubscriptionDetails": "Se abonnement",
       "viewInvoices": "Åpne fakturaer",
       "viewLicenseCenter": "Se lisenssenter",
-      "exploreProductsCta": "Utforsk produkter",
+      "exploreProductsCta": "Utforsk produktbutikken",
       "workspaceLabel": "Arbeidsområde",
       "overallStatus": "Status",
       "tabOverview": "Oversikt",

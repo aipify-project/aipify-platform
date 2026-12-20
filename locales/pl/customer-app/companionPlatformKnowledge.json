@@ -259,11 +259,11 @@
       "connectIntegration": "Connect integration",
       "integrations": "Open Integrations",
       "connectedIntegrations": "View connected integrations",
-      "contactSupport": "Skontaktuj się z pomocą",
-      "supportRequests": "Zobacz zgłoszenia do pomocy",
+      "contactSupport": "Skontaktuj się z obsługą klienta",
+      "supportRequests": "Zobacz sprawy obsługi klienta",
       "knowledgeCenter": "Przeczytaj o bezpiecznym połączeniu",
       "gettingStarted": "Pierwsze kroki",
-      "aipifyCompanion": "Otwórz Aipify Companion",
+      "aipifyCompanion": "Otwórz Buddy",
       "commandBrief": "Open Command Brief",
       "sinceLastLogin": "Since Last Login",
       "appNotifications": "Notifications",
@@ -1731,10 +1731,10 @@
         "description": "Approved guides and FAQ articles."
       },
       "contactSupport": {
-        "description": "Reach Aipify support."
+        "description": "Skontaktuj się z obsługą klienta Aipify."
       },
       "supportRequests": {
-        "description": "Track open support requests."
+        "description": "Śledź otwarte sprawy obsługi klienta."
       },
       "accountSecurity": {
         "description": "Password, two-factor authentication, and security settings."
@@ -1883,12 +1883,12 @@
         "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app"
       },
       "contactSupport": {
-        "title": "Contact support",
-        "directAnswer": "Reach Aipify support from Support → Contact Support or create a request under Support Requests.",
-        "explanation": "Include context from Companion when escalating — your question is forwarded to help the team respond faster.",
-        "step1": "Open Support → Contact Support.",
-        "step2": "Or create a tracked request under Support Requests.",
-        "searchTerms": "contact support|kontakt support|support|hjelp|help|customer support"
+        "title": "Skontaktuj się z obsługą klienta",
+        "directAnswer": "Skontaktuj się z obsługą klienta Aipify albo utwórz sprawę w Obsłudze klienta.",
+        "explanation": "Dołącz kontekst z Buddy przy eskalacji, aby pytanie mogło zostać szybciej rozpatrzone.",
+        "step1": "Otwórz Obsługę klienta.",
+        "step2": "Albo utwórz sprawę w Obsłudze klienta.",
+        "searchTerms": "obsługa klienta|kontakt|pomoc|support"
       },
       "aipifyGroupLocation": {
         "title": "Aipify Group AS location",

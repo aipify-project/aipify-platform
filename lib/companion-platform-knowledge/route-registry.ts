@@ -79,6 +79,42 @@ export function buildPlatformRouteRegistry(): PlatformRouteEntry[] {
     }
   }
 
+  const companionHelpRoutes: PlatformRouteEntry[] = [
+    {
+      routeKey: "knowledgeCenter",
+      href: "/app/support/knowledge",
+      titleKey: "customerApp.companionPlatformKnowledge.actions.knowledgeCenter",
+      descriptionKey: ROUTE_DESCRIPTIONS.knowledgeCenter,
+      category: "support",
+    },
+    {
+      routeKey: "contactSupport",
+      href: "/app/support/requests?new=1",
+      titleKey: "customerApp.companionPlatformKnowledge.actions.contactSupport",
+      descriptionKey: ROUTE_DESCRIPTIONS.contactSupport,
+      category: "support",
+    },
+    {
+      routeKey: "supportRequests",
+      href: "/app/support/requests",
+      titleKey: "customerApp.companionPlatformKnowledge.actions.supportRequests",
+      descriptionKey: ROUTE_DESCRIPTIONS.supportRequests,
+      category: "support",
+    },
+    {
+      routeKey: "aipifyCompanion",
+      href: COMPANION_EXPERIENCE_ROUTE,
+      titleKey: "customerApp.companionPlatformKnowledge.actions.aipifyCompanion",
+      descriptionKey: ROUTE_DESCRIPTIONS.aipifyCompanion,
+      category: "companion",
+    },
+  ];
+  for (const route of companionHelpRoutes) {
+    if (!entries.some((entry) => entry.routeKey === route.routeKey)) {
+      entries.push(route);
+    }
+  }
+
   return entries;
 }
 

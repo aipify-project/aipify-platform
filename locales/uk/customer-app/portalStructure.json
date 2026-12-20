@@ -7026,62 +7026,62 @@
       },
       "errorGuidance": {
         "actions": {
-          "retry": "Try again",
-          "findKey": "Help finding my key",
-          "contactSupport": "Contact support"
+          "retry": "Спробувати ще раз",
+          "findKey": "Допомога з пошуком ключа",
+          "contactSupport": "Звернутися до служби підтримки клієнтів"
         },
         "findKeyHref": "/app/support/knowledge",
-        "contactSupportHref": "/app/support/contact",
+        "contactSupportHref": "/app/support/requests?new=1",
         "unauthorized": {
-          "title": "The connection key was not accepted",
-          "body": "The external system rejected the credentials. This usually means the key is wrong, expired, or missing required read permissions.",
+          "title": "Ключ підключення не прийнято",
+          "body": "Зовнішня система відхилила облікові дані. Зазвичай це означає, що ключ неправильний, прострочений або не має потрібних прав читання.",
           "checklist": {
-            "verifyKey": "Verify you copied the full connection key without extra spaces.",
-            "readOnly": "Confirm the key has read-only permissions for the scopes Aipify listed.",
-            "notRevoked": "Check the key has not been revoked in your external platform.",
-            "correctProject": "Make sure you selected the correct store, site, or project."
+            "verifyKey": "Перевірте, що ви скопіювали повний ключ підключення без зайвих пробілів.",
+            "readOnly": "Підтвердьте, що ключ має права лише на читання для областей, які вказала Aipify.",
+            "notRevoked": "Перевірте, що ключ не відкликано на зовнішній платформі.",
+            "correctProject": "Переконайтеся, що вибрано правильний магазин, сайт або проєкт."
           }
         },
         "network": {
-          "title": "Could not reach the external system",
-          "body": "Aipify could not connect to the provider. This may be a temporary network issue or the provider may be unavailable.",
+          "title": "Не вдалося зв’язатися із зовнішньою системою",
+          "body": "Aipify не змогла підключитися до постачальника. Це може бути тимчасова проблема мережі, або постачальник може бути недоступним.",
           "checklist": {
-            "connectivity": "Check your internet connection and try again.",
-            "providerStatus": "Verify the external platform is online and accessible.",
-            "retryLater": "Wait a few minutes and run Test the connection again."
+            "connectivity": "Перевірте підключення до інтернету та спробуйте ще раз.",
+            "providerStatus": "Підтвердьте, що зовнішня платформа онлайн і доступна.",
+            "retryLater": "Зачекайте кілька хвилин і знову запустіть Перевірити підключення."
           }
         },
         "invalidScope": {
-          "title": "The approved permissions do not match",
-          "body": "The connection key does not include the read permissions Aipify needs for this integration.",
+          "title": "Затверджені права не збігаються",
+          "body": "Ключ підключення не містить прав читання, які потрібні Aipify для цієї інтеграції.",
           "checklist": {
-            "readOnly": "Create a new key with read-only scopes listed in the setup wizard.",
-            "approvedScopes": "Compare approved scopes in Aipify with permissions on the external key.",
-            "regenerateKey": "Regenerate the key after updating permissions, then paste the new key."
+            "readOnly": "Створіть новий ключ із областями лише для читання, зазначеними в майстрі налаштування.",
+            "approvedScopes": "Порівняйте затверджені області в Aipify з правами зовнішнього ключа.",
+            "regenerateKey": "Згенеруйте ключ знову після оновлення прав і вставте новий ключ."
           }
         },
         "missingEnv": {
-          "title": "Integration configuration is incomplete",
-          "body": "A required platform setting is missing. Your organization admin or Aipify Support may need to complete configuration.",
+          "title": "Налаштування інтеграції неповне",
+          "body": "Відсутнє обов’язкове налаштування платформи. Адміністратор організації або служба підтримки клієнтів Aipify може потребувати завершити налаштування.",
           "checklist": {
-            "contactAdmin": "Contact your organization administrator to verify integration settings.",
-            "supportTicket": "Open a support request with your provider name and setup step."
+            "contactAdmin": "Зверніться до адміністратора організації, щоб перевірити налаштування інтеграції.",
+            "supportTicket": "Відкрийте звернення до підтримки клієнтів із назвою постачальника та кроком налаштування."
           }
         },
         "validationPending": {
-          "title": "Connection validation is still in progress",
-          "body": "Aipify is still verifying the connection. This can take a moment after saving credentials.",
+          "title": "Перевірка підключення ще триває",
+          "body": "Aipify ще перевіряє підключення. Це може зайняти хвилину після збереження облікових даних.",
           "checklist": {
-            "wait": "Wait a few seconds and try again.",
-            "retryTest": "Click Test the connection once more."
+            "wait": "Зачекайте кілька секунд і спробуйте ще раз.",
+            "retryTest": "Натисніть Перевірити підключення ще раз."
           }
         },
         "unknown": {
-          "title": "Something unexpected happened",
-          "body": "The connection test did not succeed. Review your setup and try again, or contact support if the issue continues.",
+          "title": "Сталася неочікувана помилка",
+          "body": "Перевірка підключення не вдалася. Перегляньте налаштування та спробуйте ще раз або зверніться до служби підтримки клієнтів, якщо проблема триває.",
           "checklist": {
-            "verifySetup": "Walk through the setup steps and confirm read-only permissions.",
-            "retryTest": "Run Test the connection again after verifying your key."
+            "verifySetup": "Пройдіть кроки налаштування та підтвердьте права лише на читання.",
+            "retryTest": "Знову запустіть Перевірити підключення після перевірки ключа."
           }
         }
       },
@@ -7113,80 +7113,80 @@
         "contractIncompleteBody": "Налаштування інтеграції не завершено. Зверніться до адміністратора.",
         "panels": {
           "invalid_token": {
-            "title": "Connection key is not valid",
-            "body": "The saved key is no longer valid. Create a new {credentialName} in {adminName} and try again."
+            "title": "Ключ підключення недійсний",
+            "body": "Збережений ключ більше не дійсний. Створіть новий {credentialName} у {adminName} і спробуйте ще раз."
           },
           "revoked_token": {
-            "title": "Connection key was revoked",
-            "body": "This key was revoked in {adminName}. Create a new {credentialName} and try again."
+            "title": "Ключ підключення відкликано",
+            "body": "Цей ключ відкликано в {adminName}. Створіть новий {credentialName} і спробуйте ще раз."
           },
           "credential_unavailable": {
-            "title": "Connection key unavailable",
-            "body": "Aipify could not use the saved connection key. Update the key and try again."
+            "title": "Ключ підключення недоступний",
+            "body": "Aipify не змогла використати збережений ключ підключення. Оновіть ключ і спробуйте ще раз."
           },
           "rotation_required": {
-            "title": "New connection key required",
-            "body": "Create a new {credentialName} in {adminName}, then paste it here and test again."
+            "title": "Потрібен новий ключ підключення",
+            "body": "Створіть новий {credentialName} у {adminName}, вставте його тут і перевірте знову."
           },
           "unreachable": {
-            "title": "{providerName} did not respond",
-            "body": "Aipify could not reach {providerName} right now. Verify the base URL and try again."
+            "title": "{providerName} не відповів",
+            "body": "Aipify зараз не змогла зв’язатися з {providerName}. Перевірте базову URL-адресу та спробуйте ще раз."
           },
           "server_error": {
-            "title": "{providerName} returned a server error",
-            "body": "{providerName} returned a server error during the connection test. Try again later."
+            "title": "{providerName} повернув помилку сервера",
+            "body": "{providerName} повернув помилку сервера під час перевірки підключення. Спробуйте пізніше."
           },
           "org_mismatch": {
-            "title": "Organization mismatch",
-            "body": "The key belongs to a different organization than this Aipify workspace."
+            "title": "Організація не збігається",
+            "body": "Ключ належить іншій організації, ніж цей робочий простір Aipify."
           },
           "scope_mismatch": {
-            "title": "Required access is missing",
-            "body": "The connection key does not include the required read-only scopes. Create a new key with the approved scopes."
+            "title": "Немає потрібного доступу",
+            "body": "Ключ підключення не містить потрібних областей лише для читання. Створіть новий ключ із затвердженими областями."
           },
           "unsupported_response": {
-            "title": "Unexpected response",
-            "body": "{providerName} responded, but the payload did not match the expected connection contract."
+            "title": "Неочікувана відповідь",
+            "body": "{providerName} відповів, але відповідь не збіглася з очікуваним контрактом підключення."
           },
           "timeout": {
-            "title": "Connection timed out",
-            "body": "The connection test timed out. Try again shortly."
+            "title": "Час очікування підключення вичерпано",
+            "body": "Перевірка підключення перевищила час очікування. Спробуйте ще раз незабаром."
           },
           "bad_certificate": {
-            "title": "Certificate could not be verified",
-            "body": "The API certificate could not be verified. Contact support if this continues."
+            "title": "Не вдалося перевірити сертифікат",
+            "body": "Не вдалося перевірити сертифікат API. Зверніться до служби підтримки клієнтів, якщо це триває."
           },
           "unsupported_api_version": {
-            "title": "API version not supported",
-            "body": "This API version is not supported yet. Contact Aipify Support."
+            "title": "Версія API не підтримується",
+            "body": "Ця версія API ще не підтримується. Зверніться до служби підтримки клієнтів Aipify."
           },
           "malformed_response": {
-            "title": "Unexpected response",
-            "body": "{providerName} returned an unexpected response. Verify the API base URL and key."
+            "title": "Неочікувана відповідь",
+            "body": "{providerName} повернув неочікувану відповідь. Перевірте базову URL-адресу API і ключ."
           },
           "placeholder_not_configured": {
-            "title": "Placeholder key detected",
-            "body": "A placeholder connection key is configured. Replace it with a live {credentialName}."
+            "title": "Виявлено тимчасовий ключ",
+            "body": "Налаштовано тимчасовий ключ підключення. Замініть його справжнім {credentialName}."
           },
           "invalid_base_url": {
-            "title": "Invalid API address",
-            "body": "Enter a valid HTTPS URL for your {providerName} environment."
+            "title": "Недійсна адреса API",
+            "body": "Введіть дійсну HTTPS-адресу для вашого середовища {providerName}."
           },
           "invalid_base_url_https": {
-            "title": "HTTPS required",
-            "body": "The {providerName} address must begin with https://."
+            "title": "Потрібен HTTPS",
+            "body": "Адреса {providerName} має починатися з https://."
           },
           "invalid_base_url_email": {
-            "title": "URL required",
-            "body": "The {providerName} address must be a URL, not an email address."
+            "title": "Потрібна URL-адреса",
+            "body": "Адреса {providerName} має бути URL-адресою, а не електронною адресою."
           },
           "host_not_allowlisted": {
-            "title": "Address not allowed",
-            "body": "This API address is not approved for {providerName}. Use the address from your administrator."
+            "title": "Адресу не дозволено",
+            "body": "Цю адресу API не затверджено для {providerName}. Використайте адресу від адміністратора."
           },
           "contract_incomplete": {
-            "title": "Integration setup is incomplete",
-            "body": "The integration setup is not complete. Contact your administrator."
+            "title": "Налаштування інтеграції неповне",
+            "body": "Налаштування інтеграції не завершене. Зверніться до адміністратора."
           }
         }
       },
@@ -7435,7 +7435,7 @@
           "invitePartner": "Invite partner",
           "selfService": "Do it yourself",
           "changeMethod": "Change setup method",
-          "contactSupport": "Contact support",
+          "contactSupport": "Звернутися до служби підтримки клієнтів",
           "continueLater": "Продовжити пізніше"
         },
         "responsibleParties": {
@@ -7927,8 +7927,8 @@
         "nextActionsTitle": "Рекомендовані наступні кроки",
         "nextSubscription": "Переглянути підписку",
         "nextSubscriptionBody": "Buddy Business ще не має ліцензії тут. Відкрийте підписку для деталей плану.",
-        "nextSupport": "Звернутися до підтримки",
-        "nextSupportBody": "Запитайте підтримку Aipify, якщо ліцензія або доступ потребують допомоги.",
+        "nextSupport": "Звернутися до служби підтримки клієнтів",
+        "nextSupportBody": "Запитайте службу підтримки клієнтів Aipify, якщо потрібна допомога з ліцензією чи доступом.",
         "nextConnection": "Перевірити готовність продукту",
         "nextConnectionBody": "Не вдалося підтвердити статус ліцензії. Перегляньте деталі підключення.",
         "nextEmployeesAdmin": "Переглянути доступ команди",
