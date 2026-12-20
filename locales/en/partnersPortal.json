@@ -1256,6 +1256,7 @@
       "saved": "Bank details saved. Only a masked reference is shown afterwards.",
       "error": "Bank details could not be saved. Check the fields and try again.",
       "unavailable": "Secure bank storage is not available in this environment yet. Nothing was stored.",
+      "partnerMissing": "Payout bank details cannot be saved until this seller account is ready. Nothing was stored.",
       "maskedLabel": "Saved (masked)",
       "noneSaved": "No payout bank details saved yet.",
       "retry": "Try again",

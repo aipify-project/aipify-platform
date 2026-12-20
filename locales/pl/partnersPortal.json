@@ -1133,6 +1133,7 @@
       "saved": "Dane bankowe zapisane. Potem widoczna jest tylko zamaskowana referencja.",
       "error": "Nie udało się zapisać danych bankowych. Sprawdź pola i spróbuj ponownie.",
       "unavailable": "Bezpieczne przechowywanie danych bankowych nie jest jeszcze dostępne w tym środowisku. Nic nie zapisano.",
+      "partnerMissing": "Danych bankowych do wypłaty nie można zapisać, dopóki to konto sprzedawcy nie jest gotowe. Nic nie zapisano.",
       "maskedLabel": "Zapisano (zamaskowane)",
       "noneSaved": "Brak zapisanych danych bankowych do wypłat.",
       "retry": "Spróbuj ponownie",

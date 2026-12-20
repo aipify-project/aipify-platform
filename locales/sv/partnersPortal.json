@@ -1256,6 +1256,7 @@
       "saved": "Bankuppgifter sparade. Endast en maskerad referens visas efteråt.",
       "error": "Bankuppgifterna kunde inte sparas. Kontrollera fälten och försök igen.",
       "unavailable": "Säker banklagring är inte tillgänglig i den här miljön ännu. Inget sparades.",
+      "partnerMissing": "Bankuppgifter för utbetalning kan inte sparas förrän det här säljarkontot är redo. Inget sparades.",
       "maskedLabel": "Sparad (maskerad)",
       "noneSaved": "Inga bankuppgifter för utbetalning sparade ännu.",
       "retry": "Försök igen",

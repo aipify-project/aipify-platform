@@ -56,6 +56,9 @@ assert.doesNotMatch(partnersLayout, /next=\/partners"/);
 
 const bank = read("components/partners-portal/CertifiedSalesPartnerBankPanel.tsx");
 assert.doesNotMatch(bank, /#F7F6F3/);
+assert.match(bank, /partner_not_found/);
+assert.match(bank, /partnerMissing/);
+assert.match(bank, /labels.partnerMissing/);
 const training = read("components/partners-portal/CertifiedSalesPartnerTrainingClient.tsx");
 assert.doesNotMatch(training, /bg-\[#F7F6F3\]/);
 
@@ -81,6 +84,10 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(portal.portalStructure.sellerApplication.submittedRegistration);
   assert.ok(portal.portalStructure.sellerApplication.askKompis);
   assert.ok(portal.portalStructure.accountProfile.payoutTitle);
+  const partners = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
+    certifiedSalesPartner: { bank: Record<string, string> };
+  };
+  assert.ok(partners.certifiedSalesPartner.bank.partnerMissing);
   assert.match(
     portal.portalStructure.accountProfile.payoutBody,
     /commission|provisjon|provision|prowizj|комісі|comisi[oó]n/i,

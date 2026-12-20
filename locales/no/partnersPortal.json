@@ -1256,6 +1256,7 @@
       "saved": "Bankopplysninger lagret. Kun en maskert referanse vises etterpå.",
       "error": "Bankopplysninger kunne ikke lagres. Sjekk feltene og prøv igjen.",
       "unavailable": "Sikker banklagring er ikke tilgjengelig i dette miljøet ennå. Ingenting ble lagret.",
+      "partnerMissing": "Bankopplysninger for utbetaling kan ikke lagres før denne selgerkontoen er klar. Ingenting ble lagret.",
       "maskedLabel": "Lagret (maskert)",
       "noneSaved": "Ingen bankopplysninger for utbetaling er lagret ennå.",
       "retry": "Prøv igjen",
