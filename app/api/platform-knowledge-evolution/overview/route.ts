@@ -30,6 +30,10 @@ export async function GET(request: NextRequest) {
     const parsed = parseKnowledgeEvolutionCenter(data);
     if (!parsed) return NextResponse.json({ error: "invalid_response" }, { status: 500 });
 
+    if (request.nextUrl.searchParams.get("slim") === "1") {
+      return NextResponse.json({ ...parsed, articles: [] });
+    }
+
     return NextResponse.json(parsed);
   } catch {
     return NextResponse.json({ error: "load_failed" }, { status: 500 });

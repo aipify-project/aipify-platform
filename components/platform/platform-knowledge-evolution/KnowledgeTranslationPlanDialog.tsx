@@ -67,13 +67,7 @@ export function KnowledgeTranslationPlanDialog({
   const [startMessage, setStartMessage] = useState<string | null>(null);
 
   const scope: KnowledgeTranslationScope =
-    kind === "faq"
-      ? selectedIds.length > 0
-        ? "selected_faq"
-        : "all_faq"
-      : selectedIds.length > 0
-        ? "selected_articles"
-        : "all_articles";
+    kind === "faq" ? "selected_faq" : "selected_articles";
 
   if (!open) return null;
 
@@ -90,6 +84,7 @@ export function KnowledgeTranslationPlanDialog({
           mode,
           target_locales: targets,
           selected_ids: selectedIds,
+          source_locale: source,
           create_job: true,
         }),
       });
@@ -97,7 +92,11 @@ export function KnowledgeTranslationPlanDialog({
       if (!res.ok || !json.plan) {
         setPlan(null);
         setJobId(null);
-        setError(json.error || "plan_failed");
+        setError(
+          json.error === "selection_required"
+            ? labels.selectionRequired
+            : json.error || "plan_failed",
+        );
         return;
       }
       setPlan(json.plan);
@@ -141,9 +140,11 @@ export function KnowledgeTranslationPlanDialog({
               ? labels.startBlockedPricing
               : json.error === "empty_plan"
                 ? labels.startBlockedEmpty
-                : json.error === "job_not_found"
+                :             json.error === "job_not_found"
                   ? labels.startBlockedJob
-                  : json.note || labels.startBlockedPricing,
+                  : json.error === "worker_unavailable"
+                    ? labels.startBlockedWorker
+                    : json.note || labels.startBlockedPricing,
           );
           return;
         }
@@ -206,13 +207,7 @@ export function KnowledgeTranslationPlanDialog({
         </p>
         <p className="mt-1 text-xs text-slate-500">
           {labels.scopeLabel}:{" "}
-          {scope === "all_articles"
-            ? labels.scopeAllArticles
-            : scope === "selected_articles"
-              ? labels.scopeSelectedArticles
-              : scope === "all_faq"
-                ? labels.scopeAllFaq
-                : labels.scopeSelectedFaq}
+          {kind === "article" ? labels.scopeSelectedArticles : labels.scopeSelectedFaq}
           {selectedIds.length > 0 ? ` (${selectedIds.length})` : ""}
         </p>
 
@@ -243,11 +238,7 @@ export function KnowledgeTranslationPlanDialog({
                   key={locale.id}
                   type="button"
                   aria-pressed={selected}
-                  title={
-                    unsupported
-                      ? "Listed from Global Language Center — translation provider readiness pending"
-                      : undefined
-                  }
+                  title={unsupported ? labels.providerUnsupported : undefined}
                   className={`inline-flex min-h-10 items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ring-1 ${
                     selected
                       ? "bg-emerald-50 text-emerald-900 outline outline-1 outline-emerald-500 ring-emerald-200"
@@ -291,7 +282,7 @@ export function KnowledgeTranslationPlanDialog({
         <div className="mt-4 flex flex-wrap gap-2">
           <button
             type="button"
-            disabled={busy || targets.length === 0}
+            disabled={busy || targets.length === 0 || selectedIds.length === 0}
             className="inline-flex h-9 items-center rounded-lg bg-violet-700 px-3 text-xs font-medium text-white disabled:opacity-50"
             onClick={() => void runPlan()}
           >
@@ -299,6 +290,9 @@ export function KnowledgeTranslationPlanDialog({
           </button>
         </div>
 
+        {selectedIds.length === 0 ? (
+          <p className="mt-3 text-sm text-amber-800">{labels.selectionRequired}</p>
+        ) : null}
         {error ? <p className="mt-3 text-sm text-rose-700">{error}</p> : null}
         {startMessage ? <p className="mt-3 text-sm text-amber-800">{startMessage}</p> : null}
 
@@ -321,7 +315,14 @@ export function KnowledgeTranslationPlanDialog({
             </p>
             <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950">
               <p className="font-medium">{labels.costTitle}</p>
-              <p className="mt-1">{labels.costUnavailable}</p>
+              <p className="mt-1">
+                {plan.cost.pricingAvailable && plan.cost.estimatedTotal != null
+                  ? labels.costEstimate.replace(
+                      "{amount}",
+                      plan.cost.estimatedTotal.toFixed(4),
+                    )
+                  : labels.costUnavailable}
+              </p>
               <p className="mt-1 text-amber-900/80">{plan.cost.basis}</p>
             </div>
             <button

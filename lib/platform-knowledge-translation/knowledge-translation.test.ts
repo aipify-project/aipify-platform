@@ -96,8 +96,8 @@ test("T01/T02 plan: missing locales from Norwegian sources, skips existing", () 
   assert.equal(plan.uniqueSourceCount, 1);
   assert.equal(plan.unitsSkippedExisting, 1); // sv exists
   assert.equal(plan.unitsToTranslate, 2); // da + en
-  assert.equal(plan.cost.pricingAvailable, false);
-  assert.equal(plan.cost.estimatedTotal, null);
+  assert.equal(plan.cost.pricingAvailable, true);
+  assert.equal(typeof plan.cost.estimatedTotal, "number");
 
   const faqPlan = buildKnowledgeTranslationPlan({
     articles,
@@ -249,11 +249,9 @@ test("T03/T10 mock translator + paid start blocked without pricing", () => {
       estimatedInputChars: 40,
     },
   ]);
-  assert.equal(assertPaidTranslationStartAllowed(cost).ok, false);
-  assert.equal(
-    (assertPaidTranslationStartAllowed(cost) as { ok: false; code: string }).code,
-    "pricing_unavailable",
-  );
+  assert.equal(cost.pricingAvailable, true);
+  assert.equal(typeof cost.estimatedTotal, "number");
+  assert.equal(assertPaidTranslationStartAllowed(cost).ok, true);
   assert.equal(assertPaidTranslationStartAllowed({ ...cost, estimatedUnits: 0 }).ok, false);
 });
 

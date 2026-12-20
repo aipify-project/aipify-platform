@@ -4348,7 +4348,12 @@
       "statusFailed": "Failed",
       "startBlockedJob": "The translation job could not be found. Create the plan again.",
       "startDraftsSaved": "{count} translation drafts saved for review.",
-      "startMockNote": "Staging used marked mock drafts. These are not provider translations."
+      "startMockNote": "Staging used marked mock drafts. These are not provider translations.",
+      "costEstimate": "Estimated model cost: {amount}. Paid execution stays blocked until a scoped owner approval is armed.",
+      "startBlockedWorker": "Translation cannot start until durable job writers are available.",
+      "selectionRequired": "Select one or more FAQ or article records before translating.",
+      "providerUnsupported": "This language is listed from Global Language Center. Translation provider readiness is still pending.",
+      "resumeJob": "Resume job"
     }
   },
   "knowledgeEvolutionCenter": {

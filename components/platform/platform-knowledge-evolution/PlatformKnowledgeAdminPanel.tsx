@@ -9,10 +9,7 @@ import { KompisActionKeyPicker } from "@/components/platform/platform-kompis/Kom
 import type { PlatformKompisAudience } from "@/lib/platform-kompis/audiences";
 import { PLATFORM_KOMPIS_AUDIENCES } from "@/lib/platform-kompis/audiences";
 import { PLATFORM_KOMPIS_AUDIENCE_PERSISTENCE_ENABLED } from "@/lib/platform-kompis/persistence";
-import {
-  parseKnowledgeEvolutionCenter,
-  type KnowledgeEvolutionCenterLabels,
-} from "@/lib/platform-knowledge-evolution";
+import { type KnowledgeEvolutionCenterLabels } from "@/lib/platform-knowledge-evolution";
 import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
 import type { PlatformKnowledgeCsvKind } from "@/lib/platform-knowledge-evolution/csv-import";
 import { KnowledgeCsvImportDialog } from "@/components/platform/platform-knowledge-evolution/KnowledgeCsvImportDialog";
@@ -31,11 +28,9 @@ import {
   type KnowledgeCategoryNode,
   type KnowledgeCategoryRegistry,
 } from "@/lib/platform-knowledge-evolution/admin/category-registry";
-import { filterArticlesByContentKind } from "@/lib/platform-knowledge-evolution/admin/content-kind";
 import {
   EMPTY_KNOWLEDGE_ADMIN_FILTERS,
   enrichArticleForAdmin,
-  filterKnowledgeAdminArticles,
   shouldClearEditorSelection,
   type KnowledgeAdminArticleView,
   type KnowledgeAdminFilters,
@@ -62,7 +57,7 @@ import {
   type PublishBlockerCode,
 } from "@/lib/platform-knowledge-evolution/publish-readiness";
 
-const OVERVIEW_TIMEOUT_MS = 20_000;
+const OVERVIEW_TIMEOUT_MS = 60_000;
 const PAGE_SIZE = 12;
 
 type PlatformKnowledgeAdminPanelProps = {
@@ -144,6 +139,20 @@ export function PlatformKnowledgeAdminPanel({
   const [translationOpen, setTranslationOpen] = useState(false);
   const [categoryBusy, setCategoryBusy] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [selectionMode, setSelectionMode] = useState<"selected" | "all_matching">(
+    "selected",
+  );
+  const [matchingCount, setMatchingCount] = useState(0);
+  const [kindCount, setKindCount] = useState(0);
+  const [serverLocaleOptions, setServerLocaleOptions] = useState<
+    ReturnType<typeof buildKnowledgeLocaleFilterOptions>
+  >([]);
+  const [serverCategoryCounts, setServerCategoryCounts] = useState<Record<string, number>>(
+    {},
+  );
+  const [serverCompleteness, setServerCompleteness] = useState<
+    ReturnType<typeof evaluateTranslationCompleteness>
+  >([]);
   const [actionError, setActionError] = useState<string | null>(null);
   const [bulkEnabled, setBulkEnabled] = useState(false);
   const [bulkPreview, setBulkPreview] = useState<{
@@ -248,25 +257,42 @@ export function PlatformKnowledgeAdminPanel({
     setLoading(true);
     setErrorMessage(null);
     try {
-      const res = await fetch("/api/platform-knowledge-evolution/overview", {
+      const res = await fetch("/api/platform-knowledge-evolution/admin-list", {
+        method: "POST",
         cache: "no-store",
         signal: controller.signal,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          kind,
+          filters,
+          page,
+          page_size: PAGE_SIZE,
+        }),
       });
       if (!res.ok) {
         setArticles([]);
         setErrorMessage(labels.errorTitle);
         return;
       }
-      const parsed = parseKnowledgeEvolutionCenter(await res.json());
-      if (!parsed) {
+      const json = (await res.json()) as {
+        articles?: KnowledgeAdminArticleView[];
+        matchingCount?: number;
+        kindCount?: number;
+        localeOptions?: ReturnType<typeof buildKnowledgeLocaleFilterOptions>;
+        categoryCounts?: Record<string, number>;
+        completeness?: ReturnType<typeof evaluateTranslationCompleteness>;
+      };
+      if (!Array.isArray(json.articles)) {
         setArticles([]);
         setErrorMessage(labels.errorTitle);
         return;
       }
-      const next = filterArticlesByContentKind(parsed.articles, kind).map(
-        enrichArticleForAdmin,
-      );
-      setArticles(next);
+      setArticles(json.articles.map(enrichArticleForAdmin));
+      setMatchingCount(json.matchingCount ?? json.articles.length);
+      setKindCount(json.kindCount ?? json.articles.length);
+      setServerLocaleOptions(json.localeOptions ?? []);
+      setServerCategoryCounts(json.categoryCounts ?? {});
+      setServerCompleteness(json.completeness ?? []);
     } catch (error) {
       if (controller.signal.aborted) setErrorMessage(labels.timedOut);
       else setErrorMessage(labels.errorTitle);
@@ -275,7 +301,7 @@ export function PlatformKnowledgeAdminPanel({
       window.clearTimeout(timeoutId);
       if (abortRef.current === controller) setLoading(false);
     }
-  }, [kind, labels.errorTitle, labels.timedOut]);
+  }, [filters, kind, labels.errorTitle, labels.timedOut, page]);
 
   useEffect(() => {
     void load();
@@ -316,7 +342,7 @@ export function PlatformKnowledgeAdminPanel({
           intent: "preview",
           kind,
           action,
-          selection_mode: "selected",
+          selection_mode: selectionMode,
           selected_ids: selectedIds,
           page,
           filters,
@@ -341,7 +367,7 @@ export function PlatformKnowledgeAdminPanel({
         selectedCount: json.plan.selectedCount,
       });
     },
-    [filters, kind, labels.bulkActionFailed, page, selectedIds],
+    [filters, kind, labels.bulkActionFailed, page, selectedIds, selectionMode],
   );
 
   const executeBulk = useCallback(
@@ -364,7 +390,8 @@ export function PlatformKnowledgeAdminPanel({
               confirm: "bulk_knowledge_action",
               kind,
               action,
-              selection_mode: "selected",
+              selection_mode:
+                retryIds?.length || attempt > 0 ? "selected" : selectionMode,
               selected_ids: ids,
               page,
               filters,
@@ -412,7 +439,7 @@ export function PlatformKnowledgeAdminPanel({
         setBusy(false);
       }
     },
-    [filters, kind, labels.bulkActionFailed, load, page, selectedIds],
+    [filters, kind, labels.bulkActionFailed, load, page, selectedIds, selectionMode],
   );
 
   const [registryLocaleOptions, setRegistryLocaleOptions] = useState<
@@ -423,15 +450,29 @@ export function PlatformKnowledgeAdminPanel({
       translationReadiness?: "ready" | "provider_unsupported" | "inactive";
     }>
   >([]);
-  const localeOptions = useMemo(() => buildKnowledgeLocaleFilterOptions(articles), [articles]);
-  const completeness = useMemo(() => evaluateTranslationCompleteness(articles), [articles]);
+  const localeOptions = useMemo(
+    () =>
+      serverLocaleOptions.length > 0
+        ? serverLocaleOptions
+        : buildKnowledgeLocaleFilterOptions(articles),
+    [articles, serverLocaleOptions],
+  );
+  const completeness = useMemo(
+    () =>
+      serverCompleteness.length > 0
+        ? serverCompleteness
+        : evaluateTranslationCompleteness(articles),
+    [articles, serverCompleteness],
+  );
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
       try {
+        const sourceLocale =
+          filters.locale !== "all" ? filters.locale.trim().toLowerCase() : "no";
         const res = await fetch(
-          "/api/platform-knowledge-evolution/locales?source=no",
+          `/api/platform-knowledge-evolution/locales?source=${encodeURIComponent(sourceLocale)}`,
           { cache: "no-store" },
         );
         if (!res.ok) return;
@@ -466,13 +507,10 @@ export function PlatformKnowledgeAdminPanel({
     return () => {
       cancelled = true;
     };
-  }, []);
-  const filtered = useMemo(
-    () => filterKnowledgeAdminArticles(articles, filters),
-    [articles, filters],
-  );
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const pageItems = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  }, [filters.locale]);
+  const filtered = articles;
+  const pageCount = Math.max(1, Math.ceil(matchingCount / PAGE_SIZE));
+  const pageItems = articles;
   const roots = categoryTreeRoots(categoryRegistry);
   const subcats = editor.categoryKey
     ? categoryChildren(categoryRegistry, editor.categoryKey)
@@ -533,19 +571,11 @@ export function PlatformKnowledgeAdminPanel({
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const article of articles) {
-      const key = article.categoryKey?.trim() || "";
-      const sub = article.subcategoryKey?.trim() || "";
-      if (!key) {
-        counts.set("__unassigned__", (counts.get("__unassigned__") ?? 0) + 1);
-        continue;
-      }
-      // Parent filter count: all articles assigned to this category (incl. any subcategory).
-      counts.set(key, (counts.get(key) ?? 0) + 1);
-      if (sub) counts.set(sub, (counts.get(sub) ?? 0) + 1);
+    for (const [key, value] of Object.entries(serverCategoryCounts)) {
+      counts.set(key, value);
     }
     return counts;
-  }, [articles]);
+  }, [serverCategoryCounts]);
 
   const categoryLabel = useCallback(
     (key: string) => {
@@ -606,23 +636,21 @@ export function PlatformKnowledgeAdminPanel({
         const res = await fetch("/api/platform-knowledge-evolution/actions", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, compact: true }),
         });
         const body = (await res.json().catch(() => ({}))) as {
           error?: string;
-          articles?: unknown;
         };
         if (!res.ok) {
           setActionError(labelForActionError(String(body.error ?? "action_failed")));
           return;
         }
-        const parsed = parseKnowledgeEvolutionCenter(body);
-        if (parsed) setArticles(parsed.articles.map(enrichArticleForAdmin));
+        await load();
       } finally {
         setBusy(false);
       }
     },
-    [labelForActionError],
+    [labelForActionError, load],
   );
 
   const selectedArticle = useMemo(
@@ -1198,25 +1226,58 @@ export function PlatformKnowledgeAdminPanel({
           <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
             <p className="text-xs font-medium text-slate-800">
               {labels.bulkSelectedCount.replace("{count}", String(selectedIds.length))}
+              {" · "}
+              {matchingCount}{" "}
+              {kind === "article" ? labels.articleCountLabel : labels.categoryCountLabel}
+              {kindCount !== matchingCount ? ` / ${kindCount}` : ""}
             </p>
             <button
               type="button"
               className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700"
-              onClick={() => setSelectedIds(pageItems.map((article) => article.id))}
+              onClick={() => {
+                setSelectionMode("selected");
+                setSelectedIds(pageItems.map((article) => article.id));
+              }}
             >
               {labels.bulkSelectPage}
             </button>
             <button
               type="button"
               className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700"
-              onClick={() => setSelectedIds(filtered.map((article) => article.id))}
+              onClick={() => {
+                void (async () => {
+                  const res = await fetch("/api/platform-knowledge-evolution/admin-list", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      kind,
+                      filters,
+                      page: 0,
+                      page_size: PAGE_SIZE,
+                      ids_only: true,
+                    }),
+                  });
+                  const json = (await res.json().catch(() => ({}))) as {
+                    matchingIds?: string[];
+                  };
+                  if (!res.ok || !Array.isArray(json.matchingIds)) {
+                    setActionError(labels.bulkActionFailed);
+                    return;
+                  }
+                  setSelectionMode("all_matching");
+                  setSelectedIds(json.matchingIds);
+                })();
+              }}
             >
               {labels.bulkSelectAllFiltered}
             </button>
             <button
               type="button"
               className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700"
-              onClick={() => setSelectedIds([])}
+              onClick={() => {
+                setSelectionMode("selected");
+                setSelectedIds([]);
+              }}
             >
               {labels.bulkClearSelection}
             </button>
@@ -1332,6 +1393,7 @@ export function PlatformKnowledgeAdminPanel({
                       checked={selected}
                       aria-label={article.title}
                       onChange={(event) => {
+                        setSelectionMode("selected");
                         setSelectedIds((prev) =>
                           event.target.checked
                             ? prev.includes(article.id)
@@ -1698,9 +1760,12 @@ export function PlatformKnowledgeAdminPanel({
                   | undefined,
               }))
         }
-        sourceLocale="no"
+        sourceLocale={filters.locale !== "all" ? filters.locale : "no"}
         sourceLocaleLabel={
-          localeOptions.find((option) => option.locale === "no")?.nativeNameUpper ?? "NO"
+          localeOptions.find(
+            (option) =>
+              option.locale === (filters.locale !== "all" ? filters.locale : "no"),
+          )?.nativeNameUpper ?? (filters.locale !== "all" ? filters.locale.toUpperCase() : "NO")
         }
         selectedIds={selectedIds}
         onClose={() => setTranslationOpen(false)}

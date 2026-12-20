@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
+import { loadKnowledgeAdminCatalog } from "@/lib/platform-knowledge-evolution/admin/load-admin-catalog";
+import { recordKnowledgeAdminAction } from "@/lib/platform-knowledge-evolution/admin/record-action";
 import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import type { KnowledgeArticle } from "@/lib/platform-knowledge-evolution/types";
 import {
@@ -45,15 +46,11 @@ export function isKnowledgeTranslationMockAllowed(): boolean {
 async function loadCenterArticles(
   supabase: SupabaseClient,
 ): Promise<KnowledgeArticle[]> {
-  const { data, error } = await supabase.rpc("get_knowledge_evolution_center", {
-    p_filters: {},
-  });
-  if (error) {
-    throw new Error(error.message || "load_failed");
+  const loaded = await loadKnowledgeAdminCatalog(supabase);
+  if (!loaded.articles) {
+    throw new Error(loaded.error?.message || "load_failed");
   }
-  const parsed = parseKnowledgeEvolutionCenter(data);
-  if (!parsed) throw new Error("invalid_response");
-  return parsed.articles;
+  return loaded.articles;
 }
 
 export async function executeKnowledgeTranslationJob(input: {
@@ -190,46 +187,41 @@ async function executeUnit(
   }
 
   const slug = translationSlug(unit.kind, unit.identityKey, unit.targetLocale);
-  const { data, error } = await supabase.rpc("record_knowledge_evolution_action", {
-    p_payload: {
-      action: "create_article",
-      title,
-      summary: body,
-      source: source.source,
-      slug,
-      locale: unit.targetLocale,
-      locales: [...listAuthoritativeEnabledLocalesForFaq()],
-      external_id: translationExternalId(unit.identityKey, unit.targetLocale),
-      category_key: source.category_key ?? null,
-      subcategory_key: source.subcategory_key ?? null,
-      audiences: source.audiences ?? [],
-      visibility_purposes: source.visibility_purposes ?? [],
-      product_refs: source.product_refs ?? [],
-      panel_refs: source.panel_refs ?? [],
-      program_scope: source.program_scope ?? null,
-      ownership_scope: "aipify_internal",
-      source_ref: source.id,
-      source_content_hash: unit.sourceRevision,
-    },
+  const recorded = await recordKnowledgeAdminAction(supabase, {
+    action: "create_article",
+    title,
+    summary: body,
+    source: source.source,
+    slug,
+    locale: unit.targetLocale,
+    locales: [...listAuthoritativeEnabledLocalesForFaq()],
+    external_id: translationExternalId(unit.identityKey, unit.targetLocale),
+    category_key: source.category_key ?? null,
+    subcategory_key: source.subcategory_key ?? null,
+    audiences: source.audiences ?? [],
+    visibility_purposes: source.visibility_purposes ?? [],
+    product_refs: source.product_refs ?? [],
+    panel_refs: source.panel_refs ?? [],
+    program_scope: source.program_scope ?? null,
+    ownership_scope: "aipify_internal",
+    source_ref: source.id,
+    source_content_hash: unit.sourceRevision,
   });
-  if (error) {
+  if (recorded.error) {
     return {
       identityKey: unit.identityKey,
       targetLocale: unit.targetLocale,
       status: "failed",
-      error: error.message || "draft_save_failed",
+      error: recorded.error.message || "draft_save_failed",
       mock: mode === "mock",
     };
   }
-
-  const parsed = parseKnowledgeEvolutionCenter(data);
-  const draft = parsed?.articles.find((article) => article.slug === slug);
 
   return {
     identityKey: unit.identityKey,
     targetLocale: unit.targetLocale,
     status: "saved_draft",
-    draftArticleId: draft?.id,
+    draftArticleId: recorded.articleId ?? undefined,
     mock: mode === "mock",
   };
 }

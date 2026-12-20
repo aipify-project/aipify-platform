@@ -105,7 +105,7 @@ export async function recordCoreTranslationUnit(
 
 export async function listCoreTranslationJobs(
   supabase: SupabaseClient,
-  limit = 50,
+  limit = 200,
 ): Promise<KnowledgeTranslationJobSnapshot[] | null> {
   const { data, error } = await supabase.rpc("list_platform_knowledge_translation_jobs", {
     p_limit: limit,

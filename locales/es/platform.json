@@ -4456,7 +4456,12 @@
       "statusFailed": "Fallido",
       "startBlockedJob": "No se encontró el trabajo de traducción. Cree el plan de nuevo.",
       "startDraftsSaved": "{count} borradores de traducción guardados para revisión.",
-      "startMockNote": "Staging usó borradores de prueba marcados. No son traducciones del proveedor."
+      "startMockNote": "Staging usó borradores de prueba marcados. No son traducciones del proveedor.",
+      "costEstimate": "Coste estimado del modelo: {amount}. La ejecución de pago permanece bloqueada hasta que se active una aprobación acotada del propietario.",
+      "startBlockedWorker": "La traducción no puede empezar hasta que estén disponibles los escritores de trabajos duraderos.",
+      "selectionRequired": "Seleccione uno o más registros de FAQ o artículo antes de traducir.",
+      "providerUnsupported": "Este idioma aparece en el Centro global de idiomas. El proveedor de traducción aún no está listo.",
+      "resumeJob": "Reanudar trabajo"
     }
   },
   "licensesHub": {

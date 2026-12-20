@@ -40,6 +40,8 @@ export function KnowledgeTranslationJobsPanel({ labels }: KnowledgeTranslationJo
   const [jobs, setJobs] = useState<KnowledgeTranslationJobSnapshot[]>([]);
   const [note, setNote] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [resumeMessage, setResumeMessage] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setError(null);
@@ -64,6 +66,48 @@ export function KnowledgeTranslationJobsPanel({ labels }: KnowledgeTranslationJo
     }
   }, [labels.jobsPersistenceNote]);
 
+  const resumeJob = useCallback(
+    async (jobId: string) => {
+      setBusyId(jobId);
+      setResumeMessage(null);
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/translation/start", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            confirm: "start_translation_job",
+            job_id: jobId,
+          }),
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          counts?: { completed?: number };
+        };
+        if (!res.ok) {
+          setResumeMessage(
+            json.error === "paid_translation_not_armed" || json.error === "pricing_unavailable"
+              ? labels.startBlockedPricing
+              : json.error === "worker_unavailable"
+                ? labels.startBlockedWorker
+                : json.error === "job_not_found"
+                  ? labels.startBlockedJob
+                  : labels.startBlockedPricing,
+          );
+          return;
+        }
+        setResumeMessage(
+          labels.startDraftsSaved.replace("{count}", String(json.counts?.completed ?? 0)),
+        );
+        await load();
+      } catch {
+        setResumeMessage(labels.startBlockedPricing);
+      } finally {
+        setBusyId(null);
+      }
+    },
+    [labels, load],
+  );
+
   useEffect(() => {
     void load();
   }, [load]);
@@ -81,6 +125,7 @@ export function KnowledgeTranslationJobsPanel({ labels }: KnowledgeTranslationJo
       </div>
       {note ? <p className="text-xs text-amber-800">{note}</p> : null}
       {error ? <p className="text-sm text-rose-700">{error}</p> : null}
+      {resumeMessage ? <p className="text-sm text-amber-800">{resumeMessage}</p> : null}
       {jobs.length === 0 ? (
         <p className="text-sm text-slate-500">{labels.jobsEmpty}</p>
       ) : (
@@ -97,6 +142,19 @@ export function KnowledgeTranslationJobsPanel({ labels }: KnowledgeTranslationJo
               <span className="text-slate-500">
                 {job.plan.targetLocales.join(", ")} · {job.persistence}
               </span>
+              {job.status === "pending_confirmation" ||
+              job.status === "queued" ||
+              job.status === "failed" ||
+              job.status === "paused" ? (
+                <button
+                  type="button"
+                  disabled={busyId === job.jobId}
+                  className="rounded-lg border border-emerald-600 bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-900 disabled:opacity-50"
+                  onClick={() => void resumeJob(job.jobId)}
+                >
+                  {labels.resumeJob}
+                </button>
+              ) : null}
             </li>
           ))}
         </ul>

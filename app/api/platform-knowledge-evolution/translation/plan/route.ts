@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import {
   buildKnowledgeTranslationPlan,
   type KnowledgeTranslationMode,
   type KnowledgeTranslationScope,
 } from "@/lib/platform-knowledge-translation";
+import { loadKnowledgeAdminCatalog } from "@/lib/platform-knowledge-evolution/admin/load-admin-catalog";
 import { createClient } from "@/lib/supabase/server";
 import { createCoreTranslationJob } from "@/lib/platform-knowledge-translation/core-job-store";
 import { createMemoryTranslationJob } from "@/lib/platform-knowledge-translation/job-store";
@@ -58,16 +58,24 @@ export async function POST(request: NextRequest) {
     if (!targetLocales.length) {
       return NextResponse.json({ error: "target_locales_required" }, { status: 400 });
     }
+    if (
+      (scope === "selected_faq" || scope === "selected_articles") &&
+      !(Array.isArray(body.selected_ids) && body.selected_ids.length > 0)
+    ) {
+      return NextResponse.json({ error: "selection_required" }, { status: 400 });
+    }
+    if (
+      (scope === "all_faq" || scope === "all_articles") &&
+      body.confirm_all_matching !== true
+    ) {
+      return NextResponse.json({ error: "selection_required" }, { status: 400 });
+    }
 
-    const { data, error } = await supabase.rpc("get_knowledge_evolution_center", {
-      p_filters: {},
-    });
-    if (error) return NextResponse.json({ error: "load_failed" }, { status: 500 });
-    const parsed = parseKnowledgeEvolutionCenter(data);
-    if (!parsed) return NextResponse.json({ error: "invalid_response" }, { status: 500 });
+    const loaded = await loadKnowledgeAdminCatalog(supabase);
+    if (!loaded.articles) return NextResponse.json({ error: "load_failed" }, { status: 500 });
 
     const plan = buildKnowledgeTranslationPlan({
-      articles: parsed.articles,
+      articles: loaded.articles,
       scope,
       mode,
       targetLocales,
@@ -79,13 +87,23 @@ export async function POST(request: NextRequest) {
             (value): value is string => typeof value === "string",
           )
         : [],
+      sourceLocale:
+        typeof body.source_locale === "string" && body.source_locale.trim()
+          ? body.source_locale.trim().toLowerCase()
+          : undefined,
     });
 
     const persist = body.create_job === true;
     let job = null;
     if (persist) {
       job = await createCoreTranslationJob(supabase, plan);
-      if (!job) job = createMemoryTranslationJob(plan);
+      if (!job) {
+        const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL ?? "";
+        if (url.includes("qbcqoixhrvhnuwphefvw")) {
+          return NextResponse.json({ error: "job_persist_failed" }, { status: 503 });
+        }
+        job = createMemoryTranslationJob(plan);
+      }
     }
 
     return NextResponse.json({

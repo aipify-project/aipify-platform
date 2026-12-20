@@ -4351,7 +4351,12 @@
       "statusFailed": "Misslyckades",
       "startBlockedJob": "Översättningsjobbet hittades inte. Skapa planen igen.",
       "startDraftsSaved": "{count} översättningsutkast sparade för granskning.",
-      "startMockNote": "Staging använde markerade testutkast. Detta är inte leverantörsöversättningar."
+      "startMockNote": "Staging använde markerade testutkast. Detta är inte leverantörsöversättningar.",
+      "costEstimate": "Beräknad modellkostnad: {amount}. Betald körning förblir blockerad tills ett avgränsat ägargodkännande är aktiverat.",
+      "startBlockedWorker": "Översättningen kan inte starta förrän beständiga jobbskrivare är tillgängliga.",
+      "selectionRequired": "Välj en eller flera FAQ- eller artikelposter innan översättning.",
+      "providerUnsupported": "Det här språket listas från Globalt språkcenter. Översättningsleverantören är inte redo ännu.",
+      "resumeJob": "Återuppta jobb"
     }
   },
   "knowledgeEvolutionCenter": {

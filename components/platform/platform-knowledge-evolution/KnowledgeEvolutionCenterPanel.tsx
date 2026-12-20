@@ -27,7 +27,7 @@ import {
 import type { KnowledgeCsvImportLabels } from "@/lib/platform-knowledge-evolution/csv-import-labels";
 import { KnowledgeCsvImportDialog } from "@/components/platform/platform-knowledge-evolution/KnowledgeCsvImportDialog";
 
-const OVERVIEW_TIMEOUT_MS = 20_000;
+const OVERVIEW_TIMEOUT_MS = 60_000;
 
 export type KnowledgeEvolutionFocus =
   | "overview"
@@ -120,7 +120,9 @@ export function KnowledgeEvolutionCenterPanel({
     setErrorMessage(null);
     try {
       const query = buildEvolutionFilterQuery(activeFilters);
-      const res = await fetch(`/api/platform-knowledge-evolution/overview${query}`, {
+      const slim = focus !== "articles" && focus !== "full";
+      const slimQuery = slim ? `${query}${query ? "&" : "?"}slim=1` : query;
+      const res = await fetch(`/api/platform-knowledge-evolution/overview${slimQuery}`, {
         cache: "no-store",
         signal: controller.signal,
       });
@@ -151,7 +153,7 @@ export function KnowledgeEvolutionCenterPanel({
         setLoading(false);
       }
     }
-  }, [labels.errorTitle, labels.timedOut]);
+  }, [focus, labels.errorTitle, labels.timedOut]);
 
   useEffect(() => {
     void load(filters);

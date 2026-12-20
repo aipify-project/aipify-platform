@@ -1,0 +1,58 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1_STAGING_YES_PACK
+STATUS: APPROVAL_READY · NOT ARMED · NOT EXECUTED
+
+Environment: Staging only
+Core: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw is excluded.
+The earlier document proof YES_KC_DOC_PAID_TRANSLATION_PROOF_V1 is not reused.
+
+TOKEN
+YES_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1
+
+PREREQUISITES
+1. Ordinary Knowledge Center code LIVE
+2. YES_KC_FAQ_ARTICLE_TRANSLATION_JOB_WORKER_V1_STAGING applied and verified
+3. YES_KC_ADMIN_BOUNDED_LIST_V1_STAGING applied and verified
+
+SCOPE
+Arm Staging env AIPIFY_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1=true on the Staging APP project only.
+Then execute the ordinary Knowledge Center "Oversett med Kompis" path, not a proof endpoint.
+
+ACTOR
+Authenticated Staging Platform Admin.
+
+ROUTE
+Staging APP deployment bound to Core auedugihkduoaikfusqe.
+Knowledge Center: /platform/knowledge/evolution-center FAQ and Articles tabs.
+Production https://app.aipify.ai is excluded.
+
+SELECTION RULE
+FAQ: selected id d57578e4-189c-459f-97af-f95ff6e533fb
+  slug pkcsv-faq-accept-q-install-no-no · source locale no · draft · missing sv sibling
+Article: selected id a1111111-1111-4111-8111-111111111106
+  slug kc-v2-staging-article-crud · source locale en · published source · missing sv sibling
+Mode: missing_only
+Target locale: sv only
+Maximum units: 2
+Maximum provider calls: 2
+Hard cap: USD 1.00
+Never auto-publish generated text.
+
+ENFORCEMENT
+Paid start remains fail-closed unless the Staging env arm is exact true.
+Start fails closed if worker RPCs are missing.
+Generated rows stay draft until a separate explicit publish.
+Idempotency: existing target locale is skipped; replay must not create a second draft.
+
+FAILURE HANDLING
+Provider/quality/conflict failures stay on the job unit with last_error.
+Retry failed only. No owner Production catalog mutation.
+
+CLEANUP
+Leave Staging drafts for review. Do not archive or publish Production FAQ/articles as QA.
+Disarm the Staging env flag after the bounded proof if the owner requires it.
+
+NOT IN THIS PACK
+Production paid execution. Production env arm. Production SQL. Live customer publication.
+Bulk catalog translation. Document-proof reuse.

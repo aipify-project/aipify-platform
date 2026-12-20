@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
+import { loadKnowledgeAdminArticlesForKind } from "@/lib/platform-knowledge-evolution/admin/load-admin-catalog";
 import {
   EMPTY_KNOWLEDGE_ADMIN_FILTERS,
   type KnowledgeAdminFilters,
@@ -14,6 +14,7 @@ import {
   type KnowledgeBulkKind,
 } from "@/lib/platform-knowledge-evolution/admin/bulk-actions";
 import { assertBulkPublicationAllowed } from "@/lib/platform-knowledge-evolution/csv-import/distribution";
+import { recordKnowledgeAdminAction } from "@/lib/platform-knowledge-evolution/admin/record-action";
 import { createClient } from "@/lib/supabase/server";
 
 export const maxDuration = 60;
@@ -97,18 +98,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { data, error } = await supabase.rpc("get_knowledge_evolution_center", {
-      p_filters: {},
+    const loaded = await loadKnowledgeAdminArticlesForKind({
+      supabase,
+      kind,
     });
-    if (error) {
-      const mapped = knowledgeEvolutionRpcClientError(error, "load");
+    if (!loaded.articles) {
+      const mapped = knowledgeEvolutionRpcClientError(loaded.error, "load");
       return NextResponse.json({ error: mapped.code }, { status: mapped.status });
     }
-    const parsed = parseKnowledgeEvolutionCenter(data);
-    if (!parsed) return NextResponse.json({ error: "invalid_response" }, { status: 500 });
 
     const plan = buildKnowledgeBulkPlan({
-      articles: parsed.articles,
+      articles: loaded.articles,
       kind,
       action,
       selectionMode,
@@ -156,41 +156,33 @@ export async function POST(request: NextRequest) {
         typeof body.category_key === "string" ? body.category_key : null,
       );
       if (action === "publish") {
-        const article = parsed.articles.find((row) => row.id === item.id);
+        const article = loaded.articles.find((row) => row.id === item.id);
         if (article?.audiences?.length) {
-          const { error: confirmError } = await supabase.rpc(
-            "record_knowledge_evolution_action",
-            {
-              p_payload: {
-                action: "update_article_audiences",
-                article_id: item.id,
-                audiences: article.audiences,
-                visibility_purposes: article.visibility_purposes ?? [
-                  "faq_display",
-                  "kompis_retrieval",
-                ],
-              },
-            },
-          );
-          if (confirmError) {
+          const confirm = await recordKnowledgeAdminAction(supabase, {
+            action: "update_article_audiences",
+            article_id: item.id,
+            audiences: article.audiences,
+            visibility_purposes: article.visibility_purposes ?? [
+              "faq_display",
+              "kompis_retrieval",
+            ],
+          });
+          if (confirm.error) {
             results.push({
               id: item.id,
               status: "failed",
-              error: confirmError.message || "classification_confirm_failed",
+              error: confirm.error.message || "classification_confirm_failed",
             });
             continue;
           }
         }
       }
-      const { error: actionError } = await supabase.rpc(
-        "record_knowledge_evolution_action",
-        { p_payload: payload },
-      );
-      if (actionError) {
+      const recorded = await recordKnowledgeAdminAction(supabase, payload);
+      if (recorded.error) {
         results.push({
           id: item.id,
           status: "failed",
-          error: actionError.message || "action_failed",
+          error: recorded.error.message || "action_failed",
         });
         continue;
       }

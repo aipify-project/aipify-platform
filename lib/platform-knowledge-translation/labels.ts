@@ -26,11 +26,16 @@ export type KnowledgeTranslationLabels = {
   unitsConflict: string;
   costTitle: string;
   costUnavailable: string;
+  costEstimate: string;
   confirmStart: string;
   cancel: string;
   startBlockedPricing: string;
   startBlockedEmpty: string;
   startBlockedJob: string;
+  startBlockedWorker: string;
+  selectionRequired: string;
+  providerUnsupported: string;
+  resumeJob: string;
   startDraftsSaved: string;
   startMockNote: string;
   jobsEmpty: string;
@@ -72,11 +77,16 @@ export function buildKnowledgeTranslationLabels(t: Translator): KnowledgeTransla
     unitsConflict: t(`${p}.unitsConflict`),
     costTitle: t(`${p}.costTitle`),
     costUnavailable: t(`${p}.costUnavailable`),
+    costEstimate: t(`${p}.costEstimate`),
     confirmStart: t(`${p}.confirmStart`),
     cancel: t(`${p}.cancel`),
     startBlockedPricing: t(`${p}.startBlockedPricing`),
     startBlockedEmpty: t(`${p}.startBlockedEmpty`),
     startBlockedJob: t(`${p}.startBlockedJob`),
+    startBlockedWorker: t(`${p}.startBlockedWorker`),
+    selectionRequired: t(`${p}.selectionRequired`),
+    providerUnsupported: t(`${p}.providerUnsupported`),
+    resumeJob: t(`${p}.resumeJob`),
     startDraftsSaved: t(`${p}.startDraftsSaved`),
     startMockNote: t(`${p}.startMockNote`),
     jobsEmpty: t(`${p}.jobsEmpty`),

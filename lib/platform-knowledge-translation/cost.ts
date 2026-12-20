@@ -1,12 +1,15 @@
+import {
+  estimateTokensFromChars,
+  estimateUsdFromTokens,
+} from "@/lib/kompis-document/paid-translation-yes";
 import type {
   KnowledgeTranslationCostEstimate,
   KnowledgeTranslationUnitPlan,
 } from "./types";
 
 /**
- * Cost estimate — never invent prices.
- * Until an authoritative usage/pricing contract is wired, pricingAvailable=false
- * and paid starts must be blocked.
+ * Volume/cost estimate from the established Aipify Intelligence tariff.
+ * Paid execution stays separately gated by the FAQ/article YES env arm.
  */
 export function estimateKnowledgeTranslationCost(
   units: readonly KnowledgeTranslationUnitPlan[],
@@ -15,15 +18,18 @@ export function estimateKnowledgeTranslationCost(
     (sum, unit) => sum + Math.max(0, unit.estimatedInputChars),
     0,
   );
+  const tokens = estimateTokensFromChars(estimatedInputChars);
+  const estimatedTotal = estimateUsdFromTokens(tokens.input, tokens.output);
   return {
     currency: "USD",
-    estimatedTotal: null,
+    estimatedTotal,
     estimatedUnits: units.length,
     estimatedInputChars,
-    basis: "Character count of Norwegian source title+body only. No authoritative model tariff is registered for knowledge_translation yet.",
+    basis:
+      "Character count of source title+body with the registered Aipify Intelligence translation tariff.",
     uncertaintyNote:
-      "Estimated total is unavailable until Platform registers a knowledge_translation usage tariff. Paid mass runs stay blocked.",
-    pricingAvailable: false,
+      "Estimate only. Paid FAQ/article execution stays blocked until a scoped owner YES is armed.",
+    pricingAvailable: true,
   };
 }
 
