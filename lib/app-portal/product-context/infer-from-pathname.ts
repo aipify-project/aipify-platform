@@ -19,7 +19,8 @@ export function inferProductContextFromPathname(pathname: string): AppProductCon
   if (
     pathname.startsWith("/app/website-kompis") ||
     pathname.startsWith("/app/domains") ||
-    pathname.startsWith("/app/software")
+    pathname.startsWith("/app/software") ||
+    pathname.startsWith("/app/explore")
   ) {
     return "kompisWeb";
   }

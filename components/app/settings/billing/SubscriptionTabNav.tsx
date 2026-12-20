@@ -40,9 +40,15 @@ type SubscriptionTabNavProps = {
   active: SubscriptionTabId;
   labels: SubscriptionTabLabels;
   onSelect: (tab: SubscriptionTabId) => void;
+  hiddenTabs?: readonly SubscriptionTabId[];
 };
 
-export function SubscriptionTabNav({ active, labels, onSelect }: SubscriptionTabNavProps) {
+export function SubscriptionTabNav({
+  active,
+  labels,
+  onSelect,
+  hiddenTabs = [],
+}: SubscriptionTabNavProps) {
   return (
     <div className="-mx-1 overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:thin]">
       <div
@@ -51,6 +57,7 @@ export function SubscriptionTabNav({ active, labels, onSelect }: SubscriptionTab
         className="flex min-w-max gap-2 px-1 sm:flex-wrap sm:min-w-0"
       >
         {TAB_ORDER.map((id) => {
+          if (hiddenTabs.includes(id)) return null;
           const Icon = TAB_ICONS[id];
           if (!Icon) return null;
           const selected = active === id;

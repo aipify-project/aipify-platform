@@ -17,7 +17,8 @@
     "sellerProgram": "Salgspartner",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Certificeret salgspartner",
-    "sellerStatusActive": "Aktiv"
+    "sellerStatusActive": "Aktiv",
+    "accountType": "Kontotype:"
   },
   "center": {
     "title": "Tillids- og licenscenter",
@@ -184,6 +185,9 @@
           "Udvidede henstandsperioder, tilpassede vedligeholdelsesvinduer, dedikerede udrulninger og kundehostet intelligens er tilgængelige."
         ]
       }
-    }
+    },
+    "permissionDenied": "Du har ikke adgang til licensoplysninger for dette arbejdsområde. Udforsk produktbutikken, eller kontakt kundeservice, hvis du har brug for hjælp.",
+    "loadFailed": "Licensoplysningerne kunne ikke hentes. Prøv igen.",
+    "exploreStore": "Udforsk produktbutikken"
   }
 }

@@ -53,7 +53,7 @@ export function AppPersonalWorkspaceSurface({
         ) : null}
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/app/store"
+            href="/app/explore"
             className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
           >
             {labels.openStore}

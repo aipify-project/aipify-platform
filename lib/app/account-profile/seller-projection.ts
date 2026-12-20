@@ -1,4 +1,5 @@
 import type { PublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { cleanCompanyAddressPart } from "./company-profile-format";
 import type { AccountCompanyProfileRead } from "./types";
 
 function text(value: string | null | undefined): string | null {
@@ -41,7 +42,7 @@ export function mergeSellerCompanyProjection(
     organizationNumber: text(seller.registrationNumber),
     website: text(seller.website),
     phone: text(seller.phone),
-    street: text(seller.address),
+    street: cleanCompanyAddressPart(seller.address),
     country: text(seller.country),
   };
   const hasSubmitted = Boolean(

@@ -68,6 +68,9 @@ type TrustLicenseCenterPanelProps = {
     pausedBanner: string;
     graceBanner: string;
     billingCta: string;
+    permissionDenied: string;
+    loadFailed: string;
+    exploreStore: string;
   };
 };
 
@@ -91,14 +94,15 @@ export default function TrustLicenseCenterPanel({
     const supabase = createClient();
     const { data: center, error } = await supabase.rpc("get_customer_license_center");
     if (error) {
-      setLoadError(error.message);
+      const denied = /permission denied|license_center\.view/i.test(error.message ?? "");
+      setLoadError(denied ? labels.permissionDenied : labels.loadFailed);
       setData(null);
     } else if (center) {
       setLoadError(null);
       setData(parseCustomerLicenseCenter(center));
     }
     setLoading(false);
-  }, []);
+  }, [labels.loadFailed, labels.permissionDenied]);
 
   useEffect(() => {
     void loadCenter();
@@ -163,7 +167,19 @@ export default function TrustLicenseCenterPanel({
   }
 
   if (loadError) {
-    return <p className="text-sm text-red-600">{loadError}</p>;
+    return (
+      <div className="space-y-3">
+        <p className="text-sm text-[var(--app-text)]" role="status">
+          {loadError}
+        </p>
+        <Link
+          href="/app/explore"
+          className="inline-flex min-h-10 items-center rounded-xl border border-[var(--app-border)] px-4 text-sm font-medium text-[var(--app-text)]"
+        >
+          {labels.exploreStore}
+        </Link>
+      </div>
+    );
   }
 
   const subscription = (data?.subscription as Record<string, unknown>) ?? {};

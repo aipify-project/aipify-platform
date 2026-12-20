@@ -4,11 +4,15 @@
  */
 
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
+import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
+import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
 import { resolveAppCheckoutCta, type CatalogCheckoutCta } from "./checkout-readiness";
 import type { UnifiedCatalogProduct } from "./types";
 import type { ProductVariantDefinition } from "./variants";
 
+/** Legacy bookmark path. Customer-visible store is CUSTOMER_CATALOG_ROUTE. */
 export const APP_SOFTWARE_STORE_ROUTE = "/app/software" as const;
+export const APP_CANONICAL_PRODUCT_STORE_ROUTE = CUSTOMER_CATALOG_ROUTE;
 export const APP_SUBSCRIPTION_ROUTE = "/app/account/subscription" as const;
 export const APP_BILLING_ROUTE = "/app/settings/billing" as const;
 export const APP_LICENSE_ROUTE = "/app/license" as const;
@@ -24,7 +28,7 @@ export const APP_CUSTOMER_JOURNEY_OWNERS = {
 
 export function appSoftwareDetailHref(productKey: string): string {
   const key = productKey.trim().toLowerCase();
-  return `${APP_SOFTWARE_STORE_ROUTE}/${encodeURIComponent(key)}`;
+  return catalogHref({ product: key });
 }
 
 export function isValidAppProductKeyParam(value: string): boolean {

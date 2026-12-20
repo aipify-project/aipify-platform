@@ -43,7 +43,7 @@ export function AppFreeAccountWelcome({
       <p className="mt-2 text-sm text-[var(--aipify-text-muted)]">{labels.connectWebsiteLater}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         <Link
-          href="/app/store"
+          href="/app/explore"
           className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
         >
           {labels.openStore}

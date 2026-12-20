@@ -122,14 +122,22 @@ export function AppCustomerProfilePanel({
   >;
 }) {
   const name = fieldText(view.fullName, labels);
-  const roleLabel = view.sellerApplicant
-    ? labels.roleSeller
-    : view.role
-      ? labels.roles[view.role]
-      : labels.notRegistered;
-  const license = view.sellerApplicant && !view.customerBillingLinksVisible
-    ? { label: labels.notApplicable, tone: "neutral" as const, icon: <CircleAlert aria-hidden className="h-3.5 w-3.5" /> }
-    : licenseStatus(view.relationship.license, labels);
+  const roleLabel = view.sellerPendingReview
+    ? labels.roleSellerApplicant
+    : view.sellerApplicant
+      ? labels.roleSeller
+      : view.role
+        ? labels.roles[view.role]
+        : labels.notRegistered;
+  const license = view.sellerPendingReview
+    ? { label: labels.applicationUnderReview, tone: "attention" as const, icon: <Hourglass aria-hidden className="h-3.5 w-3.5" /> }
+    : view.sellerApplicant && !view.customerBillingLinksVisible
+      ? {
+          label: labels.approvedCertificationRequired,
+          tone: "attention" as const,
+          icon: <CircleAlert aria-hidden className="h-3.5 w-3.5" />,
+        }
+      : licenseStatus(view.relationship.license, labels);
 
   const companyValue = (field: AccountProfileField) => {
     if (view.companyReadUnavailable) return labels.unavailable;
@@ -143,7 +151,9 @@ export function AppCustomerProfilePanel({
           { href: view.links.invoices, label: labels.openInvoices },
         ]
       : []),
-    { href: view.links.license, label: labels.openLicense },
+    ...(view.customerBillingLinksVisible
+      ? [{ href: view.links.license, label: labels.openLicense }]
+      : []),
     ...(view.sellerPayoutAvailable
       ? [{ href: "/app/profile?tab=payout", label: labels.tabPayout }]
       : []),
@@ -324,6 +334,9 @@ export function AppCustomerProfilePanel({
                     </div>
                   </AccountProfileFormField>
                 ) : null}
+                {!view.companyAddress.value ? (
+                  <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.completeMissingCompany}</p>
+                ) : null}
                 <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyLegalNote}</p>
               </div>
             ) : (
@@ -398,9 +411,11 @@ export function AppCustomerProfilePanel({
               ) : null}
               <AccountProfileFormField label={labels.plan} lockReason={labels.readOnlyReason}>
                 <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
-                  {view.sellerApplicant && !view.customerBillingLinksVisible
-                    ? labels.notApplicable
-                    : fieldText(view.relationship.planName, labels)}
+                  {view.sellerPendingReview
+                    ? labels.applicationUnderReview
+                    : view.sellerApplicant && !view.customerBillingLinksVisible
+                      ? labels.approvedCertificationRequired
+                      : fieldText(view.relationship.planName, labels)}
                 </div>
               </AccountProfileFormField>
               <div className={ACCOUNT_PROFILE_FIELD_GRID_CLASS}>

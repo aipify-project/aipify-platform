@@ -28,7 +28,7 @@ export const PURCHASE_ACTIVATION_CHAIN: readonly PurchaseChainStep[] = [
     id: "package_review_ui",
     layer: "UI",
     description: "Customer reviews package / pack details",
-    path: "/app/settings/billing/packages · /app/marketplace/packs/[packKey] · /app/software",
+    path: "/app/settings/billing/packages · /app/marketplace/packs/[packKey] · /app/explore",
     status: "partial",
   },
   {

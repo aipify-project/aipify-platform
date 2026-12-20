@@ -10,7 +10,7 @@
     "companySelector": "Seleccionar empresa",
     "profileFallback": "Usuario",
     "companyFallback": "Empresa",
-    "contactSupport": "Contactar con soporte"
+    "contactSupport": "Contactar con atención al cliente"
   },
   "search": "Buscar módulos, ajustes y acciones...",
   "navSearch": {
@@ -73,7 +73,9 @@
     "completeWorkspace": "Completar configuración del espacio",
     "openSellerApplication": "Abrir solicitud de vendedor",
     "sellerApplicationPendingProgram": "Solicitud de vendedor",
-    "sellerApplicationPendingStatus": "En revisión"
+    "sellerApplicationPendingStatus": "En revisión",
+    "accountType": "Tipo de cuenta:",
+    "sellerApplicantAccountType": "Solicitante de vendedor"
   },
   "branding": {
     "pulseLabel": "Símbolo de la plataforma Aipify"
@@ -324,7 +326,7 @@
     "saveCountry": "Guardar país",
     "saved": "País guardado",
     "saveFailed": "No se pudo guardar el país. Inténtelo de nuevo.",
-    "legalCountryNote": "Esta elección de país es solo orientativa. No cambia el país de una empresa registrada.",
+    "legalCountryNote": "La elección de país se usa para ofrecerte orientación relevante. Aipify no registra la empresa en tu nombre.",
     "disclaimer": "Esta es información general. Usted toma sus propias decisiones y puede buscar ayuda cualificada. Aipify no registra empresas ni envía solicitudes a las autoridades.",
     "norwayHint": "En Noruega puede consultar la empresa unipersonal y otras formas empresariales pertinentes a través de servicios oficiales como Altinn y el Registro de Brønnøysund."
   }

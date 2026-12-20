@@ -1456,7 +1456,11 @@
       "paymentAddressPartialHint": "Oplysningerne er ufuldstændige og vises ikke som en verificeret juridisk fakturaprofil.",
       "paymentAddressCompleteCta": "Fuldfør fakturaadresse",
       "overCapacityNotice": "Forbruget er over inkluderet kapacitet. Adgang låses ikke fra dette panel alene — gennemgå pladser og installationer med administratoren.",
-      "capacityPackageSeparateHint": "Aftalevarighed og produktkapacitet er adskilte. Livstidsvarighed betyder ikke ubegrænset kapacitet."
+      "capacityPackageSeparateHint": "Aftalevarighed og produktkapacitet er adskilte. Livstidsvarighed betyder ikke ubegrænset kapacitet.",
+      "renewalUnknown": "Fornyelsesoplysninger er ikke tilgængelige",
+      "noActiveSubscriptions": "Du har ingen aktive produktabonnementer hos Aipify",
+      "invoicesEmpty": "Ingen fakturaer",
+      "licensePermissionDenied": "Du har ikke adgang til licensoplysninger for dette arbejdsområde. Udforsk produktbutikken, eller kontakt kundeservice, hvis du har brug for hjælp."
     },
     "pricingPhilosophy": {
       "title": "Prissætningsfilosofi",

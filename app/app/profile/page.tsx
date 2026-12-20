@@ -47,9 +47,12 @@ export default async function CustomerProfilePage({
   }
   if (view.relationship.sellerStatus.value) {
     const statusKey = view.relationship.sellerStatus.value;
-    const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+    const statusLabel =
+      statusKey === "pending" || statusKey === "under_review"
+        ? labels.applicationUnderReview
+        : t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
     view.relationship.sellerStatus.value = statusLabel.startsWith("customerApp.")
-      ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
+      ? labels.applicationUnderReview
       : statusLabel;
   }
 

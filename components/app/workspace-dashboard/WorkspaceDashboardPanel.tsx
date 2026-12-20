@@ -139,7 +139,9 @@ export function WorkspaceDashboardPanel({
   bundle,
   locale,
 }: WorkspaceDashboardPanelProps) {
-  const contextBits = [bundle.organizationName, bundle.planLabel].filter(Boolean);
+  const contextBits = bundle.pendingSellerApplication
+    ? [labels.pendingOrgLabel]
+    : [bundle.organizationName, bundle.planLabel].filter(Boolean);
   const generatedLabel = formatPlatformDateTimeClock(bundle.generatedAt, {
     locale,
     emptyFallback: labels.notAvailable,

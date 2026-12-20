@@ -267,7 +267,7 @@ export function EmployeeManagementPanel({ labels }: { labels: EmployeeManagement
           <p className="text-sm text-indigo-950">{labels.privacyNote}</p>
           <Link href="/app/settings/roles-permissions" className="mt-3 inline-block text-sm font-medium text-indigo-700 hover:underline">{labels.manageModuleAccess}</Link>
           <Link href="/app/settings/module-access" className="ml-4 inline-block text-sm font-medium text-indigo-700 hover:underline">Module grants</Link>
-          <Link href="/app/store" className="ml-4 inline-block text-sm font-medium text-indigo-700 hover:underline">{labels.purchaseSeats}</Link>
+          <Link href="/app/explore" className="ml-4 inline-block text-sm font-medium text-indigo-700 hover:underline">{labels.purchaseSeats}</Link>
         </div>
       ) : null}
 

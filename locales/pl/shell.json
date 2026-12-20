@@ -10,7 +10,7 @@
     "companySelector": "Wybierz firmę",
     "profileFallback": "Użytkownik",
     "companyFallback": "Firma",
-    "contactSupport": "Kontakt z pomocą"
+    "contactSupport": "Skontaktuj się z obsługą klienta"
   },
   "search": "Szukaj modułów, ustawień i działań...",
   "navSearch": {
@@ -39,7 +39,7 @@
     "licensedTo": "Licencjonowane dla:",
     "plan": "Pakiet:",
     "subscription": "Subskrypcja:",
-    "status": "Stan:",
+    "status": "Status:",
     "version": "Wersja:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktywna",
@@ -60,7 +60,9 @@
     "completeWorkspace": "Dokończ konfigurację przestrzeni",
     "openSellerApplication": "Otwórz zgłoszenie sprzedawcy",
     "sellerApplicationPendingProgram": "Wniosek sprzedawcy",
-    "sellerApplicationPendingStatus": "W trakcie weryfikacji"
+    "sellerApplicationPendingStatus": "W trakcie weryfikacji",
+    "accountType": "Typ konta:",
+    "sellerApplicantAccountType": "Kandydat na sprzedawcę"
   },
   "branding": {
     "pulseLabel": "Symbol platformy Aipify"
@@ -324,7 +326,7 @@
     "saveCountry": "Zapisz kraj",
     "saved": "Kraj zapisany",
     "saveFailed": "Nie udało się zapisać kraju. Spróbuj ponownie.",
-    "legalCountryNote": "Ten wybór kraju służy wyłącznie wskazówkom. Nie zmienia kraju zarejestrowanej firmy.",
+    "legalCountryNote": "Wybór kraju służy do przekazania odpowiednich wskazówek. Aipify nie rejestruje firmy w Twoim imieniu.",
     "disclaimer": "To są informacje ogólne. Podejmujesz własne decyzje i możesz skorzystać z kwalifikowanej pomocy. Aipify nie rejestruje firm i nie składa wniosków do urzędów.",
     "norwayHint": "W Norwegii możesz sprawdzić jednoosobową działalność i inne odpowiednie formy działalności w oficjalnych serwisach, takich jak Altinn i Brønnøysund Register Centre."
   }

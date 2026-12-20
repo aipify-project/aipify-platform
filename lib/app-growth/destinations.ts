@@ -5,6 +5,7 @@
 
 const INTERNAL_PATHS = new Set([
   "/app",
+  "/app/explore",
   "/app/store",
   "/app/profile",
   "/app/growth-partner",
@@ -81,6 +82,7 @@ export function sanitizeGrowthDestination(raw: unknown): string | null {
   const path = stripQuery(value);
   const withHash = value.includes("#") ? `${path}${value.slice(value.indexOf("#"))}` : path;
   if (INTERNAL_PATHS.has(withHash) || INTERNAL_PATHS.has(path)) {
+    if (path === "/app/store") return "/app/explore";
     return value.startsWith("/growth-partners") || value.startsWith("/start")
       ? `https://aipify.ai${value}`
       : value;
@@ -97,5 +99,5 @@ export function sellerApplyHref(locale: string): string {
 }
 
 export function productStoreHref(): string {
-  return "/app/store";
+  return "/app/explore";
 }

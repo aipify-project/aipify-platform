@@ -17,7 +17,8 @@
     "sellerProgram": "Försäljningspartner",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Certifierad säljpartner",
-    "sellerStatusActive": "Aktiv"
+    "sellerStatusActive": "Aktiv",
+    "accountType": "Kontotyp:"
   },
   "center": {
     "title": "Förtroende- och licenscenter",
@@ -184,6 +185,9 @@
           "Förlängda anståndsperioder, anpassade underhållsfönster, dedikerade utrullningar och kundhostad intelligens finns tillgängliga."
         ]
       }
-    }
+    },
+    "permissionDenied": "Du har inte åtkomst till licensuppgifter för den här arbetsytan. Utforska produktbutiken, eller kontakta kundservice om du behöver hjälp.",
+    "loadFailed": "Licensuppgifterna kunde inte hämtas. Försök igen.",
+    "exploreStore": "Utforska produktbutiken"
   }
 }

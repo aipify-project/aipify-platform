@@ -10,7 +10,7 @@
     "companySelector": "Vælg virksomhed",
     "profileFallback": "Bruger",
     "companyFallback": "Virksomhed",
-    "contactSupport": "Kontakt support"
+    "contactSupport": "Kontakt kundeservice"
   },
   "search": "Søg moduler, indstillinger og handlinger...",
   "navSearch": {
@@ -52,7 +52,7 @@
     "licensedTo": "Licenseret til:",
     "plan": "Pakke:",
     "subscription": "Abonnement:",
-    "status": "Tilstand:",
+    "status": "Status:",
     "version": "Udgave:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktiv",
@@ -73,7 +73,9 @@
     "completeWorkspace": "Fuldfør opsætning af arbejdsområde",
     "openSellerApplication": "Åbn sælgeransøgning",
     "sellerApplicationPendingProgram": "Sælgeransøgning",
-    "sellerApplicationPendingStatus": "Under behandling"
+    "sellerApplicationPendingStatus": "Under behandling",
+    "accountType": "Kontotype:",
+    "sellerApplicantAccountType": "Sælgersøger"
   },
   "branding": {
     "pulseLabel": "Aipify-platformsymbol"
@@ -324,7 +326,7 @@
     "saveCountry": "Gem land",
     "saved": "Land gemt",
     "saveFailed": "Landet kunne ikke gemmes. Prøv igen.",
-    "legalCountryNote": "Dette landevalg gælder kun vejledning. Det ændrer ikke landet for en registreret virksomhed.",
+    "legalCountryNote": "Landvalget bruges til at give dig relevant vejledning. Aipify registrerer ikke virksomheden på dine vegne.",
     "disclaimer": "Dette er generel information. Du træffer egne valg og kan søge kvalificeret hjælp. Aipify registrerer ikke virksomheder og sender ikke ansøgninger til myndigheder.",
     "norwayHint": "I Norge kan du undersøge enkeltmandsvirksomhed og andre relevante virksomhedsformer via officielle tjenester som Altinn og Brønnøysundregistrene."
   }

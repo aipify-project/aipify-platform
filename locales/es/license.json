@@ -13,7 +13,12 @@
     "statusPaused": "En pausa",
     "statusUnknown": "Desconocido",
     "notConfigured": "No configurado",
-    "notAssigned": "No asignado"
+    "notAssigned": "No asignado",
+    "sellerProgram": "Sales Partner",
+    "sellerRoleGrowthPartner": "Growth Partner",
+    "sellerRoleCertified": "Vendedor certificado",
+    "sellerStatusActive": "Activo",
+    "accountType": "Tipo de cuenta:"
   },
   "center": {
     "title": "Centro de confianza y licencia",
@@ -180,6 +185,9 @@
           "Hay disponibles periodos de gracia ampliados, ventanas de mantenimiento personalizadas, implementaciones dedicadas e inteligencia alojada por el cliente."
         ]
       }
-    }
+    },
+    "permissionDenied": "No tienes acceso a los datos de licencia de este espacio de trabajo. Explora la tienda de productos o contacta con atención al cliente si necesitas ayuda.",
+    "loadFailed": "No se pudieron cargar los datos de licencia. Inténtalo de nuevo.",
+    "exploreStore": "Explorar la tienda de productos"
   }
 }

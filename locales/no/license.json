@@ -17,7 +17,8 @@
     "sellerProgram": "Salgspartner",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Sertifisert selger",
-    "sellerStatusActive": "Aktiv"
+    "sellerStatusActive": "Aktiv",
+    "accountType": "Kontotype:"
   },
   "center": {
     "title": "Tillits- og lisensenter",
@@ -184,6 +185,9 @@
           "Utvidede utsettelsesperioder, tilpassede vedlikeholdsvinduer, dedikerte utrullinger og kundehostet intelligens er tilgjengelig."
         ]
       }
-    }
+    },
+    "permissionDenied": "Du har ikke tilgang til lisensopplysninger for dette arbeidsområdet. Utforsk produktbutikken, eller kontakt kundeservice hvis du trenger hjelp.",
+    "loadFailed": "Lisensopplysningene kunne ikke lastes. Prøv igjen.",
+    "exploreStore": "Utforsk produktbutikken"
   }
 }

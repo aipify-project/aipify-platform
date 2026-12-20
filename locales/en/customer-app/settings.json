@@ -945,7 +945,11 @@
       "paymentAddressPartialHint": "Reported details are incomplete and are not shown as a verified legal billing profile.",
       "paymentAddressCompleteCta": "Complete invoice address",
       "overCapacityNotice": "Usage is above included capacity. Access is not locked out from this panel alone — review seats and installations with your administrator.",
-      "capacityPackageSeparateHint": "Agreement duration and product capacity are separate. Lifetime duration does not mean unlimited capacity."
+      "capacityPackageSeparateHint": "Agreement duration and product capacity are separate. Lifetime duration does not mean unlimited capacity.",
+      "renewalUnknown": "Renewal details are not available",
+      "noActiveSubscriptions": "You have no active product subscriptions with Aipify",
+      "invoicesEmpty": "No invoices",
+      "licensePermissionDenied": "You do not have access to license details for this workspace. Explore the product store, or contact customer service if you need help."
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

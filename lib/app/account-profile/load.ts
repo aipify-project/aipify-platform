@@ -3,6 +3,7 @@ import "server-only";
 import { readOfficialCustomerNumber } from "@/lib/platform-portal/official-customer-number";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
@@ -105,7 +106,10 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     sellerPayoutAvailable = sellerApplicant;
   }
 
+  const locale = await getLocale();
+
   return buildAccountProfileView({
+    locale,
     user: profile?.user ?? null,
     loginEmail: user.email ?? null,
     phone,

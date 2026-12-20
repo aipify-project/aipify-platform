@@ -22,6 +22,7 @@ export type OrganizationContextSidebarLabels = {
   sellerStatusActive: string;
   sellerApplicationPendingProgram: string;
   sellerApplicationPendingStatus: string;
+  sellerApplicantAccountType: string;
 };
 
 export type ProfileOrganizationFallback = {
@@ -315,7 +316,7 @@ export function resolveSidebarOrganizationDisplay(input: {
   const paidPlan = Boolean(context.plan_name?.trim()) && context.has_app_access === true;
   const planName =
     input.sellerApplicationPending && !paidPlan
-      ? labels.sellerApplicationPendingProgram
+      ? labels.sellerApplicantAccountType
       : resolveOrganizationPlanLabel(context, labels);
   const statusLabel =
     input.sellerApplicationPending && !paidPlan

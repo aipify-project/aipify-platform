@@ -46,7 +46,7 @@ describe("canonical nav foundation", () => {
     assert.equal(isAppRouteNavVisible("kompisWebModules"), true);
     const contract = buildCanonicalNavContracts().find((item) => item.id === "kompisWebModules");
     assert.ok(contract);
-    assert.equal(contract?.route, "/app/software");
+    assert.equal(contract?.route, "/app/explore");
     assert.equal(contract?.readiness, "operational");
   });
 

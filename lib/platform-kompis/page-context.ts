@@ -119,7 +119,9 @@ export function resolvePlatformKompisPageContext(pathname: string): PlatformKomp
     const pageId = portalNavId ?? legacyNavId ?? "app";
     const productId = path.startsWith("/app/kompis-bedrift")
       ? ("kompisBedrift" as const)
-      : path.startsWith("/app/website-kompis") || path.startsWith("/app/software")
+      : path.startsWith("/app/website-kompis") ||
+        path.startsWith("/app/software") ||
+        path.startsWith("/app/explore")
         ? ("kompisWeb" as const)
         : null;
     const titleKey = portalNavId

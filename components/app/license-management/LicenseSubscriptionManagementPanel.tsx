@@ -108,7 +108,7 @@ export function LicenseSubscriptionManagementPanel({ labels }: { labels: License
   return (
     <div className="mx-auto max-w-6xl space-y-8 p-4 sm:p-6">
       <div>
-        <Link href={routes?.store ?? "/app/store"} className="text-sm text-indigo-600 hover:underline">← {labels.back}</Link>
+        <Link href={routes?.store ?? "/app/explore"} className="text-sm text-indigo-600 hover:underline">← {labels.back}</Link>
         <h1 className="mt-2 text-2xl font-bold text-gray-900">{labels.title}</h1>
         <p className="mt-2 text-gray-600">{labels.subtitle}</p>
         {center.principle ? <p className="mt-2 text-sm font-medium text-violet-800">{center.principle}</p> : null}
@@ -197,7 +197,7 @@ export function LicenseSubscriptionManagementPanel({ labels }: { labels: License
           <Link href={upgrade?.purchase_capacity_route ?? "/app/store/capacity"} className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50">{labels.purchaseCapacity}</Link>
           <Link href={upgrade?.purchase_domain_route ?? "/app/store/additional_domain_license"} className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50">{labels.purchaseDomain}</Link>
           <Link href={upgrade?.upgrade_subscription_route ?? "/app/settings/billing"} className="rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-50">{labels.upgradeSubscription}</Link>
-          <Link href={upgrade?.install_packs_route ?? "/app/store"} className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-900 hover:bg-indigo-100">{labels.installPacks}</Link>
+          <Link href={upgrade?.install_packs_route ?? "/app/explore"} className="rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-900 hover:bg-indigo-100">{labels.installPacks}</Link>
           <Link href={upgrade?.enterprise_route ?? "/app/support"} className="rounded-lg border border-violet-200 bg-violet-50 px-4 py-2 text-sm font-medium text-violet-900 hover:bg-violet-100">{labels.enterpriseUpgrade}</Link>
         </div>
       </section>

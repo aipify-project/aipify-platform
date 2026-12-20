@@ -32,13 +32,19 @@ assert.doesNotMatch(homePage, /redirect\(["']\/app\/command-center/);
 const home = read("components/app/foundation/AppFoundationDashboard.tsx");
 assert.match(home, /quickActionsTitle/);
 assert.match(home, /welcomePersonNamed/);
-assert.match(home, /openInvoices/);
+assert.match(home, /productStore/);
+assert.match(home, /myProfile/);
+assert.match(home, /askKompis/);
+assert.match(home, /customerService/);
+assert.match(home, /CUSTOMER_CATALOG_ROUTE/);
 assert.match(home, /openHelp/);
+assert.doesNotMatch(home, /\/app\/software/);
 assert.match(home, /attentionItems/);
 assert.doesNotMatch(home, /createInvoice|opprett faktura/i);
 
 const invoices = read("app/app/account/invoices/page.tsx");
-assert.match(invoices, /EnterpriseInvoiceDetailsPanel/);
+assert.match(invoices, /subscriptionTabHref\("invoices"\)/);
+assert.match(invoices, /redirect/);
 assert.doesNotMatch(invoices, /EnterpriseUpgradeInvoiceModal|createInvoiceDraft/);
 
 // Locale keys present for core + es baseline.
@@ -53,6 +59,11 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(dict.portalStructure.foundationDashboard.welcomePersonNamed);
   assert.ok(dict.portalStructure.foundationDashboard.openInvoices);
   assert.ok(dict.portalStructure.foundationDashboard.helpTitle);
+  assert.ok(dict.portalStructure.foundationDashboard.productStore);
+  assert.ok(dict.portalStructure.foundationDashboard.myProfile);
+  assert.ok(dict.portalStructure.foundationDashboard.askKompis);
+  assert.ok(dict.portalStructure.foundationDashboard.customerService);
+  assert.ok(dict.portalStructure.foundationDashboard.pendingOrgLabel);
 }
 
 console.log("app-home-premium-v3.test.ts: all assertions passed");

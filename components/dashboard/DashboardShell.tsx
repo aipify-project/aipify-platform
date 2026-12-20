@@ -95,6 +95,7 @@ type DashboardShellProps = {
     workspace: string;
     licensedTo: string;
     plan: string;
+    accountType: string;
     status: string;
     version: string;
     poweredBy: string;
@@ -111,6 +112,7 @@ type DashboardShellProps = {
     sellerStatusActive: string;
     sellerApplicationPendingProgram: string;
     sellerApplicationPendingStatus: string;
+    sellerApplicantAccountType: string;
     organizationMissing: string;
     contextLoading: string;
     contextUnavailable: string;

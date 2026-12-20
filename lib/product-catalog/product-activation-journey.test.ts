@@ -6,14 +6,14 @@ import {
   resolvePostRegistrationActivationHref,
   resolveProductActivationNextSteps,
 } from "./product-activation-journey";
-import { APP_SOFTWARE_STORE_ROUTE } from "./app-customer-journey";
+import { APP_CANONICAL_PRODUCT_STORE_ROUTE } from "./app-customer-journey";
 
 assert.equal(PRODUCT_ACTIVATION_FREE_ACCOUNT_RULES.catalogBrowseRequiresLicense, false);
 assert.equal(PRODUCT_ACTIVATION_FREE_ACCOUNT_RULES.checkoutLive, false);
 assert.equal(parseSoftwareCatalogScope("licensed"), "licensed");
 assert.equal(parseSoftwareCatalogScope("all"), "all");
 assert.equal(parseSoftwareCatalogScope(undefined), "all");
-assert.equal(appSoftwareLicensedScopeHref(), `${APP_SOFTWARE_STORE_ROUTE}?scope=licensed`);
+assert.equal(appSoftwareLicensedScopeHref(), "/app/account/subscription?tab=products");
 
 const activeWeb = resolveProductActivationNextSteps({
   productKey: "kompis_web",
@@ -36,7 +36,7 @@ assert.ok(!inactive.some((s) => s.id === "open_product"));
 
 assert.equal(
   resolvePostRegistrationActivationHref({ hasAnyEntitlement: false }),
-  APP_SOFTWARE_STORE_ROUTE,
+  APP_CANONICAL_PRODUCT_STORE_ROUTE,
 );
 assert.equal(
   resolvePostRegistrationActivationHref({

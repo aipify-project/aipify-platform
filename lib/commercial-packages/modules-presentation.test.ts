@@ -17,16 +17,15 @@ assert.doesNotMatch(panel, /update_tenant_module/);
 assert.match(page, /redirect/);
 assert.match(page, /store/);
 assert.doesNotMatch(workspace, /ModulesAdminPanel/);
-assert.match(workspace, /showCatalog=\{false\}/);
 assert.match(
   read("components/app/settings/billing/KompisProductPortfolio.tsx"),
   /showCatalog = false/,
 );
 assert.doesNotMatch(panel, /unnamedCount/);
 const software = read("app/app/software/page.tsx");
-assert.match(software, /SoftwareProductShowcase/);
-assert.match(software, /embedded/);
-assert.doesNotMatch(software, /SoftwareCatalogPanel|WebsiteKompisPlansPanel/);
+assert.match(software, /canonicalCustomerStoreHref/);
+assert.match(software, /redirect/);
+assert.doesNotMatch(software, /SoftwareProductShowcase|SoftwareCatalogPanel|WebsiteKompisPlansPanel/);
 assert.match(rpc, /from public\.subscription_packages sp where sp\.active/);
 assert.match(registry, /get_super_admin_module_registry_center/);
 assert.doesNotMatch(page, /unonight/i);

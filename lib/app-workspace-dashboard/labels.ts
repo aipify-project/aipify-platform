@@ -58,6 +58,7 @@ export function buildWorkspaceDashboardLabels(t: Translator) {
     attentionModuleSetup: t(`${ROOT}.attentionModuleSetup`),
     attentionTicketsWaitingCustomer: t(`${ROOT}.attentionTicketsWaitingCustomer`),
     pendingSellerTitle: t("customerApp.portalStructure.sellerApplication.homeAttentionTitle"),
+    pendingOrgLabel: t("customerApp.portalStructure.foundationDashboard.pendingOrgLabel"),
     pendingSellerBody: t("customerApp.portalStructure.sellerApplication.nextPending"),
     pendingSellerCta: t("customerApp.portalStructure.sellerApplication.homeAttentionCta"),
     loadErrorTitle: t(`${ROOT}.loadErrorTitle`),

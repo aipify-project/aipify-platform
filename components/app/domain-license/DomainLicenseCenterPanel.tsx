@@ -129,7 +129,7 @@ export function DomainLicenseCenterPanel({
         <div>
           <h1 className="text-2xl font-bold text-gray-900">{labels.title}</h1>
           <p className="mt-2 text-gray-600">{labels.subtitle}</p>
-          <Link href={center.store_route ?? "/app/store"} className="mt-3 inline-block text-sm text-indigo-700 hover:underline">
+          <Link href={center.store_route ?? "/app/explore"} className="mt-3 inline-block text-sm text-indigo-700 hover:underline">
             {labels.storeLink}
           </Link>
         </div>

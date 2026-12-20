@@ -106,7 +106,7 @@ export function AppCountryStartGuidance({
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="text-base font-semibold text-[var(--aipify-text-primary)]">{labels.title}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--aipify-text-secondary)]">
+          <p className="mt-2 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-[var(--aipify-text-secondary)]">
             {labels.body}
           </p>
           <p className="mt-2 text-sm text-[var(--aipify-text-muted)]">{labels.legalCountryNote}</p>

@@ -2,6 +2,7 @@
 Date: 2026-12-20
 Owner: Agent 2
 Assignment: AIPIFY_AGENT_2_PLATFORM_APP_CORE_VALUE_SCOPE_MAPPING_AND_RECONCILIATION_V1
+Owner QA addendum: AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
 Addendum to: AIPIFY_AGENT_1_2_3_7_SHARED_SELLER_LIFECYCLE_CORE_FUNCTIONAL_CLOSURE_V6
 Agent 1 remains V6 integration owner. This file is the shared value/scope contract.
 No PII, bank details, or secrets.
@@ -9,15 +10,14 @@ No PII, bank details, or secrets.
 ================================================================================
 PINNED EVIDENCE
 ================================================================================
-origin/main at latest pin: 510ae3159d4f81a4bb560f43cbf3962695834dae
-  Merge PR 1289 Agent 2 mapping/seller entitlement. Prior: 2cb681c9 PR 1288.
-Production APP alias app.aipify.ai at pin:
-  dpl_33eum6wziYVucLRNKgm6fZUWZGZV Ready
-  GitHub Production SHA 2cb681c9de3ed0341e03177f4e6f0a8ac97d535e
-  510ae3159 Production deploy pending at pin time.
-Production Marketing alias aipify.ai at pin:
-  dpl_AGt1tSMKokQuRvqXnF2ExSN4jdfB Ready
-  Created with the same 2cb681c9 Production pair.
+origin/main at latest pin: 4447a9131328c944da1d32f37ed76caac2e19f50
+  Merge PR 1294 Agent 3 seller/KC closure continue. Prior owner-QA base: 120ee972a PR 1293.
+  Agent 2 owner-QA candidate is local until ordinary merge. Production aliases not yet this candidate.
+Prior mapping pin 510ae3159 remains historical.
+Historical mapping Production aliases, not rechecked in this owner-QA pin:
+  APP dpl_33eum6wziYVucLRNKgm6fZUWZGZV / SHA 2cb681c9
+  Marketing dpl_AGt1tSMKokQuRvqXnF2ExSN4jdfB / same pair.
+Current Production alias SHAs are recorded after this candidate is LIVE.
 Core project: qbcqoixhrvhnuwphefvw read-only.
 Latest 2026 schema_migrations:
   20261942100000 20261942000000 20261941100000 20261941000000
@@ -37,25 +37,26 @@ Live RPC md5:
 tenant_modules inventory includes website_kompis 2, kompis_bedrift 1,
   sales_partner_commercial 1. No sales_partner or certified_sales_partner module rows.
 Public applications certification_required: 1
-CSP pending/under_review: 0 / 0
-CSP suspended: 3
-Mirrored pending public+CSP by auth: 0
+CSP pending/under_review: 1
+CSP suspended: 3 historical mapping count; current owner-QA pin did not rewrite CSP inventory.
 Applicant pin (read-only, owner journey SEL-056ABB6D / AIP-000167):
   partner_status=certification_required
   certification_status=pending
-  signup_source=public_growth_partners
-  created_at=2026-12-20 11:50:31.778338+00
   registry status=active
-  CSP rows for this auth=0
-  tenant_modules for org=0
-  subscriptions not used as seller entitlement
+  CSP status for this auth=under_review
+  tenant_modules=0
+  subscriptions=0
+  registration postal/city remain stored placeholders; street is not the combined placeholder
+  country remains ISO NO; display localizes
+  Agent did not approve, reject, or rewrite this Production application.
 Comparison customer AIP-000001 remains read-only. Not used as a write fixture.
 
 Legitimate measurement differences:
 - Registry Active is customer lifecycle, not seller approval and not paid SaaS.
 - Platform Partners by status is the CSP relationship cohort.
 - Public applications under review are a separate queue.
-- Application count 1 vs CSP In review 0 is scope, not a double-count.
+- Public certification_required 1 and CSP under_review 1 are the same applicant after owner visit.
+  Mirrored pending public+CSP by auth = 1. Dedup must keep applications-to-review at 1.
 - Mine produkter / Aktive moduler count owned entitlements, not panel access.
 - Product store catalog count is purchasable catalog, not owned products.
 - APP and Platform timestamps must be shown in the viewer timezone.
@@ -339,6 +340,48 @@ Strict validate:app-i18n FAIL existing es/pl/uk debt
 New APP keys present in no/sv/da/pl/uk/es
 
 ================================================================================
+OWNER QA P0 — AGENT 2 HOME / STORE / PROFILE / BILLING
+================================================================================
+E02/Q02 product store
+  BEFORE FAIL: Home "Utforsk produkter" opened /app/software competing catalog.
+  AFTER local: /app/software and /app/software/[productKey] redirect to /app/explore
+    with allowlisted product/category/interval/view/tab/variant/returnTo/lang.
+    /app/store listing redirects to /app/explore. Pack routes stay.
+  Canonical store remains /app/explore. No price/Stripe/product config change.
+
+E09/Q03 Home and Dashboard
+  BEFORE FAIL: "Din organisasjon", duplicate seller card, Academy CTA, two product CTAs,
+    unknown product/setup shown as data unavailable or false ready.
+  AFTER local: pending context Selgersøknad; one pending card; Academy hidden while pending;
+    quick actions Produktbutikk | Min profil | Få hjelp av Kompis | Kundeservice.
+    Unowned Web/Bedrift offer canonical product pages. Unknown stays unavailable.
+    Missing license status no longer falls back to Klar.
+
+E05/E06/E11/Q04 profile
+  BEFORE FAIL: Selger / Ikke aktuelt, Core in company copy, ISO country, 0000 Pending shown.
+  AFTER local: pending Selgersøker / Under behandling; Firmaopplysninger copy without Core;
+    placeholder postal/city/street hidden, not rewritten; country localized; ISO stored.
+
+E08/Q07 lifetime and subscription truth
+  BEFORE FAIL: CommerceInvoicesPanel used nextBilling ?? noRenewal, and noRenewal is Lifetime.
+    Missing renewal is not a Lifetime agreement. Applicant has 0 subscriptions and 0 tenant modules.
+  AFTER local: renewalPresentation shows Lifetime only for explicit lifetime status/plan.
+    Missing renewal is renewalUnknown. Successful empty read shows no active subscriptions
+    and Ingen fakturaer. tenant_unresolved / stripe_read_failed stay retry, not fake zero.
+    Invoice API no longer swallows Stripe read failures as empty invoices.
+
+E07/Q08 license permission
+  BEFORE FAIL: license tab visible and raw "Permission denied: license_center.view".
+  AFTER local: server has_organization_permission(license_center.view). Denied hides tab.
+    Direct tab shows localized denial and product-store path. Genuine entitled roles keep access.
+    Rights were not widened.
+
+Sidebar pending seller-only: KONTOTYPE Selgersøker, STATUS Under behandling.
+Dual-role with paid plan still shows the real package.
+
+Authenticated Production/Staging E2E: NOT_RUN in this candidate. No Production writes.
+
+================================================================================
 FLAGS
 ================================================================================
 CORE_VALUE_INVENTORY_COMPLETE=PARTIAL
@@ -356,7 +399,8 @@ OWNED_PRODUCT_VS_PANEL_ACCESS_PASS=PARTIAL
 OTHER_MODULE_ENTITLEMENT_PARITY_PASS=PASS
   website_kompis / kompis_bedrift remain independent tenant entitlements.
 APPLICATION_STATUS_AND_DEDUP_PASS=PASS
-  Production public 1 / CSP pending 0 / mirrored 0. Dedup LIVE on 13653ba0a.
+  Production public certification_required 1 / applicant CSP under_review 1. Same pending applicant.
+  Dedup LIVE on 13653ba0a. Agent did not change application status.
 APP_PLATFORM_MERCHANT_KPI_RECONCILIATION_PASS=PARTIAL
   Personal KPI aliases removed locally. Merchant/Platform commercial KPIs Agent 1.
 ACADEMY_ISSUER_PRODUCT_SELL_GATE_PASS=PARTIAL
@@ -375,8 +419,11 @@ CROSS_TENANT_NEGATIVE_TESTS_PASS=PARTIAL
 HISTORICAL_DATA_AND_ENTITLEMENTS_PRESERVED=PASS
   No cleanup, no deletes, applicant and comparison customer untouched.
 CODE_LIVE_APP_AND_MARKETING=NO
-  Mapping ordinary code merged as 510ae3159. Production aliases still 2cb681c9 at pin.
+  Owner-QA candidate not merged. Current origin/main 4447a9131. Production LIVE of this candidate pending CI/merge.
 PRODUCTION_READONLY_VERIFIED=PASS
-AUTHENTICATED_E2E_PASS=BLOCKED
-  No Platform Admin session in this run. Owner APP journey pending LIVE candidate.
+  Applicant remains certification_required / CSP under_review. No approval performed.
+AUTHENTICATED_E2E_PASS=NOT_RUN
+  No authorized signed-in APP session in this run. Anonymous 200/307 is not E2E.
+OWNER_PRE_APPROVAL_READY=false
+  Agent 3 support/KC and Agent 7 Academy gates remain outside this Agent 2 candidate.
 OVERALL_COMPLETE=NO

@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isKompisWebOperationalPath } from "@/lib/core/access-control-plane/tenant-module-lookup";
 import {
+  APP_CANONICAL_PRODUCT_STORE_ROUTE,
   APP_CUSTOMER_JOURNEY_OWNERS,
   APP_SOFTWARE_STORE_ROUTE,
   APP_SUBSCRIPTION_ROUTE,
@@ -28,7 +29,8 @@ assert.equal(isKompisWebOperationalPath("/app/software/kompis_web"), false);
 assert.equal(isKompisWebOperationalPath("/app/website-kompis/faq"), true);
 
 assert.equal(exploreProductIdToSoftwareKey("website_kompis"), "kompis_web");
-assert.equal(appSoftwareDetailHref("kompis_web"), `${APP_SOFTWARE_STORE_ROUTE}/kompis_web`);
+assert.equal(APP_SOFTWARE_STORE_ROUTE, "/app/software");
+assert.equal(appSoftwareDetailHref("kompis_web"), `${APP_CANONICAL_PRODUCT_STORE_ROUTE}?product=kompis_web`);
 
 const showcase = read("components/app/software/SoftwareProductShowcase.tsx");
 assert.match(showcase, /detailsHref=\{appSoftwareDetailHref/);
@@ -55,10 +57,9 @@ assert.match(bedriftConn, /accountSubscription/);
 assert.match(bedriftConn, /AppLayoutClasses\.pageWidth/);
 
 const softwarePage = read("app/app/software/page.tsx");
-assert.match(softwarePage, /account\/subscription/);
-assert.match(softwarePage, /parseSoftwareCatalogScope/);
-assert.match(softwarePage, /params\.set\("scope", "licensed"\)/);
-assert.doesNotMatch(softwarePage, /settings\/billing\/packages/);
+assert.match(softwarePage, /canonicalCustomerStoreHref/);
+assert.match(softwarePage, /redirect/);
+assert.doesNotMatch(softwarePage, /SoftwareProductShowcase/);
 
 const activation = read("lib/product-catalog/product-activation-journey.ts");
 assert.match(activation, /PRODUCT_ACTIVATION_FREE_ACCOUNT_RULES/);

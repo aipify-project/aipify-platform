@@ -85,7 +85,18 @@ export async function GET() {
       cancelAtPeriodEnd = active?.cancelAtPeriodEnd === true;
     }
   } catch {
-    stripeHostedInvoices = [];
+    return NextResponse.json(
+      {
+        available: false,
+        source: "none",
+        invoices: [],
+        blocker: "stripe_read_failed",
+        nextBillingDate: null,
+        subscriptionStatus: null,
+        tenantResolved: true,
+      },
+      { status: 503 },
+    );
   }
 
   const model = buildCommerceInvoiceReadModel({
