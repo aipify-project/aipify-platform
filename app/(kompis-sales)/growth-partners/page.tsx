@@ -8,6 +8,13 @@ import { getKompisWebSalesPlanTruth } from "@/lib/marketing/kompis-web-sales/pla
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { getSection } from "@/lib/marketing/parse-marketing";
 import { buildHumanVerificationLabels } from "@/lib/system-notice/labels";
+import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { createClient } from "@/lib/supabase/server";
+import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
+import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
+import { resolveSellerOnboardingContinueHref } from "@/lib/growth-partner-signup/submit-auth";
 
 const GROWTH_PARTNERS_CANONICAL = "https://aipify.ai/growth-partners";
 
@@ -38,6 +45,15 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default async function GrowthPartnersPage() {
   const { labels: salesLabels, appName, locale } = await loadKompisWebSalesRouteContext();
+  const supabase = await createClient();
+  const sellerUser = await resolveGrowthPartnerSignupUser(supabase);
+  if (sellerUser) {
+    const existingSeller = await loadPublicSellerCanonicalProfile(sellerUser.id);
+    if (existingSeller) {
+      const host = (await headers()).get("host");
+      redirect(resolveSellerOnboardingContinueHref(SELLER_PANEL_ROUTE, host, locale));
+    }
+  }
   const dict = await getDictionary(locale, ["marketing", "common"]);
   const t = createTranslator(dict);
   const marketing = (dict.marketing ?? {}) as Record<string, unknown>;

@@ -4,6 +4,7 @@ import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { publicSellerApplicationNeedsReview } from "@/lib/platform/public-seller-application-review";
 import { SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
+import { resolvePublicSellerApplicationReference } from "@/lib/growth-partner-signup/application-reference";
 
 export const dynamic = "force-dynamic";
 
@@ -33,5 +34,8 @@ export async function GET() {
     certificationStatus: profile.certificationStatus,
     needsReview: publicSellerApplicationNeedsReview(profile.partnerStatus),
     continuePath: SELLER_PANEL_ROUTE,
+    applicationReference: resolvePublicSellerApplicationReference({
+      profileId: profile.profileId,
+    }),
   });
 }

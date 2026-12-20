@@ -8,10 +8,12 @@ assert.doesNotMatch(registerPage, /RegistrationWizard/);
 
 const workspacePage = readFileSync("app/register/workspace/page.tsx", "utf8");
 assert.match(workspacePage, /RegistrationWizard/);
+assert.match(workspacePage, /getCustomerAppPageDictionary/);
+assert.match(workspacePage, /splits: \["settings"\]/);
 
 const form = readFileSync("components/auth/FreeAccountRegisterForm.tsx", "utf8");
 assert.match(form, /buildClientAuthCallbackRedirectUrl\("\/app"\)/);
-assert.match(form, /window\.location\.href = "\/app"/);
+assert.match(form, /resolvePostRegistrationContinueHref\("\/app"/);
 assert.doesNotMatch(form, /companyName/);
 assert.doesNotMatch(form, /isBusinessEmail/);
 assert.doesNotMatch(form, /register-workspace/);

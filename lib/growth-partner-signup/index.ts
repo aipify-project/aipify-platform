@@ -4,6 +4,8 @@ export {
   buildSellerApplyReturnPath,
   buildSellerApplicationLoginUrl,
   buildSellerApplicationLoginAbsoluteUrl,
+  buildSellerApplicationContinuePath,
+  isSellerApplicationResumePath,
   GP_SELLER_APPLY_DRAFT_FIELDS,
   GP_SELLER_APPLY_DRAFT_SESSION_KEY,
   GP_SELLER_APPLICATION_CONTINUE_ROUTE,

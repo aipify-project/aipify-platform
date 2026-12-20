@@ -10,13 +10,32 @@ import {
   type PackagePlan,
   type WorkspaceLanguage,
 } from "@/lib/auth/registration";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { getCustomerAppPageDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
+import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
+import { resolveSellerOnboardingContinueHref } from "@/lib/growth-partner-signup/submit-auth";
+import { headers } from "next/headers";
 
 export default async function RegisterWorkspacePage() {
   const locale = await getLocale();
-  const dict = await getDictionary(locale, ["common", "auth"]);
+  const supabase = await createClient();
+  const sellerUser = await resolveGrowthPartnerSignupUser(supabase);
+  if (sellerUser) {
+    const existingSeller = await loadPublicSellerCanonicalProfile(sellerUser.id);
+    if (existingSeller) {
+      const host = (await headers()).get("host");
+      redirect(resolveSellerOnboardingContinueHref(SELLER_PANEL_ROUTE, host, locale));
+    }
+  }
+  const dict = await getCustomerAppPageDictionary(locale, {
+    splits: ["settings"],
+    namespaces: ["common", "auth"],
+  });
   const t = createTranslator(dict);
 
   const industries = Object.fromEntries(

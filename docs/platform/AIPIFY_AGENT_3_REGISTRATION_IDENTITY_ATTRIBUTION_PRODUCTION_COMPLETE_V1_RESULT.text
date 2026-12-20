@@ -26,6 +26,17 @@ SELLER_INVITE_V2_PRODUCTION_VERIFY=true
 EMPLOYEE_V3_PRODUCTION_VERIFY=true
 GROWTH_V3_PRODUCTION_VERIFY=true
 FREE_V4_1_PRODUCTION_VERIFY=true
+SELLER_CANONICAL_APP_SHELL_PASS=false
+SELLER_WELCOME_RESUME_PASS=false
+SELLER_PROFILE_PAYOUT_PASS=false
+SELLER_NO_PAID_WORKSPACE_REQUIRED_PASS=false
+SELLER_LEGACY_ROUTE_CONSOLIDATED_PASS=false
+SELLER_LOCALE_AND_DESIGN_PASS=false
+SELLER_ACADEMY_ENTRY_PASS=false
+SELLER_APPROVAL_AND_PRODUCT_RIGHTS_PASS=false
+PLATFORM_NOTIFICATION_SYNC_PASS=false
+AUTHENTICATED_STAGING_E2E=PENDING
+CODE_LIVE=false
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 CI success, HTTP 200, and deployment Ready are not functional completion.
@@ -132,3 +143,18 @@ No Production SQL was reapplied. No Production test account, email, or payment w
 OVERALL_COMPLETE remains false.
 OWNER_E2E remains PENDING.
 Authenticated Staging and Production seller journeys are not declared complete from typecheck, CI, or deployment Ready.
+
+V5 SELLER APP ONBOARDING REPAIR
+Owner LIVE findings at 02:53–02:57 were recorded before PR #1240 was live. V5 still requires current-main inspection and independent Agent 3 corrections. Agent 1 PR #1242 remains the owner of APP shell, welcome, payout, and legacy APP redirects. Agent 7 PR #1243 is merged.
+Ordinary Agent 3 corrections on this branch:
+- Seller login and post-auth resume go through /seller-application/continue, then the canonical APP seller panel when an application already exists.
+- Signed-in visits to /growth-partners and /register/workspace resume an existing seller application instead of restarting the form or opening the paid workspace wizard.
+- Existing applications do not replay the setup dialog. Confirmed submit closes the dialog immediately. The artificial 15-second wait is removed.
+- The application status API returns the same application reference used by APP, Platform, and mail.
+- /register/workspace now loads the customerApp billing labels, so ordinary customers no longer see Title, Label, Description, Message, or Footer placeholders. Nordic, Polish, Ukrainian, and Spanish billing labels are translated.
+- Seller continuation does not provision a new Free license. Cancelled registry remains cancelled and is not restored, approved, or rebound.
+Staging still has 0 public seller applications. Authenticated Staging and Production seller journeys remain unverified. No Production SQL, test account, email, or payment was created.
+OVERALL_COMPLETE remains false.
+OWNER_E2E remains PENDING.
+SELLER_CANONICAL_APP_SHELL_PASS and the other V5 flags remain false until real authenticated journeys PASS.
+Handoff: Agent 1 collects the integrated RESULT after APP shell, payout, and Academy parts are LIVE. Agent 2 identity cleanup is not waited on for these ordinary routing and label corrections.

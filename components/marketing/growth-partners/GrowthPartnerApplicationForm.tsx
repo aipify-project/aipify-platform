@@ -26,7 +26,6 @@ import {
   GP_SELLER_ONBOARDING_REDIRECT_WATCHDOG_MS,
   GP_SELLER_SIGNUP_FETCH_TIMEOUT_MS,
   isSellerSignupAuthError,
-  remainingSellerOnboardingWaitMs,
   resolveSellerOnboardingContinueHref,
   sellerApplicantFirstName,
   withTimeout,
@@ -221,6 +220,7 @@ export default function GrowthPartnerApplicationForm({
         if (!res.ok || cancelled) return;
         const json = (await res.json()) as { exists?: boolean; continuePath?: string };
         if (json.exists) {
+          setOnboardingOpen(false);
           window.location.assign(
             resolveSellerOnboardingContinueHref(
               json.continuePath ?? "/app/sales-partner",
@@ -438,6 +438,29 @@ export default function GrowthPartnerApplicationForm({
     setStatus("loading");
     setError(null);
     setShowSignInToContinue(false);
+    if (signedInEmail) {
+      try {
+        const existing = await fetch("/api/marketing/growth-partner-application-status", {
+          credentials: "same-origin",
+        });
+        if (existing.ok) {
+          const json = (await existing.json()) as { exists?: boolean; continuePath?: string };
+          if (json.exists) {
+            setOnboardingOpen(false);
+            window.location.assign(
+              resolveSellerOnboardingContinueHref(
+                json.continuePath ?? "/app/sales-partner",
+                window.location.hostname,
+                locale,
+              ),
+            );
+            return;
+          }
+        }
+      } catch {
+        /* continue to submit only when status cannot be read */
+      }
+    }
     const firstName = sellerApplicantFirstName(String(new FormData(form).get("full_name") ?? ""));
     setOnboardingHeading(
       formatOnboardingThanks(labels.onboardingThanks, labels.onboardingThanksFallback, firstName),
@@ -559,7 +582,6 @@ export default function GrowthPartnerApplicationForm({
         preferred_locale: locale,
         _honeypot: data.get("_honeypot"),
       });
-      const onboardingStartedAt = Date.now();
       setOnboardingOpen(true);
       let res = await postSellerSignup(signupBody);
       if (res.status === 401) {
@@ -600,10 +622,6 @@ export default function GrowthPartnerApplicationForm({
       if (!alreadySubmitted) {
         setOnboardingPhase("received");
         trackEvent("growth_partner_signup", { country });
-        const remaining = remainingSellerOnboardingWaitMs(onboardingStartedAt);
-        if (remaining > 0) {
-          await new Promise((resolve) => setTimeout(resolve, remaining));
-        }
       } else {
         setOnboardingOpen(false);
       }

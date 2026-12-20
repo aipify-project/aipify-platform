@@ -31,7 +31,7 @@ assert.equal(
   isSellerSignupAuthError("An account with this email already exists. Sign in with your password to continue this application."),
   false,
 );
-assert.equal(remainingSellerOnboardingWaitMs(1_000, 1_000), 15_000);
+assert.equal(remainingSellerOnboardingWaitMs(1_000, 1_000), 0);
 assert.equal(remainingSellerOnboardingWaitMs(1_000, 20_000), 0);
 assert.equal(resolvePostRegistrationContinueHref("/app", "aipify.ai"), "https://app.aipify.ai/app");
 assert.equal(resolvePostRegistrationContinueHref("/app", "app.aipify.ai"), "/app");

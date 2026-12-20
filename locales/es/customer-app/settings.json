@@ -677,5 +677,54 @@
     "capacityUnknown": "No se pudo leer la capacidad de licencias de dominio. Esto no es lo mismo que cero plazas libres.",
     "capacityOver": "Hay más dominios registrados que plazas con licencia. Los sitios existentes siguen disponibles: compre o libere una plaza antes de añadir otro.",
     "capacityAtLimit": "Todas las plazas de dominio con licencia están en uso. Los sitios adicionales requieren una compra confirmada de sitio extra."
+  },
+  "billingExperience": {
+    "principle": "Aipify admite ambas formas de compra: pagar ahora para avanzar con rapidez, o aprobar y tramitar la compra en organizaciones más grandes.",
+    "commercialPrinciple": {
+      "instant": "Activación inmediata: puesta en marcha rápida para clientes que pueden decidir la compra al momento.",
+      "enterprise": "Compra empresarial: flujos de compra estructurados para organizaciones con requisitos de aprobación.",
+      "footer": "Aipify Group AS atiende por igual a ambos tipos de cliente. Desde Noruega. Para el mundo."
+    },
+    "instantActivation": {
+      "title": "Activación inmediata",
+      "description": "Pensado para startups, profesionales independientes, pymes y equipos que quieren empezar a usar Aipify de inmediato.",
+      "message": "Active su suscripción al momento y empiece a usar Aipify en pocos minutos.",
+      "activateWith": "Proveedores de pago disponibles",
+      "checkout": "Activar ahora",
+      "checkingOut": "Iniciando el pago…"
+    },
+    "enterpriseProcurement": {
+      "title": "Compra empresarial",
+      "description": "Pensado para organizaciones que necesitan órdenes de compra, facturación, aprobaciones de compra y condiciones de pago personalizadas.",
+      "message": "Aipify admite prácticas de compra establecidas: órdenes de compra, DNB Invoice, transferencia bancaria, plazos de pago flexibles y acuerdos marco para organizaciones más grandes.",
+      "manageLink": "Datos de factura y compra empresarial",
+      "supportedMethodsLabel": "Métodos de compra admitidos",
+      "methods": {
+        "dnb_invoice": "DNB Invoice",
+        "purchase_orders": "Órdenes de compra (PO)",
+        "bank_transfer": "Transferencia bancaria",
+        "terms_30": "Plazo de 30 días",
+        "terms_60": "Plazo de 60 días",
+        "terms_90": "Plazo de 90 días",
+        "framework_agreements": "Acuerdos marco"
+      },
+      "actions": {
+        "contact_enterprise_team": "Contactar con el equipo empresarial",
+        "request_invoice_account": "Solicitar cuenta de facturación",
+        "purchase_order_support": "Soporte de órdenes de compra",
+        "dnb_invoice_setup": "Configuración de DNB Invoice"
+      }
+    },
+    "smartRouting": {
+      "title": "¿Cómo desea comprar Aipify?",
+      "instant": {
+        "label": "Activación inmediata",
+        "description": "Ideal para equipos y empresas más pequeñas."
+      },
+      "enterprise": {
+        "label": "Compra empresarial",
+        "description": "Ideal para organizaciones que necesitan facturación o aprobaciones internas."
+      }
+    }
   }
 }
