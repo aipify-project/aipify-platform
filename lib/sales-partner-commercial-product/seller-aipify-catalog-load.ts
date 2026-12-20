@@ -37,7 +37,6 @@ import { SELLER_COMPANY_NAV_AIPIFY_ID } from "./seller-company-nav";
 import {
   resolveSellerAipifyLifecycle,
   sellerAipifyCanShowCommission,
-  type SellerAipifyLifecycleState,
 } from "./seller-aipify-lifecycle";
 import type {
   SellerProductAvailabilityStatus,
@@ -46,43 +45,15 @@ import type {
 import { overlayPublicSellerCatalog } from "./public-seller-catalog-overlay";
 import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
+import type {
+  SellerAipifyCatalogLoadResult,
+  SellerCatalogProjectionNotice,
+} from "./seller-aipify-catalog-load-result";
+
+export type { SellerAipifyCatalogLoadResult, SellerCatalogProjectionNotice };
 
 /** Bound Core variant RPCs — serial N+1 was a seller products critical-path cost. */
 const SELLER_VARIANT_BUNDLE_CONCURRENCY = 4;
-
-export type SellerCatalogProjectionNotice = {
-  productKey: string;
-  reason:
-    | "variants_read_failed"
-    | "no_active_variants"
-    | "not_sale_published"
-    | "seller_not_eligible";
-};
-
-export type SellerAipifyCatalogLoadResult = {
-  coreReady: boolean;
-  /** Partner status allows sales-link issuance (approved / active / certified). */
-  sellerActive: boolean;
-  partnerStatus: string | null;
-  aipifyLifecycle: SellerAipifyLifecycleState;
-  /**
-   * Core-issued attribution code from `csp_get_partner_overview.links`
-   * (`csp-` + 12 hex). Never invented. Null when Core has no active code.
-   */
-  generalReferralToken: string | null;
-  /** Channel origin for the selected Core link — used when building public paths. */
-  referralChannel: string | null;
-  /** Growth public sellers copy `/p/{slug}/{product}`; CSP sellers keep `csp-` codes. */
-  referralPathStyle?: "csp" | "growth" | "merchant";
-  cspStatus?: string | null;
-  /** productKey → certification + publication + public destination gates. */
-  promoteAllowedByProductKey: Record<string, boolean>;
-  /** productKey → raw Core certification status for family-level course CTA. */
-  certificationStatusByProductKey: Record<string, string | null>;
-  products: SellerSalesProductInput[];
-  notices: SellerCatalogProjectionNotice[];
-  notice: string | null;
-};
 
 function earningTriggerFromSlotNotes(
   slot: PartnerVariantCommissionSlot,

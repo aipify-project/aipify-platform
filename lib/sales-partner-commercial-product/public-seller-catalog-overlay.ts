@@ -18,7 +18,7 @@ import {
 } from "@/lib/platform/public-seller-canonical-csp";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveSellerAipifyLifecycle } from "./seller-aipify-lifecycle";
-import type { SellerAipifyCatalogLoadResult } from "./seller-aipify-catalog-load";
+import type { SellerAipifyCatalogLoadResult } from "./seller-aipify-catalog-load-result";
 
 export async function overlayPublicSellerCatalog(input: {
   supabase: SupabaseClient;
