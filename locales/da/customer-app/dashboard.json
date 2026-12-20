@@ -1666,7 +1666,7 @@
     "title": "Aipify Academy",
     "subtitle": "Struktureret læring for adoption, kompetenceudvikling og langsigtet succes — kurser, certificeringer og rollebaserede forløb.",
     "loading": "Indlæser academy dashboard…",
-    "learningReadiness": "Læring Readiness",
+    "learningReadiness": "Læringsberedskab",
     "generateBriefing": "Generer learning briefing",
     "completionRate": "fuldførelsesrate",
     "participation": "deltagelse",
@@ -1836,7 +1836,7 @@
     "governanceCompatible": "Governance-kompatibel",
     "advanceInitiative": "Fremryk initiativ",
     "pilotOpportunitiesSection": "Pilot-muligheder",
-    "readinessAssessments": "Readiness-vurderinger",
+    "readinessAssessments": "Beredskabsvurderinger",
     "scenarioPlanning": "Scenarieplanlægning",
     "recommendations": "Anbefalinger",
     "dismiss": "Afvis",
@@ -1860,7 +1860,7 @@
       "dogfooding": "Dogfooding",
       "successCriteria": "Blueprint succeskriterier",
       "engagementSummary": "Engagementsoversigt",
-      "readinessAssessmentsCount": "Readiness-vurderinger",
+      "readinessAssessmentsCount": "Beredskabsvurderinger",
       "scenarioPlansCount": "Scenarieplaner",
       "activeScenarioPlans": "Aktive scenarier",
       "criterionMet": "Opfyldt",
@@ -7354,7 +7354,7 @@
     "workflowsTitle": "Workflows kortlagt",
     "actionsTitle": "Aktioner",
     "peopleTitle": "Antal identificerede hold",
-    "readinessTitle": "Readiness @-@ vurdering",
+    "readinessTitle": "Beredskabsvurdering",
     "recommendationsTitle": "Installér anbefalinger",
     "auditTitle": "Opdagelsesrevisionsspor",
     "noAudit": "Ingen opdagelsesbegivenheder er registreret.",
@@ -7371,7 +7371,7 @@
       "workflowDiscovery": "Workflow Discovery",
       "actionDiscovery": "Opdagelse af handling",
       "peopleDiscovery": "Opdagelse af mennesker",
-      "readinessAssessment": "Readiness Assessment"
+      "readinessAssessment": "Beredskabsvurdering"
     },
     "readinessStates": {
       "notReady": "Ikke klar",
@@ -7397,7 +7397,7 @@
     "permissionTitle": "Revision af tilladelser",
     "personalizationTitle": "Personalization",
     "firstSuccessTitle": "Første succes",
-    "readinessTitle": "Betænkning af Readiness",
+    "readinessTitle": "Beredskabsrapport",
     "recommendationsTitle": "Anbefalinger for første dag",
     "confidenceTitle": "Konfidensmeddelelser",
     "auditTitle": "Første dag revisionsspor",
@@ -7417,7 +7417,7 @@
       "permissionReview": "Anmeldelse af tilladelser",
       "personalization": "Personalization",
       "firstSuccess": "Første succes",
-      "readinessReport": "Readiness Report"
+      "readinessReport": "Beredskabsrapport"
     },
     "adoptionStages": {
       "observer": "Observer",
@@ -7799,7 +7799,7 @@
     "domain": "Domain",
     "severity": "Severity",
     "reviewState": "Revisionstilstand",
-    "readiness": "Readiness",
+    "readiness": "Beredskab",
     "dismiss": "Dismiss",
     "accept": "Accept",
     "acknowledge": "Acknowledge",
@@ -10026,7 +10026,7 @@
     "dashboardTitle": "Futures dashboard",
     "scenariosTitle": "Scenarieudforskning",
     "signalsTitle": "Signaldetektion",
-    "readinessTitle": "Readiness @-@ motor",
+    "readinessTitle": "Beredskabsmotor",
     "reviewsTitle": "Futures anmeldelser",
     "timelineTitle": "Futures tidslinje",
     "archivesTitle": "Arkiverede scenarier",
@@ -16158,7 +16158,7 @@
       "pendingSubmissions": "Afsluttede bemærkninger",
       "consentsRequired": "Bestandige",
       "deliveryTasksOpen": "Levering er åben",
-      "readinessBlocked": "Readiness blokeret"
+      "readinessBlocked": "Beredskab blokeret"
     },
     "detail": {
       "back": "Tilbage til listen",

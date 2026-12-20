@@ -2664,7 +2664,7 @@
     "recentAccessEvents": "Останні події доступу",
     "successCriteria": "Фаза 2 успішних критеріїв",
     "defaultRoles": "Роль за замовчуванням",
-    "scaffold": "siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi",
+    "scaffold": "базова структура",
     "permissionCategories": "Категорії дозволів",
     "leastPrivilege": "Least привілеї",
     "accessReviews": "Відгуки про доступ",
@@ -2863,7 +2863,7 @@
     "subtitle": "IT admin dashboard for licenses, сидіння, пристрій зарахування та SSO/SCIM готовності.",
     "loading": "Підготовка огляд розгортання...",
     "engineTitle": "Розгортання та пристрій Rollout Engine",
-    "enterpriseReadiness": "Підприємство Готовність",
+    "enterpriseReadiness": "Готовність підприємства",
     "commandCenter": "Центр керівництва",
     "subscription": "Підписка",
     "installEngine": "Встановити двигун",
@@ -6124,7 +6124,7 @@
       "continuityPlansActive": "Плани безперервності активно діючих"
     },
     "actions": {
-      "refreshResilience": "Refresh resilience silience siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi siffredi",
+      "refreshResilience": "Оновити стійкість",
       "createIncident": "Створити інцидент",
       "updateIncident": "Оновлення інциденту",
       "updateRecovery": "Оновлення відновлення",

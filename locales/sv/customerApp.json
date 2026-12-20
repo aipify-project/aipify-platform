@@ -3253,7 +3253,7 @@
     "title": "Aipify Academy",
     "subtitle": "Strukturerat lärande för adoption, kompetensutveckling och långsiktig framgång — kurser, certifieringar och rollbaserade vägar.",
     "loading": "Laddar academy dashboard…",
-    "learningReadiness": "Learning Readiness",
+    "learningReadiness": "Lärandeberedskap",
     "generateBriefing": "Generera learning briefing",
     "completionRate": "slutförandegrad",
     "participation": "deltagande",
@@ -3423,7 +3423,7 @@
     "governanceCompatible": "Governance-kompatibel",
     "advanceInitiative": "Framåt initiativ",
     "pilotOpportunitiesSection": "Pilot-möjligheter",
-    "readinessAssessments": "Readiness-bedömningar",
+    "readinessAssessments": "Beredskapsbedömningar",
     "scenarioPlanning": "Scenarieplanering",
     "recommendations": "Rekommendationer",
     "dismiss": "Avvisa",
@@ -3447,7 +3447,7 @@
       "dogfooding": "Dogfooding",
       "successCriteria": "Blueprint framgångskriterier",
       "engagementSummary": "Engagemangssammanfattning",
-      "readinessAssessmentsCount": "Readiness-bedömningar",
+      "readinessAssessmentsCount": "Beredskapsbedömningar",
       "scenarioPlansCount": "Scenarieplaner",
       "activeScenarioPlans": "Aktiva scenarier",
       "criterionMet": "Uppfyllt",
@@ -16675,7 +16675,7 @@
     "workflowsTitle": "Workflows mapped",
     "actionsTitle": "Actions available",
     "peopleTitle": "Teams identified",
-    "readinessTitle": "Readiness assessment",
+    "readinessTitle": "Beredskapsbedömning",
     "recommendationsTitle": "Install recommendations",
     "auditTitle": "Discovery audit trail",
     "noAudit": "No discovery events recorded yet.",
@@ -16692,7 +16692,7 @@
       "workflowDiscovery": "Workflow Discovery",
       "actionDiscovery": "Action Discovery",
       "peopleDiscovery": "People Discovery",
-      "readinessAssessment": "Readiness Assessment"
+      "readinessAssessment": "Beredskapsbedömning"
     },
     "readinessStates": {
       "notReady": "Not Ready",
@@ -16738,7 +16738,7 @@
       "permissionReview": "Permission Review",
       "personalization": "Personalization",
       "firstSuccess": "First Success",
-      "readinessReport": "Readiness Report"
+      "readinessReport": "Beredskapsrapport"
     },
     "adoptionStages": {
       "observer": "Observer",
@@ -17773,7 +17773,7 @@
     "domain": "Domain",
     "severity": "Severity",
     "reviewState": "Review state",
-    "readiness": "Readiness",
+    "readiness": "Beredskap",
     "dismiss": "Dismiss",
     "accept": "Accept",
     "acknowledge": "Acknowledge",
