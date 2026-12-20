@@ -10,37 +10,27 @@ YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2 SHA256: 001f7d3dd3437c091280c7653b310ada4
 YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V3 SHA256: 516e8a846e5890b98c1ebe9d9be0f4b4afea7c9c9827430da7aae685d1d464aa
 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V3 SHA256: 221d4eb2f9cbd3d65cce2cb85c26a03ada83fb415cca262ec44622b568b3b3af
 
-Free V4 Staging YES requested for the remaining Free license writer only.
-Candidate commit: a9c309e22d3bc8d4700d8b69e5208f76b77045bb
+Free V4 was applied to Staging after YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4.
+Staging functional PASS failed: Free create succeeded, replay raised 42P01 because public.invoices is absent on Staging.
 
-1. Direct free Aipify customer and Kompis Web Free license V4
-YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4
-Forward: supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.sql
-SHA256: 270052cab6260b8dad7e4e1baaf4755df7cf853fc34b5ef9c9809bc86976fe9e
-Link: https://github.com/aipify-project/aipify-platform/blob/a9c309e22d3bc8d4700d8b69e5208f76b77045bb/supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.sql
-Verify: supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.verify.sql
-SHA256: 8a63f44d04eb3ec2e76632b5df314bb3e8e74795463fc889d4f680d0d7584309
-Link: https://github.com/aipify-project/aipify-platform/blob/a9c309e22d3bc8d4700d8b69e5208f76b77045bb/supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.verify.sql
-Recovery: supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.recovery.sql
-SHA256: 6bd97637a1de023ab265e3ab7e21bd89074b3fddbc65e94ca24bedac0c1757b9
-Link: https://github.com/aipify-project/aipify-platform/blob/a9c309e22d3bc8d4700d8b69e5208f76b77045bb/supabase/migrations/candidates/20261220120000_direct_free_kompis_web_customer_v4.recovery.sql
-Effect: new customers without a website_kompis row receive the first Free license and quota 150. Eligible uninitialized rows receive the same first Free plan in place. Eligibility uses canonical commercial and entitlement history. A NULL plan alone is not eligibility. Existing quota is never reset. Paid, trial, Lifetime, disabled, suspended, revoked, and other protected entitlements stay unchanged. V3 lifecycle protections remain. Recovery restores the V3 writer currently applied on Staging.
-Superseded V3 forward SHA256: 21a6d9815afa82d661b0d5b658a6c075703db9bce060fbdd938f357f57dc19bc
+Free V4.1 Staging YES requested.
+Candidate commit: 5ce626fab24637388b40894676d1bbf2fb279c8b
 
-Production NULL-plan classification used for this candidate:
-- First row: protected Lifetime commercial entitlement. Not Free eligible.
-- Second row: no paid, trial, or Lifetime history. Eligible for first Free initialization after Staging YES and later Production YES.
+1. Direct free Aipify customer and Kompis Web Free license V4.1
+YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4_1
+Forward: supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.sql
+SHA256: 6b3d1c6d085b7928fed24547501748d3c5d4ff298ec6a8e9e186f4b8c4ec23ef
+Link: https://github.com/aipify-project/aipify-platform/blob/5ce626fab24637388b40894676d1bbf2fb279c8b/supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.sql
+Verify: supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.verify.sql
+SHA256: f622816c5a24168a16d9f43a0cfe99a49f3b5687c1eb59a9f43eaecb76b33487
+Link: https://github.com/aipify-project/aipify-platform/blob/5ce626fab24637388b40894676d1bbf2fb279c8b/supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.verify.sql
+Recovery: supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.recovery.sql
+SHA256: 3abc49abff7c6354833361a41a8b468a34ebdec89511b209396d076d8868422a
+Link: https://github.com/aipify-project/aipify-platform/blob/5ce626fab24637388b40894676d1bbf2fb279c8b/supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.recovery.sql
+Effect: keeps the V4 Free initialization rules and queries optional commercial evidence tables only when they exist. Recovery restores the V3 writer.
+Superseded V4 forward SHA256: 270052cab6260b8dad7e4e1baaf4755df7cf853fc34b5ef9c9809bc86976fe9e
 
 A consolidated Production activation pack is not issued.
-It is prepared only after Free V4 Staging functional PASS, covering Seller Invite V2, Employee V3, Growth V3, and Free V4.
-
-Still outstanding from earlier Agent 1 / Agent 2 packs, not re-requested as new Agent 3 tokens:
-- public checkout activation store
-- paid checkout / Stripe live
-- Agent 1 V4 seller decide / link-gate
-- merchant seller application decide flag
-- employee invite email delivery
-- merchant recruitment publish / sales-link writes
-- GP public link certification gate
+It is prepared only after Free Staging functional PASS, covering Seller Invite V2, Employee V3, Growth V3, and the successful Free candidate.
 
 No Production writes, real mail, or payments are authorized by this pack.
