@@ -2,22 +2,63 @@ AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK
 Owner: Agent 3
 This pack is a request only. It is not an owner YES.
 
-Protected SQL is not applied to Production. Staging first, then a separate Production YES.
-This instruction authorizes neither Production SQL nor new protected SQL apply.
+Protected SQL is not applied to Production.
+Staging functional PASS is recorded for Seller Invite V2, Employee V3, Growth V3, and Free V4.1.
+This pack requests Production activation only. It authorizes neither Production SQL nor new protected SQL apply until the exact Production YES is given.
 
-Frozen Staging PASS candidates. Not rewritten and not re-requested:
-YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2 SHA256: 001f7d3dd3437c091280c7653b310ada42fe13fb8312b3ee5e2bf1a4c6de694a
-YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V3 SHA256: 516e8a846e5890b98c1ebe9d9be0f4b4afea7c9c9827430da7aae685d1d464aa
-YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V3 SHA256: 221d4eb2f9cbd3d65cce2cb85c26a03ada83fb415cca262ec44622b568b3b3af
+Free V4 remains Staging-failed and is not requested for Production.
 
-Free V4 was applied to Staging after YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4.
-Staging functional PASS failed: Free create succeeded, replay raised 42P01 because public.invoices is absent on Staging.
+Apply order after exact Production YES:
+1. Seller Invite V2
+2. Employee V3
+3. Growth V3
+4. Free V4.1
 
-Free V4.1 Staging YES requested.
+1. Seller invitation accept email bind V2
+YES token requested: YES_SELLER_INVITE_ACCEPT_EMAIL_BIND_V2_PRODUCTION
+Candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
+Forward: supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.sql
+SHA256: 001f7d3dd3437c091280c7653b310ada42fe13fb8312b3ee5e2bf1a4c6de694a
+Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.sql
+Verify: supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.verify.sql
+SHA256: 4312e0daec8a4bbd2a31ecd509e40924382c6334420b152586a01ce731fda52a
+Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.verify.sql
+Recovery: supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.recovery.sql
+SHA256: f7d679fa08840d51e229e2c9c0b0e0ce12cbbc2de77f52e8924a39157eec1887
+Link: https://github.com/aipify-project/aipify-platform/blob/6d502e6b61bad3544abe5d0b00583d100ba95555/supabase/migrations/candidates/20261219151000_seller_invite_accept_email_bind_v2.recovery.sql
+Effect: binds seller invitation accept to the invited email. Staging functional PASS. Frozen. Do not rewrite.
+
+2. Employee invitation setup accept V3
+YES token requested: YES_EMPLOYEE_INVITATION_SETUP_ACCEPT_V3_PRODUCTION
+Candidate commit: a2abcb3ad2e2844175dd99c7e036267299887d77
+Forward: supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.sql
+SHA256: 516e8a846e5890b98c1ebe9d9be0f4b4afea7c9c9827430da7aae685d1d464aa
+Link: https://github.com/aipify-project/aipify-platform/blob/a2abcb3ad2e2844175dd99c7e036267299887d77/supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.sql
+Verify: supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.verify.sql
+SHA256: fa6e7a96a99c33345a0ab331ee6eec6ffe8777d4514cc685d3c6f5fd214803ff
+Link: https://github.com/aipify-project/aipify-platform/blob/a2abcb3ad2e2844175dd99c7e036267299887d77/supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.verify.sql
+Recovery: supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.recovery.sql
+SHA256: e702eeb6b1269b9f7d64144893647c35eabc0ba8274f330f1e6ce7e6c2c359d3
+Link: https://github.com/aipify-project/aipify-platform/blob/a2abcb3ad2e2844175dd99c7e036267299887d77/supabase/migrations/candidates/20261220103000_employee_invitation_setup_accept_v3.recovery.sql
+Effect: employee invitation setup and accept on the existing Core membership contract. Staging functional PASS. Frozen. Do not rewrite.
+
+3. List published APP growth recommendations V3
+YES token requested: YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V3_PRODUCTION
+Candidate commit: a2abcb3ad2e2844175dd99c7e036267299887d77
+Forward: supabase/migrations/candidates/20261220102000_list_published_app_growth_recommendations_v3.sql
+SHA256: 221d4eb2f9cbd3d65cce2cb85c26a03ada83fb415cca262ec44622b568b3b3af
+Link: https://github.com/aipify-project/aipify-platform/blob/a2abcb3ad2e2844175dd99c7e036267299887d77/supabase/migrations/candidates/20261220102000_list_published_app_growth_recommendations_v3.sql
+Verify: supabase/migrations/candidates/20261220102000_list_published_app_growth_recommendations_v3.verify.sql
+SHA256: 6382f24f8815f0ca1c74d8aec97a7a7d0a3e001a08b3fb72aec0b05ad0677e5e
+Link: https://github.com/aipify-project/aipify-platform/blob/a2abcb3ad2e2844175dd99c7e036267299887d77/supabase/migrations/candidates/20261220102000_list_published_app_growth_recommendations_v3.verify.sql
+Recovery: supabase/migrations/candidates/20261220102000_list_published_app_growth_recommendations_v3.recovery.sql
+SHA256: 44965b4533e34ed2d12a8dd907244e753a5c4a5af5ed14d6541fdd0182302dbc
+Link: https://github.com/aipify-project/aipify-platform/blob/a2abcb3ad2e2844175dd99c7e036267299887d77/supabase/migrations/candidates/20261220102000_list_published_app_growth_recommendations_v3.recovery.sql
+Effect: APP growth recommendation list with archived and unauthorized exclusion. Staging functional PASS. Frozen. Do not rewrite.
+
+4. Direct free Aipify customer and Kompis Web Free license V4.1
+YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4_1_PRODUCTION
 Candidate commit: 5ce626fab24637388b40894676d1bbf2fb279c8b
-
-1. Direct free Aipify customer and Kompis Web Free license V4.1
-YES token requested: YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4_1
 Forward: supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.sql
 SHA256: 6b3d1c6d085b7928fed24547501748d3c5d4ff298ec6a8e9e186f4b8c4ec23ef
 Link: https://github.com/aipify-project/aipify-platform/blob/5ce626fab24637388b40894676d1bbf2fb279c8b/supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.sql
@@ -27,10 +68,16 @@ Link: https://github.com/aipify-project/aipify-platform/blob/5ce626fab24637388b4
 Recovery: supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.recovery.sql
 SHA256: 3abc49abff7c6354833361a41a8b468a34ebdec89511b209396d076d8868422a
 Link: https://github.com/aipify-project/aipify-platform/blob/5ce626fab24637388b40894676d1bbf2fb279c8b/supabase/migrations/candidates/20261220123000_direct_free_kompis_web_customer_v4_1.recovery.sql
-Effect: keeps the V4 Free initialization rules and queries optional commercial evidence tables only when they exist. Recovery restores the V3 writer.
+Effect: provisions a real ACTIVE Kompis Web Free license for ordinary new direct Aipify customers, initializes eligible uninitialized modules, and preserves paid, trial, Lifetime, existing quota, delivery metadata, disabled/unlicensed, and lifecycle-blocked rows. Optional commercial tables are queried only when present. Staging functional PASS. Recovery restores the V3 writer.
 Superseded V4 forward SHA256: 270052cab6260b8dad7e4e1baaf4755df7cf853fc34b5ef9c9809bc86976fe9e
 
-A consolidated Production activation pack is not issued.
-It is prepared only after Free Staging functional PASS, covering Seller Invite V2, Employee V3, Growth V3, and the successful Free candidate.
+Not requested:
+- Free V4
+- GP public-link certification gate
+- Agent 1 V4 decide/link-gate
+- public checkout activation
+- merchant writes
+- employee invite mail
 
 No Production writes, real mail, or payments are authorized by this pack.
+OVERALL_COMPLETE remains false until real Production journeys PASS after Production apply.

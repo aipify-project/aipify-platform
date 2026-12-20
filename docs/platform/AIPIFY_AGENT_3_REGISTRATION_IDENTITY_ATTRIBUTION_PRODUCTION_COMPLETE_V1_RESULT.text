@@ -9,15 +9,18 @@ COUNTRY_GUIDANCE_CONNECTED_PASS=false
 PRODUCTION_DEPLOYED=true
 AUTHENTICATED_PRODUCTION_E2E=PENDING
 VISUAL_QA=PARTIAL
-STAGING_SQL_APPLIED=V4
-STAGING_FUNCTIONAL_PASS=false
+STAGING_SQL_APPLIED=V4.1
+STAGING_FUNCTIONAL_PASS=true
 FREE_V4_STAGING_APPLIED=true
 FREE_V4_STAGING_FUNCTIONAL_PASS=false
+FREE_V4_1_STAGING_APPLIED=true
+FREE_V4_1_STAGING_FUNCTIONAL_PASS=true
 EMPLOYEE_V3_STAGING_FUNCTIONAL_PASS=true
 GROWTH_V3_STAGING_FUNCTIONAL_PASS=true
 SELLER_INVITE_V2_STAGING_FUNCTIONAL_PASS=true
 V4_1_SOURCE_VALIDATED=true
-V4_1_STAGING_APPLIED=false
+V4_1_STAGING_APPLIED=true
+PRODUCTION_PACK_READY=true
 
 This RESULT is an implementation status. GREEN requires the real Production customer journey.
 CI success, HTTP 200, and deployment Ready are not functional completion.
@@ -40,22 +43,38 @@ The V4 commercial helper references optional tables in planned SQL even when to_
 Free V4 therefore fails Staging functional PASS.
 Production remains unapplied.
 
-FREE V4.1 SOURCE CORRECTION
-Prepared, not applied.
-Optional invoice, billing-link, plan-event, and answer-event evidence is queried only through dynamic SQL after the table is confirmed present.
-Uninitialized-module eligibility rules from V4 remain.
-A NULL plan alone is still not Free eligibility.
+STAGING FREE V4.1 APPLY
+Owner YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4_1 applied the approved V4.1 files to Staging only.
+Official verify passed, including optional_tables_dynamic.
+Functional Staging checks passed:
+- New direct customer received Free, active, quota 150, no domain, no organization number, and no invented company fields beyond the provided display name.
+- Replay preserved the same license. No extra Free license.
+- Existing quota 12/138 was preserved after plan change and replay.
+- Paid Standard was preserved.
+- Trialing subscription preserved the uninitialized NULL plan.
+- Lifetime NULL-plan commercial entitlement was preserved.
+- NULL-plan row with existing quota was preserved.
+- NULL-plan row with delivery metadata was preserved.
+- Disabled/unlicensed module was preserved.
+- Eligible uninitialized module initialized in place to Free/active/quota 150, with one license, then replay preserved later quota 40/7.
+- Suspended license stayed suspended.
+- Archived customer was blocked.
+- Suspended account_status returned account_not_authorized.
+- Seller-only intent was skipped.
+- Unauthenticated ensure was denied.
+- Seller Invite V2, Employee V3, and Growth V3 functions remained present.
+Staging fixtures were cleaned. Production remained unapplied.
 
 JOURNEY MATRIX
 Production journeys remain unverified. OVERALL_COMPLETE remains false.
-FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false.
+FREE_WEB_LICENSE_AUTOPROVISION_PASS remains false until real Production evidence.
 
 PROTECTED
 YES pack:
 docs/platform/AIPIFY_AGENT_3_REGISTRATION_IDENTITY_ATTRIBUTION_PRODUCTION_COMPLETE_V1_YES_PACK.text
-Free V4.1 Staging YES is requested.
-No Production YES. A consolidated Production activation pack is prepared only after Free functional PASS.
+Consolidated Production activation pack is requested for Seller Invite V2, Employee V3, Growth V3, and Free V4.1.
+No Production SQL, real mail, or payments are authorized by Staging PASS.
 
 REMAINING OWNER YES
-- YES_DIRECT_FREE_KOMPIS_WEB_CUSTOMER_V4_1 Staging first
-- Production YES only after Free Staging functional PASS
+- Production YES for the four successful candidates
+- Authenticated Production journeys after Production apply
