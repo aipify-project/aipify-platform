@@ -1,8 +1,12 @@
 /**
  * Academy learner access is separate from seller-portal and sales rights.
- * New seller applicants train only after program approval. Membership-only
- * company sellers keep lawful company Academy access. Sales stay closed
- * until approval, certification, and the remaining commercial gates.
+ * Four scopes stay distinct:
+ * - Aipify sellers train in seller Academy only after program approval.
+ * - Merchant sellers keep company Academy through authorized seller membership.
+ * - Sales Partner module owners keep owner surfaces, not seller-program rights.
+ * - Ordinary APP members keep tenant Academy, not seller-program eligibility.
+ * A pending or blocked Aipify seller relation must not disable the other scopes.
+ * Sales stay closed until approval, certification, and the remaining commercial gates.
  */
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";

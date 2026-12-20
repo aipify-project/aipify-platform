@@ -76,6 +76,15 @@ assert.match(authz, /ineligible_notification_hidden/);
 assert.match(authz, /pending_seller_cannot_start_or_complete/);
 assert.match(authz, /pending_seller_cannot_open_partner_center/);
 assert.match(authz, /company_admin_cannot_update_other_tenant_course/);
+assert.match(authz, /blocked_aipify_keeps_merchant_seller_membership/);
+assert.match(verify, /_academy_studio_user_seller_blocked/);
+assert.doesNotMatch(
+  sql.slice(
+    sql.indexOf("create or replace function public._academy_studio_user_company_seller"),
+    sql.indexOf("create or replace function public._academy_studio_audience_matches_user"),
+  ),
+  /_academy_studio_user_seller_blocked/,
+);
 assert.match(authz, /v_after = v_mid/);
 assert.match(authz, /v7_authz_plan_refused_non_staging_or_question_drift/);
 assert.match(authz, /auth.uid\(\) is not distinct from v_learner/);

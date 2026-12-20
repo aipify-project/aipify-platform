@@ -34,6 +34,12 @@ Previous V7 hashes are superseded. Do not apply:
   AUTHZ PLAN 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
   YES PACK f2b420c55b3b8434b31b83677cb1ae9880d4eae6d4ff3616994bf2ec64b41537
   earlier correction V7 files from d80aaf8c2 / 9c2935497
+  FORWARD 5193eaa25c2517ffa75b0d3d9a894302725b1ccc8f72d4bb4519ca5ae64b5261
+  VERIFY 80b69eb39a754d84552728e3f8020d1311778a172a45cfdc195a5d29422ab00e
+  ROLLBACK 7c44349376acf699981bbf4a3af3611b2fe783c4d6ada4f297358ed354aec18b
+  AUTHZ PLAN 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
+  YES PACK 91582a96c5b387d88900876be43da20f846334a6bda78f5031a904863294c6be
+  earlier correction V7 files from c3e0e8a73 / fcbd20293
 
 ================================================================================
 APPROVAL TOKENS (owner must quote exactly)
@@ -83,6 +89,10 @@ PURPOSE
 5) Make module reordering atomic and complete.
 6) Preserve existing course content, certificates, exam gates, dashboard,
    dual-gate, and canonical questions.
+7) Keep four program scopes distinct: approved Aipify sellers, merchant
+   sellers, Sales Partner module owners, and ordinary APP members. A
+   blocked or pending Aipify seller relation must not disable merchant-
+   seller membership.
 
 Does not seed courses.
 Does not delete certificates, progress, or seller status.
@@ -91,17 +101,18 @@ Does not flip marketing Production writer/storage/embed flags.
 Does not insert dummy quiz questions.
 Does not reapply earlier Academy or marketing SQL packs.
 Does not replace the separate CSP Academy approval-gate pack.
+Apply this V7 pack before the CSP Academy approval-gate pack.
 
 ================================================================================
 SQL ARTIFACTS
 ================================================================================
 FORWARD
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  SHA256: 5193eaa25c2517ffa75b0d3d9a894302725b1ccc8f72d4bb4519ca5ae64b5261
+  SHA256: 93c7ebfd067a0d9cd4b4d3f1a1656a8b8cfcf5dfda8dde8c2c065fab54e12e9e
 
 VERIFY
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  SHA256: 80b69eb39a754d84552728e3f8020d1311778a172a45cfdc195a5d29422ab00e
+  SHA256: f7f64011bbdc9b49e3f9a06bd856266b106a085415541991caa2124152926390
 
 ROLLBACK
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
@@ -109,17 +120,17 @@ ROLLBACK
 
 STAGING AUTHZ PLAN
   Path: supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
-  SHA256: 50636addcfa83834298e425d725892b7c7e1e684fb5606166fd648e0fd2d5026
+  SHA256: a61f0bb4f3ff21bcadc7ebcd94c684b317b5947592858775494964977a447174
 
 SHA256 values above were recalculated from the corrected candidate files.
 Recalculate again from the committed remote files before quoting YES.
 
 Committed SQL:
-  c3e0e8a7399fd073914f1527776d9b8cf4ded758
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/c3e0e8a7399fd073914f1527776d9b8cf4ded758/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
+  94c8cf74d8d0f53429c9641cdef0db5b98953729
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c8cf74d8d0f53429c9641cdef0db5b98953729/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
 
 DEPENDS ON
   Phase 284 Academy Studio
@@ -159,12 +170,16 @@ STAGING PLAN AFTER YES
    - pending seller cannot open the partner Studio center
    - notify is idempotent for the same published course
    - ineligible callers do not receive academy publication notifications
+   - blocked Aipify seller status does not disable merchant-seller membership
    - eligible learner and authorized publisher positive paths
    Positive writes and temporary pending-status probes roll back.
    Result rows contain PASS/FAIL only.
 6) Confirm course content, certificates, exam gates, and canonical questions
    are preserved.
 7) Confirm Production remains unapplied.
-8) Only then request YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7.
+8) After this Staging VERIFY and authz plan pass, apply the CSP Academy
+   approval-gate pack on Staging, then request Production YES only after
+   both Staging packs have passed.
+9) Production order remains V7 first, then CSP Academy approval gate.
 
 Object-existence VERIFY is insufficient.

@@ -12,7 +12,11 @@ import {
   pendingSellerOperationalRouteLocked,
   sellerApplicationVisibleStatusKey,
 } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
-import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  isMerchantSellerAccess,
+  shouldUseTenantCommercialOwnerSurface,
+} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
@@ -27,13 +31,20 @@ export default async function SalesPartnerPendingRouteTemplate({ children }: { c
     prefer: "auto",
     includeMembershipSummary: false,
   });
-  if (shouldUseTenantCommercialOwnerSurface(access)) {
+  if (shouldUseTenantCommercialOwnerSurface(access) || isMerchantSellerAccess(access)) {
     return children;
   }
 
   const supabase = await createClient();
   const user = await getAuthenticatedUserFromSession(supabase);
   if (!user) return children;
+  const learner = await resolveAcademyLearnerAccess({
+    supabase,
+    authUserId: user.id,
+  });
+  if (learner.membershipOnly) {
+    return children;
+  }
 
   const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
   if (!profileRead.ok) {

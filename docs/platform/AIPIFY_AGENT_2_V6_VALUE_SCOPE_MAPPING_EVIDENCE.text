@@ -14,15 +14,19 @@ Comparison AIP-000001 read-only.
 
 Agent 1 remaining:
 - Canonical personal vs merchant routes
-- prefer=auto commercial-over-growth on shared /app/sales-partner
+- Shared /app/sales-partner resolvers still disagree on dual membership
 - Commercial KPI/finance integration
+Agent 1 landed fail-closed identity read handling on 510ae3159.
 
 Agent 3 remaining:
 - Decision mail
 - Optional signup fields / P0.14 if profile persistence needs SQL YES
 
 Agent 7 remaining:
-- Academy audience for new pending journey vs prior lawful Academy
+- APP ordinary Academy gate LIVE on 2cb681c9
+- Core _csp_academy_status_training still trains certification_required
+- YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1 then Production YES after Staging PASS
+- Do not reuse earlier V6/V7 tokens
 
 Protected:
 - Customer 360 writers still require existing YES tokens

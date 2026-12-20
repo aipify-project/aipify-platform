@@ -9,14 +9,15 @@ No PII, bank details, or secrets.
 ================================================================================
 PINNED EVIDENCE
 ================================================================================
-origin/main at mapping write: 357642b6fd7a9eca7082366626dab8e9f3d082f6
-  Merge PR 1287 Knowledge Center source locale. Prior seller merge: 13653ba0a PR 1286.
-Production APP alias app.aipify.ai:
-  dpl_DiMmGbApVsFD2msSr7DKWDXVoxsV Ready
-  GitHub Production SHA 13653ba0a4bf855212684f9baa4f12b7eb6e8576
-Production Marketing alias aipify.ai:
-  dpl_Awtnoi54K4TqQLQxZvWrwtAXYe2T Ready
-  Created with the same 13653ba0a Production pair.
+origin/main at latest pin: 510ae3159d4f81a4bb560f43cbf3962695834dae
+  Merge PR 1289 Agent 2 mapping/seller entitlement. Prior: 2cb681c9 PR 1288.
+Production APP alias app.aipify.ai at pin:
+  dpl_33eum6wziYVucLRNKgm6fZUWZGZV Ready
+  GitHub Production SHA 2cb681c9de3ed0341e03177f4e6f0a8ac97d535e
+  510ae3159 Production deploy pending at pin time.
+Production Marketing alias aipify.ai at pin:
+  dpl_AGt1tSMKokQuRvqXnF2ExSN4jdfB Ready
+  Created with the same 2cb681c9 Production pair.
 Core project: qbcqoixhrvhnuwphefvw read-only.
 Latest 2026 schema_migrations:
   20261942100000 20261942000000 20261941100000 20261941000000
@@ -29,6 +30,10 @@ Live RPC md5:
   csp_list_qualified_sales 278e93ee979b8e37f9f2dfba5d5326f4
   list_seller_authorized_companies 1592332aa3f5d4850c2b6cb8d6a29180
   get_growth_partner_economy_overview ABSENT
+  _csp_academy_status_training md5 3d25e4e3d45e64bbdc65d8879283e69e
+    trains certification_required = true
+    trains approved = true
+    Agent 7 Core approval-gate SQL remains candidate, not applied.
 tenant_modules inventory includes website_kompis 2, kompis_bedrift 1,
   sales_partner_commercial 1. No sales_partner or certified_sales_partner module rows.
 Public applications certification_required: 1
@@ -69,9 +74,12 @@ Company seller belongs to the recruiting merchant program, not the Aipify seller
 
 Canonical routes currently shared:
   Personal seller and merchant Sales Partner both land on /app/sales-partner.
+  Growth Partners moduleHref is now /app/sales-partner.
   Legacy /partners maps to /app/sales-partner and remains a Growth Partners bookmark.
   Agent 1 owns unambiguous /app/seller vs /app/sales-partner migration.
-  prefer=auto still prefers commercial when that tenant is licensed.
+  program-context preferredSalesPartnerSurface still prefers commercial when licensed.
+  commercial-panel-access prefer=auto currently prefers durable Aipify seller identity.
+  Those two resolvers disagree until Agent 1 lands an explicit context switch.
 
 ================================================================================
 MATRIX
@@ -122,9 +130,10 @@ ID-06 | Identity | Canonical profile loader
 growth_partner_app_profiles by auth_user_id maybeSingle.
 customers by organization_id. organization_registration_profiles by customer_id.
 Read failure throws public_seller_profile_read_failed.
-Must not become "no application" or a second apply form.
+tryLoadPublicSellerCanonicalProfile returns ok=false instead of "no application".
+Must not become a second apply form.
 lib/platform/public-seller-canonical-csp.ts
-PASS local.
+PASS on main 510ae3159. Production LIVE of this SHA pending at pin.
 
 ID-07 | Identity | Application vs certification vs relationship
 Public signup stores partner_status=certification_required before approval.
@@ -196,7 +205,9 @@ PASS local.
 
 SE-03 | Seller relation | Shared route
 Personal and merchant currently share /app/sales-partner.
-prefer=auto prefers commercial when licensed.
+Growth moduleHref now matches that APP host. Legacy /partners remains a bookmark.
+program-context still prefers commercial when licensed.
+commercial-panel-access prefer=auto prefers durable Aipify seller identity.
 This remains Agent 1 route ownership. Documented, not given a new /app/seller tree.
 BLOCKED for unambiguous route split. Agent 1.
 
@@ -213,11 +224,14 @@ SEL reference and AIP number are both searchable.
 PASS local copy. Authenticated Platform E2E BLOCKED without Platform Admin session.
 
 SE-06 | Academy | Learner access
-CSP_ACADEMY_TRAINING_STATUSES still includes pending/certification_required.
+Agent 7 ordinary code on main 2cb681c9: CSP_ACADEMY_TRAINING_STATUSES is
+approved/active/certified/in_academy. Pending applicants are redirected off
+/app/sales-partner/academy. Membership-only company sellers keep /app/academy.
+Production Core _csp_academy_status_training still returns true for
+certification_required. Agent 7 YES packs remain unapplied.
 V6 new-journey rule: seller Academy after approval, without removing prior lawful Academy.
-Agent 1 intercepts pending operational /app/sales-partner routes.
-Agent 7 owns Academy audience/issuer. Not overtaken here.
-BLOCKED Agent 7 / remaining V6 Academy journey.
+APP ordinary gate PASS on current Production SHA. Core gate BLOCKED exact YES.
+Not overtaken here.
 
 EC-01 | Economy | Dashboard registered sales
 Reads csp_list_qualified_sales. Sales-list length is registered sales.
@@ -296,7 +310,8 @@ H Platform review count added public + CSP
   BEFORE FAIL risk. AFTER PASS: Agent 1 PR 1286 dedup LIVE. Production mirrored 0.
 
 I Academy pending audience
-  BEFORE/AFTER still open. Agent 7. Pending intercept is Agent 1.
+  APP ordinary gate landed Agent 7 PR 1288 on 2cb681c9.
+  Core helper still trains certification_required until YES apply.
 
 J Customer 360 protected writers
   BLOCKED exact YES. Ordinary Customer 360 reads already use sales_partner_commercial.
@@ -306,12 +321,14 @@ TEST EVIDENCE LOCAL
 ================================================================================
 PASS typecheck
 PASS module-manifest, module-cards, route-matrix, growth-partners-seller-nav
+PASS program-context after growth moduleHref consumer update
 Preview compile previously failed because client Sales Partner panels imported the
 commercial barrel, which re-exported server-only nav access. Barrel no longer
 exports license-nav-access; client panels use leaf imports.
 PASS seller-authorized-companies-load, workspace-dashboard-completion
 PASS app-menu-capability, seller-projection, seller-application-panel-model
 PASS public-seller-application-review, pending-seller-route-access
+PASS learner-access, seller-operational-access
 PASS p0-seller-journey-repair, customer-360-scope, product-hero
 i18n candidate: 0 new missing keys vs origin/main 357642b6
 Official validate:app-i18n:release FAIL on origin/main itself:
@@ -325,9 +342,9 @@ New APP keys present in no/sv/da/pl/uk/es
 FLAGS
 ================================================================================
 CORE_VALUE_INVENTORY_COMPLETE=PARTIAL
-  Minimum A-E mapped. Remaining Agent 1 commercial metrics and Agent 7 Academy.
+  Minimum A-E mapped. Remaining Agent 1 commercial metrics and Academy Core YES.
 AUTH_AND_PROGRAM_SCOPE_PASS=PARTIAL
-  Shared flags split locally. Shared route prefer=auto remains Agent 1.
+  Shared flags split locally. Shared route and dual resolvers remain Agent 1.
 IDENTITY_REGISTRY_PROFILE_RECONCILIATION_PASS=PARTIAL
   Local candidate. Production owner profile journey not retested on this SHA.
 CUSTOMER360_SHARED_PRODUCT_TRUTH_PASS=PARTIAL
@@ -342,8 +359,9 @@ APPLICATION_STATUS_AND_DEDUP_PASS=PASS
   Production public 1 / CSP pending 0 / mirrored 0. Dedup LIVE on 13653ba0a.
 APP_PLATFORM_MERCHANT_KPI_RECONCILIATION_PASS=PARTIAL
   Personal KPI aliases removed locally. Merchant/Platform commercial KPIs Agent 1.
-ACADEMY_ISSUER_PRODUCT_SELL_GATE_PASS=BLOCKED
-  Agent 7. Pending Academy statuses still present in learner-access.
+ACADEMY_ISSUER_PRODUCT_SELL_GATE_PASS=PARTIAL
+  APP ordinary gate LIVE on 2cb681c9. Core helper still trains pending.
+  Agent 7 SQL YES packs unapplied. Authenticated Academy E2E pending.
 COMMERCIAL_PRICE_COMMISSION_LEDGER_RECONCILIATION_PASS=PARTIAL
   Alias fallbacks removed. Full ledger scenario S13 not run on Staging fixtures here.
 BILLING_VS_PAYOUT_SCOPE_PASS=PARTIAL
@@ -357,7 +375,7 @@ CROSS_TENANT_NEGATIVE_TESTS_PASS=PARTIAL
 HISTORICAL_DATA_AND_ENTITLEMENTS_PRESERVED=PASS
   No cleanup, no deletes, applicant and comparison customer untouched.
 CODE_LIVE_APP_AND_MARKETING=NO
-  Candidate not merged. Production aliases currently 13653ba0a, main 357642b6.
+  Mapping ordinary code merged as 510ae3159. Production aliases still 2cb681c9 at pin.
 PRODUCTION_READONLY_VERIFIED=PASS
 AUTHENTICATED_E2E_PASS=BLOCKED
   No Platform Admin session in this run. Owner APP journey pending LIVE candidate.

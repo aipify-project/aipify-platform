@@ -76,6 +76,7 @@ select
   (
     position('_academy_studio_user_matches_any_org' in pg_get_functiondef('public._academy_studio_user_may_access(uuid,uuid)'::regprocedure)) > 0
     and position('_academy_studio_user_company_seller(p_user, null)' in pg_get_functiondef('public._academy_studio_user_matches_any_org(text,uuid)'::regprocedure)) > 0
+    and position('_academy_studio_user_seller_blocked' in pg_get_functiondef('public._academy_studio_user_company_seller(uuid,uuid)'::regprocedure)) = 0
   ) as platform_company_sellers_use_any_authorized_membership,
   (
     position('recipient_scope' in pg_get_functiondef('public.notify_academy_course_published(uuid,text,text,text)'::regprocedure)) > 0

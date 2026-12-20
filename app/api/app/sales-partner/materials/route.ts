@@ -9,9 +9,11 @@ import {
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
 import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { MERCHANT_MATERIALS_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/merchant-materials-gate";
 import { loadPublishedMerchantMaterialsForSeller } from "@/lib/sales-partner-commercial-product/seller-merchant-materials-load";
 import { denyPendingCspOperationalAccess } from "@/lib/certified-sales-partner/seller-operational-access";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -41,7 +43,18 @@ export async function GET(request: Request) {
         { status: 503, headers: NO_STORE },
       );
     }
-    if (access.kind === "denied") {
+    const learnerClient = await createClient();
+    const sessionUser = await getAuthenticatedUserFromSession(learnerClient);
+    const learnerUserId =
+      access.kind === "allowed" ? access.userId : sessionUser?.id ?? "";
+    const learner = learnerUserId
+      ? await resolveAcademyLearnerAccess({
+          supabase: learnerClient,
+          authUserId: learnerUserId,
+        })
+      : { allowed: false, membershipOnly: false };
+
+    if (access.kind === "denied" && !learner.membershipOnly) {
       return NextResponse.json(
         {
           error: access.reason,
@@ -53,9 +66,13 @@ export async function GET(request: Request) {
       );
     }
 
-    if (access.source !== "tenant_seller" && access.source !== "tenant_commercial") {
+    if (
+      access.kind === "allowed" &&
+      access.source !== "tenant_seller" &&
+      access.source !== "tenant_commercial"
+    ) {
       const pendingDenied = await denyPendingCspOperationalAccess(access.userId);
-      if (pendingDenied) {
+      if (pendingDenied && !learner.membershipOnly) {
         return NextResponse.json(
           { error: "Forbidden", found: false, access_state: "forbidden" },
           { status: 403, headers: NO_STORE },
@@ -63,7 +80,10 @@ export async function GET(request: Request) {
       }
     }
 
-    if (access.source === "tenant_seller") {
+    if (
+      learner.membershipOnly ||
+      (access.kind === "allowed" && access.source === "tenant_seller")
+    ) {
       const supabase = await createClient();
       const loaded = await loadPublishedMerchantMaterialsForSeller({ supabase });
       if (!loaded.ok) {
@@ -73,7 +93,7 @@ export async function GET(request: Request) {
             found: false,
             materials: [],
             writes_activated: false,
-            access_source: access.source,
+            access_source: access.kind === "allowed" ? access.source : "tenant_seller",
           },
           { status: loaded.reason === "unavailable" ? 503 : 403, headers: NO_STORE },
         );
@@ -84,12 +104,19 @@ export async function GET(request: Request) {
           materials: loaded.materials,
           favorite_ids: [],
           personal_sales_link: null,
-          access_source: access.source,
-          program_id: access.programId,
+          access_source: access.kind === "allowed" ? access.source : "tenant_seller",
+          program_id: access.kind === "allowed" ? access.programId : null,
           writes_activated: false,
           notice: "tenant_seller_published_materials",
         },
         { headers: NO_STORE },
+      );
+    }
+
+    if (access.kind !== "allowed") {
+      return NextResponse.json(
+        { error: "Forbidden", found: false, access_state: "forbidden" },
+        { status: 403, headers: NO_STORE },
       );
     }
 
