@@ -11,6 +11,7 @@ import {
 } from "@/lib/platform/public-seller-application-review";
 import { isPublicSellerProfileId } from "@/lib/platform/public-seller-application-detail";
 import { createClient } from "@/lib/supabase/server";
+import { promoteCanonicalCspAfterPublicApproval } from "@/lib/platform/public-seller-canonical-csp";
 
 export const runtime = "nodejs";
 
@@ -66,6 +67,10 @@ export async function POST(request: Request) {
         { ok: false, error: typeof row.reason === "string" ? row.reason : "decide_denied" },
         { status: 400, headers: NO_STORE },
       );
+    }
+
+    if ((row.partner_status ?? status) === "approved") {
+      await promoteCanonicalCspAfterPublicApproval({ supabase, profileId });
     }
 
     return NextResponse.json(

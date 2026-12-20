@@ -43,6 +43,7 @@ type Detail = {
   lastDecisionStatus: string | null;
   lastDecisionReason: string | null;
   lastDecisionAt: string | null;
+  salesRightsOpen?: boolean;
 };
 
 type Phase = "loading" | "ready" | "forbidden" | "error" | "missing";
@@ -181,7 +182,10 @@ export function PublicSellerApplicationDetailPanel({
   if (!detail) return null;
 
   const phone = [detail.phoneCountryCode, detail.phoneNumber].filter(Boolean).join(" ") || null;
-  const salesOpen = publicSellerSalesRightsGranted(detail.partnerStatus, detail.certificationStatus);
+  const salesOpen =
+    detail.salesRightsOpen === true ||
+    (detail.salesRightsOpen == null &&
+      publicSellerSalesRightsGranted(detail.partnerStatus, detail.certificationStatus));
   const canReview = publicSellerApplicationNeedsReview(detail.partnerStatus);
   const approved = (detail.partnerStatus ?? "") === "approved" || (detail.partnerStatus ?? "") === "active";
   const suspended = (detail.partnerStatus ?? "") === "suspended";

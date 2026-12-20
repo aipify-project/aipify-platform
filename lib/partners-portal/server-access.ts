@@ -10,6 +10,7 @@ import {
   userHasCspPartnerAccess,
 } from "@/lib/certified-sales-partner/partner-access";
 import { resolvePartnersAvatarPointer } from "@/lib/partners-portal/avatar";
+import { publicSellerApprovedPortalAccess } from "@/lib/platform/public-seller-canonical-csp";
 
 export type PartnersPortalServerAccess =
   | { kind: "unauthorized" }
@@ -79,6 +80,10 @@ export const resolvePartnersPortalServerAccess = cache(async (): Promise<Partner
     ]);
 
     if (growth.status === "granted") {
+      return { kind: "allowed", source: "growth", userId: user.id, supabase, avatarUrl };
+    }
+
+    if (await publicSellerApprovedPortalAccess(user.id)) {
       return { kind: "allowed", source: "growth", userId: user.id, supabase, avatarUrl };
     }
 

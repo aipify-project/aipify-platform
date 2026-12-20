@@ -1,0 +1,69 @@
+AIPIFY — AGENT 1 — CONSOLIDATED OWNER E2E PREP
+After Agents 2, 3 and 7 Production activations
+20 December 2026
+
+OVERALL_COMPLETE=false
+OWNER_E2E=NOT_RUN
+Do not approve or restore the existing owner application.
+
+================================================================================
+CURRENT ACTIVATION STATE
+================================================================================
+Agent 1 V4.1 Production writer/link gate: accepted, live, not reapplied.
+Agent 7 Production combined Academy pack: applied, VERIFY live, RESULT
+merged in PR #1230. Authenticated Production Academy E2E remains blocked
+without a separate write YES.
+
+Agent 2 Production cleanup V3: fail-closed. PR #1232 remains open.
+Cleanup V4 is not authorized in this pass.
+The leftover cancelled/removed test identity is still present.
+
+Agent 3 Free license V4: Staging candidate only. PR #1231 remains open.
+Welcome/mail/notification Production activation is not complete.
+Competing writer PR #1146 remains open and unmerged.
+
+Merchant V3 remains a separate open owner journey.
+
+================================================================================
+DO NOT RUN OWNER E2E UNTIL
+================================================================================
+1. Agent 2 completes the authorized Production registry activation and
+   records the RESULT. The existing cancelled/removed application stays
+   unapproved unless a later exact owner instruction says otherwise.
+2. Agent 3 completes Production welcome/mail/notification activation.
+3. Agent 7 authenticated Production Academy journey is recorded, or the
+   owner explicitly accepts readonly Academy proof for this E2E.
+4. This ordinary sales-rights order repair is merged and Production LIVE
+   on both aliases.
+
+================================================================================
+OWNER E2E SCRIPT (after the gates above)
+================================================================================
+Use a fresh eligible seller identity. Do not reuse the cancelled/removed
+owner application.
+
+Path A — certification first, then approval
+  1. Sign up as a public seller.
+  2. Complete Academy. Confirm certificate and certification_status passed.
+  3. Confirm sales links stay closed.
+  4. Platform approves the application.
+  5. Confirm CSP partner is active and the product certificate is bound.
+  6. Copy the product link and open /p/{slug}/{product}. Attribution must
+     record only for the certified product.
+
+Path B — approval first, then certification
+  1. Sign up as a public seller.
+  2. Platform approves the application.
+  3. Confirm seller workspace opens and sales links stay closed.
+  4. Complete Academy.
+  5. Confirm the same product link opens.
+
+Negative checks
+  Pending application: Academy allowed, sales closed.
+  Approval without certification: sales closed.
+  Certification without approval: sales closed.
+  Suspended seller: sales closed.
+  Cancelled/removed registry: approval denied, sales closed.
+
+No Production test writes in this prep pass.
+Authenticated visual QA remains blocked without Platform and seller sessions.

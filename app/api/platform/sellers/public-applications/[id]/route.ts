@@ -1,6 +1,7 @@
 /**
  * Platform Admin — public seller application detail.
- * Read-only. Decision writes stay on POST .../decide.
+ * Decision writes stay on POST .../decide. Opening an already approved
+ * application catch-up promotes the canonical CSP partner when it exists.
  */
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
@@ -9,6 +10,7 @@ import {
   isPublicSellerProfileId,
 } from "@/lib/platform/public-seller-application-detail";
 import { createClient } from "@/lib/supabase/server";
+import { promoteCanonicalCspAfterPublicApproval } from "@/lib/platform/public-seller-canonical-csp";
 
 export const runtime = "nodejs";
 
@@ -25,6 +27,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
       return NextResponse.json({ ok: false, error: "not_found" }, { status: 404, headers: NO_STORE });
     }
 
+    await promoteCanonicalCspAfterPublicApproval({ supabase, profileId: id });
     const result = await fetchPublicSellerApplicationDetail(id);
     if (result.kind === "not_found") {
       return NextResponse.json({ ok: false, error: "not_found" }, { status: 404, headers: NO_STORE });

@@ -43,6 +43,9 @@ import type {
   SellerProductAvailabilityStatus,
   SellerSalesProductInput,
 } from "./seller-sales-products";
+import { overlayPublicSellerCatalog } from "./public-seller-catalog-overlay";
+import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
 /** Bound Core variant RPCs — serial N+1 was a seller products critical-path cost. */
 const SELLER_VARIANT_BUNDLE_CONCURRENCY = 4;
@@ -69,6 +72,9 @@ export type SellerAipifyCatalogLoadResult = {
   generalReferralToken: string | null;
   /** Channel origin for the selected Core link — used when building public paths. */
   referralChannel: string | null;
+  /** Growth public sellers copy `/p/{slug}/{product}`; CSP sellers keep `csp-` codes. */
+  referralPathStyle?: "csp" | "growth" | "merchant";
+  cspStatus?: string | null;
   /** productKey → certification + publication + public destination gates. */
   promoteAllowedByProductKey: Record<string, boolean>;
   /** productKey → raw Core certification status for family-level course CTA. */
@@ -188,6 +194,18 @@ export async function loadSellerAipifyCatalogForPanel(input: {
   supabase: SupabaseClient;
   locale: string;
 }): Promise<SellerAipifyCatalogLoadResult> {
+  const user = await getAuthenticatedUserFromSession(input.supabase);
+  if (user) {
+    await preparePublicSellerSalesJourney({ supabase: input.supabase, authUserId: user.id });
+  }
+  const catalog = await loadCspSellerAipifyCatalogForPanel(input);
+  return overlayPublicSellerCatalog({ supabase: input.supabase, catalog });
+}
+
+async function loadCspSellerAipifyCatalogForPanel(input: {
+  supabase: SupabaseClient;
+  locale: string;
+}): Promise<SellerAipifyCatalogLoadResult> {
   const empty = (
     notice: string | null,
     extras?: Partial<SellerAipifyCatalogLoadResult>,
@@ -198,6 +216,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     aipifyLifecycle: "not_applied",
     generalReferralToken: null,
     referralChannel: null,
+    referralPathStyle: "csp",
     promoteAllowedByProductKey: {},
     certificationStatusByProductKey: {},
     products: [],
@@ -424,6 +443,7 @@ export async function loadSellerAipifyCatalogForPanel(input: {
     aipifyLifecycle,
     generalReferralToken,
     referralChannel,
+    referralPathStyle: "csp",
     promoteAllowedByProductKey,
     certificationStatusByProductKey,
     products,

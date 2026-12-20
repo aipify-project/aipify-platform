@@ -25,6 +25,7 @@ import { resolveCertificateIssuer } from "@/lib/certified-sales-partner/academy/
 import { resolveCertificateIssuerFromCatalog } from "@/lib/certified-sales-partner/academy/certificate-issuer";
 import { resolveCertificateRecipientForUser } from "@/lib/certified-sales-partner/academy/resolve-certificate-recipient";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
+import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
 import { submitCompanyAcademyExam } from "@/lib/certified-sales-partner/academy/company-exam";
 import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
 import { loadCallerPassedCertificate } from "@/lib/certified-sales-partner/academy/caller-certificate";
@@ -362,6 +363,10 @@ export async function POST(request: Request) {
       } else {
         persistenceStatus = "core_not_ready";
       }
+    }
+
+    if (certificationPersisted) {
+      await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
     }
 
     // 4) Certificate meta only after a Core-confirmed pass on a live certification track.

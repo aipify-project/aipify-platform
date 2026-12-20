@@ -1,0 +1,240 @@
+/**
+ * Canonical CSP seller relationship for public applicants.
+ * Academy never creates a CSP partner. Public signup and later seller
+ * sessions use the existing CSP register writer. Platform approval then
+ * promotes that same partner so product links can open after certification.
+ */
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
+import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
+import {
+  publicSellerProgramApproved,
+  publicSellerRegistryBlocksApproval,
+} from "@/lib/platform/public-seller-application-review";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
+
+const BLOCKED_PUBLIC = new Set(["suspended", "rejected", "revoked", "cancelled", "inactive"]);
+const BLOCKED_CSP = new Set(["suspended", "rejected", "terminated", "declined"]);
+
+export type PublicSellerCanonicalProfile = {
+  profileId: string;
+  authUserId: string;
+  organizationId: string | null;
+  fullName: string | null;
+  country: string | null;
+  companyName: string | null;
+  partnerStatus: string | null;
+  certificationStatus: string | null;
+  primaryLinkSlug: string | null;
+  customerStatus: string | null;
+  customerMarkedRemoved: boolean;
+};
+
+function asText(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value.trim() : null;
+}
+
+export async function loadPublicSellerCanonicalProfile(
+  authUserId: string,
+): Promise<PublicSellerCanonicalProfile | null> {
+  const userId = authUserId.trim();
+  if (!userId) return null;
+  try {
+    const admin = createServiceRoleClient();
+    const { data, error } = await admin
+      .from("growth_partner_app_profiles")
+      .select(
+        "id, auth_user_id, organization_id, full_name, country, company_name, partner_status, certification_status, primary_link_slug",
+      )
+      .eq("auth_user_id", userId)
+      .maybeSingle();
+    if (error || !data?.id || typeof data.auth_user_id !== "string") return null;
+
+    const organizationId = asText(data.organization_id);
+    let customerStatus: string | null = null;
+    let customerMarkedRemoved = false;
+    if (organizationId) {
+      const customer = await admin
+        .from("customers")
+        .select("status, company_name")
+        .eq("id", organizationId)
+        .maybeSingle();
+      customerStatus = asText(customer.data?.status);
+      const companyName = asText(customer.data?.company_name);
+      customerMarkedRemoved = Boolean(companyName?.startsWith("[removed]"));
+    }
+
+    return {
+      profileId: String(data.id),
+      authUserId: data.auth_user_id,
+      organizationId,
+      fullName: asText(data.full_name),
+      country: asText(data.country),
+      companyName: asText(data.company_name),
+      partnerStatus: asText(data.partner_status),
+      certificationStatus: asText(data.certification_status),
+      primaryLinkSlug: asText(data.primary_link_slug),
+      customerStatus,
+      customerMarkedRemoved,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function publicSellerRegistryEligible(profile: PublicSellerCanonicalProfile): boolean {
+  if (!profile.organizationId) return false;
+  return !publicSellerRegistryBlocksApproval(profile.customerStatus, profile.customerMarkedRemoved);
+}
+
+export async function publicSellerApprovedPortalAccess(authUserId: string): Promise<boolean> {
+  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  if (!profile) return false;
+  if (!publicSellerRegistryEligible(profile)) return false;
+  if (BLOCKED_PUBLIC.has((profile.partnerStatus ?? "").toLowerCase())) return false;
+  return publicSellerProgramApproved(profile.partnerStatus);
+}
+
+async function loadCspPartner(authUserId: string): Promise<{ id: string; status: string } | null> {
+  try {
+    const admin = createServiceRoleClient();
+    const { data, error } = await admin
+      .from("csp_partner_profiles")
+      .select("id, status")
+      .eq("auth_user_id", authUserId)
+      .maybeSingle();
+    if (error || !data?.id || typeof data.id !== "string") return null;
+    return { id: data.id, status: typeof data.status === "string" ? data.status : "" };
+  } catch {
+    return null;
+  }
+}
+
+/** Create the canonical CSP row for an eligible public applicant. Never opens sales. */
+export async function ensureCanonicalCspPartnerForPublicSeller(input: {
+  supabase: SupabaseClient;
+  authUserId: string;
+}): Promise<{ partnerId: string | null; status: string | null }> {
+  const profile = await loadPublicSellerCanonicalProfile(input.authUserId);
+  if (!profile || !publicSellerRegistryEligible(profile)) {
+    return { partnerId: null, status: null };
+  }
+  if (BLOCKED_PUBLIC.has((profile.partnerStatus ?? "").toLowerCase())) {
+    return { partnerId: null, status: null };
+  }
+
+  const existing = await loadCspPartner(input.authUserId);
+  if (existing) return { partnerId: existing.id, status: existing.status };
+
+  const fullName = profile.fullName ?? "";
+  const country = (profile.country ?? "").toUpperCase();
+  if (fullName.length < 2 || !/^[A-Z]{2}$/.test(country)) {
+    return { partnerId: null, status: null };
+  }
+
+  const registered = await callCspRpc(input.supabase, "csp_register_partner_application", {
+    p_payload: {
+      fullName,
+      country,
+      termsAccepted: true,
+      certificationUnderstood: true,
+      infoAccurateConfirmed: true,
+    },
+  });
+  if (!registered.ready || !registered.data || typeof registered.data !== "object") {
+    const again = await loadCspPartner(input.authUserId);
+    return { partnerId: again?.id ?? null, status: again?.status ?? null };
+  }
+  const row = registered.data as Record<string, unknown>;
+  return {
+    partnerId: typeof row.partner_id === "string" ? row.partner_id : null,
+    status: typeof row.status === "string" ? row.status : "under_review",
+  };
+}
+
+export async function syncAcademyLearnerCertification(supabase: SupabaseClient): Promise<void> {
+  try {
+    await supabase.rpc("csp_sync_academy_learner_certification");
+  } catch {
+    // Dual-gate sync stays fail-closed when the RPC is unavailable.
+  }
+}
+
+/**
+ * Platform approval promotes the existing CSP partner to a selling status.
+ * Sales still stay closed until certification and the product certificate pass.
+ */
+export async function promoteCanonicalCspAfterPublicApproval(input: {
+  supabase: SupabaseClient;
+  profileId: string;
+}): Promise<void> {
+  try {
+    const admin = createServiceRoleClient();
+    const { data: profile } = await admin
+      .from("growth_partner_app_profiles")
+      .select("auth_user_id, organization_id, partner_status")
+      .eq("id", input.profileId)
+      .maybeSingle();
+    const authUserId = asText(profile?.auth_user_id);
+    if (!authUserId || !publicSellerProgramApproved(asText(profile?.partner_status))) return;
+
+    const loaded = await loadPublicSellerCanonicalProfile(authUserId);
+    if (!loaded || !publicSellerRegistryEligible(loaded)) return;
+
+    const partner = await loadCspPartner(authUserId);
+    if (!partner || BLOCKED_CSP.has(partner.status.toLowerCase())) return;
+    if (isCspPublicSellingStatus(partner.status)) return;
+
+    await callCspRpc(input.supabase, "csp_set_partner_status", {
+      p_partner_id: partner.id,
+      p_status: "active",
+      p_reason: "Public seller program approval",
+    });
+  } catch {
+    // Approval itself already succeeded. Selling promotion stays fail-closed.
+  }
+}
+
+export async function preparePublicSellerSalesJourney(input: {
+  supabase: SupabaseClient;
+  authUserId: string;
+}): Promise<PublicSellerCanonicalProfile | null> {
+  await syncAcademyLearnerCertification(input.supabase);
+  const profile = await loadPublicSellerCanonicalProfile(input.authUserId);
+  if (!profile) return null;
+  await ensureCanonicalCspPartnerForPublicSeller(input);
+  await syncAcademyLearnerCertification(input.supabase);
+  return loadPublicSellerCanonicalProfile(input.authUserId);
+}
+
+export async function loadPublicSellerProductSaleState(authUserId: string): Promise<{
+  profile: PublicSellerCanonicalProfile | null;
+  cspStatus: string | null;
+  productCertificationPassed: boolean;
+}> {
+  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  if (!profile) {
+    return { profile: null, cspStatus: null, productCertificationPassed: false };
+  }
+  const partner = await loadCspPartner(authUserId);
+  if (!partner) {
+    return { profile, cspStatus: null, productCertificationPassed: false };
+  }
+  try {
+    const admin = createServiceRoleClient();
+    const { data } = await admin
+      .from("csp_product_certifications")
+      .select("status")
+      .eq("partner_id", partner.id)
+      .eq("status", "passed")
+      .limit(1);
+    return {
+      profile,
+      cspStatus: partner.status,
+      productCertificationPassed: Array.isArray(data) && data.length > 0,
+    };
+  } catch {
+    return { profile, cspStatus: partner.status, productCertificationPassed: false };
+  }
+}
