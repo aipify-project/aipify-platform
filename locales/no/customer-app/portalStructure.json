@@ -7122,7 +7122,7 @@
         "businessPackAdoption": "Forretningspakkevedtak",
         "strategicExecution": "Strategisk gjennomføring",
         "riskResilience": "Risiko og resiliens",
-        "automationReadiness": "Automatisering Leslighet",
+        "automationReadiness": "Automatiseringsberedskap",
         "organizationalIntelligence": "Organisasjonsinnsikt"
       },
       "priorityLevels": {
@@ -7865,7 +7865,7 @@
         "technologyReadiness": "Teknologisk gjengivelse",
         "securityReadiness": "Sikkerhetslesighet",
         "complianceReadiness": "Overensstemmelse",
-        "growthReadiness": "Vekst Leslighet",
+        "growthReadiness": "Vekstberedskap",
         "identifiedGaps": "Identifiserte Gaps",
         "allAssessments": "Alle residievurderinger",
         "recommendations": "Anbefalte handlinger",
@@ -8306,7 +8306,7 @@
         "all": "All"
       },
       "dashboard": {
-        "readinessScore": "Fremtidens Leslighetsscore",
+        "readinessScore": "Fremtidens beredskapsscore",
         "alignmentScore": "Strategisk justeringsresultat",
         "progressScore": "Fremtidige fremskritt",
         "completenessScore": "Planlegging Complete Score",
