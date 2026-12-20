@@ -277,7 +277,7 @@ export default async function AppLayout({
     },
     country: {
       title: t("shell.appGrowth.countryTitle"),
-      body: t("shell.appGrowth.countryBody"),
+      body: t("customerApp.portalStructure.accountProfile.countryStartBody"),
       askKompis: t("shell.personalWorkspace.askKompis"),
       fallback: t("shell.appGrowth.countryFallback"),
       sourceChecked: t("shell.appGrowth.sourceChecked"),
