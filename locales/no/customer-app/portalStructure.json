@@ -2000,7 +2000,10 @@
         "profileChangeTitle": "Endring av kunde- eller firmaopplysninger",
         "profileChangeDescription": "Beskriv hvilke kunde- eller firmafelt som skal oppdateres (navn, telefon, adresse). Ikke inkluder passord eller betalingsopplysninger."
       },
-      "requestCreated": "Kundeservicehenvendelse opprettet"
+      "requestCreated": "Kundeservicehenvendelse opprettet",
+      "loadErrorTitle": "Kundeservice kunne ikke lastes",
+      "loadErrorBody": "Kundeservicesaker krever et aktivt arbeidsområde. Du kan fortsatt bruke Kompis-hjelpen fra selgervelkomsten mens søknaden behandles.",
+      "retry": "Prøv igjen"
     },
     "supportHistory": {
       "eyebrow": "SUPPORT",

@@ -54,6 +54,10 @@ export function isSellerSupportSurface(pathname: string | null | undefined): boo
   return (
     pathname === "/app/notifications" ||
     pathname.startsWith("/app/notifications/") ||
+    pathname === "/app/account/notifications" ||
+    pathname.startsWith("/app/account/notifications/") ||
+    pathname === "/app/account/notification-settings" ||
+    pathname.startsWith("/app/account/notification-settings/") ||
     pathname === "/app/support" ||
     pathname.startsWith("/app/support/")
   );

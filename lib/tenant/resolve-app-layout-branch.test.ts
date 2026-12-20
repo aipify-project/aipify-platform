@@ -51,6 +51,8 @@ assert.equal(isSellerAppSurface("/app/academy/studio"), false);
 assert.equal(isSellerAppSurface("/app/profile"), true);
 assert.equal(isSellerAppSurface("/app/profile/"), true);
 assert.equal(isSellerAppSurface("/app/notifications"), true);
+assert.equal(isSellerAppSurface("/app/account/notifications"), true);
+assert.equal(isSellerAppSurface("/app/account/notification-settings"), true);
 assert.equal(isSellerAppSurface("/app/support"), true);
 assert.equal(isSellerAppSurface("/app/support/requests"), true);
 assert.equal(isSellerAppSurface("/app/executive"), false);

@@ -603,7 +603,10 @@
         "profileChangeDescription": "Describa qué campos de cliente o empresa deben actualizarse (nombre, teléfono, dirección). No incluya contraseñas ni datos de pago.",
         "dismissSuccess": "Cerrar"
       },
-      "requestCreated": "Solicitud de atención al cliente creada"
+      "requestCreated": "Solicitud de atención al cliente creada",
+      "loadErrorTitle": "No se pudo cargar el servicio de atención",
+      "loadErrorBody": "Los casos de atención al cliente necesitan un espacio de trabajo activo. Puede seguir usando la ayuda de Buddy desde la bienvenida de vendedor mientras se revisa la solicitud.",
+      "retry": "Intentar de nuevo"
     },
     "supportAssistant": {
       "title": "Support Assistant",

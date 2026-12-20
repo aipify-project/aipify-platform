@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import {
+  isNotificationInboxReady,
   isNotificationOrganizationReady,
+  isSellerApplicationNotificationAccess,
   organizationTenantScopeKey,
   resolveNotificationOrganizationKey,
   resolveStableNotificationRequestKey,
@@ -31,12 +33,38 @@ assert.equal(
   resolveStableNotificationRequestKey(readyContext, "user-42"),
   "org-unonight:customer-1:user-42",
 );
+assert.equal(resolveStableNotificationRequestKey(null, "user-42"), "::user-42");
+assert.equal(resolveStableNotificationRequestKey(null, null), null);
 assert.equal(isNotificationOrganizationReady(readyContext), true);
 assert.equal(
   isNotificationOrganizationReady({ ...readyContext, state: "organization_missing" }),
   false,
 );
 assert.equal(isNotificationOrganizationReady({ ...readyContext, has_customer: false }), false);
+assert.equal(
+  isSellerApplicationNotificationAccess({ sellerApplicationExists: true, userId: "user-42" }),
+  true,
+);
+assert.equal(
+  isSellerApplicationNotificationAccess({ sellerApplicationExists: false, userId: "user-42" }),
+  false,
+);
+assert.equal(
+  isNotificationInboxReady({
+    context: { ...readyContext, state: "subscription_inactive", has_app_access: false },
+    sellerApplicationExists: true,
+    userId: "user-42",
+  }),
+  true,
+);
+assert.equal(
+  isNotificationInboxReady({
+    context: { ...readyContext, state: "membership_missing", has_app_access: false, has_customer: false },
+    sellerApplicationExists: false,
+    userId: "user-42",
+  }),
+  false,
+);
 assert.equal(
   organizationTenantScopeKey("org-unonight:customer-1:user-42"),
   "org-unonight:customer-1",

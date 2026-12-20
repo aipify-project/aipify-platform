@@ -11,9 +11,8 @@ export function resolveStableNotificationRequestKey(
   context: AppOrganizationContext | null,
   userId: string | null,
 ): string | null {
-  if (!context) return null;
-  const organizationId = context.organization_id ?? "";
-  const customerId = context.customer_id ?? "";
+  const organizationId = context?.organization_id ?? "";
+  const customerId = context?.customer_id ?? "";
   const uid = userId ?? "";
   if (!organizationId && !customerId && !uid) return null;
   return `${organizationId}:${customerId}:${uid}`;
@@ -26,6 +25,28 @@ export function isNotificationOrganizationReady(
     context?.state === "ready" &&
     context.has_app_access === true &&
     context.has_customer === true
+  );
+}
+
+/** Seller applicants keep session-scoped notifications without a paid workspace. */
+export function isSellerApplicationNotificationAccess(input: {
+  sellerApplicationExists: boolean;
+  userId: string | null;
+}): boolean {
+  return input.sellerApplicationExists && Boolean(input.userId?.trim());
+}
+
+export function isNotificationInboxReady(input: {
+  context: AppOrganizationContext | null;
+  sellerApplicationExists: boolean;
+  userId: string | null;
+}): boolean {
+  return (
+    isNotificationOrganizationReady(input.context) ||
+    isSellerApplicationNotificationAccess({
+      sellerApplicationExists: input.sellerApplicationExists,
+      userId: input.userId,
+    })
   );
 }
 

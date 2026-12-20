@@ -41,12 +41,12 @@ import {
   nextPreferencesStatusOnManualRetry,
 } from "@/lib/app/notifications/preferences-load-state";
 import {
-  isNotificationOrganizationReady,
+  isNotificationInboxReady,
   organizationTenantScopeKey,
-  resolveStableNotificationRequestKey,
 } from "@/lib/app/notifications/organization-context-gate";
 import {
   buildStableNotificationRequestKey,
+  fetchSellerApplicationNotificationAccess,
   resolveNotificationAuthUserId,
 } from "@/components/app/notifications/useNotificationOrganizationGate";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
@@ -172,7 +172,6 @@ export function UnifiedNotificationFeedProvider({
         authUserIdRef.current = await resolveNotificationAuthUserId();
       }
       const context = await fetchOrganizationContext();
-      if (!context) return { context: null, stableKey: null };
       const stableKey = buildStableNotificationRequestKey(context, authUserIdRef.current);
       return { context, stableKey };
     } catch {
@@ -183,12 +182,15 @@ export function UnifiedNotificationFeedProvider({
   const ensureOrgReady = useCallback(async (): Promise<boolean> => {
     try {
       const { context, stableKey } = await resolveStableKey();
-      if (!context) {
-        orgContextRef.current = { key: null, ready: false };
+      const ready = isNotificationInboxReady({
+        context,
+        sellerApplicationExists: await fetchSellerApplicationNotificationAccess(),
+        userId: authUserIdRef.current,
+      });
+      if (!ready) {
+        orgContextRef.current = { key: stableKey, ready: false };
         return false;
       }
-
-      const ready = isNotificationOrganizationReady(context);
       const tenantScope = organizationTenantScopeKey(stableKey);
       const previousScope = organizationTenantScopeKey(orgContextRef.current.key);
 
@@ -230,7 +232,13 @@ export function UnifiedNotificationFeedProvider({
         return;
       }
 
-      if (!context || !isNotificationOrganizationReady(context)) {
+      if (
+        !isNotificationInboxReady({
+          context,
+          sellerApplicationExists: await fetchSellerApplicationNotificationAccess(),
+          userId: authUserIdRef.current,
+        })
+      ) {
         if (process.env.NODE_ENV !== "production") {
           console.warn(
             "[UnifiedNotificationFeedProvider] preferences skipped",
@@ -288,7 +296,7 @@ export function UnifiedNotificationFeedProvider({
 
     void (async () => {
       const { context, stableKey } = await resolveStableKey();
-      if (cancelled || !stableKey || !context) return;
+      if (cancelled || !stableKey) return;
 
       const tenantScope = organizationTenantScopeKey(stableKey);
       const previousScope = organizationTenantScopeKey(orgContextRef.current.key);
@@ -300,7 +308,11 @@ export function UnifiedNotificationFeedProvider({
 
       orgContextRef.current = {
         key: stableKey,
-        ready: isNotificationOrganizationReady(context),
+        ready: isNotificationInboxReady({
+          context,
+          sellerApplicationExists: await fetchSellerApplicationNotificationAccess(),
+          userId: authUserIdRef.current,
+        }),
       };
       setStableRequestKey(stableKey);
     })();

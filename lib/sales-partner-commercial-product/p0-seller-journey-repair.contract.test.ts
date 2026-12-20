@@ -9,7 +9,14 @@ const read = (path: string) => readFileSync(join(root, path), "utf8");
 
 assert.equal(GROWTH_PARTNER_APP_ROUTE, "/app/sales-partner");
 assert.equal(isSellerAppSurface("/app/notifications"), true);
+assert.equal(isSellerAppSurface("/app/account/notifications"), true);
 assert.equal(isSellerAppSurface("/app/support/requests"), true);
+const notificationGate = read("components/app/notifications/useNotificationOrganizationGate.ts");
+assert.match(notificationGate, /growth-partner-application-status/);
+assert.match(notificationGate, /isNotificationInboxReady/);
+const preferencesRoute = read("app/api/presence/preferences/route.ts");
+assert.match(preferencesRoute, /loadPublicSellerCanonicalProfile/);
+assert.match(preferencesRoute, /if \(!sellerProfile\) return access.response/);
 
 const overview = read("app/app/sales-partner/page.tsx");
 assert.doesNotMatch(overview, /PartnersHome/);
