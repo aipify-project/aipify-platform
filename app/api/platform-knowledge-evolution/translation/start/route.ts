@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { assertPaidTranslationStartAllowed } from "@/lib/platform-knowledge-translation";
-import { listCoreTranslationJobs } from "@/lib/platform-knowledge-translation/core-job-store";
+import {
+  listCoreTranslationJobs,
+  recordCoreTranslationUnit,
+  startCoreTranslationJob,
+} from "@/lib/platform-knowledge-translation/core-job-store";
 import {
   executeKnowledgeTranslationJob,
   isKnowledgeTranslationMockAllowed,
@@ -53,11 +57,38 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (job.persistence === "core_rpc") {
+      await startCoreTranslationJob(supabase, job.jobId);
+    }
+
     const executed = await executeKnowledgeTranslationJob({
       supabase,
       job,
       mode: mockAllowed && !paidArmed ? "mock" : "provider",
     });
+
+    if (job.persistence === "core_rpc") {
+      for (const unit of executed.results) {
+        const planned = job.plan.units.find(
+          (row) =>
+            row.identityKey === unit.identityKey && row.targetLocale === unit.targetLocale,
+        );
+        await recordCoreTranslationUnit(supabase, {
+          job_id: job.jobId,
+          kind: planned?.kind ?? "article",
+          identity_key: unit.identityKey,
+          source_article_id: planned?.sourceArticleId ?? null,
+          source_external_id: planned?.sourceExternalId ?? unit.identityKey,
+          source_locale: planned?.sourceLocale ?? job.plan.sourceLocale,
+          source_revision: planned?.sourceRevision ?? "",
+          target_locale: unit.targetLocale,
+          action: planned?.action ?? "translate",
+          status: unit.status,
+          draft_article_id: unit.draftArticleId ?? null,
+          last_error: unit.error ?? null,
+        });
+      }
+    }
 
     if (job.persistence === "memory_dev") {
       updateMemoryTranslationJob(job.jobId, {
