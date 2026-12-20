@@ -30,29 +30,23 @@ export default async function AcademyPage() {
       includeMembershipSummary: false,
     }),
   ]);
-  const sellerOnly =
-    access.kind === "allowed" &&
-    (access.source === "tenant_seller" ||
-      access.source === "csp" ||
-      access.source === "growth");
-  if (access.kind === "allowed" && (access.source === "csp" || access.source === "growth")) {
+  const supabase = await createClient();
+  const user = await getAuthenticatedUserFromSession(supabase);
+  const learner = user
+    ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
+    : { allowed: false, membershipOnly: false };
+  // Only approved Aipify sellers leave company Academy for seller Academy.
+  // Merchant sellers, pending Aipify applicants, and ordinary APP members stay here.
+  if (learner.allowed && !learner.membershipOnly) {
     redirect(SELLER_ACADEMY_HUB_ROUTE);
   }
-  if (access.kind === "denied" || access.kind === "unauthorized") {
-    const supabase = await createClient();
-    const user = await getAuthenticatedUserFromSession(supabase);
-    if (user) {
-      const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
-      if (learner.allowed && !learner.membershipOnly) {
-        redirect(SELLER_ACADEMY_HUB_ROUTE);
-      }
-    }
-  }
-  const showStudio = context.state === "ready" && !sellerOnly;
+  const showStudio =
+    context.state === "ready" && !(learner.allowed && !learner.membershipOnly);
 
   return (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
-      {access.kind === "allowed" && access.source === "tenant_seller" ? (
+      {(access.kind === "allowed" && access.source === "tenant_seller") ||
+      learner.membershipOnly ? (
         <MerchantSellerWorkspaceNavLoader />
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-4">

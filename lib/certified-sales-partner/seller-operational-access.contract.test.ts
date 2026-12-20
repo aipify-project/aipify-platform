@@ -42,6 +42,10 @@ test("operational seller material and sales-link APIs require program approval",
     /denyPendingCspOperationalAccess/,
   );
   assert.match(
+    read("app/api/app/sales-partner/materials/route.ts"),
+    /membershipOnly/,
+  );
+  assert.match(
     read("app/api/academy-studio/overview/route.ts"),
     /has_access/,
   );

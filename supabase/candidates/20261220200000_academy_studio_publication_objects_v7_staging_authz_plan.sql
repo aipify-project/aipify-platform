@@ -39,6 +39,7 @@ declare
   v_eligible uuid;
   v_inactive_user uuid;
   v_inactive_org uuid;
+  v_company_seller uuid;
   v_platform_course uuid;
   v_seller_course uuid;
   v_company_course uuid;
@@ -69,6 +70,7 @@ declare
   v_pending_action_ok boolean := false;
   v_pending_center_ok boolean := false;
   v_cross_action_ok boolean := false;
+  v_independent_ok boolean := false;
   v_jwt_ok boolean := false;
 begin
   select c.id into v_platform_course
@@ -144,6 +146,31 @@ begin
   where pa.auth_user_id is not null
   order by pa.auth_user_id
   limit 1;
+
+  select p.auth_user_id into v_company_seller
+  from public.sales_partner_program_memberships m
+  join public.sales_partner_programs pr on pr.id = m.program_id
+  join public.users u on u.id = m.seller_user_id or u.auth_user_id = m.seller_user_id
+  join public.csp_partner_profiles p on p.auth_user_id = u.auth_user_id
+  where m.role = 'seller'
+    and m.status = 'active'
+    and pr.kind = 'tenant_commercial'
+    and p.auth_user_id is not null
+  order by p.auth_user_id
+  limit 1;
+
+  if v_company_seller is null then
+    select u.auth_user_id into v_company_seller
+    from public.sales_partner_program_memberships m
+    join public.sales_partner_programs pr on pr.id = m.program_id
+    join public.users u on u.id = m.seller_user_id or u.auth_user_id = m.seller_user_id
+    where m.role = 'seller'
+      and m.status = 'active'
+      and pr.kind = 'tenant_commercial'
+      and u.auth_user_id is not null
+    order by u.auth_user_id
+    limit 1;
+  end if;
 
   select u.auth_user_id, ou.organization_id
     into v_inactive_user, v_inactive_org
@@ -775,6 +802,40 @@ begin
         else
           insert into v7_authz_results values (
             'company_admin_cannot_update_other_tenant_course', 'FAIL', 'cross_tenant_studio_update_succeeded'
+          );
+        end if;
+    end;
+  end if;
+
+  -- POSITIVE: blocked Aipify seller status does not disable merchant-seller membership
+  if v_company_seller is null then
+    insert into v7_authz_results values (
+      'blocked_aipify_keeps_merchant_seller_membership', 'FAIL', 'required_staging_fixture_unavailable'
+    );
+  else
+    begin
+      if to_regclass('public.csp_partner_profiles') is not null then
+        update public.csp_partner_profiles
+        set status = 'suspended'
+        where auth_user_id = v_company_seller;
+      end if;
+      if to_regclass('public.growth_partner_app_profiles') is not null then
+        update public.growth_partner_app_profiles
+        set partner_status = 'suspended'
+        where auth_user_id = v_company_seller;
+      end if;
+      v_independent_ok := public._academy_studio_user_company_seller(v_company_seller, null) is true
+        and public._academy_studio_user_aipify_seller(v_company_seller) is not true;
+      raise exception 'v7_authz_rollback_independent_membership' using errcode = 'P0001';
+    exception
+      when others then
+        if sqlerrm = 'v7_authz_rollback_independent_membership' and v_independent_ok then
+          insert into v7_authz_results values (
+            'blocked_aipify_keeps_merchant_seller_membership', 'PASS', 'merchant_membership_independent_of_aipify_block'
+          );
+        else
+          insert into v7_authz_results values (
+            'blocked_aipify_keeps_merchant_seller_membership', 'FAIL', 'aipify_block_disabled_merchant_membership'
           );
         end if;
     end;

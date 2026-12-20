@@ -34,6 +34,12 @@ test("Academy seller APIs require eligible partner access", () => {
   assert.doesNotMatch(learner, /"certification_required"/);
   assert.match(learner, /suspended/);
   assert.match(helper, /requireCspAcademyCertificateAccess/);
+  assert.match(helper, /membershipOnly/);
+  assert.match(read("app/app/academy/page.tsx"), /membershipOnly/);
+  assert.match(
+    read("app/app/sales-partner/template.tsx"),
+    /learner.membershipOnly/,
+  );
   for (const route of ACADEMY_API_ROUTES) {
     const src = read(route);
     assert.match(src, /requireCspAcademyApiAccess/, route);

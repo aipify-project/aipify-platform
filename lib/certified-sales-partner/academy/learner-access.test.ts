@@ -39,6 +39,10 @@ test("blocked Aipify status does not globally deny a separate company membership
     "utf8",
   );
   assert.match(src, /membershipOnly/);
+  assert.match(src, /Aipify sellers train in seller Academy only after program approval/);
+  assert.match(src, /Merchant sellers keep company Academy/);
+  assert.match(src, /Sales Partner module owners keep owner surfaces/);
+  assert.match(src, /Ordinary APP members keep tenant Academy/);
   assert.match(src, /loadSellerAuthorizedCompaniesForPanel/);
   assert.match(src, /aipifyBlocked/);
   assert.match(src, /registryCancelled/);
