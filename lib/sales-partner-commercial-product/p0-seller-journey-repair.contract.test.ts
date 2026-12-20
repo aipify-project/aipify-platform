@@ -48,6 +48,10 @@ assert.doesNotMatch(
 const salesLayout = read("app/app/sales-partner/layout.tsx");
 assert.match(salesLayout, /CspSalesPartnerAppShell/);
 assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
+assert.match(salesLayout, /publicSellerAwaitingProgramDecision/);
+assert.match(salesLayout, /sellerApplicationVisibleStatusKey/);
+assert.match(salesLayout, /access.kind === "unavailable"/);
+assert.match(overview, /temporarily_unavailable/);
 
 const appLayout = read("app/app/layout.tsx");
 assert.match(appLayout, /publicSellerExistingApplicationAccess/);
@@ -62,8 +66,16 @@ assert.match(appLayout, /salesPartnerGuestSurface \?/);
 assert.match(appLayout, /UnifiedNotificationFeedProvider/);
 
 const salesLayoutDenied = read("app/app/sales-partner/layout.tsx");
-assert.match(salesLayoutDenied, /!publicSellerBlockedStatus\(profile\)/);
+assert.match(salesLayoutDenied, /publicSellerBlockedStatus\(profile\)/);
 assert.match(salesLayoutDenied, /SellerApplicationStatusPanel/);
+assert.match(
+  read("lib/platform/public-seller-application-review.ts"),
+  /countDedupedSellerApplicationsToReview/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
+  /countDedupedSellerApplicationsToReview/,
+);
 assert.match(salesLayoutDenied, /SellerAppDeniedNotice/);
 assert.doesNotMatch(salesLayoutDenied, /AipifySystemNotice/);
 const sellerDeniedNotice = read("components/app/sales-partner-commercial/SellerAppDeniedNotice.tsx");

@@ -103,6 +103,37 @@ export function countPublicSellerApplicationsToReview(
   return applications.filter((row) => publicSellerApplicationNeedsReview(row.partnerStatus)).length;
 }
 
+const CSP_PENDING = new Set(["registered", "under_review", "needs_information"]);
+
+/**
+ * One pending review per application. Public applications and CSP rows for the
+ * same person are not added together.
+ */
+export function countDedupedSellerApplicationsToReview(input: {
+  publicApplications: Array<{ partnerStatus: string | null; email?: string | null }>;
+  cspPartners: Array<{ status: string | null; email?: string | null }> | null;
+  cspPendingCount: number;
+}): number {
+  const publicPending = input.publicApplications.filter((row) =>
+    publicSellerApplicationNeedsReview(row.partnerStatus),
+  );
+  const publicEmails = new Set(
+    publicPending
+      .map((row) => row.email?.trim().toLowerCase() ?? "")
+      .filter(Boolean),
+  );
+  if (!input.cspPartners) {
+    return Math.max(publicPending.length, input.cspPendingCount);
+  }
+  const cspOnlyPending = input.cspPartners.filter((row) => {
+    const status = (row.status ?? "").trim().toLowerCase();
+    if (!CSP_PENDING.has(status)) return false;
+    const email = row.email?.trim().toLowerCase() ?? "";
+    return !email || !publicEmails.has(email);
+  }).length;
+  return publicPending.length + cspOnlyPending;
+}
+
 export function publicSellerApplicationDetailHref(profileId: string): string {
   return `/platform/sellers/applications/${encodeURIComponent(profileId)}`;
 }

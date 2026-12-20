@@ -24,7 +24,8 @@ export function isCspPartnerPortalStatusAllowed(status: unknown): status is CspP
 }
 
 /**
- * Pending applicants may enter the seller panel, Academy, and payout setup.
+ * Pending applicants may enter application status, profile, and payout setup.
+ * Operational seller Academy for this new journey opens after approval.
  * This does not grant approval, certification, or product-specific sales rights.
  */
 export const CSP_PARTNER_PANEL_ALLOWED_STATUSES = [
