@@ -7,6 +7,7 @@ export const CUSTOMER_360_TABS = [
   "subscription",
   "sales",
   "support",
+  "users",
   "technical",
 ] as const;
 

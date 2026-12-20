@@ -263,6 +263,13 @@ test("search and filters", () => {
     filterPlatformLicenses(rows, { productCode: "app_subscription" }).length,
     2,
   );
+  assert.equal(
+    filterPlatformLicenses(
+      [{ ...rows[0], licensedProductKeys: ["sales_partner_commercial"] }, rows[1]],
+      { productCode: "sales_partner" },
+    ).length,
+    1,
+  );
   assert.equal(filterPlatformLicenses(rows, { countryCode: "NO" }).length, 1);
   assert.equal(filterPlatformLicenses(rows, {}).length, 2);
 });

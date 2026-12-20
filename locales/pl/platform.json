@@ -369,7 +369,7 @@
     "communications": "Komunikacja",
     "superRoleAccess": "Role i dostępy",
     "sellersOverview": "Sprzedawcy",
-    "sellersPartners": "Partnerzy",
+    "sellersPartners": "Rejestr sprzedawców Aipify",
     "sellersProducts": "Produkty",
     "sellersCommissionRates": "Stawki prowizji",
     "sellersAttribution": "Linki sprzedażowe",
@@ -1024,7 +1024,7 @@
         "errorGeneric": "Nie udało się zaktualizować kontaktu. Spróbuj ponownie.",
         "errorForbidden": "Nie masz uprawnień do aktualizacji tego kontaktu.",
         "errorPhone": "Podaj prawidłowy numer telefonu w formacie międzynarodowym.",
-        "errorCoreGatePending": "Aktualizacje kontaktu są przygotowane, ale oczekują na zatwierdzenie Core przed zapisaniem."
+        "errorCoreGatePending": "Nie udało się zapisać aktualizacji kontaktu. Spróbuj ponownie."
       },
       "companyAddress": {
         "title": "Adres firmy",
@@ -1037,10 +1037,10 @@
         "country": "Kraj",
         "website": "Strona internetowa",
         "sameAsCompany": "Taki sam jak adres firmy",
-        "readOnlyNote": "Adres firmy i faktury może zaktualizować administrator platformy, gdy zapis adresu zostanie włączony dla tej przestrzeni. Prawna nazwa firmy i numer organizacji pozostają na osobnej ścieżce wysokiego ryzyka.",
+        "readOnlyNote": "Administrator platformy może zaktualizować adres firmy i adres faktury. Nazwa prawna i numer organizacji korzystają ze ścieżki wysokiego ryzyka.",
         "unavailable": "Niedostępne",
         "companyPhone": "Telefon firmowy",
-        "legalLockedNote": "Prawna nazwa firmy i numer organizacji wymagają osobnej zgody wysokiego ryzyka i pozostają zablokowane tutaj.",
+        "legalLockedNote": "Nazwę prawną firmy i numer organizacji edytuje się przez potwierdzenie wysokiego ryzyka poniżej.",
         "invoiceNotRegistered": "Adres do faktury nie jest zarejestrowany",
         "needsVerification": "Wymaga weryfikacji",
         "needsVerificationBody": "Zapisany adres do faktury wygląda na placeholder i wymaga weryfikacji, zanim zostanie uznany za gotowy do rozliczeń. Użyj Edytuj dane firmy i wybierz Taki sam jak adres firmy albo wprowadź zweryfikowany osobny adres do faktury."
@@ -1070,7 +1070,9 @@
           "credited": "Uznana",
           "zero_open": "Brak kwoty do zapłaty",
           "other": "Inny status"
-        }
+        },
+        "placeholderPaid": "Opłacone dokumenty bez zweryfikowanej płatności",
+        "verifiedPaidNote": "Liczba opłaconych faktur i zweryfikowane sumy płatności nie obejmują dokumentów oznaczonych jako opłacone bez zweryfikowanej płatności."
       },
       "highRiskIdentityNote": "Tożsamość prawna i e-mail kontaktowy wymagają procesu wysokiego ryzyka.",
       "supportOpenCases": "Otwarte zgłoszenia",
@@ -1135,7 +1137,9 @@
         "not_entitled": "Bez licencji",
         "suspended": "Zawieszony",
         "unavailable": "Niedostępny",
-        "unknown": "Nieznany"
+        "unknown": "Nieznany",
+        "trial": "Okres próbny",
+        "expired": "Wygasły"
       },
       "activatedServicesVerified": "Zweryfikowane aktywacje",
       "activatedServicesUnavailable": "Liczba aktywacji niedostępna",
@@ -1173,7 +1177,104 @@
         "merchant_invite": "Zaproszenie firmy",
         "merchant_recruitment": "Strona rekrutacyjna firmy",
         "website_install": "Instalacja witryny"
-      }
+      },
+      "tabUsers": "Użytkownicy",
+      "scope": {
+        "membersTitle": "Użytkownicy i członkostwa",
+        "membersDefinition": "Zarejestrowani użytkownicy to unikalne osoby z członkostwem w tej organizacji klienta, w tym właściciel. Aktywni użytkownicy to członkostwa obecnie aktywne.",
+        "registeredMembers": "Zarejestrowani użytkownicy",
+        "activeMembers": "Aktywni użytkownicy",
+        "memberName": "Nazwa",
+        "memberRole": "Rola",
+        "memberStatus": "Status",
+        "memberJoined": "Dołączył",
+        "memberLastLogin": "Ostatnie logowanie",
+        "memberNeverLoggedIn": "Brak zarejestrowanego logowania",
+        "membersUnavailable": "Nie udało się wczytać członkostw.",
+        "membersEmpty": "Brak zarejestrowanych użytkowników powiązanych z tym klientem.",
+        "salesMerchantTitle": "Program Sales Partner klienta",
+        "salesMerchantIntro": "To własny moduł Sales Partner klienta. Jest oddzielony od rejestru sprzedawców Aipify.",
+        "salesPlan": "Plan",
+        "salesCapacity": "Pojemność sprzedawców",
+        "salesProgramStatus": "Status programu",
+        "salesActiveSellers": "Aktywni sprzedawcy",
+        "salesNotLicensed": "Sales Partner nie jest licencjonowany dla tego klienta.",
+        "salesUnavailable": "Nie udało się wczytać statusu Sales Partner.",
+        "salesSetupIncomplete": "Uprawnienie produktu jest aktywne. Konfiguracja programu jest niekompletna albo żaden sprzedawca nie jest jeszcze aktywny.",
+        "salesAcquisitionTitle": "Zakupy od Aipify i atrybucja sprzedawcy",
+        "salesAcquisitionIntro": "Pokazuje przypisane rejestracje i kwalifikowane sprzedaże Aipify dla tego klienta. Klient bezpośredni nie ma sprzedawcy bez rzeczywistej atrybucji.",
+        "salesAcquisitionEmpty": "Brak przypisanych rejestracji lub kwalifikowanych sprzedaży dla tego klienta.",
+        "salesQualifiedEmpty": "Brak kwalifikowanych sprzedaży dla tego klienta.",
+        "salesMerchantSalesEmpty": "Brak sprzedaży lub rozliczeń w programie Sales Partner tego klienta.",
+        "salesUnavailableLedger": "Nie udało się wczytać rekordów sprzedaży i prowizji.",
+        "salesKindRegistration": "Przypisane rejestracje",
+        "salesKindQualified": "Kwalifikowane sprzedaże",
+        "salesKindMerchantSale": "Sprzedaże merchant",
+        "salesKindSettlement": "Rozliczenia merchant",
+        "salesSeller": "Sprzedawca",
+        "salesStatus": "Typ i status",
+        "salesAmount": "Kwota",
+        "salesWhen": "Kiedy",
+        "supportTitle": "Sprawy wsparcia",
+        "supportUnavailable": "Nie udało się wczytać spraw wsparcia.",
+        "supportEmpty": "Brak spraw wsparcia dla tego klienta.",
+        "supportOpen": "Otwarte sprawy wsparcia",
+        "supportOpenCase": "Otwórz sprawę",
+        "memberRoles": {
+          "owner": "Właściciel",
+          "administrator": "Administrator",
+          "manager": "Kierownik",
+          "staff": "Pracownik",
+          "read_only": "Tylko odczyt",
+          "viewer": "Podgląd",
+          "support": "Wsparcie"
+        },
+        "memberStatuses": {
+          "active": "Aktywny",
+          "invited": "Zaproszony",
+          "pending": "Oczekuje",
+          "suspended": "Zawieszony",
+          "disabled": "Wyłączony"
+        },
+        "supportStatuses": {
+          "new": "Nowe",
+          "open": "Otwarte",
+          "in_progress": "W toku",
+          "waiting_for_customer": "Oczekuje na klienta",
+          "waiting_for_aipify": "Oczekuje na Aipify",
+          "resolved": "Rozwiązane",
+          "closed": "Zamknięte"
+        },
+        "salesStatuses": {
+          "registered": "Zarejestrowane",
+          "qualified": "Zakwalifikowane",
+          "pending": "Oczekuje",
+          "paid": "Wypłacone",
+          "reversed": "Odwrócone",
+          "starter": "Start",
+          "active": "Aktywny",
+          "suspended": "Zawieszony"
+        }
+      },
+      "legalIdentityEdit": {
+        "editLegalIdentity": "Edytuj tożsamość prawną",
+        "saveLegalIdentity": "Zapisz tożsamość prawną",
+        "cancel": "Anuluj",
+        "reasonLabel": "Uzasadnienie wewnętrzne",
+        "reasonPlaceholder": "Dlaczego tożsamość prawna się zmienia",
+        "confirmLabel": "Potwierdzam zmianę nazwy prawnej i numeru organizacji. Wystawione faktury pozostają bez zmian.",
+        "previousValue": "Obecne",
+        "nextValue": "Nowe",
+        "success": "Tożsamość prawna została zaktualizowana.",
+        "errorGeneric": "Nie udało się zaktualizować tożsamości prawnej. Spróbuj ponownie.",
+        "errorForbidden": "Nie masz uprawnień do aktualizacji tożsamości prawnej.",
+        "errorConflict": "Tożsamość prawna zmieniła się od wczytania strony. Odśwież i spróbuj ponownie.",
+        "errorDuplicate": "Ten numer organizacji jest już używany przez innego klienta w tym samym kraju.",
+        "errorCoreGatePending": "Aktualizacja tożsamości prawnej jest gotowa w panelu i stanie się dostępna po aktywacji chronionego zapisu Core."
+      },
+      "productGrantStarts": "Rozpoczęto",
+      "productGrantExpires": "Wygasa",
+      "productGrantCapacity": "Pojemność"
     },
     "createCustomer": "Utwórz klienta",
     "creation": {
@@ -1247,7 +1348,7 @@
       "prepareDuplicateAdvisory": "Skan rejestru znalazł możliwy duplikat. Unikalność Core jest nadal egzekwowana tylko przy tworzeniu Production.",
       "prepareCoreDeferred": "Autorytatywne odrzucenie duplikatu następuje dopiero przy późniejszej autoryzacji właściciela.",
       "prepareExecuteLocked": "Tworzenie Production jest poza tą pracą D1. Execute na /customers/prepare pozostaje fail-closed.",
-      "prepareProductSeparation": "Przygotowanie nigdy nie przypisuje admina, nie używa e-maila do auto-powiązania tenanta i nie przyznaje kompis_bedrift ani nie zmienia UnoNight.",
+      "prepareProductSeparation": "Przygotowanie nigdy nie przypisuje admina, nie używa e-maila do auto-powiązania tenanta i nie przyznaje Buddy Business ani nie zmienia innego klienta.",
       "agreementSectionTitle": "Umowa i zatwierdzenie właściciela — przygotowanie (D2)",
       "agreementSectionBody": "Tylko do odczytu — gotowość dla przyszłego klienta testowego Bedrift. Akceptacji prawnej nie można zweryfikować, dopóki nie istnieje źródło akceptacji Platform. Nie zapisujemy klienta, umowy ani planu komercyjnego.",
       "agreementPrepareAction": "Przygotuj gotowość umowy (D2)",
@@ -1602,7 +1703,7 @@
       "title": "Włączenie wewnętrznej piaskownicy",
       "summary": "Kontrakt Platformy dla przyszłej wewnętrznej piaskownicy Buddy Business. Nie jest aktywny. Nie utworzono klienta, zaproszenia ani uprawnienia.",
       "notLive": "Wewnętrzna piaskownica nie jest używalna. Helper Core i flagi Platform pozostają wyłączone.",
-      "orgnrCollisionUnoNight": "Podany numer organizacji jest już używany przez UnoNight. Nie konwertuj UnoNight na piaskownicę Bedrift.",
+      "orgnrCollisionUnoNight": "Podany numer organizacji jest już używany przez innego klienta. Nie konwertuj tego klienta na piaskownicę.",
       "entitlementExceptionPending": "Niefakturowane uprawnienie demo Bedrift wymaga osobnego apply SQL w Core. Subskrypcje komercyjne pozostają zablokowane dla klientów wewnętrznych.",
       "nextGateSqlOnly": "Następna decyzja właściciela: zastosuj wyłącznie SQL wyjątku uprawnień demo Bedrift. Bez tworzenia klienta w tym kroku."
     },
@@ -2093,11 +2194,11 @@
       "internalReason": "Powód wewnętrzny",
       "prepareAction": "Przygotuj plan dry-run",
       "prepareRunning": "Przygotowywanie…",
-      "executeLockedTitle": "Wykonanie zablokowane",
-      "executeLockedBody": "Produkcyjne zaproszenie/powiązanie jest wyłączone. Platform nie utworzy użytkowników auth, nie wyśle e-maila ani nie zapisze członkostwa, dopóki nie będzie nazwanej autoryzacji właściciela i podłączonej umowy zaproszenia.",
-      "executeUnavailable": "Wykonaj zaproszenie/powiązanie (wymaga autoryzacji właściciela)",
-      "deliveryNotConnected": "Dostarczanie zaproszeń nie jest podłączone. Core invite_organization_user to stub i nie wolno traktować go jako dostarczania e-maili.",
-      "noBedriftFromMembership": "Członkostwo ani rola admin nigdy nie przyznaje kompis_bedrift. Aktywacja Bedrift pozostaje osobnym krokiem właściciela.",
+      "executeLockedTitle": "Dostarczenie zaproszenia",
+      "executeLockedBody": "Upoważniony administrator platformy może utworzyć zaproszenie. Dostawa e-mail pozostaje odłączona do aktywacji chronionej bramki poczty. Członkostwo jest zapisywane dopiero po akceptacji zaproszonej osoby.",
+      "executeUnavailable": "Utwórz zaproszenie",
+      "deliveryNotConnected": "E-mail z zaproszeniem nie jest jeszcze podłączony. Utworzenie zaproszenia nie wysyła poczty.",
+      "noBedriftFromMembership": "Członkostwo lub rola administratora nigdy nie przyznaje Buddy Business. Dostęp do produktu pozostaje osobnym krokiem licencji.",
       "existingEmailAcceptNote": "Istniejący e-mail może być powiązany tylko przez wyraźną akceptację — nigdy przez ciche auto-powiązanie między tenantami.",
       "loading": "Ładowanie gotowości provisionowania administratora",
       "error": "Nie można załadować ani przygotować provisionowania administratora",
@@ -2110,10 +2211,10 @@
       "planReady": "Plan dry-run gotowy — brak efektów ubocznych",
       "sideEffectsNone": "Brak użytkownika auth, e-maila, zapisu członkostwa ani przyznania Bedrift w tym kroku.",
       "ownerApprovalChecklistTitle": "Lista kontrolna zatwierdzenia właściciela dla późniejszego execute",
-      "checklistNamedCustomer": "Nazwany identyfikator klienta na liście allowlist właściciela",
+      "checklistNamedCustomer": "Potwierdzenie uprawnionego administratora platformy",
       "checklistInviteContract": "Podłączona realna umowa invite/accept Core (nie stub)",
       "checklistExplicitAccept": "Ścieżka wyraźnej akceptacji dla istniejących tożsamości",
-      "checklistNoBedriftGrant": "Brak przyznania kompis_bedrift z tej akcji",
+      "checklistNoBedriftGrant": "Brak przyznania Buddy Business w tej akcji",
       "checklistAuditIdempotency": "Audyt + idempotencja apk- + bezpieczna kompensacja przy błędzie",
       "checks": {
         "customerPresentOk": "Identyfikator klienta jest obecny",
@@ -2126,7 +2227,11 @@
         "inviteDeliveryContractMissing": "Umowa dostarczania zaproszeń nie jest podłączona",
         "ownerExecuteAuthorizationOk": "Autoryzacja wykonania właściciela jest obecna",
         "ownerExecuteAuthorizationMissing": "Brak autoryzacji wykonania właściciela"
-      }
+      },
+      "executeAction": "Utwórz zaproszenie",
+      "executeRunning": "Tworzenie zaproszenia…",
+      "executeSuccess": "Zaproszenie utworzone. E-mail nie został wysłany. Zaproszona osoba musi zaakceptować, zanim członkostwo zostanie zapisane.",
+      "errorCoreGatePending": "Zapis zaproszenia jest gotowy w panelu i stanie się dostępny po aktywacji chronionego zapisu Core."
     },
     "internalCustomerCreatePath": {
       "title": "Wewnętrzna ścieżka tworzenia klienta",
@@ -2145,7 +2250,8 @@
     "statusCritical": "Krytyczne",
     "statusInfo": "Informacja",
     "statusUnknown": "Nieznane",
-    "columnCustomerNumber": "Numer klienta"
+    "columnCustomerNumber": "Numer klienta",
+    "filterProduct": "Produkt"
   },
   "customerDetail": {
     "back": "Powrót do klientów",
@@ -11043,12 +11149,12 @@
       "calendarDay": "Dzień",
       "calendarMonth": "Miesiąc",
       "calendarWeek": "Tydzień",
-            "calendarPrev": "Poprzedni",
+      "calendarPrev": "Poprzedni",
       "calendarNext": "Następny",
       "galleryPrev": "Poprzednie zdjęcie",
       "galleryNext": "Następne zdjęcie",
       "companyKnowledgeSource": "Zatwierdzona wiedza firmowa",
-"examLockActive": "Kompis jest niedostępny podczas oficjalnego egzaminu."
+      "examLockActive": "Kompis jest niedostępny podczas oficjalnego egzaminu."
     },
     "hub": {
       "title": "Platform {name}",

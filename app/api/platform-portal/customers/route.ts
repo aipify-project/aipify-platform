@@ -7,6 +7,10 @@ import {
 import { selectCustomerCreateEnvironmentTypeForRpc } from "@/lib/platform-portal/internal-customer-create-path";
 import { readOfficialCustomerNumber } from "@/lib/platform-portal/official-customer-number";
 import { parsePlatformPortalCustomersPayload } from "@/lib/platform-portal/parse";
+import {
+  loadCustomerProductScopesForCustomers,
+  loadCustomerRegistryCounts,
+} from "@/lib/platform-portal/load-customer-360-scope";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
@@ -68,6 +72,35 @@ export async function GET() {
           ...customer,
           customerNumber: byId.get(customer.customerId) ?? customer.customerNumber,
         }));
+        const productScopes = await loadCustomerProductScopesForCustomers(
+          admin,
+          payload.customers.map((customer) => ({
+            customerId: customer.customerId,
+            companyId: customer.companyId,
+          })),
+        );
+        payload.customers = payload.customers.map((customer) => ({
+          ...customer,
+          productKeys: productScopes.get(customer.customerId) ?? customer.productKeys ?? [],
+        }));
+        const registryCounts = await loadCustomerRegistryCounts(
+          admin,
+          payload.customers.map((customer) => ({
+            customerId: customer.customerId,
+            companyId: customer.companyId,
+          })),
+        );
+        payload.customers = payload.customers.map((customer) => {
+          const counts = registryCounts.get(customer.customerId);
+          if (!counts) return customer;
+          return {
+            ...customer,
+            memberCount: Number.isFinite(counts.memberCount) ? counts.memberCount : customer.memberCount,
+            openSupportCount: Number.isFinite(counts.openSupportCount)
+              ? counts.openSupportCount
+              : customer.openSupportCount,
+          };
+        });
       }
     } catch {
       // The registry stays available. Missing numbers render as not available.

@@ -107,6 +107,11 @@ function parseCustomerRecord(raw: unknown): PlatformPortalCustomerRecord | null 
     lastActivityAt: asNullableTrimmedString(row.last_activity_at),
     requiresAttention: asStrictBoolean(row.requires_attention),
     customerNumber: readOfficialCustomerNumber(row.customer_number),
+    productKeys: Array.isArray(row.product_keys)
+      ? row.product_keys.filter((key): key is string => typeof key === "string" && key.trim().length > 0)
+      : Array.isArray(row.productKeys)
+        ? row.productKeys.filter((key): key is string => typeof key === "string" && key.trim().length > 0)
+        : [],
   };
 }
 

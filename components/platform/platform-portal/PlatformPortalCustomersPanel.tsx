@@ -23,6 +23,8 @@ import {
   summarizeOperatingRegistryCustomers,
   type CustomerLifecycleScope,
 } from "@/lib/platform/customers-lifecycle";
+import { productFilterMatches, uniqueProductFilterKeys } from "@/lib/platform-portal/customer-product-filter";
+import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 
 type PlatformPortalCustomersPanelProps = {
   labels: PlatformPortalCustomersLabels;
@@ -260,6 +262,7 @@ export function PlatformPortalCustomersPanel({
   const [statusFilter, setStatusFilter] = useState("all");
   const [subscriptionFilter, setSubscriptionFilter] = useState("all");
   const [attributionFilter, setAttributionFilter] = useState<AttributionFilter>("all");
+  const [productFilter, setProductFilter] = useState("all");
   const [page, setPage] = useState(1);
 
   const load = useCallback(async () => {
@@ -310,19 +313,21 @@ export function PlatformPortalCustomersPanel({
     search.trim().length > 0 ||
     statusFilter !== "all" ||
     subscriptionFilter !== "all" ||
-    attributionFilter !== "all";
+    attributionFilter !== "all" ||
+    productFilter !== "all";
 
   const clearFilters = useCallback(() => {
     setSearch("");
     setStatusFilter("all");
     setSubscriptionFilter("all");
     setAttributionFilter("all");
+    setProductFilter("all");
     setPage(1);
   }, []);
 
   useEffect(() => {
     setPage(1);
-  }, [search, statusFilter, subscriptionFilter, attributionFilter]);
+  }, [search, statusFilter, subscriptionFilter, attributionFilter, productFilter]);
 
   const statusOptions = useMemo(
     () => (payload ? uniqueInOrder(payload.customers.map((row) => row.customerStatus)) : []),
@@ -356,11 +361,12 @@ export function PlatformPortalCustomersPanel({
 
         if (attributionFilter === "partner" && !customer.isPartnerAttributed) return false;
         if (attributionFilter === "direct" && customer.isPartnerAttributed) return false;
+        if (!productFilterMatches(productFilter, customer.productKeys ?? [])) return false;
 
         return true;
       },
     );
-  }, [payload, search, statusFilter, subscriptionFilter, attributionFilter, lifecycleScope]);
+  }, [payload, search, statusFilter, subscriptionFilter, attributionFilter, productFilter, lifecycleScope]);
 
   const operatingSummary = useMemo(
     () => (payload ? summarizeOperatingRegistryCustomers(payload.customers) : null),
@@ -549,6 +555,38 @@ export function PlatformPortalCustomersPanel({
                   <option value="all">{labels.filterAll}</option>
                   <option value="partner">{labels.filterPartner}</option>
                   <option value="direct">{labels.filterDirect}</option>
+                </select>
+              </div>
+
+              <div className="lg:col-span-2">
+                <label
+                  htmlFor="platform-portal-customers-product"
+                  className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                >
+                  {labels.filterProduct}
+                </label>
+                <select
+                  id="platform-portal-customers-product"
+                  value={productFilter}
+                  onChange={(event) => setProductFilter(event.target.value)}
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-200 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:border-violet-500 dark:focus:ring-violet-900/60"
+                >
+                  <option value="all">{labels.filterAll}</option>
+                  {uniqueProductFilterKeys([
+                    "app_subscription",
+                    ...CANONICAL_PRODUCT_REGISTRY.map((product) => product.productKey),
+                    ...(payload?.customers.flatMap((customer) => customer.productKeys ?? []) ?? []),
+                  ]).map((key) => {
+                    const product = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === key);
+                    const localeCopy =
+                      product?.copy[locale as keyof typeof product.copy] ?? product?.copy.en;
+                    const title = localeCopy?.title ?? key;
+                    return (
+                      <option key={key} value={key}>
+                        {title}
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
 
@@ -803,7 +841,9 @@ export function PlatformPortalCustomersPanel({
                           </td>
                           <td className="whitespace-nowrap px-4 py-3 align-top text-right">
                             <Link
-                              href={`/platform/customers/${customer.customerId}`}
+                              href={`/platform/customers/${customer.customerId}${
+                                productFilter !== "all" ? "?tab=products" : ""
+                              }`}
                               className="inline-flex items-center rounded-lg border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-medium text-violet-900 transition hover:border-violet-300 hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:border-violet-800 dark:bg-violet-950/50 dark:text-violet-100 dark:hover:bg-violet-900/60"
                             >
                               {labels.openCustomer}

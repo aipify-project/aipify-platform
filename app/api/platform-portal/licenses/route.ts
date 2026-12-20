@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { parsePlatformLicensesOverview } from "@/lib/platform-portal/licenses-overview";
+import { loadCustomerProductScopesForCustomers } from "@/lib/platform-portal/load-customer-360-scope";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -36,7 +38,27 @@ export async function GET() {
       return jsonError("Unable to load licenses overview.", 500);
     }
 
-    return NextResponse.json(parsePlatformLicensesOverview(data), {
+    const overview = parsePlatformLicensesOverview(data);
+    try {
+      const admin = createServiceRoleClient();
+      const scopes = await loadCustomerProductScopesForCustomers(
+        admin,
+        overview.licenses
+          .filter((license) => license.companyId)
+          .map((license) => ({
+            customerId: license.customerId,
+            companyId: license.companyId as string,
+          })),
+      );
+      overview.licenses = overview.licenses.map((license) => ({
+        ...license,
+        licensedProductKeys: scopes.get(license.customerId) ?? [],
+      }));
+    } catch {
+      // License rows stay available. Product-module filter keys remain empty until the next successful read.
+    }
+
+    return NextResponse.json(overview, {
       headers: NO_STORE,
     });
   } catch {

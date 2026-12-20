@@ -20,6 +20,8 @@ export type ProductDeliveryLayer =
 
 export type ProductTruthStatus =
   | "active"
+  | "trial"
+  | "expired"
   | "entitled"
   | "ready_for_activation"
   | "needs_setup"
@@ -27,6 +29,16 @@ export type ProductTruthStatus =
   | "suspended"
   | "unavailable"
   | "unknown";
+
+export type CustomerModuleGrantTruth = {
+  moduleKey: string;
+  licensed: boolean;
+  activatedAt: string | null;
+  expiresAt: string | null;
+  lifetime: boolean | null;
+  licenseType: string | null;
+  capacity: number | null;
+};
 
 export type CustomerProductTruthRow = {
   /** Registry product key or app_license — never a page-local product list. */
@@ -45,7 +57,59 @@ export type CustomerProductTruthRow = {
     | "commercial"
     | "unavailable";
   lastCheckedAt: string | null;
+  startsAt?: string | null;
+  expiresAt?: string | null;
+  capacity?: number | null;
 };
+
+function grantForModule(
+  grants: readonly CustomerModuleGrantTruth[] | null | undefined,
+  moduleKey: string,
+): CustomerModuleGrantTruth | null {
+  if (!Array.isArray(grants)) return null;
+  return grants.find((grant) => grant.moduleKey === moduleKey) ?? null;
+}
+
+function grantWindowStatus(
+  grant: CustomerModuleGrantTruth | null,
+  now = Date.now(),
+): "trial" | "expired" | null {
+  if (!grant?.expiresAt) return null;
+  const expires = Date.parse(grant.expiresAt);
+  if (!Number.isFinite(expires)) return null;
+  if (expires <= now) return "expired";
+  if (grant.lifetime === true) return null;
+  return "trial";
+}
+
+function applyGrantWindow(
+  row: CustomerProductTruthRow,
+  grant: CustomerModuleGrantTruth | null,
+): CustomerProductTruthRow {
+  const windowStatus = grantWindowStatus(grant);
+  const next: CustomerProductTruthRow = {
+    ...row,
+    startsAt: grant?.activatedAt ?? row.startsAt ?? null,
+    expiresAt: grant?.expiresAt ?? row.expiresAt ?? null,
+    capacity: grant?.capacity ?? row.capacity ?? null,
+  };
+  if (!windowStatus) return next;
+  if (windowStatus === "expired") {
+    return {
+      ...next,
+      status: "expired",
+      layers: { ...next.layers, entitlement: "expired", subscription: "expired" },
+    };
+  }
+  if (next.status === "active" || next.status === "entitled" || next.status === "needs_setup") {
+    return {
+      ...next,
+      status: "trial",
+      layers: { ...next.layers, entitlement: "trial", subscription: next.layers.subscription ?? "trial" },
+    };
+  }
+  return next;
+}
 
 /**
  * Activated-services counts must never be conflated with entitlement rows.
@@ -123,27 +187,41 @@ export function buildModulesTruth(detail: PlatformPortalCustomerDetail): Modules
   };
 }
 
+function moduleLicensed(
+  licensedModuleKeys: readonly string[] | null | undefined,
+  key: string,
+): boolean {
+  return Array.isArray(licensedModuleKeys) && licensedModuleKeys.includes(key);
+}
+
 export function mapWebsiteKompisStatusToTruth(
   status: PlatformPortalWebsiteKompisStatus | null,
   detail: PlatformPortalCustomerDetail,
+  licensedModuleKeys?: readonly string[] | null,
+  moduleGrants?: readonly CustomerModuleGrantTruth[] | null,
 ): CustomerProductTruthRow {
   const checkedAt = detail.metadata.generatedAt;
+  const moduleRight = moduleLicensed(licensedModuleKeys, "website_kompis");
   if (!status) {
-    const entitled = hasWebsiteKompisEntitlement(detail);
-    return {
-      productKey: "website_kompis",
-      status: entitled ? "unknown" : "not_entitled",
-      layers: {
-        entitlement: entitled ? "entitled" : "not_entitled",
+    const entitled = moduleRight || hasWebsiteKompisEntitlement(detail);
+    return applyGrantWindow(
+      {
+        productKey: "website_kompis",
+        status: entitled ? (moduleRight ? "active" : "unknown") : "not_entitled",
+        layers: {
+          entitlement: entitled ? (moduleRight ? "active" : "entitled") : "not_entitled",
+        },
+        source: entitled ? "entitlements" : "unavailable",
+        lastCheckedAt: checkedAt,
       },
-      source: entitled ? "entitlements" : "unavailable",
-      lastCheckedAt: checkedAt,
-    };
+      grantForModule(moduleGrants, "website_kompis"),
+    );
   }
 
+  const entitled = status.license.eligible || moduleRight;
   const layers: CustomerProductTruthRow["layers"] = {
-    entitlement: status.license.eligible
-      ? status.active
+    entitlement: entitled
+      ? status.active || moduleRight
         ? "active"
         : "entitled"
       : "not_entitled",
@@ -164,16 +242,20 @@ export function mapWebsiteKompisStatusToTruth(
   if (status.active) overall = "active";
   else if (status.activationStatus === "ready_for_activation") overall = "ready_for_activation";
   else if (status.activationStatus === "suspended") overall = "suspended";
-  else if (!status.license.eligible && !status.agreement.eligible) overall = "not_entitled";
+  else if (!entitled && !status.agreement.eligible) overall = "not_entitled";
+  else if (moduleRight && overall === "needs_setup" && !status.license.eligible) overall = "active";
   else if (status.activationStatus === "not_ready") overall = "needs_setup";
 
-  return {
-    productKey: "website_kompis",
-    status: overall,
-    layers,
-    source: "website_kompis_status_rpc",
-    lastCheckedAt: checkedAt,
-  };
+  return applyGrantWindow(
+    {
+      productKey: "website_kompis",
+      status: overall,
+      layers,
+      source: "website_kompis_status_rpc",
+      lastCheckedAt: checkedAt,
+    },
+    grantForModule(moduleGrants, "website_kompis"),
+  );
 }
 
 /**
@@ -183,40 +265,54 @@ export function mapWebsiteKompisStatusToTruth(
 export function buildKompisBedriftTruthFromDetail(
   detail: PlatformPortalCustomerDetail,
   bedriftStatus?: PlatformPortalKompisBedriftStatus | null,
+  licensedModuleKeys?: readonly string[] | null,
+  moduleGrants?: readonly CustomerModuleGrantTruth[] | null,
 ): CustomerProductTruthRow {
+  const moduleRight = moduleLicensed(licensedModuleKeys, "kompis_bedrift");
+  const grant = grantForModule(moduleGrants, "kompis_bedrift");
   if (bedriftStatus) {
     const licensed = Boolean(
       bedriftStatus.active || bedriftStatus.existingActivation?.licensed,
     );
-    const entitled = licensed || bedriftStatus.eligible || hasKompisBedriftEntitlement(detail);
+    const entitled = licensed || moduleRight || bedriftStatus.eligible || hasKompisBedriftEntitlement(detail);
     let status: ProductTruthStatus = "not_entitled";
-    if (bedriftStatus.active || licensed) status = "active";
+    if (bedriftStatus.active || licensed || moduleRight) status = "active";
     else if (entitled) status = "entitled";
-    return {
-      productKey: "kompis_bedrift",
-      status,
-      layers: {
-        entitlement: licensed || entitled ? (licensed ? "active" : "entitled") : "not_entitled",
-        subscription: bedriftStatus.subscription?.status
-          ? /active|trialing/i.test(bedriftStatus.subscription.status)
-            ? "active"
-            : "unknown"
-          : undefined,
+    const subscriptionStatus = (bedriftStatus.subscription?.status ?? "").toLowerCase();
+    return applyGrantWindow(
+      {
+        productKey: "kompis_bedrift",
+        status,
+        layers: {
+          entitlement: licensed || moduleRight || entitled ? (licensed || moduleRight ? "active" : "entitled") : "not_entitled",
+          subscription: subscriptionStatus
+            ? /trial/.test(subscriptionStatus)
+              ? "trial"
+              : /active|trialing/i.test(subscriptionStatus)
+                ? "active"
+                : "unknown"
+            : undefined,
+        },
+        source: "kompis_bedrift_status_rpc",
+        lastCheckedAt: detail.metadata.generatedAt,
+        startsAt: bedriftStatus.existingActivation?.activatedAt ?? grant?.activatedAt ?? null,
       },
-      source: "kompis_bedrift_status_rpc",
-      lastCheckedAt: detail.metadata.generatedAt,
-    };
+      grant,
+    );
   }
-  const entitled = hasKompisBedriftEntitlement(detail);
-  return {
-    productKey: "kompis_bedrift",
-    status: entitled ? "entitled" : "not_entitled",
-    layers: {
-      entitlement: entitled ? "entitled" : "not_entitled",
+  const entitled = moduleRight || hasKompisBedriftEntitlement(detail);
+  return applyGrantWindow(
+    {
+      productKey: "kompis_bedrift",
+      status: moduleRight ? "active" : entitled ? "entitled" : "not_entitled",
+      layers: {
+        entitlement: moduleRight ? "active" : entitled ? "entitled" : "not_entitled",
+      },
+      source: entitled ? "entitlements" : "unavailable",
+      lastCheckedAt: detail.metadata.generatedAt,
     },
-    source: entitled ? "entitlements" : "unavailable",
-    lastCheckedAt: detail.metadata.generatedAt,
-  };
+    grant,
+  );
 }
 
 export function buildAppLicenseTruth(
@@ -249,9 +345,48 @@ export function buildAppLicenseTruth(
 /**
  * Sales Partner is a separate commercial product — never inferred from APP lifetime.
  */
+export type SalesPartnerLicenseTruthInput = {
+  readState: "ready" | "unavailable" | "not_licensed";
+  status: string | null;
+  licenseLevelKey?: string | null;
+  maxActiveSellers?: number | null;
+  activeSellerCount?: number | null;
+};
+
 export function buildSalesPartnerTruthFromDetail(
   detail: PlatformPortalCustomerDetail,
+  license?: SalesPartnerLicenseTruthInput | null,
 ): CustomerProductTruthRow {
+  if (license?.readState === "unavailable") {
+    return {
+      productKey: "sales_partner",
+      status: "unknown",
+      layers: { entitlement: "unknown" },
+      source: "unavailable",
+      lastCheckedAt: detail.metadata.generatedAt,
+    };
+  }
+
+  const licenseStatus = (license?.status ?? "").toLowerCase();
+  if (license?.readState === "ready" && licenseStatus === "suspended") {
+    return {
+      productKey: "sales_partner",
+      status: "suspended",
+      layers: { entitlement: "suspended", subscription: "suspended" },
+      source: "entitlements",
+      lastCheckedAt: detail.metadata.generatedAt,
+    };
+  }
+  if (license?.readState === "ready" && (licenseStatus === "active" || licenseStatus === "grace_period")) {
+    return {
+      productKey: "sales_partner",
+      status: "active",
+      layers: { entitlement: "active", subscription: "active" },
+      source: "entitlements",
+      lastCheckedAt: detail.metadata.generatedAt,
+    };
+  }
+
   const entitled = hasSalesPartnerEntitlement(detail);
   const activeEntitlement = detail.entitlements.some(
     (e) =>
@@ -344,6 +479,9 @@ export function buildRegistryProductTruthRows(input: {
   detail: PlatformPortalCustomerDetail;
   websiteKompis: PlatformPortalWebsiteKompisStatus | null;
   bedriftStatus?: PlatformPortalKompisBedriftStatus | null;
+  salesPartnerLicense?: SalesPartnerLicenseTruthInput | null;
+  licensedModuleKeys?: readonly string[] | null;
+  moduleGrants?: readonly CustomerModuleGrantTruth[] | null;
   registryProducts: ReadonlyArray<{ productKey: string; title: string; moduleKey: string | null }>;
 }): CustomerProductTruthRow[] {
   const checkedAt = input.detail.metadata.generatedAt;
@@ -355,7 +493,12 @@ export function buildRegistryProductTruthRows(input: {
     const key = product.productKey;
     if (key === "kompis_web" || key === "website_kompis") {
       if (rows.some((r) => r.productKey === "website_kompis")) continue;
-      const mapped = mapWebsiteKompisStatusToTruth(input.websiteKompis, input.detail);
+      const mapped = mapWebsiteKompisStatusToTruth(
+        input.websiteKompis,
+        input.detail,
+        input.licensedModuleKeys,
+        input.moduleGrants,
+      );
       rows.push({ ...mapped, title: product.title });
       continue;
     }
@@ -363,12 +506,14 @@ export function buildRegistryProductTruthRows(input: {
       const mapped = buildKompisBedriftTruthFromDetail(
         input.detail,
         input.bedriftStatus,
+        input.licensedModuleKeys,
+        input.moduleGrants,
       );
       rows.push({ ...mapped, title: product.title });
       continue;
     }
     if (key === "sales_partner_commercial") {
-      const mapped = buildSalesPartnerTruthFromDetail(input.detail);
+      const mapped = buildSalesPartnerTruthFromDetail(input.detail, input.salesPartnerLicense);
       rows.push({ ...mapped, title: product.title });
       continue;
     }
@@ -397,6 +542,9 @@ export function buildCustomerProductTruthBundle(input: {
   bedriftStatus?: PlatformPortalKompisBedriftStatus | null;
   /** Optional registry snapshot — when omitted, legacy four-product bundle is used. */
   registryProducts?: ReadonlyArray<{ productKey: string; title: string; moduleKey: string | null }>;
+  salesPartnerLicense?: SalesPartnerLicenseTruthInput | null;
+  licensedModuleKeys?: readonly string[] | null;
+  moduleGrants?: readonly CustomerModuleGrantTruth[] | null;
 }): {
   appLicense: CustomerProductTruthRow;
   websiteKompis: CustomerProductTruthRow;
@@ -410,9 +558,16 @@ export function buildCustomerProductTruthBundle(input: {
   const kompisBedrift = buildKompisBedriftTruthFromDetail(
     input.detail,
     input.bedriftStatus,
+    input.licensedModuleKeys,
+    input.moduleGrants,
   );
-  const salesPartner = buildSalesPartnerTruthFromDetail(input.detail);
-  const websiteKompis = mapWebsiteKompisStatusToTruth(input.websiteKompis, input.detail);
+  const salesPartner = buildSalesPartnerTruthFromDetail(input.detail, input.salesPartnerLicense);
+  const websiteKompis = mapWebsiteKompisStatusToTruth(
+    input.websiteKompis,
+    input.detail,
+    input.licensedModuleKeys,
+    input.moduleGrants,
+  );
   const appLicense = buildAppLicenseTruth(input.detail);
   const layers =
     input.registryProducts && input.registryProducts.length > 0
@@ -420,6 +575,9 @@ export function buildCustomerProductTruthBundle(input: {
           detail: input.detail,
           websiteKompis: input.websiteKompis,
           bedriftStatus: input.bedriftStatus,
+          salesPartnerLicense: input.salesPartnerLicense,
+          licensedModuleKeys: input.licensedModuleKeys,
+          moduleGrants: input.moduleGrants,
           registryProducts: input.registryProducts,
         })
       : [appLicense, websiteKompis, kompisBedrift, salesPartner];
@@ -434,7 +592,9 @@ export function buildCustomerProductTruthBundle(input: {
       websiteKompis: input.websiteKompis,
       salesPartnerActive: salesPartner.status === "active",
       bedriftEntitled:
-        kompisBedrift.status === "active" || kompisBedrift.status === "entitled",
+        kompisBedrift.status === "active" ||
+        kompisBedrift.status === "trial" ||
+        kompisBedrift.status === "entitled",
     }),
   };
 }

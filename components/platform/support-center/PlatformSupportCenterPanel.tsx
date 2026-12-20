@@ -321,6 +321,8 @@ export default function PlatformSupportCenterPanel({
       if (priorityFilter) params.set("priority", priorityFilter);
       if (channelFilter) params.set("channel", channelFilter);
       if (debouncedSearch) params.set("search", debouncedSearch);
+      const companyId = searchParams.get("company_id");
+      if (companyId) params.set("company_id", companyId);
       // Server-side Mine filter (paginated). Falls back client-side if Core lacks param.
       if (tab === "mine") params.set("assigned_to", "me");
       const countsParams = new URLSearchParams();
@@ -413,6 +415,7 @@ export default function PlatformSupportCenterPanel({
     priorityFilter,
     statusFilter,
     tab,
+    searchParams,
   ]);
 
   useEffect(() => {

@@ -1,0 +1,158 @@
+/**
+ * Customer 360 scoped reads — memberships, product rights, merchant program, support.
+ * Derived from Core. Not a parallel registry.
+ */
+
+export type CustomerMembershipRow = {
+  userId: string;
+  displayName: string | null;
+  role: string | null;
+  organizationRole: string | null;
+  status: string | null;
+  accountStatus: string | null;
+  organizationStatus: string | null;
+  joinedAt: string | null;
+  lastLoginAt: string | null;
+};
+
+export type CustomerMembershipSummary = {
+  readState: "ready" | "unavailable";
+  registeredCount: number | null;
+  activeCount: number | null;
+  members: CustomerMembershipRow[];
+};
+
+export type CustomerSalesPartnerScope = {
+  readState: "ready" | "unavailable" | "not_licensed";
+  status: string | null;
+  source: string | null;
+  licenseLevelKey: string | null;
+  maxActiveSellers: number | null;
+  activeSellerCount: number | null;
+  expiresAt: string | null;
+  programStatus: string | null;
+  memberships: Array<{
+    membershipId: string;
+    role: string | null;
+    status: string | null;
+  }>;
+};
+
+export type CustomerSupportCaseRow = {
+  id: string;
+  title: string;
+  status: string;
+  priority: string | null;
+  category: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+  assigned: boolean;
+};
+
+export type CustomerSupportScope = {
+  readState: "ready" | "unavailable";
+  openCount: number | null;
+  totalCount: number | null;
+  cases: CustomerSupportCaseRow[];
+};
+
+export type CustomerModuleGrant = {
+  moduleKey: string;
+  licensed: boolean;
+  activatedAt: string | null;
+  expiresAt: string | null;
+  lifetime: boolean | null;
+  licenseType: string | null;
+  capacity: number | null;
+};
+
+export type CustomerProductScope = {
+  readState: "ready" | "unavailable";
+  productKeys: string[];
+  licensedModuleKeys: string[];
+  moduleGrants: CustomerModuleGrant[];
+};
+
+export type CustomerSalesRow = {
+  id: string;
+  kind: "registration" | "qualified_sale" | "commission" | "merchant_sale" | "merchant_settlement";
+  partnerName: string | null;
+  productKey: string | null;
+  status: string | null;
+  occurredAt: string | null;
+  amount: number | null;
+  currency: string | null;
+};
+
+export type CustomerSalesScope = {
+  readState: "ready" | "unavailable";
+  attributed: boolean;
+  acquisitionCount: number | null;
+  qualifiedSaleCount: number | null;
+  merchantSaleCount: number | null;
+  merchantSettlementCount: number | null;
+  rows: CustomerSalesRow[];
+};
+
+const OPEN_SUPPORT = new Set([
+  "new",
+  "open",
+  "in_progress",
+  "in_review",
+  "waiting_for_customer",
+  "waiting_for_aipify",
+  "waiting_internal",
+  "reopened",
+]);
+
+export function isOpenSupportStatus(status: string | null | undefined): boolean {
+  return OPEN_SUPPORT.has((status ?? "").trim().toLowerCase());
+}
+
+export function mapScopeStatusLabel(
+  value: string | null | undefined,
+  labels: Record<string, string>,
+  fallback: string,
+): string {
+  const key = (value ?? "").trim().toLowerCase();
+  if (!key) return fallback;
+  return labels[key] ?? labels[value ?? ""] ?? fallback;
+}
+
+export function unavailableMembershipSummary(): CustomerMembershipSummary {
+  return { readState: "unavailable", registeredCount: null, activeCount: null, members: [] };
+}
+
+export function unavailableSalesPartnerScope(): CustomerSalesPartnerScope {
+  return {
+    readState: "unavailable",
+    status: null,
+    source: null,
+    licenseLevelKey: null,
+    maxActiveSellers: null,
+    activeSellerCount: null,
+    expiresAt: null,
+    programStatus: null,
+    memberships: [],
+  };
+}
+
+export function unavailableSupportScope(): CustomerSupportScope {
+  return { readState: "unavailable", openCount: null, totalCount: null, cases: [] };
+}
+
+export function unavailableProductScope(): CustomerProductScope {
+  return { readState: "unavailable", productKeys: [], licensedModuleKeys: [], moduleGrants: [] };
+}
+
+export function unavailableSalesScope(): CustomerSalesScope {
+  return {
+    readState: "unavailable",
+    attributed: false,
+    acquisitionCount: null,
+    qualifiedSaleCount: null,
+    merchantSaleCount: null,
+    merchantSettlementCount: null,
+    rows: [],
+  };
+}

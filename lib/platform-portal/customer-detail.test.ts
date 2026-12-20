@@ -198,7 +198,9 @@ test("company and invoice reads stay on existing sources and do not write", () =
   assert.match(loader, /get_platform_customer_detail/);
   assert.match(loader, /organization_registration_profiles/);
   assert.match(loader, /payment_profiles/);
+  assert.match(loader, /\.from\("customers"\)/);
   assert.match(loader, /\.eq\("customer_id", customerId\)/);
+  assert.match(loader, /\.eq\("organization_id", customerId\)/);
   assert.doesNotMatch(loader, /\.(insert|update|delete|upsert)\(/);
   const route = readFileSync(
     join(ROOT, "app/api/platform-portal/customers/[id]/route.ts"),

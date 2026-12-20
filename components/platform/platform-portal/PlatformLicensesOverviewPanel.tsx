@@ -258,6 +258,9 @@ export function PlatformLicensesOverviewPanel({
       if (license.licenseProductCode) {
         values.add(license.licenseProductCode.toLowerCase());
       }
+      for (const key of license.licensedProductKeys ?? []) {
+        if (key) values.add(key.toLowerCase());
+      }
     }
     return Array.from(values).sort();
   }, [overview]);

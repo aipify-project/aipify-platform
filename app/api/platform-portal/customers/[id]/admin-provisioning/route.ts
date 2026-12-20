@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import {
-  ADMIN_PROVISION_INVITE_DELIVERY_CONNECTED,
   buildAdminProvisionPlan,
   buildAdminProvisionReadiness,
-  isAdminProvisionOwnerAuthorized,
   mapAdminProvisionError,
   mapAdminProvisionRpcError,
   parseAdminProvisionPrepareInput,
@@ -12,6 +10,7 @@ import {
 } from "@/lib/platform-portal/admin-provisioning";
 import { parsePlatformCustomerIdentityPayload } from "@/lib/platform-portal/customer-identity";
 import { createClient } from "@/lib/supabase/server";
+import { getPlatformProfile } from "@/lib/tenant/get-platform-profile";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const headers = { "Cache-Control": "no-store" };
@@ -109,8 +108,8 @@ export async function GET(
 
 /**
  * PREPARE (default) — dry-run plan only.
- * EXECUTE — always fail-closed until owner allowlist + invite delivery contract.
- * Never calls Supabase Auth admin APIs, invite RPCs, or membership writes.
+ * EXECUTE — persist a pending invitation through the Platform Core writer.
+ * Never sends mail, creates auth users, or writes membership before accept.
  */
 export async function POST(
   request: Request,
@@ -123,6 +122,8 @@ export async function POST(
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) return fail("Unauthorized", 401, "unauthorized");
+    const profile = await getPlatformProfile(supabase);
+    if (!profile) return fail("Forbidden", 403, "forbidden");
 
     const input = parseAdminProvisionPrepareInput(
       id ?? "",
@@ -138,25 +139,56 @@ export async function POST(
     }
 
     if (input.value.mode === "execute") {
-      if (!isAdminProvisionOwnerAuthorized(input.value.customerId)) {
-        return fail(
-          "Administrator provisioning execute requires a named owner authorization for this customer.",
-          403,
-          "owner_provision_authorization_required",
-        );
+      const { data, error } = await supabase.rpc("invite_platform_portal_organization_admin", {
+        p_customer_id: input.value.customerId,
+        p_email: input.value.adminEmail,
+        p_role: input.value.role,
+        p_confirmation: true,
+        p_internal_reason: input.value.internalReason,
+        p_idempotency_key: input.value.idempotencyKey,
+      });
+      if (error) {
+        const message = (error.message ?? "").toLowerCase();
+        if (
+          message.includes("could not find the function") ||
+          (message.includes("function") && message.includes("does not exist"))
+        ) {
+          return fail(
+            "Invitation writer is not activated yet.",
+            501,
+            "invite_writer_pending",
+          );
+        }
+        if (message.includes("already_member")) {
+          return fail("This email already belongs to the customer.", 409, "already_member");
+        }
+        if (message.includes("duplicate_pending_invite")) {
+          return fail("A pending invitation already exists for this email.", 409, "duplicate_pending_invite");
+        }
+        const mapped = mapAdminProvisionRpcError(error.message);
+        return fail("Unable to create administrator invitation.", mapped.status, mapped.code);
       }
-      if (!ADMIN_PROVISION_INVITE_DELIVERY_CONNECTED) {
-        return fail(
-          "Administrator invite/attach delivery is not connected. Execute remains blocked.",
-          403,
-          "invite_delivery_not_connected",
-        );
+      const row =
+        data && typeof data === "object" && !Array.isArray(data)
+          ? (data as Record<string, unknown>)
+          : null;
+      if (!row || row.ok !== true) {
+        return fail("Unable to create administrator invitation.", 503, "unknown");
       }
-      // Defense in depth — even if both gates are opened incorrectly, refuse writes here.
-      return fail(
-        "Administrator provisioning execute is not available in this build.",
-        403,
-        "invite_delivery_not_connected",
+      return NextResponse.json(
+        {
+          mode: "execute",
+          dryRun: false,
+          customerId: input.value.customerId,
+          invitationId: typeof row.invitation_id === "string" ? row.invitation_id : null,
+          adminEmail: input.value.adminEmail,
+          role: input.value.role,
+          status: "pending",
+          emailSent: false,
+          membershipWritten: false,
+          deliveryConnected: false,
+        },
+        { headers },
       );
     }
 

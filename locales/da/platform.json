@@ -343,7 +343,7 @@
     "communications": "Kommunikation",
     "superRoleAccess": "Roller og adgange",
     "sellersOverview": "Sælgere",
-    "sellersPartners": "Partnere",
+    "sellersPartners": "Aipifys sælgerregister",
     "sellersProducts": "Produkter",
     "sellersCommissionRates": "Provisionspriser",
     "sellersAttribution": "Salgslinks",
@@ -835,7 +835,7 @@
         "errorGeneric": "Kontakten kunne ikke opdateres. Prøv igen.",
         "errorForbidden": "Du har ikke tilladelse til at opdatere denne kontakt.",
         "errorPhone": "Angiv et gyldigt telefonnummer i internationalt format.",
-        "errorCoreGatePending": "Kontaktopdateringer er forberedt, men afventer Core-godkendelse, før de kan gemmes."
+        "errorCoreGatePending": "Kontaktopdateringen kunne ikke gemmes. Prøv igen."
       },
       "companyAddress": {
         "title": "Firmaadresse",
@@ -848,10 +848,10 @@
         "country": "Land",
         "website": "Websted",
         "sameAsCompany": "Samme som firmaadresse",
-        "readOnlyNote": "Firma- og faktureringsadresse kan opdateres af platformadministrator, når adresseopdatering er aktiveret for dette arbejdsområde. Juridisk firmanavn og organisationsnummer følger en separat højrisikoproces.",
+        "readOnlyNote": "Platformadministrator kan opdatere firma- og fakturaadresse. Juridisk firmanavn og organisationsnummer følger højrisikoprocessen for identitet.",
         "unavailable": "Ikke tilgængelig",
         "companyPhone": "Firmatelefon",
-        "legalLockedNote": "Juridisk firmanavn og organisationsnummer kræver særlig godkendelse og forbliver låst her.",
+        "legalLockedNote": "Juridisk firmanavn og organisationsnummer redigeres med højrisikobekræftelsen nedenfor.",
         "invoiceNotRegistered": "Faktureringsadresse ikke registreret",
         "needsVerification": "Skal verificeres",
         "needsVerificationBody": "Den gemte fakturaadresse ligner en pladsholder og skal verificeres, før den behandles som klar til fakturering. Brug Rediger firmadetaljer og vælg Samme som firmadresse, eller angiv en verificeret separat fakturaadresse."
@@ -881,7 +881,9 @@
           "credited": "Krediteret",
           "zero_open": "Intet udestående",
           "other": "Anden status"
-        }
+        },
+        "placeholderPaid": "Betalte dokumenter uden verificeret betaling",
+        "verifiedPaidNote": "Antal betalte fakturaer og verificerede betalte summer medtager ikke dokumenter, der er markeret som betalt uden verificeret betaling."
       },
       "highRiskIdentityNote": "Juridisk identitet og kontakt-e-mail kræver højrisisiko-identitetsflowet.",
       "supportOpenCases": "Åbne supportsager",
@@ -946,7 +948,9 @@
         "not_entitled": "Ikke licenseret",
         "suspended": "Suspenderet",
         "unavailable": "Utilgængelig",
-        "unknown": "Ukendt"
+        "unknown": "Ukendt",
+        "trial": "Prøveperiode",
+        "expired": "Udløbet"
       },
       "activatedServicesVerified": "Verificerede aktiveringer",
       "activatedServicesUnavailable": "Aktiveringsantal utilgængeligt",
@@ -984,7 +988,104 @@
         "merchant_invite": "Virksomhedsinvitation",
         "merchant_recruitment": "Virksomhedens rekrutteringsside",
         "website_install": "Webstedsinstallation"
-      }
+      },
+      "tabUsers": "Brugere",
+      "scope": {
+        "membersTitle": "Brugere og medlemskaber",
+        "membersDefinition": "Registrerede brugere er unikke personer med medlemskab i denne kundeorganisation, inklusive ejeren. Aktive brugere er medlemskaber, der er aktive nu.",
+        "registeredMembers": "Registrerede brugere",
+        "activeMembers": "Aktive brugere",
+        "memberName": "Navn",
+        "memberRole": "Rolle",
+        "memberStatus": "Status",
+        "memberJoined": "Tilknyttet",
+        "memberLastLogin": "Seneste login",
+        "memberNeverLoggedIn": "Intet login registreret",
+        "membersUnavailable": "Medlemskaber kunne ikke indlæses.",
+        "membersEmpty": "Ingen registrerede brugere er knyttet til denne kunde.",
+        "salesMerchantTitle": "Kundens Sales Partner-program",
+        "salesMerchantIntro": "Dette er kundens eget Sales Partner-modul. Det er adskilt fra Aipifys sælgerregister.",
+        "salesPlan": "Plan",
+        "salesCapacity": "Sælgerkapacitet",
+        "salesProgramStatus": "Programstatus",
+        "salesActiveSellers": "Aktive sælgere",
+        "salesNotLicensed": "Sales Partner er ikke licenseret for denne kunde.",
+        "salesUnavailable": "Sales Partner-status kunne ikke indlæses.",
+        "salesSetupIncomplete": "Produktretten er aktiv. Programopsætningen er ufuldstændig, eller ingen sælgere er aktive endnu.",
+        "salesAcquisitionTitle": "Køb fra Aipify og sælgerattribution",
+        "salesAcquisitionIntro": "Viser attribuerede registreringer og kvalificerede Aipify-salg for denne kunde. En direkte kunde har ingen sælger uden faktisk attribution.",
+        "salesAcquisitionEmpty": "Ingen attribuerede registreringer eller kvalificerede salg er registreret for denne kunde.",
+        "salesQualifiedEmpty": "Ingen kvalificerede salg er registreret for denne kunde.",
+        "salesMerchantSalesEmpty": "Ingen merchantsalg eller afregninger er registreret for kundens Sales Partner-program.",
+        "salesUnavailableLedger": "Salgs- og provisionsposter kunne ikke indlæses.",
+        "salesKindRegistration": "Attribuerede registreringer",
+        "salesKindQualified": "Kvalificerede salg",
+        "salesKindMerchantSale": "Merchantsalg",
+        "salesKindSettlement": "Merchantafregninger",
+        "salesSeller": "Sælger",
+        "salesStatus": "Type og status",
+        "salesAmount": "Beløb",
+        "salesWhen": "Tidspunkt",
+        "supportTitle": "Supportsager",
+        "supportUnavailable": "Supportsager kunne ikke indlæses.",
+        "supportEmpty": "Ingen supportsager er registreret for denne kunde.",
+        "supportOpen": "Åbne supportsager",
+        "supportOpenCase": "Åbn sag",
+        "memberRoles": {
+          "owner": "Ejer",
+          "administrator": "Administrator",
+          "manager": "Leder",
+          "staff": "Medarbejder",
+          "read_only": "Kun læsning",
+          "viewer": "Læser",
+          "support": "Support"
+        },
+        "memberStatuses": {
+          "active": "Aktiv",
+          "invited": "Inviteret",
+          "pending": "Afventer",
+          "suspended": "Suspenderet",
+          "disabled": "Deaktiveret"
+        },
+        "supportStatuses": {
+          "new": "Ny",
+          "open": "Åben",
+          "in_progress": "I gang",
+          "waiting_for_customer": "Venter på kunden",
+          "waiting_for_aipify": "Venter på Aipify",
+          "resolved": "Løst",
+          "closed": "Lukket"
+        },
+        "salesStatuses": {
+          "registered": "Registreret",
+          "qualified": "Kvalificeret",
+          "pending": "Afventer",
+          "paid": "Udbetalt",
+          "reversed": "Tilbageført",
+          "starter": "Start",
+          "active": "Aktiv",
+          "suspended": "Suspenderet"
+        }
+      },
+      "legalIdentityEdit": {
+        "editLegalIdentity": "Rediger juridisk identitet",
+        "saveLegalIdentity": "Gem juridisk identitet",
+        "cancel": "Annuller",
+        "reasonLabel": "Intern begrundelse",
+        "reasonPlaceholder": "Hvorfor den juridiske identitet ændres",
+        "confirmLabel": "Jeg bekræfter denne ændring af juridisk navn og organisationsnummer. Udstedte fakturaer forbliver uændrede.",
+        "previousValue": "Nuværende",
+        "nextValue": "Ny",
+        "success": "Juridisk identitet blev opdateret.",
+        "errorGeneric": "Den juridiske identitet kunne ikke opdateres. Prøv igen.",
+        "errorForbidden": "Du har ikke tilladelse til at opdatere juridisk identitet.",
+        "errorConflict": "Den juridiske identitet er ændret, siden siden blev indlæst. Genindlæs og prøv igen.",
+        "errorDuplicate": "Dette organisationsnummer bruges allerede af en anden kunde i samme land.",
+        "errorCoreGatePending": "Opdatering af juridisk identitet er klar i panelet og bliver tilgængelig, når den beskyttede Core-skriver er aktiveret."
+      },
+      "productGrantStarts": "Startet",
+      "productGrantExpires": "Udløber",
+      "productGrantCapacity": "Kapacitet"
     },
     "createCustomer": "Opret kunde",
     "creation": {
@@ -1058,7 +1159,7 @@
       "prepareDuplicateAdvisory": "Registerscanning fandt muligt duplikat. Core-unikhed håndhæves stadig kun ved Production-oprettelse.",
       "prepareCoreDeferred": "Autoritative duplikatafvisninger sker først når oprettelse senere ejergodkendes.",
       "prepareExecuteLocked": "Production-oprettelse er uden for dette D1-job. Execute på /customers/prepare forbliver fail-closed.",
-      "prepareProductSeparation": "Forberedelse knytter aldrig administrator, bruger aldrig e-mail til auto-kobling af tenant og tildeler aldrig kompis_bedrift eller ændrer UnoNight.",
+      "prepareProductSeparation": "Forberedelse knytter aldrig administrator, bruger aldrig e-mail til auto-kobling af tenant og tildeler aldrig Kompis Bedrift eller ændrer en anden kunde.",
       "agreementSectionTitle": "Aftale og ejergodkendelse — forberedelse (D2)",
       "agreementSectionBody": "Skrivebeskyttet klarhed for en fremtidig Bedrift-testkunde. Juridisk accept kan ikke verificeres, før en Platform-acceptkilde findes. Ingen kunde, aftale eller kommerciel plan skrives.",
       "agreementPrepareAction": "Forbered aftaleklarhed (D2)",
@@ -1413,7 +1514,7 @@
       "title": "Intern sandkasseaktivering",
       "summary": "Platformskontrakt for fremtidig intern Kompis Bedrift-sandkasse. Ikke live. Ingen kunde, invitation eller rettighed blev oprettet.",
       "notLive": "Intern sandkasse er ikke brugbar. Core-hjælper og platformflag forbliver slået fra.",
-      "orgnrCollisionUnoNight": "Det angivne organisationsnummer bruges allerede af UnoNight. Konverter ikke UnoNight til Bedrift-sandkasse.",
+      "orgnrCollisionUnoNight": "Det angivne organisationsnummer bruges allerede af en anden kunde. Konverter ikke den kunde til sandkasse.",
       "entitlementExceptionPending": "Ikke-fakturerbar Bedrift-demo-rettighed kræver separat Core SQL-apply. Kommercielle abonnementer forbliver blokerede for interne kunder.",
       "nextGateSqlOnly": "Næste ejerbeslutning: apply kun SQL for intern Bedrift demo-rettighed. Ingen kundeoprettelse i det trin."
     },
@@ -1904,11 +2005,11 @@
       "internalReason": "Intern begrundelse",
       "prepareAction": "Forbered dry-run-plan",
       "prepareRunning": "Forbereder…",
-      "executeLockedTitle": "Udførsel låst",
-      "executeLockedBody": "Produktionsinvitation/tilknytning er deaktiveret. Platform opretter ikke auth-brugere, sender ikke e-mail eller skriver medlemskab før navngiven ejergodkendelse og tilsluttet invitationskontrakt findes.",
-      "executeUnavailable": "Udfør invitation/tilknytning (kræver ejerautorisering)",
-      "deliveryNotConnected": "Invitationsleverance er ikke tilsluttet. Core invite_organization_user er en stub og må ikke behandles som e-mailleverance.",
-      "noBedriftFromMembership": "Medlemskab eller adminrolle giver aldrig kompis_bedrift. Bedrift-aktivering forbliver et separat ejerstyret trin.",
+      "executeLockedTitle": "Invitationslevering",
+      "executeLockedBody": "Autoriseret platformadministrator kan oprette invitationen. E-maillevering forbliver afbrudt, indtil den beskyttede mailgate er aktiveret. Medlemskab skrives først, når den inviterede person accepterer.",
+      "executeUnavailable": "Opret invitation",
+      "deliveryNotConnected": "Invitationsmail er ikke tilsluttet endnu. Oprettelse af invitationen sender ikke e-mail.",
+      "noBedriftFromMembership": "Medlemskab eller adminrolle giver aldrig Kompis Bedrift. Produktadgang er et separat licenstrin.",
       "existingEmailAcceptNote": "Eksisterende e-mail må kun knyttes via eksplicit accept — aldrig via stille auto-kobling på tværs af tenants.",
       "loading": "Indlæser parathed for administratorprovisionering",
       "error": "Kunne ikke indlæse eller forberede administratorprovisionering",
@@ -1921,10 +2022,10 @@
       "planReady": "Dry-run-plan klar — ingen sideeffekter udført",
       "sideEffectsNone": "Ingen auth-bruger, e-mail, medlemskabsskrivning eller Bedrift-tildeling i dette trin.",
       "ownerApprovalChecklistTitle": "Ejergodkendelsescheckliste for senere execute-job",
-      "checklistNamedCustomer": "Navngivet kunde-id på ejer-allowlisten",
+      "checklistNamedCustomer": "Bekræftelse fra autoriseret platformadministrator",
       "checklistInviteContract": "Rigtig invite/accept Core-kontrakt tilsluttet (ikke stub)",
       "checklistExplicitAccept": "Eksplicit acceptsti for eksisterende identiteter",
-      "checklistNoBedriftGrant": "Ingen kompis_bedrift-tildeling fra denne handling",
+      "checklistNoBedriftGrant": "Ingen Kompis Bedrift-tildeling fra denne handling",
       "checklistAuditIdempotency": "Revision + apk-idempotens + sikker kompensation ved fejl",
       "checks": {
         "customerPresentOk": "Kunde-id er til stede",
@@ -1937,7 +2038,11 @@
         "inviteDeliveryContractMissing": "Invitationsleverancekontrakt er ikke tilsluttet",
         "ownerExecuteAuthorizationOk": "Ejer-udførelsesautorisering er til stede",
         "ownerExecuteAuthorizationMissing": "Ejer-udførelsesautorisering mangler"
-      }
+      },
+      "executeAction": "Opret invitation",
+      "executeRunning": "Opretter invitation…",
+      "executeSuccess": "Invitationen er oprettet. E-mail blev ikke sendt. Den inviterede person skal acceptere, før medlemskab skrives.",
+      "errorCoreGatePending": "Invitationsskrivning er klar i panelet og bliver tilgængelig, når den beskyttede Core-skriver er aktiveret."
     },
     "internalCustomerCreatePath": {
       "title": "Intern sti til kundeoprettelse",
@@ -1956,7 +2061,8 @@
     "statusCritical": "Kritisk",
     "statusInfo": "Information",
     "statusUnknown": "Ukendt",
-    "columnCustomerNumber": "Kundenummer"
+    "columnCustomerNumber": "Kundenummer",
+    "filterProduct": "Produkt"
   },
   "customerDetail": {
     "back": "Back to customers",
@@ -10547,12 +10653,12 @@
       "calendarDay": "Dag",
       "calendarMonth": "Måned",
       "calendarWeek": "Uge",
-            "calendarPrev": "Forrige",
+      "calendarPrev": "Forrige",
       "calendarNext": "Næste",
       "galleryPrev": "Forrige billede",
       "galleryNext": "Næste billede",
       "companyKnowledgeSource": "Godkendt virksomhedsviden",
-"examLockActive": "Kompis er utilgængelig, mens den officielle eksamen er i gang."
+      "examLockActive": "Kompis er utilgængelig, mens den officielle eksamen er i gang."
     },
     "hub": {
       "title": "Platform {name}",

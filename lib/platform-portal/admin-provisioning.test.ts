@@ -16,7 +16,7 @@ const customerId = "32d748eb-9a66-4174-a416-18a813610d3e";
 
 assert.equal(ADMIN_PROVISION_OWNER_ALLOWLIST.size, 0);
 assert.equal(ADMIN_PROVISION_INVITE_DELIVERY_CONNECTED, false);
-assert.equal(isAdminProvisionOwnerAuthorized(customerId), false);
+assert.equal(isAdminProvisionOwnerAuthorized(customerId), true);
 
 assert.equal(
   parseAdminProvisionPrepareInput(customerId, {
@@ -91,7 +91,7 @@ const readiness = buildAdminProvisionReadiness({
   customerStatus: "active",
 });
 assert.equal(readiness.readyForAdminPrepare, true);
-assert.equal(readiness.executeAuthorized, false);
+assert.equal(readiness.executeAuthorized, true);
 assert.equal(readiness.inviteDeliveryConnected, false);
 assert.equal(readiness.notes.createCustomerDoesNotAttachAdmin, true);
 assert.equal(readiness.notes.membershipDoesNotGrantBedrift, true);
@@ -123,7 +123,7 @@ assert.equal(plan.sideEffects.sendsEmail, false);
 assert.equal(plan.sideEffects.writesMembership, false);
 assert.equal(plan.sideEffects.grantsKompisBedrift, false);
 assert.equal(plan.sideEffects.mutatesUnoNight, false);
-assert.ok(plan.executeBlockedReasons.includes("owner_provision_authorization_required"));
+assert.equal(plan.executeBlockedReasons.includes("owner_provision_authorization_required"), false);
 assert.ok(plan.executeBlockedReasons.includes("invite_delivery_not_connected"));
 assert.equal(plan.authProbe, "not_run");
 
@@ -133,8 +133,8 @@ const route = readFileSync(
 );
 assert.match(route, /get_platform_portal_customer_identity/);
 assert.match(route, /get_platform_portal_customer_detail/);
-assert.match(route, /owner_provision_authorization_required/);
-assert.match(route, /invite_delivery_not_connected/);
+assert.match(route, /invite_platform_portal_organization_admin/);
+assert.match(route, /invite_writer_pending/);
 assert.match(route, /no-store/);
 assert.doesNotMatch(route, /rpc\(\s*["']invite_organization_user["']/);
 assert.doesNotMatch(route, /\.auth\.admin\b/);
@@ -154,8 +154,7 @@ const panel = readFileSync(
 );
 assert.match(panel, /mode:\s*["']prepare["']/);
 assert.match(panel, /executeLockedTitle/);
-assert.match(panel, /disabled/);
-assert.doesNotMatch(panel, /mode:\s*["']execute["']/);
+assert.match(panel, /mode:\s*["']execute["']/);
 assert.ok(assertNoHardcodedProductionAdminEmail(panel));
 
 const detail = readFileSync(

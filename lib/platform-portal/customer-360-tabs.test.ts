@@ -12,6 +12,7 @@ assert.deepEqual([...CUSTOMER_360_TABS], [
   "subscription",
   "sales",
   "support",
+  "users",
   "technical",
 ]);
 assert.equal(isCustomer360Tab("contact"), true);
@@ -31,6 +32,7 @@ assert.match(panel, /activeTab === "contact"/);
 assert.match(panel, /activeTab === "products"/);
 assert.match(panel, /activeTab === "technical"/);
 assert.match(panel, /activeTab === "sales"/);
+assert.match(panel, /activeTab === "users"/);
 assert.match(panel, /buildCustomer360SalesCommissionsView/);
 assert.match(panel, /modulesAvailable/);
 assert.match(panel, /productTruthNote/);

@@ -68,6 +68,8 @@ export type PlatformPortalCustomerRecord = {
   lastActivityAt: string | null;
   requiresAttention: boolean;
   customerNumber: string | null;
+  /** Licensed canonical product keys for the shared Customer Center product filter. */
+  productKeys?: string[];
 };
 
 export type PlatformPortalCustomersPayload = {
@@ -226,6 +228,7 @@ export type PlatformPortalCustomersLabels = {
   filterStatus: string;
   filterSubscription: string;
   filterAttribution: string;
+  filterProduct: string;
   filterPartner: string;
   filterDirect: string;
   clearFilters: string;
@@ -378,6 +381,7 @@ export type PlatformPortalCustomer360TabLabels = {
   subscription: string;
   sales: string;
   support: string;
+  users: string;
   technical: string;
   aria: string;
   openSupportCenter: string;
@@ -409,6 +413,7 @@ export type PlatformPortalCustomerDetailLabels = {
   tabSubscription: string;
   tabSales: string;
   tabSupport: string;
+  tabUsers: string;
   tabTechnical: string;
   sectionContact: string;
   sectionCompany: string;
@@ -436,6 +441,9 @@ export type PlatformPortalCustomerDetailLabels = {
   truthLayerInstallation: string;
   truthLayerRuntime: string;
   truthStatuses: Record<string, string>;
+  productGrantStarts: string;
+  productGrantExpires: string;
+  productGrantCapacity: string;
   activatedServicesVerified: string;
   activatedServicesUnavailable: string;
   useGrantWorkflow: string;
@@ -517,6 +525,25 @@ export type PlatformPortalCustomerDetailLabels = {
     errorInvalidInvoiceCity: string;
     errorInvalidInvoiceCountry: string;
   };
+  legalIdentityEdit: {
+    editLegalIdentity: string;
+    saveLegalIdentity: string;
+    cancel: string;
+    legalName: string;
+    organizationNumber: string;
+    reasonLabel: string;
+    reasonPlaceholder: string;
+    confirmLabel: string;
+    previousValue: string;
+    nextValue: string;
+    success: string;
+    errorGeneric: string;
+    errorForbidden: string;
+    errorConflict: string;
+    errorDuplicate: string;
+    errorCoreGatePending: string;
+    notRegistered: string;
+  };
   invoiceKpi: {
     overdue: string;
     paid: string;
@@ -532,7 +559,56 @@ export type PlatformPortalCustomerDetailLabels = {
     noInvoices: string;
     openFilteredList: string;
     zeroOpen: string;
+    placeholderPaid: string;
+    verifiedPaidNote: string;
     statuses: Record<string, string>;
+  };
+  scope: {
+    membersTitle: string;
+    membersDefinition: string;
+    registeredMembers: string;
+    activeMembers: string;
+    memberName: string;
+    memberRole: string;
+    memberStatus: string;
+    memberJoined: string;
+    memberLastLogin: string;
+    memberNeverLoggedIn: string;
+    membersUnavailable: string;
+    membersEmpty: string;
+    salesMerchantTitle: string;
+    salesMerchantIntro: string;
+    salesPlan: string;
+    salesCapacity: string;
+    salesProgramStatus: string;
+    salesActiveSellers: string;
+    salesNotLicensed: string;
+    salesUnavailable: string;
+    salesSetupIncomplete: string;
+    salesAcquisitionTitle: string;
+    salesAcquisitionIntro: string;
+    salesAcquisitionEmpty: string;
+    salesQualifiedEmpty: string;
+    salesMerchantSalesEmpty: string;
+    salesUnavailableLedger: string;
+    salesKindRegistration: string;
+    salesKindQualified: string;
+    salesKindMerchantSale: string;
+    salesKindSettlement: string;
+    salesSeller: string;
+    salesStatus: string;
+    salesAmount: string;
+    salesWhen: string;
+    supportTitle: string;
+    supportUnavailable: string;
+    supportEmpty: string;
+    supportOpen: string;
+    supportOpenCase: string;
+    notAvailable: string;
+    memberRoles: Record<string, string>;
+    memberStatuses: Record<string, string>;
+    supportStatuses: Record<string, string>;
+    salesStatuses: Record<string, string>;
   };
   controlPlane: PlatformPortalCustomerDetailControlPlaneLabels;
   organizationNumber: string;

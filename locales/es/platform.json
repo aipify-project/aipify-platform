@@ -186,7 +186,7 @@
       "title": "Habilitación de entorno aislado interno",
       "summary": "Contrato de Platform para un futuro entorno aislado interno de Buddy Business. No está en vivo. No se creó cliente, invitación ni derecho.",
       "notLive": "El entorno aislado interno no es usable. El helper de Core y las banderas de Platform siguen desactivados.",
-      "orgnrCollisionUnoNight": "El número de organización indicado ya lo usa UnoNight. No convierta UnoNight en un entorno aislado de Bedrift.",
+      "orgnrCollisionUnoNight": "El número de organización indicado ya lo usa otro cliente. No convierta a ese cliente en un entorno aislado.",
       "entitlementExceptionPending": "El derecho demo de Bedrift no facturable requiere un apply SQL de Core aparte. Las suscripciones comerciales siguen bloqueadas para clientes internos.",
       "nextGateSqlOnly": "Siguiente decisión del propietario: aplicar solo el SQL de excepción de derecho demo Bedrift. Sin crear cliente en ese paso."
     },
@@ -210,11 +210,11 @@
       "internalReason": "Motivo interno",
       "prepareAction": "Preparar plan dry-run",
       "prepareRunning": "Preparando…",
-      "executeLockedTitle": "Ejecución bloqueada",
-      "executeLockedBody": "La invitación/vinculación de producción está desactivada. Platform no creará usuarios auth, no enviará correo ni escribirá membresía hasta que existan una autorización nominada del propietario y un contrato de invitación conectado.",
-      "executeUnavailable": "Ejecutar invitación/vinculación (requiere autorización del propietario)",
-      "deliveryNotConnected": "La entrega de invitaciones no está conectada. Core invite_organization_user es un stub y no debe tratarse como entrega de correo.",
-      "noBedriftFromMembership": "La membresía o el rol admin nunca concede kompis_bedrift. La activación de Bedrift sigue siendo un paso separado del propietario.",
+      "executeLockedTitle": "Entrega de la invitación",
+      "executeLockedBody": "Un administrador de plataforma autorizado puede crear la invitación. El envío de correo permanece desconectado hasta que se active la puerta de correo protegida. La membresía se escribe solo cuando la persona invitada acepta.",
+      "executeUnavailable": "Crear invitación",
+      "deliveryNotConnected": "El correo de invitación aún no está conectado. Crear la invitación no envía el correo.",
+      "noBedriftFromMembership": "La membresía o el rol de administrador nunca concede Buddy Business. El acceso al producto sigue siendo un paso de licencia aparte.",
       "existingEmailAcceptNote": "Un correo existente solo debe vincularse mediante aceptación explícita — nunca por auto-enlace silencioso entre tenants.",
       "loading": "Cargando preparación de aprovisionamiento de administrador",
       "error": "No se pudo cargar o preparar el aprovisionamiento de administrador",
@@ -227,10 +227,10 @@
       "planReady": "Plan dry-run listo — sin efectos secundarios",
       "sideEffectsNone": "Sin usuario auth, correo, escritura de membresía ni concesión Bedrift en este paso.",
       "ownerApprovalChecklistTitle": "Lista de aprobación del propietario para un execute posterior",
-      "checklistNamedCustomer": "Id. de cliente nominado en la allowlist del propietario",
+      "checklistNamedCustomer": "Confirmación de un administrador de plataforma autorizado",
       "checklistInviteContract": "Contrato invite/accept de Core real conectado (no stub)",
       "checklistExplicitAccept": "Ruta de aceptación explícita para identidades existentes",
-      "checklistNoBedriftGrant": "Sin concesión kompis_bedrift desde esta acción",
+      "checklistNoBedriftGrant": "Esta acción no concede Buddy Business",
       "checklistAuditIdempotency": "Auditoría + idempotencia apk- + compensación segura ante fallo",
       "checks": {
         "customerPresentOk": "El id. de cliente está presente",
@@ -243,7 +243,11 @@
         "inviteDeliveryContractMissing": "El contrato de entrega de invitaciones no está conectado",
         "ownerExecuteAuthorizationOk": "La autorización de ejecución del propietario está presente",
         "ownerExecuteAuthorizationMissing": "Falta la autorización de ejecución del propietario"
-      }
+      },
+      "executeAction": "Crear invitación",
+      "executeRunning": "Creando invitación…",
+      "executeSuccess": "Invitación creada. No se envió el correo. La persona invitada debe aceptar antes de escribir la membresía.",
+      "errorCoreGatePending": "La escritura de la invitación está lista en el panel y estará disponible cuando se active el escritor protegido de Core."
     },
     "creation": {
       "title": "Crear cliente",
@@ -316,7 +320,7 @@
       "prepareDuplicateAdvisory": "El escaneo del registro encontró un posible duplicado. La unicidad de Core solo se aplica en la creación de Production.",
       "prepareCoreDeferred": "El rechazo autoritativo de duplicados ocurre solo cuando la creación se autorice más tarde.",
       "prepareExecuteLocked": "La creación en Production está fuera de este trabajo D1. Execute en /customers/prepare permanece fail-closed.",
-      "prepareProductSeparation": "La preparación nunca asigna un admin, nunca usa el correo para auto-vincular un tenant y nunca concede kompis_bedrift ni cambia UnoNight.",
+      "prepareProductSeparation": "La preparación nunca asigna un admin, nunca usa el correo para auto-vincular un tenant y nunca concede Buddy Business ni cambia a otro cliente.",
       "agreementSectionTitle": "Acuerdo y aprobación del propietario — preparación (D2)",
       "agreementSectionBody": "Solo lectura: preparación para un futuro cliente de prueba Bedrift. La aceptación legal no se puede verificar hasta que exista una fuente de aceptación de Platform. No se escribe ningún cliente, acuerdo ni plan comercial.",
       "agreementPrepareAction": "Preparar preparación del acuerdo (D2)",
@@ -553,7 +557,7 @@
         "errorGeneric": "No se pudo actualizar el contacto. Inténtelo de nuevo.",
         "errorForbidden": "No tiene permiso para actualizar este contacto.",
         "errorPhone": "Introduzca un teléfono válido en formato internacional.",
-        "errorCoreGatePending": "Las actualizaciones de contacto están preparadas, pero esperan la aprobación de Core antes de guardarse."
+        "errorCoreGatePending": "No se pudo guardar la actualización del contacto. Inténtelo de nuevo."
       },
       "companyAddress": {
         "title": "Dirección de la empresa",
@@ -566,10 +570,10 @@
         "country": "País",
         "website": "Sitio web",
         "sameAsCompany": "Igual que la dirección de la empresa",
-        "readOnlyNote": "Las ediciones ordinarias de dirección requieren activación de Core. La identidad legal sigue el flujo de alto riesgo.",
+        "readOnlyNote": "El administrador de Platform puede actualizar la dirección de la empresa y de facturación. El nombre legal y el número de organización siguen el flujo de identidad de alto riesgo.",
         "unavailable": "No disponible",
         "companyPhone": "Teléfono de la empresa",
-        "legalLockedNote": "El nombre legal y el número de organización requieren aprobación de alto riesgo y permanecen bloqueados aquí.",
+        "legalLockedNote": "El nombre legal de la empresa y el número de organización se editan con la confirmación de alto riesgo de abajo.",
         "invoiceNotRegistered": "Dirección de facturación no registrada",
         "needsVerification": "Debe verificarse",
         "needsVerificationBody": "La dirección de factura almacenada parece un marcador de posición y debe verificarse antes de tratarse como lista para facturación. Use Editar datos de la empresa y elija Igual que la dirección de la empresa, o introduzca una dirección de factura verificada por separado."
@@ -599,7 +603,9 @@
           "credited": "Abonada",
           "zero_open": "Sin importe pendiente",
           "other": "Otro estado"
-        }
+        },
+        "placeholderPaid": "Documentos pagados sin pago verificado",
+        "verifiedPaidNote": "El recuento de facturas pagadas y las sumas pagadas verificadas no incluyen documentos marcados como pagados sin un pago verificado."
       },
       "highRiskIdentityNote": "La identidad legal y el correo de contacto requieren el flujo de alto riesgo.",
       "supportOpenCases": "Casos de soporte abiertos",
@@ -678,7 +684,108 @@
         "merchant_invite": "Invitación de empresa",
         "merchant_recruitment": "Página de reclutamiento de la empresa",
         "website_install": "Instalación del sitio"
-      }
+      },
+      "tabUsers": "Usuarios",
+      "scope": {
+        "membersTitle": "Usuarios y membresías",
+        "membersDefinition": "Los usuarios registrados son personas únicas con membresía en esta organización cliente, incluido el propietario. Los usuarios activos son membresías actualmente activas.",
+        "registeredMembers": "Usuarios registrados",
+        "activeMembers": "Usuarios activos",
+        "memberName": "Nombre",
+        "memberRole": "Rol",
+        "memberStatus": "Estado",
+        "memberJoined": "Alta",
+        "memberLastLogin": "Último acceso",
+        "memberNeverLoggedIn": "Sin acceso registrado",
+        "membersUnavailable": "No se pudieron cargar las membresías.",
+        "membersEmpty": "No hay usuarios registrados vinculados a este cliente.",
+        "salesMerchantTitle": "Programa Sales Partner del cliente",
+        "salesMerchantIntro": "Este es el módulo Sales Partner propio del cliente. Está separado del registro de vendedores de Aipify.",
+        "salesPlan": "Plan",
+        "salesCapacity": "Capacidad de vendedores",
+        "salesProgramStatus": "Estado del programa",
+        "salesActiveSellers": "Vendedores activos",
+        "salesNotLicensed": "Sales Partner no está licenciado para este cliente.",
+        "salesUnavailable": "No se pudo cargar el estado de Sales Partner.",
+        "salesSetupIncomplete": "El derecho del producto está activo. La configuración del programa está incompleta o aún no hay vendedores activos.",
+        "salesAcquisitionTitle": "Compras a Aipify y atribución de vendedor",
+        "salesAcquisitionIntro": "Muestra registros atribuidos y ventas cualificadas de Aipify para este cliente. Un cliente directo no tiene vendedor sin atribución real.",
+        "salesAcquisitionEmpty": "No hay registros atribuidos ni ventas cualificadas para este cliente.",
+        "salesQualifiedEmpty": "No hay ventas cualificadas registradas para este cliente.",
+        "salesMerchantSalesEmpty": "No hay ventas ni liquidaciones del programa Sales Partner de este cliente.",
+        "salesUnavailableLedger": "No se pudieron cargar los registros de ventas y comisiones.",
+        "salesKindRegistration": "Registros atribuidos",
+        "salesKindQualified": "Ventas cualificadas",
+        "salesKindMerchantSale": "Ventas merchant",
+        "salesKindSettlement": "Liquidaciones merchant",
+        "salesSeller": "Vendedor",
+        "salesStatus": "Tipo y estado",
+        "salesAmount": "Importe",
+        "salesWhen": "Fecha",
+        "supportTitle": "Casos de soporte",
+        "supportUnavailable": "No se pudieron cargar los casos de soporte.",
+        "supportEmpty": "No hay casos de soporte registrados para este cliente.",
+        "supportOpen": "Casos de soporte abiertos",
+        "supportOpenCase": "Abrir caso",
+        "memberRoles": {
+          "owner": "Propietario",
+          "administrator": "Administrador",
+          "manager": "Responsable",
+          "staff": "Personal",
+          "read_only": "Solo lectura",
+          "viewer": "Consulta",
+          "support": "Soporte"
+        },
+        "memberStatuses": {
+          "active": "Activo",
+          "invited": "Invitado",
+          "pending": "Pendiente",
+          "suspended": "Suspendido",
+          "disabled": "Desactivado"
+        },
+        "supportStatuses": {
+          "new": "Nuevo",
+          "open": "Abierto",
+          "in_progress": "En curso",
+          "waiting_for_customer": "Esperando al cliente",
+          "waiting_for_aipify": "Esperando a Aipify",
+          "resolved": "Resuelto",
+          "closed": "Cerrado"
+        },
+        "salesStatuses": {
+          "registered": "Registrado",
+          "qualified": "Cualificado",
+          "pending": "Pendiente",
+          "paid": "Pagado",
+          "reversed": "Revertido",
+          "starter": "Start",
+          "active": "Activo",
+          "suspended": "Suspendido"
+        }
+      },
+      "legalIdentityEdit": {
+        "editLegalIdentity": "Editar identidad legal",
+        "saveLegalIdentity": "Guardar identidad legal",
+        "cancel": "Cancelar",
+        "reasonLabel": "Motivo interno",
+        "reasonPlaceholder": "Por qué cambia la identidad legal",
+        "confirmLabel": "Confirmo este cambio de nombre legal y número de organización. Las facturas emitidas no cambian.",
+        "previousValue": "Actual",
+        "nextValue": "Nuevo",
+        "success": "La identidad legal se actualizó.",
+        "errorGeneric": "No se pudo actualizar la identidad legal. Inténtelo de nuevo.",
+        "errorForbidden": "No tiene permiso para actualizar la identidad legal.",
+        "errorConflict": "La identidad legal cambió desde que se cargó la página. Recargue e inténtelo de nuevo.",
+        "errorDuplicate": "Este número de organización ya lo usa otro cliente en el mismo país.",
+        "errorCoreGatePending": "La actualización de identidad legal está lista en el panel y estará disponible cuando se active el escritor protegido de Core."
+      },
+      "truthStatuses": {
+        "trial": "Periodo de prueba",
+        "expired": "Caducado"
+      },
+      "productGrantStarts": "Inicio",
+      "productGrantExpires": "Caduca",
+      "productGrantCapacity": "Capacidad"
     },
     "paginationShowing": "Mostrando {from}–{to} de {total}",
     "paginationPrevious": "Anterior",
@@ -711,7 +818,8 @@
     },
     "agreementsOverview": {
       "amountNotApplicable": "No aplicable (derecho ilimitado)"
-    }
+    },
+    "filterProduct": "Producto"
   },
   "nav": {
     "kompisAi": "Buddy",
@@ -734,7 +842,7 @@
     "websiteKompisPlans": "Planes Buddy Web",
     "superRoleAccess": "Roles y accesos",
     "sellersOverview": "Vendedores",
-    "sellersPartners": "Socios",
+    "sellersPartners": "Registro de vendedores de Aipify",
     "sellersProducts": "Productos",
     "sellersCommissionRates": "Commission rates",
     "sellersAttribution": "Enlaces de venta",
@@ -3968,12 +4076,12 @@
       "calendarDay": "Día",
       "calendarMonth": "Mes",
       "calendarWeek": "Semana",
-            "calendarPrev": "Anterior",
+      "calendarPrev": "Anterior",
       "calendarNext": "Siguiente",
       "galleryPrev": "Imagen anterior",
       "galleryNext": "Imagen siguiente",
       "companyKnowledgeSource": "Conocimiento aprobado de la empresa",
-"examLockActive": "Kompis no está disponible mientras el examen oficial está en curso."
+      "examLockActive": "Kompis no está disponible mientras el examen oficial está en curso."
     },
     "hub": {
       "title": "Platform {name}",
