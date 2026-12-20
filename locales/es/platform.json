@@ -4162,7 +4162,7 @@
       "ownershipInternal": "Conocimiento interno de Aipify — no contenido del cliente.",
       "distributionTitle": "Distribución",
       "distributionNone": "Sin distribución automática a Website Kompis o Kompis Bedrift del cliente.",
-      "distributionBlocked": "La publicación masiva permanece cerrada hasta que una verificación autorizada en vivo confirme el aislamiento. Seleccione entradas y revise la preparación; no se permite publicar todo el inventario sin una aprobación de propietario separada.",
+      "distributionBlocked": "La publicación masiva permanece cerrada hasta confirmar la verificación de aislamiento autorizada. Guardar, aprobar y publicar de forma individual siguen disponibles.",
       "categoryPersistenceNote": "Los cambios de categoría usan el árbol admin activo. Persistencia Core requiere YES del propietario.",
       "articlesTitle": "Administración de artículos",
       "articlesSubtitle": "Gestione artículos internos de Aipify con los mismos controles de idioma, categoría y audiencia que FAQ.",
@@ -4193,14 +4193,14 @@
         "public": "Sitio web público"
       },
       "bulkSelectedCount": "{count} seleccionados",
-      "bulkSelectAllFiltered": "Seleccionar todos los filtrados",
+      "bulkSelectAllFiltered": "Seleccionar todos los coincidentes",
       "bulkClearSelection": "Borrar selección",
       "bulkPreviewTitle": "Vista previa de acciones masivas",
       "bulkPublish": "Publicar seleccionados",
       "bulkUnpublish": "Despublicar seleccionados",
       "bulkArchive": "Archivar seleccionados",
       "bulkDelete": "Eliminar seleccionados",
-      "bulkRequiresConfirmation": "Las acciones masivas requieren una vista previa del recuento elegible, motivos de bloqueo y confirmación explícita. Permanecen no disponibles hasta completar la verificación de aislamiento.",
+      "bulkRequiresConfirmation": "Las acciones masivas muestran recuentos elegibles y excluidos, y luego requieren confirmación explícita.",
       "articleCountLabel": "artículos",
       "publishReadinessTitle": "Preparación para publicación",
       "publishReady": "Listo para publicar para las audiencias seleccionadas.",
@@ -4219,7 +4219,18 @@
         "not_approved": "Apruebe la entrada antes de publicar.",
         "missing_kompis_retrieval": "La recuperación de Kompis aún no está habilitada para esta entrada.",
         "merchant_program_scope_required": "La audiencia Sales Partner requiere un alcance de programa."
-      }
+      },
+      "bulkSelectPage": "Seleccionar esta página",
+      "bulkDeleteDisabled": "La eliminación masiva no está disponible. Archive los registros seleccionados.",
+      "bulkConfirmTitle": "Confirmar acción masiva",
+      "bulkConfirmAction": "Confirmar y ejecutar",
+      "bulkCancel": "Cancelar",
+      "bulkEligibleCount": "{count} elegibles",
+      "bulkExcludedCount": "{count} excluidos",
+      "bulkPublishedCount": "{done} de {total} completados",
+      "bulkRetryFailed": "Reintentar solo los fallidos",
+      "bulkPartialResult": "Finalización parcial. Revise los registros excluidos y fallidos.",
+      "bulkActionFailed": "No se pudo completar la acción masiva. Revise la selección e inténtelo de nuevo."
     },
     "nav": {
       "evolutionCenter": "Centro de evolución"
@@ -4295,17 +4306,20 @@
       "costUnavailable": "No hay precios autorizados registrados para traducción de conocimiento. Las ejecuciones de pago permanecen bloqueadas.",
       "confirmStart": "Confirmar e iniciar",
       "cancel": "Cancelar",
-      "startBlockedPricing": "No se puede iniciar una ejecución de pago hasta registrar precio y presupuesto.",
+      "startBlockedPricing": "La traducción de pago de FAQ y artículos permanece bloqueada hasta activar una aprobación acotada del propietario.",
       "startBlockedEmpty": "No hay unidades de traducción en este plan.",
       "jobsEmpty": "Aún no hay trabajos de traducción.",
-      "jobsPersistenceNote": "El almacenamiento durable en Core requiere un YES separado del propietario. Los trabajos actuales son locales al proceso (plan/vista previa).",
+      "jobsPersistenceNote": "Los trabajos de traducción se guardan en Core. Los borradores permanecen sin publicar hasta una revisión autorizada.",
       "statusPending": "Pendiente de confirmación",
       "statusQueued": "En cola",
       "statusRunning": "En ejecución",
       "statusPaused": "En pausa",
       "statusCancelled": "Cancelado",
       "statusCompleted": "Completado",
-      "statusFailed": "Fallido"
+      "statusFailed": "Fallido",
+      "startBlockedJob": "No se encontró el trabajo de traducción. Cree el plan de nuevo.",
+      "startDraftsSaved": "{count} borradores de traducción guardados para revisión.",
+      "startMockNote": "Staging usó borradores de prueba marcados. No son traducciones del proveedor."
     }
   },
   "licensesHub": {
