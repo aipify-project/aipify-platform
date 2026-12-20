@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { CspPortalSessionProvider } from "@/components/partners-portal/CspPortalSessionProvider";
-import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
+import { SellerAppDeniedNotice } from "@/components/app/sales-partner-commercial/SellerAppDeniedNotice";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { SalesPartnerCommercialShell } from "@/components/app/sales-partner-commercial/SalesPartnerCommercialShell";
@@ -164,7 +164,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     }
 
     if (access.entitlementState === "EXPIRED") {
-      return <AipifySystemNotice status="subscription_required" />;
+      return <SellerAppDeniedNotice status="subscription_required" />;
     }
     if (access.entitlementState === "ACTIVATION_PENDING") {
       return (
@@ -180,7 +180,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     }
     const commercialDenied = access.entitlementState === "UNLICENSED";
     return (
-      <AipifySystemNotice
+      <SellerAppDeniedNotice
         status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
       />
     );
