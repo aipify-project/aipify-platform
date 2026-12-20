@@ -60,14 +60,14 @@ Agent 3 free-customer writer remains unapplied on both Cores.
 07 CUSTOMER_PROFILE_EDIT_PERSIST_PASS — BLOCKED. Authenticated Production edit/save/reload not verified.
 08 CUSTOMER_SUSPEND_REACTIVATE_PASS — PARTIAL. Staging and Production Super Admin persist/restore verified on unused fixtures. Authenticated Platform UI journey not owner-verified.
 09 SELLER_SUSPEND_REACTIVATE_PASS — BLOCKED. Existing seller suspend path not re-verified in this pass.
-10 ARCHIVE_RESTORE_DELETE_GUARD_PASS — PARTIAL. Staging unused delete verified. Production Archive payload is applied. Production recategorize V2 is applied. Production cleanup V3 failed closed. Cleanup V4 YES is required.
+10 ARCHIVE_RESTORE_DELETE_GUARD_PASS — PARTIAL. Staging unused delete verified. Production Archive payload is applied. Production recategorize V2 is applied. Production cleanup V3 failed closed. Corrected leftover-priority cleanup V4 is prepared and not applied.
 11 LICENSE_CUSTOMER_REGISTRATION_PARITY_PASS — BLOCKED. Agent 3 free-customer writer absent on Core. Free accounts without company currently stay personal.
 12 GLOBAL_STATUS_SOURCE_FUNCTIONAL_PASS — PARTIAL. Labels are LIVE. Presence writers remain unactivated; visitors stay unmeasured when GA4 is unavailable.
 13 ADMIN_UI_LANGUAGE_DESIGN_FUNCTIONAL_PASS — PARTIAL. Locale short labels are LIVE. Authenticated desktop/mobile admin journey not verified.
 14 TENANT_SECURITY_AUDIT_PASS — PARTIAL. Staging support deny and suspended APP deny verified. Production lifecycle writer is applied; paying customer APP remains ready; free auth remains personal. Authenticated tenant journey not owner-verified.
 
 OPEN
-1. Owner YES for Production cleanup V4 that expands unused fixture row IDs, deletes those child rows leaf-first in replica-role batches, and then deletes the unused customers and leftover identity.
+1. Owner YES for corrected leftover-priority Production cleanup V4 that deletes only the leftover identity and cancelled AIP-000048. Unrelated Academy/P0 fixtures stay until a later unused-fixture cleanup.
 2. Agent 3 free-customer writer/license and published APP content YES.
 3. Authenticated Production E2E and owner E2E.
 4. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces.

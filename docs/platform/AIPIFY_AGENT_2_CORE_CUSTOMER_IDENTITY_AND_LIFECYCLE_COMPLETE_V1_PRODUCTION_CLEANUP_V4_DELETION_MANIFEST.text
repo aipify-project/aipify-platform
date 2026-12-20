@@ -1,0 +1,176 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V4_DELETION_MANIFEST
+Date: 20.12.2026
+Environment: Production Core qbcqoixhrvhnuwphefvw
+Mode: read-only. No Production writes. V4 not applied.
+
+Apply scope for this corrected candidate: leftover-priority.
+This removes the leftover Bedriftsystem identity and cancelled AIP-000048 so registration can proceed without waiting on unrelated Academy/P0 fixture cleanup.
+AIP-000043, AIP-000044, AIP-000045, AIP-000046, AIP-000047, AIP-E2E-ACADEMY-ISSUER, and AIP-E2E-ACADEMY-SELLER remain until a later approved unused-fixture cleanup.
+
+Fixed-point evidence
+Read-only Production expansion of the broader eight unused customers plus leftover identity reached a true fixed point: pass 1 added 18 rows, pass 2 added 0. That broader set is 22 tables / 171 rows before the later non-FK actor_id discovery.
+Corrected leftover-priority expansion on an isolated restore of the fresh backup reached fixed_point=true with 19 tables / 72 rows.
+The five leftover Kompis usage rows have actor_id set and organization_id null, so they are collected by the non-FK reference pass.
+
+Protected-record exclusion
+Preserved customer IDs, preserved company IDs, and the three suspended seller IDs are absent from the leftover-priority primary-key set.
+AIP-000048 has 0 invoices, 0 subscriptions, 0 domains, 0 entitlements, and 0 trust audit rows.
+Leftover identity has 0 CSP partner profiles, 0 Academy attempts, and is not a platform admin.
+Leftover company is not shared with AIP-000001, AIP-000002, or AIP-000003.
+Preserved trust audit rows remain 162 / 0 / 3.
+No invoice, subscription, entitlement, CSP, or certification table is in the leftover-priority deletion set.
+The two AIP-000045 trust audit rows remain because that unused fixture is outside leftover-priority scope.
+
+Foreign-key redundancy
+Production public+auth foreign keys: 7606.
+Customer foreign-key children: 2487 across 2486 distinct child tables.
+Duplicate foreign-key groups by same child, parent, and columns: 0.
+Only aipify_hosts_referrals has two foreign keys to customers, on referred_tenant_id and referrer_tenant_id. Those are distinct relationships, not redundant copies.
+Composite foreign keys: 4, all organization_support_case children of organization_support_cases.
+Cross-schema foreign keys: 76, all public to auth.users.
+No constraint was modified or dropped.
+
+Lock evidence
+A single Production transaction that scanned thousands of scoped tables failed with out of shared memory. Corrected V4 therefore seeds, expands, and collects references in small batches.
+max_locks_per_transaction remains 64. Production settings were not changed.
+
+Leftover-priority deletion manifest
+Primary key column is id unless noted.
+
+auth.flow_state | pk=id | count=4
+4f2a93b4-8cd8-4b37-97fd-d4623157e8ef
+e9e2e53d-c534-49f3-ac18-49bf1d9e5e8f
+c7ca08da-f018-4536-b0b7-9ecfc839d365
+a559f7d8-f1c6-4b3e-a828-b83d3e1353c3
+
+auth.identities | pk=id | count=1
+66eebe18-2ac3-4eb1-9fce-3aa49c2b2134
+
+auth.mfa_amr_claims | pk=id | count=5
+4e5367a1-4829-40b8-b234-bba62d58fd41
+a9275d84-9a53-43d1-b536-88074976f4c1
+9db2fae4-645c-4981-b6bf-977bf402421c
+78bba546-7d53-43eb-aab1-e5f6988d4b9c
+17a18e5f-cb8f-4f05-b2fe-b863739a46ea
+
+auth.refresh_tokens | pk=id | count=15
+8982
+9285
+9286
+9190
+8894
+8900
+8987
+9040
+9153
+9237
+8991
+9076
+9036
+9031
+9037
+
+auth.sessions | pk=id | count=5
+bb5aa470-5438-4124-a502-1c07a47903db
+6555347c-9a22-485d-96e9-16d2117c1e5a
+c5179fd2-e894-47c1-9e4a-131c6ab7fb5e
+ac59414e-fb71-4d11-91b8-af2f26471b86
+9c47d7e7-7a88-445a-a2bb-f26e9f17630a
+
+auth.users | pk=id | count=1
+f010df47-705d-4fd8-84b7-8e4d91f33dae
+
+public.companies | pk=id | count=2
+77bdb851-a213-4b4a-9426-9fdfbe8c1321
+91c82947-3e29-4bd1-b9fb-78203e9eab9e
+
+public.customers | pk=id | count=1
+23406714-a07e-46df-a465-7e62c4134bfc
+
+public.growth_partner_app_audit | pk=id | count=1
+8a1ea13e-f42b-4f27-8049-167ed6b1e751
+
+public.growth_partner_app_profiles | pk=id | count=1
+3c167b59-06ac-4435-87f9-91aa9db78903
+
+public.growth_partner_link_audit | pk=id | count=4
+bb4596d8-85ca-4031-975c-982fe8e8a4c5
+395e63e4-71a8-4a95-942c-8f1c3b76a46a
+55d78acf-392c-4f6f-aaa1-5295f2efe2b5
+dad1241a-ca26-49a3-b7f4-75d67dc329da
+
+public.growth_partner_tracking_links | pk=id | count=1
+6bdf9855-d07b-4991-9855-914563e411a2
+
+public.growth_partner_training_progress | pk=id | count=10
+8fb6d404-2ed1-4463-b957-c951900e5693
+217afc2a-6ec8-42a8-a8c5-e7f4adf51dda
+1602a073-0592-4395-aae7-96a93a7235e5
+b10dd196-33c3-44a1-8e07-d0b1c0eb42a4
+9ca8b348-c6cf-43d6-923c-c92e4bdfe95b
+b285471d-da1e-43e8-a61a-9c44b39e52e2
+683a38ba-9bdb-472d-af39-154184d4a522
+dddf4e7c-b5cb-4bea-b541-10b49dceeab4
+295b57d2-aed1-4f99-8364-34491e54ad2f
+f9afe559-7204-43a5-95ec-640ad0f9dd8c
+
+public.kompis_ai_usage_events | pk=id | count=5
+3e105119-d2e0-40ed-9a12-3c8ae4458977
+d91ff3cb-2e43-49c4-a1ad-8ac37d287fff
+14159e97-6992-43b9-89e4-14bb084b19ec
+7441eac7-ee7d-4a14-8690-8b7a41c8ff08
+69a992f4-23be-4e1a-bfcd-444372f2a489
+
+public.organization_role_permissions | pk=id | count=9
+cca11804-0b12-42f8-9f3e-44ab632d7119
+e90bc53e-dad6-46b2-a1a9-cdf70b0220a8
+b9d8d737-3fda-4c84-8961-6eb5339efd85
+ef0b87b8-5813-4d40-823c-0ee157a79ecb
+fe778949-a66d-4c2e-8a31-067300a43bea
+ee722790-cb31-436f-b04b-24d36f309059
+f78297e6-23c3-4b8e-80d3-6d03bbc0143e
+d0c57218-9fe1-4423-a951-93e850582517
+a0e6c35e-d8f9-4436-8ce9-7ecf755e230f
+
+public.organization_users | pk=id | count=1
+51254aaa-de82-4cff-b574-a32cc1f0c9a5
+
+public.organizations | pk=id | count=1
+23406714-a07e-46df-a465-7e62c4134bfc
+
+public.user_navigation_personalization | pk=id | count=4
+ec75171a-2610-48bd-ad2a-f6e80748c783
+f3d3fb6c-2717-43e2-8628-df13cfa77862
+35c6896c-7744-464a-9485-7b43c92a282a
+4e0cc388-73c4-49cd-a38b-128b2c2fc8ff
+
+public.users | pk=id | count=1
+b08f60f9-320b-42e3-aecc-42fc24a2c797
+
+Total leftover-priority rows: 72
+Total leftover-priority tables: 19
+
+Broader eight-target read-only table counts, not in this apply scope
+auth.flow_state 4
+auth.identities 1
+auth.mfa_amr_claims 5
+auth.refresh_tokens 15
+auth.sessions 5
+auth.users 1
+public.aipify_tenant_profiles 3
+public.companies 8
+public.customers 8
+public.growth_partner_app_audit 5
+public.growth_partner_app_profiles 1
+public.growth_partner_link_audit 2
+public.growth_partner_tracking_links 1
+public.growth_partner_training_progress 10
+public.organization_registration_profiles 3
+public.organization_role_permissions 54
+public.organization_settings 27
+public.organization_users 3
+public.organizations 8
+public.trust_audit_events 2
+public.user_navigation_personalization 4
+public.users 1
+The broader scan did not include the five leftover Kompis usage rows because actor_id has no foreign key and organization_id is null. Corrected V4 collects those rows through the reference pass.
