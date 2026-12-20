@@ -41,6 +41,12 @@ test("Academy page and sales-partner layout allow pending learner access without
   assert.match(layout, /resolveAcademyLearnerAccess/);
   assert.match(layout, /\/app\/sales-partner\/academy/);
   assert.match(layout, /redirect\("\/app\/sales-partner\/academy"\)/);
+  assert.match(layout, /isSellerAcademyLearnerPath/);
+  assert.match(layout, /CspPortalSessionProvider/);
+  assert.match(layout, /CspSalesPartnerAppShell/);
+  assert.match(layout, /membershipOnly/);
+  assert.match(page, /membershipOnly/);
+  assert.match(read("app/app/sales-partner/certificates/page.tsx"), /membershipOnly/);
   assert.doesNotMatch(layout, /isCspPublicSellingStatus/);
 });
 

@@ -14,6 +14,7 @@ import { isSalesPartnerInviteAcceptSurface } from "@/lib/tenant/resolve-app-layo
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
+import { isSellerAcademyLearnerPath } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import {
   loadPublicSellerCanonicalProfile,
   preparePublicSellerSalesJourney,
@@ -92,22 +93,22 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
   }
 
   if (access.kind === "unavailable" || access.kind === "denied") {
-    const academyLearnerPath =
-      pathname === "/app/sales-partner/academy" ||
-      pathname.startsWith("/app/sales-partner/academy/");
     if (access.kind === "denied") {
       const supabase = await createClient();
       const user = await getAuthenticatedUserFromSession(supabase);
       if (user) {
         const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
+        if (learner.allowed && learner.membershipOnly) {
+          redirect("/app/academy");
+        }
         if (learner.allowed) {
-          if (!academyLearnerPath && pathname !== "/app/sales-partner") {
+          if (!isSellerAcademyLearnerPath(pathname) && pathname !== "/app/sales-partner") {
             redirect("/app/sales-partner/academy");
           }
           return (
-            <CspSalesPartnerAppShell source="growth">
-              {children}
-            </CspSalesPartnerAppShell>
+            <CspPortalSessionProvider>
+              <CspSalesPartnerAppShell source="growth">{children}</CspSalesPartnerAppShell>
+            </CspPortalSessionProvider>
           );
         }
       }

@@ -43,6 +43,7 @@ import {
   sellerProductFamilyGroupKey,
   type SellerProductCourseCtaKind,
 } from "@/lib/sales-partner-commercial-product/seller-product-certification-cta";
+import { buildSellerAcademyHref } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import { SellerProductActionsMenu } from "@/components/shared/product-admin/SellerProductActionsMenu";
 import { isCspLinkCode as isCoreCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
 
@@ -523,15 +524,10 @@ export function SalesPartnerSellerSalesProductsPanel({
         </span>
       );
     }
-    const returnParams = new URLSearchParams();
-    returnParams.set("product", first.productKey);
-    returnParams.set(
-      "returnTo",
-      `/app/sales-partner/products?interval=${billingInterval}&tab=${navTab.kind}`,
-    );
-    const href = cta.href.includes("?")
-      ? `${cta.href}&${returnParams.toString()}`
-      : `${cta.href}?${returnParams.toString()}`;
+    const href = buildSellerAcademyHref({
+      product: first.productKey,
+      returnTo: `/app/sales-partner/products?interval=${billingInterval}&tab=${navTab.kind}`,
+    });
     return (
       <Link
         href={href}

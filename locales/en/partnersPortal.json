@@ -1362,7 +1362,7 @@
       "emptyCertificatesBody": "Pass an official certification exam to earn a verifiable certificate.",
       "nextCertificationCta": "Browse available courses",
       "shareCopied": "Verification link copied",
-      "welcomeTitle": "Welcome to Aipify Sales Academy. Kompis helps you get to know the products.",
+      "welcomeTitle": "Welcome to Aipify Sales Academy.",
       "pendingApplication": "Your application is being reviewed. You can start training now.",
       "approvedNeedCert": "Approved — complete certification to open sales links.",
       "passedPendingApproval": "Passed — waiting for approval",
@@ -1372,7 +1372,11 @@
       "catalogUnavailable": "The course catalog could not be loaded. Try again.",
       "catalogRetry": "Try again",
       "catalogEmptyAuthorized": "No authorized courses are available yet.",
-      "contentUnavailableBody": "This course is published, but the learning content is not available yet."
+      "contentUnavailableBody": "This course is published, but the learning content is not available yet.",
+      "continueWhereLeft": "Continue where you left off",
+      "askKompis": "Get help from Buddy",
+      "kompisPrompt": "Help me continue Aipify Sales Academy and this product course.",
+      "returnToSeller": "Back to the seller panel"
     },
     "emailTemplates": {
       "title": "Email templates",

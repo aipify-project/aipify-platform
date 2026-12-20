@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   Award,
@@ -11,6 +12,8 @@ import {
   Share2,
 } from "lucide-react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
+import { sanitizeSellerAcademyReturnTo } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import {
   CSP_CERTIFICATE_VERIFY_PATH_PREFIX,
   deriveCspCertificateId,
@@ -88,6 +91,10 @@ export type CspAcademyHubLabels = {
   kompisBedriftBlurb: string;
   salesPartnerBlurb: string;
   welcomeTitle: string;
+  continueWhereLeft: string;
+  askKompis: string;
+  kompisPrompt: string;
+  returnToSeller: string;
   pendingApplication: string;
   approvedNeedCert: string;
   passedPendingApproval: string;
@@ -111,6 +118,7 @@ export function CertifiedSalesPartnerTrainingClient({
   examLabels,
   hubLabels,
   initialProduct,
+  returnTo,
 }: {
   locale: string;
   lessonsLabels: CspLessonsLabels;
@@ -118,7 +126,10 @@ export function CertifiedSalesPartnerTrainingClient({
   hubLabels: CspAcademyHubLabels;
   /** Deep-link into a course (product CTA). Hub remains the default entry. */
   initialProduct?: string | null;
+  /** Safe internal return after course/exam. */
+  returnTo?: string | null;
 }) {
+  const safeReturnTo = sanitizeSellerAcademyReturnTo(returnTo);
   const portal = useCspPortal();
   const [examPhase, setExamPhase] = useState<CspExamPhase>("idle");
   const [examMode, setExamMode] = useState<"practice" | "certification">("certification");
@@ -481,7 +492,7 @@ export function CertifiedSalesPartnerTrainingClient({
                   const cta = passed
                     ? hubLabels.openCourse
                     : inProgress
-                      ? hubLabels.continueCourse
+                      ? hubLabels.continueWhereLeft
                       : hubLabels.startCourse;
                   const art =
                     course.artworkUrl ||
@@ -670,6 +681,13 @@ export function CertifiedSalesPartnerTrainingClient({
         <section className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-[#7C3AED]">{hubLabels.helpTitle}</h2>
           <p className="mt-1 text-sm text-[#667085]">{hubLabels.helpBody}</p>
+          <button
+            type="button"
+            onClick={() => dispatchOpenKompis(hubLabels.kompisPrompt)}
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl border border-[#C4B5FD] bg-white px-4 text-sm font-semibold text-[#7C3AED]"
+          >
+            {hubLabels.askKompis}
+          </button>
         </section>
       </div>
     );
@@ -709,17 +727,27 @@ export function CertifiedSalesPartnerTrainingClient({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <button
-          type="button"
-          onClick={() => {
-            setView("hub");
-            setExamPhase("idle");
-          }}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#7938ED]"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          {hubLabels.backToHub}
-        </button>
+        {safeReturnTo ? (
+          <Link
+            href={safeReturnTo}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#7938ED]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            {hubLabels.returnToSeller}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              setView("hub");
+              setExamPhase("idle");
+            }}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#7938ED]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            {hubLabels.backToHub}
+          </button>
+        )}
         <p className="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
           {hubLabels.issuerLabel}:{" "}
           <span className="text-[#1F2937]">

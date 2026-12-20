@@ -13,6 +13,11 @@ test("academy hub next-action copy exists in every active locale", () => {
     const hub = raw.certifiedSalesPartner?.academyHub;
     assert.ok(hub, `${locale} missing academyHub`);
     for (const key of [
+      "welcomeTitle",
+      "continueWhereLeft",
+      "askKompis",
+      "kompisPrompt",
+      "returnToSeller",
       "pendingApplication",
       "approvedNeedCert",
       "passedPendingApproval",

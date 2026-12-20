@@ -1,13 +1,18 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { AcademyDashboardPanel } from "@/components/app/academy";
 import { MerchantSellerWorkspaceNavLoader } from "@/components/app/sales-partner-commercial/MerchantSellerWorkspaceNavLoader";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
+import { SELLER_ACADEMY_HUB_ROUTE } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 
 export default async function AcademyPage() {
@@ -30,6 +35,19 @@ export default async function AcademyPage() {
     (access.source === "tenant_seller" ||
       access.source === "csp" ||
       access.source === "growth");
+  if (access.kind === "allowed" && (access.source === "csp" || access.source === "growth")) {
+    redirect(SELLER_ACADEMY_HUB_ROUTE);
+  }
+  if (access.kind === "denied" || access.kind === "unauthorized") {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (user) {
+      const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
+      if (learner.allowed && !learner.membershipOnly) {
+        redirect(SELLER_ACADEMY_HUB_ROUTE);
+      }
+    }
+  }
   const showStudio = context.state === "ready" && !sellerOnly;
 
   return (
