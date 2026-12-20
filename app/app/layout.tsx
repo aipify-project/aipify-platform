@@ -11,6 +11,7 @@ import { presentAppNavFromCapabilities } from "@/lib/app-portal/canonical-nav";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import type { AppNavGroupConfig } from "@/lib/app/build-nav";
 import DashboardShell from "@/components/dashboard/DashboardShell";
+import { UnifiedNotificationFeedProvider } from "@/components/presence/UnifiedNotificationFeedProvider";
 import { DashboardProfileProvider } from "@/components/dashboard/DashboardProfileProvider";
 import {
   buildLayoutCommandBarLabels,
@@ -450,7 +451,9 @@ export default async function AppLayout({
     <CustomerPortalGuard loadingLabel={t("common.loadingState.preparingContent")}>
       <TwoFactorSessionGate loadingLabel={t("common.loadingState.preparingContent")}>
       {salesPartnerGuestSurface ? (
-        <div className="min-h-screen bg-white">{children}</div>
+        <UnifiedNotificationFeedProvider labels={buildLayoutNotificationCenterLabels(t)}>
+          <div className="min-h-screen bg-white">{children}</div>
+        </UnifiedNotificationFeedProvider>
       ) : layoutBranch === "personal" && !sellerNeedsAppShell ? (
         <div className="min-h-screen bg-white">
           {personalGuestSurface &&

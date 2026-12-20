@@ -17,6 +17,9 @@ assert.match(notificationGate, /isNotificationInboxReady/);
 const preferencesRoute = read("app/api/presence/preferences/route.ts");
 assert.match(preferencesRoute, /loadPublicSellerCanonicalProfile/);
 assert.match(preferencesRoute, /if \(!sellerProfile\) return access.response/);
+const settingsPanel = read("components/app/account/NotificationSettingsPanel.tsx");
+assert.match(settingsPanel, /useOptionalUnifiedNotificationFeed/);
+assert.doesNotMatch(settingsPanel, /useUnifiedNotificationFeed\(/);
 
 const overview = read("app/app/sales-partner/page.tsx");
 assert.doesNotMatch(overview, /PartnersHome/);
@@ -37,6 +40,8 @@ assert.match(appLayout, /applySellerNav/);
 assert.match(appLayout, /sellerWorkspaceUnready/);
 assert.doesNotMatch(appLayout, /bg-\[#F7F6F3\]/);
 assert.doesNotMatch(appLayout, /bg-aipify-canvas/);
+assert.match(appLayout, /salesPartnerGuestSurface \?/);
+assert.match(appLayout, /UnifiedNotificationFeedProvider/);
 
 const salesLayoutDenied = read("app/app/sales-partner/layout.tsx");
 assert.match(salesLayoutDenied, /!publicSellerBlockedStatus\(profile\)/);

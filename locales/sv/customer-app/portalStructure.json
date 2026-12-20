@@ -2006,7 +2006,7 @@
       },
       "requestCreated": "Kundserviceärende skapat",
       "loadErrorTitle": "Kundservice kunde inte laddas",
-      "loadErrorBody": "Kundserviceärenden kräver en aktiv arbetsyta. Du kan fortfarande använda Kompis-hjälpen från säljarvälkomsten medan ansökan granskas.",
+      "loadErrorBody": "Kundserviceärenden kunde inte laddas. Försök igen eller använd Kompis-hjälpen om du behöver hjälp.",
       "retry": "Försök igen"
     },
     "supportHistory": {

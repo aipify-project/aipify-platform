@@ -4,7 +4,7 @@ import Link from "next/link";
 import { NotificationSettingsSection } from "@/components/app/account/NotificationSettingsSection";
 import { NotificationOrganizationGate } from "@/components/app/notifications/NotificationOrganizationGate";
 import { useNotificationOrganizationGate } from "@/components/app/notifications/useNotificationOrganizationGate";
-import { useUnifiedNotificationFeed } from "@/components/presence/UnifiedNotificationFeedProvider";
+import { useOptionalUnifiedNotificationFeed } from "@/components/presence/UnifiedNotificationFeedProvider";
 import type { NotificationSettingsPageLabels } from "@/lib/app/notifications/labels";
 
 type NotificationSettingsPanelProps = {
@@ -12,7 +12,7 @@ type NotificationSettingsPanelProps = {
 };
 
 export function NotificationSettingsPanel({ labels }: NotificationSettingsPanelProps) {
-  const feed = useUnifiedNotificationFeed();
+  const feed = useOptionalUnifiedNotificationFeed();
   const orgGate = useNotificationOrganizationGate();
 
   return (
@@ -51,11 +51,11 @@ export function NotificationSettingsPanel({ labels }: NotificationSettingsPanelP
           organizationKey={orgGate.organizationKey}
           organizationName={orgGate.organizationName}
           organizationReady={orgGate.isReady}
-          sharedPreferences={feed.preferences}
-          preferencesStatus={feed.preferencesStatus}
-          onRefreshSharedPreferences={feed.refreshPreferences}
+          sharedPreferences={feed?.preferences ?? null}
+          preferencesStatus={feed?.preferencesStatus ?? "idle"}
+          onRefreshSharedPreferences={feed?.refreshPreferences}
           onPreferencesSaved={(preferences) => {
-            feed.applyPreferences(preferences);
+            feed?.applyPreferences(preferences);
           }}
         />
       </NotificationOrganizationGate>

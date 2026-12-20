@@ -2002,7 +2002,7 @@
       },
       "requestCreated": "Kundeservicehenvendelse opprettet",
       "loadErrorTitle": "Kundeservice kunne ikke lastes",
-      "loadErrorBody": "Kundeservicesaker krever et aktivt arbeidsområde. Du kan fortsatt bruke Kompis-hjelpen fra selgervelkomsten mens søknaden behandles.",
+      "loadErrorBody": "Kundeservicesaker kunne ikke lastes. Prøv igjen, eller bruk Kompis-hjelpen hvis du trenger hjelp.",
       "retry": "Prøv igjen"
     },
     "supportHistory": {
