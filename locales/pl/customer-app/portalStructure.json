@@ -8193,6 +8193,9 @@
       "homeAttentionTitle": "Twój wniosek jest w trakcie weryfikacji",
       "homeStatus": "Wniosek jest w trakcie weryfikacji",
       "navPending": "Status wniosku",
+      "surfaceSwitchTitle": "Wybierz obszar pracy",
+      "surfaceSwitchSeller": "Panel sprzedawcy",
+      "surfaceSwitchCommercial": "Administracja Sales Partner",
       "profileBody": "Sprawdź i uzupełnij dane osobowe, firmę oraz relację sprzedawcy, gdy wniosek jest weryfikowany.",
       "profileCta": "Otwórz profil",
       "profileTitle": "Uzupełnij profil"

@@ -7,10 +7,15 @@
  * without waiting on service-role membership queries.
  */
 
+import { cookies, headers } from "next/headers";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import type { CommercialEntitlementState } from "./commercial-entitlement-state";
 import { getSalesPartnerCommercialLabels } from "./labels";
 import { getLocale } from "@/lib/i18n/get-locale";
+import {
+  resolveSalesPartnerAccessPrefer,
+  SALES_PARTNER_SURFACE_COOKIE,
+} from "./sales-partner-surface";
 
 export type CommercialPageContext =
   | { mode: "unauthorized" }
@@ -37,8 +42,14 @@ export type CommercialPageContext =
  * Shares the layout entitlement gate cache. Does not block on membership seats.
  */
 export async function loadCommercialSalesPartnerPage(): Promise<CommercialPageContext> {
+  const headerStore = await headers();
+  const cookieStore = await cookies();
   const access = await resolveCommercialPanelAccess({
-    prefer: "sales_partner_commercial",
+    prefer: resolveSalesPartnerAccessPrefer({
+      pathname: headerStore.get("x-pathname"),
+      search: headerStore.get("x-search"),
+      cookie: cookieStore.get(SALES_PARTNER_SURFACE_COOKIE)?.value ?? null,
+    }),
     includeMembershipSummary: false,
   });
   if (access.kind === "unauthorized") return { mode: "unauthorized" };
