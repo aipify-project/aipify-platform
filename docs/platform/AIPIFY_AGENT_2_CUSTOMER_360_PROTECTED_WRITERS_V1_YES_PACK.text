@@ -65,8 +65,8 @@ https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b09
 https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/supabase/migrations/candidates/20261220124000_platform_organization_admin_invite_v1.rollback.sql
 https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
 https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/bab1c2508b8c1281358af6465936ee9276add262/docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3_RESULT.text
-RESULT SHA256: 3955199fdd0bd2decea8b54cf8eee12f4593909c92c5f36efe4f9e351d45bab0
+https://github.com/aipify-project/aipify-platform/blob/3e62851fedcdc69b6e5438ce996f1955df3af010/docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3_RESULT.text
+RESULT SHA256: 07359a4743dcd7843951aeb6aad4ecd0d16cdd50a12af27275b0eb4f3d85e4de
 
 ================================================================================
 APPLY ORDER WHEN YES IS GIVEN
