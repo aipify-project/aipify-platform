@@ -17,6 +17,13 @@ to paused and the page showed a generic load error.
 list instead of published Platform Knowledge Center articles.
 
 ORDINARY CODE
+PR 1299 merged as 40252136599ede1bcd1ecb79f49fc453c150ef0d.
+Production aliases app.aipify.ai and aipify.ai served that merge:
+dpl_5YZazx8ci8c3dpZMqGS8fnM3m4Mr and dpl_H3Wkt7dAhJvPRTfpQnhjuTmZW3Vf.
+Unauthenticated /app/support/requests and /app/support/knowledge redirect to login.
+Unauthenticated support and knowledge APIs return 401.
+CODE_LIVE for that ordinary merge is true. FUNCTIONAL_COMPLETE remains false.
+
 Production preflight confirmed the current seller relation has no subscription and
 license status paused, which is why the paid APP gate blocked customer service.
 Support APIs now return stable error codes instead of raw permission text.
@@ -28,6 +35,9 @@ Norwegian error copy is "Kundeservicesakene kunne ikke lastes. Prøv igjen."
 Topbar contact uses the localized customer-service label.
 Profile-change tickets still open the existing create flow without bank data.
 Reopen no longer requires the paid APP access helper.
+/app/support/contact no longer renders the unused English foundation shell.
+It redirects to the canonical create flow at /app/support/requests?new=1.
+Support history no longer uses the paid APP access helper before the history RPC.
 
 APP Knowledge Center now reads published Platform KC through a dedicated API.
 The competing static English FAQ list is removed from this route.
@@ -48,7 +58,9 @@ and because newly filled es/pl/uk knowledge title/subtitle keys remain in the ba
 The new support and knowledge keys themselves are present in all active locales.
 
 PROTECTED
-Ordinary code commit: 30334df27b40fdbb739d34bff862d502deacaa41
+Read-only Production and Staging preflight after the ordinary merge:
+_apsr271_access_context still calls _apsf260_require_app_access.
+list_app_portal_published_knowledge remains absent on both environments.
 Staging SQL is not applied.
 docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK.text
 Tokens:
@@ -57,7 +69,7 @@ YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING
 Existing seller optional-field, KC worker, bounded-list, and paid packs remain closed.
 
 REMAINING
-Support list/create LIVE proof requires Staging YES, apply, and authorized APP tests.
+Support list/create/history LIVE proof requires Staging YES, apply, and authorized APP tests.
 APP Knowledge LIVE content requires the reader SQL YES and published APP-audience articles.
 Only 3 Production published app_customer articles exist. Marketing-public FAQ is not
 an APP Knowledge Center source. No FAQ was seeded.

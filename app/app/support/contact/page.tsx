@@ -1,4 +1,6 @@
-import { renderAppPortalFoundationPage } from "@/lib/app-portal/render-pages";
+import { redirect } from "next/navigation";
+import { SUPPORT_CREATE_HREF } from "@/lib/app-portal/support-history";
+
 export default function SupportContactPage() {
-  return renderAppPortalFoundationPage("contactSupport");
+  redirect(SUPPORT_CREATE_HREF);
 }
