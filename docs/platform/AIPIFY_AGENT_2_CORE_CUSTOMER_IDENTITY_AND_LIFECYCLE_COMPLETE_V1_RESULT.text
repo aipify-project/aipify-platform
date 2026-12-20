@@ -128,10 +128,22 @@ Corrected V4 seeds, expands, and collects references in small batches; handles c
 Fresh logical backup completed 2026-12-20T02:02:58Z, with a separate auth schema/data dump because the default dump is public-only. Isolated restore of that backup returned customers 11, leftover identity present, preserved customers 3. Isolated apply of the corrected candidate removed leftover auth, leftover customer, leftover company, and leftover dependents; preserved customers, three seller relations, invoices, and subscriptions remained; unrelated unused fixtures remained; orphan check returned 0 leftover references; session_replication_role returned origin. A second isolated restore of the same backup returned leftover identity and leftover customer again.
 Production recheck after the review remains unchanged: customers 11, auth users 18, leftover identity present, leftover AIP-000048 present, V4 not applied.
 
+Cleanup V4 apply 20.12.2026
+YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V4 executed only for leftover-priority scope after checksum, identity, exclusivity, live PK, and backup checks.
+Checksums matched the approved leftover-priority pack. Candidate commit f3ff2ff086df4d4ee793558a1372c10a59c1b6d4. Pack commit 091a61fe6bc8279527ecb8a702a3a1461f84c9f9.
+Preflight live PK set matched the approved 19 tables / 72 rows exactly. All 19 tables have single-column primary key id. Leftover identity had 0 CSP profiles, 0 Academy attempts, and is not a platform admin. AIP-000048 had 0 invoices, subscriptions, domains, entitlements, and trust audit rows.
+Fresh completed logical backup was taken immediately before apply: schema, data, roles, auth schema, and auth data completed 2026-12-20T02:41:53Z. Latest completed physical backup remains 2026-12-19T05:26:11Z. PITR disabled. WAL-G enabled.
+Targeted recovery was proven on an isolated restore of that backup: after leftover-priority apply, reinsert of the exact 72 snapshotted rows restored leftover identity and cancelled AIP-000048 while a concurrent isolated company write remained. Full Production restore was not used and is not the recovery path.
+Apply stopped before delete. Prepare, seed, and expand wrote only V4 state tables. Jobs were not built. No leftover customer, company, user, auth, or dependent row was deleted.
+During expansion the leftover identity signed in at 2026-12-20T03:06:59Z. Live unused IDs then became 74: extra leftover session eb4df46a-8244-4683-9649-8daa9b3114e7 and extra leftover refresh token 9289. Owner instruction required stop before deletion when the manifest changes, including new auth/session rows.
+Post-stop recheck: leftover auth, leftover customer, leftover companies, leftover user, leftover growth-partner profile, and five leftover Kompis usage rows remain. Approved leftover sessions, refresh tokens, and MFA claims are no longer present. Leftover flow_state is now 5, including new leftover row 5b767e95-2682-48e0-844e-260c7bf831e3. A separate new auth identity 3ed275a4-37e5-4d28-973f-5fe93979326e and company my-company-17 were created after the stop and are outside cleanup scope; they were preserved. Leftover email remains exclusive to cancelled AIP-000048.
+Post-stop counts: customers 11, auth users 19, company users 14, companies 26, seller relations 3, invoices 1, subscriptions 2. Preserved AIP-000001/000002/000003 remain active. Unrelated unused fixtures remain. Trust audit and environment-type immutable triggers remain enabled. session_replication_role is origin. V4 state tables remain as stop evidence. Production settings were not changed.
+The leftover Bedriftsystem test identity is not completely gone. Clean registration is not ready. A new exact YES is required for any changed leftover-priority candidate or changed deletion manifest. Unrelated Academy/P0 fixture cleanup remains separate.
+
 Cleanup status
-Production: lifecycle, success, registry, and recategorize V2 applied. Unused cleanup V2 failed closed on immutable trust audit rows. Unused cleanup V3 failed closed on cascade lock exhaustion. Corrected leftover-priority cleanup V4 pack required. V4 is not applied.
+Production: lifecycle, success, registry, and recategorize V2 applied. Unused cleanup V2 failed closed on immutable trust audit rows. Unused cleanup V3 failed closed on cascade lock exhaustion. Leftover-priority cleanup V4 YES was granted and stopped before delete because the live auth/session set changed. V4 leftover rows are not deleted.
 Staging: applied. 4 unused fixtures deleted. Remaining commercial fixture preserved. Two onboarding fixtures remain held pending unused-proof.
-Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Leftover identity remains because cleanup V3 failed closed. Clean registration is not ready.
+Named leftover identity: Production match present; Staging matches 0. Owner reconfirmed that leftover test registration can be deleted and will re-register after cleanup. Leftover identity remains because leftover-priority cleanup V4 stopped before delete. Clean registration is not ready.
 
 Staging / Production gates
 Staging unused cleanup and lifecycle remain green. Staging still lacks Production registry/success objects and the Production environment_type immutable trigger. Those Production-only replacements were not invented on Staging. Representative environment remains Production live reads.
@@ -155,7 +167,7 @@ Verification so far
 - LEFTOVER_TEST_IDENTITY_GONE and CLEAN_REGISTRATION_READY remain false.
 
 OPEN
-1. Owner YES for corrected leftover-priority Production cleanup V4 that deletes only the leftover identity and cancelled AIP-000048, after the checksum-bound package is approved. Unrelated Academy/P0 fixtures stay until a later unused-fixture cleanup.
+1. New exact YES for a changed leftover-priority Production cleanup after the live leftover auth/session set changed during V4 apply. Do not delete the new my-company-17 registration. Unrelated Academy/P0 fixtures stay until a later unused-fixture cleanup.
 2. Agent 3 YES_LIST_PUBLISHED_APP_GROWTH_RECOMMENDATIONS_V1 for Platform content propagation
 3. Agent 3 free-customer writer/license candidate before free accounts receive a customer row without a paid subscription
 4. Owner LIVE functional journey for free account, APP growth, company guidance, seller entry, Platform lifecycle, counts, cleanup, user registry, and Platform content publish/unpublish

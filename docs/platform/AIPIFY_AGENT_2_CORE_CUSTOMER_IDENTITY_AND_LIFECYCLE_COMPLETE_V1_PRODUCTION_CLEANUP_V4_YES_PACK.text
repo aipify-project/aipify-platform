@@ -1,7 +1,8 @@
 AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V4_YES_PACK
 Owner: Agent 2
-This pack is a request only. It is not an owner YES.
-Protected Production SQL in this pack is not applied.
+Owner YES YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V4 was granted 20.12.2026 for leftover-priority scope only.
+Apply stopped before delete because the live leftover auth/session set changed. No leftover customer, company, user, or auth row was deleted.
+V4 state tables remain as stop evidence. A new exact YES is required before any further cleanup write.
 
 Environment: Production Core qbcqoixhrvhnuwphefvw
 
