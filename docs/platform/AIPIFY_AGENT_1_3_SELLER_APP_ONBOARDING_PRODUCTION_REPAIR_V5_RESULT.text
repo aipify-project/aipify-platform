@@ -22,20 +22,21 @@ SELLER_APPROVAL_AND_PRODUCT_RIGHTS_PASS=UNCHANGED_GATES
 PLATFORM_NOTIFICATION_SYNC_PASS=AGENT_3_REMAINING
 
 This RESULT records ordinary Production LIVE verification after Agent 3
-PR #1240 / #1244, Agent 7 PR #1243, Agent 1 PR #1242, and Agent 1
-follow-up PR #1248. No protected SQL was applied. The existing cancelled
-/ removed owner application was not approved or restored. HTTP 200, CI,
-and Vercel Ready are not owner acceptance.
+PR #1240 / #1244, Agent 7 PR #1243, Agent 1 PR #1242, Agent 1
+follow-up PR #1248, and Agent 1 leftover-membership resume PR #1250.
+No protected SQL was applied. The existing cancelled / removed owner
+application was not approved or restored. HTTP 200, CI, and Vercel Ready
+are not owner acceptance.
 
 ======================================================================
 1. PRODUCTION LIVE
 ======================================================================
-PR #1248 merge 9166ce155d291a914e15c1957bb2b1a8c86ac0d5 reached both
+PR #1250 merge 96ee57ca297c84e127f9002efdef08f8b6cd21a2 reached both
 Production aliases Ready.
 
 Both Production Vercel projects Ready:
-  aipify-platform       dpl_tkuMejaHuS4NZ7fzL6mvvy6UrhdX  alias app.aipify.ai
-  aipify-platform-iz5z  dpl_AtYbvuoTMbM1JqVPH42gZj4pcJPv  alias aipify.ai
+  aipify-platform       dpl_BY4xhWCW8PVbK6dZZ1y6nCnBunjq  alias app.aipify.ai
+  aipify-platform-iz5z  dpl_9xnWfkmh6Kqxt7iR66foRqjMAvkv  alias aipify.ai
 
 Unauthenticated smoke:
   /app/sales-partner                         307 login?next=/app/sales-partner
@@ -43,21 +44,22 @@ Unauthenticated smoke:
   /app/growth-partner/payouts                307 login?next=/app/growth-partner/payouts
   /app/settings/billing/invoice-details      307 login?next=/app/settings/billing/invoice-details
   /app/profile?tab=payout                    307 login?next=/app/profile?tab=payout
+  /app                                       307 login?next=/app
   /register/workspace                        HTTP 200
   aipify.ai/growth-partners                  HTTP 200
 
-Browser: unauthenticated seller APP routes landed on Norwegian APP login
-with the original next path preserved.
+Browser: unauthenticated seller APP routes landed on APP login with the
+original next path preserved.
 
-An authenticated APP session without a public seller application was
-available. That session is not the owner seller identity and is not
-owner E2E. On that session:
+An authenticated non-seller APP session was available. That session is not
+the owner seller identity and is not owner E2E. On that session:
+  application-status exists=false
   /app/growth-partner/payouts redirected to /app/profile?tab=payout
   payout showed commission bank title and unavailable status, not invoices
   payout tab was hidden because seller payout access was absent
   /app/sales-partner showed the commercial license notice
   /app/settings/billing/invoice-details showed the personal workspace
-  aipify.ai/growth-partners?lang=no#apply showed the public application form
+  /register/workspace?lang=no showed ordinary step 1 without Title/Label/Description/Message/Footer placeholders
 
 Authenticated seller welcome, cancelled-status welcome, Academy, and
 bank save could not be exercised without an authorized seller session.
@@ -74,6 +76,14 @@ certification_status = pending
 customer_status = cancelled
 marked_removed = true
 csp_partners = 3
+csp_for_auth = 0
+organization_users for that seller org = 1 active
+subscriptions = 0
+
+The cancelled registry still has leftover active organization membership
+and no subscription. PR #1250 resumes the seller APP journey when that
+leftover membership keeps an unready or cancelled workspace on the APP
+shell. Dual-role customers with a ready workspace keep their other rights.
 
 Staging Core auedugihkduoaikfusqe:
 growth_partner_app_profiles = 0
@@ -111,6 +121,13 @@ PR #1248 follow-up:
   before bank details load. Cancelled registry still does not receive CSP create.
 - Payout tab is shown only when seller payout access is available.
 - Affected seller/personal guest surfaces use a white canvas.
+
+PR #1250 leftover-membership resume:
+- Existing seller applications resume /app/sales-partner when leftover
+  membership keeps the APP shell on a cancelled or unready workspace.
+- Seller navigation is applied on that unready shell.
+- Dual-role customers with a ready workspace keep invoices and other rights.
+- Cancelled registry invoice-details continues to commission payout setup.
 
 Payout title is commission bank details. Invoice address stays hidden
 when customer billing is not visible. Bank save still uses the existing
