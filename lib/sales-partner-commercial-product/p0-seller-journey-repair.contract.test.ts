@@ -25,6 +25,9 @@ const appLayout = read("app/app/layout.tsx");
 assert.match(appLayout, /publicSellerExistingApplicationAccess/);
 assert.match(appLayout, /existingSellerApplicationVisible/);
 assert.match(appLayout, /existingSellerApplicationVisible \|\|/);
+assert.match(appLayout, /sellerJourneyRequired/);
+assert.match(appLayout, /applySellerNav/);
+assert.match(appLayout, /sellerWorkspaceUnready/);
 assert.doesNotMatch(appLayout, /bg-\[#F7F6F3\]/);
 assert.doesNotMatch(appLayout, /bg-aipify-canvas/);
 
@@ -38,6 +41,7 @@ assert.match(profilePage, /preparePublicSellerSalesJourney/);
 const invoiceDetails = read("app/app/settings/billing/invoice-details/page.tsx");
 assert.match(invoiceDetails, /SELLER_PAYOUT_ROUTE/);
 assert.match(invoiceDetails, /loadPublicSellerCanonicalProfile/);
+assert.match(invoiceDetails, /publicSellerRegistryCancelled/);
 
 const welcome = read("components/app/sales-partner-commercial/SellerApplicationStatusPanel.tsx");
 assert.match(welcome, /sellerApplicantFirstName/);
