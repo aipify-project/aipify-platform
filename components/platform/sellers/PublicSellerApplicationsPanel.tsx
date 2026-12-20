@@ -17,6 +17,7 @@ import {
 } from "@/lib/platform/public-seller-application-review";
 import {
   parsePublicSellerApplications,
+  publicSellerApplicationMatchesQuery,
   publicSellerApplicationMatchesRef,
   publicSellerPartnerStatusKind,
   type PublicSellerApplicationsView,
@@ -38,6 +39,7 @@ export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }:
   const highlightedRef = searchParams.get("application");
   const [phase, setPhase] = useState<Phase>("loading");
   const [view, setView] = useState<PublicSellerApplicationsView | null>(null);
+  const [query, setQuery] = useState("");
   const nf = useMemo(() => new Intl.NumberFormat(toBcp47Locale(locale)), [locale]);
 
   const load = useCallback(async () => {
@@ -83,6 +85,8 @@ export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }:
     emptyFallback: labels.dateEmpty,
     invalidFallback: labels.dateInvalid,
   };
+  const visibleApplications =
+    view?.applications.filter((row) => publicSellerApplicationMatchesQuery(row, query)) ?? [];
 
   return (
     <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
@@ -126,6 +130,20 @@ export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }:
 
       {phase === "ready" && view && view.applications.length > 0 ? (
         <div className="mt-5 overflow-x-auto">
+          <label className="mb-4 block max-w-md text-sm">
+            <span className="font-medium">{labels.searchLabel}</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder={labels.searchPlaceholder}
+              autoComplete="off"
+              className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border)] px-3 py-2"
+            />
+          </label>
+          {visibleApplications.length === 0 ? (
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.searchEmpty}</p>
+          ) : (
           <table className="min-w-full text-left text-sm">
             <thead className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-secondary)]">
               <tr>
@@ -140,7 +158,7 @@ export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }:
               </tr>
             </thead>
             <tbody>
-              {view.applications.map((row) => {
+              {visibleApplications.map((row) => {
                 const highlighted = publicSellerApplicationMatchesRef(row, highlightedRef);
                 const href = publicSellerApplicationDetailHref(row.profileId);
                 return (
@@ -157,6 +175,11 @@ export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }:
                       <Link href={href} className="text-[color:var(--aipify-companion-purple)] hover:underline">
                         {row.applicationReference ?? labels.notReported}
                       </Link>
+                      {row.customerNumber ? (
+                        <span className="mt-1 block text-xs text-[color:var(--aipify-text-secondary)]">
+                          {labels.labelCustomerNumber}: {row.customerNumber}
+                        </span>
+                      ) : null}
                       {highlighted ? (
                         <span className="mt-1 block text-xs font-medium text-emerald-800">{labels.highlighted}</span>
                       ) : null}
@@ -197,6 +220,7 @@ export function PublicSellerApplicationsPanel({ locale, labels, onReviewCount }:
               })}
             </tbody>
           </table>
+          )}
         </div>
       ) : null}
 

@@ -15,7 +15,7 @@ const notificationGate = read("components/app/notifications/useNotificationOrgan
 assert.match(notificationGate, /growth-partner-application-status/);
 assert.match(notificationGate, /isNotificationInboxReady/);
 const preferencesRoute = read("app/api/presence/preferences/route.ts");
-assert.match(preferencesRoute, /loadPublicSellerCanonicalProfile/);
+assert.match(preferencesRoute, /tryLoadPublicSellerCanonicalProfile/);
 assert.match(preferencesRoute, /if \(!sellerProfile\) return access.response/);
 const settingsPanel = read("components/app/account/NotificationSettingsPanel.tsx");
 assert.match(settingsPanel, /useOptionalUnifiedNotificationFeed/);
@@ -48,6 +48,7 @@ assert.doesNotMatch(
 const salesLayout = read("app/app/sales-partner/layout.tsx");
 assert.match(salesLayout, /CspSalesPartnerAppShell/);
 assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
+assert.match(salesLayout, /tryLoadPublicSellerCanonicalProfile/);
 assert.match(salesLayout, /publicSellerAwaitingProgramDecision/);
 assert.match(salesLayout, /sellerApplicationVisibleStatusKey/);
 assert.match(salesLayout, /access.kind === "unavailable"/);
@@ -55,6 +56,10 @@ assert.match(overview, /temporarily_unavailable/);
 
 const appLayout = read("app/app/layout.tsx");
 assert.match(appLayout, /publicSellerExistingApplicationAccess/);
+assert.match(appLayout, /tryLoadPublicSellerCanonicalProfile/);
+assert.doesNotMatch(read("lib/sales-partner-commercial-product/index.ts"), /export \* from "\.\/license-nav-access"/);
+assert.match(read("lib/sales-partner-commercial-product/license-nav-access.ts"), /server-only/);
+assert.match(read("lib/platform/public-seller-canonical-csp.ts"), /tryLoadPublicSellerCanonicalProfile/);
 assert.match(appLayout, /existingSellerApplicationVisible/);
 assert.match(appLayout, /existingSellerApplicationVisible \|\|/);
 assert.match(appLayout, /sellerJourneyRequired/);
@@ -104,7 +109,7 @@ assert.doesNotMatch(read("components/app/account-profile/AccountPayoutSection.ts
 
 const invoiceDetails = read("app/app/settings/billing/invoice-details/page.tsx");
 assert.match(invoiceDetails, /SELLER_PAYOUT_ROUTE/);
-assert.match(invoiceDetails, /loadPublicSellerCanonicalProfile/);
+assert.match(invoiceDetails, /tryLoadPublicSellerCanonicalProfile/);
 assert.match(invoiceDetails, /publicSellerRegistryCancelled/);
 
 const welcome = read("components/app/sales-partner-commercial/SellerApplicationStatusPanel.tsx");

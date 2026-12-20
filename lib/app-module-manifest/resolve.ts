@@ -10,8 +10,8 @@ import type {
 export type ResolveModuleAccessInput = {
   bundle: AppMenuCapabilityBundle;
   /**
-   * @deprecated Prefer salesPartnerCommercialAuthorized — kept for older call sites.
-   * When commercial flag is omitted, this maps to commercial Sales Partner entitlement.
+   * Combined partner flag is not commercial entitlement.
+   * Kept only so older call sites compile; omitted commercial flag stays fail-closed.
    */
   salesPartnerAuthorized?: boolean;
   /** Paid tenant commercial Sales Partner — Mine produkter / APP module card. */
@@ -43,10 +43,7 @@ export function resolveSoftwareModuleAccess(
   input: ResolveModuleAccessInput
 ): ResolvedModuleAccess[] {
   const allowed = getVisibleCapabilityIds(input.bundle);
-  const commercialAuthorized =
-    input.salesPartnerCommercialAuthorized === true ||
-    (input.salesPartnerCommercialAuthorized === undefined &&
-      input.salesPartnerAuthorized === true);
+  const commercialAuthorized = input.salesPartnerCommercialAuthorized === true;
   const growthAuthorized = input.growthPartnersAuthorized === true;
 
   return APP_SOFTWARE_MODULE_MANIFESTS.map((manifest) => {

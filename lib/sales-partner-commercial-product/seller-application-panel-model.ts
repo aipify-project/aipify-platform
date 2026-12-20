@@ -7,7 +7,20 @@ const BLOCKED = new Set(["suspended", "rejected", "revoked", "cancelled", "inact
 export function sellerApplicationStatusKey(profile: PublicSellerCanonicalProfile): string {
   if (publicSellerRegistryCancelled(profile)) return "cancelled";
   const status = (profile.partnerStatus ?? "pending").toLowerCase();
-  return BLOCKED.has(status) ? status : status || "pending";
+  if (BLOCKED.has(status)) return status;
+  // Public signup stores certification_required before Platform approval.
+  // That is an application-review state, not a completed certification gate.
+  if (status === "certification_required" || status === "registered" || status === "applied") {
+    return "pending";
+  }
+  return status || "pending";
+}
+
+export function publicSellerPendingReview(profile: PublicSellerCanonicalProfile): boolean {
+  if (publicSellerRegistryCancelled(profile)) return false;
+  const status = (profile.partnerStatus ?? "").toLowerCase();
+  if (BLOCKED.has(status)) return false;
+  return !["approved", "active", "certified"].includes(status);
 }
 
 export function sellerApplicationPanelView(profile: PublicSellerCanonicalProfile) {

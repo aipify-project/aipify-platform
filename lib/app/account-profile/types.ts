@@ -19,6 +19,8 @@ export type AccountProfileFieldSource =
   | "payment_profiles"
   | "auth.user_metadata.avatar_url"
   | "auth.user_metadata.personal_address"
+  | "growth_partner_app_profiles.phone"
+  | "growth_partner_app_profiles"
   | "unavailable";
 
 export type AccountProfileRole =
@@ -57,8 +59,11 @@ export type AccountProfileView = {
   personalAddressCountry: string | null;
   /** Seller payout bank section on canonical profile. */
   sellerPayoutAvailable: boolean;
+  sellerApplicant: boolean;
+  sellerPendingReview: boolean;
   /** Customer subscription and invoice links. Hidden for seller-only accounts without a paid workspace. */
   customerBillingLinksVisible: boolean;
+  companySubmittedNotVerified: boolean;
   role: AccountProfileRole | null;
   roleSource: AccountProfileFieldSource;
   avatarUrl: string | null;
@@ -85,6 +90,8 @@ export type AccountProfileView = {
     referenceHidden: boolean;
     /** Official AIP-###### number for this organization only. */
     officialCustomerNumber: AccountProfileField;
+    applicationReference: AccountProfileField;
+    sellerStatus: AccountProfileField;
     registeredAt: AccountProfileField;
     updatedAt: AccountProfileField;
   };

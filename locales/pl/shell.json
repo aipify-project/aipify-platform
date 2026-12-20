@@ -58,7 +58,9 @@
     "freeAccountTitle": "Twoje konto Aipify jest gotowe",
     "freeAccountMessage": "To konto nie ma jeszcze przestrzeni roboczej firmy. Możesz dokończyć opcjonalną konfigurację albo kontynuować zgłoszenie sprzedawcy.",
     "completeWorkspace": "Dokończ konfigurację przestrzeni",
-    "openSellerApplication": "Otwórz zgłoszenie sprzedawcy"
+    "openSellerApplication": "Otwórz zgłoszenie sprzedawcy",
+    "sellerApplicationPendingProgram": "Wniosek sprzedawcy",
+    "sellerApplicationPendingStatus": "W trakcie weryfikacji"
   },
   "branding": {
     "pulseLabel": "Symbol platformy Aipify"

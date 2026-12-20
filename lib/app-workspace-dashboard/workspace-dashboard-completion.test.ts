@@ -2,14 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { bedriftHomeCardState, webHomeCardState } from "@/lib/app/foundation-product-card";
+import { buildWorkspacePartnerSummary } from "@/lib/app-workspace-dashboard/partner-summary";
 import {
-  buildWorkspacePartnerSummary,
   buildWorkspaceTicketSummary,
   detectTicketListCountsPartial,
+} from "@/lib/app-workspace-dashboard/ticket-summary";
+import {
   shouldShowPartnerSection,
   ticketCountsArePartial,
   workspaceModulesAreEmpty,
-} from "@/lib/app-workspace-dashboard";
+} from "@/lib/app-workspace-dashboard/presentation";
 
 assert.equal(bedriftHomeCardState(true), "open");
 assert.equal(bedriftHomeCardState(false), "unavailable");
@@ -80,12 +82,19 @@ assert.equal(webHomeCardState(null), "unknown");
         pending_commissions: 100,
         earned_commissions: 50,
         upcoming_payouts: 25,
+        converted_customers: 9,
+        total_sales: 11,
+        commission_payable: 40,
         currency: "NOK",
       },
     },
   });
   assert.equal(authorized.availability, "authorized");
   assert.equal(shouldShowPartnerSection(authorized.availability), true);
+  assert.equal(authorized.kpis.registeredSales, 3);
+  assert.equal(authorized.kpis.pendingCommission, 100);
+  assert.equal(authorized.kpis.earnedCommission, 50);
+  assert.equal(authorized.kpis.payableCommission, null);
 }
 
 assert.equal(workspaceModulesAreEmpty([]), true);

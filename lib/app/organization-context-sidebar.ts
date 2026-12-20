@@ -20,6 +20,8 @@ export type OrganizationContextSidebarLabels = {
   sellerRoleGrowthPartner: string;
   sellerRoleCertified: string;
   sellerStatusActive: string;
+  sellerApplicationPendingProgram: string;
+  sellerApplicationPendingStatus: string;
 };
 
 export type ProfileOrganizationFallback = {
@@ -254,6 +256,7 @@ export function resolveSidebarOrganizationDisplay(input: {
   context: AppOrganizationContext | null;
   profileFallback: ProfileOrganizationFallback | null | undefined;
   labels: OrganizationContextSidebarLabels;
+  sellerApplicationPending?: boolean;
 }): SidebarOrganizationDisplay {
   const { phase, context, profileFallback, labels } = input;
 
@@ -309,14 +312,22 @@ export function resolveSidebarOrganizationDisplay(input: {
 
   const workspaceName = resolveOrganizationWorkspaceName(context, profileFallback);
   const licensedTo = resolveOrganizationLicensedTo(context, profileFallback);
-  const planName = resolveOrganizationPlanLabel(context, labels);
+  const paidPlan = Boolean(context.plan_name?.trim()) && context.has_app_access === true;
+  const planName =
+    input.sellerApplicationPending && !paidPlan
+      ? labels.sellerApplicationPendingProgram
+      : resolveOrganizationPlanLabel(context, labels);
+  const statusLabel =
+    input.sellerApplicationPending && !paidPlan
+      ? labels.sellerApplicationPendingStatus
+      : resolveOrganizationStatusLabel(context, labels);
 
   return {
     phase: "ready",
     workspaceName: workspaceName ?? labels.organizationMissing,
     licensedTo: licensedTo ?? labels.organizationMissing,
     planName,
-    statusLabel: resolveOrganizationStatusLabel(context, labels),
+    statusLabel,
   };
 }
 

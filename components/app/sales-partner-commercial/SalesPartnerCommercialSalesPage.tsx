@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
-import { buildSalesPartnerSalesPageModel } from "@/lib/sales-partner-commercial-product";
+import { buildSalesPartnerSalesPageModel } from "@/lib/sales-partner-commercial-product/sales-page";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 

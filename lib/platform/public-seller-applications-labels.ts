@@ -13,6 +13,9 @@ export type PublicSellerApplicationsLabels = {
   errorBody: string;
   forbiddenTitle: string;
   forbiddenBody: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  searchEmpty: string;
   colReference: string;
   colApplicant: string;
   colCompany: string;
@@ -130,6 +133,9 @@ export function buildPublicSellerApplicationsLabels(t: Translator): PublicSeller
     errorBody: k("errorBody"),
     forbiddenTitle: k("forbiddenTitle"),
     forbiddenBody: k("forbiddenBody"),
+    searchLabel: k("searchLabel"),
+    searchPlaceholder: k("searchPlaceholder"),
+    searchEmpty: k("searchEmpty"),
     colReference: k("colReference"),
     colApplicant: k("colApplicant"),
     colCompany: k("colCompany"),

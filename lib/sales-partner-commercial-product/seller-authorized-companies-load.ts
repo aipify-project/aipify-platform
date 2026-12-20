@@ -51,6 +51,24 @@ export function mapSellerAuthorizedCompaniesPayload(
 }
 
 /**
+ * Merchant seller company scope.
+ * One authorized company is unambiguous. Multiple companies require the
+ * currently selected organization. Never pick the first company as fallback.
+ */
+export function resolveMerchantSellerCompanyId(
+  companies: Array<{ companyId: string }>,
+  selectedCompanyId: string | null | undefined,
+): string | null {
+  if (companies.length === 0) return null;
+  const selected = typeof selectedCompanyId === "string" ? selectedCompanyId.trim() : "";
+  if (selected && companies.some((company) => company.companyId === selected)) {
+    return selected;
+  }
+  if (companies.length === 1) return companies[0]?.companyId ?? null;
+  return null;
+}
+
+/**
  * Fail-closed loader. Missing RPC / errors → empty authorized list.
  * Does not invent companies or referral tokens.
  */

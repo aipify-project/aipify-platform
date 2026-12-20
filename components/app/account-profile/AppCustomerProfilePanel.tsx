@@ -26,7 +26,6 @@ import {
   ACCOUNT_PROFILE_LINK_BUTTON_CLASS,
   ACCOUNT_PROFILE_READONLY_VALUE_CLASS,
 } from "@/lib/app/account-profile/form-styles";
-import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import type { CspBankPanelLabels } from "@/lib/partners-portal/csp-section-labels";
 import {
   AppCountryStartGuidance,
@@ -34,6 +33,7 @@ import {
 } from "@/components/app/growth/AppCountryStartGuidance";
 import { AccountPersonalEditor } from "./AccountPersonalEditor";
 import { AccountPayoutSection } from "./AccountPayoutSection";
+import { AccountProfileTimestamp } from "./AccountProfileTimestamp";
 import { OfficialCustomerNumberValue } from "./OfficialCustomerNumberValue";
 import {
   AccountProfileFormCard,
@@ -122,18 +122,14 @@ export function AppCustomerProfilePanel({
   >;
 }) {
   const name = fieldText(view.fullName, labels);
-  const roleLabel = view.role ? labels.roles[view.role] : labels.notRegistered;
-  const license = licenseStatus(view.relationship.license, labels);
-  const registeredAt = formatPlatformDateTimeShort(view.relationship.registeredAt.value, {
-    locale,
-    emptyFallback: labels.notRegistered,
-    invalidFallback: labels.unavailable,
-  });
-  const updatedAt = formatPlatformDateTimeShort(view.relationship.updatedAt.value, {
-    locale,
-    emptyFallback: labels.notRegistered,
-    invalidFallback: labels.unavailable,
-  });
+  const roleLabel = view.sellerApplicant
+    ? labels.roleSeller
+    : view.role
+      ? labels.roles[view.role]
+      : labels.notRegistered;
+  const license = view.sellerApplicant && !view.customerBillingLinksVisible
+    ? { label: labels.notApplicable, tone: "neutral" as const, icon: <CircleAlert aria-hidden className="h-3.5 w-3.5" /> }
+    : licenseStatus(view.relationship.license, labels);
 
   const companyValue = (field: AccountProfileField) => {
     if (view.companyReadUnavailable) return labels.unavailable;
@@ -261,7 +257,9 @@ export function AppCustomerProfilePanel({
           >
             {view.companyName.value || view.hasCompanyDetails ? (
               <div className="space-y-5">
-                <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyOptionalNote}</p>
+                <p className={ACCOUNT_PROFILE_HINT_CLASS}>
+                  {view.companySubmittedNotVerified ? labels.companySubmittedNote : labels.companyOptionalNote}
+                </p>
                 <div className={ACCOUNT_PROFILE_FIELD_GRID_CLASS}>
                   <AccountProfileFormField
                     label={labels.companyName}
@@ -352,7 +350,9 @@ export function AppCustomerProfilePanel({
         ) : null}
 
         {activeTab === "relationship" ? (
-          <AccountProfileFormCard title={labels.relationshipTitle}>
+          <AccountProfileFormCard
+            title={view.sellerApplicant ? labels.sellerRelationshipTitle : labels.relationshipTitle}
+          >
             <div className="space-y-5">
               <div className={ACCOUNT_PROFILE_FIELD_GRID_CLASS}>
                 <AccountProfileFormField label={labels.workspace} lockReason={labels.readOnlyReason}>
@@ -367,7 +367,7 @@ export function AppCustomerProfilePanel({
                 </AccountProfileFormField>
               </div>
               <AccountProfileFormField
-                label={labels.officialCustomerNumber}
+                label={view.sellerApplicant ? labels.registryReference : labels.officialCustomerNumber}
                 lockReason={labels.readOnlyReason}
               >
                 <OfficialCustomerNumberValue
@@ -377,9 +377,30 @@ export function AppCustomerProfilePanel({
                   copiedLabel={labels.copiedCustomerNumber}
                 />
               </AccountProfileFormField>
+              {view.sellerApplicant ? (
+                <>
+                  <AccountProfileFormField
+                    label={labels.applicationReference}
+                    lockReason={labels.readOnlyReason}
+                  >
+                    <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
+                      {fieldText(view.relationship.applicationReference, labels)}
+                    </div>
+                  </AccountProfileFormField>
+                  <AccountProfileFormField label={labels.sellerStatus} lockReason={labels.readOnlyReason}>
+                    <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
+                      {view.relationship.sellerStatus.value
+                        ? view.relationship.sellerStatus.value
+                        : labels.unavailable}
+                    </div>
+                  </AccountProfileFormField>
+                </>
+              ) : null}
               <AccountProfileFormField label={labels.plan} lockReason={labels.readOnlyReason}>
                 <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
-                  {fieldText(view.relationship.planName, labels)}
+                  {view.sellerApplicant && !view.customerBillingLinksVisible
+                    ? labels.notApplicable
+                    : fieldText(view.relationship.planName, labels)}
                 </div>
               </AccountProfileFormField>
               <div className={ACCOUNT_PROFILE_FIELD_GRID_CLASS}>
@@ -387,13 +408,27 @@ export function AppCustomerProfilePanel({
                   label={labels.registeredAt}
                   lockReason={labels.readOnlyReason}
                 >
-                  <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>{registeredAt}</div>
+                  <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
+                    <AccountProfileTimestamp
+                      value={view.relationship.registeredAt.value}
+                      locale={locale}
+                      emptyFallback={labels.notRegistered}
+                      invalidFallback={labels.unavailable}
+                    />
+                  </div>
                 </AccountProfileFormField>
                 <AccountProfileFormField
                   label={labels.updatedAt}
                   lockReason={labels.readOnlyReason}
                 >
-                  <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>{updatedAt}</div>
+                  <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
+                    <AccountProfileTimestamp
+                      value={view.relationship.updatedAt.value}
+                      locale={locale}
+                      emptyFallback={labels.notRegistered}
+                      invalidFallback={labels.unavailable}
+                    />
+                  </div>
                 </AccountProfileFormField>
               </div>
               <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">

@@ -7,7 +7,7 @@ import { CORE_LOCALES } from "@/lib/i18n/config";
 import {
   defaultSalesPartnerWhiteLabel,
   validateSalesPartnerWhiteLabel,
-} from "@/lib/sales-partner-commercial-product";
+} from "@/lib/sales-partner-commercial-product/white-label";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 

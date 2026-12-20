@@ -69,6 +69,7 @@ describe("core app menu capability contract", () => {
       emptyCtx({
         activeModuleKeys: new Set(["website_kompis", "kompis_bedrift"]),
         salesPartnerAuthorized: true,
+        salesPartnerCommercialAuthorized: true,
       })
     );
     const presented = presentAppNavFromCapabilities(bundle, t);

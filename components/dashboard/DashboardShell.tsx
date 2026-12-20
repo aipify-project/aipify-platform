@@ -109,12 +109,16 @@ type DashboardShellProps = {
     sellerRoleGrowthPartner: string;
     sellerRoleCertified: string;
     sellerStatusActive: string;
+    sellerApplicationPendingProgram: string;
+    sellerApplicationPendingStatus: string;
     organizationMissing: string;
     contextLoading: string;
     contextUnavailable: string;
     pulseLabel: string;
     privacySettingsOpen: string;
   };
+  sellerApplicationPending?: boolean;
+  roleDisplayOverride?: string | null;
   presenceLabels?: PresenceLabels;
   companionPresenceLabels?: CompanionPresenceLabels;
   locale?: string;
@@ -199,6 +203,8 @@ export default function DashboardShell({
   companyNameOverride,
   platformBrandMark,
   licensePanelLabels,
+  sellerApplicationPending,
+  roleDisplayOverride,
   presenceLabels,
   companionPresenceLabels,
   locale = "en",
@@ -248,6 +254,8 @@ export default function DashboardShell({
           companyNameOverride={companyNameOverride}
           platformBrandMark={platformBrandMark}
           licensePanelLabels={licensePanelLabels}
+          sellerApplicationPending={sellerApplicationPending}
+          roleDisplayOverride={roleDisplayOverride}
           presenceLabels={presenceLabels}
           companionPresenceLabels={companionPresenceLabels}
           voiceOfCustomerLabels={voiceOfCustomerLabels}
@@ -298,6 +306,8 @@ export default function DashboardShell({
       companyNameOverride={companyNameOverride}
       platformBrandMark={platformBrandMark}
       licensePanelLabels={licensePanelLabels}
+      sellerApplicationPending={sellerApplicationPending}
+      roleDisplayOverride={roleDisplayOverride}
       presenceLabels={presenceLabels}
       companionPresenceLabels={companionPresenceLabels}
       voiceOfCustomerLabels={voiceOfCustomerLabels}
@@ -347,6 +357,8 @@ function DashboardShellFrame({
   companyNameOverride,
   platformBrandMark,
   licensePanelLabels,
+  sellerApplicationPending = false,
+  roleDisplayOverride = null,
   presenceLabels,
   locale = "en",
   languageSelectorLabels,
@@ -452,7 +464,9 @@ function DashboardShellFrame({
       platformContext.platformAdmin?.role ??
       "owner";
 
-  const profileRole = isCustomerShell
+  const profileRole = roleDisplayOverride
+    ? roleDisplayOverride
+    : isCustomerShell
     ? customerContext?.profile
       ? roleLabels[customerContext.profile.user.role] ?? customerContext.profile.user.role
       : roleLabels.owner
@@ -582,7 +596,10 @@ function DashboardShellFrame({
                 active={customerSupportActive}
               />
             ) : null}
-            <LicenseSidebarPanel labels={licensePanelLabels} />
+            <LicenseSidebarPanel
+              labels={licensePanelLabels}
+              sellerApplicationPending={sellerApplicationPending}
+            />
             <PoweredByAipifyFooter
               label={
                 /aipify/i.test(licensePanelLabels.poweredBy)
@@ -702,7 +719,10 @@ function DashboardShellFrame({
                     onNavigate={() => setSidebarOpen(false)}
                   />
                 ) : null}
-                <LicenseSidebarPanel labels={licensePanelLabels} />
+                <LicenseSidebarPanel
+              labels={licensePanelLabels}
+              sellerApplicationPending={sellerApplicationPending}
+            />
                 <PoweredByAipifyFooter
                   label={
                     /aipify/i.test(licensePanelLabels.poweredBy)

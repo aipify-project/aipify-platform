@@ -11,7 +11,7 @@ export * from "./branding-core";
 export * from "./attribution-persistence";
 export * from "./product-admin";
 export * from "./commercial-surfaces";
-export * from "./license-nav-access";
+/** license-nav-access stays a leaf import — server-only Core entitlement reads. */
 export * from "./commission-policy";
 export * from "./entitlement-contract";
 export * from "./journey-inventory";

@@ -35,6 +35,9 @@ export type SellerApplicationStatusLabels = {
   payoutTitle: string;
   payoutBody: string;
   payoutCta: string;
+  profileTitle: string;
+  profileBody: string;
+  profileCta: string;
   academyTitle: string;
   academyBody: string;
   academyBodyPending: string;
@@ -253,6 +256,16 @@ export function SellerApplicationStatusPanel({
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">
+        <section className={AppLayoutClasses.card}>
+          <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.profileTitle}</h2>
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.profileBody}</p>
+          <Link
+            href="/app/profile"
+            className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)]"
+          >
+            {labels.profileCta}
+          </Link>
+        </section>
         <section className={AppLayoutClasses.card}>
           <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.payoutTitle}</h2>
           <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.payoutBody}</p>

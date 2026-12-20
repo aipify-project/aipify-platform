@@ -172,7 +172,11 @@ export async function loadSellerAipifyCatalogForPanel(input: {
 }): Promise<SellerAipifyCatalogLoadResult> {
   const user = await getAuthenticatedUserFromSession(input.supabase);
   if (user) {
-    await preparePublicSellerSalesJourney({ supabase: input.supabase, authUserId: user.id });
+    try {
+      await preparePublicSellerSalesJourney({ supabase: input.supabase, authUserId: user.id });
+    } catch {
+      // Catalog stays closed until Core seller identity can be read.
+    }
   }
   let catalog = await loadCspSellerAipifyCatalogForPanel(input);
   if (user && catalog.notice === "partner_not_found") {

@@ -24,6 +24,7 @@ function bundle(activeModuleKeys: Set<string>, salesPartnerAuthorized = false) {
     revokedPackKeys: new Set(),
     activeModuleKeys,
     salesPartnerAuthorized,
+    salesPartnerCommercialAuthorized: salesPartnerAuthorized,
   });
 }
 
@@ -143,7 +144,7 @@ function bundle(activeModuleKeys: Set<string>, salesPartnerAuthorized = false) {
         registered_sales: 3,
         pending_commissions: 100,
         earned_commissions: 50,
-        upcoming_payouts: 25,
+        payable_commissions: 25,
         currency: "NOK",
       },
     },
@@ -151,7 +152,49 @@ function bundle(activeModuleKeys: Set<string>, salesPartnerAuthorized = false) {
   assert.equal(authorized.availability, "authorized");
   assert.equal(authorized.kpis.registeredSales, 3);
   assert.equal(authorized.kpis.pendingCommission, 100);
+  assert.equal(authorized.kpis.payableCommission, 25);
   assert.equal(authorized.partnerHref, "/app/sales-partner");
+
+  const aliasRejected = buildWorkspacePartnerSummary({
+    authorized: true,
+    overviewPayload: { partner: { id: "p1", status: "active", display_name: "Partner" }, products: [] },
+    economyPayload: {
+      stats: {
+        converted_customers: 9,
+        upcoming_payouts: 40,
+        currency: "NOK",
+      },
+    },
+  });
+  assert.equal(aliasRejected.availability, "unavailable");
+  assert.equal(aliasRejected.kpis.registeredSales, null);
+  assert.equal(aliasRejected.kpis.payableCommission, null);
+
+  const salesList = buildWorkspacePartnerSummary({
+    authorized: true,
+    overviewPayload: { partner: { id: "p1", status: "active", display_name: "Partner" }, products: [] },
+    economyPayload: [{ id: "s1" }, { id: "s2" }, { id: "s3" }],
+  });
+  assert.equal(salesList.kpis.registeredSales, 3);
+  assert.equal(salesList.kpis.payableCommission, null);
+}
+
+{
+  const sales = APP_SOFTWARE_MODULE_MANIFESTS.find((m) => m.moduleKey === "sales_partner");
+  const growth = APP_SOFTWARE_MODULE_MANIFESTS.find((m) => m.moduleKey === "growth_partners");
+  assert.deepEqual(sales?.productBindings, ["sales_partner", "sales_partner_commercial"]);
+  assert.deepEqual(growth?.productBindings, ["growth_partner", "certified_sales_partner"]);
+  assert.equal(growth?.canonicalRoute, "/app/sales-partner");
+  assert.equal(
+    sales?.productBindings.some((key) => growth?.productBindings.includes(key)),
+    false,
+  );
+
+  const inferred = resolveSoftwareModuleAccess({
+    bundle: bundle(new Set(["website_kompis"]), true),
+    salesPartnerAuthorized: true,
+  });
+  assert.equal(inferred.find((a) => a.moduleKey === "sales_partner")?.entitled, false);
 }
 
 console.log("module-manifest + workspace dashboard adapters: ok");

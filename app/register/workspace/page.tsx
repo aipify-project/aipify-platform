@@ -16,7 +16,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
-import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
 import { resolveSellerOnboardingContinueHref } from "@/lib/growth-partner-signup/submit-auth";
 import { headers } from "next/headers";
@@ -26,8 +26,8 @@ export default async function RegisterWorkspacePage() {
   const supabase = await createClient();
   const sellerUser = await resolveGrowthPartnerSignupUser(supabase);
   if (sellerUser) {
-    const existingSeller = await loadPublicSellerCanonicalProfile(sellerUser.id);
-    if (existingSeller) {
+    const existingSeller = await tryLoadPublicSellerCanonicalProfile(sellerUser.id);
+    if (!existingSeller.ok || existingSeller.profile) {
       const host = (await headers()).get("host");
       redirect(resolveSellerOnboardingContinueHref(SELLER_PANEL_ROUTE, host, locale));
     }

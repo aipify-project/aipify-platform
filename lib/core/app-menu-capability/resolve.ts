@@ -152,11 +152,7 @@ function resolveOne(
 
   // Tenant commercial Sales Partner compact module — not Growth Partners.
   if (capabilityId.startsWith("salesPartner")) {
-    const commercialOk =
-      ctx.salesPartnerCommercialAuthorized === true ||
-      // Backward-compatible: older callers only set the combined flag.
-      (ctx.salesPartnerCommercialAuthorized === undefined &&
-        ctx.salesPartnerAuthorized === true);
+    const commercialOk = ctx.salesPartnerCommercialAuthorized === true;
     if (!commercialOk) {
       return {
         capabilityId,
@@ -231,6 +227,8 @@ export function resolveAppMenuCapabilityBundle(
     capabilities,
     generatedAt: new Date().toISOString(),
     merchantSellerAuthorized: ctx.merchantSellerAuthorized === true,
+    salesPartnerCommercialAuthorized: ctx.salesPartnerCommercialAuthorized === true,
+    growthPartnersAuthorized: ctx.growthPartnersAuthorized === true,
   };
 }
 

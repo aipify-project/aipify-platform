@@ -71,7 +71,9 @@
     "freeAccountTitle": "Your Aipify account is ready",
     "freeAccountMessage": "This account does not have a company workspace yet. You can complete optional workspace setup or continue a seller application.",
     "completeWorkspace": "Complete workspace setup",
-    "openSellerApplication": "Open seller application"
+    "openSellerApplication": "Open seller application",
+    "sellerApplicationPendingProgram": "Seller application",
+    "sellerApplicationPendingStatus": "Under review"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"

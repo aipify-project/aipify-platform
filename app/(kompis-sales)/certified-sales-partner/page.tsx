@@ -11,7 +11,7 @@ import { marketingDataAttr } from "@/lib/marketing/analytics";
 import { loadKompisWebSalesRouteContext } from "@/lib/marketing/kompis-web-sales/sales-route";
 import { createClient } from "@/lib/supabase/server";
 import { resolveGrowthPartnerSignupUser } from "@/lib/growth-partner-signup/resolve-signup-user";
-import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { SELLER_PANEL_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
 import { resolveSellerOnboardingContinueHref } from "@/lib/growth-partner-signup/submit-auth";
 import { CANONICAL_SELLER_APPLY_HREF } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
@@ -35,8 +35,8 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
   const supabase = await createClient();
   const sellerUser = await resolveGrowthPartnerSignupUser(supabase);
   if (sellerUser) {
-    const existingSeller = await loadPublicSellerCanonicalProfile(sellerUser.id);
-    if (existingSeller) {
+    const existingSeller = await tryLoadPublicSellerCanonicalProfile(sellerUser.id);
+    if (!existingSeller.ok || existingSeller.profile) {
       const host = (await headers()).get("host");
       redirect(resolveSellerOnboardingContinueHref(SELLER_PANEL_ROUTE, host, locale));
     }

@@ -7560,12 +7560,12 @@
         "activityGaps": "{count} lagunas de conocimiento",
         "activityComms": "{count} comunicaciones",
         "activityMeetings": "{count} reuniones",
-                "helpTodayTitle": "En qué puede ayudar Buddy hoy",
+        "helpTodayTitle": "En qué puede ayudar Buddy hoy",
         "helpTodayBody": "Pregunte por el conocimiento interno aprobado, las reuniones y los documentos. Las respuestas se mantienen en el espacio autorizado.",
         "helpTodayQuestionPolicy": "¿Cuál es nuestro procedimiento aprobado para este trabajo?",
         "helpTodayQuestionMeetings": "¿Qué reuniones tengo próximas?",
         "helpTodayQuestionKnowledge": "¿Dónde encuentro la guía interna aprobada?",
-"nextActionsTitle": "Próximos pasos recomendados",
+        "nextActionsTitle": "Próximos pasos recomendados",
         "nextSubscription": "Revisar suscripción",
         "nextSubscriptionBody": "Buddy Business aún no tiene licencia aquí. Abra la suscripción para ver el plan.",
         "nextSupport": "Contactar soporte",
@@ -7750,7 +7750,16 @@
       "countryStartAskKompis": "Obtener ayuda de Buddy",
       "countryStartFallback": "La orientación oficial para empezar aún no está disponible para este país. Buddy puede ayudarte a encontrar información pública fiable.",
       "countryStartSourceChecked": "Fuente comprobada {date}",
-      "countryStartMissingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio."
+      "countryStartMissingCountry": "Elige tu país en el perfil para ver fuentes oficiales de inicio.",
+      "applicationReference": "Referencia de la solicitud",
+      "companySubmittedNote": "Estos datos de empresa se enviaron con la solicitud de vendedor. La información enviada no es lo mismo que la información verificada.",
+      "notApplicable": "No aplica",
+      "registryReference": "Referencia del registro",
+      "roleSeller": "Vendedor",
+      "sellerDescription": "Revise sus datos personales, de empresa y de la relación de vendedor. La información de empresa enviada no es lo mismo que la información verificada.",
+      "sellerRelationshipTitle": "Relación de vendedor",
+      "sellerStatus": "Estado del vendedor",
+      "sellerTitle": "Perfil de vendedor"
     },
     "workspaceDashboard": {
       "eyebrow": "Espacio de trabajo",
@@ -7876,7 +7885,15 @@
       "salesClosed": "Los enlaces de venta permanecen cerrados hasta completar la aprobación, la certificación y los derechos de producto.",
       "nextCertWaitingApproval": "Aprobado – pendiente de aprobación",
       "nextRejected": "Esta solicitud no puede continuar desde esta página. Abra soporte si necesita ayuda con el estado actual.",
-      "askKompis": "Obtener ayuda de Buddy"
+      "askKompis": "Obtener ayuda de Buddy",
+      "homeAttentionBody": "La solicitud {reference} está en revisión. Complete el perfil y los datos de cobro mientras espera.",
+      "homeAttentionCta": "Abrir el estado de la solicitud",
+      "homeAttentionTitle": "Su solicitud está en revisión",
+      "homeStatus": "Solicitud en revisión",
+      "navPending": "Estado de la solicitud",
+      "profileBody": "Revise y complete los datos personales, de empresa y de la relación de vendedor mientras se revisa la solicitud.",
+      "profileCta": "Abrir perfil",
+      "profileTitle": "Complete su perfil"
     }
   }
 }

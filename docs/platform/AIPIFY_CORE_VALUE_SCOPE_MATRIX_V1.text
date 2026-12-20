@@ -1,0 +1,364 @@
+# AIPIFY_CORE_VALUE_SCOPE_MATRIX_V1
+Date: 2026-12-20
+Owner: Agent 2
+Assignment: AIPIFY_AGENT_2_PLATFORM_APP_CORE_VALUE_SCOPE_MAPPING_AND_RECONCILIATION_V1
+Addendum to: AIPIFY_AGENT_1_2_3_7_SHARED_SELLER_LIFECYCLE_CORE_FUNCTIONAL_CLOSURE_V6
+Agent 1 remains V6 integration owner. This file is the shared value/scope contract.
+No PII, bank details, or secrets.
+
+================================================================================
+PINNED EVIDENCE
+================================================================================
+origin/main at mapping write: 357642b6fd7a9eca7082366626dab8e9f3d082f6
+  Merge PR 1287 Knowledge Center source locale. Prior seller merge: 13653ba0a PR 1286.
+Production APP alias app.aipify.ai:
+  dpl_DiMmGbApVsFD2msSr7DKWDXVoxsV Ready
+  GitHub Production SHA 13653ba0a4bf855212684f9baa4f12b7eb6e8576
+Production Marketing alias aipify.ai:
+  dpl_Awtnoi54K4TqQLQxZvWrwtAXYe2T Ready
+  Created with the same 13653ba0a Production pair.
+Core project: qbcqoixhrvhnuwphefvw read-only.
+Latest 2026 schema_migrations:
+  20261942100000 20261942000000 20261941100000 20261941000000
+  20261939500000 20261939400000 20261939300000 20261939200000
+  20261939100000 20261939000000 20261938300000 20261938200000
+Live RPC md5:
+  csp_get_partner_overview 5f36de0b5581369e1afcc46389eb9a96
+  csp_register_partner_application 2783b51e8058e0de0b425a8fe5b08fbc
+  get_sales_partner_program_license_snapshot 93bed8584f5390d55f3ab7ba90e5455c
+  csp_list_qualified_sales 278e93ee979b8e37f9f2dfba5d5326f4
+  list_seller_authorized_companies 1592332aa3f5d4850c2b6cb8d6a29180
+  get_growth_partner_economy_overview ABSENT
+tenant_modules inventory includes website_kompis 2, kompis_bedrift 1,
+  sales_partner_commercial 1. No sales_partner or certified_sales_partner module rows.
+Public applications certification_required: 1
+CSP pending/under_review: 0 / 0
+CSP suspended: 3
+Mirrored pending public+CSP by auth: 0
+Applicant pin (read-only, owner journey SEL-056ABB6D / AIP-000167):
+  partner_status=certification_required
+  certification_status=pending
+  signup_source=public_growth_partners
+  created_at=2026-12-20 11:50:31.778338+00
+  registry status=active
+  CSP rows for this auth=0
+  tenant_modules for org=0
+  subscriptions not used as seller entitlement
+Comparison customer AIP-000001 remains read-only. Not used as a write fixture.
+
+Legitimate measurement differences:
+- Registry Active is customer lifecycle, not seller approval and not paid SaaS.
+- Platform Partners by status is the CSP relationship cohort.
+- Public applications under review are a separate queue.
+- Application count 1 vs CSP In review 0 is scope, not a double-count.
+- Mine produkter / Aktive moduler count owned entitlements, not panel access.
+- Product store catalog count is purchasable catalog, not owned products.
+- APP and Platform timestamps must be shown in the viewer timezone.
+  Stored Core time above is UTC. 11:50 UTC is 12:50 in Europe/Oslo.
+  Do not hardcode Norway as a global timezone.
+
+================================================================================
+IDENTITY / ROLE FASIT
+================================================================================
+One Auth identity per person. Multiple legitimate relationships may coexist.
+No role OR-fallback that grants another program right.
+APP owner role does not grant seller approval, merchant admin, or recruiter rights.
+Personal Selgerpanel is a program relationship.
+Merchant Sales Partner is a paid organization entitlement.
+Company seller belongs to the recruiting merchant program, not the Aipify seller register.
+
+Canonical routes currently shared:
+  Personal seller and merchant Sales Partner both land on /app/sales-partner.
+  Legacy /partners maps to /app/sales-partner and remains a Growth Partners bookmark.
+  Agent 1 owns unambiguous /app/seller vs /app/sales-partner migration.
+  prefer=auto still prefers commercial when that tenant is licensed.
+
+================================================================================
+MATRIX
+Columns:
+ID | Domain | Surface | Field | Business meaning | Actor | Scope IDs |
+Source | Query/filter | Dedup/formula | Status mapping | null/error/zero |
+Unit/time | Write | Consumers | Expected S-scenario | Observed | Result | Evidence
+================================================================================
+
+ID-01 | Identity | APP /app/profile | Auth user
+Person login identity.
+Actor: signed-in user.
+Scope: auth.uid.
+Source: Supabase Auth + users.
+Read failure is unavailable, not "no account".
+S15. Code candidate throws on profile read failure.
+PASS local / BLOCKED Production until this SHA is LIVE.
+
+ID-02 | Identity | APP profile | Person name / phone
+Personal profile. Phone may come from auth, seller snapshot, or customer contact.
+Do not treat submitted application phone as verified legal identity.
+Source: users, growth_partner_app_profiles.phone_country_code/phone_number.
+S03. Candidate load uses seller snapshot fallback.
+PASS local.
+
+ID-03 | Identity | APP profile / Platform applications | SEL reference
+Application reference derived from growth_partner_app_profiles.id.
+Not a paid customer number.
+Source: derivedPublicSellerApplicationRef.
+Searchable with AIP number on Platform applications.
+PASS code. Production search UI pending this SHA LIVE.
+
+ID-04 | Identity | APP profile / Platform Customer 360 | AIP customer number
+Registry reference for the customer row.
+Active registry != approved seller != paid customer.
+Source: customers.customer_number / customers.status.
+Applicant observed AIP-000167 status active, partner_status certification_required.
+PASS Production read-only.
+
+ID-05 | Identity | APP profile | Organization / company / recruiter
+Applicant organization_id equals customers.id for the pinned application.
+Recruiting company, applicant company, personal workspace, and license tenant
+are not assumed to be the same UUID.
+Source: growth_partner_app_profiles.organization_id, customers, companies.
+PASS Production read-only for this applicant org equality.
+
+ID-06 | Identity | Canonical profile loader
+growth_partner_app_profiles by auth_user_id maybeSingle.
+customers by organization_id. organization_registration_profiles by customer_id.
+Read failure throws public_seller_profile_read_failed.
+Must not become "no application" or a second apply form.
+lib/platform/public-seller-canonical-csp.ts
+PASS local.
+
+ID-07 | Identity | Application vs certification vs relationship
+Public signup stores partner_status=certification_required before approval.
+Display mapping: certification_required/registered/applied -> pending review.
+Certification remains a later sales gate.
+Source: sellerApplicationStatusKey / sellerApplicationVisibleStatusKey.
+PASS local. Agent 1 owns route intercept.
+
+PR-01 | Products | APP dashboard Aktive moduler
+Count of owned/setup SaaS modules. Excludes growth_partners personal panel.
+Source: resolveSoftwareModuleAccess + tenant commercial license + tenant_modules.
+Applicant expected 0 owned modules. Production tenant_modules for applicant org = 0.
+Owner observation "1 active module Selgerpanel" matches the previous mapping bug.
+PASS local candidate. Production LIVE of candidate pending.
+
+PR-02 | Products | Mine produkter / product store
+Mine produkter = verified owned entitlement.
+Catalog remaining visible for purchase is not ownership.
+sales_partner owned only when salesPartnerCommercial === licensed.
+Source: loadSubscriptionProductReads, product-hero inMyProducts,
+  get_sales_partner_program_license_snapshot, tenant_modules.sales_partner_commercial.
+Applicant expected Mine produkter 0. Catalog may still show purchasable products.
+PASS local. Production store E2E pending owner session.
+
+PR-03 | Products | Module manifest bindings
+sales_partner binds sales_partner + sales_partner_commercial.
+growth_partners binds growth_partner + certified_sales_partner.
+Bindings no longer share certified_sales_partner.
+lib/app-module-manifest/registry.ts
+PASS local.
+
+PR-04 | Products | Combined authorized fallback
+Combined salesPartnerAuthorized no longer opens merchant Sales Partner.
+Commercial menu requires salesPartnerCommercialAuthorized.
+Growth menu requires growthPartnersAuthorized or merchant seller subset.
+lib/core/app-menu-capability/resolve.ts
+lib/app-module-manifest/resolve.ts
+PASS local. Tests: module-manifest, app-menu-capability.
+
+PR-05 | Products | Customer 360 product truth
+Canonical module keys website_kompis, kompis_bedrift, sales_partner_commercial.
+Aipify seller relationship is not a Customer 360 paid module.
+lib/platform-portal/load-customer-360-scope.ts
+PASS code read. Protected Customer 360 writers remain YES-gated.
+
+PR-06 | Products | Kompis owned-products ask
+Adds sales_partner only when salesPartnerCommercial === licensed.
+Does not treat CSP/panel access as owned SaaS.
+lib/platform-kompis/load-app-catalog-for-ask.ts
+PASS code read.
+
+PR-07 | Products | Other module parity
+website_kompis and kompis_bedrift remain tenant_modules / license reads.
+Employee visible menu count is not organization owned-product count.
+PASS code. Production tenant_modules inventory recorded above.
+
+SE-01 | Seller relation | APP home/dashboard status
+Pending applicant sees application under review, not ready workspace / active license.
+Source: publicSellerPendingReview + seller application copy.
+S03. PASS local.
+
+SE-02 | Seller relation | Personal panel vs merchant admin
+Pending public applicant: status, profile, payout. Operational sales closed.
+Dual-role merchant rights stay independent.
+Suspended CSP must not remove independent merchant-seller rights.
+S10/S11. Merchant company scope: one company unambiguous; multiple require selected org.
+Never first-company fallback. resolveMerchantSellerCompanyId.
+PASS local.
+
+SE-03 | Seller relation | Shared route
+Personal and merchant currently share /app/sales-partner.
+prefer=auto prefers commercial when licensed.
+This remains Agent 1 route ownership. Documented, not given a new /app/seller tree.
+BLOCKED for unambiguous route split. Agent 1.
+
+SE-04 | Recruitment | Platform applications to review
+Dedup public applications and CSP pending rows by email.
+Public certification_required counts as needs review.
+Production: public 1, CSP pending 0, mirrored 0. Expected review count 1.
+Partners by status In review 0 is the CSP cohort, not the public queue.
+PASS Production read-only + Agent 1 PR 1286 LIVE on 13653ba0a.
+Candidate keeps that contract.
+
+SE-05 | Recruitment | Platform search
+SEL reference and AIP number are both searchable.
+PASS local copy. Authenticated Platform E2E BLOCKED without Platform Admin session.
+
+SE-06 | Academy | Learner access
+CSP_ACADEMY_TRAINING_STATUSES still includes pending/certification_required.
+V6 new-journey rule: seller Academy after approval, without removing prior lawful Academy.
+Agent 1 intercepts pending operational /app/sales-partner routes.
+Agent 7 owns Academy audience/issuer. Not overtaken here.
+BLOCKED Agent 7 / remaining V6 Academy journey.
+
+EC-01 | Economy | Dashboard registered sales
+Reads csp_list_qualified_sales. Sales-list length is registered sales.
+Does not alias converted_customers or total_sales.
+Applicant pending: no operational sales KPIs.
+PASS local. Production RPC exists.
+
+EC-02 | Economy | Commission amounts
+Uses pending_commissions / earned_commissions / payable_commissions only.
+upcoming_payouts and commission_payable are not aliases.
+Null remains unconfigured, not fake 0.
+Currency only when Core returns ISO code.
+get_growth_partner_economy_overview is absent on Production; dashboard no longer calls it.
+PASS local test workspace-dashboard-completion.
+
+EC-03 | Economy | Billing vs payout
+Seller without purchased products has no automatic Aipify subscription invoice.
+Bank details are payout owner data, not invoice address, not payout approval.
+S03. Candidate profile/payout for pending applicant. Ensure CSP write happens on owner visit
+after Agent 1 payload repair, not as an agent Production write.
+PASS code. Owner visit / authenticated E2E pending.
+
+EC-04 | Economy | Merchant vs personal vs Platform aggregates
+Do not sum personal, merchant team, and Platform Aipify program figures.
+Do not mix currencies. Agent 1 owns remaining commercial metrics.
+PARTIAL. Agent 1 commercial integration.
+
+SU-01 | Time | APP vs Platform application timestamp
+Core created_at 2026-12-20 11:50:31 UTC.
+Presentation uses viewer timezone via AccountProfileTimestamp.
+PASS local. Owner visual compare pending.
+
+SU-02 | Support / home | Unknown vs ready
+Read failure or unready org must not show "all good" / Klar as fact.
+Pending seller home uses application status.
+S15. PASS local candidate.
+
+SU-03 | Notifications / mail
+Decision mail owned by Agent 3. No mail send in this mapping job.
+NOT_APPLICABLE here / Agent 3.
+
+SU-04 | Kompis
+Kompis owned products follow commercial license, not seller panel.
+Public Website Kompis chain remains frozen and untouched.
+PASS code read for owned-products. Broader Kompis tool audit PARTIAL.
+
+================================================================================
+BEFORE / AFTER DEVIATIONS
+================================================================================
+A Shared productBindings certified_sales_partner on both modules
+  BEFORE FAIL. AFTER PASS local: bindings split.
+
+B Card/href /partners for personal panel
+  BEFORE FAIL owner evidence. AFTER PASS local: GROWTH_PARTNERS_MODULE_HREF=/app/sales-partner.
+  Legacy /partners kept as bookmark mapping. Shared APP route remains Agent 1.
+
+C Combined authorized inferred commercial entitlement
+  BEFORE FAIL. AFTER PASS local: commercial flag required.
+
+D Dashboard counted personal panel as owned module
+  BEFORE FAIL owner "1 active module". AFTER PASS local: growth_partners excluded.
+  Production applicant owned modules 0. Owner retest after LIVE.
+
+E Seller branch ACTIVE used as commercial entitlement; companies[0] fallback
+  BEFORE FAIL. AFTER PASS local: merchant company resolver; CSP block does not
+  remove independent merchant rights.
+
+F Economy aliases converted_customers/total_sales/upcoming_payouts
+  BEFORE FAIL semantic. AFTER PASS local: exact ledger keys only.
+  Production amounts not claimed wrong; pending applicant has no sales scope.
+
+G Profile read failure treated as no application
+  BEFORE FAIL. AFTER PASS local: loader throws; nav keeps commercial independent.
+
+H Platform review count added public + CSP
+  BEFORE FAIL risk. AFTER PASS: Agent 1 PR 1286 dedup LIVE. Production mirrored 0.
+
+I Academy pending audience
+  BEFORE/AFTER still open. Agent 7. Pending intercept is Agent 1.
+
+J Customer 360 protected writers
+  BLOCKED exact YES. Ordinary Customer 360 reads already use sales_partner_commercial.
+
+================================================================================
+TEST EVIDENCE LOCAL
+================================================================================
+PASS typecheck
+PASS module-manifest, module-cards, route-matrix, growth-partners-seller-nav
+Preview compile previously failed because client Sales Partner panels imported the
+commercial barrel, which re-exported server-only nav access. Barrel no longer
+exports license-nav-access; client panels use leaf imports.
+PASS seller-authorized-companies-load, workspace-dashboard-completion
+PASS app-menu-capability, seller-projection, seller-application-panel-model
+PASS public-seller-application-review, pending-seller-route-access
+PASS p0-seller-journey-repair, customer-360-scope, product-hero
+i18n candidate: 0 new missing keys vs origin/main 357642b6
+Official validate:app-i18n:release FAIL on origin/main itself:
+  baseline lists 93 identities already resolved in catalogs
+  hash baseline 4cb561b17c635b822e42e0bd503b9c300d4fe44f605bdf489226dfb2f1181dcc
+  hash catalogs 07794924259f71aa7b4167b76cfcebe7113879b8052e247d7b48b61d6996085d
+Strict validate:app-i18n FAIL existing es/pl/uk debt
+New APP keys present in no/sv/da/pl/uk/es
+
+================================================================================
+FLAGS
+================================================================================
+CORE_VALUE_INVENTORY_COMPLETE=PARTIAL
+  Minimum A-E mapped. Remaining Agent 1 commercial metrics and Agent 7 Academy.
+AUTH_AND_PROGRAM_SCOPE_PASS=PARTIAL
+  Shared flags split locally. Shared route prefer=auto remains Agent 1.
+IDENTITY_REGISTRY_PROFILE_RECONCILIATION_PASS=PARTIAL
+  Local candidate. Production owner profile journey not retested on this SHA.
+CUSTOMER360_SHARED_PRODUCT_TRUTH_PASS=PARTIAL
+  Read path uses sales_partner_commercial. Protected writers YES pending.
+SELLER_VS_MERCHANT_ROUTE_ACCESS_PASS=PARTIAL
+  Pending intercept LIVE on 13653ba0a. Canonical route split still Agent 1.
+OWNED_PRODUCT_VS_PANEL_ACCESS_PASS=PARTIAL
+  Local candidate. Production dashboard retest pending LIVE.
+OTHER_MODULE_ENTITLEMENT_PARITY_PASS=PASS
+  website_kompis / kompis_bedrift remain independent tenant entitlements.
+APPLICATION_STATUS_AND_DEDUP_PASS=PASS
+  Production public 1 / CSP pending 0 / mirrored 0. Dedup LIVE on 13653ba0a.
+APP_PLATFORM_MERCHANT_KPI_RECONCILIATION_PASS=PARTIAL
+  Personal KPI aliases removed locally. Merchant/Platform commercial KPIs Agent 1.
+ACADEMY_ISSUER_PRODUCT_SELL_GATE_PASS=BLOCKED
+  Agent 7. Pending Academy statuses still present in learner-access.
+COMMERCIAL_PRICE_COMMISSION_LEDGER_RECONCILIATION_PASS=PARTIAL
+  Alias fallbacks removed. Full ledger scenario S13 not run on Staging fixtures here.
+BILLING_VS_PAYOUT_SCOPE_PASS=PARTIAL
+  Copy and pending payout path local. Owner payout save is a later visit write.
+NOTIFICATION_RECIPIENT_SCOPE_PASS=NOT_APPLICABLE
+  Agent 3 owns decision mail.
+KOMPIS_SHARED_CORE_VALUES_PASS=PARTIAL
+  Owned-products ask uses commercial license. Frozen public chain untouched.
+CROSS_TENANT_NEGATIVE_TESTS_PASS=PARTIAL
+  Merchant company resolver unit-tested. Authenticated S07/S08/S17 not run.
+HISTORICAL_DATA_AND_ENTITLEMENTS_PRESERVED=PASS
+  No cleanup, no deletes, applicant and comparison customer untouched.
+CODE_LIVE_APP_AND_MARKETING=NO
+  Candidate not merged. Production aliases currently 13653ba0a, main 357642b6.
+PRODUCTION_READONLY_VERIFIED=PASS
+AUTHENTICATED_E2E_PASS=BLOCKED
+  No Platform Admin session in this run. Owner APP journey pending LIVE candidate.
+OVERALL_COMPLETE=NO

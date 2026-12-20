@@ -16,8 +16,8 @@ import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { isSellerAcademyLearnerPath } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import {
-  loadPublicSellerCanonicalProfile,
   preparePublicSellerSalesJourney,
+  tryLoadPublicSellerCanonicalProfile,
   type PublicSellerCanonicalProfile,
 } from "@/lib/platform/public-seller-canonical-csp";
 import { SellerApplicationStatusPanel } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
@@ -108,8 +108,35 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (user) {
-      await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
-      const profile = await loadPublicSellerCanonicalProfile(user.id);
+      try {
+        await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+      } catch {
+        // Core identity read failure is handled by the fail-closed profile read below.
+      }
+      const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
+      if (!profileRead.ok && !keepMerchantSurface) {
+        const locale = await getLocale();
+        const labels = await getSalesPartnerCommercialLabels(locale);
+        return (
+          <div className={`${AppLayoutClasses.pageWidth} px-4 sm:px-6 lg:px-8 py-10`}>
+            <div className="mx-auto max-w-xl space-y-3 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-6">
+              <h1 className="text-xl font-semibold text-[color:var(--aipify-text-primary)]">
+                {labels.entitlementTemporarilyUnavailableTitle}
+              </h1>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {labels.entitlementTemporarilyUnavailableBody}
+              </p>
+              <a
+                href="/app/sales-partner"
+                className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"
+              >
+                {labels.entitlementTemporarilyUnavailableRetry}
+              </a>
+            </div>
+          </div>
+        );
+      }
+      const profile = profileRead.profile;
       if (
         profile &&
         !keepMerchantSurface &&
@@ -139,7 +166,8 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
             </CspPortalSessionProvider>
           );
         }
-        const profile = await loadPublicSellerCanonicalProfile(user.id);
+        const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
+        const profile = profileRead.profile;
         if (profile && !publicSellerBlockedStatus(profile)) {
           return <SellerApplicationStatusLayout profile={profile} />;
         }
@@ -153,7 +181,8 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
       const supabase = await createClient();
       const user = await getAuthenticatedUserFromSession(supabase);
       if (user) {
-        const profile = await loadPublicSellerCanonicalProfile(user.id);
+        const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
+        const profile = profileRead.profile;
         if (profile) {
           return <SellerApplicationStatusLayout profile={profile} />;
         }

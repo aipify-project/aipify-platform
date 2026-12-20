@@ -74,6 +74,7 @@ export function buildAccountProfileView(input: {
   user: AppUser | null;
   loginEmail: string | null;
   phone?: string | null;
+  phoneFromAuth?: boolean;
   updatedAt?: string | null;
   avatarUrl: string | null;
   context: AppOrganizationContext | null;
@@ -89,6 +90,10 @@ export function buildAccountProfileView(input: {
   personalAddressCountry?: string | null;
   sellerPayoutAvailable?: boolean;
   sellerApplicant?: boolean;
+  sellerPendingReview?: boolean;
+  sellerApplicationReference?: string | null;
+  sellerStatus?: string | null;
+  companySubmittedNotVerified?: boolean;
 }): AccountProfileView {
   const context = input.context;
   const ready = context?.state === "ready";
@@ -152,11 +157,16 @@ export function buildAccountProfileView(input: {
   );
   const reference = readableReference(ready ? context?.customer_id ?? null : null);
   const phone = input.phone?.trim() || null;
+  const phoneSource = phone
+    ? input.sellerApplicant && !input.phoneFromAuth
+      ? ("growth_partner_app_profiles.phone" as const)
+      : ("auth.users.phone" as const)
+    : ("unavailable" as const);
 
   return {
     fullName: field(fullName, "users.full_name", true),
     email: locked(input.loginEmail, "auth.users.email"),
-    phone: field(phone, phone ? "auth.users.phone" : "unavailable", true),
+    phone: field(phone, phoneSource, true),
     address: field(
       input.personalAddressLines ?? null,
       input.personalAddressLines
@@ -169,10 +179,14 @@ export function buildAccountProfileView(input: {
     personalAddressCity: input.personalAddressCity ?? null,
     personalAddressCountry: input.personalAddressCountry ?? null,
     sellerPayoutAvailable: input.sellerPayoutAvailable === true,
-    customerBillingLinksVisible: !(
-      (input.sellerPayoutAvailable === true || input.sellerApplicant === true) &&
-      mapAccountProfileLicense(ready ? context?.license_status ?? null : null) !== "active"
-    ),
+    sellerApplicant: input.sellerApplicant === true,
+    sellerPendingReview: input.sellerPendingReview === true,
+    companySubmittedNotVerified: input.companySubmittedNotVerified === true,
+    customerBillingLinksVisible:
+      input.sellerApplicant === true
+        ? mapAccountProfileLicense(ready ? context?.license_status ?? null : null) === "active" &&
+          Boolean((ready ? context?.plan_name : null)?.trim())
+        : true,
     role: mapAccountProfileRole(input.user?.role ?? context?.user_role ?? null),
     roleSource: input.user?.role ? "users.role" : "unavailable",
     avatarUrl: input.avatarUrl?.trim() || null,
@@ -205,6 +219,14 @@ export function buildAccountProfileView(input: {
       officialCustomerNumber: locked(
         input.officialCustomerNumber ?? null,
         input.officialCustomerNumber ? "customers.customer_number" : "unavailable",
+      ),
+      applicationReference: locked(
+        input.sellerApplicationReference ?? null,
+        input.sellerApplicationReference ? "growth_partner_app_profiles" : "unavailable",
+      ),
+      sellerStatus: locked(
+        input.sellerStatus ?? null,
+        input.sellerStatus ? "growth_partner_app_profiles" : "unavailable",
       ),
       registeredAt: locked(input.user?.created_at ?? null, "users.created_at"),
       updatedAt: locked(input.updatedAt ?? null, "auth.users.updated_at"),
@@ -270,6 +292,7 @@ export function accountProfileDataMapping(): AccountProfileDataMappingRow[] {
       source: "customers.customer_number",
       editable: false,
     },
+    { uiField: "applicationReference", source: "growth_partner_app_profiles", editable: false },
     { uiField: "registeredAt", source: "users.created_at", editable: false },
   ];
 }

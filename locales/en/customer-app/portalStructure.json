@@ -8840,12 +8840,12 @@
         "activityGaps": "{count} knowledge gaps",
         "activityComms": "{count} communications",
         "activityMeetings": "{count} meetings",
-                "helpTodayTitle": "What Buddy can help with today",
+        "helpTodayTitle": "What Buddy can help with today",
         "helpTodayBody": "Ask about approved internal knowledge, meetings, and documents. Answers stay inside your authorized workspace.",
         "helpTodayQuestionPolicy": "What is our approved procedure for this work?",
         "helpTodayQuestionMeetings": "Which meetings do I have coming up?",
         "helpTodayQuestionKnowledge": "Where can I find the approved internal guidance?",
-"nextActionsTitle": "Recommended next steps",
+        "nextActionsTitle": "Recommended next steps",
         "nextSubscription": "Review subscription",
         "nextSubscriptionBody": "Buddy Business is not licensed here yet. Open subscription for plan details.",
         "nextSupport": "Contact support",
@@ -9037,7 +9037,16 @@
       "countryStartAskKompis": "Get help from Buddy",
       "countryStartFallback": "Official start-up guidance is not available for this country yet. Buddy can help you find trusted public information.",
       "countryStartSourceChecked": "Source checked {date}",
-      "countryStartMissingCountry": "Choose your country in your profile to see official start-up sources."
+      "countryStartMissingCountry": "Choose your country in your profile to see official start-up sources.",
+      "applicationReference": "Application reference",
+      "companySubmittedNote": "These company details were submitted with the seller application. Submitted information is not the same as verified information.",
+      "notApplicable": "Not applicable",
+      "registryReference": "Registry reference",
+      "roleSeller": "Seller",
+      "sellerDescription": "Review your personal, company, and seller relationship details. Submitted company information is not the same as verified information.",
+      "sellerRelationshipTitle": "Seller relationship",
+      "sellerStatus": "Seller status",
+      "sellerTitle": "Seller profile"
     },
     "workspaceDashboard": {
       "eyebrow": "Workspace",
@@ -9163,7 +9172,15 @@
       "salesClosed": "Sales links stay closed until approval, certification, and product rights are complete.",
       "nextCertWaitingApproval": "Passed – waiting for approval",
       "nextRejected": "This application cannot continue from this page. Open support if you need help with the current status.",
-      "askKompis": "Get help from Buddy"
+      "askKompis": "Get help from Buddy",
+      "homeAttentionBody": "Application {reference} is being reviewed. Complete your profile and payout details while you wait.",
+      "homeAttentionCta": "Open application status",
+      "homeAttentionTitle": "Your application is under review",
+      "homeStatus": "Application under review",
+      "navPending": "Application status",
+      "profileBody": "Review and complete personal, company, and seller relationship details while the application is under review.",
+      "profileCta": "Open profile",
+      "profileTitle": "Complete your profile"
     }
   }
 }

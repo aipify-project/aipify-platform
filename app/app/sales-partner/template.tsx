@@ -5,7 +5,7 @@ import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-pane
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
-import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-product/seller-application-labels";
 import { sellerApplicationPanelView } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import {
@@ -35,7 +35,11 @@ export default async function SalesPartnerPendingRouteTemplate({ children }: { c
   const user = await getAuthenticatedUserFromSession(supabase);
   if (!user) return children;
 
-  const profile = await loadPublicSellerCanonicalProfile(user.id);
+  const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
+  if (!profileRead.ok) {
+    return children;
+  }
+  const profile = profileRead.profile;
   if (!pendingSellerOperationalRouteLocked(pathname, profile) || !profile) {
     return children;
   }

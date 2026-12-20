@@ -56,7 +56,10 @@ export async function loadPublicSellerCanonicalProfile(
       )
       .eq("auth_user_id", userId)
       .maybeSingle();
-    if (error || !data?.id || typeof data.auth_user_id !== "string") return null;
+    if (error) {
+      throw new Error("public_seller_profile_read_failed");
+    }
+    if (!data?.id || typeof data.auth_user_id !== "string") return null;
 
     const organizationId = asText(data.organization_id);
     let customerStatus: string | null = null;
@@ -75,6 +78,9 @@ export async function loadPublicSellerCanonicalProfile(
           .eq("customer_id", organizationId)
           .maybeSingle(),
       ]);
+      if (customer.error || registration.error) {
+        throw new Error("public_seller_registry_read_failed");
+      }
       customerStatus = asText(customer.data?.status);
       const companyName = asText(customer.data?.company_name);
       customerMarkedRemoved = Boolean(companyName?.startsWith("[removed]"));
@@ -108,8 +114,24 @@ export async function loadPublicSellerCanonicalProfile(
           ? Math.max(0, Math.min(100, Math.floor(data.training_progress_pct)))
           : null,
     };
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("public_seller_")) {
+      throw error;
+    }
+    throw new Error("public_seller_profile_read_failed");
+  }
+}
+
+export async function tryLoadPublicSellerCanonicalProfile(
+  authUserId: string,
+): Promise<
+  | { ok: true; profile: PublicSellerCanonicalProfile | null }
+  | { ok: false; profile: null }
+> {
+  try {
+    return { ok: true, profile: await loadPublicSellerCanonicalProfile(authUserId) };
   } catch {
-    return null;
+    return { ok: false, profile: null };
   }
 }
 
@@ -216,7 +238,12 @@ function asAmount(value: unknown): number | null {
 export async function loadEligiblePublicSellerPublishedCatalogSeed(
   authUserId: string,
 ): Promise<PublicSellerPublishedCatalogSeed | null> {
-  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  let profile: PublicSellerCanonicalProfile | null = null;
+  try {
+    profile = await loadPublicSellerCanonicalProfile(authUserId);
+  } catch {
+    return null;
+  }
   if (!profile || !publicSellerRegistryEligible(profile)) return null;
   if (BLOCKED_PUBLIC.has((profile.partnerStatus ?? "").toLowerCase())) return null;
 
@@ -340,7 +367,12 @@ export async function ensureCanonicalCspPartnerForPublicSeller(input: {
   supabase: SupabaseClient;
   authUserId: string;
 }): Promise<{ partnerId: string | null; status: string | null }> {
-  const profile = await loadPublicSellerCanonicalProfile(input.authUserId);
+  let profile: PublicSellerCanonicalProfile | null = null;
+  try {
+    profile = await loadPublicSellerCanonicalProfile(input.authUserId);
+  } catch {
+    return { partnerId: null, status: null };
+  }
   if (!profile || !publicSellerRegistryEligible(profile)) {
     return { partnerId: null, status: null };
   }
@@ -452,7 +484,18 @@ export async function loadPublicSellerProductSaleState(authUserId: string): Prom
   learnerCertificationPassed: boolean;
   passedProductKeys: string[];
 }> {
-  const profile = await loadPublicSellerCanonicalProfile(authUserId);
+  let profile: PublicSellerCanonicalProfile | null = null;
+  try {
+    profile = await loadPublicSellerCanonicalProfile(authUserId);
+  } catch {
+    return {
+      profile: null,
+      cspStatus: null,
+      productCertificationPassed: false,
+      learnerCertificationPassed: false,
+      passedProductKeys: [],
+    };
+  }
   const partner = await loadCspPartner(authUserId);
   try {
     const admin = createServiceRoleClient();

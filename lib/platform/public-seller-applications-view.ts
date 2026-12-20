@@ -71,6 +71,28 @@ export function parsePublicSellerApplications(body: unknown): PublicSellerApplic
   };
 }
 
+export function publicSellerApplicationMatchesQuery(
+  row: PublicSellerApplicationRow,
+  query: string | null | undefined,
+): boolean {
+  const q = query?.trim().toLowerCase() ?? "";
+  if (!q) return true;
+  const haystack = [
+    row.applicationReference,
+    row.customerNumber,
+    row.fullName,
+    row.companyName,
+    row.email,
+    row.country,
+    row.profileId,
+    `SEL-${row.profileId.replace(/-/g, "").slice(0, 8).toUpperCase()}`,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  return haystack.includes(q);
+}
+
 export function publicSellerApplicationMatchesRef(
   row: PublicSellerApplicationRow,
   applicationRef: string | null | undefined,

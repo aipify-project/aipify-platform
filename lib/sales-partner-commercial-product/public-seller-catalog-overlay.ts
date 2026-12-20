@@ -10,7 +10,7 @@ import {
   publicSellerProgramApproved,
 } from "@/lib/platform/public-seller-application-review";
 import {
-  loadPublicSellerCanonicalProfile,
+  tryLoadPublicSellerCanonicalProfile,
   loadPublicSellerCertificationStatusByProductKey,
   loadPublicSellerProductSaleState,
   preparePublicSellerSalesJourney,
@@ -28,11 +28,16 @@ export async function overlayPublicSellerCatalog(input: {
   const user = await getAuthenticatedUserFromSession(input.supabase);
   if (!user) return input.catalog;
 
-  const profile =
-    (await preparePublicSellerSalesJourney({
+  let prepared: PublicSellerCanonicalProfile | null = null;
+  try {
+    prepared = await preparePublicSellerSalesJourney({
       supabase: input.supabase,
       authUserId: user.id,
-    })) ?? (await loadPublicSellerCanonicalProfile(user.id));
+    });
+  } catch {
+    prepared = null;
+  }
+  const profile = prepared ?? (await tryLoadPublicSellerCanonicalProfile(user.id)).profile;
   if (!profile) return input.catalog;
 
   return applyPublicSellerCatalogProfile({
@@ -47,7 +52,17 @@ async function applyPublicSellerCatalogProfile(input: {
   profile: PublicSellerCanonicalProfile;
   authUserId: string;
 }): Promise<SellerAipifyCatalogLoadResult> {
-  const sale = await loadPublicSellerProductSaleState(input.authUserId);
+  let sale: Awaited<ReturnType<typeof loadPublicSellerProductSaleState>>;
+  try {
+    sale = await loadPublicSellerProductSaleState(input.authUserId);
+  } catch {
+    return {
+      ...input.catalog,
+      promoteAllowedByProductKey: Object.fromEntries(
+        Object.keys(input.catalog.promoteAllowedByProductKey).map((key) => [key, false]),
+      ),
+    };
+  }
   const slug = isGrowthPartnerPublicSlug(input.profile.primaryLinkSlug)
     ? input.profile.primaryLinkSlug
     : null;

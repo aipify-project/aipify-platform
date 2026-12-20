@@ -83,6 +83,15 @@ export type AccountProfileLabels = {
   license: string;
   customerReference: string;
   officialCustomerNumber: string;
+  registryReference: string;
+  applicationReference: string;
+  sellerStatus: string;
+  sellerRelationshipTitle: string;
+  sellerTitle: string;
+  sellerDescription: string;
+  companySubmittedNote: string;
+  notApplicable: string;
+  roleSeller: string;
   copyCustomerNumber: string;
   copiedCustomerNumber: string;
   registeredAt: string;
@@ -194,6 +203,15 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     license: t(`${NS}.license`),
     customerReference: t(`${NS}.customerReference`),
     officialCustomerNumber: t(`${NS}.officialCustomerNumber`),
+    registryReference: t(`${NS}.registryReference`),
+    applicationReference: t(`${NS}.applicationReference`),
+    sellerStatus: t(`${NS}.sellerStatus`),
+    sellerRelationshipTitle: t(`${NS}.sellerRelationshipTitle`),
+    sellerTitle: t(`${NS}.sellerTitle`),
+    sellerDescription: t(`${NS}.sellerDescription`),
+    companySubmittedNote: t(`${NS}.companySubmittedNote`),
+    notApplicable: t(`${NS}.notApplicable`),
+    roleSeller: t(`${NS}.roleSeller`),
     copyCustomerNumber: t(`${NS}.copyCustomerNumber`),
     copiedCustomerNumber: t(`${NS}.copiedCustomerNumber`),
     registeredAt: t(`${NS}.registeredAt`),

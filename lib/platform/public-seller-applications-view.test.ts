@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   parsePublicSellerApplications,
+  publicSellerApplicationMatchesQuery,
   publicSellerApplicationMatchesRef,
   publicSellerPartnerStatusKind,
 } from "./public-seller-applications-view";
@@ -33,6 +34,8 @@ test("parses platform public seller applications without inventing rows", () => 
   assert.equal(publicSellerPartnerStatusKind("certification_required"), "needs_attention");
   assert.equal(publicSellerApplicationMatchesRef(parsed.applications[0]!, "AIP-000099"), true);
   assert.equal(publicSellerApplicationMatchesRef(parsed.applications[0]!, "SEL-11111111"), true);
+  assert.equal(publicSellerApplicationMatchesQuery(parsed.applications[0]!, "AIP-000099"), true);
+  assert.equal(publicSellerApplicationMatchesQuery(parsed.applications[0]!, "SEL-11111111"), true);
 });
 
 test("falls back to the derived seller reference when customer number is missing", () => {

@@ -14,7 +14,7 @@ import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { SellerApplicationStatusPanel } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
-import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
@@ -34,7 +34,7 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     if (!user) {
       redirect("/login?next=/app/sales-partner");
     }
-    const profile = await loadPublicSellerCanonicalProfile(user.id);
+    const profile = (await tryLoadPublicSellerCanonicalProfile(user.id)).profile;
     if (profile) {
       const locale = await getLocale();
       const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
@@ -71,7 +71,7 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     const locale = await getLocale();
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
-    const profile = user ? await loadPublicSellerCanonicalProfile(user.id) : null;
+    const profile = user ? (await tryLoadPublicSellerCanonicalProfile(user.id)).profile : null;
     const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
     const t = createTranslator(dict);
     const labels = buildSalesPartnerCommercialLabels(t);

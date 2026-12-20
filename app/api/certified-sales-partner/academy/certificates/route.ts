@@ -35,7 +35,11 @@ export async function GET(request: Request) {
     const locale =
       localeParam && (LOCALES as readonly string[]).includes(localeParam) ? localeParam : DEFAULT_LOCALE;
 
-    await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+    try {
+      await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
+    } catch {
+      return NextResponse.json({ error: "certificates_unavailable", certificates: [] }, { status: 503 });
+    }
 
     const listed = await listCallerAcademyCertificates({
       supabase,

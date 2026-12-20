@@ -2,8 +2,8 @@ import { redirect } from "next/navigation";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { SELLER_PAYOUT_ROUTE } from "@/lib/growth-partner-signup/canonical-seller-destination";
 import {
-  loadPublicSellerCanonicalProfile,
   publicSellerRegistryCancelled,
+  tryLoadPublicSellerCanonicalProfile,
 } from "@/lib/platform/public-seller-canonical-csp";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
@@ -21,7 +21,7 @@ export default async function LegacyInvoiceDetailsRedirect() {
   const user = await getAuthenticatedUserFromSession(supabase);
   if (user) {
     const [profile, org] = await Promise.all([
-      loadPublicSellerCanonicalProfile(user.id),
+      tryLoadPublicSellerCanonicalProfile(user.id).then((read) => read.profile),
       getRequestAppOrganizationContext(),
     ]);
     if (

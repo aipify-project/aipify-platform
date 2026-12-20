@@ -1,0 +1,29 @@
+# Agent 2 evidence for V6 RESULT
+Date: 2026-12-20
+Agent: 2
+Assignment: AIPIFY_AGENT_2_PLATFORM_APP_CORE_VALUE_SCOPE_MAPPING_AND_RECONCILIATION_V1
+Parent: AIPIFY_AGENT_1_2_3_7_SHARED_SELLER_LIFECYCLE_CORE_FUNCTIONAL_CLOSURE_V6
+Agent 1 collects the shared V6 RESULT.
+
+Matrix: docs/platform/AIPIFY_CORE_VALUE_SCOPE_MATRIX_V1.text
+
+OVERALL_COMPLETE=NO
+No Production writes, SQL apply, or mail send.
+Applicant SEL-056ABB6D / AIP-000167 preserved.
+Comparison AIP-000001 read-only.
+
+Agent 1 remaining:
+- Canonical personal vs merchant routes
+- prefer=auto commercial-over-growth on shared /app/sales-partner
+- Commercial KPI/finance integration
+
+Agent 3 remaining:
+- Decision mail
+- Optional signup fields / P0.14 if profile persistence needs SQL YES
+
+Agent 7 remaining:
+- Academy audience for new pending journey vs prior lawful Academy
+
+Protected:
+- Customer 360 writers still require existing YES tokens
+- Do not reuse earlier V6/V7 tokens

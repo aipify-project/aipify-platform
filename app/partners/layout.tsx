@@ -61,7 +61,11 @@ export default async function PartnersPortalLayout({
   if (access.kind === "denied") {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
-    if (user && (await publicSellerCancelledRegistryStatusAccess(user.id))) {
+    try {
+      if (user && (await publicSellerCancelledRegistryStatusAccess(user.id))) {
+        redirect("/app/sales-partner");
+      }
+    } catch {
       redirect("/app/sales-partner");
     }
     return <SellerAppDeniedNotice status="csp_partner_required" />;

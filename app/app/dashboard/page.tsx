@@ -58,6 +58,7 @@ function emptyForbiddenBundle(): WorkspaceDashboardBundle {
       messageKey: "not_authorized",
     },
     attention: [],
+    pendingSellerApplication: false,
   };
 }
 
@@ -133,7 +134,18 @@ export default async function AppWorkspaceDashboardPage() {
           licenseStatusLabel,
           licenseStatusTone,
           webNeedsSetup,
+          tenantId:
+            context.state === "ready"
+              ? context.customer_id ?? context.organization_id
+              : capabilityBundle.organizationId,
         });
+        if (bundle.pendingSellerApplication) {
+          bundle = {
+            ...bundle,
+            licenseStatusLabel: t("customerApp.portalStructure.sellerApplication.homeStatus"),
+            licenseStatusTone: "amber",
+          };
+        }
       }
     }
   } catch {

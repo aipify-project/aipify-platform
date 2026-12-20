@@ -58,7 +58,9 @@
     "freeAccountTitle": "Ваш обліковий запис Aipify готовий",
     "freeAccountMessage": "Цей обліковий запис ще не має робочого простору компанії. Ви можете завершити необов’язкове налаштування або продовжити заявку продавця.",
     "completeWorkspace": "Завершити налаштування простору",
-    "openSellerApplication": "Відкрити заявку продавця"
+    "openSellerApplication": "Відкрити заявку продавця",
+    "sellerApplicationPendingProgram": "Заявка продавця",
+    "sellerApplicationPendingStatus": "На розгляді"
   },
   "branding": {
     "pulseLabel": "Символ платформи Aipify"

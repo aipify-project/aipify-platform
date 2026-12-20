@@ -27,6 +27,8 @@ import {
   isActiveFreeKompisWebLicense,
 } from "@/lib/registration/direct-free-customer";
 import { readDirectFreeKompisWebStatus } from "@/lib/registration/ensure-direct-free-customer";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 
 /** Authenticated APP Home — personal workspace overview (not Kompis Web). */
 export default async function AppPortalHomePage() {
@@ -53,23 +55,39 @@ export default async function AppPortalHomePage() {
   let viewerRole: string | null = null;
   let showFreeWelcome = false;
   let showWebsiteNotConnected = false;
+  let pendingSellerApplication = false;
+  let sellerApplicationRef: string | null = null;
 
   try {
     const supabase = await createClient();
     // Share org context + access snapshot with layout (React cache single-flight).
-    const [{ context }, profile, accessSnapshot] = await Promise.all([
+    const [{ context }, profile, accessSnapshot, sessionUser] = await Promise.all([
       getRequestAppOrganizationContext(),
       getDashboardProfile(supabase),
       loadRequestAccessControlPlaneSnapshot(),
+      supabase.auth.getUser().then((result) => result.data.user),
     ]);
+    if (sessionUser) {
+      const sellerProfileRead = await tryLoadPublicSellerCanonicalProfile(sessionUser.id);
+      if (!sellerProfileRead.ok) {
+        criticalFailure = true;
+      }
+      const sellerProfile = sellerProfileRead.profile;
+      pendingSellerApplication = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
+      sellerApplicationRef = sellerProfile?.applicationReference ?? null;
+    }
 
     if (context.state === "database_execution_error") {
       criticalFailure = true;
     } else if (context.state === "ready") {
       organizationName = context.workspace_name ?? context.licensed_to ?? null;
       planLabel = context.plan_name ?? null;
-      licenseStatusLabel = presentWorkspaceLicenseStatusLabel(context.license_status, t);
-      licenseStatusTone = workspaceLicenseStatusTone(context.license_status);
+      licenseStatusLabel = pendingSellerApplication
+        ? t("customerApp.portalStructure.sellerApplication.homeStatus")
+        : presentWorkspaceLicenseStatusLabel(context.license_status, t);
+      licenseStatusTone = pendingSellerApplication
+        ? "amber"
+        : workspaceLicenseStatusTone(context.license_status);
       kompisBedriftAvailable = isModuleUsableInSnapshot(accessSnapshot, "kompis_bedrift");
 
       // Optional attention only — must not block core home identity above.
@@ -143,10 +161,30 @@ export default async function AppPortalHomePage() {
         websiteKompisAvailable={websiteKompisAvailable}
         kompisBedriftAvailable={kompisBedriftAvailable}
         planLabel={customerFacingPlanLabel(planLabel)}
-        licenseStatusLabel={licenseStatusLabel}
-        licenseStatusTone={licenseStatusTone}
+        licenseStatusLabel={
+          pendingSellerApplication
+            ? t("customerApp.portalStructure.sellerApplication.homeStatus")
+            : licenseStatusLabel
+        }
+        licenseStatusTone={pendingSellerApplication ? "amber" : licenseStatusTone}
         attentionItems={attentionItems}
         helpHref="/app/support/knowledge"
+        hideCustomerBillingActions={pendingSellerApplication}
+        pendingSellerApplication={
+          pendingSellerApplication
+            ? {
+                title: t("customerApp.portalStructure.sellerApplication.homeAttentionTitle"),
+                body: sellerApplicationRef
+                  ? t("customerApp.portalStructure.sellerApplication.homeAttentionBody").replace(
+                      "{reference}",
+                      sellerApplicationRef,
+                    )
+                  : t("customerApp.portalStructure.sellerApplication.nextPending"),
+                cta: t("customerApp.portalStructure.sellerApplication.homeAttentionCta"),
+                href: "/app/sales-partner",
+              }
+            : null
+        }
       />
       {employeeOnly ? null : (
         <AppContentWidth className="relative pb-10">

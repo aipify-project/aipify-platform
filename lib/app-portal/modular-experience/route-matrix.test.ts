@@ -134,7 +134,8 @@ const cards = buildEntitledModuleEntryCards({
   },
   growthPartnersAuthorized: true,
 });
-assert.equal(cards.length, 4);
+assert.equal(cards.length, 3);
+assert.equal(cards.some((c) => c.id === "growth_partners"), false);
 
 // Dashboard module resolve separates commercial vs growth
 const modules = resolveSoftwareModuleAccess({
