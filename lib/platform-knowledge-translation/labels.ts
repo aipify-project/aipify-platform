@@ -6,6 +6,7 @@ export type KnowledgeTranslationLabels = {
   dialogTitle: string;
   dialogSubtitle: string;
   sourceLanguage: string;
+  sourceFromSelectedRecords: string;
   targetLanguages: string;
   selectAll: string;
   clearAll: string;
@@ -57,6 +58,7 @@ export function buildKnowledgeTranslationLabels(t: Translator): KnowledgeTransla
     dialogTitle: t(`${p}.dialogTitle`),
     dialogSubtitle: t(`${p}.dialogSubtitle`),
     sourceLanguage: t(`${p}.sourceLanguage`),
+    sourceFromSelectedRecords: t(`${p}.sourceFromSelectedRecords`),
     targetLanguages: t(`${p}.targetLanguages`),
     selectAll: t(`${p}.selectAll`),
     clearAll: t(`${p}.clearAll`),

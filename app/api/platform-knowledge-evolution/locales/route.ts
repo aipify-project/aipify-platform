@@ -5,7 +5,6 @@ import {
   listKnowledgeActiveLocales,
   listKnowledgeTranslationTargetLocales,
 } from "@/lib/platform-knowledge-evolution/admin/knowledge-locale-registry";
-import { KNOWLEDGE_TRANSLATION_SOURCE_LOCALE } from "@/lib/platform-knowledge-translation/types";
 
 export const dynamic = "force-dynamic";
 
@@ -30,17 +29,17 @@ export async function GET(request: Request) {
     }
 
     const url = new URL(request.url);
-    const source =
-      (url.searchParams.get("source") || KNOWLEDGE_TRANSLATION_SOURCE_LOCALE).trim().toLowerCase() ||
-      KNOWLEDGE_TRANSLATION_SOURCE_LOCALE;
+    const source = (url.searchParams.get("source") || "").trim().toLowerCase();
 
     const registryOptions = await loadKnowledgeLocaleRegistryOptions(supabase);
     const active = listKnowledgeActiveLocales(registryOptions);
-    const translationTargets = listKnowledgeTranslationTargetLocales(source, registryOptions);
+    const translationTargets = source
+      ? listKnowledgeTranslationTargetLocales(source, registryOptions)
+      : active;
 
     return NextResponse.json(
       {
-        source_locale: source,
+        source_locale: source || null,
         active,
         translation_targets: translationTargets,
         contract: "GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH",

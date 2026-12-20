@@ -470,11 +470,11 @@ export function PlatformKnowledgeAdminPanel({
     void (async () => {
       try {
         const sourceLocale =
-          filters.locale !== "all" ? filters.locale.trim().toLowerCase() : "no";
-        const res = await fetch(
-          `/api/platform-knowledge-evolution/locales?source=${encodeURIComponent(sourceLocale)}`,
-          { cache: "no-store" },
-        );
+          filters.locale !== "all" ? filters.locale.trim().toLowerCase() : "";
+        const localesUrl = sourceLocale
+          ? `/api/platform-knowledge-evolution/locales?source=${encodeURIComponent(sourceLocale)}`
+          : "/api/platform-knowledge-evolution/locales";
+        const res = await fetch(localesUrl, { cache: "no-store" });
         if (!res.ok) return;
         const json = (await res.json()) as {
           translation_targets?: Array<{
@@ -1760,12 +1760,12 @@ export function PlatformKnowledgeAdminPanel({
                   | undefined,
               }))
         }
-        sourceLocale={filters.locale !== "all" ? filters.locale : "no"}
+        sourceLocale={filters.locale !== "all" ? filters.locale : ""}
         sourceLocaleLabel={
-          localeOptions.find(
-            (option) =>
-              option.locale === (filters.locale !== "all" ? filters.locale : "no"),
-          )?.nativeNameUpper ?? (filters.locale !== "all" ? filters.locale.toUpperCase() : "NO")
+          filters.locale !== "all"
+            ? (localeOptions.find((option) => option.locale === filters.locale)?.nativeNameUpper ??
+              filters.locale.toUpperCase())
+            : ""
         }
         selectedIds={selectedIds}
         onClose={() => setTranslationOpen(false)}
