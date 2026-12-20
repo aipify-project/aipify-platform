@@ -1,0 +1,301 @@
+AIPIFY — AGENT 7 — ACADEMY MARKETING COURSES MATERIALS BANNERS FUNCTIONAL CLOSURE V6 RESULT
+20 December 2026
+Assignment: AIPIFY_AGENT_7_ACADEMY_MARKETING_COURSES_MATERIALS_BANNERS_FUNCTIONAL_CLOSURE_V6
+Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
+
+ACADEMY_PLATFORM_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
+ACADEMY_COMPANY_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
+ACADEMY_APP_EMPLOYEE_SELLER_DISTRIBUTION_PASS=BLOCKED
+ACADEMY_LEARNER_PROGRESS_AND_RETURN_PASS=PARTIAL
+ACADEMY_EXAM_LOCK_AND_CERTIFICATION_GATES_PRESERVED=PASS
+COMPANY_A4_CERTIFICATE_PASS=PARTIAL
+COMPANY_QR_SIGNATURE_PASS=PARTIAL
+MARKETING_PLATFORM_MATERIALS_PUBLISH_PASS=BLOCKED
+MARKETING_MERCHANT_MATERIALS_PUBLISH_PASS=PARTIAL
+MARKETING_MULTIFILE_BANNER_PACK_PASS=PARTIAL
+MARKETING_FILES_LINKS_EMAIL_TEMPLATES_CATEGORIES_SETTINGS_PASS=PARTIAL
+MARKETING_SELLER_PREVIEW_DOWNLOAD_COPY_FAVORITES_PASS=PARTIAL
+MARKETING_PERSONAL_LINK_AND_CHANNEL_PASS=PARTIAL
+MARKETING_PUBLIC_EMBED_STATUS=CLOSED
+INTERNAL_PUBLICATION_NOTIFICATION_PASS=PARTIAL
+GLC_TRANSLATION_INTEGRATION_PASS=PARTIAL
+TENANT_AND_PROGRAM_ISOLATION_PASS=PARTIAL
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+VISUAL_QA=VISUAL_QA_BLOCKED
+CODE_LIVE=PASS
+OVERALL_COMPLETE=false
+
+================================================================================
+1. LIVE ORDINARY CODE
+================================================================================
+Ordinary V6 Academy and Marketing code is merged and Production LIVE.
+
+PR #1259 feature d488661ae7c5d50829ed23489b4d68fc6e7e1290
+  merge 031c72b487a8c9f8028464f879c666abbd26bf57
+PR #1261 feature a5dec1c07708a24144502361282b7455bddbe8c3
+  merge 540a839dd94d4ac8ef865a102244333aa779aea7
+PR #1266 feature head 53008f80de7f3411a8ddf17220a523afdce53ca3
+  merge ae720cc77f79cb9a1aeccefb0ec251a124e83f40
+
+Production aliases after merge ae720cc77:
+  aipify-platform     dpl_CbGy4Lrwu3eJpjeRphY5DRYhnRfz  Ready  app.aipify.ai
+  aipify-platform-iz5z dpl_9Jb9wxszXjM3fzZk3aw9wJrnQDPA Ready  aipify.ai
+
+Unauthenticated Production smoke, 20.12.2026:
+  /app/academy                         307 /login
+  /platform/academy                    307 /login
+  /app/sales-partner/materials         307 /login
+  /platform/sellers/materials          307 /login
+  /app/sales-partner/marketing?tab=banners 307 /login
+  /app/sales-partner/marketing?tab=links   307 /login
+  https://aipify.ai/                   200
+  https://app.aipify.ai/               200
+307/login is not authenticated proof.
+
+No Production SQL applied this round.
+No Production test accounts, QA publish, identity writes, real mail, social
+posts, or payments.
+Accepted Academy combined SQL, V3/V2 packs, and marketing ledgers
+20261129002137 / 20261129002438 were not reapplied.
+
+================================================================================
+2. WHAT ORDINARY CODE NOW DOES
+================================================================================
+Academy Studio:
+  search/filter, edit, preview, unpublish/archive UI, category create/edit/order/
+  archive, chapter editor, participant table, certificate/materials/settings tabs
+  from live records, GLC language picker en/no/sv/da/pl/uk/es, dummy quiz
+  generation blocked. Honest fail-closed when Core writer/RPC is missing.
+
+Academy learner:
+  Start/Continue opens dedicated player, module content, Core progress API,
+  two-decimal percent, safe returnTo, auto-enroll. V5 seller Academy navigation
+  preserved. Practice vs official exam and Core exam lock unchanged.
+
+Marketing:
+  Merchant sales-link listing reads Core even when writers stay gated.
+  Merchant/Platform banner library lists Core image/banner rows with signed
+  preview/download when storage is authorized.
+  Merchant materials listing now fails closed as unavailable instead of empty
+  zero when Core listing fails.
+  Platform materials center lists Core banners/links/files/emails/categories/
+  settings, with preview/download/copy and honest category load errors.
+  Seller materials center keeps published preview/download/copy/favorites and
+  canonical personal links only for certified/active sellers.
+  Public embed remains closed.
+
+================================================================================
+3. READONLY CORE PREFLIGHT 20.12.2026
+================================================================================
+Production qbcqoixhrvhnuwphefvw:
+  record_academy_studio_action present
+  categories/progress/list_categories/learner_catalog/enroll/complete/notify
+    /unpublish/archive/upsert_module/list_participants/list_certificates = false
+  studio_courses=2 published=1
+  published Studio course audience=growth_partners, csp_course_key=null,
+    csp_course_id=null
+  language CHECK remains en/no/sv/da
+  seller catalog sync present
+  csp_academy_courses=4  csp_academy_questions=65  preserved
+  csp_sales_materials rows=0
+  merchant materials=1  merchant image rows=0  merchant sales links=0
+  marketing-materials bucket public=false
+
+Staging auedugihkduoaikfusqe:
+  V3 publication objects present: categories, progress, learner catalog,
+    enroll, complete, notify
+  unpublish/archive/upsert_module/list_participants/list_certificates = false
+  studio_courses=5 published=2
+  one published course linked to seller catalog; one growth_partners course
+    remains unlinked
+  language CHECK remains en/no/sv/da
+  csp_academy_courses=6  csp_academy_questions=80
+  csp_sales_materials rows=0
+  merchant materials=2  merchant image rows=1  merchant sales links=4
+  marketing-materials bucket public=false
+
+Production Studio publication cannot appear in the learner catalog, persist
+lesson position, list participants/certificates, or unpublish/archive until
+the additive V6 SQL pack is applied. The current Production published Studio
+course cannot use seller-catalog unpublish fallback because it has no
+csp_course_key / csp_course_id.
+
+================================================================================
+4. GATES
+================================================================================
+ACADEMY_PLATFORM_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
+  Ordinary Studio UI/API is LIVE. Production still lacks V6 publication
+  objects, so create/publish/unpublish/archive and learner catalog appearance
+  without a code deploy are not Production-complete.
+
+ACADEMY_COMPANY_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
+  Same shared Studio panel is LIVE for authorized company publishers.
+  Production company publication objects remain unapplied. No QA course was
+  published.
+
+ACADEMY_APP_EMPLOYEE_SELLER_DISTRIBUTION_PASS=BLOCKED
+  Production learner catalog RPC is absent. Staging V3 catalog exists, but
+  authenticated Production distribution was not re-proven this round.
+
+ACADEMY_LEARNER_PROGRESS_AND_RETURN_PASS=PARTIAL
+  Ordinary player, content, percent, and return path are LIVE.
+  Production persisted Studio progress/enroll/complete remain unapplied.
+  Prior Staging V3 enroll/complete evidence is reused, not re-run.
+
+ACADEMY_EXAM_LOCK_AND_CERTIFICATION_GATES_PRESERVED=PASS
+  Exam session, scoring, Kompis lock, dual-gate, and canonical 65 Production
+  questions were not rewritten. Existing exam-lock contracts remain.
+
+COMPANY_A4_CERTIFICATE_PASS=PARTIAL
+  Ordinary A4 landscape builder and contract tests PASS. No Production
+  company-issued certificate or print/visual proof this round.
+
+COMPANY_QR_SIGNATURE_PASS=PARTIAL
+  Ordinary QR/signature builder and verify URL contracts PASS. No Production
+  company QR page or signature visual proof this round.
+
+MARKETING_PLATFORM_MATERIALS_PUBLISH_PASS=BLOCKED
+  Production writers/storage flags remain false. Catalog currently has 0
+  Platform material rows. Listing/preview UI is LIVE; publish/upload is not.
+
+MARKETING_MERCHANT_MATERIALS_PUBLISH_PASS=PARTIAL
+  Production merchant catalog listing is connected (1 row). Writers remain
+  gated. No Production merchant publish was executed.
+
+MARKETING_MULTIFILE_BANNER_PACK_PASS=PARTIAL
+  Banner library now lists Core records and can request signed preview/
+  download. Production has 0 banner rows. Staging merchant has 1 image row.
+  Multi-file upload/publish remains gated. No invented banner assets.
+
+MARKETING_FILES_LINKS_EMAIL_TEMPLATES_CATEGORIES_SETTINGS_PASS=PARTIAL
+  Platform files/links/emails/categories/settings UI is connected to existing
+  Core readers. Merchant hub lists links, banners, and categorized materials.
+  Writes remain gated. Production Platform catalog is empty.
+
+MARKETING_SELLER_PREVIEW_DOWNLOAD_COPY_FAVORITES_PASS=PARTIAL
+  Seller materials center keeps preview/download/copy/favorites against
+  published Core records. Production Platform catalog is empty, so seller
+  consumption of newly published Aipify material was not re-proven.
+
+MARKETING_PERSONAL_LINK_AND_CHANNEL_PASS=PARTIAL
+  Canonical /r/{token} merchant links list from Core when present. Production
+  merchant link rows=0. Pending personal links stay hidden. Channel tiles
+  remain in the shared banner library. No tracking token was invented.
+
+MARKETING_PUBLIC_EMBED_STATUS=CLOSED
+  MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED=false. Signed 120s URLs are not
+  treated as permanent public embed.
+
+INTERNAL_PUBLICATION_NOTIFICATION_PASS=PARTIAL
+  Academy publish already calls notify_academy_course_published. Production
+  notify RPC is absent, so Academy bell delivery is pending SQL YES.
+  Materials publication notices remain fail-closed because
+  SHARED_MARKETING_PUBLISH_ACTIVATED=false. Agent 3 contract is reused; no
+  parallel notification writer and no real email.
+
+GLC_TRANSLATION_INTEGRATION_PASS=PARTIAL
+  Studio language picker includes en/no/sv/da/pl/uk/es. Core language CHECK
+  is still en/no/sv/da until V6 SQL. Agent 3 translation engine remains
+  Knowledge Center scoped. No Academy translation consumer and no parallel
+  translator were added.
+
+TENANT_AND_PROGRAM_ISOLATION_PASS=PARTIAL
+  Merchant materials/links stay isolated from CSP catalog in contract tests.
+  Authenticated cross-tenant Production download/API proof is blocked.
+
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+  No legitimate owner/publisher session was available. No Production test
+  accounts were created. Unauthenticated 307 is not E2E.
+
+VISUAL_QA=VISUAL_QA_BLOCKED
+  Authenticated desktop/mobile publisher, player, A4, and seller banner
+  screenshots were not captured.
+
+CODE_LIVE=PASS
+  Both Production Vercel projects Ready on ae720cc77; aliases app.aipify.ai
+  and aipify.ai serve that merge.
+
+OVERALL_COMPLETE=false
+
+================================================================================
+5. VERIFICATION
+================================================================================
+v6-functional-closure.contract.test.ts PASS
+academy-v2.contract.test.ts PASS 5/5
+operational-isolation.contract.test.ts PASS
+shared-marketing-ui.contract.test.ts PASS
+company-certificate.contract.test.ts PASS
+certificate.test.ts PASS
+exam-kompis-lock.contract.test.ts PASS 9/9
+npx tsc --noEmit PASS after ordinary listing/preview repairs
+
+APP i18n:
+  npm run validate:app-i18n:release -- --base ae720cc77f79cb9a1aeccefb0ec251a124e83f40
+    FAIL origin/main baseline does not match its catalog debt
+    pre-existing on main; not ratcheted
+  npm run validate:app-i18n
+    FAIL existing es/pl/uk debt
+  New V6 Academy/marketing keys were added in en/no/sv/da/pl/uk/es for the
+  touched academy, platform, and growthPartners surfaces.
+
+================================================================================
+6. PROTECTED GATES STILL REQUIRING EXACT OWNER YES
+================================================================================
+Additive Academy Studio publication objects. Candidate only, not applied.
+
+FORWARD
+  supabase/candidates/20261220120000_academy_studio_publication_objects_v6.sql
+  SHA256 150cb8654ce67a9e4a6467110426c50bc7b5f4d5faf8dce98e4a59b63973a5c4
+VERIFY
+  supabase/candidates/20261220120000_academy_studio_publication_objects_v6_verify.sql
+  SHA256 0ed872c515bcd5a0b450287ed43e0241864fc41a93de2da281dea0130ec606f6
+ROLLBACK
+  supabase/candidates/20261220120000_academy_studio_publication_objects_v6_rollback.sql
+  SHA256 4afa98037d23fadcecc3a06d24eda4e3432948313e8ab0b75174485bc0d3298c
+YES PACK
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6_YES_PACK.text
+  SHA256 103842981cc13a40a9f771b60af52bb6e8bbd39c21ed074c5938ebd0f5ac5bab
+
+Committed on main at merge ae720cc77f79cb9a1aeccefb0ec251a124e83f40:
+  https://github.com/aipify-project/aipify-platform/blob/ae720cc77f79cb9a1aeccefb0ec251a124e83f40/supabase/candidates/20261220120000_academy_studio_publication_objects_v6.sql
+  https://github.com/aipify-project/aipify-platform/blob/ae720cc77f79cb9a1aeccefb0ec251a124e83f40/supabase/candidates/20261220120000_academy_studio_publication_objects_v6_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/ae720cc77f79cb9a1aeccefb0ec251a124e83f40/supabase/candidates/20261220120000_academy_studio_publication_objects_v6_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/ae720cc77f79cb9a1aeccefb0ec251a124e83f40/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6_YES_PACK.text
+
+Staging first:
+  YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+Production only after Staging VERIFY:
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+
+Also still protected and not requested as a blanket flip:
+  MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES=false
+  MARKETING_MATERIALS_PRODUCTION_STORAGE_OWNER_YES=false
+  MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED=false
+  MERCHANT_MATERIALS_WRITES_ACTIVATED compile default false
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED compile default false
+  SHARED_MARKETING_PUBLISH_ACTIVATED=false
+
+Do not reapply accepted Academy combined/V3/V2 SQL or marketing ledgers.
+Do not create Production test accounts.
+Do not restore cancelled applicants.
+One consolidated seller owner E2E remains Agent 1 coordinated after Agent 2
+cleanup and Agent 3 registration.
+
+================================================================================
+7. NEXT ACTION
+================================================================================
+Ordinary V6 publisher/learner/materials listing and preview work is LIVE.
+OVERALL_COMPLETE remains false because Production Studio publication objects
+are unapplied, Production marketing writers/storage/embed remain closed, and
+authenticated Production E2E / visual QA are blocked.
+
+Owner next action, if Academy Studio publication/unpublish/enroll/notify/
+authoring must go LIVE:
+  1. Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+  2. After Staging VERIFY, quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+
+Marketing Production publish/download/embed remain separately gated.
+Authenticated publisher/player/A4/seller-banner proof needs a legitimate
+owner session. No further ordinary code is waiting on that session.
+
+OVERALL_COMPLETE=false
