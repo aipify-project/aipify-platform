@@ -29,6 +29,14 @@ test("consolidated Staging pack SQL hashes stay pinned to the three packs", () =
     sha256("docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql"),
     "63227f09281168da0b390d26b5392d1c694ff9fd05eca069df92cdd23cc2d03b",
   );
+  assert.equal(
+    sha256("docs/platform/sql-candidates/20261220170000_agent3_v6_kc_staging_consolidated_preflight_readonly.sql"),
+    "e77eed07e6334e281b9dbcc176b6bea4647bbc80fbe142ba4830c7852f5ba171",
+  );
+  assert.equal(
+    sha256("docs/platform/sql-candidates/20261220170000_agent3_v6_kc_staging_consolidated_verify_readonly.sql"),
+    "9a294c147cd50252f74753a1fe8f56f12261d8f51aa80e85658ae65938a7ee4a",
+  );
 });
 
 test("authorization contracts keep gender off merchant lists and paid translation closed", () => {

@@ -1,0 +1,153 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_V6_KC_STAGING_CONSOLIDATED_YES_PACK
+STATUS: APPROVAL_READY · NOT APPLIED
+
+Environment: Staging only
+Core: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw is excluded.
+Do not apply without the exact YES tokens below.
+Paid FAQ/article translation is not in this pack.
+
+PURPOSE
+One Staging approval package for the three remaining protected SQL packs:
+1. Shared seller optional application fields
+2. Knowledge Center translation job worker
+3. Knowledge Center admin bounded list
+
+Sales background and optional gender persist through the canonical Core contract.
+Public Aipify apply writes growth_partner_app_profiles.profile_metadata.
+Merchant apply writes sales_partner_seller_applications and binds application, published landing slug, tenant and program.
+Gender is never defaulted and is not used for approval, ranking, certification, commission or selling rights.
+Legacy null remains valid. No backfill.
+
+CODE AND SQL COMMIT
+462d4298993eecb7a1900216b7ba674ac68277ef
+https://github.com/aipify-project/aipify-platform/commit/462d4298993eecb7a1900216b7ba674ac68277ef
+
+DEPENDENCY AND EXECUTION ORDER
+0. Read-only preflight. All three RPC groups must currently be absent. Tables listed below must exist.
+   docs/platform/sql-candidates/20261220170000_agent3_v6_kc_staging_consolidated_preflight_readonly.sql
+   SHA256 e77eed07e6334e281b9dbcc176b6bea4647bbc80fbe142ba4830c7852f5ba171
+1. Apply seller optional-fields FORWARD, then VERIFY.
+2. Apply KC worker FORWARD, then VERIFY.
+3. Apply KC bounded-list FORWARD, then VERIFY.
+4. Run consolidated VERIFY. All flags true. Grant checks:
+   gp_rpc_authenticated=true · gp_rpc_anon=false
+   merchant_detail_authenticated=true · merchant_detail_anon=false
+   kc_get_authenticated=true · kc_get_anon=false
+5. Staging functional and authorization tests below.
+Seller pack and KC packs are independent of each other. Apply seller first, then worker, then bounded list.
+Worker must be applied before paid translation. Bounded list is required before authenticated KC list E2E.
+
+PACK 1 — SHARED SELLER OPTIONAL APPLICATION FIELDS
+TOKEN
+YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING
+FORWARD
+supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
+SHA256 41eb139af2b8be0e89493ded88a7e0c978218f6f9eecb3644d134c47e5d7d9e7
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
+VERIFY
+supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
+SHA256 91e4cf9366a40de8904a2244b7235f371e331bdb90242ee61a08ac8b2c480754
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
+ROLLBACK
+supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
+SHA256 be260baa2a05e07d6ef2f349674f66d4f6e737154280e2c1da07532d75d92d6f
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
+Depends on: growth_partner_app_profiles.profile_metadata, sales_partner_seller_applications, sales_partner_recruitment_landings, _sp_branding_resolve_organization, _sp_branding_assert_write_actor, _sp_merchant_resolve_tenant_commercial_program.
+
+PACK 2 — KC TRANSLATION JOB WORKER
+TOKEN
+YES_KC_FAQ_ARTICLE_TRANSLATION_JOB_WORKER_V1_STAGING
+FORWARD
+docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.sql
+SHA256 99e7fa543bf4e22bd7511222f28cafb96bb0c447451ca48b28bcf427c2218fac
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.sql
+VERIFY
+docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.verify.sql
+SHA256 69b66a702c573de810794d9469f4e93a07f9964eeb76414f862beaa6e4ed650e
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.verify.sql
+ROLLBACK
+docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.rollback.sql
+SHA256 e9ddea8ce1803bc8a967752ffbac688cd9d7e620cb29d13d2769bd4aa8ce85b2
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.rollback.sql
+Depends on: platform_knowledge_translation_jobs, platform_knowledge_translation_units, _kel278_require_platform_admin.
+
+PACK 3 — KC ADMIN BOUNDED LIST
+TOKEN
+YES_KC_ADMIN_BOUNDED_LIST_V1_STAGING
+FORWARD
+docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql
+SHA256 63227f09281168da0b390d26b5392d1c694ff9fd05eca069df92cdd23cc2d03b
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql
+VERIFY
+docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.verify.sql
+SHA256 60073441be7baa1289b2b03faada1d6aa6f3dca6bb75ebb5bd0a6f5111db02aa
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.verify.sql
+ROLLBACK
+docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.rollback.sql
+SHA256 05576ed20089986bcd992a082284b6e6acfd536fb2288d7fafa858f01b8290ef
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.rollback.sql
+Depends on: knowledge_evolution_articles, _kel278_require_platform_admin, _kel278_build_article_row, get_knowledge_evolution_center, record_knowledge_evolution_action.
+
+CONSOLIDATED VERIFY
+docs/platform/sql-candidates/20261220170000_agent3_v6_kc_staging_consolidated_verify_readonly.sql
+SHA256 9a294c147cd50252f74753a1fe8f56f12261d8f51aa80e85658ae65938a7ee4a
+https://github.com/aipify-project/aipify-platform/blob/462d4298993eecb7a1900216b7ba674ac68277ef/docs/platform/sql-candidates/20261220170000_agent3_v6_kc_staging_consolidated_verify_readonly.sql
+
+READ-ONLY PREFLIGHT 20.12.2026
+Staging and Production:
+  persist_own_public_seller_optional_application_fields absent
+  persist_public_merchant_seller_optional_application_fields absent
+  get_own_tenant_sales_partner_seller_application_detail absent
+  merchant sales_background/gender columns absent
+  KC get/start/record_unit absent
+  KC list/compact action absent
+  growth_partner_app_profiles.profile_metadata present
+  translation job/unit tables present
+  knowledge_evolution_articles present
+
+EXECUTABLE FUNCTIONAL AND AUTHORIZATION TESTS
+Local, no SQL apply:
+  npx --yes tsx --test lib/growth-partner-signup/shared-application-fields.test.ts
+  npx --yes tsx --test lib/growth-partner-signup/optional-application-read.test.ts
+  npx --yes tsx --test lib/growth-partner-signup/shared-seller-optional-fields.contract.test.ts
+  npx --yes tsx --test lib/growth-partner-signup/application-resume.test.ts
+  npx --yes tsx --test lib/growth-partner-signup/decision-email.test.ts
+  npx --yes tsx --test lib/growth-partner-signup/consolidated-staging-pack.contract.test.ts
+  npx --yes tsx --test lib/platform-knowledge-translation/knowledge-translation.test.ts
+  npx --yes tsx --test lib/platform-knowledge-translation/worker-reload.contract.test.ts
+
+Staging after YES and apply, authenticated only:
+  Seller public persist: signed-in applicant writes sales background and optional gender to own profile_metadata; another user cannot write that profile.
+  APP applicant status and Platform application detail show the same sales background and optional gender.
+  Merchant persist: published landing slug + pending application + matching tenant/program succeeds; wrong slug, other tenant, other program, or decided application is denied.
+  Merchant list does not return gender. Merchant detail returns sales background and optional gender only for the authorized tenant program.
+  Unauthenticated merchant detail GET /api/app/sales-partner/sellers/applications/{id} returns 401.
+  KC unauthenticated /platform/knowledge/evolution-center redirects to login. admin-list returns 401.
+  Non-admin authenticated KC worker/list RPCs are denied by _kel278_require_platform_admin.
+  After worker apply, translation start remains blocked while AIPIFY_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1 is unset.
+  After bounded-list apply, FAQ/Articles admin list pages without returning the full catalog payload.
+
+ROLLBACK / RECOVERY
+Seller rollback drops the three new writers. Added nullable merchant columns stay. No customer rows are deleted.
+KC worker rollback drops get/start/record_unit only. Job/unit tables remain.
+KC bounded-list rollback drops list/compact helpers only. Existing center reader/writer remain.
+If a later pack fails, roll back that pack only. Do not roll back a verified earlier pack unless recovery requires it.
+
+NOT IN THIS PACK
+YES_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1
+Production SQL
+Production flags
+Live publication as QA
+Owner seller approval
+Account cleanup
+Merchant public apply activation
+Decision-mail Production send
+
+AFFECTED ROWS
+Apply creates functions and nullable columns only. It does not rewrite existing applications or knowledge articles.
+
+STATUS
+NOT APPLIED
+OVERALL_COMPLETE=false
