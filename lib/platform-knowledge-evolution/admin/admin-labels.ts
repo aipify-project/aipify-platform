@@ -46,13 +46,24 @@ export type PlatformKnowledgeAdminExtraLabels = {
   articleCountLabel: string;
   bulkSelectedCount: string;
   bulkSelectAllFiltered: string;
+  bulkSelectPage: string;
   bulkClearSelection: string;
   bulkPreviewTitle: string;
   bulkPublish: string;
   bulkUnpublish: string;
   bulkArchive: string;
   bulkDelete: string;
+  bulkDeleteDisabled: string;
   bulkRequiresConfirmation: string;
+  bulkConfirmTitle: string;
+  bulkConfirmAction: string;
+  bulkCancel: string;
+  bulkEligibleCount: string;
+  bulkExcludedCount: string;
+  bulkPublishedCount: string;
+  bulkRetryFailed: string;
+  bulkPartialResult: string;
+  bulkActionFailed: string;
   actionKeysTitle: string;
   actionKeysSearch: string;
   actionKeysEmpty: string;
@@ -158,13 +169,24 @@ export function buildPlatformKnowledgeAdminLabels(t: Translator): PlatformKnowle
     articleCountLabel: t(`${p}.articleCountLabel`),
     bulkSelectedCount: t(`${p}.bulkSelectedCount`),
     bulkSelectAllFiltered: t(`${p}.bulkSelectAllFiltered`),
+    bulkSelectPage: t(`${p}.bulkSelectPage`),
     bulkClearSelection: t(`${p}.bulkClearSelection`),
     bulkPreviewTitle: t(`${p}.bulkPreviewTitle`),
     bulkPublish: t(`${p}.bulkPublish`),
     bulkUnpublish: t(`${p}.bulkUnpublish`),
     bulkArchive: t(`${p}.bulkArchive`),
     bulkDelete: t(`${p}.bulkDelete`),
+    bulkDeleteDisabled: t(`${p}.bulkDeleteDisabled`),
     bulkRequiresConfirmation: t(`${p}.bulkRequiresConfirmation`),
+    bulkConfirmTitle: t(`${p}.bulkConfirmTitle`),
+    bulkConfirmAction: t(`${p}.bulkConfirmAction`),
+    bulkCancel: t(`${p}.bulkCancel`),
+    bulkEligibleCount: t(`${p}.bulkEligibleCount`),
+    bulkExcludedCount: t(`${p}.bulkExcludedCount`),
+    bulkPublishedCount: t(`${p}.bulkPublishedCount`),
+    bulkRetryFailed: t(`${p}.bulkRetryFailed`),
+    bulkPartialResult: t(`${p}.bulkPartialResult`),
+    bulkActionFailed: t(`${p}.bulkActionFailed`),
     actionKeysTitle: t(`${p}.actionKeysTitle`),
     actionKeysSearch: t(`${p}.actionKeysSearch`),
     actionKeysEmpty: t(`${p}.actionKeysEmpty`),

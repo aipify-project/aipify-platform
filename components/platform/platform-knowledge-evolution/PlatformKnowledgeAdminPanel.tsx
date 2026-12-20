@@ -54,8 +54,8 @@ import {
   listKompisKnowledgeVideoPanelRefs,
   listKompisKnowledgeVideoProductRefs,
 } from "@/lib/platform-kompis-knowledge-video/targeting-register";
-import { assertBulkPublicationAllowed } from "@/lib/platform-knowledge-evolution/csv-import/distribution";
 import type { WorkflowStatus } from "@/lib/platform-knowledge-evolution/constants";
+import type { KnowledgeBulkAction } from "@/lib/platform-knowledge-evolution/admin/bulk-actions";
 import {
   DEFAULT_PUBLISH_VISIBILITY_PURPOSES,
   evaluatePublishReadiness,
@@ -145,10 +145,25 @@ export function PlatformKnowledgeAdminPanel({
   const [categoryBusy, setCategoryBusy] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [bulkEnabled, setBulkEnabled] = useState(false);
+  const [bulkPreview, setBulkPreview] = useState<{
+    action: KnowledgeBulkAction;
+    eligibleCount: number;
+    excludedCount: number;
+    selectedCount: number;
+  } | null>(null);
+  const [bulkResult, setBulkResult] = useState<{
+    succeeded: number;
+    failed: number;
+    skipped: number;
+    remaining: number;
+    failedIds: string[];
+    action: KnowledgeBulkAction;
+  } | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const FolderIcon = AIPIFY_ICONS["nav.knowledge"].component;
   const LanguageIcon = AIPIFY_ICONS["nav.language"].component;
-  const bulkBlocked = !assertBulkPublicationAllowed().ok;
+  const bulkBlocked = !bulkEnabled;
   const allCategoryLabel = kind === "article" ? labels.allArticles : labels.categoryAll;
   const exportHref = useMemo(() => {
     const params = new URLSearchParams({ kind });
@@ -270,6 +285,116 @@ export function PlatformKnowledgeAdminPanel({
   useEffect(() => {
     void reloadCategories();
   }, [reloadCategories]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/bulk", {
+          cache: "no-store",
+        });
+        if (!res.ok) return;
+        const json = (await res.json()) as { bulkEnabled?: boolean };
+        if (!cancelled) setBulkEnabled(json.bulkEnabled === true);
+      } catch {
+        if (!cancelled) setBulkEnabled(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const requestBulkPreview = useCallback(
+    async (action: KnowledgeBulkAction) => {
+      setActionError(null);
+      setBulkResult(null);
+      const res = await fetch("/api/platform-knowledge-evolution/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          intent: "preview",
+          kind,
+          action,
+          selection_mode: "selected",
+          selected_ids: selectedIds,
+          page,
+          filters,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        plan?: {
+          eligibleCount: number;
+          excludedCount: number;
+          selectedCount: number;
+        };
+      };
+      if (!res.ok || !json.plan) {
+        setActionError(labels.bulkActionFailed);
+        return;
+      }
+      setBulkPreview({
+        action,
+        eligibleCount: json.plan.eligibleCount,
+        excludedCount: json.plan.excludedCount,
+        selectedCount: json.plan.selectedCount,
+      });
+    },
+    [filters, kind, labels.bulkActionFailed, page, selectedIds],
+  );
+
+  const executeBulk = useCallback(
+    async (action: KnowledgeBulkAction, retryIds?: string[]) => {
+      setBusy(true);
+      setActionError(null);
+      try {
+        const res = await fetch("/api/platform-knowledge-evolution/bulk", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            intent: "execute",
+            confirm: "bulk_knowledge_action",
+            kind,
+            action,
+            selection_mode: retryIds?.length ? "selected" : "selected",
+            selected_ids: retryIds?.length ? retryIds : selectedIds,
+            page,
+            filters,
+          }),
+        });
+        const json = (await res.json().catch(() => ({}))) as {
+          error?: string;
+          counts?: {
+            succeeded: number;
+            failed: number;
+            skipped: number;
+            remaining: number;
+          };
+          results?: Array<{ id: string; status: string }>;
+        };
+        if (!res.ok || !json.counts) {
+          setActionError(labels.bulkActionFailed);
+          return;
+        }
+        setBulkResult({
+          action,
+          succeeded: json.counts.succeeded,
+          failed: json.counts.failed,
+          skipped: json.counts.skipped,
+          remaining: json.counts.remaining,
+          failedIds: (json.results ?? [])
+            .filter((row) => row.status === "failed")
+            .map((row) => row.id),
+        });
+        setBulkPreview(null);
+        await load();
+      } finally {
+        setBusy(false);
+      }
+    },
+    [filters, kind, labels.bulkActionFailed, load, page, selectedIds],
+  );
 
   const [registryLocaleOptions, setRegistryLocaleOptions] = useState<
     Array<{
@@ -1058,6 +1183,13 @@ export function PlatformKnowledgeAdminPanel({
             <button
               type="button"
               className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700"
+              onClick={() => setSelectedIds(pageItems.map((article) => article.id))}
+            >
+              {labels.bulkSelectPage}
+            </button>
+            <button
+              type="button"
+              className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700"
               onClick={() => setSelectedIds(filtered.map((article) => article.id))}
             >
               {labels.bulkSelectAllFiltered}
@@ -1072,32 +1204,35 @@ export function PlatformKnowledgeAdminPanel({
             <span className="text-[11px] text-slate-500">{labels.bulkPreviewTitle}</span>
             <button
               type="button"
-              disabled
-              title={labels.bulkRequiresConfirmation}
-              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
+              disabled={bulkBlocked || busy || selectedIds.length === 0}
+              title={bulkBlocked ? labels.distributionBlocked : labels.bulkRequiresConfirmation}
+              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 disabled:text-slate-400 disabled:opacity-60"
+              onClick={() => void requestBulkPreview("publish")}
             >
               {labels.bulkPublish}
             </button>
             <button
               type="button"
-              disabled
-              title={labels.bulkRequiresConfirmation}
-              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
+              disabled={bulkBlocked || busy || selectedIds.length === 0}
+              title={bulkBlocked ? labels.distributionBlocked : labels.bulkRequiresConfirmation}
+              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 disabled:text-slate-400 disabled:opacity-60"
+              onClick={() => void requestBulkPreview("unpublish")}
             >
               {labels.bulkUnpublish}
             </button>
             <button
               type="button"
-              disabled
-              title={labels.bulkRequiresConfirmation}
-              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
+              disabled={bulkBlocked || busy || selectedIds.length === 0}
+              title={bulkBlocked ? labels.distributionBlocked : labels.bulkRequiresConfirmation}
+              className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-700 disabled:text-slate-400 disabled:opacity-60"
+              onClick={() => void requestBulkPreview("archive")}
             >
               {labels.bulkArchive}
             </button>
             <button
               type="button"
               disabled
-              title={labels.bulkRequiresConfirmation}
+              title={labels.bulkDeleteDisabled}
               className="rounded-lg border border-slate-200 px-2 py-1 text-[11px] font-medium text-slate-400 disabled:opacity-60"
             >
               {labels.bulkDelete}
@@ -1109,7 +1244,53 @@ export function PlatformKnowledgeAdminPanel({
                 {labels.bulkRequiresConfirmation}
               </p>
             )}
+            {bulkResult ? (
+              <p className="basis-full text-[11px] text-slate-700">
+                {labels.bulkPublishedCount
+                  .replace("{done}", String(bulkResult.succeeded))
+                  .replace("{total}", String(bulkResult.succeeded + bulkResult.failed))}
+                {bulkResult.failed > 0 || bulkResult.remaining > 0
+                  ? ` · ${labels.bulkPartialResult}`
+                  : ""}
+                {bulkResult.failedIds.length > 0 ? (
+                  <button
+                    type="button"
+                    className="ml-2 underline"
+                    onClick={() => void executeBulk(bulkResult.action, bulkResult.failedIds)}
+                  >
+                    {labels.bulkRetryFailed}
+                  </button>
+                ) : null}
+              </p>
+            ) : null}
           </div>
+          {bulkPreview ? (
+            <div className="rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-700">
+              <p className="font-medium text-slate-900">{labels.bulkConfirmTitle}</p>
+              <p className="mt-1">
+                {labels.bulkEligibleCount.replace("{count}", String(bulkPreview.eligibleCount))}
+                {" · "}
+                {labels.bulkExcludedCount.replace("{count}", String(bulkPreview.excludedCount))}
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={busy || bulkPreview.eligibleCount === 0}
+                  className="rounded-lg bg-violet-700 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+                  onClick={() => void executeBulk(bulkPreview.action)}
+                >
+                  {labels.bulkConfirmAction}
+                </button>
+                <button
+                  type="button"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium"
+                  onClick={() => setBulkPreview(null)}
+                >
+                  {labels.bulkCancel}
+                </button>
+              </div>
+            </div>
+          ) : null}
           {pageItems.length === 0 ? (
             <p className="text-sm text-slate-500">{labels.emptyList}</p>
           ) : (

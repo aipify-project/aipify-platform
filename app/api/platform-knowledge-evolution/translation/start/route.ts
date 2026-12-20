@@ -1,15 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { assertPaidTranslationStartAllowed } from "@/lib/platform-knowledge-translation";
+import { listCoreTranslationJobs } from "@/lib/platform-knowledge-translation/core-job-store";
+import {
+  executeKnowledgeTranslationJob,
+  isKnowledgeTranslationMockAllowed,
+} from "@/lib/platform-knowledge-translation/execute-job";
 import {
   getMemoryTranslationJob,
   updateMemoryTranslationJob,
 } from "@/lib/platform-knowledge-translation/job-store";
+import { isKnowledgeTranslationPaidArmed } from "@/lib/platform-knowledge-translation/provider";
 
-/**
- * Explicit start gate. Paid mass translation is blocked until pricing/budget YES.
- * Mock Staging fixtures require separate owner approval + durable Core store.
- */
+export const maxDuration = 60;
+
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient();
@@ -18,38 +22,65 @@ export async function POST(request: NextRequest) {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
+    const { data: isAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
+    if (adminError || isAdmin !== true) {
+      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+
     const body = (await request.json()) as Record<string, unknown>;
     if (body.confirm !== "start_translation_job") {
       return NextResponse.json({ error: "confirmation_required" }, { status: 400 });
     }
 
     const jobId = typeof body.job_id === "string" ? body.job_id : "";
-    const job = getMemoryTranslationJob(jobId);
+    const coreJobs = await listCoreTranslationJobs(supabase);
+    const job =
+      coreJobs?.find((row) => row.jobId === jobId) ?? getMemoryTranslationJob(jobId);
     if (!job) return NextResponse.json({ error: "job_not_found" }, { status: 404 });
 
-    const paid = assertPaidTranslationStartAllowed(job.plan.cost);
-    if (!paid.ok) {
+    const mockAllowed = isKnowledgeTranslationMockAllowed();
+    const paidArmed = isKnowledgeTranslationPaidArmed();
+    if (!mockAllowed && !paidArmed) {
+      const paid = assertPaidTranslationStartAllowed(job.plan.cost);
       return NextResponse.json(
         {
-          error: paid.code,
-          job,
-          note: "Paid knowledge translation stays blocked until an authoritative tariff and budget cap are registered, and durable Core jobs are YES-applied.",
+          error: paid.ok ? "paid_translation_not_armed" : paid.code,
+          jobId: job.jobId,
+          persistence: job.persistence,
+          note: "Translation drafts stay blocked until a scoped FAQ/article translation YES is armed. The earlier document proof is not reused.",
         },
         { status: 403 },
       );
     }
 
-    // Reachable only after pricing becomes available — still require Core durable store.
-    return NextResponse.json(
-      {
-        error: "durable_store_required",
-        job: updateMemoryTranslationJob(jobId, {
-          status: "failed",
-          lastError: "durable_store_required",
-        }),
+    const executed = await executeKnowledgeTranslationJob({
+      supabase,
+      job,
+      mode: mockAllowed && !paidArmed ? "mock" : "provider",
+    });
+
+    if (job.persistence === "memory_dev") {
+      updateMemoryTranslationJob(job.jobId, {
+        status: executed.failed > 0 && executed.completed === 0 ? "failed" : "completed",
+        completedUnits: executed.completed,
+        failedUnits: executed.failed,
+        skippedUnits: executed.skipped,
+      });
+    }
+
+    return NextResponse.json({
+      ok: executed.failed === 0,
+      jobId: job.jobId,
+      persistence: job.persistence,
+      mock: mockAllowed && !paidArmed,
+      neverAutoPublish: true,
+      counts: {
+        completed: executed.completed,
+        failed: executed.failed,
+        skipped: executed.skipped,
       },
-      { status: 503 },
-    );
+      results: executed.results,
+    });
   } catch {
     return NextResponse.json({ error: "start_failed" }, { status: 500 });
   }

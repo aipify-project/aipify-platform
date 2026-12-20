@@ -30,6 +30,9 @@ export type KnowledgeTranslationLabels = {
   cancel: string;
   startBlockedPricing: string;
   startBlockedEmpty: string;
+  startBlockedJob: string;
+  startDraftsSaved: string;
+  startMockNote: string;
   jobsEmpty: string;
   jobsPersistenceNote: string;
   statusPending: string;
@@ -73,6 +76,9 @@ export function buildKnowledgeTranslationLabels(t: Translator): KnowledgeTransla
     cancel: t(`${p}.cancel`),
     startBlockedPricing: t(`${p}.startBlockedPricing`),
     startBlockedEmpty: t(`${p}.startBlockedEmpty`),
+    startBlockedJob: t(`${p}.startBlockedJob`),
+    startDraftsSaved: t(`${p}.startDraftsSaved`),
+    startMockNote: t(`${p}.startMockNote`),
     jobsEmpty: t(`${p}.jobsEmpty`),
     jobsPersistenceNote: t(`${p}.jobsPersistenceNote`),
     statusPending: t(`${p}.statusPending`),

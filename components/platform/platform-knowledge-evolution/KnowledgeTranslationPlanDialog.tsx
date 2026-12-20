@@ -119,18 +119,30 @@ export function KnowledgeTranslationPlanDialog({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ confirm: "start_translation_job", job_id: jobId }),
       });
-      const json = (await res.json()) as { error?: string; note?: string };
+      const json = (await res.json()) as {
+        error?: string;
+        note?: string;
+        mock?: boolean;
+        counts?: { completed?: number; failed?: number; skipped?: number };
+      };
       if (!res.ok) {
         setStartMessage(
-          json.error === "pricing_unavailable"
+          json.error === "pricing_unavailable" || json.error === "paid_translation_not_armed"
             ? labels.startBlockedPricing
             : json.error === "empty_plan"
               ? labels.startBlockedEmpty
-              : json.note || labels.startBlockedPricing,
+              : json.error === "job_not_found"
+                ? labels.startBlockedJob
+                : json.note || labels.startBlockedPricing,
         );
         return;
       }
-      setStartMessage(labels.statusQueued);
+      const saved = json.counts?.completed ?? 0;
+      setStartMessage(
+        `${labels.startDraftsSaved.replace("{count}", String(saved))}${
+          json.mock ? ` ${labels.startMockNote}` : ""
+        }`,
+      );
     } catch {
       setStartMessage(labels.startBlockedPricing);
     } finally {
