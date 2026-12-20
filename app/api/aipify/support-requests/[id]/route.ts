@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseSupportRequestDetail, parseSupportRequestItem } from "@/lib/app-portal/support-requests";
+import { supportRpcJsonError } from "@/lib/app-portal/support-requests/rpc-error-response";
 import { createClient } from "@/lib/supabase/server";
 
 type RouteContext = { params: Promise<{ id: string }> };
@@ -12,7 +13,7 @@ export async function GET(_request: Request, context: RouteContext) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_app_portal_support_request", { p_id: id });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return supportRpcJsonError(error.message, "read_failed");
     const parsed = parseSupportRequestDetail(data);
     if (!parsed.found) return NextResponse.json({ error: "Not found" }, { status: 404 });
     return NextResponse.json(parsed);
@@ -49,7 +50,7 @@ export async function PATCH(request: Request, context: RouteContext) {
       p_related_module: body.related_module ?? null,
       p_internal_notes: body.internal_notes ?? null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return supportRpcJsonError(error.message, "create_failed");
     const item = parseSupportRequestItem(data);
     return NextResponse.json({ updated: true, request: item });
   } catch {

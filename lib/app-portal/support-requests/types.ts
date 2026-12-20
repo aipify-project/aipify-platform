@@ -123,7 +123,12 @@ export type SupportRequestsLabels = {
   loading: string;
   loadErrorTitle: string;
   loadErrorBody: string;
+  loadErrorPermission: string;
+  loadErrorCustomerLink: string;
+  loadErrorSelection: string;
+  loadErrorContract: string;
   retry: string;
+  askKompis: string;
   emptyTitle: string;
   emptyBody: string;
   emptyAction: string;

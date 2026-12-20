@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { parseSupportRequestItem, parseSupportRequestList } from "@/lib/app-portal/support-requests";
+import { supportRpcJsonError } from "@/lib/app-portal/support-requests/rpc-error-response";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const { searchParams } = new URL(request.url);
     const { data, error } = await supabase.rpc("list_app_portal_support_requests", {
@@ -15,10 +18,10 @@ export async function GET(request: Request) {
       p_priority: searchParams.get("priority") || null,
       p_search: searchParams.get("search") || null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return supportRpcJsonError(error.message, "read_failed");
     return NextResponse.json(parseSupportRequestList(data));
   } catch {
-    return NextResponse.json({ error: "Failed to load support requests" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }
 
@@ -34,10 +37,14 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const body = (await request.json()) as CreateBody;
-    if (!body.title?.trim()) return NextResponse.json({ error: "title required" }, { status: 400 });
+    if (!body.title?.trim()) {
+      return NextResponse.json({ error: "title_required", error_code: "title_required" }, { status: 400 });
+    }
 
     const { data, error } = await supabase.rpc("create_app_portal_support_request", {
       p_title: body.title,
@@ -46,10 +53,10 @@ export async function POST(request: Request) {
       p_priority: body.priority ?? "medium",
       p_related_module: body.related_module ?? null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return supportRpcJsonError(error.message, "create_failed");
     const item = parseSupportRequestItem(data);
     return NextResponse.json({ created: true, request: item });
   } catch {
-    return NextResponse.json({ error: "Failed to create support request" }, { status: 500 });
+    return NextResponse.json({ error: "create_failed", error_code: "create_failed" }, { status: 500 });
   }
 }

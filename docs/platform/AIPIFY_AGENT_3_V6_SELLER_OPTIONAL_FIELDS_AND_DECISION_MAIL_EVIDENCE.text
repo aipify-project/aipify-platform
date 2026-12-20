@@ -24,8 +24,17 @@ Staging SQL remains unapplied. Consolidated YES pack:
 docs/platform/AIPIFY_AGENT_3_V6_KC_STAGING_CONSOLIDATED_YES_PACK.text
 TOKEN YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING
 
+OWNER QA 20.12.2026 — SUPPORT
+Ordinary support API/UI now distinguish empty queue, permission, missing customer
+link, organization selection, missing contract, and read failure. Paid-license
+support access repair remains protected SQL and is not applied.
+Staging YES pack:
+docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK.text
+Do not approve the pending seller application.
+
 REMAINING
 Optional-field persistence is unproven until Staging SQL YES, apply, and authorized read-back.
 Decision mail is wired and unproven. Do not send Production QA mail.
 Merchant apply remains gated.
+Support access SQL and APP published knowledge reader SQL are unapplied.
 T01–T20 functional LIVE proof is incomplete.

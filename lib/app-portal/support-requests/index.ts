@@ -5,3 +5,4 @@ export * from "./presentation";
 export * from "./profile-change-intent";
 export * from "./context-dto";
 export * from "./eligible-products";
+export * from "./error-codes";
