@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   buildExtraDomainPricingEvidence,
   buildKompisWebPlanDiffEvidence,
@@ -10,6 +12,8 @@ import {
   isPlatformCommercialCatalogQuery,
   isPlatformSellerCountsQuery,
   isSellerCommissionCalcQuery,
+  isSellerEligibleProductsQuery,
+  isSellerPayoutTimingQuery,
   isWebVsBedriftQuery,
 } from "./authorized-live-evidence";
 
@@ -45,6 +49,10 @@ assert.equal(
   ),
   true,
 );
+assert.equal(isSellerCommissionCalcQuery("Hva er provisjonen for 5 årlige Web Pro-salg?"), true);
+assert.equal(isSellerPayoutTimingQuery("Når utbetales selgerprovisjon?"), true);
+assert.equal(isSellerEligibleProductsQuery("Hvilke produkter kan jeg bruke?"), false);
+assert.equal(isSellerEligibleProductsQuery("Hvilke produkter kan jeg selge når jeg er sertifisert?"), true);
 assert.equal(
   isPlatformCommercialCatalogQuery(
     "Hvilke produkter har konfigurert provisjonssats i Core?",
@@ -70,5 +78,10 @@ assert.ok(domains.productCards.some((c) => c.id === "kompis_web_extra_domain"));
 const compare = buildWebVsBedriftEvidence("no");
 assert.match(compare.naturalDraft ?? "", /besøkende|Web/i);
 assert.match(compare.naturalDraft ?? "", /Bedrift|ansatte/i);
+
+const askSource = readFileSync(join(process.cwd(), "lib/platform-kompis/ask.ts"), "utf8");
+assert.match(askSource, /input\.scope\.workspace === "app"[\s\S]{0,180}isWebVsBedriftQuery/);
+assert.match(askSource, /input\.scope\.workspace === "app"[\s\S]{0,180}isEcommerceHelpQuery/);
+assert.match(askSource, /liveEvidencePack\?\.naturalDraft/);
 
 console.log("authorized-live-evidence.test.ts: ok");
