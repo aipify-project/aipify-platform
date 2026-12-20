@@ -1,5 +1,20 @@
 AIPIFY — AGENT 7 — ACADEMY STAGING CORE PARITY FUNCTIONAL CLOSURE V3 RESULT
+20 December 2026 | V5 delta: AIPIFY_AGENT_7_ACADEMY_SELLER_APP_V5_INTEGRATION_CLOSURE
 20 December 2026 | V4 delta: AIPIFY_AGENT_7_ACADEMY_SELLER_LEARNER_IDENTITY_PRODUCTION_CLOSURE_V4
+
+ACADEMY_PRODUCTION_SQL_ACCEPTED=PASS
+ACADEMY_CANONICAL_APP_ENTRY_PASS=PASS
+ACADEMY_PENDING_LEARNER_FLOW_PASS=PASS
+ACADEMY_COURSE_RETURN_AND_LOCALE_PASS=PASS
+ACADEMY_PRODUCT_FAMILY_CTA_PASS=PASS
+ACADEMY_APPROVAL_CERTIFICATION_PRODUCT_GATE_PASS=PASS
+ACADEMY_EXISTING_COMPANY_AND_APP_LEARNER_PASS=PASS
+AUTHENTICATED_STAGING_INTEGRATION_E2E=PASS
+VISUAL_QA=VISUAL_QA_BLOCKED
+CODE_LIVE=PASS
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+OWNER_E2E=BLOCKED
+OVERALL_COMPLETE=false
 
 STAGING_SCHEMA_DEPENDENCIES_VERIFIED=GREEN
 STAGING_SQL_APPLIED=GREEN
@@ -900,5 +915,97 @@ Remaining functional blockers:
   Production has 0 selling partners, so product-specific live sale
     after approval and certification cannot be observed until a later
     legitimate owner journey
+
+OVERALL_COMPLETE=false.
+
+================================================================================
+15. V5 SELLER APP ACADEMY INTEGRATION LIVE
+================================================================================
+PR https://github.com/aipify-project/aipify-platform/pull/1243
+Commit 32ac7fb44fd69ae20b52f3a5c99993635c6cd232
+Merge ed1f3c69a45597b4af6130a3835c1e017a32d15e
+Required Vercel checks green. Both Production projects Ready on that merge:
+  aipify-platform dpl_D6CjANcQXtFDHSDP95nps5WU2Hbk
+    alias https://app.aipify.ai
+  aipify-platform-iz5z dpl_6mYqmhMryBUnqi3Dk2KNbHaN3UWA
+    alias https://aipify.ai
+
+No Production SQL reapplied. No Production test accounts. Combined
+Production SQL remains accepted. Prior Staging functional E2E is reused
+for unchanged Core. This V5 round did not re-run the full Staging matrix.
+
+Canonical routes:
+  /app/sales-partner/academy
+  /app/sales-partner/certificates
+  /app/academy for merchant company sellers and ordinary APP learners
+  legacy /app/growth-partner/training|academy remain compatible via Agent 3
+  PR 1240 and map to the canonical seller Academy
+
+Ordinary corrections now LIVE:
+  Aipify CSP/growth and pending Academy learners on /app/academy redirect
+    to /app/sales-partner/academy
+  pending denied learners keep Academy and certificates inside the existing
+    APP/seller shell
+  company membership-only learners stay on /app/academy
+  cancelled/removed/suspended/unauthorized stay closed
+  login next preserves product and a safe internal returnTo
+  product-family CTA is one course/test action and returns to the product list
+  Academy welcome, continue, passed-waiting-for-approval, and Kompis help
+    use existing locale files
+  learner certificates stay unbound from an active seller signature until
+    the seller is approved and qualified
+
+Unauthenticated Production smoke after LIVE:
+  GET /api/certified-sales-partner/academy/courses 401
+  GET /api/certified-sales-partner/academy/certificates 401
+  GET /app/sales-partner/academy 307 /login?next=/app/sales-partner/academy
+  GET /app/sales-partner/academy?product=kompis_web&returnTo=/app/sales-partner/products
+    307 login with product and returnTo preserved
+  GET /app/sales-partner/certificates 307 login
+  GET https://aipify.ai/app/sales-partner/academy 307 to app.aipify.ai
+  partner login continuation rendered in Norwegian on desktop; 375px
+    login form remained usable. Authenticated Academy desktop/mobile
+    could not be opened without a Production session.
+
+APP i18n release gate PASS · 0 new missing keys against origin/main
+ab65ce0a6. Strict global APP i18n remains FAIL on existing es/pl/uk debt.
+
+Gates:
+  ACADEMY_PRODUCTION_SQL_ACCEPTED=PASS
+    previous combined Production YES remains accepted; SQL not reapplied
+  ACADEMY_CANONICAL_APP_ENTRY_PASS=PASS
+    canonical APP seller Academy and certificates routes are LIVE
+  ACADEMY_PENDING_LEARNER_FLOW_PASS=PASS
+    ordinary pending-learner Academy/certificates path is LIVE; sales stay closed
+  ACADEMY_COURSE_RETURN_AND_LOCALE_PASS=PASS
+    safe returnTo and NO/EN hub copy are LIVE; authenticated course return
+    still waits for owner E2E
+  ACADEMY_PRODUCT_FAMILY_CTA_PASS=PASS
+    one course/test CTA per family with internal product-list return
+  ACADEMY_APPROVAL_CERTIFICATION_PRODUCT_GATE_PASS=PASS
+    existing dual-gate contracts remain; Academy still cannot approve sellers
+  ACADEMY_EXISTING_COMPANY_AND_APP_LEARNER_PASS=PASS
+    merchant and ordinary APP learners keep /app/academy
+  AUTHENTICATED_STAGING_INTEGRATION_E2E=PASS
+    reused prior Staging functional E2E; Core unchanged this round
+  VISUAL_QA=VISUAL_QA_BLOCKED
+    authenticated Academy session unavailable; unauthenticated login only
+  CODE_LIVE=PASS
+  AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+    no Production test accounts; pending applicant has not completed Academy
+  OWNER_E2E=BLOCKED
+    Agent 2 cleanup V4 is still open; leftover cancelled/removed registry
+    stays closed; one consolidated owner journey remains Agent 1 coordinated
+  OVERALL_COMPLETE=false
+
+Handoff to Agent 1:
+  Agent 7 Academy scope for V5 ordinary corrections is LIVE.
+  Agent 1 still owns app/app/layout.tsx, seller nav presentation,
+    approval, selling CSP promotion, and product-link eligibility.
+  Agent 3 still owns login/registration redirects and locale continuation.
+  Agent 7 changed the shared seller layout only for the Academy learner
+    fallback so pending learners keep the existing APP/seller shell.
+  Do not start a separate owner test per PR. Wait for the one consolidated
+    owner LIVE journey after Agent 2 cleanup and Agent 3 registration.
 
 OVERALL_COMPLETE=false.

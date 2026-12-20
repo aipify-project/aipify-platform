@@ -157,5 +157,8 @@ Agent 1 still owns app/app/layout.tsx, seller nav presentation, approval,
 and product-link eligibility. Agent 3 still owns login/registration redirects.
 Agent 7 changed only the Academy learner fallback in the shared seller layout
 so pending learners keep the existing APP/seller shell and certificates route.
-OVERALL_COMPLETE=false.
+
+V5 ordinary Academy corrections are Production LIVE on PR 1243 /
+merge ed1f3c69a. Agent 7 hands the remaining consolidated owner E2E
+to Agent 1. OVERALL_COMPLETE=false.
 END OF COORDINATION NOTE.
