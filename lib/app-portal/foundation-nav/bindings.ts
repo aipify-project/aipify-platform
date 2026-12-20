@@ -39,7 +39,7 @@ export const FOUNDATION_NAV_BINDINGS = {
   kompisWebPageStudio: "/app/website/page-studio",
   /** Authoritative answer quota / assigned plan read (not checkout). */
   kompisWebUsage: "/app/website-kompis/usage",
-  kompisWebModules: "/app/software",
+  kompisWebModules: "/app/explore",
   kompisWebSettings: "/app/website-kompis/settings",
   kompisBedriftDashboard: "/app/kompis-bedrift",
   kompisBedriftEmployees: "/app/kompis-bedrift/employees",

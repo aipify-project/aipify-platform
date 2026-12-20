@@ -17,7 +17,8 @@
     "sellerProgram": "Sales Partner",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Certified Sales Partner",
-    "sellerStatusActive": "Active"
+    "sellerStatusActive": "Active",
+    "accountType": "Account type:"
   },
   "center": {
     "title": "Trust & License Center",
@@ -184,6 +185,9 @@
           "Extended grace periods, custom maintenance windows, dedicated deployments, and customer-hosted intelligence are available."
         ]
       }
-    }
+    },
+    "permissionDenied": "You do not have access to license details for this workspace. Explore the product store, or contact customer service if you need help.",
+    "loadFailed": "License details could not be loaded. Try again.",
+    "exploreStore": "Explore the product store"
   }
 }

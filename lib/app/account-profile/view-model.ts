@@ -3,6 +3,7 @@ import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/binding
 import type { AppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import type { AppUser } from "@/lib/tenant/types";
 import {
+  cleanCompanyAddressPart,
   companyWebsiteHref,
   formatCompanyAddressLines,
 } from "./company-profile-format";
@@ -94,7 +95,9 @@ export function buildAccountProfileView(input: {
   sellerApplicationReference?: string | null;
   sellerStatus?: string | null;
   companySubmittedNotVerified?: boolean;
+  locale?: string;
 }): AccountProfileView {
+  const locale = input.locale?.trim() || "en";
   const context = input.context;
   const ready = context?.state === "ready";
   const fullName = input.user?.full_name?.trim() || null;
@@ -129,23 +132,29 @@ export function buildAccountProfileView(input: {
   const companyAddress = locked(
     companyReadUnavailable
       ? null
-      : formatCompanyAddressLines({
-          street: input.company?.street ?? null,
-          postalCode: input.company?.postalCode ?? null,
-          city: input.company?.city ?? null,
-          country: input.company?.country ?? null,
-        }),
+      : formatCompanyAddressLines(
+          {
+            street: cleanCompanyAddressPart(input.company?.street ?? null),
+            postalCode: cleanCompanyAddressPart(input.company?.postalCode ?? null),
+            city: cleanCompanyAddressPart(input.company?.city ?? null),
+            country: input.company?.country ?? null,
+          },
+          locale,
+        ),
     regSource,
   );
   const invoiceAddressValue =
     companyReadUnavailable || input.company?.invoiceSameAsCompany
       ? null
-      : formatCompanyAddressLines({
-          street: input.company?.invoiceStreet ?? null,
-          postalCode: input.company?.invoicePostalCode ?? null,
-          city: input.company?.invoiceCity ?? null,
-          country: input.company?.invoiceCountry ?? null,
-        });
+      : formatCompanyAddressLines(
+          {
+            street: cleanCompanyAddressPart(input.company?.invoiceStreet ?? null),
+            postalCode: cleanCompanyAddressPart(input.company?.invoicePostalCode ?? null),
+            city: cleanCompanyAddressPart(input.company?.invoiceCity ?? null),
+            country: input.company?.invoiceCountry ?? null,
+          },
+          locale,
+        );
   const companyInvoiceAddress = locked(invoiceAddressValue, paySource);
   const hasCompanyDetails = Boolean(
     legalName ||

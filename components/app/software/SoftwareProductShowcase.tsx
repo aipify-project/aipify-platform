@@ -6,6 +6,7 @@ import type { CustomerCatalogLabels } from "@/lib/app-portal/customer-catalog/la
 import { storeCategoryLabelKey } from "@/lib/app-portal/customer-catalog/categories";
 import type { UnifiedCatalogProduct } from "@/lib/product-catalog";
 import { appSoftwareDetailHref } from "@/lib/product-catalog/app-customer-journey";
+import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
 import { formatVariantQuotaLabel } from "@/lib/product-catalog/variants";
 import {
   PremiumProductCatalogCard,
@@ -50,11 +51,8 @@ function categoryDisplayLabel(
 }
 
 function softwareHref(category: string, scope: "all" | "licensed" = "all"): string {
-  const params = new URLSearchParams();
-  if (category && category !== "all") params.set("category", category);
-  if (scope === "licensed") params.set("scope", "licensed");
-  const q = params.toString();
-  return q ? `/app/software?${q}` : "/app/software";
+  if (scope === "licensed") return "/app/account/subscription?tab=products";
+  return catalogHref({ category: category && category !== "all" ? category : "all" });
 }
 
 export function SoftwareProductShowcase({

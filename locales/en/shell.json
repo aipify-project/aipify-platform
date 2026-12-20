@@ -10,7 +10,7 @@
     "companySelector": "Select company",
     "profileFallback": "User",
     "companyFallback": "Company",
-    "contactSupport": "Contact Support"
+    "contactSupport": "Contact customer service"
   },
   "search": "Search modules, settings and actions...",
   "navSearch": {
@@ -73,7 +73,9 @@
     "completeWorkspace": "Complete workspace setup",
     "openSellerApplication": "Open seller application",
     "sellerApplicationPendingProgram": "Seller application",
-    "sellerApplicationPendingStatus": "Under review"
+    "sellerApplicationPendingStatus": "Under review",
+    "accountType": "Account type:",
+    "sellerApplicantAccountType": "Seller applicant"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"
@@ -324,7 +326,7 @@
     "saveCountry": "Save country",
     "saved": "Country saved",
     "saveFailed": "The country could not be saved. Try again.",
-    "legalCountryNote": "This country choice is for guidance only. It does not change a registered company country.",
+    "legalCountryNote": "The country choice is used to give you relevant guidance. Aipify does not register the business on your behalf.",
     "disclaimer": "This is general information. You make your own decisions and can seek qualified advice. Aipify does not register companies or submit applications to authorities.",
     "norwayHint": "In Norway you can review sole proprietorship and other relevant business forms through official services such as Altinn and the Brønnøysund Register Centre."
   }

@@ -47,7 +47,7 @@ export function CustomerLicenseDashboardPanel({ labels }: { labels: LicenseDashb
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-6">
       <div>
-        <Link href="/app/store" className="text-sm text-indigo-600 hover:underline">← {labels.back}</Link>
+        <Link href="/app/explore" className="text-sm text-indigo-600 hover:underline">← {labels.back}</Link>
         <h1 className="mt-2 text-2xl font-bold text-gray-900">{labels.title}</h1>
         <p className="mt-2 text-gray-600">{labels.subtitle}</p>
         {dashboard.principle ? <p className="mt-2 text-sm font-medium text-violet-800">{dashboard.principle}</p> : null}
@@ -80,7 +80,7 @@ export function CustomerLicenseDashboardPanel({ labels }: { labels: LicenseDashb
           <p className="mt-2 text-sm text-indigo-900">
             {(dashboard.user_licenses ?? []).slice(0, 4).map((t) => t.label).join(" · ")}
           </p>
-          <Link href="/app/store" className="mt-3 inline-block text-sm font-medium text-indigo-700 hover:underline">
+          <Link href="/app/explore" className="mt-3 inline-block text-sm font-medium text-indigo-700 hover:underline">
             {labels.purchaseSeats}
           </Link>
         </div>

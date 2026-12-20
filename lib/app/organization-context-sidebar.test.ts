@@ -28,6 +28,7 @@ const LABELS = {
   sellerStatusActive: "Active",
   sellerApplicationPendingProgram: "Seller application",
   sellerApplicationPendingStatus: "Under review",
+  sellerApplicantAccountType: "Seller applicant",
 };
 
 function readyContext(overrides: Partial<AppOrganizationContext> = {}): AppOrganizationContext {
@@ -196,7 +197,7 @@ const pendingSellerDisplay = resolveSidebarOrganizationDisplay({
   labels: LABELS,
   sellerApplicationPending: true,
 });
-assert.equal(pendingSellerDisplay.planName, LABELS.sellerApplicationPendingProgram);
+assert.equal(pendingSellerDisplay.planName, LABELS.sellerApplicantAccountType);
 assert.equal(pendingSellerDisplay.statusLabel, LABELS.sellerApplicationPendingStatus);
 
 const activeSellerSeat = readyContext({

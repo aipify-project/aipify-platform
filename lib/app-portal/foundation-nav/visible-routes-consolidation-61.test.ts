@@ -64,7 +64,8 @@ assert.match(read("app/app/settings/billing/packages/page.tsx"), /redirect/);
 
 // Embedded presentation on wrapped panels
 assert.match(read("app/app/website-kompis/feedback/page.tsx"), /embedded/);
-assert.match(read("app/app/software/page.tsx"), /embedded/);
+assert.match(read("app/app/software/page.tsx"), /canonicalCustomerStoreHref/);
+assert.match(read("app/app/software/page.tsx"), /redirect/);
 assert.match(read("app/app/website-kompis/connection/page.tsx"), /DomainLicenseCenterPanel/);
 assert.match(read("app/app/website-kompis/connection/page.tsx"), /embedded/);
 assert.match(read("app/app/kompis-bedrift/documents/page.tsx"), /embedded/);

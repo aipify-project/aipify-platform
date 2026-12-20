@@ -1,7 +1,10 @@
 "use client";
 
 import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
+import { renewalPresentation } from "@/lib/commercial-packages/portfolio-presentation";
+import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
 import { formatDate } from "@/lib/i18n/format-date";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 
 type CommerceInvoiceRow = {
@@ -24,6 +27,7 @@ type CommerceInvoicesResponse = {
   nextBillingDate?: string | null;
   subscriptionStatus?: string | null;
   stripeCustomerBound?: boolean;
+  tenantResolved?: boolean;
 };
 
 export type CommerceInvoicesPanelLabels = {
@@ -35,6 +39,10 @@ export type CommerceInvoicesPanelLabels = {
   empty: string;
   nextRenewal: string;
   noRenewal: string;
+  renewalUnknown: string;
+  noActiveSubscriptions: string;
+  exploreStore: string;
+  invoicesEmpty: string;
   issued: string;
   amount: string;
   status: string;
@@ -54,6 +62,8 @@ export type CommerceInvoicesPanelLabels = {
 type CommerceInvoicesPanelProps = {
   labels: CommerceInvoicesPanelLabels;
   locale: string;
+  licenseStatus?: string | null;
+  planName?: string | null;
   /** When commerce has rows, parent can suppress a second empty enterprise panel. */
   onInvoicePresenceChange?: (hasInvoices: boolean) => void;
 };
@@ -79,6 +89,8 @@ function invoiceStatusLabel(status: string, labels: CommerceInvoicesPanelLabels)
 export function CommerceInvoicesPanel({
   labels,
   locale,
+  licenseStatus = null,
+  planName = null,
   onInvoicePresenceChange,
 }: CommerceInvoicesPanelProps) {
   const [loading, setLoading] = useState(true);
@@ -117,7 +129,7 @@ export function CommerceInvoicesPanel({
     return <p className="text-sm text-[var(--app-text-muted)]">{labels.loading}</p>;
   }
 
-  if (loadError || !payload) {
+  if (loadError || !payload || payload.blocker === "tenant_unresolved" || payload.blocker === "stripe_read_failed") {
     return (
       <div className="space-y-3">
         <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
@@ -136,6 +148,26 @@ export function CommerceInvoicesPanel({
 
   const invoices = Array.isArray(payload.invoices) ? payload.invoices : [];
   const nextBilling = payload.nextBillingDate ? formatDate(payload.nextBillingDate, locale) : null;
+  const renewalKind = renewalPresentation({
+    statusKey: payload.subscriptionStatus ?? null,
+    licenseStatus,
+    renewalDate: payload.nextBillingDate ?? null,
+    planName,
+  });
+  const readConfirmed =
+    payload.blocker !== "tenant_unresolved" && payload.blocker !== "stripe_read_failed";
+  const verifiedNoSubscription =
+    readConfirmed &&
+    invoices.length === 0 &&
+    !payload.nextBillingDate &&
+    !payload.subscriptionStatus &&
+    renewalKind !== "lifetime";
+  const renewalLabel =
+    renewalKind === "date" && nextBilling
+      ? nextBilling
+      : renewalKind === "lifetime"
+        ? labels.noRenewal
+        : labels.renewalUnknown;
 
   return (
     <div className="space-y-5">
@@ -144,21 +176,33 @@ export function CommerceInvoicesPanel({
         <p className="mt-1 text-sm text-[var(--app-text-muted)]">{labels.subtitle}</p>
       </div>
 
-      <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--app-text-muted)]">
-          {labels.nextRenewal}
-        </p>
-        <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
-          {nextBilling ?? labels.noRenewal}
-        </p>
-        <p className="mt-2 text-sm text-[var(--app-text-muted)]">
-          {payload.stripeCustomerBound ? labels.stripeBound : labels.stripeUnbound}
-        </p>
-      </section>
+      {verifiedNoSubscription ? (
+        <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-5">
+          <p className="text-sm text-[var(--app-text)]">{labels.noActiveSubscriptions}</p>
+          <Link
+            href={CUSTOMER_CATALOG_ROUTE}
+            className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[var(--app-border)] px-4 text-sm font-medium text-[var(--app-text)]"
+          >
+            {labels.exploreStore}
+          </Link>
+        </section>
+      ) : (
+        <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--app-text-muted)]">
+            {labels.nextRenewal}
+          </p>
+          <p className="mt-2 text-2xl font-semibold tabular-nums text-[var(--app-text)]">
+            {renewalLabel}
+          </p>
+          <p className="mt-2 text-sm text-[var(--app-text-muted)]">
+            {payload.stripeCustomerBound ? labels.stripeBound : labels.stripeUnbound}
+          </p>
+        </section>
+      )}
 
       {invoices.length === 0 ? (
         <p className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-5 text-sm text-[var(--app-text-muted)]">
-          {labels.empty}
+          {labels.invoicesEmpty}
         </p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-[var(--app-border)]">
@@ -186,10 +230,10 @@ export function CommerceInvoicesPanel({
                       {invoice.number ?? invoice.id}
                     </td>
                     <td className="px-4 py-3 text-[var(--app-text-muted)]">
-                      {invoice.issuedAt ? formatDate(invoice.issuedAt, locale) : "—"}
+                      {invoice.issuedAt ? formatDate(invoice.issuedAt, locale) : labels.statusUnknown}
                     </td>
                     <td className="px-4 py-3 text-right tabular-nums font-semibold text-[var(--app-text)]">
-                      {amount ?? "—"}
+                      {amount ?? labels.statusUnknown}
                     </td>
                     <td className="px-4 py-3 text-[var(--app-text)]">
                       {invoiceStatusLabel(invoice.status, labels)}

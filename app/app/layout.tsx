@@ -522,9 +522,11 @@ export default async function AppLayout({
           signOutLabel={t("shell.signOut")}
           sellerApplicationPending={pendingSellerApplication}
           roleDisplayOverride={
-            pendingSellerApplication || existingSellerApplicationVisible
-              ? t("customerApp.portalStructure.accountProfile.roleSeller")
-              : null
+            pendingSellerApplication
+              ? t("customerApp.portalStructure.accountProfile.roleSellerApplicant")
+              : existingSellerApplicationVisible
+                ? t("customerApp.portalStructure.accountProfile.roleSeller")
+                : null
           }
           roleLabels={{
             owner: t("shell.roles.owner"),

@@ -17,7 +17,8 @@
     "sellerProgram": "Partner sprzedaży",
     "sellerRoleGrowthPartner": "Growth Partner",
     "sellerRoleCertified": "Certyfikowany partner sprzedaży",
-    "sellerStatusActive": "Aktywny"
+    "sellerStatusActive": "Aktywny",
+    "accountType": "Typ konta:"
   },
   "center": {
     "title": "Centrum zaufania i licencji",
@@ -184,6 +185,9 @@
           "Dostępne są wydłużone okresy karencji, niestandardowe okna konserwacji, dedykowane wdrożenia oraz inteligencja hostowana u klienta."
         ]
       }
-    }
+    },
+    "permissionDenied": "Nie masz dostępu do danych licencji dla tej przestrzeni roboczej. Przejrzyj sklep z produktami albo skontaktuj się z obsługą klienta, jeśli potrzebujesz pomocy.",
+    "loadFailed": "Nie udało się wczytać danych licencji. Spróbuj ponownie.",
+    "exploreStore": "Przeglądaj sklep produktów"
   }
 }

@@ -12,15 +12,50 @@ export function cleanCompanyWebsite(value: unknown): string | null {
   return trimmed;
 }
 
-export function formatCompanyAddressLines(input: {
-  street: string | null;
-  postalCode: string | null;
-  city: string | null;
-  country: string | null;
-}): string | null {
-  const line1 = input.street;
-  const line2 = [input.postalCode, input.city].filter(Boolean).join(" ").trim() || null;
-  const line3 = input.country;
+/** Internal seed placeholders must not appear as a real customer address. */
+export function isCompanyAddressPlaceholderValue(value: string | null | undefined): boolean {
+  const text = (value ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  if (!text) return false;
+  if (text === "pending" || text === "0000" || text === "0000 pending") return true;
+  if (/^0+\s+pending$/.test(text)) return true;
+  if (text.includes("address pending") || text.includes("billing address pending")) return true;
+  return false;
+}
+
+export function cleanCompanyAddressPart(value: string | null | undefined): string | null {
+  const text = cleanCompanyText(value);
+  if (!text || isCompanyAddressPlaceholderValue(text)) return null;
+  return text;
+}
+
+export function localizedCountryName(country: string | null | undefined, locale: string): string | null {
+  const raw = cleanCompanyAddressPart(country);
+  if (!raw) return null;
+  const code = raw.toUpperCase();
+  if (!/^[A-Z]{2}$/.test(code)) return raw;
+  try {
+    return new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+export function formatCompanyAddressLines(
+  input: {
+    street: string | null;
+    postalCode: string | null;
+    city: string | null;
+    country: string | null;
+  },
+  locale = "en",
+): string | null {
+  const line1 = cleanCompanyAddressPart(input.street);
+  const line2 =
+    [cleanCompanyAddressPart(input.postalCode), cleanCompanyAddressPart(input.city)]
+      .filter(Boolean)
+      .join(" ")
+      .trim() || null;
+  const line3 = localizedCountryName(input.country, locale);
   const lines = [line1, line2, line3].filter(Boolean);
   return lines.length > 0 ? lines.join("\n") : null;
 }

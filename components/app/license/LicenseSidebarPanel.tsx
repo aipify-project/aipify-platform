@@ -31,6 +31,7 @@ type LicenseSidebarPanelProps = {
     workspace: string;
     licensedTo: string;
     plan: string;
+    accountType: string;
     status: string;
     version: string;
     poweredBy: string;
@@ -95,6 +96,7 @@ export default function LicenseSidebarPanel({
       sellerStatusActive: labels.sellerStatusActive,
       sellerApplicationPendingProgram: labels.sellerApplicationPendingProgram,
       sellerApplicationPendingStatus: labels.sellerApplicationPendingStatus,
+      sellerApplicantAccountType: labels.sellerApplicantAccountType,
     }),
     [labels],
   );
@@ -203,8 +205,10 @@ export default function LicenseSidebarPanel({
                 </span>
               </div>
             ) : null}
-            <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${labels.plan} ${display.planName}`}>
-              <span className={AipifySidebarTypography.workspaceSummaryLabel}>{labels.plan}</span>
+            <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${display.planName === labels.sellerApplicantAccountType ? labels.accountType : labels.plan} ${display.planName}`}>
+              <span className={AipifySidebarTypography.workspaceSummaryLabel}>
+                {display.planName === labels.sellerApplicantAccountType ? labels.accountType : labels.plan}
+              </span>
               <span className={`${AipifySidebarTypography.workspaceSummaryValue} min-w-0 truncate`}>{display.planName}</span>
             </div>
             <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${labels.status} ${display.statusLabel}`}>

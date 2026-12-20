@@ -331,7 +331,11 @@
       "paymentAddressPartialHint": "Los datos están incompletos y no se muestran como un perfil de facturación legal verificado.",
       "paymentAddressCompleteCta": "Completar dirección de factura",
       "overCapacityNotice": "El uso supera la capacidad incluida. El acceso no se bloquea solo desde este panel: revise plazas e instalaciones con el administrador.",
-      "capacityPackageSeparateHint": "La duración del acuerdo y la capacidad del producto son independientes. La duración de por vida no implica capacidad ilimitada."
+      "capacityPackageSeparateHint": "La duración del acuerdo y la capacidad del producto son independientes. La duración de por vida no implica capacidad ilimitada.",
+      "renewalUnknown": "Los datos de renovación no están disponibles",
+      "noActiveSubscriptions": "No tienes suscripciones de producto activas en Aipify",
+      "invoicesEmpty": "No hay facturas",
+      "licensePermissionDenied": "No tienes acceso a los datos de licencia de este espacio de trabajo. Explora la tienda de productos o contacta con atención al cliente si necesitas ayuda."
     },
     "softwareShowcase": {
       "heroTitle": "Productos para tu espacio de trabajo",

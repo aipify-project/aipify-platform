@@ -46,6 +46,10 @@ export type PortfolioLabels = {
   requestAccess: string;
   contactAipify: string;
   noRenewal: string;
+  renewalUnknown: string;
+  noActiveSubscriptions: string;
+  invoicesEmpty: string;
+  licensePermissionDenied: string;
   productsUnavailable: string;
   detailsUnavailable: string;
   contactForAccess: string;
@@ -184,6 +188,10 @@ export function buildPortfolioLabels(t: Translator): PortfolioLabels {
     requestAccess: t(`${NS}.requestAccess`),
     contactAipify: t(`${NS}.contactAipify`),
     noRenewal: t(`${NS}.noRenewal`),
+    renewalUnknown: t(`${NS}.renewalUnknown`),
+    noActiveSubscriptions: t(`${NS}.noActiveSubscriptions`),
+    invoicesEmpty: t(`${NS}.invoicesEmpty`),
+    licensePermissionDenied: t(`${NS}.licensePermissionDenied`),
     productsUnavailable: t(`${NS}.productsUnavailable`),
     detailsUnavailable: t(`${NS}.detailsUnavailable`),
     contactForAccess: t(`${NS}.contactForAccess`),

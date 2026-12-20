@@ -1,32 +1,39 @@
 # Agent 2 evidence for V6 RESULT
 Date: 2026-12-20
 Agent: 2
-Assignment: AIPIFY_AGENT_2_PLATFORM_APP_CORE_VALUE_SCOPE_MAPPING_AND_RECONCILIATION_V1
+Assignment: AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
 Parent: AIPIFY_AGENT_1_2_3_7_SHARED_SELLER_LIFECYCLE_CORE_FUNCTIONAL_CLOSURE_V6
+Prior mapping: AIPIFY_AGENT_2_PLATFORM_APP_CORE_VALUE_SCOPE_MAPPING_AND_RECONCILIATION_V1
 Agent 1 collects the shared V6 RESULT.
 
 Matrix: docs/platform/AIPIFY_CORE_VALUE_SCOPE_MATRIX_V1.text
 
 OVERALL_COMPLETE=NO
+OWNER_PRE_APPROVAL_READY=false
 No Production writes, SQL apply, or mail send.
-Applicant SEL-056ABB6D / AIP-000167 preserved.
+Applicant SEL-056ABB6D / AIP-000167 preserved pending.
 Comparison AIP-000001 read-only.
 
-Agent 1 remaining:
-- Canonical personal vs merchant routes
-- Shared /app/sales-partner resolvers still disagree on dual membership
-- Commercial KPI/finance integration
-Agent 1 landed fail-closed identity read handling on 510ae3159.
+Agent 2 owner-QA local candidate:
+- Canonical product store /app/explore; /app/software redirects
+- Home/Dashboard pending copy, quick actions, product offers, no Academy CTA while pending
+- Profile Selgersøker / Under behandling, Firmaopplysninger, placeholder hide, localized country
+- Lifetime only when explicit; license denial localized; pending sidebar account type
+- GLC keys for touched Agent 2 surfaces in en/no/sv/da/pl/uk/es
 
-Agent 3 remaining:
-- Decision mail
-- Optional signup fields / P0.14 if profile persistence needs SQL YES
+Production read-only 2026-12-20:
+- public certification_required=1
+- applicant CSP under_review=1
+- tenant_modules=0 subscriptions=0
+- postal/city placeholders still stored; display sanitizer hides them
 
-Agent 7 remaining:
-- APP ordinary Academy gate LIVE on 2cb681c9
-- Core _csp_academy_status_training still trains certification_required
-- YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1 then Production YES after Staging PASS
-- Do not reuse earlier V6/V7 tokens
+i18n:
+- new Agent 2 keys present in all active LOCALES
+- validate:app-i18n:release FAIL origin/main baseline does not match catalog debt
+- strict validate:app-i18n FAIL existing es/pl/uk debt
+
+Authenticated E2E NOT_RUN.
+Agent 3 support/KC and Agent 7 Academy remain coordinated, not closed here.
 
 Protected:
 - Customer 360 writers still require existing YES tokens

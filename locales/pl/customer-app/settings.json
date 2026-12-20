@@ -1304,7 +1304,11 @@
       "paymentAddressPartialHint": "Dane są niekompletne i nie są pokazywane jako zweryfikowany prawny profil rozliczeniowy.",
       "paymentAddressCompleteCta": "Uzupełnij adres do faktury",
       "overCapacityNotice": "Użycie przekracza włączoną pojemność. Dostęp nie jest blokowany wyłącznie z tego panelu — przejrzyj miejsca i instalacje z administratorem.",
-      "capacityPackageSeparateHint": "Czas trwania umowy i pojemność produktu są rozdzielone. Dożywotni okres nie oznacza nieograniczonej pojemności."
+      "capacityPackageSeparateHint": "Czas trwania umowy i pojemność produktu są rozdzielone. Dożywotni okres nie oznacza nieograniczonej pojemności.",
+      "renewalUnknown": "Dane odnowienia są niedostępne",
+      "noActiveSubscriptions": "Nie masz aktywnych subskrypcji produktów w Aipify",
+      "invoicesEmpty": "Brak faktur",
+      "licensePermissionDenied": "Nie masz dostępu do danych licencji dla tej przestrzeni roboczej. Przejrzyj sklep z produktami albo skontaktuj się z obsługą klienta, jeśli potrzebujesz pomocy."
     },
     "pricingPhilosophy": {
       "title": "Pricing philosophy",

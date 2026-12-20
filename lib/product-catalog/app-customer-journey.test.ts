@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   APP_CUSTOMER_JOURNEY_OWNERS,
+  APP_CANONICAL_PRODUCT_STORE_ROUTE,
   APP_SOFTWARE_STORE_ROUTE,
   appSoftwareDetailHref,
   exploreProductIdToSoftwareKey,
@@ -13,7 +14,8 @@ import type { UnifiedCatalogProduct } from "./types";
 
 assert.equal(APP_CUSTOMER_JOURNEY_OWNERS.checkoutStripe, "blocked_needs_owner_contract");
 assert.equal(APP_CUSTOMER_JOURNEY_OWNERS.productionMediaUpload, "fail_closed_until_exact_YES");
-assert.equal(appSoftwareDetailHref("Kompis_Web"), `${APP_SOFTWARE_STORE_ROUTE}/kompis_web`);
+assert.equal(APP_SOFTWARE_STORE_ROUTE, "/app/software");
+assert.equal(appSoftwareDetailHref("Kompis_Web"), `${APP_CANONICAL_PRODUCT_STORE_ROUTE}?product=kompis_web`);
 assert.equal(isValidAppProductKeyParam("kompis_web"), true);
 assert.equal(isValidAppProductKeyParam("../evil"), false);
 assert.equal(isValidAppProductKeyParam("a".repeat(65)), false);

@@ -80,6 +80,8 @@ type SubscriptionWorkspaceProps = {
   paymentAddress?: SubscriptionPaymentAddress | null;
   /** Agent 1 commercial read contract v2 — invoice profile quality. */
   invoiceProfile?: CommercialInvoiceProfileRead | null;
+  /** Server-resolved license_center.view. Null means the permission read failed. */
+  canViewLicenseCenter?: boolean | null;
 };
 
 function statusKind(statusKey: string | null): AipifyStatusKind {
@@ -235,6 +237,7 @@ export function SubscriptionWorkspace({
   existingWebsiteHostnames = [],
   paymentAddress = null,
   invoiceProfile = null,
+  canViewLicenseCenter = null,
 }: SubscriptionWorkspaceProps) {
   void _modulesLabels;
   const router = useRouter();
@@ -500,7 +503,12 @@ export function SubscriptionWorkspace({
           <AipifyStatusBadge kind={statusKind(shownStatusKey)} label={packageStatus} />
         </div>
         <div className="mt-4">
-          <SubscriptionTabNav active={activeTab} labels={tabLabels} onSelect={selectTab} />
+          <SubscriptionTabNav
+            active={activeTab}
+            labels={tabLabels}
+            onSelect={selectTab}
+            hiddenTabs={canViewLicenseCenter === false ? ["license"] : []}
+          />
         </div>
       </header>
 
@@ -891,7 +899,21 @@ export function SubscriptionWorkspace({
 
         {activeTab === "license" ? (
           <div className={AppLayoutClasses.card}>
-            <TrustLicenseCenterPanel locale={locale} labels={licenseLabels} />
+            {canViewLicenseCenter === false ? (
+              <div className="space-y-3">
+                <p className="text-sm text-[var(--app-text)]" role="status">
+                  {portfolio.licensePermissionDenied}
+                </p>
+                <Link
+                  href={CUSTOMER_CATALOG_ROUTE}
+                  className="inline-flex min-h-10 items-center rounded-xl border border-[var(--app-border)] px-4 text-sm font-medium text-[var(--app-text)]"
+                >
+                  {portfolio.exploreStoreLink}
+                </Link>
+              </div>
+            ) : (
+              <TrustLicenseCenterPanel locale={locale} labels={licenseLabels} />
+            )}
           </div>
         ) : null}
 
@@ -899,6 +921,8 @@ export function SubscriptionWorkspace({
           <div className={AppLayoutClasses.card}>
             <CommerceInvoicesPanel
               locale={locale}
+              licenseStatus={license.licenseStatus}
+              planName={license.planName}
               labels={{
                 title: invoiceLabels.title,
                 subtitle: invoiceLabels.subtitle,
@@ -908,6 +932,10 @@ export function SubscriptionWorkspace({
                 empty: invoiceLabels.customerWorkspace.historyEmptyBody,
                 nextRenewal: labels.renewalDate,
                 noRenewal: portfolio.noRenewal,
+                renewalUnknown: portfolio.renewalUnknown,
+                noActiveSubscriptions: portfolio.noActiveSubscriptions,
+                exploreStore: portfolio.exploreStoreLink,
+                invoicesEmpty: portfolio.invoicesEmpty,
                 issued: invoiceLabels.customerWorkspace.issuedLabel,
                 amount: invoiceLabels.customerWorkspace.amountLabel,
                 status: invoiceLabels.customerWorkspace.statusLabel,

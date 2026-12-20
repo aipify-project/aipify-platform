@@ -182,6 +182,7 @@ export default async function AppPortalHomePage() {
                   : t("customerApp.portalStructure.sellerApplication.nextPending"),
                 cta: t("customerApp.portalStructure.sellerApplication.homeAttentionCta"),
                 href: "/app/sales-partner",
+                contextLabel: t("customerApp.portalStructure.foundationDashboard.pendingOrgLabel"),
               }
             : null
         }
@@ -207,7 +208,7 @@ export default async function AppPortalHomePage() {
           ) : null}
           <AppGrowthRecommendations
             locale={locale}
-            showSellerCard
+            showSellerCard={!pendingSellerApplication}
             showAcademyCta={false}
             labels={{
               sellerTitle: t("shell.appGrowth.sellerTitle"),

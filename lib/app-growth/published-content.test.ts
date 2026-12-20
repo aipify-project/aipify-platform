@@ -6,7 +6,7 @@ import { parsePublishedGrowthCards, resolvePublishedGrowthAudiences } from "./pu
 import { resolveCountryGuidance } from "./country-guidance";
 import { resolveAppGrowthSellerState } from "./seller-state";
 
-assert.equal(sanitizeGrowthDestination("/app/store"), "/app/store");
+assert.equal(sanitizeGrowthDestination("/app/store"), "/app/explore");
 assert.equal(
   sanitizeGrowthDestination("/growth-partners#apply"),
   "https://aipify.ai/growth-partners#apply",

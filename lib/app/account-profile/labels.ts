@@ -92,6 +92,10 @@ export type AccountProfileLabels = {
   companySubmittedNote: string;
   notApplicable: string;
   roleSeller: string;
+  roleSellerApplicant: string;
+  applicationUnderReview: string;
+  approvedCertificationRequired: string;
+  completeMissingCompany: string;
   copyCustomerNumber: string;
   copiedCustomerNumber: string;
   registeredAt: string;
@@ -212,6 +216,10 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     companySubmittedNote: t(`${NS}.companySubmittedNote`),
     notApplicable: t(`${NS}.notApplicable`),
     roleSeller: t(`${NS}.roleSeller`),
+    roleSellerApplicant: t(`${NS}.roleSellerApplicant`),
+    applicationUnderReview: t(`${NS}.applicationUnderReview`),
+    approvedCertificationRequired: t(`${NS}.approvedCertificationRequired`),
+    completeMissingCompany: t(`${NS}.completeMissingCompany`),
     copyCustomerNumber: t(`${NS}.copyCustomerNumber`),
     copiedCustomerNumber: t(`${NS}.copiedCustomerNumber`),
     registeredAt: t(`${NS}.registeredAt`),

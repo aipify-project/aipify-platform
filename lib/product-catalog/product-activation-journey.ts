@@ -5,7 +5,7 @@
 
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import {
-  APP_SOFTWARE_STORE_ROUTE,
+  APP_CANONICAL_PRODUCT_STORE_ROUTE,
   APP_SUBSCRIPTION_ROUTE,
   appSoftwareDetailHref,
   type AppProductAccessState,
@@ -40,7 +40,7 @@ export const PRODUCT_ACTIVATION_FREE_ACCOUNT_RULES = {
 } as const;
 
 export function appSoftwareLicensedScopeHref(): string {
-  return `${APP_SOFTWARE_STORE_ROUTE}?scope=licensed`;
+  return "/app/account/subscription?tab=products";
 }
 
 export function parseSoftwareCatalogScope(
@@ -87,7 +87,7 @@ export function resolveProductActivationNextSteps(input: {
   }
 
   steps.push({ id: "product_detail", href: appSoftwareDetailHref(key) });
-  steps.push({ id: "explore_catalog", href: APP_SOFTWARE_STORE_ROUTE });
+  steps.push({ id: "explore_catalog", href: APP_CANONICAL_PRODUCT_STORE_ROUTE });
   steps.push({ id: "subscription", href: APP_SUBSCRIPTION_ROUTE });
   steps.push({ id: "support", href: FOUNDATION_NAV_BINDINGS.supportTickets });
   return steps;
@@ -105,5 +105,5 @@ export function resolvePostRegistrationActivationHref(input: {
     return appSoftwareDetailHref(key);
   }
   if (input.hasAnyEntitlement) return appSoftwareLicensedScopeHref();
-  return APP_SOFTWARE_STORE_ROUTE;
+  return APP_CANONICAL_PRODUCT_STORE_ROUTE;
 }

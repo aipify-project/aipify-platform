@@ -52,7 +52,7 @@ function run() {
   assert.doesNotMatch(integrationsPanel, /max-w-4xl/);
   assert.match(integrationsPanel, /w-full/);
   assert.match(modulesPage, /redirect/);
-  assert.match(modulesPage, /addons/);
+  assert.match(modulesPage, /subscriptionTabHref\("store"\)/);
   assert.match(modulesPanel, /unnamedModule/);
   assert.match(modulesPanel, /labels\.retry/);
   assert.match(modulesPanel, /labels\.loadError/);

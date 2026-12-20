@@ -59,6 +59,15 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
   const ctx = await resolveHubWorkspaceContext();
   const productReads = await loadSubscriptionProductReads();
   const supabase = await createClient();
+  let canViewLicenseCenter: boolean | null = null;
+  try {
+    const permission = await supabase.rpc("has_organization_permission", {
+      p_permission_key: "license_center.view",
+    });
+    if (!permission.error) canViewLicenseCenter = permission.data === true;
+  } catch {
+    canViewLicenseCenter = null;
+  }
   const ownedSites = await loadWebsiteKompisOwnedSites(supabase).catch(() => ({
     sites: [] as Array<{ domain: string }>,
   }));
@@ -195,6 +204,7 @@ export default async function AccountSubscriptionPage({ searchParams }: PageProp
           existingWebsiteHostnames={existingWebsiteHostnames}
           paymentAddress={paymentAddress}
           invoiceProfile={invoiceProfile}
+          canViewLicenseCenter={canViewLicenseCenter}
         />
       </Suspense>
     </AppHubShell>

@@ -52,7 +52,7 @@ function sellerCopy(
       body: labels.sellerPendingBody,
       cta: labels.sellerPendingCta,
       href: "/app/sales-partner",
-      showAcademy: true,
+      showAcademy: false,
     };
   }
   if (state === "blocked") {
@@ -126,8 +126,13 @@ export function AppGrowthRecommendations({
   const sellerTitle = sellerPublished?.title ?? fallbackSeller.title;
   const sellerBody = sellerPublished?.body ?? fallbackSeller.body;
   const sellerCta = sellerPublished?.ctaLabel ?? fallbackSeller.cta;
-  const academyVisible = showAcademyCta || fallbackSeller.showAcademy;
-  const productHref = productPublished?.href ?? productStoreHref();
+  const academyVisible =
+    sellerState !== "pending" && (showAcademyCta || fallbackSeller.showAcademy);
+  const rawProductHref = productPublished?.href ?? productStoreHref();
+  const productHref =
+    rawProductHref === "/app/store" || rawProductHref.startsWith("/app/software")
+      ? productStoreHref()
+      : rawProductHref;
   const sellerIsInternal = sellerHref.startsWith("/app");
 
   return (
@@ -201,7 +206,7 @@ export function AppGrowthRecommendations({
                   {productPublished?.body ?? labels.productBody}
                 </p>
                 <Link
-                  href={productHref.startsWith("/app") ? productHref : "/app/store"}
+                  href={productHref.startsWith("/app") ? productHref : productStoreHref()}
                   className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
                 >
                   {productPublished?.ctaLabel ?? labels.productCta}
