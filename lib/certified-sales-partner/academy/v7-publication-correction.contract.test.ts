@@ -1,0 +1,44 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+function read(rel: string): string {
+  return readFileSync(join(process.cwd(), rel), "utf8");
+}
+
+const sql = read("supabase/candidates/20261220200000_academy_studio_publication_objects_v7.sql");
+const verify = read("supabase/candidates/20261220200000_academy_studio_publication_objects_v7_verify.sql");
+const authz = read("supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql");
+const studio = read("components/academy-studio/AcademyStudioPanel.tsx");
+const actions = read("app/api/academy-studio/actions/route.ts");
+const overview = read("app/api/academy-studio/overview/route.ts");
+const languages = read("app/api/academy-studio/languages/route.ts");
+const notify = read("lib/certified-sales-partner/academy/publish-notification.ts");
+
+assert.match(sql, /_ast284_require_studio_write/);
+assert.match(sql, /_academy_studio_require_course_write/);
+assert.match(sql, /v_issuer := coalesce\(v_course.csp_issuer_kind, 'platform'\)/);
+assert.doesNotMatch(sql, /coalesce\(p_issuer_kind, 'platform'\)/);
+assert.match(sql, /_academy_studio_learner_may_access/);
+assert.match(sql, /_academy_studio_caller_seller_blocked/);
+assert.match(sql, /_academy_studio_require_surface_write/);
+assert.match(sql, /module_reorder_incomplete/);
+assert.match(sql, /for update/);
+assert.match(sql, /platform_language_definitions/);
+assert.doesNotMatch(sql, /language in \('en', 'no', 'sv', 'da', 'pl', 'uk', 'es'\)/);
+assert.doesNotMatch(sql, /create or replace function public\.get_academy_dashboard/);
+assert.doesNotMatch(sql, /insert into public\.csp_academy_questions/);
+assert.match(verify, /notify_derives_issuer_and_requires_publisher/);
+assert.match(verify, /learner_access_rechecked/);
+assert.match(verify, /reorder_atomic/);
+assert.match(authz, /ordinary learner cannot publish notifications/);
+assert.match(authz, /company administrator cannot operate across tenants/);
+assert.match(authz, /suspended or unauthorized learner cannot continue/);
+assert.match(studio, /\/api\/academy-studio\/languages/);
+assert.doesNotMatch(studio, /LANGUAGES\.map/);
+assert.match(actions, /assertLocaleAllowedForFaq/);
+assert.match(overview, /listAuthoritativeEnabledLocalesForFaq/);
+assert.match(languages, /global_language_center/);
+assert.match(notify, /Core derives issuer/);
+
+console.log("v7-publication-correction.contract.test.ts: ok");

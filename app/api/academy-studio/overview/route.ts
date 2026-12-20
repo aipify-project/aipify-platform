@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseAcademyStudioCenter } from "@/lib/academy-studio";
+import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
@@ -13,7 +14,11 @@ export async function GET(request: Request) {
     const surface = new URL(request.url).searchParams.get("surface") ?? "platform";
     const { data, error } = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
-    return NextResponse.json(parseAcademyStudioCenter(data));
+    const center = parseAcademyStudioCenter(data);
+    return NextResponse.json({
+      ...center,
+      supported_languages: [...listAuthoritativeEnabledLocalesForFaq()],
+    });
   } catch {
     return NextResponse.json({ error: "Failed to load Academy Studio" }, { status: 500 });
   }

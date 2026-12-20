@@ -1,0 +1,43 @@
+-- ROLLBACK CANDIDATE for 20261220200000_academy_studio_publication_objects_v7.sql
+-- Drops V7 authorization helpers and V7/V6-only publication controls.
+-- Leaves additive category/progress tables and existing Academy records,
+-- certificates, exam gates, and seller catalog rows.
+-- Restores a format-only language check. Does not reapply rejected V6.
+
+drop trigger if exists academy_studio_courses_language_guard on public.academy_studio_courses;
+drop function if exists public._academy_studio_courses_language_guard();
+drop function if exists public.list_academy_studio_certificates(text);
+drop function if exists public.list_academy_studio_participants(text);
+drop function if exists public.record_academy_studio_lesson_progress(uuid, uuid);
+drop function if exists public.reorder_academy_studio_modules(uuid, uuid[]);
+drop function if exists public.delete_academy_studio_module(uuid);
+drop function if exists public.upsert_academy_studio_module(uuid, text, uuid, text, jsonb, integer, integer);
+drop function if exists public._academy_studio_require_course_write(uuid);
+drop function if exists public._academy_studio_sanitize_module_content(jsonb);
+drop function if exists public._academy_studio_safe_http_url(text);
+drop function if exists public.archive_academy_studio_course(uuid);
+drop function if exists public.unpublish_academy_studio_course(uuid);
+drop function if exists public.archive_academy_studio_category(text, uuid);
+drop function if exists public.update_academy_studio_category(text, uuid, text, text, integer);
+drop function if exists public.notify_academy_course_published(uuid, text, text, text);
+drop function if exists public.complete_academy_studio_course(uuid);
+drop function if exists public.enroll_academy_studio_course(uuid);
+drop function if exists public.list_academy_learner_studio_courses();
+drop function if exists public.assign_academy_studio_course_category(uuid, uuid);
+drop function if exists public.upsert_academy_studio_category(text, text, text);
+drop function if exists public.list_academy_studio_categories(text);
+drop function if exists public._academy_studio_learner_may_access(uuid);
+drop function if exists public._academy_studio_audience_matches_caller(text, uuid);
+drop function if exists public._academy_studio_caller_is_org_member(uuid);
+drop function if exists public._academy_studio_caller_org_role(uuid);
+drop function if exists public._academy_studio_caller_seller_blocked();
+drop function if exists public._academy_studio_require_surface_write(text);
+drop function if exists public._academy_studio_language_allowed(text);
+drop function if exists public._academy_studio_language_format_ok(text);
+drop function if exists public._academy_v2_caller_organization_id();
+
+alter table public.academy_studio_courses
+  drop constraint if exists academy_studio_courses_language_check;
+alter table public.academy_studio_courses
+  add constraint academy_studio_courses_language_check
+  check (language ~ '^[a-z]{2,3}(-[a-z0-9]{2,8})*$');
