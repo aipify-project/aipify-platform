@@ -54,6 +54,20 @@ test("V4 rollback is Staging-only and restores failing V3 readiness", () => {
   assert.match(sql, /partner_not_found/);
 });
 
+test("dual-gate pack syncs Aipify certification without opening sales on approval alone", () => {
+  const sql = read("supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql");
+  assert.match(sql, /csp_sync_academy_learner_certification/);
+  assert.match(sql, /_csp_academy_bind_learner_certifications/);
+  assert.match(sql, /certification_status = 'passed'/);
+  assert.match(sql, /issuer_kind = 'platform'/);
+  assert.match(sql, /exam_session_required/);
+  assert.doesNotMatch(sql, /partner_status = 'approved'/);
+  assert.doesNotMatch(sql, /insert into public.csp_partner_profiles/);
+  const rollback = read("supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1_rollback.sql");
+  assert.match(rollback, /Do not use this rollback on Production/);
+  assert.doesNotMatch(rollback, /growth_partner_app_profiles/);
+});
+
 test("ordinary start and submit bind certification to the issued Core question set", () => {
   const start = read("app/api/certified-sales-partner/academy/start/route.ts");
   const submit = read("app/api/certified-sales-partner/academy/submit/route.ts");

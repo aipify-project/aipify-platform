@@ -7,7 +7,7 @@ STAGING_FULL_FUNCTIONAL_E2E=BLOCKED
 PRODUCTION_SQL_APPLIED=BLOCKED
 PHASE94_AND_STUDIO_SEED_ON_READ_DISABLED=PARTIAL
 STUDIO_LEARNER_CATALOG_NO_LEGACY_BLOCKER=PARTIAL
-MERCHANT_MEMBERSHIP_ONLY_ACADEMY_FUNCTIONAL=BLOCKED
+MERCHANT_MEMBERSHIP_ONLY_ACADEMY_FUNCTIONAL=PASS
 DELETED_TEST_CERTIFICATE_SCOPE_RECONCILED=PARTIAL
 
 PLATFORM_ACADEMY_STUDIO_CONNECTED=PARTIAL
@@ -26,11 +26,11 @@ OVERALL_COMPLETE=false
 AUTHENTICATED_VISUAL_QA=VISUAL_QA_BLOCKED
 
 STAGING_DASHBOARD_READINESS_PASS=PASS
-STAGING_LEARNER_IDENTITY_PASS=PARTIAL
-PENDING_APPLICANT_ACADEMY_PASS=BLOCKED
+STAGING_LEARNER_IDENTITY_PASS=PASS
+PENDING_APPLICANT_ACADEMY_PASS=PASS
 EXAM_SESSION_AND_SCORING_INTEGRITY_PASS=PASS
 APPROVAL_CERTIFICATION_SEPARATE_GATES_PASS=PARTIAL
-CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PARTIAL
+CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PASS
 PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=BLOCKED
 
 Owner quoted:
@@ -422,5 +422,97 @@ Staging V2 token on Production or on changed files.
 Current origin/main at this RESULT rewrite: 5e5965c066d39268923e0868ad189d85af648991
 Authenticated Production Academy E2E remains blocked: no owner session
 in this pass, and Production Core identity SQL is still unapplied.
+
+OVERALL_COMPLETE=false.
+
+================================================================================
+10. STAGING FIXTURE E2E — 20.12.2026
+================================================================================
+Owner authorization this pass:
+  YES — STAGING FUNCTIONAL TEST FIXTURES ONLY
+
+Isolated synthetic Staging fixtures were created, used, and removed.
+No Production writes. No real notifications, certificates, or payments.
+Temporary identities used example.com and exact UUID cleanup.
+csp_audit_events is append-only; fixture audit rows were not deleted.
+After cleanup, leftover fixture auth/org/course/cert counts were 0.
+Baseline restored: certs 8 · attempts 4 · partners 26 · growth 0 ·
+courses 6 · questions 80.
+
+Pending public applicant, auth last8 cd63794b, org last8 9178bfeb:
+  no CSP partner
+  identity ok · aipify_training true · company_training false
+  catalog ok · platform courses 4 · company courses 0
+  certification begin ok · issued 20 · questions 20 · answer_key leaked false
+  pass found true · score 100 · learner cert passed · partner_id null
+  partner_status remained certification_required
+  certification_status remained pending
+  sales dual-gate false · Agent 1 product sale false
+  Academy completed before Platform approval
+  certification did not grant sales rights
+
+Platform approval of the same applicant:
+  decide ok · partner_status approved
+  certification_status still pending
+  CSP partner still absent
+  sales dual-gate false because certification_status was not synced
+  approval and certification remained independent
+  Agent 1 dual-gate sales rights did not open after both events
+
+Company seller, auth last8 91bd6a96, org last8 075baeba:
+  no CSP partner · no growth profile
+  identity ok · aipify_training false · company_training true
+  catalog ok · platform courses 0 · company courses 1
+  catalog issuer Academy Fixture Company A
+  studio enroll in_progress · complete completed
+  company exam begin ok · issued 15 · answer_key leaked false
+  pass found true · score 100 · learner cert passed
+  company issuer legal name Academy Fixture Company A
+  company membership did not grant Aipify seller rights
+
+Unrelated tenant, auth last8 f6d385bf, org last8 d1bd782c:
+  identity ok · aipify_training false · company courses 0
+  company A exam begin course_not_authorized
+  company A studio enroll course_unavailable
+
+Suspended:
+  existing suspended CSP: aipify_training false · platform begin partner_not_eligible
+  approved fixture applicant then suspended: identity partner_not_eligible
+  platform begin partner_not_eligible
+
+Preserved:
+  platform tracks 3 · canonical questions 65
+
+Gate status this pass:
+  PENDING_APPLICANT_ACADEMY_PASS=PASS
+    environment Staging Core · pending applicant completed Academy before approval
+  MERCHANT_MEMBERSHIP_ONLY_ACADEMY_FUNCTIONAL=PASS
+    environment Staging Core · company seller enrolled, completed, and received
+    a company-issued learner certificate
+  CERTIFICATE_ISSUER_AND_RELATION_BINDING_PASS=PASS
+    environment Staging Core · company issuer bound to the fixture company
+    unrelated tenant denied
+  STAGING_LEARNER_IDENTITY_PASS=PASS
+    environment Staging Core · pending, membership, unrelated, suspended
+  APPROVAL_CERTIFICATION_SEPARATE_GATES_PASS=PARTIAL
+    certification did not approve · approval did not certify
+    after both events Agent 1 dual-gate sales rights stayed closed because
+    certification_status remained pending
+  STAGING_FULL_FUNCTIONAL_E2E=BLOCKED
+    dual-gate sales rights after approval plus certification are not yet live
+  PRODUCTION_PARITY_READINESS_AND_STUDIO_APPLIED=BLOCKED
+  AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+  OWNER_E2E=BLOCKED
+  OVERALL_COMPLETE=false
+
+A new Staging-only dual-gate pack is prepared and not applied:
+  FORWARD supabase/candidates/20261220010000_academy_approval_certification_dual_gate_v1.sql
+  SHA256 88cf53cbcef1986e18c49ddce9ac55d7e6d00aebf1889f40a2087e11a9bcb2b2
+  YES token required: YES_STAGING_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1
+  YES pack: docs/platform/AIPIFY_AGENT_7_ACADEMY_APPROVAL_CERTIFICATION_DUAL_GATE_V1_YES_PACK.text
+
+Do not apply original V3 or standalone V2 SQL to Production.
+Production combined activation pack remains withheld until Staging
+dual-gate functional PASS.
 
 OVERALL_COMPLETE=false.
