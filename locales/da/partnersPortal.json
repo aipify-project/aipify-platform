@@ -1420,9 +1420,9 @@
       "personalLinkLabel": "Personligt salgslink"
     },
     "settlementLinks": {
-      "payoutTitle": "Udbetalingsoplysninger",
-      "payoutBody": "Rediger bankoplysninger kun under Min profil → Udbetaling. Denne side beholder salgs- og provisionshistorik.",
-      "editPayoutCta": "Ændr udbetalingsoplysninger",
+      "payoutTitle": "Bankoplysninger til udbetaling af provision",
+      "payoutBody": "Registrer kontoen, du ønsker at modtage optjent provision på. Denne side beholder salgs- og provisionshistorik.",
+      "editPayoutCta": "Rediger bankoplysninger til provision",
       "howCommissionCta": "Sådan fungerer provision"
     },
     "salesExperience": {

@@ -1420,9 +1420,9 @@
       "personalLinkLabel": "Personlig salgslenke"
     },
     "settlementLinks": {
-      "payoutTitle": "Utbetalingsopplysninger",
-      "payoutBody": "Rediger bankopplysninger kun under Min profil → Utbetaling. Denne siden beholder salgs- og provisjonshistorikk.",
-      "editPayoutCta": "Endre utbetalingsopplysninger",
+      "payoutTitle": "Bankopplysninger for utbetaling av provisjon",
+      "payoutBody": "Registrer kontoen du ønsker å motta opptjent provisjon på. Denne siden beholder salgs- og provisjonshistorikk.",
+      "editPayoutCta": "Endre bankopplysninger for provisjon",
       "howCommissionCta": "Slik fungerer provisjon"
     },
     "salesExperience": {

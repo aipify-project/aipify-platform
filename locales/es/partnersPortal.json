@@ -1271,9 +1271,9 @@
       "personalLinkLabel": "Enlace personal de venta"
     },
     "settlementLinks": {
-      "payoutTitle": "Datos de cobro",
-      "payoutBody": "Edita los datos bancarios solo en Mi perfil → Cobro. Esta página conserva el historial de ventas y comisiones.",
-      "editPayoutCta": "Editar datos de cobro",
+      "payoutTitle": "Datos bancarios para el pago de comisiones",
+      "payoutBody": "Registra la cuenta en la que quieres recibir la comisión ganada. Esta página conserva el historial de ventas y comisiones.",
+      "editPayoutCta": "Editar datos bancarios de comisión",
       "howCommissionCta": "Cómo funciona la comisión"
     },
     "salesExperience": {

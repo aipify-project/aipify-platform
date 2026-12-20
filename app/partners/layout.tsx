@@ -49,7 +49,10 @@ export default async function PartnersPortalLayout({
   // Server-side gate — direct URLs cannot rely on the client AuthGuard alone.
   const access = await resolvePartnersPortalServerAccess();
   if (access.kind === "unauthorized") {
-    redirect("/login?portal=partner&next=/app/sales-partner");
+    const partnersHref = search ? `${pathname}?${search.replace(/^\?/, "")}` : pathname || "/partners";
+    const mapped = mapPartnersHrefToAppHost(partnersHref);
+    const nextPath = mapped.startsWith("/app/") ? mapped : "/app/sales-partner";
+    redirect(`/login?portal=partner&next=${encodeURIComponent(nextPath)}`);
   }
   if (access.kind === "unavailable") {
     // Never present transport failure as missing partner — APP sales-partner shows retry copy.

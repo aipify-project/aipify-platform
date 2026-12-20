@@ -1297,9 +1297,9 @@
       "personalLinkLabel": "Osobisty link sprzedażowy"
     },
     "settlementLinks": {
-      "payoutTitle": "Dane do wypłaty",
-      "payoutBody": "Edytuj dane bankowe tylko w Moim profilu → Wypłata. Ta strona zachowuje historię sprzedaży i prowizji.",
-      "editPayoutCta": "Zmień dane do wypłaty",
+      "payoutTitle": "Dane bankowe do wypłaty prowizji",
+      "payoutBody": "Zarejestruj konto, na które chcesz otrzymywać zarobioną prowizję. Ta strona zachowuje historię sprzedaży i prowizji.",
+      "editPayoutCta": "Zmień dane bankowe do prowizji",
       "howCommissionCta": "Jak działa prowizja"
     },
     "salesExperience": {

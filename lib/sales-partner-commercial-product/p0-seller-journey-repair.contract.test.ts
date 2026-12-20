@@ -68,13 +68,18 @@ assert.match(welcome, /sellerApplicantFirstName/);
 assert.match(welcome, /applicationReference/);
 assert.match(welcome, /SellerWelcomeKompisButton/);
 assert.match(welcome, /submittedRegistration/);
+assert.match(welcome, /cancelledTitle/);
+assert.match(welcome, /registryCancelled/);
 assert.doesNotMatch(welcome, /#F7F6F3/);
 
 const partnersLayout = read("app/partners/layout.tsx");
-assert.match(partnersLayout, /next=\/app\/sales-partner/);
+assert.match(partnersLayout, /portal=partner&next=/);
+assert.match(partnersLayout, /mapPartnersHrefToAppHost/);
 assert.doesNotMatch(partnersLayout, /next=\/partners"/);
 assert.match(partnersLayout, /SellerAppDeniedNotice/);
 assert.doesNotMatch(partnersLayout, /AipifySystemNotice/);
+assert.match(read("lib/growth-partner-signup/canonical-seller-destination.ts"), /mapPartnersHrefToAppHost/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /partners\/settlement\/page/);
 
 const bank = read("components/partners-portal/CertifiedSalesPartnerBankPanel.tsx");
 assert.doesNotMatch(bank, /#F7F6F3/);
@@ -110,6 +115,13 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
     certifiedSalesPartner: { bank: Record<string, string> };
   };
   assert.ok(partners.certifiedSalesPartner.bank.partnerMissing);
+  const settlement = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
+    certifiedSalesPartner: { settlementLinks: Record<string, string> };
+  };
+  assert.match(
+    settlement.certifiedSalesPartner.settlementLinks.payoutTitle,
+    /commission|provisjon|provision|prowizj|комісі|comisi[oó]n/i,
+  );
   assert.match(
     portal.portalStructure.accountProfile.payoutBody,
     /commission|provisjon|provision|prowizj|комісі|comisi[oó]n/i,

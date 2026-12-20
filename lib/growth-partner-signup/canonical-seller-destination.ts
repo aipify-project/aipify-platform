@@ -1,8 +1,10 @@
 /**
  * Canonical APP seller destinations.
  * Legacy Growth Partner Operations Center and /partners URLs stay compatible
- * through authorized seller-panel, Academy, and payout destinations.
+ * through authorized seller-panel, Academy, payout, and commission destinations.
  */
+
+import { mapPartnersHrefToAppHost } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
 
 export const SELLER_PANEL_ROUTE = "/app/sales-partner";
 export const SELLER_ACADEMY_ROUTE = "/app/sales-partner/academy";
@@ -72,6 +74,9 @@ function mapPartnersPath(path: string, search: string): string {
   if (path === "/partners/academy" || path.startsWith("/partners/academy/")) {
     return SELLER_ACADEMY_ROUTE;
   }
+  const mapped = mapPartnersHrefToAppHost(`${path}${search}`);
+  const mappedPath = splitPath(mapped).path;
+  if (mappedPath.startsWith("/app/")) return mappedPath;
   if (path === "/partners" || path === "/partners/") return SELLER_PANEL_ROUTE;
   return SELLER_PANEL_ROUTE;
 }
