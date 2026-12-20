@@ -140,6 +140,9 @@ const formSource = readFileSync(
   "utf8",
 );
 assert.match(formSource, /signInWithPassword/);
+assert.match(formSource, /decideSellerSignIn/);
+assert.match(formSource, /decideSellerSignUp/);
+assert.doesNotMatch(formSource, /signInError\.status === 400/);
 assert.match(formSource, /signedInEmail/);
 assert.match(formSource, /DRAFT_KEY/);
 assert.match(formSource, /SellerOnboardingPopup/);
