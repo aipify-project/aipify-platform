@@ -9745,7 +9745,13 @@
       "registryStatusCancelled": "Kansellert",
       "registryStatusArchived": "Arkivert",
       "registryStatusSuspended": "Suspendert",
-      "registryStatusActive": "Aktiv"
+      "registryStatusActive": "Aktiv",
+      "labelSalesBackground": "Salgsbakgrunn",
+      "labelGender": "Kjønn",
+      "genderFemale": "Kvinne",
+      "genderMale": "Mann",
+      "genderOther": "Annet",
+      "genderPreferNot": "Ønsker ikke å oppgi"
     }
   },
   "driftHub": {

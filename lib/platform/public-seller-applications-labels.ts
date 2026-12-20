@@ -41,6 +41,12 @@ export type PublicSellerApplicationsLabels = {
   labelEmailUnverified: string;
   labelRegistrationNumber: string;
   labelAddress: string;
+  labelSalesBackground: string;
+  labelGender: string;
+  genderFemale: string;
+  genderMale: string;
+  genderOther: string;
+  genderPreferNot: string;
   labelApplicationRef: string;
   labelCustomerNumber: string;
   labelSignupSource: string;
@@ -152,6 +158,12 @@ export function buildPublicSellerApplicationsLabels(t: Translator): PublicSeller
     labelEmailUnverified: k("labelEmailUnverified"),
     labelRegistrationNumber: k("labelRegistrationNumber"),
     labelAddress: k("labelAddress"),
+    labelSalesBackground: k("labelSalesBackground"),
+    labelGender: k("labelGender"),
+    genderFemale: k("genderFemale"),
+    genderMale: k("genderMale"),
+    genderOther: k("genderOther"),
+    genderPreferNot: k("genderPreferNot"),
     labelApplicationRef: k("labelApplicationRef"),
     labelCustomerNumber: k("labelCustomerNumber"),
     labelSignupSource: k("labelSignupSource"),

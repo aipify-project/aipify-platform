@@ -366,7 +366,8 @@
     "applyIntro": {
       "title": "Solicita ser Certified Aipify Sales Partner",
       "body": "Cuéntanos quién eres y qué negocio registrado representas. La venta empieza solo tras la aprobación y la certificación.",
-      "bankLater": "Los datos bancarios para pagos se recogen más adelante en un perfil de socio seguro — no en este formulario público."
+      "bankLater": "Los datos bancarios para pagos se recogen más adelante en un perfil de socio seguro — no en este formulario público.",
+      "canonicalApply": "Las solicitudes de vendedor usan ahora la solicitud compartida de vendedor de Aipify. Continúa allí para solicitar o reanudar una solicitud existente."
     },
     "registration": {
       "title": "Solicitud de socio",
@@ -628,7 +629,7 @@
       "websiteOptional": "opcional",
       "market": "Mercado principal",
       "marketOptional": "opcional",
-      "experience": "Experiencia relevante",
+      "experience": "Cuéntanos un poco sobre ti y tu experiencia comercial",
       "experienceOptional": "opcional",
       "phoneCountryCode": "Prefijo telefónico del país",
       "phoneNumber": "Número de teléfono",
@@ -679,7 +680,18 @@
       "onboardingMascotAlt": "Aipify Buddy",
       "onboardingRequest": "Estamos enviando ahora su solicitud de vendedor.",
       "onboardingRequestKompis": "Espere un momento mientras procesamos la solicitud.",
-      "onboardingReceived": "Su solicitud se ha recibido y está pendiente de revisión."
+      "onboardingReceived": "Su solicitud se ha recibido y está pendiente de revisión.",
+      "salesBackground": "Cuéntanos un poco sobre ti y tu experiencia comercial",
+      "salesBackgroundHelp": "Comparte tu experiencia, en qué has trabajado y por qué quieres ser vendedor. Los principiantes son bienvenidos. No se exige experiencia previa en ventas.",
+      "salesBackgroundOptional": "opcional",
+      "gender": "Género",
+      "genderOptional": "opcional",
+      "genderNone": "Sin selección",
+      "genderFemale": "Mujer",
+      "genderMale": "Hombre",
+      "genderOther": "Otro",
+      "genderPreferNot": "Prefiero no decirlo",
+      "genderUseNote": "Se usa solo para una comunicación personal y respetuosa. No se usa para aprobación, clasificación, certificación, comisión ni derechos de venta."
     },
     "split": {
       "youBuild": {

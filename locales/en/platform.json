@@ -10013,7 +10013,13 @@
       "registryStatusCancelled": "Cancelled",
       "registryStatusArchived": "Archived",
       "registryStatusSuspended": "Suspended",
-      "registryStatusActive": "Active"
+      "registryStatusActive": "Active",
+      "labelSalesBackground": "Sales background",
+      "labelGender": "Gender",
+      "genderFemale": "Female",
+      "genderMale": "Male",
+      "genderOther": "Other",
+      "genderPreferNot": "Prefer not to say"
     }
   },
   "driftHub": {

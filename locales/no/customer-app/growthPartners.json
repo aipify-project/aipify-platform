@@ -1297,7 +1297,21 @@
       "pageStudioSectionFooter": "Bunntekst",
       "publicUnavailableTitle": "Dette selgerprogrammet er ikke åpent ennå",
       "publicUnavailableBody": "Rekrutteringssiden er ikke publisert. Kom tilbake senere, eller kontakt selskapet som inviterte deg.",
-      "publicUnavailableHome": "Tilbake til Aipify"
+      "publicUnavailableHome": "Tilbake til Aipify",
+      "publicApplyPhone": "Telefon",
+      "publicApplyCountry": "Land",
+      "publicApplyAddress": "Adresse",
+      "publicApplyWebsite": "Nettsted (valgfritt)",
+      "publicApplySalesBackground": "Fortell litt om deg selv og din salgsbakgrunn",
+      "publicApplySalesBackgroundHelp": "Fortell gjerne om erfaring, hva du har jobbet med, og hvorfor du ønsker å bli selger. Nybegynnere er velkomne.",
+      "publicApplyOptional": "valgfritt",
+      "publicApplyGender": "Kjønn",
+      "publicApplyGenderNone": "Ikke valgt",
+      "publicApplyGenderFemale": "Kvinne",
+      "publicApplyGenderMale": "Mann",
+      "publicApplyGenderOther": "Annet",
+      "publicApplyGenderPreferNot": "Ønsker ikke å oppgi",
+      "publicApplyGenderUseNote": "Brukes bare til personlig og respektfull kommunikasjon. Feltet brukes ikke til godkjenning eller salgsrett."
     },
     "overview": {
       "setupRecruitment": "Rekrutteringsside",

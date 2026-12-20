@@ -1,0 +1,51 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_3_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING_YES_PACK
+20 December 2026
+Environment: Staging only
+Project ref expected: auedugihkduoaikfusqe
+Do not apply to Production from this pack.
+Do not apply without the exact YES token below.
+
+PURPOSE
+Persist optional shared seller application fields after the ordinary form/API code is live:
+- Aipify public apply: sales background, optional gender, website, market, professional role, preferred locale in growth_partner_app_profiles.profile_metadata
+- Merchant recruitment: phone, country, address, website, sales background, optional gender on sales_partner_seller_applications
+
+Gender is never defaulted and is not used for approval, ranking, certification, commission, or selling rights.
+Legacy null remains valid. No backfill.
+
+ORDERED SQL
+1. Apply
+   supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
+   SHA256 5f31de0a23052dfabdb6561f34d04b58786a2bc2476537ac0286aa0909c7c3df
+2. Verify
+   supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
+   SHA256 254bff14bc1faa4fbdb5513ae6a8408ddc45028a3f2c1d444dc7e1cd5b8bb3ea
+
+ROLLBACK / RECOVERY
+supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
+SHA256 5b7b3315232ea2efeb2f5d6a6232bbdd6dea2ee90702026fdec8802b3d3d07ef
+Rollback drops the two new writers. Added nullable merchant columns stay. No customer rows are deleted.
+
+PRECONDITIONS
+- Staging ref is auedugihkduoaikfusqe
+- growth_partner_app_profiles.profile_metadata exists
+- sales_partner_seller_applications exists
+- No Production apply
+- No seller account creation, approval, or cleanup
+
+AFFECTED ROWS
+Apply creates functions and nullable columns only. It does not rewrite existing applications.
+
+EXACT YES TOKEN
+YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING
+
+COMMIT AND LINKS
+Code commit: bf18d8b8dca94b2ef46d60de766606a162ee9283
+https://github.com/aipify-project/aipify-platform/blob/bf18d8b8dca94b2ef46d60de766606a162ee9283/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/bf18d8b8dca94b2ef46d60de766606a162ee9283/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/bf18d8b8dca94b2ef46d60de766606a162ee9283/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
+
+STATUS
+NOT APPLIED
+OVERALL_COMPLETE=false

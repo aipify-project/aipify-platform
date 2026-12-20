@@ -1297,7 +1297,21 @@
       "pageStudioSectionFooter": "Sidfot",
       "publicUnavailableTitle": "Det här säljarprogrammet är inte öppet än",
       "publicUnavailableBody": "Rekryteringssidan är inte publicerad. Kom tillbaka senare, eller kontakta företaget som bjöd in dig.",
-      "publicUnavailableHome": "Tillbaka till Aipify"
+      "publicUnavailableHome": "Tillbaka till Aipify",
+      "publicApplyPhone": "Telefon",
+      "publicApplyCountry": "Land",
+      "publicApplyAddress": "Adress",
+      "publicApplyWebsite": "Webbplats (valfritt)",
+      "publicApplySalesBackground": "Berätta lite om dig själv och din säljbakgrund",
+      "publicApplySalesBackgroundHelp": "Berätta gärna om erfarenhet, vad du har arbetat med och varför du vill bli säljare. Nybörjare är välkomna.",
+      "publicApplyOptional": "valfritt",
+      "publicApplyGender": "Kön",
+      "publicApplyGenderNone": "Inget val",
+      "publicApplyGenderFemale": "Kvinna",
+      "publicApplyGenderMale": "Man",
+      "publicApplyGenderOther": "Annat",
+      "publicApplyGenderPreferNot": "Vill inte uppge",
+      "publicApplyGenderUseNote": "Används bara för personlig och respektfull kommunikation. Fältet används inte för godkännande eller säljrätt."
     },
     "overview": {
       "setupRecruitment": "Rekryteringssida",

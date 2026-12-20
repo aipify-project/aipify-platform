@@ -27,6 +27,8 @@ import {
 import { createClient } from "@/lib/supabase/server";
 import { ensureCanonicalCspPartnerForPublicSeller } from "@/lib/platform/public-seller-canonical-csp";
 import { canonicalizeSellerJourneyPath } from "@/lib/growth-partner-signup/canonical-seller-destination";
+import { parseSharedSellerOptionalFields } from "@/lib/growth-partner-signup/shared-application-fields";
+import { persistOwnPublicSellerOptionalFields } from "@/lib/growth-partner-signup/optional-application-persist";
 
 const GENERIC_SIGNUP_ERROR = "Something went wrong. Please try again.";
 
@@ -124,7 +126,19 @@ export async function POST(request: Request) {
       certification_understood: body.certification_understood === true,
       info_accurate_confirmed: body.info_accurate_confirmed === true,
       terms_accepted: body.terms_accepted === true,
+      website: sanitize(body.website, 300),
+      market: sanitize(body.market, 120),
+      professional_role: sanitize(body.professional_role, 120),
     };
+
+    const optionalFields = parseSharedSellerOptionalFields({
+      sales_background: body.sales_background,
+      experience: body.experience,
+      gender: body.gender,
+    });
+    if (!optionalFields.ok) {
+      return NextResponse.json({ error: optionalFields.error }, { status: 400 });
+    }
 
     const { data, error } = await supabase.rpc("complete_growth_partner_public_signup", {
       p_payload: payload,
@@ -151,14 +165,24 @@ export async function POST(request: Request) {
 
     const result = asRecord(data);
     const ok = result.ok === true;
+    let optionalFieldsPersisted = false;
     if (ok) {
       recordPublicFormDuplicate("growth-partner-signup", email);
       await ensureCanonicalCspPartnerForPublicSeller({ supabase, authUserId: user.id });
+      const persistedOptional = await persistOwnPublicSellerOptionalFields(supabase, {
+        ...optionalFields.fields,
+        website: payload.website,
+        market: payload.market,
+        professional_role: payload.professional_role,
+        preferred_locale: preferredLocale,
+      });
+      optionalFieldsPersisted = persistedOptional.persisted;
     }
     const organizationId = typeof result.organization_id === "string" ? result.organization_id : null;
     const profileId = typeof result.profile_id === "string" ? result.profile_id : null;
+    const customerNumber = await resolveApplicationReference(supabase, organizationId);
     const applicationReference = resolvePublicSellerApplicationReference({
-      customerNumber: await resolveApplicationReference(supabase, organizationId),
+      customerNumber,
       applicationReference:
         typeof result.application_reference === "string" ? result.application_reference : null,
       profileId,
@@ -273,6 +297,8 @@ export async function POST(request: Request) {
     return NextResponse.json({
       ...payloadOut,
       application_reference: applicationReference,
+      customer_number: customerNumber,
+      optional_fields_persisted: optionalFieldsPersisted,
       email_delivery: emailDelivery,
       seller_admin_href: sellerAdminHref,
     });

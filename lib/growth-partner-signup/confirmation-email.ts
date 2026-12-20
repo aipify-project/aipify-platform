@@ -41,7 +41,8 @@ export type GpSellerEmailKind =
   | "welcome_seller"
   | "academy_onboarding"
   | "certification_completed"
-  | "seller_access_activated";
+  | "seller_access_activated"
+  | "application_suspended";
 
 const LOCALES: readonly GpSellerEmailLocale[] = ["en", "no", "sv", "da", "pl", "uk", "es"];
 
@@ -81,7 +82,7 @@ const en: LocaleCopy = {
       paragraphs: [
         "Thank you for applying to become an Aipify seller with Aipify Group AS.",
         "Your application is saved. We will review it and email you when the status changes. This is not an approval and does not activate selling rights or earnings.",
-        "Sign in with the same account, then complete Academy and certification before personal sales links become available.",
+        "Sign in with the same account to follow the application. Complete any required profile details while it is reviewed. Selling rights stay closed until approval and the required certification are complete.",
       ],
       cta: "Open seller panel",
     },
@@ -149,6 +150,14 @@ const en: LocaleCopy = {
       ],
       cta: "Open seller panel",
     },
+    application_suspended: {
+      subject: "Your Aipify seller access is suspended",
+      paragraphs: [
+        "Your seller access has been suspended.",
+        "Selling rights and personal sales links stay closed while the suspension is active. Contact support if you need clarification.",
+      ],
+      cta: "Open seller panel",
+    },
   },
 };
 
@@ -168,7 +177,7 @@ const no: LocaleCopy = {
       paragraphs: [
         "Takk for at du søkte om å bli selger for Aipify Group AS.",
         "Søknaden din er lagret. Vi vurderer den og sender e-post når status endres. Dette er ikke en godkjenning og aktiverer ikke salgsrettigheter eller inntekter.",
-        "Logg inn med samme konto, og fullfør Academy og sertifisering før personlige salgslenker blir tilgjengelige.",
+        "Logg inn med samme konto for å følge søknaden. Fullfør eventuelle påkrevde profilopplysninger mens den vurderes. Salgsrettigheter forblir stengt til godkjenning og nødvendig sertifisering er fullført.",
       ],
       cta: "Åpne Selgerpanelet",
     },
@@ -236,6 +245,14 @@ const no: LocaleCopy = {
       ],
       cta: "Åpne Selgerpanelet",
     },
+    application_suspended: {
+      subject: "Selgertilgangen din er suspendert",
+      paragraphs: [
+        "Selgertilgangen din er suspendert.",
+        "Salgsrettigheter og personlige salgslenker forblir stengt mens suspensjonen gjelder. Kontakt support hvis du trenger avklaring.",
+      ],
+      cta: "Åpne Selgerpanelet",
+    },
   },
 };
 
@@ -243,11 +260,11 @@ const no: LocaleCopy = {
 const COPY: Record<GpSellerEmailLocale, LocaleCopy> = {
   en,
   no,
-  sv: { ...en, greeting: "Hej {name},", greetingAnonymous: "Hej,", statusLabel: "Ansökningsstatus", referenceLabel: "Ansökningsreferens", recruitingCompanyLabel: "Rekryterande bolag", nextStepsLabel: "Nästa steg", footerNote: "Du får det här mejlet för att en Aipify-säljaransökan skickades med den här adressen. Säljrättigheter ges först efter granskning och obligatorisk certifiering.", kinds: { ...en.kinds, application_received: { subject: "Vi har tagit emot din Aipify-säljaransökan", paragraphs: ["Tack för att du ansöker om att bli säljare för Aipify Group AS.", "Ansökan är sparad. Vi granskar den och mejlar dig när status ändras. Detta är inte ett godkännande och aktiverar inte säljrättigheter eller intäkter.", "Logga in med samma konto och slutför Academy och certifiering innan personliga säljlinkar blir tillgängliga."], cta: "Öppna säljarpanelen" }, admin_new_application: { subject: "Ny Aipify-säljaransökan", paragraphs: ["En ny offentlig säljaransökan väntar på Platform-granskning.", "Öppna säljaradministrationen för att behandla ansökan."], cta: "Öppna säljaradministration" } } },
-  da: { ...en, greeting: "Hej {name},", greetingAnonymous: "Hej,", statusLabel: "Ansøgningsstatus", referenceLabel: "Ansøgningsreference", recruitingCompanyLabel: "Rekrutterende virksomhed", nextStepsLabel: "Hvad sker der nu", footerNote: "Du får denne e-mail, fordi en Aipify-sælgeransøgning er sendt med denne adresse. Salgsrettigheder gives først efter vurdering og påkrævet certificering.", kinds: { ...en.kinds, application_received: { subject: "Vi har modtaget din Aipify-sælgeransøgning", paragraphs: ["Tak fordi du søger om at blive sælger for Aipify Group AS.", "Ansøgningen er gemt. Vi vurderer den og sender e-mail, når status ændres. Dette er ikke en godkendelse og aktiverer ikke salgsrettigheder eller indtjening.", "Log ind med samme konto, og fuldfør Academy og certificering, før personlige salgslinks bliver tilgængelige."], cta: "Åbn sælgerpanelet" }, admin_new_application: { subject: "Ny Aipify-sælgeransøgning", paragraphs: ["En ny offentlig sælgeransøgning venter på Platform-gennemgang.", "Åbn sælgeradministrationen for at behandle ansøgningen."], cta: "Åbn sælgeradministration" } } },
-  pl: { ...en, greeting: "Witaj {name},", greetingAnonymous: "Witaj,", statusLabel: "Status wniosku", referenceLabel: "Numer referencyjny wniosku", recruitingCompanyLabel: "Firma rekrutująca", nextStepsLabel: "Co dalej", footerNote: "Otrzymujesz tę wiadomość, ponieważ złożono wniosek o status sprzedawcy Aipify z tym adresem. Prawa sprzedaży przyznawane są dopiero po weryfikacji i wymaganej certyfikacji.", kinds: { ...en.kinds, application_received: { subject: "Otrzymaliśmy Twój wniosek o status sprzedawcy Aipify", paragraphs: ["Dziękujemy za zainteresowanie sprzedażą produktów Aipify Group AS.", "Wniosek został zapisany. Przejrzymy go i wyślemy e-mail po zmianie statusu. To nie jest zatwierdzenie i nie aktywuje praw sprzedaży ani zarobków.", "Zaloguj się tym samym kontem, a następnie ukończ Akademię i certyfikację, zanim osobiste linki sprzedażowe będą dostępne."], cta: "Otwórz panel sprzedawcy" }, admin_new_application: { subject: "Nowy wniosek sprzedawcy Aipify", paragraphs: ["Nowy publiczny wniosek sprzedawcy czeka na przegląd w Platformie.", "Otwórz administrację sprzedawców, aby przetworzyć wniosek."], cta: "Otwórz administrację sprzedawców" } } },
-  uk: { ...en, greeting: "Вітаємо, {name}!", greetingAnonymous: "Вітаємо!", statusLabel: "Статус заявки", referenceLabel: "Номер заявки", recruitingCompanyLabel: "Компанія, що наймає", nextStepsLabel: "Що далі", footerNote: "Ви отримали цей лист, бо з вашою адресою подано заявку на статус продавця Aipify. Права продажу надаються лише після перевірки та обов’язкової сертифікації.", kinds: { ...en.kinds, application_received: { subject: "Ми отримали вашу заявку продавця Aipify", paragraphs: ["Дякуємо за інтерес стати продавцем Aipify Group AS.", "Заявку збережено. Ми розглянемо її й надішлемо лист після зміни статусу. Це не схвалення і не активує права продажу чи дохід.", "Увійдіть тим самим обліковим записом, потім завершіть Академію та сертифікацію, перш ніж стануть доступні персональні посилання."], cta: "Відкрити панель продавця" }, admin_new_application: { subject: "Нова заявка продавця Aipify", paragraphs: ["Нова публічна заявка продавця очікує перегляду в Platform.", "Відкрийте адміністрування продавців, щоб опрацювати заявку."], cta: "Відкрити адміністрування продавців" } } },
-  es: { ...en, greeting: "Hola {name},", greetingAnonymous: "Hola,", statusLabel: "Estado de la solicitud", referenceLabel: "Referencia de solicitud", recruitingCompanyLabel: "Empresa reclutadora", nextStepsLabel: "Próximos pasos", footerNote: "Recibes este correo porque se envió una solicitud de vendedor Aipify con esta dirección. Los derechos de venta se conceden solo tras la revisión y la certificación requerida.", kinds: { ...en.kinds, application_received: { subject: "Hemos recibido tu solicitud de vendedor Aipify", paragraphs: ["Gracias por solicitar convertirte en vendedor de Aipify Group AS.", "Tu solicitud está guardada. La revisaremos y te escribiremos cuando cambie el estado. Esto no es una aprobación y no activa derechos de venta ni ingresos.", "Inicia sesión con la misma cuenta y completa Academy y la certificación antes de que los enlaces de venta personales estén disponibles."], cta: "Abrir panel de vendedor" }, admin_new_application: { subject: "Nueva solicitud de vendedor Aipify", paragraphs: ["Una nueva solicitud pública de vendedor espera revisión en Platform.", "Abre la administración de vendedores para procesarla."], cta: "Abrir administración de vendedores" } } },
+  sv: { ...en, greeting: "Hej {name},", greetingAnonymous: "Hej,", statusLabel: "Ansökningsstatus", referenceLabel: "Ansökningsreferens", recruitingCompanyLabel: "Rekryterande bolag", nextStepsLabel: "Nästa steg", footerNote: "Du får det här mejlet för att en Aipify-säljaransökan skickades med den här adressen. Säljrättigheter ges först efter granskning och obligatorisk certifiering.", kinds: { ...en.kinds, application_received: { subject: "Vi har tagit emot din Aipify-säljaransökan", paragraphs: ["Tack för att du ansöker om att bli säljare för Aipify Group AS.", "Ansökan är sparad. Vi granskar den och mejlar dig när status ändras. Detta är inte ett godkännande och aktiverar inte säljrättigheter eller intäkter.", "Logga in med samma konto för att följa ansökan. Komplettera nödvändiga profiluppgifter medan den granskas. Säljrättigheter förblir stängda tills godkännande och obligatorisk certifiering är klara."], cta: "Öppna säljarpanelen" }, admin_new_application: { subject: "Ny Aipify-säljaransökan", paragraphs: ["En ny offentlig säljaransökan väntar på Platform-granskning.", "Öppna säljaradministrationen för att behandla ansökan."], cta: "Öppna säljaradministration" } } },
+  da: { ...en, greeting: "Hej {name},", greetingAnonymous: "Hej,", statusLabel: "Ansøgningsstatus", referenceLabel: "Ansøgningsreference", recruitingCompanyLabel: "Rekrutterende virksomhed", nextStepsLabel: "Hvad sker der nu", footerNote: "Du får denne e-mail, fordi en Aipify-sælgeransøgning er sendt med denne adresse. Salgsrettigheder gives først efter vurdering og påkrævet certificering.", kinds: { ...en.kinds, application_received: { subject: "Vi har modtaget din Aipify-sælgeransøgning", paragraphs: ["Tak fordi du søger om at blive sælger for Aipify Group AS.", "Ansøgningen er gemt. Vi vurderer den og sender e-mail, når status ændres. Dette er ikke en godkendelse og aktiverer ikke salgsrettigheder eller indtjening.", "Log ind med samme konto for at følge ansøgningen. Udfyld nødvendige profiloplysninger, mens den vurderes. Salgsrettigheder forbliver lukket, indtil godkendelse og påkrævet certificering er fuldført."], cta: "Åbn sælgerpanelet" }, admin_new_application: { subject: "Ny Aipify-sælgeransøgning", paragraphs: ["En ny offentlig sælgeransøgning venter på Platform-gennemgang.", "Åbn sælgeradministrationen for at behandle ansøgningen."], cta: "Åbn sælgeradministration" } } },
+  pl: { ...en, greeting: "Witaj {name},", greetingAnonymous: "Witaj,", statusLabel: "Status wniosku", referenceLabel: "Numer referencyjny wniosku", recruitingCompanyLabel: "Firma rekrutująca", nextStepsLabel: "Co dalej", footerNote: "Otrzymujesz tę wiadomość, ponieważ złożono wniosek o status sprzedawcy Aipify z tym adresem. Prawa sprzedaży przyznawane są dopiero po weryfikacji i wymaganej certyfikacji.", kinds: { ...en.kinds, application_received: { subject: "Otrzymaliśmy Twój wniosek o status sprzedawcy Aipify", paragraphs: ["Dziękujemy za zainteresowanie sprzedażą produktów Aipify Group AS.", "Wniosek został zapisany. Przejrzymy go i wyślemy e-mail po zmianie statusu. To nie jest zatwierdzenie i nie aktywuje praw sprzedaży ani zarobków.", "Zaloguj się tym samym kontem, aby śledzić wniosek. Uzupełnij wymagane dane profilu podczas weryfikacji. Prawa sprzedaży pozostają zamknięte do zatwierdzenia i wymaganej certyfikacji."], cta: "Otwórz panel sprzedawcy" }, admin_new_application: { subject: "Nowy wniosek sprzedawcy Aipify", paragraphs: ["Nowy publiczny wniosek sprzedawcy czeka na przegląd w Platformie.", "Otwórz administrację sprzedawców, aby przetworzyć wniosek."], cta: "Otwórz administrację sprzedawców" } } },
+  uk: { ...en, greeting: "Вітаємо, {name}!", greetingAnonymous: "Вітаємо!", statusLabel: "Статус заявки", referenceLabel: "Номер заявки", recruitingCompanyLabel: "Компанія, що наймає", nextStepsLabel: "Що далі", footerNote: "Ви отримали цей лист, бо з вашою адресою подано заявку на статус продавця Aipify. Права продажу надаються лише після перевірки та обов’язкової сертифікації.", kinds: { ...en.kinds, application_received: { subject: "Ми отримали вашу заявку продавця Aipify", paragraphs: ["Дякуємо за інтерес стати продавцем Aipify Group AS.", "Заявку збережено. Ми розглянемо її й надішлемо лист після зміни статусу. Це не схвалення і не активує права продажу чи дохід.", "Увійдіть тим самим обліковим записом, щоб стежити за заявкою. Заповніть потрібні дані профілю, поки її розглядають. Права продажу залишаються закритими до схвалення та обов’язкової сертифікації."], cta: "Відкрити панель продавця" }, admin_new_application: { subject: "Нова заявка продавця Aipify", paragraphs: ["Нова публічна заявка продавця очікує перегляду в Platform.", "Відкрийте адміністрування продавців, щоб опрацювати заявку."], cta: "Відкрити адміністрування продавців" } } },
+  es: { ...en, greeting: "Hola {name},", greetingAnonymous: "Hola,", statusLabel: "Estado de la solicitud", referenceLabel: "Referencia de solicitud", recruitingCompanyLabel: "Empresa reclutadora", nextStepsLabel: "Próximos pasos", footerNote: "Recibes este correo porque se envió una solicitud de vendedor Aipify con esta dirección. Los derechos de venta se conceden solo tras la revisión y la certificación requerida.", kinds: { ...en.kinds, application_received: { subject: "Hemos recibido tu solicitud de vendedor Aipify", paragraphs: ["Gracias por solicitar convertirte en vendedor de Aipify Group AS.", "Tu solicitud está guardada. La revisaremos y te escribiremos cuando cambie el estado. Esto no es una aprobación y no activa derechos de venta ni ingresos.", "Inicia sesión con la misma cuenta para seguir la solicitud. Completa los datos de perfil necesarios mientras se revisa. Los derechos de venta permanecen cerrados hasta la aprobación y la certificación requerida."], cta: "Abrir panel de vendedor" }, admin_new_application: { subject: "Nueva solicitud de vendedor Aipify", paragraphs: ["Una nueva solicitud pública de vendedor espera revisión en Platform.", "Abre la administración de vendedores para procesarla."], cta: "Abrir administración de vendedores" } } },
 };
 
 export type GpSellerEmailVars = {

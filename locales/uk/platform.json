@@ -10016,7 +10016,13 @@
       "registryStatusCancelled": "Скасовано",
       "registryStatusArchived": "Архівовано",
       "registryStatusSuspended": "Призупинено",
-      "registryStatusActive": "Активний"
+      "registryStatusActive": "Активний",
+      "labelSalesBackground": "Досвід продажів",
+      "labelGender": "Стать",
+      "genderFemale": "Жінка",
+      "genderMale": "Чоловік",
+      "genderOther": "Інше",
+      "genderPreferNot": "Не бажаю вказувати"
     }
   },
   "driftHub": {

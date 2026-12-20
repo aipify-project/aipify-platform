@@ -494,6 +494,12 @@ export default function GrowthPartnerApplicationForm({
       phone_country_code: phoneDial,
       phone_number: String(data.get("phone_number") ?? "").trim(),
       email,
+      website: String(data.get("website") ?? "").trim(),
+      market: String(data.get("market") ?? "").trim(),
+      professional_role: String(data.get("professional_role") ?? "").trim(),
+      sales_background: String(data.get("sales_background") ?? "").trim(),
+      experience: String(data.get("sales_background") ?? "").trim(),
+      gender: String(data.get("gender") ?? "").trim(),
       registered_business_confirmed: data.get("registered_business") === "on",
       certification_understood: data.get("certification_understood") === "on",
       info_accurate_confirmed: data.get("info_accurate") === "on",
@@ -962,11 +968,35 @@ export default function GrowthPartnerApplicationForm({
             <input id="gp-market" name="market" className={INPUT_CLASS} />
           </div>
           <div>
-            <label htmlFor="gp-experience" className={LABEL_CLASS}>
-              {labels.experience}{" "}
-              <span className="font-normal text-aipify-text-muted">({labels.experienceOptional})</span>
+            <label htmlFor="gp-sales-background" className={LABEL_CLASS}>
+              {labels.salesBackground}{" "}
+              <span className="font-normal text-aipify-text-muted">({labels.salesBackgroundOptional})</span>
             </label>
-            <textarea id="gp-experience" name="experience" rows={3} className={INPUT_CLASS} />
+            <textarea
+              id="gp-sales-background"
+              name="sales_background"
+              rows={4}
+              maxLength={2000}
+              className={`${INPUT_CLASS} h-auto py-3`}
+              aria-describedby="gp-sales-background-help"
+            />
+            <p id="gp-sales-background-help" className="mt-1.5 text-xs text-aipify-text-muted">
+              {labels.salesBackgroundHelp}
+            </p>
+          </div>
+          <div>
+            <label htmlFor="gp-gender" className={LABEL_CLASS}>
+              {labels.gender}{" "}
+              <span className="font-normal text-aipify-text-muted">({labels.genderOptional})</span>
+            </label>
+            <select id="gp-gender" name="gender" className={SELECT_CLASS} defaultValue="" style={{ backgroundImage: SELECT_CHEVRON }}>
+              <option value="">{labels.genderNone}</option>
+              <option value="female">{labels.genderFemale}</option>
+              <option value="male">{labels.genderMale}</option>
+              <option value="other">{labels.genderOther}</option>
+              <option value="prefer_not_to_say">{labels.genderPreferNot}</option>
+            </select>
+            <p className="mt-1.5 text-xs text-aipify-text-muted">{labels.genderUseNote}</p>
           </div>
       </div>
 

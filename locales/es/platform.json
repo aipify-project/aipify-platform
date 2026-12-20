@@ -2576,7 +2576,13 @@
       "registryStatusCancelled": "Cancelado",
       "registryStatusArchived": "Archivado",
       "registryStatusSuspended": "Suspendido",
-      "registryStatusActive": "Activo"
+      "registryStatusActive": "Activo",
+      "labelSalesBackground": "Experiencia comercial",
+      "labelGender": "Género",
+      "genderFemale": "Mujer",
+      "genderMale": "Hombre",
+      "genderOther": "Otro",
+      "genderPreferNot": "Prefiero no decirlo"
     }
   },
   "overview": {

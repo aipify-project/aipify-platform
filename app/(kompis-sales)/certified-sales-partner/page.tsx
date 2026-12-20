@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import KompisWebSalesChrome from "@/components/marketing/kompis-web-sales/KompisWebSalesChrome";
 import PublicSafeBackLink from "@/components/marketing/PublicSafeBackLink";
+import { CanonicalSellerApplyRedirect } from "@/components/marketing/CanonicalSellerApplyRedirect";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import { marketingDataAttr } from "@/lib/marketing/analytics";
@@ -181,12 +182,16 @@ export default async function CertifiedSalesPartnerRecruitmentPage() {
             </p>
           </div>
           <div className="kompis-web-sales-panel" style={{ padding: 24 }}>
+            <p className="kompis-web-sales-section-lead">
+              {t("marketing.certifiedSalesPartner.applyIntro.canonicalApply")}
+            </p>
             <a href={applyHref} className="kompis-web-sales-primary">
               {t("marketing.certifiedSalesPartner.hero.cta")}
             </a>
           </div>
         </div>
       </section>
+      <CanonicalSellerApplyRedirect href={applyHref} />
     </KompisWebSalesChrome>
   );
 }

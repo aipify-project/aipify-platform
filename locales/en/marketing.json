@@ -7373,7 +7373,7 @@
       "websiteOptional": "optional",
       "market": "Primary market",
       "marketOptional": "optional",
-      "experience": "Relevant experience",
+      "experience": "Tell us a little about yourself and your sales background",
       "experienceOptional": "optional",
       "phoneCountryCode": "Phone country code",
       "phoneNumber": "Phone number",
@@ -7424,7 +7424,18 @@
       "onboardingMascotAlt": "Aipify Kompis",
       "onboardingRequest": "We are sending your seller application now.",
       "onboardingRequestKompis": "Please wait a moment while we process the request.",
-      "onboardingReceived": "Your application has been received and is waiting for review."
+      "onboardingReceived": "Your application has been received and is waiting for review.",
+      "salesBackground": "Tell us a little about yourself and your sales background",
+      "salesBackgroundHelp": "Share any experience, what you have worked with, and why you want to become a seller. Beginners are welcome. Previous sales experience is not required.",
+      "salesBackgroundOptional": "optional",
+      "gender": "Gender",
+      "genderOptional": "optional",
+      "genderNone": "No selection",
+      "genderFemale": "Female",
+      "genderMale": "Male",
+      "genderOther": "Other",
+      "genderPreferNot": "Prefer not to say",
+      "genderUseNote": "Used only for personal and respectful communication. It is not used for approval, ranking, certification, commission, or selling rights."
     },
     "split": {
       "youBuild": {
@@ -9068,7 +9079,8 @@
     "applyIntro": {
       "title": "Apply as Certified Aipify Sales Partner",
       "body": "Tell us who you are and which registered business you represent. Selling starts only after approval and certification.",
-      "bankLater": "Bank details for payouts are collected later in a secure partner profile — not on this public form."
+      "bankLater": "Bank details for payouts are collected later in a secure partner profile — not on this public form.",
+      "canonicalApply": "Seller applications now use the shared Aipify seller application. Continue there to apply or resume an existing application."
     },
     "registration": {
       "title": "Partner application",

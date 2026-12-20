@@ -10,6 +10,8 @@ import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
 import { SELLER_APPLICATION_WRITES_ACTIVATED } from "@/lib/sales-partner-commercial-product/seller-membership-list";
+import { deliverGpSellerConfirmationEmail } from "@/lib/growth-partner-signup/confirmation-email";
+import { publicSellerDecisionEmailKind } from "@/lib/growth-partner-signup/decision-email-kind";
 
 /**
  * Approve or decline a merchant seller application via Core
@@ -128,6 +130,41 @@ export async function POST(request: Request) {
           : "seat_activation_not_persisted"
         : null;
 
+    let emailDelivery: { attempted: boolean; outcome: string } = {
+      attempted: false,
+      outcome: "not_attempted",
+    };
+    if (payload?.ok && payload.persisted) {
+      const kind = publicSellerDecisionEmailKind(decision === "declined" ? "rejected" : decision);
+      const { data: appRow } = await supabase
+        .from("sales_partner_seller_applications")
+        .select("applicant_email, full_name, accepted_terms_locale")
+        .eq("id", applicationId)
+        .eq("owner_tenant_id", organizationId)
+        .maybeSingle();
+      const applicantEmail =
+        appRow && typeof appRow.applicant_email === "string" ? appRow.applicant_email.trim() : "";
+      if (kind && applicantEmail) {
+        const receipt = await deliverGpSellerConfirmationEmail({
+          kind,
+          to: applicantEmail,
+          locale:
+            appRow && typeof appRow.accepted_terms_locale === "string"
+              ? appRow.accepted_terms_locale
+              : "en",
+          vars: {
+            name: appRow && typeof appRow.full_name === "string" ? appRow.full_name : null,
+            recruitingCompany: "Sales Partner program",
+            status: kind === "application_approved" ? "approved" : "rejected",
+          },
+          idempotencyKey: `merchant-decision-${applicationId}-${kind}-${idempotencyKey}`,
+        });
+        emailDelivery = { attempted: true, outcome: receipt.outcome };
+      } else {
+        emailDelivery = { attempted: false, outcome: applicantEmail ? "no_mail_for_status" : "no_email" };
+      }
+    }
+
     return NextResponse.json({
       ok: Boolean(payload?.ok),
       persisted: Boolean(payload?.persisted),
@@ -137,6 +174,7 @@ export async function POST(request: Request) {
       seatActivated,
       seatNotice,
       writesActivated: true,
+      email_delivery: emailDelivery,
       result: data,
     });
   } catch (err) {

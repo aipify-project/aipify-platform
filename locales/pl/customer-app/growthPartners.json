@@ -891,7 +891,21 @@
       "pageStudioSectionFooter": "Stopka",
       "publicUnavailableTitle": "Ten program sprzedawców nie jest jeszcze otwarty",
       "publicUnavailableBody": "Ta strona rekrutacyjna nie jest opublikowana. Wróć później albo skontaktuj się z firmą, która Cię zaprosiła.",
-      "publicUnavailableHome": "Wróć do Aipify"
+      "publicUnavailableHome": "Wróć do Aipify",
+      "publicApplyPhone": "Telefon",
+      "publicApplyCountry": "Kraj",
+      "publicApplyAddress": "Adres",
+      "publicApplyWebsite": "Strona internetowa (opcjonalnie)",
+      "publicApplySalesBackground": "Opowiedz trochę o sobie i swoim doświadczeniu sprzedażowym",
+      "publicApplySalesBackgroundHelp": "Napisz o doświadczeniu, czym się zajmowałeś i dlaczego chcesz zostać sprzedawcą. Początkujący są mile widziani.",
+      "publicApplyOptional": "opcjonalnie",
+      "publicApplyGender": "Płeć",
+      "publicApplyGenderNone": "Brak wyboru",
+      "publicApplyGenderFemale": "Kobieta",
+      "publicApplyGenderMale": "Mężczyzna",
+      "publicApplyGenderOther": "Inna",
+      "publicApplyGenderPreferNot": "Wolę nie podawać",
+      "publicApplyGenderUseNote": "Służy wyłącznie do osobistej i pełnej szacunku komunikacji. Nie jest używane przy akceptacji ani prawach sprzedaży."
     },
     "overview": {
       "setupRecruitment": "Strona rekrutacyjna",

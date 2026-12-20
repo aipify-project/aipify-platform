@@ -24,6 +24,8 @@ export const GP_SELLER_APPLY_DRAFT_FIELDS = [
   "website",
   "market",
   "experience",
+  "sales_background",
+  "gender",
 ] as const;
 
 export type GpSellerDraftPayload = Record<string, string | number>;
@@ -144,7 +146,10 @@ export function sanitizeSellerApplyDraft(input: unknown): GpSellerDraftPayload |
   if (typeof raw.phoneDial === "string") next.phoneDial = raw.phoneDial.slice(0, 8);
   if (typeof raw.locale === "string") next.locale = raw.locale.trim().toLowerCase().slice(0, 8);
   for (const field of GP_SELLER_APPLY_DRAFT_FIELDS) {
-    if (typeof raw[field] === "string") next[field] = raw[field].slice(0, 500);
+    if (typeof raw[field] === "string") {
+      const max = field === "experience" || field === "sales_background" ? 2000 : 500;
+      next[field] = raw[field].slice(0, max);
+    }
   }
   for (const flag of [
     "registered_business",
@@ -161,7 +166,7 @@ export function serializeSellerApplyDraft(payload: GpSellerDraftPayload): string
   const safe = sanitizeSellerApplyDraft(payload);
   if (!safe) return null;
   const raw = JSON.stringify(safe);
-  if (raw.length > 4096) return null;
+  if (raw.length > 8192) return null;
   return raw;
 }
 

@@ -10016,7 +10016,13 @@
       "registryStatusCancelled": "Avslutad",
       "registryStatusArchived": "Arkiverad",
       "registryStatusSuspended": "Avstängd",
-      "registryStatusActive": "Aktiv"
+      "registryStatusActive": "Aktiv",
+      "labelSalesBackground": "Säljbakgrund",
+      "labelGender": "Kön",
+      "genderFemale": "Kvinna",
+      "genderMale": "Man",
+      "genderOther": "Annat",
+      "genderPreferNot": "Vill inte uppge"
     }
   },
   "driftHub": {

@@ -777,7 +777,21 @@
       "pageStudioSectionFooter": "Pie de página",
       "publicUnavailableTitle": "Este programa de vendedores aún no está abierto",
       "publicUnavailableBody": "Esta página de captación no está publicada. Vuelva más tarde o contacte con la empresa que le invitó.",
-      "publicUnavailableHome": "Volver a Aipify"
+      "publicUnavailableHome": "Volver a Aipify",
+      "publicApplyPhone": "Teléfono",
+      "publicApplyCountry": "País",
+      "publicApplyAddress": "Dirección",
+      "publicApplyWebsite": "Sitio web (opcional)",
+      "publicApplySalesBackground": "Cuéntanos un poco sobre ti y tu experiencia comercial",
+      "publicApplySalesBackgroundHelp": "Comparte tu experiencia, en qué has trabajado y por qué quieres ser vendedor. Los principiantes son bienvenidos.",
+      "publicApplyOptional": "opcional",
+      "publicApplyGender": "Género",
+      "publicApplyGenderNone": "Sin selección",
+      "publicApplyGenderFemale": "Mujer",
+      "publicApplyGenderMale": "Hombre",
+      "publicApplyGenderOther": "Otro",
+      "publicApplyGenderPreferNot": "Prefiero no decirlo",
+      "publicApplyGenderUseNote": "Se usa solo para una comunicación personal y respetuosa. No se usa para aprobación ni derechos de venta."
     },
     "overview": {
       "setupRecruitment": "Página de reclutamiento",

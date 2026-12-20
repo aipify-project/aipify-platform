@@ -36,6 +36,8 @@ type Detail = {
   companyName: string | null;
   businessRegistrationNumber: string | null;
   address: string | null;
+  salesBackground?: string | null;
+  gender?: string | null;
   signupSource: string | null;
   partnerStatus: string | null;
   certificationStatus: string | null;
@@ -258,6 +260,21 @@ export function PublicSellerApplicationDetailPanel({
           <Field label={labels.labelAddress} value={detail.address ?? missing} />
         </Card>
         <Card title={labels.sectionApplication}>
+          <Field label={labels.labelSalesBackground} value={detail.salesBackground ?? missing} />
+          <Field
+            label={labels.labelGender}
+            value={
+              detail.gender === "female"
+                ? labels.genderFemale
+                : detail.gender === "male"
+                  ? labels.genderMale
+                  : detail.gender === "other"
+                    ? labels.genderOther
+                    : detail.gender === "prefer_not_to_say"
+                      ? labels.genderPreferNot
+                      : missing
+            }
+          />
           <Field label={labels.labelApplicationRef} value={detail.applicationReference} />
           <Field
             label={labels.labelCustomerNumber}
