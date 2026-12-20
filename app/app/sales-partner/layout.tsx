@@ -111,6 +111,28 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
             </CspPortalSessionProvider>
           );
         }
+        const profile = await loadPublicSellerCanonicalProfile(user.id);
+        if (profile && !publicSellerBlockedStatus(profile)) {
+          const locale = await getLocale();
+          const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+          const t = createTranslator(dict);
+          const statusKey = sellerApplicationStatusKey(profile);
+          const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+          return (
+            <CspSalesPartnerAppShell source="growth">
+              <SellerApplicationStatusPanel
+                labels={buildSellerApplicationLabels(t)}
+                statusLabel={
+                  statusLabel.startsWith("customerApp.")
+                    ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
+                    : statusLabel
+                }
+                locale={locale}
+                {...sellerApplicationPanelView(profile)}
+              />
+            </CspSalesPartnerAppShell>
+          );
+        }
       }
     }
 
