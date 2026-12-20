@@ -1,0 +1,208 @@
+AIPIFY — AGENT 7 — CSP ACADEMY APPROVAL GATE V1 STAGING RESULT
+20 December 2026
+Assignment: CONTINUE EXISTING ASSIGNMENT — seller lifecycle V6 + V7 + CSP
+Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
+
+V7_STAGING_FORWARD_APPLIED=true
+V7_STAGING_VERIFY=PASS
+V7_STAGING_AUTHZ=PASS
+CSP_STAGING_FORWARD_APPLIED=true
+CSP_STAGING_VERIFY=PASS
+CSP_STAGING_AUTHZ=PASS
+authz_pass=6
+authz_fail=0
+authz_blocked=0
+STAGING_FIXTURE_ROLLBACK=PASS
+STAGING_PRESERVATION=PASS
+PRODUCTION_V7_APPLIED=false
+PRODUCTION_CSP_APPLIED=false
+ACADEMY_PENDING_GATE_PASS=OPEN
+OWNER_PRE_APPROVAL_READY=false
+REQUIRED_PROTECTED_SQL_APPLIED_IF_NEEDED=false
+OVERALL_COMPLETE=false
+AUTHENTICATED_PRODUCTION_E2E=BLOCKED
+VISUAL_QA=VISUAL_QA_BLOCKED
+
+================================================================================
+1. STAGING APPLY
+================================================================================
+Owner token used:
+  YES_STAGING_CSP_ACADEMY_APPROVAL_GATE_V1
+
+Staging auedugihkduoaikfusqe received the committed CSP FORWARD.
+FORWARD hash:
+  5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f18b01b1c2
+
+VERIFY after apply:
+  training_helper_present=true
+  training_requires_approval=true
+  csp_questions=80
+  csp_courses=6
+  exam_attempt_preserved=true
+  training_anon_execute=false
+  training_authenticated_execute=false
+
+Production qbcqoixhrvhnuwphefvw remains unapplied:
+  learner_catalog=false
+  v7_access=false
+  questions=65
+  live CSP helper still trains applied and certification_required
+
+The owner pending seller application was not approved, rejected, reset,
+or otherwise changed.
+
+================================================================================
+2. FIRST COMMITTED AUTHZ RUN
+================================================================================
+The previously committed AUTHZ PLAN
+  6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
+returned 2 PASS / 1 FAIL.
+
+PASS pending_status_not_training
+PASS approved_status_can_train
+FAIL jwt_pending_catalog_denied
+
+Cause:
+  csp_partner_profiles.status CHECK does not allow certification_required.
+  The plan wrote that illegal value. The CHECK violation aborted the
+  fixture mutation, so the pending catalog probe never entered applied
+  or another legal pending state.
+
+A CHECK violation is a fixture/test failure, not an authorization PASS.
+
+================================================================================
+3. CORRECTED AUTHZ PLAN
+================================================================================
+The same candidate path was updated. FORWARD, VERIFY, and ROLLBACK were
+not changed.
+
+Correction:
+  pending probes use legal persisted CSP statuses
+    applied, registered, under_review, needs_information
+  certification_required remains an application label only
+  probes require a mapped public.users identity
+  pending caller must lose aipify_training and platform catalog courses
+  approved mapped seller must regain aipify_training and platform catalog
+  pending Aipify status must not disable company_training
+  blocked helper statuses remain non-trainable
+
+No constraint, RLS, grant, or CSP helper body was weakened after apply.
+No Staging user was created.
+No real account was permanently altered.
+
+================================================================================
+4. CORRECTED STAGING AUTHZ EVIDENCE
+================================================================================
+Executed against Staging auedugihkduoaikfusqe after VERIFY.
+Identities were discovered at execution time and are not recorded here.
+
+PASS pending_status_not_training
+  fixture: helper evaluation of legal pending labels
+  expected: applied, registered, under_review, needs_information,
+    pending, and certification_required are not trainable
+  actual: PASS
+
+PASS approved_status_can_train
+  fixture: helper evaluation of approved labels
+  expected: approved, in_academy, certified, active remain trainable
+  actual: PASS
+
+PASS blocked_status_not_training
+  fixture: helper evaluation of blocked labels
+  expected: suspended, rejected, terminated are not trainable
+  actual: PASS
+
+PASS jwt_pending_catalog_denied
+  fixture: mapped CSP identity temporarily set to each legal pending status
+  expected: JWT switches, aipify_training=false, platform catalog empty
+  actual: PASS
+
+PASS approved_seller_catalog_available
+  fixture: mapped CSP identity temporarily set to approved
+  expected: aipify_training=true and platform catalog available
+  actual: PASS
+
+PASS pending_keeps_company_training
+  fixture: mapped CSP identity temporarily set to applied
+  expected: company_training unchanged and aipify_training closed
+  actual: PASS
+
+authz_pass=6
+authz_fail=0
+authz_blocked=0
+
+Rollback/residue after the suite:
+  pending CSP residue 0
+  illegal certification_required residue 0
+  CSP status counts unchanged: active 8, suspended 1, terminated 17
+  questions 80, CSP courses 6
+  V7 VERIFY remained true
+
+================================================================================
+5. HASHES
+================================================================================
+Unchanged applied FORWARD
+  5c55836e2cc383909320a80d9bd3407895c25e1aaf3c5486c2d4f1f18b01b1c2
+Unchanged VERIFY
+  5126b07826d4c1bfc5c5174c20c412578d2a8eb33a5d36fb76cc1b6a45322b79
+Unchanged ROLLBACK
+  14a2c131699ed624f85ac8068a990e78dec58587fe2b7ea5633509057377cc08
+Corrected AUTHZ PLAN
+  d8cd1ae17610a5a342899cdedd02cc88933b81e24f656ba4d0efde6d61e5176c
+Updated YES PACK
+  49259f83e90fcff01ab5ca612e1639c55eb7adc6663210dd77efec8200df68da
+
+Superseded:
+  AUTHZ PLAN 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
+  YES PACK 0f3f550bb556e91fa3d790ec20861a78d29862ce990d9f572cce1c7a9f6fbf98
+
+Correction commit for AUTHZ PLAN:
+  1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+
+The committed AUTHZ PLAN bytes were re-executed on Staging after push:
+authz_pass=6, authz_fail=0, residue 0.
+VERIFY after the suite remained true. Production remained unapplied.
+
+Documentation commit for YES PACK:
+  0ac293ee95f384e4be297537e98552031c0db2ba
+  https://github.com/aipify-project/aipify-platform/blob/0ac293ee95f384e4be297537e98552031c0db2ba/docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_APPROVAL_GATE_V1_YES_PACK.text
+  YES PACK SHA256 from those remote bytes:
+  49259f83e90fcff01ab5ca612e1639c55eb7adc6663210dd77efec8200df68da
+
+This RESULT is pinned on the follow-up pin commit after the YES PACK
+hash was confirmed from remote bytes.
+
+================================================================================
+6. COORDINATION
+================================================================================
+Agent 1 owns the combined seller lifecycle RESULT.
+Agent 2 owns the Core value/scope matrix.
+SE-06 CSP Staging evidence:
+  canonical _csp_academy_status_training now trains only
+    approved, active, certified, in_academy
+  legal pending CSP statuses cannot open aipify_training or the
+    platform seller catalog
+  approved mapped seller can train and open the platform catalog
+  pending Aipify status does not disable company_training
+  V7 Studio seller training remains independently approval-gated
+Agent 3 owns shared application fields, decision email, and Knowledge Center.
+Agent 7 did not rewrite those files and did not approve the owner application.
+
+================================================================================
+7. NEXT ACTION
+================================================================================
+After the corrected AUTHZ PLAN and this RESULT are committed and the remote
+hashes match, the next protected request is:
+
+  YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7
+
+Do not apply Production V7 until that exact token is quoted.
+Do not request YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1 until Production
+V7 VERIFY and the applicable read-only safety checks pass.
+Do not approve the owner application.
+
+OVERALL_COMPLETE=false
