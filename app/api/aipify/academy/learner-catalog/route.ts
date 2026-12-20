@@ -51,6 +51,14 @@ function parseStudioLearnerCourses(raw: unknown): LearnerCourse[] {
                 typeof (row.progress as Record<string, unknown>).completed_at === "string"
                   ? String((row.progress as Record<string, unknown>).completed_at)
                   : null,
+              last_module_id:
+                typeof (row.progress as Record<string, unknown>).last_module_id === "string"
+                  ? String((row.progress as Record<string, unknown>).last_module_id)
+                  : null,
+              last_module_order:
+                (row.progress as Record<string, unknown>).last_module_order == null
+                  ? null
+                  : Number((row.progress as Record<string, unknown>).last_module_order),
             }
           : undefined,
       modules: Array.isArray(row.modules)
@@ -61,6 +69,9 @@ function parseStudioLearnerCourses(raw: unknown): LearnerCourse[] {
               id: String(item.id),
               title: String(item.title),
               module_order: Number(item.module_order ?? 0),
+              module_type: typeof item.module_type === "string" ? item.module_type : "reading",
+              content: asRecord(item.content),
+              estimated_minutes: Number(item.estimated_minutes ?? 0),
             }))
         : [],
     }));

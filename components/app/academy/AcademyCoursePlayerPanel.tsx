@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LearnerCatalog, LearnerCourse } from "@/lib/aipify/academy";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
+import { AcademyModuleContentView } from "@/components/app/academy/AcademyModuleContentView";
 
 type Props = {
   courseId: string;
@@ -65,7 +66,16 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
       });
       if (refreshed.ok) {
         const nextCatalog = (await refreshed.json()) as LearnerCatalog;
-        setCourse(nextCatalog.courses.find((item) => item.id === courseId) ?? found);
+        const nextCourse = nextCatalog.courses.find((item) => item.id === courseId) ?? found;
+        setCourse(nextCourse);
+        const firstLesson = [...(nextCourse.modules ?? [])].sort((a, b) => a.module_order - b.module_order)[0];
+        if (firstLesson) {
+          void fetch(`/api/aipify/academy/courses/${nextCourse.id}/progress`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ module_id: firstLesson.id }),
+          });
+        }
       }
     }
   }, [courseId, labels.courseUnavailable, labels.enrollFailed, labels.loadError]);
@@ -83,22 +93,43 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
         id: `${course.id}-overview`,
         title: course.title,
         module_order: 1,
+        content: { body: course.description },
       },
     ];
   }, [course]);
 
   useEffect(() => {
     if (!course) return;
+    const persistedOrder = course.progress?.last_module_order;
+    if (typeof persistedOrder === "number" && persistedOrder > 0) {
+      const persistedIndex = lessons.findIndex((lesson) => lesson.module_order === persistedOrder);
+      if (persistedIndex >= 0) {
+        setLessonIndex(persistedIndex);
+        return;
+      }
+    }
     const stored = window.sessionStorage.getItem(lessonStorageKey(course.id));
     const parsed = stored ? Number(stored) : 0;
     if (Number.isFinite(parsed) && parsed >= 0) {
       setLessonIndex(Math.min(parsed, Math.max(lessons.length - 1, 0)));
     }
-  }, [course, lessons.length]);
+  }, [course, lessons]);
 
   const persistLesson = (index: number) => {
     setLessonIndex(index);
     window.sessionStorage.setItem(lessonStorageKey(courseId), String(index));
+    const lesson = lessons[index];
+    if (!course?.progress || !lesson || lesson.id.endsWith("-overview")) return;
+    void fetch(`/api/aipify/academy/courses/${course.id}/progress`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ module_id: lesson.id }),
+    }).then(async (res) => {
+      if (res.status === 503) return;
+      if (!res.ok) {
+        setError(labels.progressSaveFailed ?? labels.completeFailed);
+      }
+    });
   };
 
   const startOrContinue = async () => {
@@ -209,13 +240,13 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
         <article className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
           <h1 className="text-2xl font-semibold text-gray-900">{course.title}</h1>
           <h2 className="mt-4 text-lg font-medium text-gray-900">{currentLesson?.title}</h2>
-          {course.description.trim().length === 0 && lessons.length === 0 ? (
-            <p className="mt-4 text-sm text-amber-800">{labels.contentUnavailable}</p>
-          ) : (
-            <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm leading-6 text-gray-800">
-              {course.description}
-            </div>
-          )}
+          <AcademyModuleContentView
+            content={currentLesson && "content" in currentLesson ? currentLesson.content : { body: course.description }}
+            emptyLabel={labels.contentUnavailable}
+            transcriptLabel={labels.lessonTranscript}
+            filesLabel={labels.lessonFiles}
+            linksLabel={labels.lessonLinks}
+          />
           {message ? <p className="mt-4 text-sm text-emerald-800">{message}</p> : null}
           {error ? <p className="mt-4 text-sm text-red-700">{error}</p> : null}
           <div className="mt-6 flex flex-wrap gap-2">

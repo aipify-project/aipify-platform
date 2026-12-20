@@ -45,6 +45,10 @@ export default async function AcademyCoursePage({ params }: PageProps) {
           kompisPrompt: t(`${p}.kompisPrompt`),
           statusCompleted: t(`${p}.statusCompleted`),
           tabMine: t(`${p}.tabMine`),
+          progressSaveFailed: t(`${p}.progressSaveFailed`),
+          lessonTranscript: t(`${p}.lessonTranscript`),
+          lessonFiles: t(`${p}.lessonFiles`),
+          lessonLinks: t(`${p}.lessonLinks`),
         }}
       />
     </div>
