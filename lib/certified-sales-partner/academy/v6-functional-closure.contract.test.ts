@@ -47,6 +47,7 @@ assert.match(dashboard, /openCourse\(course\.id\)/);
 assert.match(sellerMaterialsPage, /SellerMarketingMaterialsCenter/);
 assert.match(sellerMaterialsPage, /SalesPartnerMaterialsLibraryPanel/);
 assert.match(appMaterialsApi, /list_sales_partner_merchant_materials/);
+assert.match(appMaterialsApi, /materials_unavailable/);
 assert.match(appMaterialsApi, /isCspPublicSellingStatus/);
 assert.match(appMaterialsApi, /notice: "tenant_materials_core"/);
 assert.match(appMaterialsApi, /materials_writes_not_activated/);

@@ -116,9 +116,14 @@ export function SalesPartnerMaterialsLibraryPanel({ labels }: Props) {
         return;
       }
       const mat = (await matRes.json().catch(() => null)) as {
+        found?: boolean;
         materials?: MaterialRow[];
         writes_activated?: boolean;
       } | null;
+      if (mat?.found === false) {
+        setPhase("error");
+        return;
+      }
       const reg = (await regRes.json().catch(() => null)) as {
         storageActivated?: boolean;
         privateStorageActivated?: boolean;
