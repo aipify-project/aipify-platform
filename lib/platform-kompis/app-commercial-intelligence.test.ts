@@ -13,6 +13,11 @@ import { resolveKompisNavigationActions } from "@/lib/kompis-navigation";
 assert.equal(isAppEntitlementProductsQuery("Hvilke produkter kan jeg bruke?"), true);
 assert.equal(isAppEntitlementProductsQuery("Which products can I use?"), true);
 assert.equal(isAppEntitlementProductsQuery("Vilka produkter kan jag använda?"), true);
+assert.equal(
+  isAppEntitlementProductsQuery("Hvilke produkter har denne kontoen lisens til?"),
+  true,
+);
+assert.equal(isAppEntitlementProductsQuery("Hvilke produkter eier denne kontoen?"), true);
 
 assert.equal(isAppCommercialDiscoveryQuery("Hvilken Moduler kan jeg bestille?"), true);
 assert.equal(isAppCommercialDiscoveryQuery("Hvilke moduler kan jeg bestille?"), true);

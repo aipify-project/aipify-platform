@@ -679,8 +679,42 @@ export function preferAuthorizedLiveDraft(
 ): boolean {
   if (preferSellerAuthorizedDraft(answer, pack)) return true;
   const draft = pack.naturalDraft?.trim() ?? "";
-  if (!draft || !FAIL_CLOSED_LIVE_SOURCE_IDS.has(pack.sourceId)) return false;
+  if (!draft) return false;
   const text = answer.trim();
+  if (pack.sourceId === "extra-domain-sealed-manifest") {
+    if (!text) return true;
+    if (/ikke tilgang|do not have access|don't have access|dessverre ikke/i.test(text)) {
+      return true;
+    }
+    if (/359/.test(draft) && !/359/.test(text)) return true;
+    if (/719/.test(draft) && !/719/.test(text)) return true;
+    if (
+      /3[\s.\u00a0]?594/.test(draft) &&
+      /år|year|annual/i.test(text) &&
+      !/3[\s.\u00a0]?594|3594/.test(text)
+    ) {
+      return true;
+    }
+    return false;
+  }
+  if (pack.sourceId === "app-product-store-catalog") {
+    if (!text) return true;
+    if (
+      /ikke tilgang|do not have access|don't have access|dessverre ikke|could not find/i.test(
+        text,
+      )
+    ) {
+      return true;
+    }
+    if (
+      /utilgjengelig|unverified|ikke en bekreftet tom|not a confirmed empty/i.test(draft) &&
+      /ingen lisensierte produkter|no licensed products/i.test(text)
+    ) {
+      return true;
+    }
+    return false;
+  }
+  if (!FAIL_CLOSED_LIVE_SOURCE_IDS.has(pack.sourceId)) return false;
   if (!text) return true;
   if (
     /command center|business operating system|aipify companion|\babos\b|find-api-key|api-nøkkel|api key|\/platform\/|teamadministrasjon|brukeradministrasjon|kompis bedrift.*team|bedrift.*bruker/i.test(

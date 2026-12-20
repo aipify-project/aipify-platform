@@ -91,7 +91,7 @@ export function inferConversationTopic(
   }
   if (
     /\b(produkter|products|moduler|modules)\b/.test(corpus) &&
-    /\b(kan|can|bruke|use|owned|tilgjengelig|available|entitlement)\b/.test(corpus)
+    /\b(kan|can|bruke|use|owned|eier|own|har|have|lisens\w*|licenses?|tilgjengelig|available|entitlement)\b/.test(corpus)
   ) {
     return "app_products";
   }
