@@ -35,7 +35,18 @@ APP KNOWLEDGE READER ARTIFACTS
    SHA256 6855ecdf91c636bb67828d637eb743625062f67b8aeddb7bc7ace568d8fa894b
 
 COMMIT
-Pending push. Direct file links will be recorded after the GitHub commit SHA exists.
+1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609
+https://github.com/aipify-project/aipify-platform/commit/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220181000_app_support_access_without_paid_license_v1.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/sql-candidates/20261220182000_app_published_knowledge_reader_v1.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/1ae221e55ab0cbf39605f31b8b3d30fbc1cc9609/docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_STAGING_YES_PACK.text
 
 SCOPE
 Support: replace _apsr271_access_context so customer-service list/create/get/reply
