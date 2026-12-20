@@ -211,6 +211,11 @@ export function buildAccountProfileView(input: {
     companyWebsiteHref: companyWebsiteHref(websiteValue),
     companyPhone,
     companyAddress,
+    companyAddressIncomplete:
+      !companyReadUnavailable &&
+      Boolean(input.company) &&
+      (!cleanCompanyAddressPart(input.company?.postalCode ?? null) ||
+        !cleanCompanyAddressPart(input.company?.city ?? null)),
     companyInvoiceAddress,
     relationship: {
       workspaceName: locked(workspace, "get_app_organization_context.workspace_name"),

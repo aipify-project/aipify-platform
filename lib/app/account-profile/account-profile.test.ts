@@ -257,6 +257,13 @@ assert.equal(hiddenReference.companyWebsite.value, "https://north.example");
 assert.equal(hiddenReference.companyWebsiteHref, "https://north.example");
 assert.match(hiddenReference.companyAddress.value ?? "", /Gate 1/);
 assert.equal(hiddenReference.companyOrganizationNumber.value, "999999999");
+assert.equal(hiddenReference.companyAddressIncomplete, false);
+assert.equal(withNumber.companyAddressIncomplete, true);
+const profilePanel = fs.readFileSync(
+  path.join(ROOT, "components/app/account-profile/AppCustomerProfilePanel.tsx"),
+  "utf8",
+);
+assert.match(profilePanel, /companyAddressIncomplete/);
 
 const mapping = accountProfileDataMapping();
 assert.ok(mapping.some((row) => row.uiField === "email" && row.source === "auth.users.email"));

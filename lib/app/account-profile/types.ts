@@ -79,6 +79,8 @@ export type AccountProfileView = {
   companyWebsiteHref: string | null;
   companyPhone: AccountProfileField;
   companyAddress: AccountProfileField;
+  /** Missing or placeholder postal/city after cleanup — complete via change request. */
+  companyAddressIncomplete: boolean;
   companyInvoiceAddress: AccountProfileField;
   relationship: {
     workspaceName: AccountProfileField;

@@ -334,7 +334,7 @@ export function AppCustomerProfilePanel({
                     </div>
                   </AccountProfileFormField>
                 ) : null}
-                {!view.companyAddress.value ? (
+                {!view.companyAddress.value || view.companyAddressIncomplete ? (
                   <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.completeMissingCompany}</p>
                 ) : null}
                 <p className={ACCOUNT_PROFILE_HINT_CLASS}>{labels.companyLegalNote}</p>

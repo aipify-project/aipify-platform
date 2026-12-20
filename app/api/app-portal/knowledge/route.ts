@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseAppPublishedKnowledgeList } from "@/lib/app-portal/published-knowledge";
+import { listPublishedAppKnowledgeFromCore } from "@/lib/app-portal/published-knowledge/load";
 import { isMissingPublishedKnowledgeContract } from "@/lib/app-portal/published-knowledge/rpc-error";
 import { createClient } from "@/lib/supabase/server";
 
@@ -22,21 +23,52 @@ export async function GET(request: Request) {
       p_limit: Number(searchParams.get("limit") ?? 20),
       p_offset: Number(searchParams.get("offset") ?? 0),
     });
-    if (error) {
-      const message = error.message ?? "";
-      const contractMissing = isMissingPublishedKnowledgeContract(message);
-      const permissionDenied = /knowledge_permission_denied|permission denied|unauthorized/i.test(message);
-      const errorCode = contractMissing
-        ? "contract_missing"
-        : permissionDenied
-          ? "permission_denied"
-          : "read_failed";
-      return NextResponse.json(
-        { error: errorCode, error_code: errorCode },
-        { status: permissionDenied ? 403 : 503, headers: NO_STORE },
-      );
+    if (!error) {
+      return NextResponse.json(parseAppPublishedKnowledgeList(data), { headers: NO_STORE });
     }
-    return NextResponse.json(parseAppPublishedKnowledgeList(data), { headers: NO_STORE });
+
+    const message = error.message ?? "";
+    if (isMissingPublishedKnowledgeContract(message)) {
+      const { data: appUser, error: userError } = await supabase
+        .from("users")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+      if (userError) {
+        return NextResponse.json(
+          { error: "read_failed", error_code: "read_failed" },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+      if (!appUser) {
+        return NextResponse.json(
+          { error: "permission_denied", error_code: "permission_denied" },
+          { status: 403, headers: NO_STORE },
+        );
+      }
+      try {
+        const list = await listPublishedAppKnowledgeFromCore({
+          locale,
+          category: searchParams.get("category"),
+          search: searchParams.get("search"),
+          limit: Number(searchParams.get("limit") ?? 20),
+          offset: Number(searchParams.get("offset") ?? 0),
+        });
+        return NextResponse.json(list, { headers: NO_STORE });
+      } catch {
+        return NextResponse.json(
+          { error: "read_failed", error_code: "read_failed" },
+          { status: 503, headers: NO_STORE },
+        );
+      }
+    }
+
+    const permissionDenied = /knowledge_permission_denied|permission denied|unauthorized/i.test(message);
+    const errorCode = permissionDenied ? "permission_denied" : "read_failed";
+    return NextResponse.json(
+      { error: errorCode, error_code: errorCode },
+      { status: permissionDenied ? 403 : 503, headers: NO_STORE },
+    );
   } catch {
     return NextResponse.json({ error: "read_failed" }, { status: 500, headers: NO_STORE });
   }
