@@ -52,6 +52,7 @@ Unauthenticated Production smoke, 20.12.2026:
   https://app.aipify.ai/               200
 307/login is not authenticated proof.
 
+Staging SQL applied after exact owner YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6.
 No Production SQL applied this round.
 No Production test accounts, QA publish, identity writes, real mail, social
 posts, or payments.
@@ -101,7 +102,7 @@ Production qbcqoixhrvhnuwphefvw:
   merchant materials=1  merchant image rows=0  merchant sales links=0
   marketing-materials bucket public=false
 
-Staging auedugihkduoaikfusqe:
+Staging auedugihkduoaikfusqe before V6 apply:
   V3 publication objects present: categories, progress, learner catalog,
     enroll, complete, notify
   unpublish/archive/upsert_module/list_participants/list_certificates = false
@@ -113,6 +114,29 @@ Staging auedugihkduoaikfusqe:
   csp_sales_materials rows=0
   merchant materials=2  merchant image rows=1  merchant sales links=4
   marketing-materials bucket public=false
+
+Staging V6 apply 20.12.2026 after YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6:
+  Artifact hashes matched the committed YES pack.
+  FORWARD applied to auedugihkduoaikfusqe only via explicit --project.
+  VERIFY PASS:
+    studio_categories/progress/list_categories/upsert_category/update_category/
+      archive_category/assign_category/learner_catalog/enroll/complete/notify/
+      unpublish/archive/upsert_module/delete_module/reorder_modules/
+      lesson_progress/list_participants/list_certificates = true
+    language CHECK now en/no/sv/da/pl/uk/es
+    dashboard_untouched_present=true
+    progress last_module_id and last_module_order present
+    unpublish execute: authenticated true, anon false
+    studio_courses=5 published=2 modules=4 preserved
+    csp_academy_courses=6  csp_academy_questions=80 preserved
+    csp_record_academy_attempt remains present
+  Schema cache reloaded.
+
+Production readonly recheck after Staging apply:
+  V6 objects remain absent. Language CHECK still en/no/sv/da.
+  studio_courses=2 published=1
+  csp_academy_courses=4  csp_academy_questions=65 preserved
+  Production was not written.
 
 Production Studio publication cannot appear in the learner catalog, persist
 lesson position, list participants/certificates, or unpublish/archive until
@@ -134,8 +158,8 @@ ACADEMY_COMPANY_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
   published.
 
 ACADEMY_APP_EMPLOYEE_SELLER_DISTRIBUTION_PASS=BLOCKED
-  Production learner catalog RPC is absent. Staging V3 catalog exists, but
-  authenticated Production distribution was not re-proven this round.
+  Production learner catalog RPC is absent.   Staging V6 learner catalog and enroll/complete objects VERIFY PASS,
+  but authenticated Production distribution was not re-proven this round.
 
 ACADEMY_LEARNER_PROGRESS_AND_RETURN_PASS=PARTIAL
   Ordinary player, content, percent, and return path are LIVE.
@@ -241,7 +265,8 @@ APP i18n:
 ================================================================================
 6. PROTECTED GATES STILL REQUIRING EXACT OWNER YES
 ================================================================================
-Additive Academy Studio publication objects. Candidate only, not applied.
+Additive Academy Studio publication objects. Staging applied and VERIFY PASS.
+Production remains unapplied.
 
 FORWARD
   supabase/candidates/20261220120000_academy_studio_publication_objects_v6.sql
@@ -262,9 +287,9 @@ Committed on main at merge ae720cc77f79cb9a1aeccefb0ec251a124e83f40:
   https://github.com/aipify-project/aipify-platform/blob/ae720cc77f79cb9a1aeccefb0ec251a124e83f40/supabase/candidates/20261220120000_academy_studio_publication_objects_v6_rollback.sql
   https://github.com/aipify-project/aipify-platform/blob/ae720cc77f79cb9a1aeccefb0ec251a124e83f40/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6_YES_PACK.text
 
-Staging first:
+Staging token consumed and VERIFY PASS:
   YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
-Production only after Staging VERIFY:
+Production only after that Staging VERIFY:
   YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
 
 Also still protected and not requested as a blanket flip:
@@ -290,9 +315,9 @@ are unapplied, Production marketing writers/storage/embed remain closed, and
 authenticated Production E2E / visual QA are blocked.
 
 Owner next action, if Academy Studio publication/unpublish/enroll/notify/
-authoring must go LIVE:
-  1. Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
-  2. After Staging VERIFY, quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+authoring must go LIVE on Production:
+  Quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+Staging apply and VERIFY already PASS. Do not reapply Staging or combined packs.
 
 Marketing Production publish/download/embed remain separately gated.
 Authenticated publisher/player/A4/seller-banner proof needs a legitimate
