@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { sanitizeGrowthDestination, sellerApplyHref } from "./destinations";
 import { parsePublishedGrowthCards, resolvePublishedGrowthAudiences } from "./published-content";
 import { resolveCountryGuidance } from "./country-guidance";
-import { resolveAppGrowthSellerState } from "./seller-state";
+import { resolveAppGrowthSellerState, sellerAcademyCtaOpen } from "./seller-state";
 
 assert.equal(sanitizeGrowthDestination("/app/store"), "/app/explore");
 assert.equal(
@@ -123,6 +123,13 @@ assert.equal(
   "pending",
 );
 assert.equal(resolveAppGrowthSellerState({ found: true, partnerStatus: "suspended" }), "blocked");
+assert.equal(sellerAcademyCtaOpen({ found: true, partnerStatus: "certification_required" }), false);
+assert.equal(sellerAcademyCtaOpen({ found: true, partnerStatus: "applied" }), false);
+assert.equal(sellerAcademyCtaOpen({ found: true, partnerStatus: "under_review" }), false);
+assert.equal(sellerAcademyCtaOpen({ found: true, partnerStatus: "approved" }), true);
+assert.equal(sellerAcademyCtaOpen({ found: true, partnerStatus: "in_academy" }), true);
+assert.equal(sellerAcademyCtaOpen({ found: true, partnerStatus: "certified" }), true);
+assert.equal(sellerAcademyCtaOpen({ found: false, partnerStatus: "approved" }), false);
 
 const growthKeys = [
   "sellerTitle",

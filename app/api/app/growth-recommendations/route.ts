@@ -4,7 +4,7 @@ import {
   resolvePublishedGrowthAudiences,
 } from "@/lib/app-growth/published-content";
 import { resolveCountryGuidance } from "@/lib/app-growth/country-guidance";
-import { resolveAppGrowthSellerState } from "@/lib/app-growth/seller-state";
+import { resolveAppGrowthSellerState, sellerAcademyCtaOpen } from "@/lib/app-growth/seller-state";
 import { parseEstablishmentCountryMetadata } from "@/lib/app/company-guidance/metadata";
 import { loadGrowthPartnerOperationsCenter } from "@/lib/growth-partner-operations-center/load-center";
 import { parseGrowthPartnerOperationsCenter } from "@/lib/growth-partner-operations-center/parse";
@@ -48,6 +48,10 @@ export async function GET() {
     partnerStatus: seller?.partnerStatus,
     certificationStatus: seller?.certificationStatus,
   });
+  const academyOpen = sellerAcademyCtaOpen({
+    found: seller?.found === true,
+    partnerStatus: seller?.partnerStatus,
+  });
   const freeStatusRow =
     freeStatus.data && typeof freeStatus.data === "object"
       ? (freeStatus.data as { found?: boolean; customer_denied?: boolean })
@@ -71,6 +75,7 @@ export async function GET() {
       source: published.length > 0 ? "platform_published" : "canonical_guidance",
       published,
       seller_state: sellerState,
+      academy_open: academyOpen,
       country: resolveCountryGuidance(country),
       publish_available: !missing,
     },

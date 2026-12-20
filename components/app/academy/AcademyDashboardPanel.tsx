@@ -15,6 +15,7 @@ type LearnerTab = "overview" | "catalog" | "mine" | "certificates" | "events";
 
 type AcademyDashboardPanelProps = {
   labels: Record<string, string>;
+  showSellerAcademy?: boolean;
 };
 
 function statusLabel(labels: Record<string, string>, status?: string) {
@@ -30,7 +31,7 @@ function statusLabel(labels: Record<string, string>, status?: string) {
   }
 }
 
-export function AcademyDashboardPanel({ labels }: AcademyDashboardPanelProps) {
+export function AcademyDashboardPanel({ labels, showSellerAcademy = false }: AcademyDashboardPanelProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tab = (searchParams.get("tab") as LearnerTab) || "overview";
@@ -441,9 +442,11 @@ export function AcademyDashboardPanel({ labels }: AcademyDashboardPanelProps) {
               ))}
             </ul>
           )}
-          <Link href="/app/sales-partner/academy" className="mt-4 inline-flex text-sm font-medium text-[#7C3AED]">
-            {labels.openSellerAcademy}
-          </Link>
+          {showSellerAcademy ? (
+            <Link href="/app/sales-partner/academy" className="mt-4 inline-flex text-sm font-medium text-[#7C3AED]">
+              {labels.openSellerAcademy}
+            </Link>
+          ) : null}
         </section>
       ) : null}
 
