@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { SellerApplicationStatusPanel } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
@@ -12,10 +12,11 @@ import {
   pendingSellerOperationalRouteLocked,
   sellerApplicationVisibleStatusKey,
 } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
+import { shouldPreserveMerchantSalesPartnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import {
-  isMerchantSellerAccess,
-  shouldUseTenantCommercialOwnerSurface,
-} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+  resolveSalesPartnerAccessPrefer,
+  SALES_PARTNER_SURFACE_COOKIE,
+} from "@/lib/sales-partner-commercial-product/sales-partner-surface";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
@@ -26,12 +27,26 @@ import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
  * Paid merchant-admin Sales Partner stays on the commercial owner surface.
  */
 export default async function SalesPartnerPendingRouteTemplate({ children }: { children: ReactNode }) {
-  const pathname = (await headers()).get("x-pathname") ?? "/app/sales-partner";
+  const headerStore = await headers();
+  const cookieStore = await cookies();
+  const pathname = headerStore.get("x-pathname") ?? "/app/sales-partner";
+  const search = headerStore.get("x-search") ?? "";
+  const surfaceCookie = cookieStore.get(SALES_PARTNER_SURFACE_COOKIE)?.value ?? null;
   const access = await resolveCommercialPanelAccess({
-    prefer: "auto",
+    prefer: resolveSalesPartnerAccessPrefer({
+      pathname,
+      search,
+      cookie: surfaceCookie,
+    }),
     includeMembershipSummary: false,
   });
-  if (shouldUseTenantCommercialOwnerSurface(access) || isMerchantSellerAccess(access)) {
+  if (
+    shouldPreserveMerchantSalesPartnerSurface(access, {
+      pathname,
+      search,
+      cookie: surfaceCookie,
+    })
+  ) {
     return children;
   }
 

@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { CspPortalSessionProvider } from "@/components/partners-portal/CspPortalSessionProvider";
 import { SellerAppDeniedNotice } from "@/components/app/sales-partner-commercial/SellerAppDeniedNotice";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { SalesPartnerCommercialShell } from "@/components/app/sales-partner-commercial/SalesPartnerCommercialShell";
+import { SalesPartnerSurfaceSwitch } from "@/components/app/sales-partner-commercial/SalesPartnerSurfaceSwitch";
+import { hasDualSalesPrograms } from "@/lib/app-portal/program-context/select";
 import { CspSalesPartnerAppShell } from "@/lib/sales-partner-app-migration/csp-app-shell";
 import { MerchantSellerWorkspaceNavLoader } from "@/components/app/sales-partner-commercial/MerchantSellerWorkspaceNavLoader";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
@@ -32,15 +34,44 @@ import {
   publicSellerAwaitingProgramDecision,
   sellerApplicationVisibleStatusKey,
 } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
+import { shouldPreserveMerchantSalesPartnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import {
-  isMerchantSellerAccess,
-  shouldUseTenantCommercialOwnerSurface,
-} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+  resolveSalesPartnerAccessPrefer,
+  SALES_PARTNER_SURFACE_COOKIE,
+} from "@/lib/sales-partner-commercial-product/sales-partner-surface";
+import type { CommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+
+async function SalesPartnerSurfaceSwitchSlot({
+  access,
+  prefer,
+}: {
+  access: CommercialPanelAccess;
+  prefer: "auto" | "sales_partner_commercial";
+}) {
+  if (access.kind !== "allowed" || !hasDualSalesPrograms(access.programContext.programs)) {
+    return null;
+  }
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const t = createTranslator(dict);
+  return (
+    <SalesPartnerSurfaceSwitch
+      current={prefer === "sales_partner_commercial" ? "commercial" : "seller"}
+      title={t("customerApp.portalStructure.sellerApplication.surfaceSwitchTitle")}
+      sellerLabel={t("customerApp.portalStructure.sellerApplication.surfaceSwitchSeller")}
+      commercialLabel={t("customerApp.portalStructure.sellerApplication.surfaceSwitchCommercial")}
+    />
+  );
+}
 
 async function SellerApplicationStatusLayout({
   profile,
+  access,
+  prefer,
 }: {
   profile: PublicSellerCanonicalProfile;
+  access: CommercialPanelAccess;
+  prefer: "auto" | "sales_partner_commercial";
 }) {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
@@ -49,6 +80,7 @@ async function SellerApplicationStatusLayout({
   const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
   return (
     <CspSalesPartnerAppShell source="growth">
+      <SalesPartnerSurfaceSwitchSlot access={access} prefer={prefer} />
       <SellerApplicationStatusPanel
         labels={buildSellerApplicationLabels(t)}
         statusLabel={
@@ -71,8 +103,15 @@ async function SellerApplicationStatusLayout({
  */
 export default async function SalesPartnerAppLayout({ children }: { children: ReactNode }) {
   const headerStore = await headers();
+  const cookieStore = await cookies();
   const pathname = headerStore.get("x-pathname") ?? "/app/sales-partner";
   const search = headerStore.get("x-search") ?? "";
+  const surfaceCookie = cookieStore.get(SALES_PARTNER_SURFACE_COOKIE)?.value ?? null;
+  const prefer = resolveSalesPartnerAccessPrefer({
+    pathname,
+    search,
+    cookie: surfaceCookie,
+  });
   const loginNext = `${pathname}${search}`;
 
   // Invite accept is auth-only. Invitees may not yet belong to an organisation
@@ -91,7 +130,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
   }
 
   const access = await resolveCommercialPanelAccess({
-    prefer: "auto",
+    prefer,
     includeMembershipSummary: false,
   });
 
@@ -108,10 +147,11 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
       })
     : { membershipOnly: false };
   const keepMerchantSurface =
-    (access.kind === "allowed" && access.authorizedSources.includes("tenant_commercial")) ||
-    isMerchantSellerAccess(access) ||
-    shouldUseTenantCommercialOwnerSurface(access) ||
-    membershipLearner.membershipOnly;
+    shouldPreserveMerchantSalesPartnerSurface(access, {
+      pathname,
+      search,
+      cookie: surfaceCookie,
+    }) || membershipLearner.membershipOnly;
 
   {
     const supabase = await createClient();
@@ -151,7 +191,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         !keepMerchantSurface &&
         (publicSellerBlockedStatus(profile) || publicSellerAwaitingProgramDecision(profile))
       ) {
-        return <SellerApplicationStatusLayout profile={profile} />;
+        return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
       }
     }
   }
@@ -178,7 +218,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
         if (profile && !publicSellerBlockedStatus(profile)) {
-          return <SellerApplicationStatusLayout profile={profile} />;
+          return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
         }
       }
     }
@@ -193,7 +233,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
         if (profile) {
-          return <SellerApplicationStatusLayout profile={profile} />;
+          return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
         }
       }
       return (
@@ -247,6 +287,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
       <div
         className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}
       >
+        <SalesPartnerSurfaceSwitchSlot access={access} prefer={prefer} />
         <SalesPartnerCommercialShell>{children}</SalesPartnerCommercialShell>
       </div>
     );
@@ -265,6 +306,7 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
   return (
     <CspPortalSessionProvider>
       <CspSalesPartnerAppShell source={access.source === "growth" ? "growth" : "csp"}>
+        <SalesPartnerSurfaceSwitchSlot access={access} prefer={prefer} />
         {children}
       </CspSalesPartnerAppShell>
     </CspPortalSessionProvider>

@@ -1,6 +1,7 @@
 /**
  * Sales Partner panel gate: CSP/growth AND/OR operational tenant_commercial.
- * Dual membership is allowed — APP /app/sales-partner prefers commercial when licensed.
+ * Dual membership is allowed — shared /app/sales-partner defaults to seller identity,
+ * with an explicit commercial surface for paid merchant administration.
  * Transient Core failures → TEMPORARILY_UNAVAILABLE (never false UNLICENSED).
  * Fail-closed authorization — never grants from client claims.
  *
