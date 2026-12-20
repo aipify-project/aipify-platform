@@ -8459,8 +8459,8 @@
   "enterpriseReadinessEngine": {
     "title": "Virksomhedsberedskab",
     "subtitle": "Virksomhedssundhed, styring og udrulningsparathed.",
-    "loading": "Forbereder overblik over enterpriseparathed…",
-    "engineTitle": "Motor for enterpriseparathed",
+    "loading": "Forbereder overblik over virksomhedsberedskab…",
+    "engineTitle": "Motor for virksomhedsberedskab",
     "governance": "Styring",
     "deployments": "Udrulninger",
     "enterpriseDeployment": "Virksomhedsudrulning",
