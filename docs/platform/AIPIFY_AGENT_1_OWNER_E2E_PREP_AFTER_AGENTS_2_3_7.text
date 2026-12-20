@@ -34,7 +34,8 @@ DO NOT RUN OWNER E2E UNTIL
 3. Agent 7 authenticated Production Academy journey is recorded, or the
    owner explicitly accepts readonly Academy proof for this E2E.
 4. This ordinary sales-rights order repair is merged and Production LIVE
-   on both aliases.
+   on both aliases. PR #1233 is LIVE. Catalog delivery follow-up must also
+   be LIVE before owner E2E.
 
 ================================================================================
 OWNER E2E SCRIPT (after the gates above)
