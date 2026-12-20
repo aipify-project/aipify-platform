@@ -71,6 +71,7 @@ export default async function AcademyPage() {
         }
       >
         <AcademyDashboardPanel
+          showSellerAcademy={learner.allowed && !learner.membershipOnly}
           labels={{
             loading: t(`${p}.loading`),
             loadError: t(`${p}.loadError`),

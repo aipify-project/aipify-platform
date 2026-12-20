@@ -46,6 +46,23 @@ test("learner catalog does not fail closed solely because legacy dashboard is ab
   assert.doesNotMatch(src, /if \(error\) return NextResponse\.json\(\{ error: error\.message \}, \{ status: 400 \}\);\s+let catalog = sanitizeLearnerDashboard/);
 });
 
+test("pending and ordinary Academy surfaces hide premature seller Academy CTAs", () => {
+  const growth = read("components/app/growth/AppGrowthRecommendations.tsx");
+  const growthApi = read("app/api/app/growth-recommendations/route.ts");
+  const dashboard = read("components/app/academy/AcademyDashboardPanel.tsx");
+  const academyPage = read("app/app/academy/page.tsx");
+  const statusPanel = read("components/app/sales-partner-commercial/SellerApplicationStatusPanel.tsx");
+  assert.match(growth, /academy_open === true/);
+  assert.match(growth, /const academyVisible = academyOpen && sellerState !== "blocked"/);
+  assert.match(growthApi, /academy_open: academyOpen/);
+  assert.match(growthApi, /sellerAcademyCtaOpen/);
+  assert.match(dashboard, /showSellerAcademy \?/);
+  assert.match(academyPage, /showSellerAcademy=\{learner.allowed && !learner.membershipOnly\}/);
+  assert.match(statusPanel, /approved \?/);
+  assert.match(read("app/app/sales-partner/academy/page.tsx"), /redirect\("\/app\/sales-partner"\)/);
+  assert.match(read("app/app/sales-partner/layout.tsx"), /publicSellerAwaitingProgramDecision/);
+});
+
 test("learner catalog keeps personal accounts without tenant context on an empty Academy state", () => {
   const src = read("app/api/aipify/academy/learner-catalog/route.ts");
   assert.match(src, /isNoTenantAcademyError/);

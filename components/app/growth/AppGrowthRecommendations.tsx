@@ -31,6 +31,7 @@ export type AppGrowthRecommendationLabels = {
 type GrowthPayload = {
   published?: PublishedGrowthCard[];
   seller_state?: AppGrowthSellerState;
+  academy_open?: boolean;
 };
 
 function sellerCopy(
@@ -77,7 +78,7 @@ export function AppGrowthRecommendations({
   labels,
   locale,
   showSellerCard,
-  showAcademyCta,
+  showAcademyCta: _showAcademyCta,
 }: {
   labels: AppGrowthRecommendationLabels;
   locale: string;
@@ -86,6 +87,7 @@ export function AppGrowthRecommendations({
 }) {
   const [published, setPublished] = useState<PublishedGrowthCard[]>([]);
   const [sellerState, setSellerState] = useState<AppGrowthSellerState>("none");
+  const [academyOpen, setAcademyOpen] = useState(false);
   const [dismissed, setDismissed] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -102,6 +104,7 @@ export function AppGrowthRecommendations({
         if (cancelled || !payload) return;
         if (payload.published) setPublished(payload.published);
         if (payload.seller_state) setSellerState(payload.seller_state);
+        setAcademyOpen(payload.academy_open === true);
       })
       .catch(() => {
         if (!cancelled) setPublished([]);
@@ -126,8 +129,7 @@ export function AppGrowthRecommendations({
   const sellerTitle = sellerPublished?.title ?? fallbackSeller.title;
   const sellerBody = sellerPublished?.body ?? fallbackSeller.body;
   const sellerCta = sellerPublished?.ctaLabel ?? fallbackSeller.cta;
-  const academyVisible =
-    sellerState !== "pending" && (showAcademyCta || fallbackSeller.showAcademy);
+  const academyVisible = academyOpen && sellerState !== "blocked";
   const rawProductHref = productPublished?.href ?? productStoreHref();
   const productHref =
     rawProductHref === "/app/store" || rawProductHref.startsWith("/app/software")

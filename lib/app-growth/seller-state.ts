@@ -3,6 +3,15 @@ import { growthPartnerSalesRightsGranted } from "@/lib/growth-partner-operations
 export type AppGrowthSellerState = "none" | "pending" | "certified" | "blocked";
 
 const BLOCKED = new Set(["suspended", "rejected", "revoked", "cancelled", "inactive"]);
+const ACADEMY_TRAINING_STATUSES = new Set(["approved", "active", "certified", "in_academy"]);
+
+export function sellerAcademyCtaOpen(input: {
+  found?: boolean;
+  partnerStatus?: string | null;
+}): boolean {
+  if (input.found !== true) return false;
+  return ACADEMY_TRAINING_STATUSES.has(String(input.partnerStatus ?? "").trim().toLowerCase());
+}
 
 export function resolveAppGrowthSellerState(input: {
   found?: boolean;
