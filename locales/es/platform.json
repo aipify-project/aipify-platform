@@ -3968,7 +3968,12 @@
       "calendarDay": "Día",
       "calendarMonth": "Mes",
       "calendarWeek": "Semana",
-      "examLockActive": "Kompis no está disponible mientras el examen oficial está en curso."
+            "calendarPrev": "Anterior",
+      "calendarNext": "Siguiente",
+      "galleryPrev": "Imagen anterior",
+      "galleryNext": "Imagen siguiente",
+      "companyKnowledgeSource": "Conocimiento aprobado de la empresa",
+"examLockActive": "Kompis no está disponible mientras el examen oficial está en curso."
     },
     "hub": {
       "title": "Platform {name}",

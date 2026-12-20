@@ -11043,7 +11043,12 @@
       "calendarDay": "Dzień",
       "calendarMonth": "Miesiąc",
       "calendarWeek": "Tydzień",
-      "examLockActive": "Kompis jest niedostępny podczas oficjalnego egzaminu."
+            "calendarPrev": "Poprzedni",
+      "calendarNext": "Następny",
+      "galleryPrev": "Poprzednie zdjęcie",
+      "galleryNext": "Następne zdjęcie",
+      "companyKnowledgeSource": "Zatwierdzona wiedza firmowa",
+"examLockActive": "Kompis jest niedostępny podczas oficjalnego egzaminu."
     },
     "hub": {
       "title": "Platform {name}",

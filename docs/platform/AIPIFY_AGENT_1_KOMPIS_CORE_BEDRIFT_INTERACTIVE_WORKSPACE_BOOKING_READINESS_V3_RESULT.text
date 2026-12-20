@@ -3,10 +3,12 @@ AIPIFY_AGENT_1_KOMPIS_CORE_BEDRIFT_INTERACTIVE_WORKSPACE_BOOKING_READINESS_V3
 RESULT — implementation in progress; OVERALL_COMPLETE=false
 
 Repo: aipify-project/aipify-platform
-Branch: agent1/kompis-core-bedrift-interactive-workspace-v3
-Worktree: isolated from origin/main 031c72b487a8c9f8028464f879c666abbd26bf57 (#1259)
-Implementation SHA: 41794967d0d1973113353e08f231990d5e9cb2eb
-PR: https://github.com/aipify-project/aipify-platform/pull/1262
+Branch: agent1/kompis-core-bedrift-v3-calendar-gallery-bedrift-help
+Worktree: isolated from origin/main after #1262
+#1262 merge SHA: b4a612b3b233d3a7b44617612e0f6271c21e8b43
+PR: https://github.com/aipify-project/aipify-platform/pull/1262 (merged)
+Follow-up: calendar timezone/month-week-day navigation, gallery prev/next,
+Bedrift help-today questions, document file name/preview link.
 Seller V5 owner E2E: preserved, not reopened
 Booking module: NOT started
 Frozen Website Kompis Public Chain: untouched
@@ -56,7 +58,9 @@ and gallery have working room up to APP space.
 Fullscreen uses available viewport insets; mobile remains full area.
 Typed components: calendar, image_gallery, data_table (status_cards parsed).
 Calendar views: agenda / day / week / month from authorized meetings RPC.
-Gallery uses authorized knowledge-video thumbnails only; click preview.
+Timezone uses the existing Kompis trusted locale clock. Month and week
+include previous/next navigation. Gallery uses authorized knowledge-video
+thumbnails only; click preview plus previous/next.
 Booking presentation contract: lib/platform-kompis/booking-presentation.ts
   canConfirm=false. No Booking tables, checkout, or reservation writes.
 Visual Production screenshots of wide calendar/gallery: NOT_RUN until LIVE.
@@ -65,6 +69,7 @@ Visual Production screenshots of wide calendar/gallery: NOT_RUN until LIVE.
 PHASE C — BEDRIFT PRODUCT
 ════════════════════════════════════════════════════════════════════════
 Existing dashboard/team/docs/knowledge/meetings/comms hubs reused.
+Dashboard now opens the existing Kompis dock with first-question examples.
 CSV Q/A import added on Employee Knowledge (multi-file, quoted fields,
 preview, per-row issues, approved=false). Reuses create_employee_knowledge_item.
 Document panel now accepts multiple files in one picker/drop. Client checks

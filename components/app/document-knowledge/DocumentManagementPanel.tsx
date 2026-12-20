@@ -19,6 +19,14 @@ import { AipifyModuleAccessDenied } from "@/components/ui/aipify-module-access-d
 
 type Tab = "recent" | "shared" | "departments" | "templates" | "policies" | "contracts" | "reports" | "archives" | "search";
 
+function safeDocumentHref(value: string | null): string | null {
+  if (!value) return null;
+  const href = value.trim();
+  if (href.startsWith("/") && !href.startsWith("//")) return href;
+  if (href.startsWith("https://")) return href;
+  return null;
+}
+
 function DocRow({
   doc,
   labels,
@@ -46,7 +54,13 @@ function DocRow({
             <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800">{doc.file_type.toUpperCase()}</span>
           </div>
           <h3 className="mt-1 font-semibold text-gray-900">{doc.title}</h3>
+          {doc.file_name ? <p className="mt-1 truncate text-xs text-gray-500">{doc.file_name}</p> : null}
           {doc.description ? <p className="mt-1 text-sm text-gray-600 line-clamp-2">{doc.description}</p> : null}
+          {safeDocumentHref(doc.file_url) ? (
+            <a href={safeDocumentHref(doc.file_url)!} className="mt-1 inline-block text-xs font-medium text-indigo-700 hover:underline">
+              {doc.file_name || doc.title}
+            </a>
+          ) : null}
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-gray-500">
             <span>{labels.category}: {doc.category}</span>
             {doc.business_pack_key ? <span>{labels.pack}: {doc.business_pack_key}</span> : null}

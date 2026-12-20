@@ -10547,7 +10547,12 @@
       "calendarDay": "Dag",
       "calendarMonth": "Måned",
       "calendarWeek": "Uge",
-      "examLockActive": "Kompis er utilgængelig, mens den officielle eksamen er i gang."
+            "calendarPrev": "Forrige",
+      "calendarNext": "Næste",
+      "galleryPrev": "Forrige billede",
+      "galleryNext": "Næste billede",
+      "companyKnowledgeSource": "Godkendt virksomhedsviden",
+"examLockActive": "Kompis er utilgængelig, mens den officielle eksamen er i gang."
     },
     "hub": {
       "title": "Platform {name}",

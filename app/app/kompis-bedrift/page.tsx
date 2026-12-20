@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AskKompisActionCard } from "@/components/app/kompis-bedrift/AskKompisActionCard";
+import { BedriftKompisHelpToday } from "@/components/app/kompis-bedrift/BedriftKompisHelpToday";
 import { AppIconActionCard } from "@/components/app/design";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { HubFeatureIcon, type HubFeatureIconKind } from "@/components/app/hubs/HubFeatureIcon";
@@ -211,6 +212,15 @@ export default async function KompisBedriftDashboardPage() {
             </ul>
           </section>
         ) : null}
+        <BedriftKompisHelpToday
+          title={hubT(t, "bedrift.helpTodayTitle")}
+          body={hubT(t, "bedrift.helpTodayBody")}
+          questions={[
+            hubT(t, "bedrift.helpTodayQuestionPolicy"),
+            hubT(t, "bedrift.helpTodayQuestionMeetings"),
+            hubT(t, "bedrift.helpTodayQuestionKnowledge"),
+          ]}
+        />
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-[var(--app-text)]">
             {hubT(t, "bedrift.nextActionsTitle")}

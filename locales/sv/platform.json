@@ -11043,7 +11043,12 @@
       "calendarDay": "Dag",
       "calendarMonth": "Månad",
       "calendarWeek": "Vecka",
-      "examLockActive": "Kompis är otillgänglig medan den officiella examen pågår."
+            "calendarPrev": "Föregående",
+      "calendarNext": "Nästa",
+      "galleryPrev": "Föregående bild",
+      "galleryNext": "Nästa bild",
+      "companyKnowledgeSource": "Godkänd företagskunskap",
+"examLockActive": "Kompis är otillgänglig medan den officiella examen pågår."
     },
     "hub": {
       "title": "Plattform {name}",

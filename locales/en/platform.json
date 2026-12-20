@@ -11046,7 +11046,12 @@
       "calendarDay": "Day",
       "calendarMonth": "Month",
       "calendarWeek": "Week",
-      "examLockActive": "Kompis is unavailable while the official exam is in progress."
+            "calendarPrev": "Previous",
+      "calendarNext": "Next",
+      "galleryPrev": "Previous image",
+      "galleryNext": "Next image",
+      "companyKnowledgeSource": "Approved company knowledge",
+"examLockActive": "Kompis is unavailable while the official exam is in progress."
     },
     "hub": {
       "title": "Platform {name}",

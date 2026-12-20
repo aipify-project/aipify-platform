@@ -10801,7 +10801,12 @@
       "calendarDay": "Dag",
       "calendarMonth": "Måned",
       "calendarWeek": "Uke",
-      "examLockActive": "Kompis er utilgjengelig mens den offisielle eksamenen pågår."
+            "calendarPrev": "Forrige",
+      "calendarNext": "Neste",
+      "galleryPrev": "Forrige bilde",
+      "galleryNext": "Neste bilde",
+      "companyKnowledgeSource": "Godkjent bedriftskunnskap",
+"examLockActive": "Kompis er utilgjengelig mens den offisielle eksamenen pågår."
     },
     "hub": {
       "title": "Plattform {name}",
