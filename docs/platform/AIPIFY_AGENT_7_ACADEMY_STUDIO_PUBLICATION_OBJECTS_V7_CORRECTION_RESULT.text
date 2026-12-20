@@ -245,8 +245,14 @@ Correction commit for AUTHZ PLAN:
   https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_rollback.sql
   https://github.com/aipify-project/aipify-platform/blob/7e43db524bf84db8e33870856170add8b686250b/supabase/candidates/20261220200000_academy_studio_publication_objects_v7_staging_authz_plan.sql
 
-YES PACK and this RESULT are pinned on the follow-up documentation commit
-after the AUTHZ PLAN hash was confirmed from remote bytes.
+Documentation commit for YES PACK:
+  febc7711e812de1a17bb26345d4ce9072bd36fe9
+  https://github.com/aipify-project/aipify-platform/blob/febc7711e812de1a17bb26345d4ce9072bd36fe9/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_YES_PACK.text
+  YES PACK SHA256 from those remote bytes:
+  60313677d6d5bb77887a59c01c58e565290fbe47729dc4fb8a7e08fdddf9ac24
+
+This RESULT is pinned on the follow-up pin commit after the YES PACK
+hash was confirmed from remote bytes.
 
 The committed AUTHZ PLAN bytes were re-executed on Staging after push
 and again after this continuation:
