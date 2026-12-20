@@ -334,6 +334,91 @@ export function buildLifetimeLicenseCustomersEvidence(locale: string): LiveEvide
   });
 }
 
+/** APP/public/partner shells must not invent platform seller counts or Bedrift admin next steps. */
+export function buildAppDeniedPlatformSellerCountsEvidence(
+  locale: string,
+  workspace: string,
+): LiveEvidencePack {
+  const appShell = workspace === "app";
+  const draft = isNoFamily(locale)
+    ? appShell
+      ? "Jeg kan ikke oppgi antall aktive selgere eller godkjenninger i denne kontoen. Det er plattforminformasjon, og jeg finner ikke opp tall. Egne produkter og lisenser ser du i din Aipify APP."
+      : "Jeg kan ikke oppgi antall aktive selgere eller godkjenninger her. Det er plattforminformasjon, og jeg finner ikke opp tall."
+    : appShell
+      ? "I cannot report active seller or pending-approval counts on this account. That is platform information, and I will not invent numbers. Your own products and licenses are in your Aipify APP."
+      : "I cannot report active seller or pending-approval counts here. That is platform information, and I will not invent numbers.";
+  return pack({
+    facts: [
+      "platform_seller_counts: denied_on_non_platform_workspace",
+      "rule=never invent seller or pending-approval counts",
+      "rule=do not send APP users to company team administration for platform seller counts",
+    ],
+    naturalDraft: draft,
+    sourceId: "denied-platform-seller-counts",
+    sourceLabel: isNoFamily(locale) ? "Tilgang" : "Access",
+    actionKeys: appShell ? ["license"] : [],
+  });
+}
+
+/** APP/public/partner shells must not invent lifetime customer lists or API-key sources. */
+export function buildAppDeniedLifetimeLicenseCustomersEvidence(
+  locale: string,
+  workspace: string,
+): LiveEvidencePack {
+  const appShell = workspace === "app";
+  const draft = isNoFamily(locale)
+    ? appShell
+      ? "Jeg kan ikke slå opp kunder med livstidslisens i denne kontoen. Kundelister er plattforminformasjon. Dine egne lisenser og avtaler ser du under Lisens i Aipify APP — jeg lister ikke andre kunder."
+      : "Jeg kan ikke slå opp kunder med livstidslisens her. Det er autorisert plattforminformasjon, og jeg lister ikke kundeidentiteter."
+    : appShell
+      ? "I cannot look up customers with a lifetime license on this account. Customer lists are platform information. Your own licenses and agreements are under License in the Aipify APP — I will not list other customers."
+      : "I cannot look up customers with a lifetime license here. That is authorized platform information, and I will not list customer identities.";
+  return pack({
+    facts: [
+      "lifetime_license_customers: denied_on_non_platform_workspace",
+      "rule=never invent a customer list",
+      "rule=never cite API-key sources for license lookup",
+    ],
+    naturalDraft: draft,
+    sourceId: "denied-lifetime-licenses",
+    sourceLabel: isNoFamily(locale) ? "Lisens" : "License",
+    actionKeys: appShell ? ["license"] : [],
+  });
+}
+
+/** Academy knowledge start — honest learner path, never Command Center or ABOS routing. */
+export function isAcademyStartQuery(message: string): boolean {
+  const q = message.trim().toLowerCase();
+  if (!q) return false;
+  if (/\b(selger\w*|seller|sertifisert|certified)\b/.test(q)) return false;
+  const academyCue = /\b(academy|akademi\w*|opplæring\w*|training)\b/.test(q);
+  const startCue =
+    /\b(hva er|what is|hvordan starter|how (do i|to) start|start|begynn|opplæring\w*)\b/.test(q);
+  return academyCue && startCue;
+}
+
+export function buildAcademyStartEvidence(locale: string, workspace: string): LiveEvidencePack {
+  const appShell = workspace === "app";
+  const draft = isNoFamily(locale)
+    ? appShell
+      ? "Aipify Academy er opplæringen for autoriserte brukere. Åpne Academy i Aipify APP for kurs og sertifisering når kontoen din har tilgang. Jeg finner ikke opp kurssteg, og jeg later ikke som Academy er åpen hvis tilgangen mangler."
+      : "Aipify Academy er opplæringen for autoriserte brukere. Jeg finner ikke opp kurssteg. Start krever tilgang til Academy på en autorisert konto."
+    : appShell
+      ? "Aipify Academy is the training for authorized users. Open Academy in the Aipify APP for courses and certification when your account has access. I will not invent course steps, and I will not pretend Academy is open if access is missing."
+      : "Aipify Academy is the training for authorized users. I will not invent course steps. Starting requires Academy access on an authorized account.";
+  return pack({
+    facts: [
+      "academy_start: learner_path",
+      "rule=never invent Command Center, Companion, or ABOS routing for Academy start",
+      "rule=do not claim Academy is LIVE when the learner API is denied",
+    ],
+    naturalDraft: draft,
+    sourceId: "academy-start",
+    sourceLabel: "Aipify Academy",
+    actionKeys: appShell ? ["academyEngine"] : workspace === "public" ? ["public.start"] : [],
+  });
+}
+
 export function buildExtraDomainPricingEvidence(locale: string): LiveEvidencePack {
   const rows = STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1.filter((r) =>
     r.manifestKey.startsWith("buddy_web_extra_"),
@@ -539,6 +624,12 @@ export function buildSellerPayoutTimingDraft(locale: string): string {
     : "Approved Aipify rules: monthly plans earn after the second real paid period; annual/one-time after the first confirmed payment; renewals do not create new commission. Payout is manual via settlement — I will not promise a date without settlement status. Open Commission or Settlement for pending, earned, or settled status.";
 }
 
+const FAIL_CLOSED_LIVE_SOURCE_IDS = new Set([
+  "denied-platform-seller-counts",
+  "denied-lifetime-licenses",
+  "academy-start",
+]);
+
 /** Prefer the authorized seller draft when the model invents, withholds, or omits sealed rules. */
 export function preferSellerAuthorizedDraft(
   answer: string,
@@ -577,6 +668,42 @@ export function preferSellerAuthorizedDraft(
     !/kan ikke beregne|cannot calculate|finner ikke opp beløp|will not invent amounts/i.test(text)
   ) {
     return true;
+  }
+  return false;
+}
+
+/** Prefer fail-closed APP drafts when the model invents platform destinations or sources. */
+export function preferAuthorizedLiveDraft(
+  answer: string,
+  pack: { sourceId: string; naturalDraft: string | null },
+): boolean {
+  if (preferSellerAuthorizedDraft(answer, pack)) return true;
+  const draft = pack.naturalDraft?.trim() ?? "";
+  if (!draft || !FAIL_CLOSED_LIVE_SOURCE_IDS.has(pack.sourceId)) return false;
+  const text = answer.trim();
+  if (!text) return true;
+  if (
+    /command center|business operating system|aipify companion|\babos\b|find-api-key|api-nøkkel|api key|\/platform\/|teamadministrasjon|brukeradministrasjon|kompis bedrift.*team|bedrift.*bruker/i.test(
+      text,
+    )
+  ) {
+    return true;
+  }
+  if (pack.sourceId === "denied-platform-seller-counts") {
+    if (/\b\d+\s*(aktive\s+)?(selgere|sellers|partnere|partners)\b/i.test(text)) return true;
+    return !/kan ikke oppgi|cannot report|ikke tilgang|not available|finner ikke opp tall|will not invent numbers/i.test(
+      text,
+    );
+  }
+  if (pack.sourceId === "denied-lifetime-licenses") {
+    return !/kan ikke slå opp|cannot look up|lister ikke|will not list|ikke tilgang|not available/i.test(
+      text,
+    );
+  }
+  if (pack.sourceId === "academy-start") {
+    if (!/\bacademy\b/i.test(text)) return true;
+    if (/steg\s*\d|step\s*\d/i.test(text)) return true;
+    return false;
   }
   return false;
 }

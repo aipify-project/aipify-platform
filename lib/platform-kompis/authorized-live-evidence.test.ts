@@ -2,10 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  buildAcademyStartEvidence,
+  buildAppDeniedLifetimeLicenseCustomersEvidence,
+  buildAppDeniedPlatformSellerCountsEvidence,
   buildExtraDomainPricingEvidence,
   buildKompisWebPlanDiffEvidence,
   buildSellerPayoutTimingDraft,
   buildWebVsBedriftEvidence,
+  isAcademyStartQuery,
   isEcommerceHelpQuery,
   isExtraDomainPricingQuery,
   isKompisWebPlanDiffQuery,
@@ -16,6 +20,7 @@ import {
   isSellerEligibleProductsQuery,
   isSellerPayoutTimingQuery,
   isWebVsBedriftQuery,
+  preferAuthorizedLiveDraft,
   preferSellerAuthorizedDraft,
 } from "./authorized-live-evidence";
 
@@ -114,5 +119,47 @@ assert.match(askSource, /input\.scope\.workspace === "app"[\s\S]{0,180}isEcommer
 assert.match(askSource, /liveEvidencePack\?\.naturalDraft/);
 assert.match(askSource, /liveEvidencePack\?\.sourceId !== "seller-partner-overview"/);
 assert.match(askSource, /uniqueSourcesById/);
+assert.match(askSource, /buildAppDeniedPlatformSellerCountsEvidence/);
+assert.match(askSource, /buildAppDeniedLifetimeLicenseCustomersEvidence/);
+assert.match(askSource, /isAcademyStartQuery/);
+assert.match(askSource, /preferAuthorizedLiveDraft/);
+
+const deniedCounts = buildAppDeniedPlatformSellerCountsEvidence("no", "app");
+assert.match(deniedCounts.naturalDraft ?? "", /kan ikke oppgi antall aktive selgere/);
+assert.doesNotMatch(deniedCounts.naturalDraft ?? "", /\b\d+\s+aktive selgere/);
+assert.equal(deniedCounts.actionKeys.includes("teamMembers"), false);
+assert.equal(deniedCounts.sourceId, "denied-platform-seller-counts");
+
+const deniedLifetime = buildAppDeniedLifetimeLicenseCustomersEvidence("no", "app");
+assert.match(deniedLifetime.naturalDraft ?? "", /kan ikke slå opp kunder med livstidslisens/);
+assert.doesNotMatch(deniedLifetime.naturalDraft ?? "", /find-api-key|api-nøkkel/);
+assert.ok(deniedLifetime.actionKeys.includes("license"));
+
+assert.equal(
+  isAcademyStartQuery("Hva er Aipify Academy, og hvordan starter jeg opplæringen?"),
+  true,
+);
+assert.equal(
+  isAcademyStartQuery("Hvordan starter jeg Academy som sertifisert selger?"),
+  false,
+);
+const academy = buildAcademyStartEvidence("no", "app");
+assert.match(academy.naturalDraft ?? "", /Aipify Academy/);
+assert.doesNotMatch(academy.naturalDraft ?? "", /Command Center|Business Operating System|Companion/);
+assert.ok(academy.actionKeys.includes("academyEngine"));
+assert.equal(
+  preferAuthorizedLiveDraft("Åpne Command Center for Academy.", {
+    sourceId: "academy-start",
+    naturalDraft: academy.naturalDraft,
+  }),
+  true,
+);
+assert.equal(
+  preferAuthorizedLiveDraft("Gå til Kompis Bedrift team for selgerantall.", {
+    sourceId: "denied-platform-seller-counts",
+    naturalDraft: deniedCounts.naturalDraft,
+  }),
+  true,
+);
 
 console.log("authorized-live-evidence.test.ts: ok");
