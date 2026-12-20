@@ -150,13 +150,25 @@ Unchanged ROLLBACK
 Corrected AUTHZ PLAN
   d8cd1ae17610a5a342899cdedd02cc88933b81e24f656ba4d0efde6d61e5176c
 Updated YES PACK
-  2ac4103dc189b896b19320603ce33bbf6eee07b5c0911707b0cedbb4a168bf8b
+  49259f83e90fcff01ab5ca612e1639c55eb7adc6663210dd77efec8200df68da
 
 Superseded:
   AUTHZ PLAN 6d96b2e8e6ddcdd8e15ddde210a69ee9d503cd4d90c80349f2c7e364711e53f3
   YES PACK 0f3f550bb556e91fa3d790ec20861a78d29862ce990d9f572cce1c7a9f6fbf98
 
-Pinned GitHub links are added after the correction commit is pushed.
+Correction commit for AUTHZ PLAN:
+  1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+
+The committed AUTHZ PLAN bytes were re-executed on Staging after push:
+authz_pass=6, authz_fail=0, residue 0.
+VERIFY after the suite remained true. Production remained unapplied.
+
+YES PACK and this RESULT are pinned on the follow-up documentation commit
+after the AUTHZ PLAN hash was confirmed from remote bytes.
 
 ================================================================================
 6. COORDINATION

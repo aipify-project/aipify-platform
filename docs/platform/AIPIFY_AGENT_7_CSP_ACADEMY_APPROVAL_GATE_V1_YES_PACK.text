@@ -92,7 +92,14 @@ Applied CSP FORWARD / unchanged VERIFY / ROLLBACK:
   https://github.com/aipify-project/aipify-platform/blob/1cfc47ae2ac2402a61ef5b460dee8bf6ee000e8f/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_verify.sql
   https://github.com/aipify-project/aipify-platform/blob/1cfc47ae2ac2402a61ef5b460dee8bf6ee000e8f/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_rollback.sql
 
-Corrected AUTHZ PLAN commit is recorded in the RESULT after push.
+Corrected AUTHZ PLAN:
+  1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a
+  https://github.com/aipify-project/aipify-platform/blob/1ce3c5b88dfacb4e2fd109528fcb0609fb58a35a/supabase/candidates/20261220210000_csp_academy_approval_gate_v1_staging_authz_plan.sql
+
+YES PACK and STAGING RESULT hashes and pinned links are recorded in
+docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_APPROVAL_GATE_V1_STAGING_RESULT.text
+after the documentation commit is pushed. Recalculate SHA256 from the
+committed remote files before quoting Production YES.
 
 SCOPE
   Staging auedugihkduoaikfusqe first
