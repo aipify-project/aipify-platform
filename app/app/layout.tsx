@@ -199,20 +199,32 @@ export default async function AppLayout({
 
   const sellerStatusSurface =
     sellerPanelAllowed || cancelledSellerStatusVisible || existingSellerApplicationVisible;
-
-  if (
-    (layoutBranch === "personal" || layoutBranch === "bootstrap") &&
+  const sellerWorkspaceUnready = orgContext.state !== "ready";
+  const sellerJourneyRequired =
     sellerStatusSurface &&
-    !isSellerAppSurface(requestPathname)
-  ) {
-    redirect("/app/sales-partner");
-  }
-
+    (cancelledSellerStatusVisible ||
+      layoutBranch === "personal" ||
+      layoutBranch === "bootstrap" ||
+      sellerWorkspaceUnready);
+  const sellerNavRequired =
+    sellerPanelAllowed ||
+    cancelledSellerStatusVisible ||
+    existingSellerApplicationVisible ||
+    academyLearnerAllowed;
   const sellerNeedsAppShell =
     layoutBranch !== "shell" &&
     (sellerStatusSurface ||
       academyLearnerAllowed ||
       isSalesPartnerInviteAcceptSurface(requestPathname));
+  const applySellerNav =
+    sellerNavRequired &&
+    (sellerNeedsAppShell ||
+      (layoutBranch === "shell" &&
+        (cancelledSellerStatusVisible || sellerWorkspaceUnready)));
+
+  if (sellerJourneyRequired && !isSellerAppSurface(requestPathname)) {
+    redirect("/app/sales-partner");
+  }
 
   const salesPartnerGuestSurface =
     isSellerAppSurface(requestPathname) && layoutBranch !== "shell" && !sellerNeedsAppShell;
@@ -354,13 +366,7 @@ export default async function AppLayout({
       activeProduct = presented.activeProduct;
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
 
-      if (
-        sellerNeedsAppShell &&
-        (sellerPanelAllowed ||
-          cancelledSellerStatusVisible ||
-          existingSellerApplicationVisible ||
-          academyLearnerAllowed)
-      ) {
+      if (applySellerNav) {
         const sellerPresented = presentAppNavFromCapabilities(capabilityBundle, t, {
           salesPartnerAuthorized: true,
           growthPartnersAuthorized: true,
@@ -422,13 +428,7 @@ export default async function AppLayout({
       mobileNavIds = closed.mobileNavIds;
       activeProduct = closed.activeProduct;
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
-      if (
-        sellerNeedsAppShell &&
-        (sellerPanelAllowed ||
-          cancelledSellerStatusVisible ||
-          existingSellerApplicationVisible ||
-          academyLearnerAllowed)
-      ) {
+      if (applySellerNav) {
         const sellerPresented = presentAppNavFromCapabilities(closedBundle, t, {
           salesPartnerAuthorized: true,
           growthPartnersAuthorized: true,
