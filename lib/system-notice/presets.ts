@@ -52,7 +52,7 @@ export const SYSTEM_NOTICE_PRESETS: Record<SystemNoticeStatus, SystemNoticePrese
     titleKey: "cspPartner.title",
     messageKey: "cspPartner.message",
     primaryLabelKey: "applyCertifiedSalesPartner",
-    primaryHref: "/certified-sales-partner#apply",
+    primaryHref: "/growth-partners#apply",
     secondaryLabelKey: "returnToDashboard",
     secondaryHref: APP_OVERVIEW,
     layout: { hideSecondary: true, ghostDashboard: true, dashboardHref: APP_OVERVIEW },
