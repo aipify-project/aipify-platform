@@ -30,10 +30,12 @@ export async function loadWorkspaceDashboardBundle(input: {
     growthAuthorized: false as const,
     commercialAuthorized: false as const,
     merchantSellerAuthorized: false as const,
+    pendingSellerApplication: false as const,
     source: "none" as const,
   }));
-  const partnerAuthorized = navAccess.authorized === true;
-  const growthAuthorized = navAccess.growthAuthorized === true;
+  const pendingSellerApplication = navAccess.pendingSellerApplication === true;
+  const partnerAuthorized = navAccess.authorized === true && !pendingSellerApplication;
+  const growthAuthorized = navAccess.growthAuthorized === true && !pendingSellerApplication;
   const commercialAuthorized = navAccess.commercialAuthorized === true;
   const cspAuthorized =
     growthAuthorized ||
@@ -48,7 +50,7 @@ export async function loadWorkspaceDashboardBundle(input: {
   });
 
   const modules = modulesResolved
-    .filter((m) => m.entitled || m.state === "setup_required")
+    .filter((m) => m.moduleKey !== "growth_partners" && (m.entitled || m.state === "setup_required"))
     .map((m) => {
       const manifest = APP_SOFTWARE_MODULE_MANIFESTS.find(
         (row) => row.moduleKey === m.moduleKey
@@ -70,9 +72,9 @@ export async function loadWorkspaceDashboardBundle(input: {
         p_search: null,
       }),
       cspAuthorized
-        ? input.supabase.rpc("get_growth_partner_economy_overview").then(
+        ? input.supabase.rpc("csp_list_qualified_sales").then(
             (result) => result,
-            () => ({ data: null, error: { message: "economy_unavailable" } })
+            () => ({ data: null, error: { message: "sales_unavailable" } })
           )
         : Promise.resolve({ data: null, error: null }),
       cspAuthorized
@@ -130,5 +132,6 @@ export async function loadWorkspaceDashboardBundle(input: {
     tickets,
     partner,
     attention,
+    pendingSellerApplication,
   };
 }

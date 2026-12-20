@@ -75,8 +75,47 @@ assert.equal(privateView.phone.source, "unavailable");
 assert.equal(privateView.relationship.planName.value, "Business");
 assert.equal(privateView.relationship.license, "active");
 assert.equal(privateView.screenLock.status, "not_activated");
-assert.equal(privateView.fullName.editable, false);
+assert.equal(privateView.fullName.editable, true);
 assert.equal(privateView.email.editable, false);
+assert.equal(privateView.customerBillingLinksVisible, true);
+const sellerOnlyView = buildAccountProfileView({
+  user: {
+    id: "u1",
+    auth_user_id: "a1",
+    company_id: "c1",
+    full_name: "Ada Lovelace",
+    role: "owner",
+    created_at: "2026-01-15T10:00:00.000Z",
+  },
+  loginEmail: "ada@example.com",
+  avatarUrl: null,
+  context: {
+    authenticated: true,
+    state: "ready",
+    user_role: "owner",
+    organization_role: "organization_owner",
+    company_id: "c1",
+    customer_id: "cust-1",
+    organization_id: "org-1",
+    workspace_name: "Applicant workspace",
+    licensed_to: null,
+    plan_name: null,
+    license_status: "active",
+    has_customer: true,
+    has_organization_membership: true,
+    has_app_access: true,
+    can_access_self_support: true,
+    eligible_organization_count: 1,
+  },
+  canOpenCompanySettings: true,
+  sellerApplicant: true,
+  officialCustomerNumber: "AIP-000042",
+  sellerApplicationReference: "SEL-ABCDEF12",
+  sellerStatus: "pending",
+});
+assert.equal(sellerOnlyView.customerBillingLinksVisible, false);
+assert.equal(sellerOnlyView.relationship.officialCustomerNumber.value, "AIP-000042");
+assert.equal(sellerOnlyView.relationship.applicationReference.value, "SEL-ABCDEF12");
 
 const companyView = buildAccountProfileView({
   user: privateView.fullName.value

@@ -39,6 +39,7 @@ type LicenseSidebarPanelProps = {
     /** Same copy as analyticsConsent.privacySettings.open — footer owns APP placement. */
     privacySettingsOpen: string;
   };
+  sellerApplicationPending?: boolean;
 };
 
 type LicenseCache = {
@@ -48,7 +49,10 @@ type LicenseCache = {
 
 const LICENSE_CACHE_KEY = LICENSE_SIDEBAR_CACHE_KEY;
 
-export default function LicenseSidebarPanel({ labels }: LicenseSidebarPanelProps) {
+export default function LicenseSidebarPanel({
+  labels,
+  sellerApplicationPending = false,
+}: LicenseSidebarPanelProps) {
   const profileContext = useOptionalDashboardProfile();
   const { openPrivacySettings, consent } = useAnalyticsConsent();
   const cached = getCachedValue<LicenseCache>(LICENSE_CACHE_KEY);
@@ -89,6 +93,8 @@ export default function LicenseSidebarPanel({ labels }: LicenseSidebarPanelProps
       sellerRoleGrowthPartner: labels.sellerRoleGrowthPartner,
       sellerRoleCertified: labels.sellerRoleCertified,
       sellerStatusActive: labels.sellerStatusActive,
+      sellerApplicationPendingProgram: labels.sellerApplicationPendingProgram,
+      sellerApplicationPendingStatus: labels.sellerApplicationPendingStatus,
     }),
     [labels],
   );
@@ -107,8 +113,9 @@ export default function LicenseSidebarPanel({ labels }: LicenseSidebarPanelProps
         context: effectivePhase === "ready" && phase !== "ready" ? null : context,
         profileFallback,
         labels: sidebarLabels,
+        sellerApplicationPending,
       }),
-    [effectivePhase, phase, context, profileFallback, sidebarLabels],
+    [effectivePhase, phase, context, profileFallback, sidebarLabels, sellerApplicationPending],
   );
 
   const load = useCallback(async () => {

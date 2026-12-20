@@ -41,6 +41,13 @@ export default async function CustomerProfilePage({
   if (!view) {
     redirect(`/login?next=${FOUNDATION_NAV_BINDINGS.accountProfile}`);
   }
+  if (view.relationship.sellerStatus.value) {
+    const statusKey = view.relationship.sellerStatus.value;
+    const statusLabel = t(`customerApp.portalStructure.sellerApplication.statuses.${statusKey}`);
+    view.relationship.sellerStatus.value = statusLabel.startsWith("customerApp.")
+      ? t("customerApp.portalStructure.sellerApplication.statuses.pending")
+      : statusLabel;
+  }
 
   const [partnersDict, shellDict] = await Promise.all([
     getDictionary(locale, ["partnersPortal"]),
@@ -68,11 +75,11 @@ export default async function CustomerProfilePage({
           breadcrumbLabel={common.breadcrumb}
           breadcrumb={[
             { label: common.home, href: FOUNDATION_NAV_BINDINGS.appHome },
-            { label: labels.title },
+            { label: view.sellerApplicant ? labels.sellerTitle : labels.title },
           ]}
           eyebrow=""
-          title={labels.title}
-          description={labels.description}
+          title={view.sellerApplicant ? labels.sellerTitle : labels.title}
+          description={view.sellerApplicant ? labels.sellerDescription : labels.description}
         >
           <AppCustomerProfilePanel
             view={view}

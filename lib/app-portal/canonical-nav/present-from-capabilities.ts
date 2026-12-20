@@ -66,6 +66,8 @@ export type PresentAppNavOptions = {
   growthPartnersAuthorized?: boolean;
   salesPartnerCommercialAuthorized?: boolean;
   merchantSellerAuthorized?: boolean;
+  /** Pending seller applicants see application status, not the operational seller panel. */
+  pendingSellerApplication?: boolean;
   /**
    * `unified` (default) — shared + Mine Produkter modules + administration.
    * `flat_product` — Job 60 single-product flat list (tests / deep product tools).
@@ -147,26 +149,23 @@ export function presentAppNavFromCapabilities(
   }
 
   const allowed = getVisibleCapabilityIds(bundle);
-  const commercialAuthorized =
-    options.salesPartnerCommercialAuthorized === true ||
-    (options.salesPartnerCommercialAuthorized === undefined &&
-      options.salesPartnerAuthorized === true);
+  const pendingSellerApplication = options.pendingSellerApplication === true;
+  const commercialAuthorized = options.salesPartnerCommercialAuthorized === true;
   const growthAuthorized =
-    options.growthPartnersAuthorized === true ||
-    (options.growthPartnersAuthorized === undefined &&
-      options.salesPartnerAuthorized === true &&
-      options.salesPartnerCommercialAuthorized !== true);
+    !pendingSellerApplication && options.growthPartnersAuthorized === true;
   // Partner force-allow when Core capability ids are not yet visible (CSP / commercial).
   const partnerForce = commercialAuthorized
     ? new Set(SALES_PARTNER_MODULE_NAV.map((i) => i.id))
     : undefined;
   const merchantSellerAuthorized =
     options.merchantSellerAuthorized === true || bundle.merchantSellerAuthorized === true;
-  const growthForce = growthAuthorized
-    ? new Set<string>(GROWTH_PARTNERS_SELLER_NAV_IDS)
-    : merchantSellerAuthorized && !commercialAuthorized
-      ? new Set<string>(MERCHANT_SELLER_NAV_IDS)
-      : undefined;
+  const growthForce = pendingSellerApplication
+    ? new Set<string>(["growthPartnersHome"])
+    : growthAuthorized
+      ? new Set<string>(GROWTH_PARTNERS_SELLER_NAV_IDS)
+      : merchantSellerAuthorized && !commercialAuthorized
+        ? new Set<string>(MERCHANT_SELLER_NAV_IDS)
+        : undefined;
 
   const productNav: Record<AppProductContextId, AppNavLink[]> = {
     kompisWeb: linksForItems(KOMPIS_WEB_MODULE_NAV, allowed, t),
@@ -183,11 +182,17 @@ export function presentAppNavFromCapabilities(
 
   const shared = linksForItems(SHARED_WORKSPACE_NAV, allowed, t);
   const administration = linksForItems(ADMINISTRATION_NAV, allowed, t);
-  const salesPartner = linksForItems(SALES_PARTNER_MODULE_NAV, allowed, t, {
-    forceAllowIds: partnerForce,
-  });
+  const salesPartner =
+    pendingSellerApplication && !commercialAuthorized
+      ? []
+      : linksForItems(SALES_PARTNER_MODULE_NAV, allowed, t, {
+          forceAllowIds: partnerForce,
+        });
   const sellerNavSource =
-    !growthAuthorized && merchantSellerAuthorized && !commercialAuthorized
+    !pendingSellerApplication &&
+    !growthAuthorized &&
+    merchantSellerAuthorized &&
+    !commercialAuthorized
       ? MERCHANT_SELLER_NAV
       : GROWTH_PARTNERS_SELLER_NAV;
   const growthSellerItems: AppPortalNavItem[] = sellerNavSource.map((item) => ({
@@ -197,7 +202,24 @@ export function presentAppNavFromCapabilities(
   }));
   const growthPartners = linksForItems(growthSellerItems, allowed, t, {
     forceAllowIds: growthForce,
-  });
+  })
+    .filter((item) => !pendingSellerApplication || item.id === "growthPartnersHome")
+    .map((item) =>
+      pendingSellerApplication && item.id === "growthPartnersHome"
+        ? { ...item, label: t("customerApp.portalStructure.sellerApplication.navPending") }
+        : item,
+    );
+  const merchantSellerItems: AppPortalNavItem[] = MERCHANT_SELLER_NAV.map((item) => ({
+    id: item.id as AppPortalNavId,
+    href: item.href,
+    labelKey: item.labelKey,
+  }));
+  const merchantSellerNav =
+    pendingSellerApplication && merchantSellerAuthorized
+      ? linksForItems(merchantSellerItems, allowed, t, {
+          forceAllowIds: new Set<string>(MERCHANT_SELLER_NAV_IDS),
+        })
+      : [];
 
   const navGroups: AppNavGroupConfig[] = [];
   if (shared.length > 0) {
@@ -233,6 +255,13 @@ export function presentAppNavFromCapabilities(
       id: "growthPartners",
       label: t("customerApp.portalStructure.navGroups.growthPartners"),
       items: growthPartners,
+    });
+  }
+  if (merchantSellerNav.length > 0) {
+    navGroups.push({
+      id: "merchantSeller",
+      label: t("customerApp.portalStructure.navGroups.growthPartners"),
+      items: merchantSellerNav,
     });
   }
   if (administration.length > 0) {

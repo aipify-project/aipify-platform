@@ -1,6 +1,6 @@
 import type { AppAuthorizedProgram, AppProgramType } from "./types";
 import {
-  GROWTH_PARTNERS_MODULE_HREF,
+  GROWTH_PARTNERS_LEGACY_MODULE_HREF,
   SALES_PARTNER_COMMERCIAL_MODULE_HREF,
 } from "./types";
 
@@ -39,7 +39,10 @@ export function selectProgramTypeForPathname(
   programs: AppAuthorizedProgram[],
 ): AppProgramType | null {
   const path = pathname.trim().toLowerCase();
-  if (path === GROWTH_PARTNERS_MODULE_HREF || path.startsWith(`${GROWTH_PARTNERS_MODULE_HREF}/`)) {
+  if (
+    path === GROWTH_PARTNERS_LEGACY_MODULE_HREF ||
+    path.startsWith(`${GROWTH_PARTNERS_LEGACY_MODULE_HREF}/`)
+  ) {
     const growth = programs.find(
       (p) => p.programType === "growth_partners" && p.selectable,
     );

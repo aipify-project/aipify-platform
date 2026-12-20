@@ -71,7 +71,9 @@
     "freeAccountTitle": "Ditt Aipify-konto är klart",
     "freeAccountMessage": "Det här kontot har ännu ingen företagsarbetsyta. Du kan slutföra valfri arbetsyteinstallation eller fortsätta en säljaransökan.",
     "completeWorkspace": "Slutför arbetsyteinstallation",
-    "openSellerApplication": "Öppna säljaransökan"
+    "openSellerApplication": "Öppna säljaransökan",
+    "sellerApplicationPendingProgram": "Säljaransökan",
+    "sellerApplicationPendingStatus": "Under granskning"
   },
   "branding": {
     "pulseLabel": "Aipify-plattformssymbol"

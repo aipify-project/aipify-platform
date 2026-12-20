@@ -4,7 +4,6 @@
  */
 
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
-import { GROWTH_PARTNERS_MODULE_HREF } from "@/lib/app-portal/program-context";
 import {
   buildWorkspaceProductCards,
   type ProductCardStatus,
@@ -38,13 +37,14 @@ export type AppModuleEntryCardView = AppModuleEntryCard & {
 
 /**
  * Build entitled module cards from the shared entitlement snapshot.
- * Growth Partners is independent of paid Sales Partner commercial ownership.
+ * Personal Selgerpanel is a program relationship, not a purchased SaaS module.
  */
 export function buildEntitledModuleEntryCards(input: {
   access: KompisProductAccessRead;
   growthPartnersAuthorized?: boolean;
 }): AppModuleEntryCard[] {
-  const cards = buildWorkspaceProductCards(input.access)
+  void input.growthPartnersAuthorized;
+  return buildWorkspaceProductCards(input.access)
     .filter((card) => card.inMyProducts)
     .map((card) => ({
       id: card.id as AppModuleEntryId,
@@ -52,17 +52,6 @@ export function buildEntitledModuleEntryCards(input: {
       openHref: card.openHref ?? FOUNDATION_NAV_BINDINGS.appHome,
       entitled: true,
     }));
-
-  if (input.growthPartnersAuthorized === true) {
-    cards.push({
-      id: "growth_partners",
-      status: "active",
-      openHref: GROWTH_PARTNERS_MODULE_HREF,
-      entitled: true,
-    });
-  }
-
-  return cards;
 }
 
 export function presentModuleEntryCards(

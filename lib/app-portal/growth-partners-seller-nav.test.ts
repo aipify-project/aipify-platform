@@ -82,4 +82,43 @@ assert.equal(
   "growthPartnersHome",
 );
 
+const pendingPresented = presentAppNavFromCapabilities(cspBundle, t, {
+  salesPartnerAuthorized: false,
+  growthPartnersAuthorized: false,
+  pendingSellerApplication: true,
+});
+const pendingSeller = pendingPresented.navGroups.find((g) => g.id === "growthPartners");
+assert.ok(pendingSeller);
+assert.deepEqual(
+  pendingSeller!.items.map((item) => item.id),
+  ["growthPartnersHome"],
+);
+assert.equal(pendingSeller!.items[0]?.label, "customerApp.portalStructure.sellerApplication.navPending");
+assert.equal(
+  pendingPresented.navGroups.some((g) => g.id === "salesPartner"),
+  false,
+);
+
+const dualRolePending = presentAppNavFromCapabilities(
+  {
+    ...cspBundle,
+    salesPartnerCommercialAuthorized: true,
+    merchantSellerAuthorized: true,
+  },
+  t,
+  {
+    salesPartnerAuthorized: true,
+    growthPartnersAuthorized: false,
+    salesPartnerCommercialAuthorized: true,
+    merchantSellerAuthorized: true,
+    pendingSellerApplication: true,
+  },
+);
+assert.equal(dualRolePending.navGroups.some((g) => g.id === "salesPartner"), true);
+assert.deepEqual(
+  dualRolePending.navGroups.find((g) => g.id === "growthPartners")?.items.map((item) => item.id),
+  ["growthPartnersHome"],
+);
+assert.equal(dualRolePending.navGroups.some((g) => g.id === "merchantSeller"), true);
+
 console.log("growth-partners-seller-nav.test.ts: ok");

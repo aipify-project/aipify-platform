@@ -7,8 +7,13 @@ import { getDashboardProfile } from "@/lib/tenant/get-profile";
 import { parseAppOrganizationContext } from "@/lib/tenant/resolve-app-organization-context";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  publicSellerPendingReview,
+  sellerApplicationStatusKey,
+} from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { resolveCustomerAvatarPointer } from "./avatar";
 import { loadAccountCompanyProfile } from "./load-company-profile";
+import { mergeSellerCompanyProjection } from "./seller-projection";
 import {
   formatPersonalAddressLines,
   parsePersonalAddressMetadata,
@@ -37,26 +42,34 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     supabase.rpc("get_app_organization_context"),
   ]);
   const context = parseAppOrganizationContext(orgResult.data);
+  const sellerProfile = await loadPublicSellerCanonicalProfile(user.id);
+  const customerId =
+    (context.state === "ready" ? context.customer_id : null) || sellerProfile?.organizationId || null;
   let officialCustomerNumber: string | null = null;
+  let customerPhone: string | null = null;
   let company = null;
-  if (context.state === "ready" && context.customer_id) {
+  if (customerId) {
     try {
       const admin = createServiceRoleClient();
       const [{ data }, companyProfile] = await Promise.all([
         admin
           .from("customers")
-          .select("customer_number")
-          .eq("id", context.customer_id)
+          .select("customer_number, phone")
+          .eq("id", customerId)
           .maybeSingle(),
-        loadAccountCompanyProfile(admin, context.customer_id),
+        loadAccountCompanyProfile(admin, customerId),
       ]);
       officialCustomerNumber = readOfficialCustomerNumber(data?.customer_number);
+      customerPhone = typeof data?.phone === "string" ? data.phone.trim() || null : null;
       company = companyProfile;
     } catch {
       officialCustomerNumber = null;
+      customerPhone = null;
       company = null;
     }
   }
+  const sellerCompany = mergeSellerCompanyProjection(company, sellerProfile);
+  company = sellerCompany.company;
   const role = (profile?.user.role ?? context.user_role ?? "").toLowerCase();
   const canOpenCompanySettings = role.includes("owner") || role.includes("admin");
 
@@ -66,22 +79,20 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
       : {};
   const metadataPhone =
     typeof metadata.phone === "string" ? metadata.phone.trim() || null : null;
-  const phone = (user.phone ?? "").trim() || metadataPhone;
+  const authPhone = (user.phone ?? "").trim() || metadataPhone;
+  const phone = (authPhone || sellerProfile?.phone || customerPhone || null)?.replace(/\s+/g, "") || null;
   const personalAddress = parsePersonalAddressMetadata(metadata);
   const personalAddressLines = formatPersonalAddressLines(personalAddress);
   const personalAddressEditable = !personalAddress.confirmedAt;
 
-  let sellerPayoutAvailable = false;
-  let sellerApplicant = false;
+  let sellerPayoutAvailable = Boolean(sellerProfile);
+  const sellerApplicant = Boolean(sellerProfile);
+  const sellerPendingReview = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
   try {
-    const [access, sellerProfile] = await Promise.all([
-      resolveCommercialPanelAccess({
-        prefer: "auto",
-        includeMembershipSummary: false,
-      }),
-      loadPublicSellerCanonicalProfile(user.id),
-    ]);
-    sellerApplicant = Boolean(sellerProfile);
+    const access = await resolveCommercialPanelAccess({
+      prefer: "auto",
+      includeMembershipSummary: false,
+    });
     sellerPayoutAvailable =
       sellerApplicant ||
       (access.kind === "allowed" &&
@@ -90,14 +101,14 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
           access.source === "tenant_commercial" ||
           access.source === "tenant_seller"));
   } catch {
-    sellerPayoutAvailable = false;
-    sellerApplicant = false;
+    sellerPayoutAvailable = sellerApplicant;
   }
 
   return buildAccountProfileView({
     user: profile?.user ?? null,
     loginEmail: user.email ?? null,
     phone,
+    phoneFromAuth: Boolean(authPhone),
     updatedAt: user.updated_at ?? null,
     avatarUrl: avatarFromAuthMetadata(user.user_metadata),
     context,
@@ -112,5 +123,9 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     personalAddressCountry: personalAddress.country || null,
     sellerPayoutAvailable,
     sellerApplicant,
+    sellerPendingReview,
+    sellerApplicationReference: sellerProfile?.applicationReference ?? null,
+    sellerStatus: sellerProfile ? sellerApplicationStatusKey(sellerProfile) : null,
+    companySubmittedNotVerified: sellerCompany.submittedNotVerified,
   });
 }

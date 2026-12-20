@@ -26,6 +26,8 @@ const LABELS = {
   sellerRoleGrowthPartner: "Growth Partner",
   sellerRoleCertified: "Certified Sales Partner",
   sellerStatusActive: "Active",
+  sellerApplicationPendingProgram: "Seller application",
+  sellerApplicationPendingStatus: "Under review",
 };
 
 function readyContext(overrides: Partial<AppOrganizationContext> = {}): AppOrganizationContext {
@@ -182,6 +184,20 @@ const phantomSellerDisplay = resolveSidebarOrganizationDisplay({
 });
 assert.equal(phantomSellerDisplay.planName, LABELS.sellerRoleGrowthPartner);
 assert.equal(phantomSellerDisplay.statusLabel, LABELS.sellerStatusActive);
+
+const pendingSellerDisplay = resolveSidebarOrganizationDisplay({
+  phase: "ready",
+  context: readyContext({
+    plan_name: null,
+    license_status: null,
+    has_app_access: false,
+  }),
+  profileFallback: null,
+  labels: LABELS,
+  sellerApplicationPending: true,
+});
+assert.equal(pendingSellerDisplay.planName, LABELS.sellerApplicationPendingProgram);
+assert.equal(pendingSellerDisplay.statusLabel, LABELS.sellerApplicationPendingStatus);
 
 const activeSellerSeat = readyContext({
   organization_role: "growth_partner",

@@ -56,7 +56,10 @@ export async function loadPublicSellerCanonicalProfile(
       )
       .eq("auth_user_id", userId)
       .maybeSingle();
-    if (error || !data?.id || typeof data.auth_user_id !== "string") return null;
+    if (error) {
+      throw new Error("public_seller_profile_read_failed");
+    }
+    if (!data?.id || typeof data.auth_user_id !== "string") return null;
 
     const organizationId = asText(data.organization_id);
     let customerStatus: string | null = null;
@@ -75,6 +78,9 @@ export async function loadPublicSellerCanonicalProfile(
           .eq("customer_id", organizationId)
           .maybeSingle(),
       ]);
+      if (customer.error || registration.error) {
+        throw new Error("public_seller_registry_read_failed");
+      }
       customerStatus = asText(customer.data?.status);
       const companyName = asText(customer.data?.company_name);
       customerMarkedRemoved = Boolean(companyName?.startsWith("[removed]"));
@@ -108,8 +114,11 @@ export async function loadPublicSellerCanonicalProfile(
           ? Math.max(0, Math.min(100, Math.floor(data.training_progress_pct)))
           : null,
     };
-  } catch {
-    return null;
+  } catch (error) {
+    if (error instanceof Error && error.message.includes("public_seller_")) {
+      throw error;
+    }
+    throw new Error("public_seller_profile_read_failed");
   }
 }
 

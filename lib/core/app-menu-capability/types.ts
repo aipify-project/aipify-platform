@@ -29,6 +29,10 @@ export type AppMenuCapabilityBundle = {
   capabilities: AppMenuCapability[];
   generatedAt: string;
   merchantSellerAuthorized?: boolean;
+  /** Paid tenant commercial Sales Partner program — independent of CSP identity. */
+  salesPartnerCommercialAuthorized?: boolean;
+  /** Personal Aipify/company seller panel — independent of paid merchant module. */
+  growthPartnersAuthorized?: boolean;
 };
 
 export type AppMenuCapabilityLoadContext = {

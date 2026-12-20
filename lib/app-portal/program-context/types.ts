@@ -50,7 +50,9 @@ export type AppProgramContextSnapshot = {
   preferredSalesPartnerSurface: AppProgramType | null;
 };
 
-export const GROWTH_PARTNERS_MODULE_HREF = "/partners" as const;
+export const GROWTH_PARTNERS_MODULE_HREF = "/app/sales-partner" as const;
+/** Legacy Growth Partners bookmark. Still selects the personal seller program. */
+export const GROWTH_PARTNERS_LEGACY_MODULE_HREF = "/partners" as const;
 export const SALES_PARTNER_COMMERCIAL_MODULE_HREF = "/app/sales-partner" as const;
 
 export const APP_PROGRAM_CONTEXT_CONTRACT_VERSION = "1.0.0" as const;

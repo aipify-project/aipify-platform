@@ -98,22 +98,17 @@ export function buildWorkspacePartnerSummary(input: {
 
   const root = asRecord(input.economyPayload) ?? {};
   const stats = asRecord(root.stats) ?? asRecord(root.summary) ?? root;
+  const salesRows = Array.isArray(input.economyPayload)
+    ? input.economyPayload
+    : Array.isArray(root.sales)
+      ? root.sales
+      : null;
   const registeredSales =
     finiteNumber(stats.registered_sales) ??
-    finiteNumber(stats.converted_customers) ??
-    finiteNumber(stats.total_sales);
-  const pendingCommission =
-    finiteNumber(stats.pending_commissions) ??
-    finiteNumber(stats.pending_commission) ??
-    finiteNumber(stats.commission_pending);
-  const earnedCommission =
-    finiteNumber(stats.earned_commissions) ??
-    finiteNumber(stats.earned_commission) ??
-    finiteNumber(stats.commission_earned);
-  const payableCommission =
-    finiteNumber(stats.payable_commissions) ??
-    finiteNumber(stats.upcoming_payouts) ??
-    finiteNumber(stats.commission_payable);
+    (salesRows ? salesRows.length : null);
+  const pendingCommission = finiteNumber(stats.pending_commissions);
+  const earnedCommission = finiteNumber(stats.earned_commissions);
+  const payableCommission = finiteNumber(stats.payable_commissions);
   const currency =
     typeof stats.currency === "string" && /^[A-Z]{3}$/.test(stats.currency.trim())
       ? stats.currency.trim()

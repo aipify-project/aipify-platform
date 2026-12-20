@@ -71,7 +71,9 @@
     "freeAccountTitle": "Tu cuenta de Aipify está lista",
     "freeAccountMessage": "Esta cuenta aún no tiene un espacio de empresa. Puedes completar la configuración opcional o continuar una solicitud de vendedor.",
     "completeWorkspace": "Completar configuración del espacio",
-    "openSellerApplication": "Abrir solicitud de vendedor"
+    "openSellerApplication": "Abrir solicitud de vendedor",
+    "sellerApplicationPendingProgram": "Solicitud de vendedor",
+    "sellerApplicationPendingStatus": "En revisión"
   },
   "branding": {
     "pulseLabel": "Símbolo de la plataforma Aipify"

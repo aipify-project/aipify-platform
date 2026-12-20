@@ -71,7 +71,9 @@
     "freeAccountTitle": "Din Aipify-konto er klar",
     "freeAccountMessage": "Denne konto har endnu ikke et virksomhedsarbejdsområde. Du kan fuldføre valgfri opsætning af arbejdsområdet eller fortsætte en sælgeransøgning.",
     "completeWorkspace": "Fuldfør opsætning af arbejdsområde",
-    "openSellerApplication": "Åbn sælgeransøgning"
+    "openSellerApplication": "Åbn sælgeransøgning",
+    "sellerApplicationPendingProgram": "Sælgeransøgning",
+    "sellerApplicationPendingStatus": "Under behandling"
   },
   "branding": {
     "pulseLabel": "Aipify-platformsymbol"

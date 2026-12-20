@@ -8921,12 +8921,12 @@
         "activityGaps": "{count} kunskapsluckor",
         "activityComms": "{count} kommunikationer",
         "activityMeetings": "{count} möten",
-                "helpTodayTitle": "Vad Kompis kan hjälpa till med i dag",
+        "helpTodayTitle": "Vad Kompis kan hjälpa till med i dag",
         "helpTodayBody": "Fråga om godkänd intern kunskap, möten och dokument. Svaren stannar inom arbetsytan du har behörighet till.",
         "helpTodayQuestionPolicy": "Vad är vår godkända rutin för det här arbetet?",
         "helpTodayQuestionMeetings": "Vilka möten har jag framöver?",
         "helpTodayQuestionKnowledge": "Var hittar jag den godkända interna vägledningen?",
-"nextActionsTitle": "Rekommenderade nästa steg",
+        "nextActionsTitle": "Rekommenderade nästa steg",
         "nextSubscription": "Granska prenumeration",
         "nextSubscriptionBody": "Kompis Bedrift är inte licensierad här ännu. Öppna prenumerationen för plandetaljer.",
         "nextSupport": "Kontakta support",
@@ -9118,7 +9118,16 @@
       "countryStartAskKompis": "Få hjälp av Kompis",
       "countryStartFallback": "Officiell startvägledning finns inte för det här landet ännu. Kompis kan hjälpa dig att hitta pålitlig offentlig information.",
       "countryStartSourceChecked": "Källa kontrollerad {date}",
-      "countryStartMissingCountry": "Välj ditt land i profilen för att se officiella startkällor."
+      "countryStartMissingCountry": "Välj ditt land i profilen för att se officiella startkällor.",
+      "applicationReference": "Ansökningsreferens",
+      "companySubmittedNote": "Dessa företagsuppgifter skickades in med säljaransökan. Inskickat är inte detsamma som verifierat.",
+      "notApplicable": "Inte tillämpligt",
+      "registryReference": "Registerreferens",
+      "roleSeller": "Säljare",
+      "sellerDescription": "Granska personliga uppgifter, företag och säljarrelation. Inskickad företagsinformation är inte detsamma som verifierad information.",
+      "sellerRelationshipTitle": "Säljarrelation",
+      "sellerStatus": "Säljarstatus",
+      "sellerTitle": "Säljarprofil"
     },
     "workspaceDashboard": {
       "eyebrow": "Arbetsyta",
@@ -9244,7 +9253,15 @@
       "salesClosed": "Försäljningslänkar förblir stängda tills godkännande, certifiering och produkträttigheter är klara.",
       "nextCertWaitingApproval": "Bestått – väntar på godkännande",
       "nextRejected": "Den här ansökan kan inte fortsätta från den här sidan. Öppna support om du behöver hjälp med aktuell status.",
-      "askKompis": "Få hjälp av Buddy"
+      "askKompis": "Få hjälp av Buddy",
+      "homeAttentionBody": "Ansökan {reference} granskas. Slutför profilen och utbetalningsuppgifterna medan du väntar.",
+      "homeAttentionCta": "Öppna ansökningsstatus",
+      "homeAttentionTitle": "Din ansökan granskas",
+      "homeStatus": "Ansökan granskas",
+      "navPending": "Ansökningsstatus",
+      "profileBody": "Granska och slutför personuppgifter, företag och säljarrelation medan ansökan behandlas.",
+      "profileCta": "Öppna profil",
+      "profileTitle": "Slutför profilen"
     }
   }
 }

@@ -8917,12 +8917,12 @@
         "activityGaps": "{count} kunnskapshull",
         "activityComms": "{count} kommunikasjoner",
         "activityMeetings": "{count} møter",
-                "helpTodayTitle": "Hva Kompis kan hjelpe med i dag",
+        "helpTodayTitle": "Hva Kompis kan hjelpe med i dag",
         "helpTodayBody": "Spør om godkjent intern kunnskap, møter og dokumenter. Svarene holder seg innenfor arbeidsrommet du har tilgang til.",
         "helpTodayQuestionPolicy": "Hva er vår godkjente prosedyre for dette arbeidet?",
         "helpTodayQuestionMeetings": "Hvilke møter har jeg fremover?",
         "helpTodayQuestionKnowledge": "Hvor finner jeg den godkjente interne veiledningen?",
-"nextActionsTitle": "Anbefalte neste steg",
+        "nextActionsTitle": "Anbefalte neste steg",
         "nextSubscription": "Se abonnement",
         "nextSubscriptionBody": "Kompis Bedrift er ikke lisensiert her ennå. Åpne abonnement for plandetaljer.",
         "nextSupport": "Kontakt support",
@@ -9114,7 +9114,16 @@
       "countryStartAskKompis": "Få hjelp av Kompis",
       "countryStartFallback": "Offisiell oppstartsveiledning er ikke tilgjengelig for dette landet ennå. Kompis kan hjelpe deg med å finne pålitelig offentlig informasjon.",
       "countryStartSourceChecked": "Kilde kontrollert {date}",
-      "countryStartMissingCountry": "Velg landet ditt i profilen for å se offisielle oppstartskilder."
+      "countryStartMissingCountry": "Velg landet ditt i profilen for å se offisielle oppstartskilder.",
+      "applicationReference": "Søknadsreferanse",
+      "companySubmittedNote": "Disse firmaopplysningene ble sendt inn med selgersøknaden. Innsendt er ikke det samme som verifisert.",
+      "notApplicable": "Ikke aktuelt",
+      "registryReference": "Registerreferanse",
+      "roleSeller": "Selger",
+      "sellerDescription": "Se personlige opplysninger, firma og selgerforhold. Innsendt firmainformasjon er ikke det samme som verifisert informasjon.",
+      "sellerRelationshipTitle": "Selgerforhold",
+      "sellerStatus": "Selgerstatus",
+      "sellerTitle": "Selgerprofil"
     },
     "workspaceDashboard": {
       "eyebrow": "Arbeidsområde",
@@ -9240,7 +9249,15 @@
       "salesClosed": "Salgslenker forblir stengt til godkjenning, sertifisering og produktrettigheter er fullført.",
       "nextCertWaitingApproval": "Bestått – venter på godkjenning",
       "nextRejected": "Denne søknaden kan ikke fortsette fra denne siden. Åpne kundestøtte hvis du trenger hjelp med gjeldende status.",
-      "askKompis": "Få hjelp av Kompis"
+      "askKompis": "Få hjelp av Kompis",
+      "homeAttentionBody": "Søknad {reference} er til vurdering. Fullfør profilen og utbetalingsopplysningene mens du venter.",
+      "homeAttentionCta": "Åpne søknadsstatus",
+      "homeAttentionTitle": "Søknaden din er under behandling",
+      "homeStatus": "Søknaden er under behandling",
+      "navPending": "Søknadsstatus",
+      "profileBody": "Se over og fullfør personlige opplysninger, firma og selgerforhold mens søknaden behandles.",
+      "profileCta": "Åpne profil",
+      "profileTitle": "Fullfør profilen"
     }
   }
 }

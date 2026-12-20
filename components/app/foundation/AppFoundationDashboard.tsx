@@ -90,6 +90,13 @@ export type AppFoundationDashboardProps = {
   licenseStatusTone?: "emerald" | "amber" | "slate";
   attentionItems: FoundationAttentionItem[];
   helpHref: string;
+  hideCustomerBillingActions?: boolean;
+  pendingSellerApplication?: {
+    title: string;
+    body: string;
+    cta: string;
+    href: string;
+  } | null;
 };
 
 function DashboardIcon({ path }: { path: string }) {
@@ -121,6 +128,8 @@ export function AppFoundationDashboard({
   licenseStatusTone = "slate",
   attentionItems,
   helpHref,
+  hideCustomerBillingActions = false,
+  pendingSellerApplication = null,
 }: AppFoundationDashboardProps) {
   const greeting =
     greetingPeriod === "morning"
@@ -173,6 +182,19 @@ export function AppFoundationDashboard({
           }
         />
 
+        {pendingSellerApplication ? (
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5" role="status">
+            <h2 className="text-base font-semibold text-amber-950">{pendingSellerApplication.title}</h2>
+            <p className="mt-2 text-sm text-amber-900">{pendingSellerApplication.body}</p>
+            <Link
+              href={pendingSellerApplication.href}
+              className="mt-4 inline-flex rounded-[var(--app-radius-md)] bg-[image:var(--app-primary-gradient)] px-4 py-2 text-sm font-medium text-white"
+            >
+              {pendingSellerApplication.cta}
+            </Link>
+          </section>
+        ) : null}
+
         <section className="space-y-3" aria-labelledby="foundation-quick-heading">
           <div>
             <h2 id="foundation-quick-heading" className="text-lg font-semibold text-aipify-text">
@@ -199,18 +221,22 @@ export function AppFoundationDashboard({
                 {labels.openBedrift}
               </Link>
             ) : null}
-            <Link
-              href={FOUNDATION_NAV_BINDINGS.accountSubscription}
-              className="inline-flex rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-card)] px-4 py-2 text-sm font-medium text-[var(--app-text)] transition hover:bg-[var(--app-soft-surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-            >
-              {labels.openSubscription}
-            </Link>
-            <Link
-              href={FOUNDATION_NAV_BINDINGS.accountInvoices}
-              className="inline-flex rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-card)] px-4 py-2 text-sm font-medium text-[var(--app-text)] transition hover:bg-[var(--app-soft-surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
-            >
-              {labels.openInvoices}
-            </Link>
+            {hideCustomerBillingActions ? null : (
+              <>
+                <Link
+                  href={FOUNDATION_NAV_BINDINGS.accountSubscription}
+                  className="inline-flex rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-card)] px-4 py-2 text-sm font-medium text-[var(--app-text)] transition hover:bg-[var(--app-soft-surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                >
+                  {labels.openSubscription}
+                </Link>
+                <Link
+                  href={FOUNDATION_NAV_BINDINGS.accountInvoices}
+                  className="inline-flex rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-card)] px-4 py-2 text-sm font-medium text-[var(--app-text)] transition hover:bg-[var(--app-soft-surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
+                >
+                  {labels.openInvoices}
+                </Link>
+              </>
+            )}
             <Link
               href={FOUNDATION_NAV_BINDINGS.kompisWebModules}
               className="inline-flex rounded-[var(--app-radius-md)] border border-[var(--app-border)] bg-[var(--app-card)] px-4 py-2 text-sm font-medium text-[var(--app-text)] transition hover:bg-[var(--app-soft-surface)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
@@ -259,7 +285,7 @@ export function AppFoundationDashboard({
                 </li>
               ))}
             </ul>
-          ) : (
+          ) : pendingSellerApplication ? null : (
             <AppEmptyState
               variant="compact"
               title={labels.attentionEmptyTitle}

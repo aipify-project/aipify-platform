@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { mapSellerAuthorizedCompaniesPayload } from "./seller-authorized-companies-load";
+import {
+  mapSellerAuthorizedCompaniesPayload,
+  resolveMerchantSellerCompanyId,
+} from "./seller-authorized-companies-load";
 
 assert.deepEqual(mapSellerAuthorizedCompaniesPayload(null), []);
 assert.deepEqual(
@@ -44,5 +47,32 @@ assert.deepEqual(mapped[1], {
   programId: null,
   membershipId: null,
 });
+
+assert.equal(resolveMerchantSellerCompanyId([], "org-1"), null);
+assert.equal(
+  resolveMerchantSellerCompanyId([{ companyId: "org-1" }], null),
+  "org-1",
+);
+assert.equal(
+  resolveMerchantSellerCompanyId(
+    [{ companyId: "org-1" }, { companyId: "org-2" }],
+    "org-2",
+  ),
+  "org-2",
+);
+assert.equal(
+  resolveMerchantSellerCompanyId(
+    [{ companyId: "org-1" }, { companyId: "org-2" }],
+    null,
+  ),
+  null,
+);
+assert.equal(
+  resolveMerchantSellerCompanyId(
+    [{ companyId: "org-1" }, { companyId: "org-2" }],
+    "org-9",
+  ),
+  null,
+);
 
 console.log("seller-authorized-companies-load.test.ts: ok");

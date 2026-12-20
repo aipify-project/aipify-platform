@@ -27,8 +27,8 @@ const owned = buildEntitledModuleEntryCards({
   },
   growthPartnersAuthorized: true,
 });
-assert.equal(owned.length, 4);
-assert.equal(owned.filter((c) => c.id === "growth_partners")[0]?.openHref, "/partners");
+assert.equal(owned.length, 3);
+assert.equal(owned.some((c) => c.id === "growth_partners"), false);
 
 const views = presentModuleEntryCards(owned, labels);
 assert.equal(views.find((c) => c.id === "kompis_web")?.title, "Buddy Web");
@@ -43,9 +43,6 @@ const cspOnly = buildEntitledModuleEntryCards({
   },
   growthPartnersAuthorized: true,
 });
-assert.deepEqual(
-  cspOnly.map((c) => c.id),
-  ["growth_partners"],
-);
+assert.deepEqual(cspOnly.map((c) => c.id), []);
 
 console.log("module-cards.test.ts: ok");

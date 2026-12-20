@@ -158,11 +158,23 @@ export function WorkspaceDashboardPanel({
           description={labels.description}
           contextLabel={contextBits.join(" · ")}
           status={
-            bundle.licenseStatusLabel
-              ? { label: bundle.licenseStatusLabel, tone: bundle.licenseStatusTone }
-              : undefined
+            bundle.pendingSellerApplication
+              ? { label: labels.pendingSellerTitle, tone: "amber" }
+              : bundle.licenseStatusLabel
+                ? { label: bundle.licenseStatusLabel, tone: bundle.licenseStatusTone }
+                : undefined
           }
         />
+
+        {bundle.pendingSellerApplication ? (
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5" role="status">
+            <h2 className="text-base font-semibold text-amber-950">{labels.pendingSellerTitle}</h2>
+            <p className="mt-2 text-sm text-amber-900">{labels.pendingSellerBody}</p>
+            <Link href="/app/sales-partner" className={BTN_PRIMARY}>
+              {labels.pendingSellerCta}
+            </Link>
+          </section>
+        ) : null}
 
         <p className="text-sm text-[var(--app-text-muted)]">
           {labels.lastUpdated}: {generatedLabel}

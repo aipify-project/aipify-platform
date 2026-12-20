@@ -43,9 +43,11 @@ import {
 } from "@/lib/tenant/resolve-app-layout-branch";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import {
+  loadPublicSellerCanonicalProfile,
   publicSellerCancelledRegistryStatusAccess,
   publicSellerExistingApplicationAccess,
 } from "@/lib/platform/public-seller-canonical-csp";
+import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import { bindRegistrationAttribution } from "@/lib/registration/bind-registration-attribution";
 import {
@@ -183,13 +185,16 @@ export default async function AppLayout({
   let academyLearnerAllowed = false;
   let cancelledSellerStatusVisible = false;
   let existingSellerApplicationVisible = false;
+  let pendingSellerApplication = false;
   if (sessionUser) {
     const sellerAccess = await resolveCommercialPanelAccess({
       prefer: "auto",
       includeMembershipSummary: false,
     });
-    sellerPanelAllowed = sellerAccess.kind === "allowed";
-    existingSellerApplicationVisible = await publicSellerExistingApplicationAccess(sessionUser.id);
+    const sellerProfile = await loadPublicSellerCanonicalProfile(sessionUser.id);
+    pendingSellerApplication = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
+    sellerPanelAllowed = sellerAccess.kind === "allowed" && !pendingSellerApplication;
+    existingSellerApplicationVisible = Boolean(sellerProfile);
     if (!sellerPanelAllowed) {
       cancelledSellerStatusVisible = await publicSellerCancelledRegistryStatusAccess(sessionUser.id);
       academyLearnerAllowed = (
@@ -211,6 +216,7 @@ export default async function AppLayout({
     sellerPanelAllowed ||
     cancelledSellerStatusVisible ||
     existingSellerApplicationVisible ||
+    pendingSellerApplication ||
     academyLearnerAllowed;
   const sellerNeedsAppShell =
     layoutBranch !== "shell" &&
@@ -369,9 +375,17 @@ export default async function AppLayout({
 
       if (applySellerNav) {
         const sellerPresented = presentAppNavFromCapabilities(capabilityBundle, t, {
-          salesPartnerAuthorized: true,
-          growthPartnersAuthorized: true,
+          salesPartnerAuthorized: pendingSellerApplication
+            ? capabilityBundle.salesPartnerCommercialAuthorized === true
+            : capabilityBundle.growthPartnersAuthorized === true ||
+              capabilityBundle.salesPartnerCommercialAuthorized === true ||
+              capabilityBundle.merchantSellerAuthorized === true,
+          growthPartnersAuthorized:
+            pendingSellerApplication ? false : capabilityBundle.growthPartnersAuthorized === true,
+          salesPartnerCommercialAuthorized:
+            capabilityBundle.salesPartnerCommercialAuthorized === true,
           merchantSellerAuthorized: capabilityBundle.merchantSellerAuthorized === true,
+          pendingSellerApplication,
         });
         navGroups = sellerPresented.navGroups;
         navConfig = sellerPresented.navConfig;
@@ -431,8 +445,17 @@ export default async function AppLayout({
       navSearchIndex = buildAppNavSearchIndex(navGroups, navConfig, t);
       if (applySellerNav) {
         const sellerPresented = presentAppNavFromCapabilities(closedBundle, t, {
-          salesPartnerAuthorized: true,
-          growthPartnersAuthorized: true,
+          salesPartnerAuthorized: pendingSellerApplication
+            ? closedBundle.salesPartnerCommercialAuthorized === true
+            : closedBundle.growthPartnersAuthorized === true ||
+              closedBundle.salesPartnerCommercialAuthorized === true ||
+              closedBundle.merchantSellerAuthorized === true,
+          growthPartnersAuthorized:
+            pendingSellerApplication ? false : closedBundle.growthPartnersAuthorized === true,
+          salesPartnerCommercialAuthorized:
+            closedBundle.salesPartnerCommercialAuthorized === true,
+          merchantSellerAuthorized: closedBundle.merchantSellerAuthorized === true,
+          pendingSellerApplication,
         });
         navGroups = sellerPresented.navGroups;
         navConfig = sellerPresented.navConfig;
@@ -492,6 +515,12 @@ export default async function AppLayout({
           companyFallbackName={t("shell.topbar.companyFallback")}
           companyNameOverride={serverWorkspaceName ?? undefined}
           signOutLabel={t("shell.signOut")}
+          sellerApplicationPending={pendingSellerApplication}
+          roleDisplayOverride={
+            pendingSellerApplication || existingSellerApplicationVisible
+              ? t("customerApp.portalStructure.accountProfile.roleSeller")
+              : null
+          }
           roleLabels={{
             owner: t("shell.roles.owner"),
             admin: t("shell.roles.admin"),

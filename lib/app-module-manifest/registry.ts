@@ -52,7 +52,7 @@ export const APP_SOFTWARE_MODULE_MANIFESTS: readonly ModuleManifest[] = [
   },
   {
     moduleKey: "sales_partner",
-    productBindings: ["sales_partner", "certified_sales_partner"],
+    productBindings: ["sales_partner", "sales_partner_commercial"],
     productContextId: null,
     labelKey: "customerApp.portalStructure.navGroups.salesPartner",
     iconToken: "salesPartner",
@@ -81,7 +81,7 @@ export const APP_SOFTWARE_MODULE_MANIFESTS: readonly ModuleManifest[] = [
     productContextId: null,
     labelKey: "customerApp.portalStructure.navGroups.growthPartners",
     iconToken: "growthPartners",
-    canonicalRoute: "/partners",
+    canonicalRoute: FOUNDATION_NAV_BINDINGS.salesPartnerOverview,
     sortOrder: 40,
     readiness: "activated",
     accessPolicy: "growth_partner_identity",

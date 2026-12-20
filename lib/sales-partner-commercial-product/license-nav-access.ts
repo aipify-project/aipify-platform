@@ -10,6 +10,11 @@ import {
   authUserHasSellerPanelAccess,
   userHasCspPartnerAccess,
 } from "@/lib/certified-sales-partner/partner-access";
+import {
+  loadPublicSellerCanonicalProfile,
+  publicSellerApprovedPortalAccess,
+} from "@/lib/platform/public-seller-canonical-csp";
+import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { readTenantCommercialLicenseForOwner } from "./commercial-license-read";
 
 export type SalesPartnerNavAccessSource =
@@ -25,6 +30,7 @@ export type SalesPartnerNavAccess = {
   growthAuthorized: boolean;
   commercialAuthorized: boolean;
   merchantSellerAuthorized: boolean;
+  pendingSellerApplication: boolean;
   source: SalesPartnerNavAccessSource;
 };
 
@@ -39,8 +45,27 @@ export async function resolveSalesPartnerNavAccess(
 ): Promise<SalesPartnerNavAccess> {
   const sellingAuthorized =
     (await userHasCspPartnerAccess(supabase, authUserId).catch(() => false)) === true;
+  let approvedPublicSeller = false;
+  let pendingSellerApplication = false;
+  let profileReadFailed = false;
+  try {
+    approvedPublicSeller = await publicSellerApprovedPortalAccess(authUserId);
+    const pendingProfile = await loadPublicSellerCanonicalProfile(authUserId);
+    pendingSellerApplication = Boolean(
+      pendingProfile && publicSellerPendingReview(pendingProfile) && !approvedPublicSeller,
+    );
+  } catch {
+    // Read failure is not "no application" and must not drop independent commercial rights.
+    profileReadFailed = true;
+    approvedPublicSeller = false;
+    pendingSellerApplication = false;
+  }
   const growthAuthorized =
-    sellingAuthorized || (await authUserHasSellerPanelAccess(authUserId).catch(() => false));
+    sellingAuthorized ||
+    approvedPublicSeller ||
+    (!profileReadFailed &&
+      !pendingSellerApplication &&
+      (await authUserHasSellerPanelAccess(authUserId).catch(() => false)));
 
   let commercialAuthorized = false;
   if (tenantId) {
@@ -73,6 +98,7 @@ export async function resolveSalesPartnerNavAccess(
       growthAuthorized: true,
       commercialAuthorized: true,
       merchantSellerAuthorized,
+      pendingSellerApplication,
       source: "both",
     };
   }
@@ -82,6 +108,7 @@ export async function resolveSalesPartnerNavAccess(
       growthAuthorized: false,
       commercialAuthorized: true,
       merchantSellerAuthorized,
+      pendingSellerApplication,
       source: "tenant_commercial",
     };
   }
@@ -91,6 +118,7 @@ export async function resolveSalesPartnerNavAccess(
       growthAuthorized: true,
       commercialAuthorized: false,
       merchantSellerAuthorized,
+      pendingSellerApplication,
       source: "csp",
     };
   }
@@ -100,15 +128,17 @@ export async function resolveSalesPartnerNavAccess(
       growthAuthorized: false,
       commercialAuthorized: false,
       merchantSellerAuthorized: true,
+      pendingSellerApplication,
       source: "tenant_seller",
     };
   }
   return {
-    authorized: false,
+    authorized: pendingSellerApplication,
     growthAuthorized: false,
     commercialAuthorized: false,
-    merchantSellerAuthorized: false,
-    source: "none",
+    merchantSellerAuthorized,
+    pendingSellerApplication,
+    source: pendingSellerApplication ? "csp" : "none",
   };
 }
 

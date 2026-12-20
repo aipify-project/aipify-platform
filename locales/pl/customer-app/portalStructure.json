@@ -7855,12 +7855,12 @@
         "activityGaps": "{count} luk wiedzy",
         "activityComms": "{count} komunikatów",
         "activityMeetings": "{count} spotkań",
-                "helpTodayTitle": "W czym Buddy może dziś pomóc",
+        "helpTodayTitle": "W czym Buddy może dziś pomóc",
         "helpTodayBody": "Zapytaj o zatwierdzoną wiedzę wewnętrzną, spotkania i dokumenty. Odpowiedzi pozostają w przestrzeni, do której masz dostęp.",
         "helpTodayQuestionPolicy": "Jaka jest nasza zatwierdzona procedura tej pracy?",
         "helpTodayQuestionMeetings": "Jakie spotkania mam w najbliższym czasie?",
         "helpTodayQuestionKnowledge": "Gdzie znajdę zatwierdzone wewnętrzne wskazówki?",
-"nextActionsTitle": "Zalecane następne kroki",
+        "nextActionsTitle": "Zalecane następne kroki",
         "nextSubscription": "Sprawdź subskrypcję",
         "nextSubscriptionBody": "Buddy Business nie ma jeszcze licencji tutaj. Otwórz subskrypcję, aby zobaczyć plan.",
         "nextSupport": "Kontakt z pomocą",
@@ -8052,7 +8052,16 @@
       "countryStartAskKompis": "Uzyskaj pomoc od Buddy",
       "countryStartFallback": "Oficjalne wskazówki dotyczące startu nie są jeszcze dostępne dla tego kraju. Buddy może pomóc znaleźć wiarygodne informacje publiczne.",
       "countryStartSourceChecked": "Źródło sprawdzone {date}",
-      "countryStartMissingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu."
+      "countryStartMissingCountry": "Wybierz kraj w profilu, aby zobaczyć oficjalne źródła dotyczące startu.",
+      "applicationReference": "Numer wniosku",
+      "companySubmittedNote": "Te dane firmy zostały przesłane wraz z wnioskiem sprzedawcy. Dane przesłane to nie to samo co dane zweryfikowane.",
+      "notApplicable": "Nie dotyczy",
+      "registryReference": "Numer w rejestrze",
+      "roleSeller": "Sprzedawca",
+      "sellerDescription": "Sprawdź dane osobowe, firmę i relację sprzedawcy. Przesłane dane firmy to nie to samo co dane zweryfikowane.",
+      "sellerRelationshipTitle": "Relacja sprzedawcy",
+      "sellerStatus": "Status sprzedawcy",
+      "sellerTitle": "Profil sprzedawcy"
     },
     "workspaceDashboard": {
       "eyebrow": "Obszar roboczy",
@@ -8178,7 +8187,15 @@
       "salesClosed": "Linki sprzedażowe pozostają zamknięte, dopóki zatwierdzenie, certyfikacja i prawa produktowe nie zostaną ukończone.",
       "nextCertWaitingApproval": "Zdane – oczekuje na zatwierdzenie",
       "nextRejected": "Tego wniosku nie można kontynuować z tej strony. Otwórz pomoc, jeśli potrzebujesz wsparcia dotyczącego bieżącego statusu.",
-      "askKompis": "Uzyskaj pomoc od Buddy"
+      "askKompis": "Uzyskaj pomoc od Buddy",
+      "homeAttentionBody": "Wniosek {reference} jest weryfikowany. Uzupełnij profil i dane wypłaty, czekając na decyzję.",
+      "homeAttentionCta": "Otwórz status wniosku",
+      "homeAttentionTitle": "Twój wniosek jest w trakcie weryfikacji",
+      "homeStatus": "Wniosek jest w trakcie weryfikacji",
+      "navPending": "Status wniosku",
+      "profileBody": "Sprawdź i uzupełnij dane osobowe, firmę oraz relację sprzedawcy, gdy wniosek jest weryfikowany.",
+      "profileCta": "Otwórz profil",
+      "profileTitle": "Uzupełnij profil"
     }
   }
 }
