@@ -14,6 +14,28 @@ function asString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
 }
 
+async function assignStudioCourseCategory(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  courseId: string,
+  categoryId: string,
+) {
+  const assigned = await supabase.rpc("assign_academy_studio_course_category", {
+    p_course_id: courseId,
+    p_category_id: categoryId,
+  });
+  if (assigned.error) {
+    if (isMissingAcademyRpcError(assigned.error.message)) {
+      return NextResponse.json({ error: "categories_unavailable" }, { status: 503 });
+    }
+    return NextResponse.json({ error: assigned.error.message }, { status: 400 });
+  }
+  const row = (assigned.data ?? {}) as { ok?: boolean; error?: string };
+  if (row.ok === false) {
+    return NextResponse.json({ error: row.error ?? "category_unavailable" }, { status: 400 });
+  }
+  return null;
+}
+
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();
@@ -92,10 +114,17 @@ export async function POST(request: Request) {
       const createdId = asString(created.course?.id);
       const categoryId = asString(payload.category_id);
       if (createdId && categoryId) {
-        await supabase.rpc("assign_academy_studio_course_category", {
-          p_course_id: createdId,
-          p_category_id: categoryId,
-        });
+        const assigned = await assignStudioCourseCategory(supabase, createdId, categoryId);
+        if (assigned) return assigned;
+      }
+    }
+
+    if (body.action === "update_course") {
+      const studioCourseId = asString(payload.course_id);
+      const categoryId = asString(payload.category_id);
+      if (studioCourseId && categoryId) {
+        const assigned = await assignStudioCourseCategory(supabase, studioCourseId, categoryId);
+        if (assigned) return assigned;
       }
     }
 
@@ -170,10 +199,8 @@ export async function POST(request: Request) {
         }
         const categoryId = asString(payload.category_id);
         if (categoryId) {
-          await supabase.rpc("assign_academy_studio_course_category", {
-            p_course_id: studioCourseId,
-            p_category_id: categoryId,
-          });
+          const assigned = await assignStudioCourseCategory(supabase, studioCourseId, categoryId);
+          if (assigned) return assigned;
         }
         const actionRow = (data ?? {}) as { ok?: boolean; title?: string };
         const sellerSyncFailed = Boolean(sellerCatalog && sellerCatalog.ok === false);

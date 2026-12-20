@@ -239,7 +239,9 @@
     "categorySaved": "Категорію збережено.",
     "categoryArchived": "Категорію архівовано.",
     "archiveCourse": "Архівувати курс",
-    "courseArchived": "Курс архівовано."
+    "courseArchived": "Курс архівовано.",
+    "moveCategoryUp": "Перемістити вгору",
+    "moveCategoryDown": "Перемістити вниз"
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

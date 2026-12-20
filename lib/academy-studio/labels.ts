@@ -169,5 +169,7 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
     categoryArchived: t(`${namespace}.categoryArchived`),
     archiveCourse: t(`${namespace}.archiveCourse`),
     courseArchived: t(`${namespace}.courseArchived`),
+    moveCategoryUp: t(`${namespace}.moveCategoryUp`),
+    moveCategoryDown: t(`${namespace}.moveCategoryDown`),
   };
 }

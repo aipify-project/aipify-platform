@@ -188,4 +188,6 @@ export type AcademyStudioLabels = {
   categoryArchived?: string;
   archiveCourse?: string;
   courseArchived?: string;
+  moveCategoryUp?: string;
+  moveCategoryDown?: string;
 };

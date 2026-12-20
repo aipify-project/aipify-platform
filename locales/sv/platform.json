@@ -11741,6 +11741,8 @@
     "categorySaved": "Kategorin är sparad.",
     "categoryArchived": "Kategorin är arkiverad.",
     "archiveCourse": "Arkivera kurs",
-    "courseArchived": "Kursen är arkiverad."
+    "courseArchived": "Kursen är arkiverad.",
+    "moveCategoryUp": "Flytta upp",
+    "moveCategoryDown": "Flytta ned"
   }
 }
