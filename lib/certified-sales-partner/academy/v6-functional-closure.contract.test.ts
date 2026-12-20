@@ -68,6 +68,8 @@ assert.match(participantsApi, /list_academy_studio_participants/);
 assert.match(progressApi, /record_academy_studio_lesson_progress/);
 assert.match(player, /AcademyModuleContentView/);
 assert.match(player, /\/progress/);
+assert.match(player, /formatLedgerPercent/);
+assert.match(player, /catalogHref/);
 assert.match(catalogApi, /last_module_order/);
 assert.match(catalogApi, /content: asRecord\(item.content\)/);
 assert.match(studio, /\/api\/academy-studio\/certificates/);

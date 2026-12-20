@@ -7,17 +7,25 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { LearnerCatalog, LearnerCourse } from "@/lib/aipify/academy";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { AcademyModuleContentView } from "@/components/app/academy/AcademyModuleContentView";
+import { formatLedgerPercent, ledgerNumericText } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 
 type Props = {
   courseId: string;
   labels: Record<string, string>;
+  locale?: string;
+  catalogHref?: string;
 };
 
 function lessonStorageKey(courseId: string): string {
   return `aipify.academy.lesson.${courseId}`;
 }
 
-export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
+export function AcademyCoursePlayerPanel({
+  courseId,
+  labels,
+  locale = "en",
+  catalogHref = "/app/academy?tab=catalog",
+}: Props) {
   const router = useRouter();
   const [course, setCourse] = useState<LearnerCourse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -181,7 +189,7 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
           <button type="button" onClick={() => void load()} className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm text-white">
             {labels.retry}
           </button>
-          <Link href="/app/academy?tab=catalog" className="rounded-lg border border-gray-200 px-4 py-2 text-sm">
+          <Link href={catalogHref} className="rounded-lg border border-gray-200 px-4 py-2 text-sm">
             {labels.backToCatalog}
           </Link>
         </div>
@@ -195,17 +203,21 @@ export function AcademyCoursePlayerPanel({ courseId, labels }: Props) {
   const progressPct =
     course.progress?.progress_pct ??
     (lessons.length > 0 ? Math.round(((lessonIndex + (completed ? 1 : 0)) / lessons.length) * 100) : 0);
+  const progressLabel = ledgerNumericText(
+    formatLedgerPercent(progressPct, locale),
+    labels.contentUnavailable ?? "",
+  );
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href="/app/academy?tab=catalog" className="text-sm font-medium text-[#7C3AED]">
+        <Link href={catalogHref} className="text-sm font-medium text-[#7C3AED]">
           {labels.backToCatalog}
         </Link>
         <p className="text-xs text-gray-500">
           {course.issuer_name ?? labels.issuerAipify}
           {course.category_title ? ` · ${course.category_title}` : ""}
-          {` · ${progressPct}%`}
+          {` · ${progressLabel}`}
         </p>
       </div>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,28%)_minmax(0,1fr)]">
