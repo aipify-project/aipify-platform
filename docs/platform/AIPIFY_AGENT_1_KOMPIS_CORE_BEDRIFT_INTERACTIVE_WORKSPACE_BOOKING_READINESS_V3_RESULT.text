@@ -41,6 +41,8 @@ Missing runtime links found and repaired in ordinary code:
      is true. Company knowledge stays separate from Aipify global knowledge.
   3. Platform Kompis ask and the APP Kompis dock did not enforce the official
      Academy exam lock. Both now follow the existing exam-lock contract.
+  4. Company documents were searchable in the documents hub, but not on the
+     Kompis ask path. Published authorized documents now attach as sources.
 
 Original knowledge coverage:
   Core retrieval still uses companion-platform-knowledge search + authorized
@@ -123,7 +125,7 @@ BOOKING_PRESENTATION_READINESS ........ CODE_PATH (canConfirm=false)
 BOOKING_MODULE_STARTED ................ false
 AUTHENTICATED_PRODUCTION_E2E .......... NOT_RUN
 VISUAL_QA ............................. NOT_RUN
-CODE_LIVE ............................. false
+CODE_LIVE ............................. PARTIAL (#1262 LIVE on app.aipify.ai / aipify.ai; follow-up #1263 pending)
 OVERALL_COMPLETE ...................... false
 
 Owner action still required:
