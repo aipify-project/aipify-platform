@@ -839,7 +839,10 @@
         "profileChangeTitle": "Change to customer or company details",
         "profileChangeDescription": "Describe which customer or company fields need updating (name, phone, address). Do not include passwords or payment details."
       },
-      "requestCreated": "Support request created"
+      "requestCreated": "Support request created",
+      "loadErrorTitle": "Customer service could not be loaded",
+      "loadErrorBody": "Customer service cases need an active workspace. You can still use Buddy help from your seller welcome while the application is reviewed.",
+      "retry": "Try again"
     },
     "supportHistory": {
       "eyebrow": "SUPPORT",

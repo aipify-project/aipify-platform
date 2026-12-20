@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { SUPPORT_ASSISTANT_CONTEXT_STORAGE_KEY } from "@/lib/app-portal/support-assistant";
 import {
@@ -50,6 +51,7 @@ type SenderContext = {
 
 export function SupportRequestsCenterPanel({ labels, locale }: Props) {
   const [data, setData] = useState<SupportRequestListResponse | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [view, setView] = useState<SupportInboxView>("all");
   const [category, setCategory] = useState("");
@@ -72,12 +74,18 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadFailed(false);
     const params = new URLSearchParams();
     if (category) params.set("category", category);
     if (priority) params.set("priority", priority);
     if (search.trim()) params.set("search", search.trim());
     const res = await fetch(`/api/aipify/support-requests?${params}`);
-    if (res.ok) setData(parseSupportRequestList(await res.json()));
+    if (res.ok) {
+      setData(parseSupportRequestList(await res.json()));
+    } else {
+      setData(null);
+      setLoadFailed(true);
+    }
     setLoading(false);
   }, [category, priority, search]);
 
@@ -268,6 +276,18 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
       <div className={`${AppLayoutClasses.pageWidth} flex min-h-[40vh] flex-col items-center justify-center text-center`}>
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-violet-200 border-t-violet-600" aria-hidden />
         <p className="sr-only">{labels.loading}</p>
+      </div>
+    );
+  }
+
+  if (loadFailed && !data) {
+    return (
+      <div className={`${AppLayoutClasses.pageWidth} space-y-5`}>
+        <PlatformEmptyState
+          title={labels.loadErrorTitle}
+          message={labels.loadErrorBody}
+          primaryAction={{ label: labels.retry, onClick: () => void load() }}
+        />
       </div>
     );
   }

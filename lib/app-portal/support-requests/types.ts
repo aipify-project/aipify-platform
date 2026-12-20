@@ -121,6 +121,9 @@ export type SupportRequestsLabels = {
   title: string;
   subtitle: string;
   loading: string;
+  loadErrorTitle: string;
+  loadErrorBody: string;
+  retry: string;
   emptyTitle: string;
   emptyBody: string;
   emptyAction: string;

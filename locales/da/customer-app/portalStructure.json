@@ -2004,7 +2004,10 @@
         "profileChangeDescription": "Beskriv hvilke kunde- eller firmafelter der skal opdateres (navn, telefon, adresse). Medtag ikke adgangskoder eller betalingsoplysninger.",
         "dismissSuccess": "Luk"
       },
-      "requestCreated": "Kundeservicehenvendelse oprettet"
+      "requestCreated": "Kundeservicehenvendelse oprettet",
+      "loadErrorTitle": "Kundeservice kunne ikke indlæses",
+      "loadErrorBody": "Kundeservicesager kræver et aktivt arbejdsområde. Du kan stadig bruge Kompis-hjælpen fra sælgerens velkomst, mens ansøgningen behandles.",
+      "retry": "Prøv igen"
     },
     "supportHistory": {
       "eyebrow": "SUPPORT",

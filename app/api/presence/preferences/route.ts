@@ -7,6 +7,7 @@ import {
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { createClient } from "@/lib/supabase/server";
+import { loadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import {
   logPreferencesRouteDiagnostic,
   normalizePreferencesRpcPayload,
@@ -111,14 +112,17 @@ export async function PATCH(request: Request) {
     }
 
     const access = await requireReadyAppPortalContext(supabase);
-    if (!access.ok) return access.response;
-
-    const permission = await requireOrganizationViewPermission(
-      supabase,
-      "settings.view",
-      "settings.manage",
-    );
-    if (!permission.ok) return permission.response;
+    if (!access.ok) {
+      const sellerProfile = await loadPublicSellerCanonicalProfile(user.id);
+      if (!sellerProfile) return access.response;
+    } else {
+      const permission = await requireOrganizationViewPermission(
+        supabase,
+        "settings.view",
+        "settings.manage",
+      );
+      if (!permission.ok) return permission.response;
+    }
 
     const { data, error } = await supabase.rpc("update_presence_notification_preferences", {
       p_quiet_hours_mode: body.quiet_hours_mode ?? null,

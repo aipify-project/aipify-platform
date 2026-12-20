@@ -713,7 +713,10 @@
         "profileChangeDescription": "Opisz, które pola klienta lub firmy wymagają aktualizacji (imię, telefon, adres). Nie podawaj haseł ani danych płatniczych.",
         "dismissSuccess": "Zamknij"
       },
-      "requestCreated": "Zgłoszenie do obsługi utworzone"
+      "requestCreated": "Zgłoszenie do obsługi utworzone",
+      "loadErrorTitle": "Nie udało się wczytać obsługi klienta",
+      "loadErrorBody": "Sprawy obsługi klienta wymagają aktywnej przestrzeni roboczej. Nadal możesz skorzystać z pomocy Buddy na stronie powitalnej sprzedawcy, gdy wniosek jest rozpatrywany.",
+      "retry": "Spróbuj ponownie"
     },
     "supportAssistant": {
       "title": "Support Assistant",

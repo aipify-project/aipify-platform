@@ -2004,7 +2004,10 @@
         "profileChangeDescription": "Beskriv vilka kund- eller företagsfält som ska uppdateras (namn, telefon, adress). Inkludera inte lösenord eller betalningsuppgifter.",
         "dismissSuccess": "Stäng"
       },
-      "requestCreated": "Kundserviceärende skapat"
+      "requestCreated": "Kundserviceärende skapat",
+      "loadErrorTitle": "Kundservice kunde inte laddas",
+      "loadErrorBody": "Kundserviceärenden kräver en aktiv arbetsyta. Du kan fortfarande använda Kompis-hjälpen från säljarvälkomsten medan ansökan granskas.",
+      "retry": "Försök igen"
     },
     "supportHistory": {
       "eyebrow": "SUPPORT",
