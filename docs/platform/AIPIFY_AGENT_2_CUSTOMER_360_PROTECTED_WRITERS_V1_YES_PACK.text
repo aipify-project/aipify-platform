@@ -47,7 +47,7 @@ WHAT THESE WRITERS DO
 ================================================================================
 IMMUTABLE ARTIFACTS
 ================================================================================
-Git commit SHA: 4fbc8e5754b7e693630b92abcec2933fc8f917f9
+Git commit SHA: 3bed9690b37ebadbb99418b0907be807fa8adf7a
 
 | # | File | SHA256 |
 |---|------|--------|
@@ -58,14 +58,15 @@ Git commit SHA: 4fbc8e5754b7e693630b92abcec2933fc8f917f9
 | 5 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql | ec910d1316b0bc5807b95f4cea5bc26c2b380f153ce6e06151cc7e2ebccd2a00 |
 | 6 | docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql | 1f710f0fe06b483b0bc475c2b328b58f7bd9f68266e61b5c3dc78e89d0b74bb9 |
 
-Direct links (commit 8fb04222af3ea23eb4f3055a6a79fe060700d2c0):
-https://github.com/aipify-project/aipify-platform/blob/4fbc8e5754b7e693630b92abcec2933fc8f917f9/supabase/migrations/candidates/20261220123000_platform_customer_legal_identity_write_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/4fbc8e5754b7e693630b92abcec2933fc8f917f9/supabase/migrations/candidates/20261220123000_platform_customer_legal_identity_write_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/4fbc8e5754b7e693630b92abcec2933fc8f917f9/supabase/migrations/candidates/20261220124000_platform_organization_admin_invite_v1.sql
-https://github.com/aipify-project/aipify-platform/blob/4fbc8e5754b7e693630b92abcec2933fc8f917f9/supabase/migrations/candidates/20261220124000_platform_organization_admin_invite_v1.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/4fbc8e5754b7e693630b92abcec2933fc8f917f9/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
-https://github.com/aipify-project/aipify-platform/blob/4fbc8e5754b7e693630b92abcec2933fc8f917f9/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/4fbc8e5754b7e693630b92abcec2933fc8f917f9/docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3_RESULT.text
+Direct links (commit 3bed9690b37ebadbb99418b0907be807fa8adf7a):
+https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/supabase/migrations/candidates/20261220123000_platform_customer_legal_identity_write_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/supabase/migrations/candidates/20261220123000_platform_customer_legal_identity_write_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/supabase/migrations/candidates/20261220124000_platform_organization_admin_invite_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/supabase/migrations/candidates/20261220124000_platform_organization_admin_invite_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2.sql
+https://github.com/aipify-project/aipify-platform/blob/3bed9690b37ebadbb99418b0907be807fa8adf7a/docs/platform/sql-candidates/20261205203000_platform_company_address_ensure_registration_profile_constraint_fix_v2_rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/3e62851fedcdc69b6e5438ce996f1955df3af010/docs/platform/AIPIFY_AGENT_2_CUSTOMER_360_CORE_TRUTH_PLATFORM_ADMIN_FUNCTIONAL_CLOSURE_V3_RESULT.text
+RESULT SHA256: 07359a4743dcd7843951aeb6aad4ecd0d16cdd50a12af27275b0eb4f3d85e4de
 
 ================================================================================
 APPLY ORDER WHEN YES IS GIVEN
