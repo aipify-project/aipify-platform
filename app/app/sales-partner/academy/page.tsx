@@ -5,11 +5,19 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { isAcademyProductTab } from "@/lib/certified-sales-partner/academy";
 import {
+  firstSellerAcademySearchParam,
+  sanitizeSellerAcademyReturnTo,
+  sellerAcademyLoginHref,
+} from "@/lib/certified-sales-partner/academy/seller-academy-journey";
+import {
   buildCspAcademyHubLabels,
   buildCspExamLabels,
   buildCspLessonsLabels,
 } from "@/lib/partners-portal/csp-workspace-labels";
-import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  isMerchantSellerAccess,
+  shouldUseTenantCommercialOwnerSurface,
+} from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -44,12 +52,15 @@ async function AcademyTemporarilyUnavailable() {
  * Tenant merchant Sales Partner learning stays on marketing; CSP sellers train here.
  */
 export default async function SalesPartnerAcademyPage({ searchParams }: PageProps) {
+  const params = (await searchParams) ?? {};
+  const rawProduct = firstSellerAcademySearchParam(params.product);
+  const rawReturnTo = firstSellerAcademySearchParam(params.returnTo);
   const access = await resolveCommercialPanelAccess({
     prefer: "auto",
     includeMembershipSummary: false,
   });
   if (access.kind === "unauthorized") {
-    redirect("/login?next=/app/sales-partner/academy");
+    redirect(sellerAcademyLoginHref({ product: rawProduct, returnTo: rawReturnTo }));
   }
   if (access.kind === "unavailable") {
     return <AcademyTemporarilyUnavailable />;
@@ -59,7 +70,10 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
     const user = await getAuthenticatedUserFromSession(supabase);
     const learner = user
       ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
-      : { allowed: false };
+      : { allowed: false, membershipOnly: false };
+    if (learner.allowed && learner.membershipOnly) {
+      redirect("/app/academy");
+    }
     if (!learner.allowed) {
       const commercialDenied = access.entitlementState === "UNLICENSED";
       return (
@@ -70,11 +84,12 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
     }
   }
 
+  if (isMerchantSellerAccess(access)) {
+    redirect("/app/academy");
+  }
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect("/app/sales-partner/marketing?tab=learning");
   }
-  const params = (await searchParams) ?? {};
-  const rawProduct = typeof params.product === "string" ? params.product : null;
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["partnersPortal"]);
   const t = createTranslator(dict);
@@ -84,13 +99,14 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
       : null;
 
   return (
-    <div className="mx-auto w-full max-w-[1560px] px-4 py-6 sm:px-6 lg:px-8">
+    <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap}`}>
       <CertifiedSalesPartnerTrainingClient
         locale={locale}
         lessonsLabels={buildCspLessonsLabels(t)}
         examLabels={buildCspExamLabels(t)}
         hubLabels={buildCspAcademyHubLabels(t)}
         initialProduct={initialProduct}
+        returnTo={sanitizeSellerAcademyReturnTo(rawReturnTo)}
       />
     </div>
   );

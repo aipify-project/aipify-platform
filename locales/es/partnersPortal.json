@@ -1213,7 +1213,7 @@
       "emptyCertificatesBody": "Aprueba un examen oficial de certificación para obtener un certificado verificable.",
       "nextCertificationCta": "Ver cursos disponibles",
       "shareCopied": "Enlace de verificación copiado",
-      "welcomeTitle": "Bienvenido a Aipify Sales Academy. Kompis te ayuda a conocer los productos.",
+      "welcomeTitle": "Bienvenido a Aipify Sales Academy.",
       "pendingApplication": "Tu solicitud está en revisión. Ya puedes empezar la formación.",
       "approvedNeedCert": "Aprobado: completa la certificación para abrir los enlaces de venta.",
       "passedPendingApproval": "Aprobado — pendiente de aprobación",
@@ -1223,7 +1223,11 @@
       "catalogUnavailable": "No se pudo cargar el catálogo de cursos. Inténtalo de nuevo.",
       "catalogRetry": "Intentar de nuevo",
       "catalogEmptyAuthorized": "Aún no hay cursos autorizados disponibles.",
-      "contentUnavailableBody": "El curso está publicado, pero el contenido de aprendizaje aún no está disponible."
+      "contentUnavailableBody": "El curso está publicado, pero el contenido de aprendizaje aún no está disponible.",
+      "continueWhereLeft": "Continuar donde lo dejaste",
+      "askKompis": "Pedir ayuda a Buddy",
+      "kompisPrompt": "Ayúdame a continuar Aipify Sales Academy y este curso de producto.",
+      "returnToSeller": "Volver al panel de vendedor"
     },
     "emailTemplates": {
       "title": "Plantillas de correo",

@@ -1,9 +1,18 @@
 import { redirect } from "next/navigation";
+import { CertifiedSalesPartnerCertificationsPanel } from "@/components/partners-portal/CertifiedSalesPartnerPortalPanels";
+import { AipifySystemNotice } from "@/components/ui/aipify-system-notice";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
+import { buildCspCertificationsLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import {
   isMerchantSellerAccess,
   MERCHANT_SELLER_HOME_PATH,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
 export default async function SalesPartnerCertificatesPage() {
   const access = await resolveCommercialPanelAccess({
@@ -16,7 +25,32 @@ export default async function SalesPartnerCertificatesPage() {
   if (isMerchantSellerAccess(access)) {
     redirect(MERCHANT_SELLER_HOME_PATH);
   }
+  if (access.kind === "denied") {
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    const learner = user
+      ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
+      : { allowed: false, membershipOnly: false };
+    if (learner.allowed && learner.membershipOnly) {
+      redirect("/app/academy");
+    }
+    if (!learner.allowed) {
+      const commercialDenied = access.entitlementState === "UNLICENSED";
+      return (
+        <AipifySystemNotice
+          status={commercialDenied ? "commercial_license_required" : "csp_partner_required"}
+        />
+      );
+    }
+  }
 
-  const PartnersCertifications = (await import("@/app/partners/academy/certifications/page")).default;
-  return <PartnersCertifications />;
+  const locale = await getLocale();
+  const dict = await getDictionary(locale, ["partnersPortal"]);
+  const t = createTranslator(dict);
+  return (
+    <CertifiedSalesPartnerCertificationsPanel
+      labels={buildCspCertificationsLabels(t)}
+      locale={locale}
+    />
+  );
 }

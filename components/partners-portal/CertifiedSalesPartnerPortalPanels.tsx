@@ -15,7 +15,9 @@ import {
 import { GuidedEmptyState, SalesActionCard, SalesExperienceHero, SalesGuidanceStepper } from "./sales-experience";
 import type { EmptyStateModel, GuidanceStepModel, SalesHeroModel, SuggestionModel } from "./sales-experience";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-partner/certified-seller-badge-gate";
+import { SELLER_ACADEMY_HUB_ROUTE } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
 import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
 import { isCspShareLocale } from "@/lib/certified-sales-partner/share-locale";
@@ -603,6 +605,23 @@ export function CertifiedSalesPartnerCertificationsPanel({
     Record<string, { kind: "platform" | "company"; name: string }>
   >({});
   const [titleByProductKey, setTitleByProductKey] = useState<Record<string, string>>({});
+  const [learnerCertificates, setLearnerCertificates] = useState<{
+    partnerId: string | null;
+    partnerStatus: string | null;
+    partnerActive: boolean;
+    displayName: string | null;
+    certificates: {
+      productKey?: string;
+      status?: string;
+      score?: number | null;
+      passedAt?: string | null;
+      title?: string;
+      issuerKind?: "platform" | "company";
+      issuerName?: string;
+      certificateId?: string;
+      verifyPath?: string;
+    }[];
+  } | null>(null);
   useEffect(() => {
     let cancelled = false;
     void (async () => {
@@ -640,47 +659,129 @@ export function CertifiedSalesPartnerCertificationsPanel({
       cancelled = true;
     };
   }, [locale]);
-  if (!portal) return null;
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch(
+          `/api/certified-sales-partner/academy/certificates?locale=${encodeURIComponent(locale)}`,
+          { credentials: "same-origin" },
+        );
+        const data = (await res.json().catch(() => ({}))) as {
+          partnerId?: string;
+          partnerStatus?: string;
+          partnerActive?: boolean;
+          displayName?: string;
+          certificates?: {
+            productKey?: string;
+            status?: string;
+            score?: number | null;
+            passedAt?: string | null;
+            title?: string;
+            issuerKind?: "platform" | "company";
+            issuerName?: string;
+            certificateId?: string;
+            verifyPath?: string;
+          }[];
+        };
+        if (cancelled) return;
+        if (!res.ok) {
+          setLearnerCertificates({
+            partnerId: null,
+            partnerStatus: null,
+            partnerActive: false,
+            displayName: null,
+            certificates: [],
+          });
+          return;
+        }
+        setLearnerCertificates({
+          partnerId: typeof data.partnerId === "string" ? data.partnerId : null,
+          partnerStatus: typeof data.partnerStatus === "string" ? data.partnerStatus : null,
+          partnerActive: data.partnerActive === true,
+          displayName: typeof data.displayName === "string" ? data.displayName : null,
+          certificates: Array.isArray(data.certificates) ? data.certificates : [],
+        });
+      } catch {
+        if (!cancelled) {
+          setLearnerCertificates({
+            partnerId: null,
+            partnerStatus: null,
+            partnerActive: false,
+            displayName: null,
+            certificates: [],
+          });
+        }
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+  if (!portal && learnerCertificates === null) {
+    return (
+      <div className="flex min-h-[200px] items-center justify-center">
+        <AipifyLoader centered />
+      </div>
+    );
+  }
 
   const publishedKeys = new Set(
-    portal.overview.products.map((product) => product.productKey).filter(Boolean),
+    (portal?.overview.products ?? []).map((product) => product.productKey).filter(Boolean),
   );
-  const rows = [
-    ...portal.overview.products.map((product) => {
-      const cert = portal.overview.certifications.find(
-        (c) => (product.id !== null && c.productId === product.id) || (product.productKey !== null && c.productKey === product.productKey),
-      );
-      return {
-        key: product.productKey ?? product.id ?? "",
-        status: cert?.status ?? product.certificationStatus,
-        score: cert?.score ?? null,
-        passedAt: cert?.passedAt ?? null,
-        productKey: product.productKey,
-      };
-    }),
-    ...portal.overview.certifications
-      .filter((cert) => cert.productKey && !publishedKeys.has(cert.productKey))
-      .map((cert) => ({
-        key: cert.productKey ?? cert.productId ?? "",
-        status: cert.status,
-        score: cert.score,
-        passedAt: cert.passedAt,
-        productKey: cert.productKey,
-      })),
-  ];
+  const rows = portal
+    ? [
+        ...portal.overview.products.map((product) => {
+          const cert = portal.overview.certifications.find(
+            (c) => (product.id !== null && c.productId === product.id) || (product.productKey !== null && c.productKey === product.productKey),
+          );
+          return {
+            key: product.productKey ?? product.id ?? "",
+            status: cert?.status ?? product.certificationStatus,
+            score: cert?.score ?? null,
+            passedAt: cert?.passedAt ?? null,
+            productKey: product.productKey,
+          };
+        }),
+        ...portal.overview.certifications
+          .filter((cert) => cert.productKey && !publishedKeys.has(cert.productKey))
+          .map((cert) => ({
+            key: cert.productKey ?? cert.productId ?? "",
+            status: cert.status,
+            score: cert.score,
+            passedAt: cert.passedAt,
+            productKey: cert.productKey,
+          })),
+      ]
+    : (learnerCertificates?.certificates ?? []).map((cert) => ({
+        key: cert.productKey ?? "",
+        status: cert.status ?? "passed",
+        score: cert.score ?? null,
+        passedAt: cert.passedAt ?? null,
+        productKey: cert.productKey ?? null,
+      }));
 
   const certifiedProductKeys = rows
     .filter((row) => row.status === "passed" && typeof row.productKey === "string" && row.productKey.length > 0)
     .map((row) => row.productKey as string);
-  const partnerActive = certifiedSellerSignaturePartnerActive({
-    cspStatus: portal.overview.partnerStatus,
-  });
-  const partnerId = portal.overview.partnerId;
+  const partnerActive = portal
+    ? certifiedSellerSignaturePartnerActive({
+        cspStatus: portal.overview.partnerStatus,
+      })
+    : learnerCertificates?.partnerActive === true;
+  const partnerId = portal?.overview.partnerId ?? learnerCertificates?.partnerId ?? null;
   const verifyUrlByProductKey: Record<string, string> = {};
-  if (partnerId) {
+  if (portal && partnerId) {
     for (const productKey of certifiedProductKeys) {
       verifyUrlByProductKey[productKey] =
         `https://app.aipify.ai/partners/academy/verify/${encodeURIComponent(`${productKey}-${partnerId}`)}`;
+    }
+  }
+  if (!portal) {
+    for (const cert of learnerCertificates?.certificates ?? []) {
+      if (cert.productKey && cert.verifyPath) {
+        verifyUrlByProductKey[cert.productKey] = `https://app.aipify.ai${cert.verifyPath}`;
+      }
     }
   }
   const hasPlatformCert = certifiedProductKeys.some(
@@ -690,7 +791,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
     certifiedProductKeys
       .map((key) => issuerByProductKey[key])
       .find((issuer) => issuer?.kind === "company")?.name ?? null;
-  const activeLink = portal.links.find((link) => link.active && link.code);
+  const activeLink = portal?.links.find((link) => link.active && link.code);
   const salesLink =
     hasPlatformCert && activeLink?.code
       ? `https://aipify.ai/p/${encodeURIComponent(activeLink.code)}/kompis_web?channel=referral_link&lang=${encodeURIComponent(locale)}`
@@ -705,7 +806,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
         <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
         {rows.length === 0 ? (
           <div className="mt-4">
-            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/partners/academy/training" />
+            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href={SELLER_ACADEMY_HUB_ROUTE} />
           </div>
         ) : (
           <div className="mt-4 overflow-x-auto">
@@ -767,11 +868,11 @@ export function CertifiedSalesPartnerCertificationsPanel({
         }}
         certificationActive={certifiedProductKeys.length > 0}
         partnerActive={partnerActive}
-        partnerName={portal.overview.displayName ?? ""}
+        partnerName={portal?.overview.displayName ?? learnerCertificates?.displayName ?? ""}
         companyName={
           companyIssuerName ??
           (hasPlatformCert
-            ? portal.overview.legalBusinessName ?? portal.overview.displayName ?? ""
+            ? portal?.overview.legalBusinessName ?? portal?.overview.displayName ?? learnerCertificates?.displayName ?? ""
             : "")
         }
         productLabel={names.kompis_web ?? "Buddy Web"}

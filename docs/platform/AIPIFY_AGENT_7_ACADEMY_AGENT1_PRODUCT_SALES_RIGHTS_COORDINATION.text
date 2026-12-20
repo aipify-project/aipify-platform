@@ -120,4 +120,42 @@ Agent 7 remaining ordinary closure is Production LIVE on PR 1237 /
 merge b7ad8af82. Consolidated owner E2E still waits for Agent 2
 cleanup V4 and Agent 3 authenticated registration journeys.
 OVERALL_COMPLETE=false.
+
+================================================================================
+V5 ACADEMY ROUTE / RETURN / STATUS CONTRACT 20 DECEMBER 2026
+================================================================================
+Agent 3 PR 1240 already maps legacy Growth Partner training/academy to
+/app/sales-partner/academy and certifications to /app/sales-partner/certificates.
+Agent 7 reuses those canonical APP routes. No second Academy or seller portal.
+
+Canonical Academy entry:
+  /app/sales-partner/academy
+  /app/academy for Aipify CSP/growth/pending learners redirects there
+  merchant company sellers keep /app/academy
+  ordinary APP learners keep /app/academy
+
+Pending authorized applicant:
+  may open Academy and Mine certificates without buying APP, creating a
+  tenant/CSP, choosing a subscription, or resubmitting the application
+  cancelled/removed/suspended/unauthorized stay closed
+  sales stay closed until approval + certification + product gates
+
+Return target:
+  product-family CTA uses /app/sales-partner/academy?product=<family>
+  optional returnTo must be an internal seller path
+  after course/exam the seller returns to the product family or seller overview
+  no redirect to /register/workspace, /growth-partners#apply, invoice-details,
+  product store, or generic dashboard
+
+Status:
+  pending application: training open, sales closed
+  passed before approval: certificate exists, waiting for approval
+  approved before exam: training open, sales closed until cert
+  learner certificate is not an active Certified Aipify Sales Partner signature
+
+Agent 1 still owns app/app/layout.tsx, seller nav presentation, approval,
+and product-link eligibility. Agent 3 still owns login/registration redirects.
+Agent 7 changed only the Academy learner fallback in the shared seller layout
+so pending learners keep the existing APP/seller shell and certificates route.
+OVERALL_COMPLETE=false.
 END OF COORDINATION NOTE.
