@@ -1,52 +1,7 @@
 import { NextResponse } from "next/server";
 import { parseSupportHistory } from "@/lib/app-portal/support-history";
-import {
-  appPortalAccessDeniedResponse,
-  isDatabaseExecutionError,
-  requireOrganizationViewPermission,
-  requireReadyAppPortalContext,
-  rpcErrorStatus,
-} from "@/lib/tenant/app-portal-route-access";
-import {
-  classifyAppPortalError,
-  type AppOrganizationContextState,
-} from "@/lib/tenant/resolve-app-organization-context";
+import { supportRpcJsonError } from "@/lib/app-portal/support-requests/rpc-error-response";
 import { createClient } from "@/lib/supabase/server";
-
-const LOG_TAG = "[aipify/support-history]";
-
-function stableSupportHistoryErrorCode(accessState: AppOrganizationContextState): string {
-  switch (accessState) {
-    case "permission_missing":
-      return "permission_missing";
-    case "organization_missing":
-    case "membership_missing":
-      return "organization_context_required";
-    case "subscription_inactive":
-    case "license_inactive":
-      return "subscription_inactive";
-    case "entitlement_missing":
-      return "entitlement_missing";
-    case "unauthenticated":
-      return "unauthenticated";
-    case "database_execution_error":
-      return "load_error";
-    default:
-      return "access_denied";
-  }
-}
-
-function supportHistoryErrorResponse(message: string, accessState: AppOrganizationContextState) {
-  console.error(LOG_TAG, message);
-  return NextResponse.json(
-    {
-      error: stableSupportHistoryErrorCode(accessState),
-      access_state: accessState,
-      found: false,
-    },
-    { status: rpcErrorStatus(message, accessState) }
-  );
-}
 
 export async function GET(request: Request) {
   try {
@@ -54,17 +9,9 @@ export async function GET(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-    const access = await requireReadyAppPortalContext(supabase);
-    if (!access.ok) return access.response;
-
-    const permission = await requireOrganizationViewPermission(
-      supabase,
-      "support_requests.view",
-      "support_requests.manage"
-    );
-    if (!permission.ok) return permission.response;
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const { searchParams } = new URL(request.url);
     const assignedRaw = searchParams.get("assigned");
@@ -89,25 +36,10 @@ export async function GET(request: Request) {
       p_page_size: pageSizeRaw ? Number(pageSizeRaw) : 10,
     });
 
-    if (error) {
-      const accessState = isDatabaseExecutionError(error.message)
-        ? "database_execution_error"
-        : classifyAppPortalError(error.message);
-      if (accessState === "permission_missing") {
-        return appPortalAccessDeniedResponse("permission_missing", "permission_missing");
-      }
-      return supportHistoryErrorResponse(error.message, accessState);
-    }
+    if (error) return supportRpcJsonError(error.message, "read_failed");
 
     return NextResponse.json(parseSupportHistory(data));
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Failed to load support history";
-    const accessState = isDatabaseExecutionError(message)
-      ? "database_execution_error"
-      : classifyAppPortalError(message);
-    if (accessState === "permission_missing") {
-      return appPortalAccessDeniedResponse("permission_missing", "permission_missing");
-    }
-    return supportHistoryErrorResponse(message, accessState);
+  } catch {
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }
