@@ -169,7 +169,63 @@ export async function attachInteractiveKompisAsk(input: {
     });
   }
 
+  const calendar = components.find((component) => component.type === "calendar");
+  if (calendar?.type === "calendar") {
+    answer = rewriteCalendarAnswer({
+      answer,
+      calendar,
+      t: input.t,
+      personalWorkspace: !input.scope.organizationId,
+    });
+  }
+  const galleryComponent = components.find((component) => component.type === "image_gallery");
+  if (galleryComponent?.type === "image_gallery") {
+    answer = rewriteGalleryAnswer(answer, galleryComponent, input.t);
+  }
+
   return { answer, sources, components, usedCompanyKnowledge };
+}
+
+function rewriteCalendarAnswer(input: {
+  answer: string;
+  calendar: Extract<KompisStructuredComponent, { type: "calendar" }>;
+  t: Translator;
+  personalWorkspace: boolean;
+}): string {
+  if (input.calendar.state === "forbidden") {
+    return input.t("platform.platformKompis.assistant.calendarForbidden");
+  }
+  if (input.calendar.state === "unavailable") {
+    return input.personalWorkspace
+      ? input.t("platform.platformKompis.assistant.calendarNoCompanyWorkspace")
+      : input.t("platform.platformKompis.assistant.calendarUnavailable");
+  }
+  if (input.calendar.state === "empty") {
+    return input.t("platform.platformKompis.assistant.calendarEmpty");
+  }
+  if (/outlook|google\s*kalender|google\s*calendar|ical|ekstern kalender|external calendar/i.test(input.answer)) {
+    const titles = input.calendar.events
+      .slice(0, 8)
+      .map((event) => event.title)
+      .filter(Boolean);
+    const intro = input.t("platform.platformKompis.assistant.calendarAuthorizedIntro");
+    return titles.length > 0 ? `${intro}\n${titles.map((title) => `• ${title}`).join("\n")}` : intro;
+  }
+  return input.answer;
+}
+
+function rewriteGalleryAnswer(
+  answer: string,
+  gallery: Extract<KompisStructuredComponent, { type: "image_gallery" }>,
+  t: Translator,
+): string {
+  if (gallery.state === "unavailable") {
+    return t("platform.platformKompis.assistant.galleryUnavailable");
+  }
+  if (gallery.state === "empty") {
+    return t("platform.platformKompis.assistant.galleryEmpty");
+  }
+  return answer;
 }
 
 async function loadAuthorizedCompanyKnowledge(

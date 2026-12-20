@@ -10651,6 +10651,8 @@
       "calendarEmpty": "Ingen kommende møder er tilgængelige i din autoriserede kalender.",
       "calendarUnavailable": "Kalenderen kunne ikke indlæses. Prøv igen eller åbn Møder.",
       "calendarForbidden": "Du har ikke adgang til møder i dette arbejdsområde.",
+      "calendarNoCompanyWorkspace": "Denne konto har ikke et virksomhedsarbejdsområde, så mødekalenderen er utilgængelig. Jeg finder ikke på møder eller eksterne kalendere.",
+      "calendarAuthorizedIntro": "Dette er møderne i din autoriserede kalender:",
       "calendarOpenMeetings": "Åbn møder",
       "galleryTitle": "Billeder",
       "galleryEmpty": "Ingen autoriserede billeder er tilgængelige for dette svar.",

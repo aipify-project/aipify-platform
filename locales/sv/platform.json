@@ -11147,6 +11147,8 @@
       "calendarEmpty": "Inga kommande möten är tillgängliga i din auktoriserade kalender.",
       "calendarUnavailable": "Kalendern kunde inte laddas. Försök igen eller öppna Möten.",
       "calendarForbidden": "Du har inte åtkomst till möten i den här arbetsytan.",
+      "calendarNoCompanyWorkspace": "Det här kontot har ingen företagsarbetsyta, så möteskalendern är otillgänglig. Jag hittar inte på möten eller externa kalendrar.",
+      "calendarAuthorizedIntro": "Det här är mötena i din auktoriserade kalender:",
       "calendarOpenMeetings": "Öppna möten",
       "galleryTitle": "Bilder",
       "galleryEmpty": "Inga auktoriserade bilder är tillgängliga för det här svaret.",
