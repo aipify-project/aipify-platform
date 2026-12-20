@@ -22,6 +22,7 @@ origin/main at V3 source start: c628f92b1738884fccc00ad2dc0623493f805799
 Approved V2 candidate commit: 6d502e6b61bad3544abe5d0b00583d100ba95555
 Protected Production SQL applied: none
 No live email, payment, or Production SQL.
+V3 candidate commit: a2abcb3ad2e2844175dd99c7e036267299887d77
 No V3 SQL applied. This continuation had no Staging YES for V3.
 
 STAGING V2 RESULT PRESERVED
