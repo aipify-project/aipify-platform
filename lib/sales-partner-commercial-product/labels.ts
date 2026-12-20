@@ -214,6 +214,14 @@ export type SalesPartnerCommercialLabels = {
   sellersApplicationDecideFailed: string;
   sellersApplicationApplicantLabel: string;
   sellersApplicationCompanyLabel: string;
+  sellersApplicationView: string;
+  sellersApplicationSalesBackground: string;
+  sellersApplicationGender: string;
+  sellersApplicationDetailUnavailable: string;
+  sellersGenderFemale: string;
+  sellersGenderMale: string;
+  sellersGenderOther: string;
+  sellersGenderPreferNot: string;
   sellersSuspendedEmpty: string;
   marketingTitle: string;
   marketingSubtitle: string;
@@ -1442,6 +1450,14 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellersApplicationDecideFailed: t(`${NS}.sellers.applicationDecideFailed`),
     sellersApplicationApplicantLabel: t(`${NS}.sellers.applicationApplicantLabel`),
     sellersApplicationCompanyLabel: t(`${NS}.sellers.applicationCompanyLabel`),
+    sellersApplicationView: t(`${NS}.sellers.applicationView`),
+    sellersApplicationSalesBackground: t(`${NS}.sellers.applicationSalesBackground`),
+    sellersApplicationGender: t(`${NS}.sellers.applicationGender`),
+    sellersApplicationDetailUnavailable: t(`${NS}.sellers.applicationDetailUnavailable`),
+    sellersGenderFemale: t(`${NS}.sellers.genderFemale`),
+    sellersGenderMale: t(`${NS}.sellers.genderMale`),
+    sellersGenderOther: t(`${NS}.sellers.genderOther`),
+    sellersGenderPreferNot: t(`${NS}.sellers.genderPreferNot`),
     sellersSuspendedEmpty: t(`${NS}.sellers.suspendedEmpty`),
     marketingTitle: t(`${NS}.marketing.title`),
     marketingSubtitle: t(`${NS}.marketing.subtitle`),

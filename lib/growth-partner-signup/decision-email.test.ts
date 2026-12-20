@@ -9,6 +9,8 @@ test("decision mail kinds map only committed applicant-facing statuses", () => {
   assert.equal(publicSellerDecisionEmailKind("rejected"), "application_rejected");
   assert.equal(publicSellerDecisionEmailKind("needs_information"), "needs_information");
   assert.equal(publicSellerDecisionEmailKind("suspended"), "application_suspended");
+  assert.equal(publicSellerDecisionEmailKind("approved", "suspended"), "application_reactivated");
+  assert.equal(publicSellerDecisionEmailKind("approved"), "application_approved");
   assert.equal(publicSellerDecisionEmailKind("under_review"), null);
 });
 
@@ -19,5 +21,6 @@ test("platform decide route sends decision mail only after a committed transitio
   );
   assert.match(decide, /deliverPublicSellerDecisionEmail/);
   assert.match(decide, /row\.ok !== true/);
+  assert.match(decide, /previousStatus/);
   assert.doesNotMatch(decide, /last_decision_reason|lastDecisionReason/);
 });

@@ -1,0 +1,31 @@
+AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY_AGENT_3_V6_SELLER_OPTIONAL_FIELDS_AND_DECISION_MAIL_EVIDENCE
+Parent: AIPIFY_AGENT_1_2_3_7_SHARED_SELLER_LIFECYCLE_CORE_FUNCTIONAL_CLOSURE_V6
+Agent 1 collects the shared V6 RESULT. This file is Agent 3 evidence only.
+
+OVERALL_COMPLETE=false
+No Production SQL, no Production mail, no owner approval, no account cleanup.
+
+ORDINARY CODE
+Canonical APP profile now reads sales background and optional gender from profile_metadata.
+Authorized APP applicant status shows those submitted fields.
+Platform application detail already reads the same metadata contract.
+Merchant application detail is tenant- and program-scoped. Gender stays off merchant lists.
+Decision mail includes reactivation after a committed suspended → approved transition.
+Application resume keeps sales background and optional gender.
+Merchant recruitment apply remains fail-closed until the existing YES gate.
+
+COORDINATION WITH AGENT 2
+Public apply continues to persist optional fields on the canonical growth_partner_app_profiles row.
+No second profile writer was added. Agent 2 remains owner of shared Core identity/profile mapping.
+
+PROTECTED
+Staging SQL remains unapplied. Consolidated YES pack:
+docs/platform/AIPIFY_AGENT_3_V6_KC_STAGING_CONSOLIDATED_YES_PACK.text
+TOKEN YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING
+
+REMAINING
+Optional-field persistence is unproven until Staging SQL YES, apply, and authorized read-back.
+Decision mail is wired and unproven. Do not send Production QA mail.
+Merchant apply remains gated.
+T01–T20 functional LIVE proof is incomplete.

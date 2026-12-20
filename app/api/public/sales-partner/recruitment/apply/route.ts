@@ -158,6 +158,7 @@ export async function POST(request: Request) {
           p_website: website || null,
           p_sales_background: optionalFields.fields.sales_background,
           p_gender: optionalFields.fields.gender,
+          p_slug: slug,
         },
       );
       optionalFieldsPersisted = Boolean(

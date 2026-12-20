@@ -106,6 +106,54 @@ export function SalesPartnerSellersAdminPanel({
   const [listReloadKey, setListReloadKey] = useState(0);
   const [decisionBusyId, setDecisionBusyId] = useState<string | null>(null);
   const [decisionNotice, setDecisionNotice] = useState<string | null>(null);
+  const [applicationDetailId, setApplicationDetailId] = useState<string | null>(null);
+  const [applicationDetail, setApplicationDetail] = useState<{
+    salesBackground: string | null;
+    gender: string | null;
+    phone: string | null;
+    country: string | null;
+    address: string | null;
+    website: string | null;
+  } | null>(null);
+  const [applicationDetailNotice, setApplicationDetailNotice] = useState<string | null>(null);
+
+  async function loadApplicationDetail(applicationId: string) {
+    setApplicationDetailId(applicationId);
+    setApplicationDetail(null);
+    setApplicationDetailNotice(null);
+    try {
+      const res = await fetch(
+        `/api/app/sales-partner/sellers/applications/${encodeURIComponent(applicationId)}`,
+        { credentials: "same-origin" },
+      );
+      const data = (await res.json().catch(() => null)) as {
+        ok?: boolean;
+        notice?: string;
+        application?: {
+          salesBackground?: string | null;
+          gender?: string | null;
+          phone?: string | null;
+          country?: string | null;
+          address?: string | null;
+          website?: string | null;
+        };
+      } | null;
+      if (!data?.ok || !data.application) {
+        setApplicationDetailNotice(labels.sellersApplicationDetailUnavailable);
+        return;
+      }
+      setApplicationDetail({
+        salesBackground: data.application.salesBackground ?? null,
+        gender: data.application.gender ?? null,
+        phone: data.application.phone ?? null,
+        country: data.application.country ?? null,
+        address: data.application.address ?? null,
+        website: data.application.website ?? null,
+      });
+    } catch {
+      setApplicationDetailNotice(labels.sellersApplicationDetailUnavailable);
+    }
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -576,8 +624,42 @@ export function SalesPartnerSellersAdminPanel({
                               {labels.sellersApplicationCompanyLabel}: {row.companyName}
                             </p>
                           ) : null}
+                          {applicationDetailId === applicationId && applicationDetailNotice ? (
+                            <p className="text-[color:var(--aipify-text-secondary)]">
+                              {applicationDetailNotice}
+                            </p>
+                          ) : null}
+                          {applicationDetailId === applicationId && applicationDetail ? (
+                            <div className="space-y-1 text-[color:var(--aipify-text-secondary)]">
+                              <p>
+                                {labels.sellersApplicationSalesBackground}:{" "}
+                                {applicationDetail.salesBackground?.trim() ||
+                                  labels.sellersApplicationDetailUnavailable}
+                              </p>
+                              <p>
+                                {labels.sellersApplicationGender}:{" "}
+                                {applicationDetail.gender === "female"
+                                  ? labels.sellersGenderFemale
+                                  : applicationDetail.gender === "male"
+                                    ? labels.sellersGenderMale
+                                    : applicationDetail.gender === "other"
+                                      ? labels.sellersGenderOther
+                                      : applicationDetail.gender === "prefer_not_to_say"
+                                        ? labels.sellersGenderPreferNot
+                                        : labels.sellersApplicationDetailUnavailable}
+                              </p>
+                            </div>
+                          ) : null}
                         </div>
                         <div className="flex flex-wrap gap-2">
+                          <button
+                            type="button"
+                            disabled={busy}
+                            onClick={() => void loadApplicationDetail(applicationId)}
+                            className="inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-semibold text-[color:var(--aipify-text-primary)] disabled:opacity-50"
+                          >
+                            {labels.sellersApplicationView}
+                          </button>
                           <button
                             type="button"
                             disabled={busy}

@@ -144,6 +144,21 @@ export async function POST(request: Request) {
         .maybeSingle();
       const applicantEmail =
         appRow && typeof appRow.applicant_email === "string" ? appRow.applicant_email.trim() : "";
+      let recruitingCompany = "Sales Partner program";
+      try {
+        const { createServiceRoleClient } = await import("@/lib/supabase/service-role");
+        const admin = createServiceRoleClient();
+        const customer = await admin
+          .from("customers")
+          .select("company_name")
+          .eq("id", organizationId)
+          .maybeSingle();
+        if (typeof customer.data?.company_name === "string" && customer.data.company_name.trim()) {
+          recruitingCompany = customer.data.company_name.trim();
+        }
+      } catch {
+        recruitingCompany = "Sales Partner program";
+      }
       if (kind && applicantEmail) {
         const receipt = await deliverGpSellerConfirmationEmail({
           kind,
@@ -154,7 +169,7 @@ export async function POST(request: Request) {
               : "en",
           vars: {
             name: appRow && typeof appRow.full_name === "string" ? appRow.full_name : null,
-            recruitingCompany: "Sales Partner program",
+            recruitingCompany,
             status: kind === "application_approved" ? "approved" : "rejected",
           },
           idempotencyKey: `merchant-decision-${applicationId}-${kind}-${idempotencyKey}`,

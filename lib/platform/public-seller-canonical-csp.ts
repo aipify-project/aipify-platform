@@ -13,6 +13,8 @@ import {
   publicSellerProgramApproved,
   publicSellerRegistryBlocksApproval,
 } from "@/lib/platform/public-seller-application-review";
+import { readSharedSellerOptionalFieldsFromMetadata } from "@/lib/growth-partner-signup/optional-application-read";
+import type { SellerGender } from "@/lib/growth-partner-signup/shared-application-fields";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 const BLOCKED_PUBLIC = new Set(["suspended", "rejected", "revoked", "cancelled", "inactive"]);
@@ -30,6 +32,8 @@ export type PublicSellerCanonicalProfile = {
   address: string | null;
   phone: string | null;
   website: string | null;
+  salesBackground: string | null;
+  gender: SellerGender | null;
   partnerStatus: string | null;
   certificationStatus: string | null;
   primaryLinkSlug: string | null;
@@ -52,7 +56,7 @@ export async function loadPublicSellerCanonicalProfile(
     const { data, error } = await admin
       .from("growth_partner_app_profiles")
       .select(
-        "id, auth_user_id, organization_id, full_name, country, company_name, business_registration_number, address, phone_country_code, phone_number, partner_status, certification_status, primary_link_slug, training_progress_pct",
+        "id, auth_user_id, organization_id, full_name, country, company_name, business_registration_number, address, phone_country_code, phone_number, partner_status, certification_status, primary_link_slug, training_progress_pct, profile_metadata",
       )
       .eq("auth_user_id", userId)
       .maybeSingle();
@@ -91,6 +95,7 @@ export async function loadPublicSellerCanonicalProfile(
       .filter(Boolean)
       .join(" ")
       .trim() || null;
+    const optionalFields = readSharedSellerOptionalFieldsFromMetadata(data.profile_metadata);
 
     return {
       profileId: String(data.id),
@@ -104,6 +109,8 @@ export async function loadPublicSellerCanonicalProfile(
       address: asText(data.address),
       phone,
       website,
+      salesBackground: optionalFields.salesBackground,
+      gender: optionalFields.gender,
       partnerStatus: asText(data.partner_status),
       certificationStatus: asText(data.certification_status),
       primaryLinkSlug: asText(data.primary_link_slug),

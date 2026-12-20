@@ -81,6 +81,19 @@ export async function createCoreTranslationJob(
   };
 }
 
+export async function getCoreTranslationJob(
+  supabase: SupabaseClient,
+  jobId: string,
+): Promise<KnowledgeTranslationJobSnapshot | null> {
+  const { data, error } = await supabase.rpc("get_platform_knowledge_translation_job", {
+    p_job_id: jobId,
+  });
+  if (error || !data || typeof data !== "object") return null;
+  const payload = data as { ok?: boolean; job?: CoreJobRow };
+  if (payload.ok !== true || !payload.job) return null;
+  return mapCoreRow(payload.job);
+}
+
 export async function startCoreTranslationJob(
   supabase: SupabaseClient,
   jobId: string,
