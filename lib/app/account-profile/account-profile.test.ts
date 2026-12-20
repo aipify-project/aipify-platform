@@ -375,6 +375,21 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
     assert.ok(portal.portalStructure.accountProfile.avatarUpload);
     assert.ok(shell.sidebar.customerSupport);
   }
+  const phoneCountries = (
+    portal.portalStructure.accountProfile as {
+      phoneCountries?: { ua?: string; other?: string };
+      addressUnavailable?: string;
+    }
+  );
+  if (locale !== "en") {
+    assert.notEqual(phoneCountries.phoneCountries?.other, "Other", locale);
+  }
+  if (locale === "uk") {
+    assert.equal(phoneCountries.phoneCountries?.ua, "Україна");
+    assert.equal(phoneCountries.phoneCountries?.other, "Інше");
+    assert.equal(phoneCountries.addressUnavailable, "Ще не зареєстровано");
+    assert.doesNotMatch(String(phoneCountries.addressUnavailable), /ще раз/);
+  }
 }
 
 const proposal = fs.readFileSync(
