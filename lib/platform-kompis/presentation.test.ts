@@ -22,7 +22,7 @@ assert.equal(
 );
 assert.match(KOMPIS_FLOATING_PANEL_CLASS, /rounded-\[24px\]/);
 assert.match(KOMPIS_FLOATING_PANEL_CLASS, /w-\[min\(450px/);
-assert.match(KOMPIS_FLOATING_PANEL_EXPANDED_CLASS, /w-\[min\(860px/);
+assert.match(KOMPIS_FLOATING_PANEL_EXPANDED_CLASS, /w-\[min\(1280px/);
 assert.match(KOMPIS_FLOATING_PANEL_FULLSCREEN_CLASS, /inset-\[max/);
 assert.match(KOMPIS_FLOATING_DOCK_CLASS, /justify-center/);
 assert.doesNotMatch(KOMPIS_FLOATING_PANEL_CLASS, /inset-y-0/);

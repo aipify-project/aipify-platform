@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { askPlatformKompis } from "@/lib/platform-kompis/ask";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
+import { resolveKompisBedriftEntitlement } from "@/lib/platform-kompis/resolve-bedrift-entitlement";
 import {
   isKompisKnowledgeVideoPersistenceEnabled,
   parseKompisKnowledgeVideoList,
@@ -50,6 +51,29 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: false, error: access.error }, { status: access.status });
     }
 
+    if (access.workspace !== "public") {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (user) {
+        const { assertCompanionAllowedDuringExam } = await import(
+          "@/lib/certified-sales-partner/academy/exam-kompis-lock-server"
+        );
+        const examGate = await assertCompanionAllowedDuringExam(user.id);
+        if (!examGate.allowed) {
+          return NextResponse.json(
+            {
+              ok: false,
+              error: examGate.reason,
+              reason: examGate.reason,
+              exam_kompis_lock: { active: true },
+            },
+            { status: examGate.status },
+          );
+        }
+      }
+    }
+
     const dictNamespaces =
       access.workspace === "public"
         ? (["platform", "marketing"] as const)
@@ -66,6 +90,11 @@ export async function POST(request: NextRequest) {
     ]);
     const t = createTranslator({ ...dict, customerApp: customerAppDict.customerApp });
 
+    const hasKompisBedriftEntitlement = await resolveKompisBedriftEntitlement({
+      supabase,
+      workspace: access.workspace,
+      organizationId: access.organizationId,
+    });
     const scope = buildPlatformKompisScope({
       workspace: access.workspace,
       locale,
@@ -73,7 +102,7 @@ export async function POST(request: NextRequest) {
       programScopeId: access.programScopeId,
       isPlatformOperator: access.isPlatformOperator,
       // Bedrift internal knowledge requires explicit entitlement — never from APP login alone.
-      hasKompisBedriftEntitlement: false,
+      hasKompisBedriftEntitlement,
     });
 
     // Never honor client-supplied organizationId for non-operator workspaces.
@@ -139,6 +168,7 @@ export async function POST(request: NextRequest) {
       confidence: result.confidence,
       usedTool: result.usedTool,
       videoRecommendations: result.videoRecommendations ?? [],
+      components: result.components ?? [],
       error: result.errorCode,
     });
   } catch {

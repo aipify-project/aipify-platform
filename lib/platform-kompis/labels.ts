@@ -123,6 +123,24 @@ export type PlatformKompisAssistantLabels = {
   quickActionPublicSellerApply: string;
   dockMoveRight: string;
   dockMoveCenter: string;
+  calendarTitle: string;
+  calendarEmpty: string;
+  calendarUnavailable: string;
+  calendarForbidden: string;
+  calendarOpenMeetings: string;
+  galleryTitle: string;
+  galleryEmpty: string;
+  galleryUnavailable: string;
+  tableTitle: string;
+  tableUnavailable: string;
+  tableProduct: string;
+  tableStatus: string;
+  tablePrice: string;
+  calendarAgenda: string;
+  calendarDay: string;
+  calendarMonth: string;
+  calendarWeek: string;
+  examLockActive: string;
 };
 
 export type PlatformKompisHubLabels = {
@@ -286,6 +304,24 @@ export function buildPlatformKompisAssistantLabels(
     quickActionPublicSellerApply: t(`${p}.quickActionPublicSellerApply`),
     dockMoveRight: withName(t(`${p}.dockMoveRight`), name),
     dockMoveCenter: withName(t(`${p}.dockMoveCenter`), name),
+    calendarTitle: t(`${p}.calendarTitle`),
+    calendarEmpty: t(`${p}.calendarEmpty`),
+    calendarUnavailable: t(`${p}.calendarUnavailable`),
+    calendarForbidden: t(`${p}.calendarForbidden`),
+    calendarOpenMeetings: t(`${p}.calendarOpenMeetings`),
+    galleryTitle: t(`${p}.galleryTitle`),
+    galleryEmpty: t(`${p}.galleryEmpty`),
+    galleryUnavailable: t(`${p}.galleryUnavailable`),
+    tableTitle: t(`${p}.tableTitle`),
+    tableUnavailable: t(`${p}.tableUnavailable`),
+    tableProduct: t(`${p}.tableProduct`),
+    tableStatus: t(`${p}.tableStatus`),
+    tablePrice: t(`${p}.tablePrice`),
+    calendarAgenda: t(`${p}.calendarAgenda`),
+    calendarDay: t(`${p}.calendarDay`),
+    calendarMonth: t(`${p}.calendarMonth`),
+    calendarWeek: t(`${p}.calendarWeek`),
+    examLockActive: t(`${p}.examLockActive`),
   };
 }
 

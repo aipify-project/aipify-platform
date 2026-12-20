@@ -44,6 +44,11 @@ export type DocumentManagementLabels = {
   searchResults: string;
   loadError: string;
   retry: string;
+  uploadFiles: string;
+  uploadFilesHint: string;
+  uploadReady: string;
+  uploadFailed: string;
+  uploadUnsupported: string;
 };
 
 export type KnowledgeManagementLabels = {
@@ -110,6 +115,11 @@ export function buildDocumentManagementLabels(t: Translator): DocumentManagement
     searchResults: t(`${p}.searchResults`),
     loadError: t(`${p}.loadError`),
     retry: t(`${p}.retry`),
+    uploadFiles: t(`${p}.uploadFiles`),
+    uploadFilesHint: t(`${p}.uploadFilesHint`),
+    uploadReady: t(`${p}.uploadReady`),
+    uploadFailed: t(`${p}.uploadFailed`),
+    uploadUnsupported: t(`${p}.uploadUnsupported`),
   };
 }
 

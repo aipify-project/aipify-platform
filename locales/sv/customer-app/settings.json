@@ -2421,7 +2421,12 @@
     "searchPlaceholder": "Sök dokument, policyer, mallar…",
     "searchResults": "Sökresultat",
     "loadError": "Dokumentcentret kunde inte läsas in. Försök igen.",
-    "retry": "Försök igen"
+    "retry": "Försök igen",
+    "uploadFiles": "Ladda upp dokument",
+    "uploadFilesHint": "Välj en eller flera PDF-, Word-, Excel-, CSV-, PowerPoint- eller textfiler.",
+    "uploadReady": "Klar",
+    "uploadFailed": "Kunde inte spara",
+    "uploadUnsupported": "Filtypen stöds inte"
   },
   "knowledgeManagement": {
     "title": "Kunskapscenter",

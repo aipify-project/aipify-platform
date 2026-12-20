@@ -477,7 +477,12 @@
     "searchPlaceholder": "Search documents, policies, templates…",
     "searchResults": "Resultados de búsqueda",
     "loadError": "No se pudo cargar el Centro de documentos. Inténtelo de nuevo.",
-    "retry": "Intentar de nuevo"
+    "retry": "Intentar de nuevo",
+    "uploadFiles": "Subir documentos",
+    "uploadFilesHint": "Seleccione uno o más archivos PDF, Word, Excel, CSV, PowerPoint o de texto.",
+    "uploadReady": "Listo",
+    "uploadFailed": "No se pudo guardar",
+    "uploadUnsupported": "Tipo de archivo no admitido"
   },
   "securityCompliance": {
     "title": "Seguridad y cumplimiento",

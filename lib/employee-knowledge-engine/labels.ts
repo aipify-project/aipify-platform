@@ -89,6 +89,16 @@ export function buildEmployeeKnowledgeLabels(t: TranslateFn) {
       roleLabel: t(`${p}.workspace.roleLabel`),
       retry: t(`${p}.workspace.retry`),
       loadError: t(`${p}.workspace.loadError`),
+      importCsv: t(`${p}.workspace.importCsv`),
+      importCsvHint: t(`${p}.workspace.importCsvHint`),
+      importCsvPreview: t(`${p}.workspace.importCsvPreview`),
+      importCsvSave: t(`${p}.workspace.importCsvSave`),
+      importCsvEmpty: t(`${p}.workspace.importCsvEmpty`),
+      importCsvInvalid: t(`${p}.workspace.importCsvInvalid`),
+      importCsvSaved: t(`${p}.workspace.importCsvSaved`),
+      importCsvIssueQuestion: t(`${p}.workspace.importCsvIssueQuestion`),
+      importCsvIssueAnswer: t(`${p}.workspace.importCsvIssueAnswer`),
+      importCsvIssueCategory: t(`${p}.workspace.importCsvIssueCategory`),
     },
   };
 }

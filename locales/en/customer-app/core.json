@@ -765,7 +765,17 @@
       "noRecent": "No recent articles yet.",
       "roleLabel": "Role",
       "retry": "Try again",
-      "loadError": "Could not load employee knowledge. Please try again."
+      "loadError": "Could not load employee knowledge. Please try again.",
+      "importCsv": "Import FAQ files",
+      "importCsvHint": "Select one or more CSV files with question and answer columns. Imported rows stay pending until approved.",
+      "importCsvPreview": "Preview",
+      "importCsvSave": "Save valid rows for approval",
+      "importCsvEmpty": "No FAQ rows were found in the selected files.",
+      "importCsvInvalid": "This file could not be read as a question-and-answer CSV.",
+      "importCsvSaved": "Valid rows were saved and sent for approval.",
+      "importCsvIssueQuestion": "Question is missing",
+      "importCsvIssueAnswer": "Answer is missing",
+      "importCsvIssueCategory": "Category is not recognized"
     }
   },
   "enterpriseInvoicing": {

@@ -1463,7 +1463,12 @@
     "searchPlaceholder": "Search documents, policies, templates…",
     "searchResults": "Wyniki wyszukiwania",
     "loadError": "Nie udało się wczytać Centrum dokumentów. Spróbuj ponownie.",
-    "retry": "Spróbuj ponownie"
+    "retry": "Spróbuj ponownie",
+    "uploadFiles": "Prześlij dokumenty",
+    "uploadFilesHint": "Wybierz jeden lub więcej plików PDF, Word, Excel, CSV, PowerPoint lub tekstowych.",
+    "uploadReady": "Gotowe",
+    "uploadFailed": "Nie udało się zapisać",
+    "uploadUnsupported": "Nieobsługiwany typ pliku"
   },
   "securityCompliance": {
     "title": "Bezpieczeństwo i zgodność",

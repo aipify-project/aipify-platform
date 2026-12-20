@@ -2522,7 +2522,12 @@
     "searchPlaceholder": "Søk dokumenter, retningslinjer, maler…",
     "searchResults": "Søkeresultater",
     "loadError": "Dokumentsenteret kunne ikke lastes. Prøv igjen.",
-    "retry": "Prøv igjen"
+    "retry": "Prøv igjen",
+    "uploadFiles": "Last opp dokumenter",
+    "uploadFilesHint": "Velg én eller flere PDF-, Word-, Excel-, CSV-, PowerPoint- eller tekstfiler.",
+    "uploadReady": "Klar",
+    "uploadFailed": "Kunne ikke lagre",
+    "uploadUnsupported": "Filtypen støttes ikke"
   },
   "knowledgeManagement": {
     "title": "Kunnskapssenter",

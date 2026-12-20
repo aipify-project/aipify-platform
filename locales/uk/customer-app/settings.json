@@ -1463,7 +1463,12 @@
     "searchPlaceholder": "Search documents, policies, templates…",
     "searchResults": "Результати пошуку",
     "loadError": "Не вдалося завантажити Центр документів. Спробуйте ще раз.",
-    "retry": "Спробувати знову"
+    "retry": "Спробувати знову",
+    "uploadFiles": "Завантажити документи",
+    "uploadFilesHint": "Виберіть один або кілька файлів PDF, Word, Excel, CSV, PowerPoint або текстових.",
+    "uploadReady": "Готово",
+    "uploadFailed": "Не вдалося зберегти",
+    "uploadUnsupported": "Тип файлу не підтримується"
   },
   "securityCompliance": {
     "title": "Безпека та відповідність",

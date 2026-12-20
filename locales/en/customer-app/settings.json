@@ -2530,7 +2530,12 @@
     "searchPlaceholder": "Search documents, policies, templates…",
     "searchResults": "Search results",
     "loadError": "Document Center could not be loaded. Please try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "uploadFiles": "Upload documents",
+    "uploadFilesHint": "Select one or more PDF, Word, Excel, CSV, PowerPoint or text files.",
+    "uploadReady": "Ready",
+    "uploadFailed": "Could not save",
+    "uploadUnsupported": "Unsupported file type"
   },
   "knowledgeManagement": {
     "title": "Knowledge Center",

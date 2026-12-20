@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { CompanionChatScrollViewport } from "@/components/app/companion-experience/CompanionChatScrollViewport";
+import { useExamKompisLocked } from "@/components/app/companion-experience/CompanionExamKompisLockSync";
 import { useCompanionChatScroll } from "@/lib/app/companion/use-companion-chat-scroll";
 import { AIPIFY_ICONS } from "@/lib/design/icons";
 import { AipifyOverlayClasses } from "@/lib/design/overlay-layer";
@@ -50,6 +51,8 @@ import {
 } from "./PlatformKompisAnswerActions";
 import { KompisActionCard } from "./KompisActionCard";
 import { KompisProductCard } from "./KompisProductCard";
+import { KompisStructuredComponents } from "./KompisStructuredComponents";
+import { parseKompisStructuredComponents } from "@/lib/platform-kompis/structured-components";
 import type { PlatformKompisChatProductCard } from "@/lib/platform-kompis/chat-session";
 import { buildPlatformKompisSuggestedQuestions } from "@/lib/platform-kompis/suggested-questions";
 import type { KompisResolvedNavigationAction } from "@/lib/kompis-navigation";
@@ -202,6 +205,7 @@ export function PlatformKompisAssistantShell({
     workspace === "growth_partner" ||
     workspace === "merchant_sales_partner";
   const pathname = usePathname() || "/";
+  const examLocked = useExamKompisLocked();
   const [open, setOpen] = useState(false);
   const [panelSize, setPanelSize] = useState<KompisPanelSize>("compact");
   const [input, setInput] = useState("");
@@ -289,7 +293,19 @@ export function PlatformKompisAssistantShell({
   }, [open, workspace]);
 
   useEffect(() => {
+    if (!examLocked) return;
+    setOpen(false);
+    setError(labels.examLockActive);
+    setErrorKind("forbidden");
+  }, [examLocked, labels.examLockActive]);
+
+  useEffect(() => {
     const onOpen = (event: Event) => {
+      if (examLocked) {
+        setError(labels.examLockActive);
+        setErrorKind("forbidden");
+        return;
+      }
       setOpen(true);
       const detail = (event as CustomEvent<AipifyOpenKompisDetail>).detail;
       const query = typeof detail?.query === "string" ? detail.query.trim() : "";
@@ -297,7 +313,7 @@ export function PlatformKompisAssistantShell({
     };
     window.addEventListener(AIPIFY_OPEN_KOMPIS_EVENT, onOpen);
     return () => window.removeEventListener(AIPIFY_OPEN_KOMPIS_EVENT, onOpen);
-  }, []);
+  }, [examLocked, labels.examLockActive]);
 
   const messagesRef = useRef(messages);
   messagesRef.current = messages;
@@ -329,6 +345,12 @@ export function PlatformKompisAssistantShell({
     async (rawText: string, options?: { retry?: boolean }) => {
       const text = rawText.trim();
       if (!text || sending) return;
+      if (examLocked) {
+        setOpen(false);
+        setError(labels.examLockActive);
+        setErrorKind("forbidden");
+        return;
+      }
       setError(null);
       setErrorKind(null);
       setQuestionCopied(false);
@@ -393,8 +415,16 @@ export function PlatformKompisAssistantShell({
           actions?: KompisResolvedNavigationAction[];
           productCards?: PlatformKompisChatProductCard[];
           videoRecommendations?: PlatformKompisChatVideoRecommendation[];
+          components?: unknown;
           error?: string;
         };
+        if (response.status === 423) {
+          setOpen(false);
+          setError(labels.examLockActive);
+          setErrorKind("forbidden");
+          setFailedUserMessageId(activeUserMessageId);
+          return;
+        }
         if (response.status === 401 || response.status === 403) {
           setError(labels.technicalFailure);
           setErrorKind("forbidden");
@@ -426,6 +456,11 @@ export function PlatformKompisAssistantShell({
               Array.isArray(json.videoRecommendations) && !insufficient
                 ? json.videoRecommendations
                 : undefined,
+            components: (() => {
+              if (insufficient) return undefined;
+              const parsed = parseKompisStructuredComponents(json.components);
+              return parsed.length > 0 ? parsed : undefined;
+            })(),
           },
         ]);
         if (insufficient) {
@@ -466,6 +501,7 @@ export function PlatformKompisAssistantShell({
       labels,
       failedUserMessageId,
       notifyUserSentMessage,
+      examLocked,
     ],
   );
 
@@ -758,7 +794,12 @@ export function PlatformKompisAssistantShell({
                         <PlatformKompisAssistantAvatar label={labels.assistantSender} />
                       ) : null}
                       <div
-                        className={`max-w-[85%] rounded-2xl px-3 py-2 text-[0.9375rem] ${
+                        className={`${
+                          message.role === "assistant" &&
+                          (panelSize !== "compact" || (message.components?.length ?? 0) > 0)
+                            ? "max-w-full w-full"
+                            : "max-w-[85%]"
+                        } rounded-2xl px-3 py-2 text-[0.9375rem] ${
                           message.role === "user"
                             ? failedUserMessageId === message.id
                               ? "bg-violet-700 text-white ring-2 ring-amber-400 ring-offset-2"
@@ -863,6 +904,14 @@ export function PlatformKompisAssistantShell({
                             ))}
                           </div>
                         ) : null}
+                        {message.components && message.components.length > 0 ? (
+                          <KompisStructuredComponents
+                            components={message.components}
+                            labels={labels}
+                            locale={locale}
+                            wide={panelSize !== "compact"}
+                          />
+                        ) : null}
                         {message.role === "assistant" ? (
                           <PlatformKompisAnswerActions
                             labels={labels}
@@ -909,6 +958,14 @@ export function PlatformKompisAssistantShell({
                             />
                           ))}
                         </div>
+                      ) : null}
+                      {message.components && message.components.length > 0 ? (
+                        <KompisStructuredComponents
+                          components={message.components}
+                          labels={labels}
+                          locale={locale}
+                          wide={panelSize !== "compact"}
+                        />
                       ) : null}
                     </div>
                   ),
@@ -1076,7 +1133,14 @@ export function PlatformKompisAssistantShell({
       aria-controls={titleId}
       aria-label={open ? labels.close : labels.open}
       title={open ? labels.close : labels.open}
-      onClick={() => setOpen((value) => !value)}
+      onClick={() => {
+        if (examLocked) {
+          setError(labels.examLockActive);
+          setErrorKind("forbidden");
+          return;
+        }
+        setOpen((value) => !value);
+      }}
     >
       <span className={KOMPIS_LAUNCHER_RING_CLASS} aria-hidden />
       {/* eslint-disable-next-line @next/next/no-img-element -- approved Kompis mascot launcher */}
@@ -1123,6 +1187,11 @@ export function PlatformKompisAssistantShell({
                 className={KOMPIS_FLOATING_DOCK_INNER_CLASS}
                 onSubmit={(event) => {
                   event.preventDefault();
+                  if (examLocked) {
+                    setError(labels.examLockActive);
+                    setErrorKind("forbidden");
+                    return;
+                  }
                   const text = input.trim();
                   if (!text) {
                     setOpen(true);
@@ -1137,7 +1206,14 @@ export function PlatformKompisAssistantShell({
                   type="button"
                   className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[#e6ddf7] bg-white"
                   aria-label={labels.open}
-                  onClick={() => setOpen(true)}
+                  onClick={() => {
+                    if (examLocked) {
+                      setError(labels.examLockActive);
+                      setErrorKind("forbidden");
+                      return;
+                    }
+                    setOpen(true);
+                  }}
                 >
                   <span className="absolute inset-0 rounded-full bg-[#F0EAFE] opacity-90" aria-hidden />
                   {/* eslint-disable-next-line @next/next/no-img-element -- approved Kompis mascot */}

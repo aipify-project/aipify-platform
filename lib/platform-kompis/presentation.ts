@@ -48,11 +48,11 @@ export const KOMPIS_FLOATING_PANEL_CLASS =
   "h-[min(800px,calc(100dvh-2rem))] w-[min(450px,calc(100vw-2rem))] " +
   "max-sm:bottom-0 max-sm:right-0 max-sm:left-0 max-sm:h-[100dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0";
 
-/** Expanded conversation panel — right side, ~860px (Dec 12: 760–960). */
+/** Expanded conversation panel — wide working mode up to APP content space. */
 export const KOMPIS_FLOATING_PANEL_EXPANDED_CLASS =
   "fixed z-[70] flex flex-col overflow-hidden rounded-[24px] border border-[#e5e1ef] bg-white shadow-[0_16px_48px_rgb(40_19_88_/_10%)] " +
   "bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] " +
-  "h-[min(900px,calc(100dvh-2rem))] w-[min(860px,calc(100vw-2rem))] " +
+  "h-[min(900px,calc(100dvh-2rem))] w-[min(1280px,calc(100vw-2rem))] " +
   "max-sm:bottom-0 max-sm:right-0 max-sm:left-0 max-sm:h-[100dvh] max-sm:w-full max-sm:max-w-none max-sm:rounded-none max-sm:border-0";
 
 /** Fullscreen conversation panel — uses available viewport width. */

@@ -1,0 +1,129 @@
+AIPIFY GROUP AS | AGENT 1 | 20.12.2026
+AIPIFY_AGENT_1_KOMPIS_CORE_BEDRIFT_INTERACTIVE_WORKSPACE_BOOKING_READINESS_V3
+RESULT — implementation in progress; OVERALL_COMPLETE=false
+
+Repo: aipify-project/aipify-platform
+Branch: agent1/kompis-core-bedrift-interactive-workspace-v3
+Worktree: isolated from origin/main 031c72b487a8c9f8028464f879c666abbd26bf57 (#1259)
+Implementation SHA: 41794967d0d1973113353e08f231990d5e9cb2eb
+PR: https://github.com/aipify-project/aipify-platform/pull/1262
+Seller V5 owner E2E: preserved, not reopened
+Booking module: NOT started
+Frozen Website Kompis Public Chain: untouched
+Protected SQL / RLS / Stripe / mail / live writes: not applied
+Competing packs #1146 / #1231 / #1241: not applied
+
+════════════════════════════════════════════════════════════════════════
+PHASE A — CORE INTELLIGENCE RUNTIME
+════════════════════════════════════════════════════════════════════════
+Actual ask path (one Kompis, no reinstall):
+  authorized identity/workspace
+  -> /api/platform-kompis/ask
+  -> resolvePlatformKompisAskAccess
+  -> exam lock gate (authenticated workspaces)
+  -> resolveKompisBedriftEntitlement (APP + org + is_tenant_module_enabled kompis_bedrift)
+  -> askPlatformKompis
+  -> lite tenant context + authorized catalog/live evidence
+  -> searchPlatformKnowledge / orchestrateCompanionSearch
+  -> KEC FAQ evidence when workspace allows
+  -> grounded reasoner
+  -> attachInteractiveKompisAsk (company EKE + calendar/gallery/table)
+  -> typed renderer
+
+Missing runtime links found and repaired in ordinary code:
+  1. Ask route previously hardcoded hasKompisBedriftEntitlement=false, so
+     allowBedriftInternalKnowledge never opened. Entitlement is now server-resolved
+     and fail-closed on unknown/error.
+  2. Company approved knowledge (answer_employee_question, confidence >= 50)
+     was not on the Kompis ask path. It now attaches only when Bedrift entitlement
+     is true. Company knowledge stays separate from Aipify global knowledge.
+  3. Platform Kompis ask and the APP Kompis dock did not enforce the official
+     Academy exam lock. Both now follow the existing exam-lock contract.
+
+Original knowledge coverage:
+  Core retrieval still uses companion-platform-knowledge search + authorized
+  KEC FAQ evidence + EKE approved items. File/chunk/embedding inventory was
+  not re-audited and is not claimed. No reupload/reindex/purge.
+  Authenticated Production 11-question receipts: NOT_RUN (owner session /
+  visual Production proof still required). No leftover identity was used.
+
+════════════════════════════════════════════════════════════════════════
+PHASE B — WIDTH, WORKSPACE, RICH COMPONENTS
+════════════════════════════════════════════════════════════════════════
+Compact remains 450px (Dec 12 440–480 range).
+Expanded widened from 860px to min(1280px, viewport) so calendar, comparison
+and gallery have working room up to APP space.
+Fullscreen uses available viewport insets; mobile remains full area.
+Typed components: calendar, image_gallery, data_table (status_cards parsed).
+Calendar views: agenda / day / week / month from authorized meetings RPC.
+Gallery uses authorized knowledge-video thumbnails only; click preview.
+Booking presentation contract: lib/platform-kompis/booking-presentation.ts
+  canConfirm=false. No Booking tables, checkout, or reservation writes.
+Visual Production screenshots of wide calendar/gallery: NOT_RUN until LIVE.
+
+════════════════════════════════════════════════════════════════════════
+PHASE C — BEDRIFT PRODUCT
+════════════════════════════════════════════════════════════════════════
+Existing dashboard/team/docs/knowledge/meetings/comms hubs reused.
+CSV Q/A import added on Employee Knowledge (multi-file, quoted fields,
+preview, per-row issues, approved=false). Reuses create_employee_knowledge_item.
+Document panel now accepts multiple files in one picker/drop. Client checks
+type/size/signature. TXT/CSV text is stored in the existing 1000-char
+description. Binary object storage is not present; PDF/Office remain metadata
++ file_name. No second ingestion engine and no protected storage SQL.
+Invite mail, closed checkout, invoice/license activation: unchanged blockers
+from #955. No fake trial or Stripe change.
+
+════════════════════════════════════════════════════════════════════════
+PHASE D — DOCUMENTS, LANGUAGES, EXAM, DESIGN
+════════════════════════════════════════════════════════════════════════
+Fact-gated commission-terms generation remains the existing document path.
+Owner merchant generate/translate/save/reload/publish journey: still NOT_RUN
+(see Agent 2 DOC RESULT). Exam lock preserved and extended to Platform Kompis
+ask + dock. Design uses existing Kompis purple / Light Enterprise tokens.
+ChatGPT/other assistants remain contract-only.
+
+════════════════════════════════════════════════════════════════════════
+BOOKING HANDOFF (readiness only)
+════════════════════════════════════════════════════════════════════════
+Reusable renderer: components/platform/platform-kompis/KompisStructuredComponents.tsx
+Typed calendar: lib/platform-kompis/structured-components.ts
+Booking contract: lib/platform-kompis/booking-presentation.ts
+Next module data boundary: future canonical booking source must return
+timezone, resource id, authorized date range, availability, selected slot.
+Kompis may display that data. Creation/cancel/reschedule/payment stay disabled
+until a real approved Core booking capability exists.
+BOOKING_MODULE_STARTED=false
+
+════════════════════════════════════════════════════════════════════════
+FLAGS
+════════════════════════════════════════════════════════════════════════
+CORE_INTELLIGENCE_RUNTIME_PASS ........ PARTIAL (code path repaired; Production Q NOT_RUN)
+ORIGINAL_KNOWLEDGE_RUNTIME_PASS ....... NOT_RUN
+AUTHORIZED_CROSS_SURFACE_FACTS_PASS ... PARTIAL (existing live evidence path; Production Q NOT_RUN)
+KOMPIS_PERSONALITY_LANGUAGE_PASS ...... NOT_RUN
+STRUCTURED_RESPONSE_PASS .............. CODE_PATH (unit parse/sanitize)
+RESPONSIVE_EXPANDED_FULLSCREEN_PASS ... CODE_PATH (1280 / fullscreen classes)
+CALENDAR_COMPONENT_PASS ............... CODE_PATH (agenda/day/week/month)
+IMAGE_GALLERY_PASS .................... CODE_PATH (authorized thumbs + preview)
+EXISTING_CARD_COMPONENTS_PASS ......... EXISTING (product/action/video/sources)
+EXISTING_EMBED_AND_DESIGN_COMPATIBILITY_PASS ... PRESERVED (frozen public chain untouched)
+BEDRIFT_MULTI_UPLOAD_CSV_PASS ......... CODE_PATH (CSV live via EKE; binary storage absent)
+BEDRIFT_EMPLOYEE_KNOWLEDGE_E2E ........ NOT_RUN
+BEDRIFT_TEAM_AND_DAILY_WORK_E2E ....... NOT_RUN
+BEDRIFT_COMMERCIAL_ACTIVATION ......... BLOCKED (checkout/invite/invoice from #955)
+DOCUMENT_GENERATION_E2E ............... NOT_RUN
+EXAM_ACCESS_LOCK_PRESERVED ............ CODE_PATH (ask + dock + existing Academy gates)
+BOOKING_PRESENTATION_READINESS ........ CODE_PATH (canConfirm=false)
+BOOKING_MODULE_STARTED ................ false
+AUTHENTICATED_PRODUCTION_E2E .......... NOT_RUN
+VISUAL_QA ............................. NOT_RUN
+CODE_LIVE ............................. false
+OVERALL_COMPLETE ...................... false
+
+Owner action still required:
+  Authenticated Production QA of the 11 questions, original knowledge beyond
+  FAQ, Bedrift employee ask, wide calendar/gallery, and merchant document
+  generation. Do not use cancelled/deleted/suspended identities.
+  Binary document storage, if required beyond metadata + extracted text,
+  needs a separate protected YES pack.

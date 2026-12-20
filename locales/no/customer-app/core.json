@@ -2558,7 +2558,17 @@
       "noRecent": "Ingen nylige artikler ennå.",
       "roleLabel": "Rolle",
       "retry": "Prøv igjen",
-      "loadError": "Kunne ikke laste ansattkunnskap. Prøv igjen."
+      "loadError": "Kunne ikke laste ansattkunnskap. Prøv igjen.",
+      "importCsv": "Importer FAQ-filer",
+      "importCsvHint": "Velg én eller flere CSV-filer med kolonner for spørsmål og svar. Importerte rader venter på godkjenning.",
+      "importCsvPreview": "Forhåndsvisning",
+      "importCsvSave": "Lagre gyldige rader til godkjenning",
+      "importCsvEmpty": "Ingen FAQ-rader ble funnet i de valgte filene.",
+      "importCsvInvalid": "Filen kunne ikke leses som en spørsmål-og-svar-CSV.",
+      "importCsvSaved": "Gyldige rader ble lagret og sendt til godkjenning.",
+      "importCsvIssueQuestion": "Spørsmålet mangler",
+      "importCsvIssueAnswer": "Svaret mangler",
+      "importCsvIssueCategory": "Kategorien gjenkjennes ikke"
     }
   },
   "innovationImpactEngine": {
