@@ -8513,7 +8513,7 @@
   "enterpriseReadinessEngine": {
     "title": "Verksamhetsberedskap",
     "subtitle": "Enterprise-hälsa, styrning och utrullningsberedskap.",
-    "loading": "Förbereder enterprise readiness overview…",
+    "loading": "Förbereder översikt över enterpriseberedskap…",
     "engineTitle": "Motor för enterpriseberedskap",
     "governance": "Styrning",
     "deployments": "Distributioner",

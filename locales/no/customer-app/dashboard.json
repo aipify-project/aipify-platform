@@ -3102,8 +3102,8 @@
   "enterpriseReadinessEngine": {
     "title": "Virksomhetsberedskap",
     "subtitle": "Enterprise-helse, styring og utrullingsklarhet.",
-    "loading": "Forbereder enterprise readiness overview…",
-    "engineTitle": "Enterprise Leslighetsmotor",
+    "loading": "Forbereder oversikt over virksomhetsberedskap…",
+    "engineTitle": "Motor for virksomhetsberedskap",
     "governance": "Styring",
     "deployments": "Utrullinger",
     "enterpriseDeployment": "Enterprise-distribusjon",
