@@ -1279,7 +1279,7 @@
       "groundedLead": "{capability}: {count} (skrivskyddad sammanfattning från verifierad källa).",
       "metricGapLead": "Du frågar om {metric} via {capability}.",
       "metricGapExplanation": "Community-leverantören är ansluten, men Aipify har ännu ingen exakt {metric}-mätning för den här perioden. Aipify gissar inte och ersätter inte med orelaterade siffror.",
-      "sourceLine": "Källa: ❤️ {source} Fångad: {checkedAt} Färskhet: {freshness} · Fullständighet: {completeness}",
+      "sourceLine": "Källa: {source} Fångad: {checkedAt} Färskhet: {freshness} · Fullständighet: {completeness}",
       "readinessLine": "Förmåga beredskap: {status}",
       "privacyNote": "Metadata-första gemenskapen läser bara - inga privata meddelanden, hemligheter eller fullprofilfält returneras.",
       "gate": {
@@ -1487,7 +1487,7 @@
       "fieldApiVersion": "API version |",
       "fieldAccessMode": "Åtkomsttyp",
       "fieldConnectionStatus": "Anslutningsstatus",
-      "fieldScopes": "Aktiva omfattningar ❤️",
+      "fieldScopes": "Aktiva omfattningar",
       "fieldSupportedLocales": "Språk som stöds",
       "fieldLastVerified": "Sista verifierade",
       "fieldLastUsed": "Senast använd",
@@ -1833,7 +1833,7 @@
         "searchTerms": "hva koster|what does it cost|pricing|price|pris|abonnement kost|subscription cost|svensk sökning"
       },
       "mySubscription": {
-        "title": "Din prenumeration ❤️",
+        "title": "Din prenumeration",
         "directAnswer": "Din verifierade prenumeration är {planLabel} ({planKey}) med status: {status}.",
         "explanation": "Detta återspeglar din organisations levande licensdata. Öppna prenumeration för förnyelsedatum, kapacitet och faktureringsuppgifter.",
         "step1": "Open Billing → Prenumeration för fullständiga detaljer.",
@@ -1971,7 +1971,7 @@
         "searchTerms": "audit|governance|activity log|revisjon|svensk sökning"
       },
       "languageSettings": {
-        "title": "Språkinställningar ❤️",
+        "title": "Språkinställningar",
         "directAnswer": "Ändra ditt språk under Konto → Preferenser. Aipify stöder engelska, norska, svenska, danska, polska och ukrainska.",
         "explanation": "Språket gäller över APP-portalen, följeslagare och meddelanden.",
         "step1": "Öppna Konto → Föreställningar och välj ditt språk.",

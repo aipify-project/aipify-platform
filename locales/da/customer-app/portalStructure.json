@@ -1695,7 +1695,7 @@
       },
       "statuses": {
         "open": "Åbn",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "waiting": "Waiting",
         "completed": "Fuldført",
         "cancelled": "Cancelled",
@@ -3656,13 +3656,13 @@
       },
       "statuses": {
         "scheduled": "Scheduled",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "completed": "Fuldført",
         "cancelled": "Cancelled"
       },
       "actionStatuses": {
         "open": "Åbn",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "waiting": "Waiting",
         "completed": "Fuldført",
         "cancelled": "Cancelled"
@@ -3844,7 +3844,7 @@
         "recentlyArchived": "Nyligt arkiverede optegnelser"
       },
       "patterns": {
-        "title": "Mønstergenkendelse (da)",
+        "title": "Mønstergenkendelse",
         "repeatedBottlenecks": "Gentagne flaskehalse",
         "commonSupportIssues": "Fælles støttespørgsmål",
         "delayedActivities": "Ofte forsinkede aktiviteter",
@@ -3905,7 +3905,7 @@
         "identified": "Identified",
         "underReview": "Under revision",
         "approved": "Approved",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "implemented": "Implemented",
         "archived": "Archived"
       },
@@ -4138,7 +4138,7 @@
       },
       "statuses": {
         "planned": "Planned",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "measuring": "Measuring",
         "successful": "Successful",
         "partiallySuccessful": "Delvis succesfuld",
@@ -4267,7 +4267,7 @@
       },
       "milestoneStatuses": {
         "pending": "Pending",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "completed": "Fuldført",
         "missed": "Missed",
         "cancelled": "Cancelled"
@@ -4514,7 +4514,7 @@
       "statuses": {
         "proposed": "Proposed",
         "accepted": "Accepted",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "atRisk": "I risiko",
         "fulfilled": "Fulfilled",
         "cancelled": "Cancelled",
@@ -5307,7 +5307,7 @@
         },
         "priorities": {
           "high": "High",
-          "highImpact": "Høj påvirkning (da)",
+          "highImpact": "Høj påvirkning",
           "medium": "Medium",
           "important": "Important",
           "low": "Low"
@@ -7567,7 +7567,7 @@
         "highPotential": "Høj- Potentiel",
         "requiresExploration": "Kræver udforskning",
         "underReview": "Under revision",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "realized": "Realized",
         "opportunities": "Opportunities",
         "recommendations": "Anbefalede foranstaltninger",
@@ -7626,7 +7626,7 @@
         "underReview": "Under revision",
         "approved": "Approved",
         "planning": "Planning",
-        "inProgress": "I gang (da)",
+        "inProgress": "I gang",
         "completed": "Fuldført",
         "archived": "Archived"
       },

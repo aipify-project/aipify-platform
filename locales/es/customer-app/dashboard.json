@@ -834,13 +834,13 @@
     }
   },
   "home": {
-    "loading": "Actualización de la perspectiva operacional...",
-    "empty": "Configuración completa de la cuenta para abrir su aplicación de cliente.",
+    "loading": "Actualizando el resumen operativo…",
+    "empty": "Complete la configuración de la cuenta para abrir su aplicación de cliente.",
     "healthTitle": "Salud empresarial",
     "healthBands": {
       "excellent": "Excelente",
       "healthy": "Saludable",
-      "needs_attention": "Requieren atención",
+      "needs_attention": "Requiere atención",
       "action_recommended": "Acción recomendada"
     },
     "sections": {
@@ -849,12 +849,12 @@
       "approvals": "Aprobaciones pendientes",
       "quickActions": "Acciones rápidas"
     },
-    "noActivity": "La actividad aparecerá como Aipify monitorea su negocio.",
+    "noActivity": "La actividad aparecerá a medida que Aipify supervise su negocio.",
     "noRecommendations": "No hay recomendaciones listas para revisar.",
-    "approvalsPending": "pendientes de aprobación",
+    "approvalsPending": "aprobaciones pendientes",
     "viewAll": "Ver todo",
-    "onboardingNote": "Completa a bordo para desbloquear la experiencia completa de la aplicación de cliente.",
-    "overviewLate": "Todo parece estable. No se requiere acción crítica."
+    "onboardingNote": "Complete la incorporación para desbloquear toda la aplicación de cliente.",
+    "overviewLate": "Todo parece estable. No se requiere ninguna acción crítica."
   },
   "presence": {
     "title": "Presencia Centro comercial",

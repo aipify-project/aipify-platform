@@ -84,34 +84,34 @@
     "actionEcosystemTitle": "Åtgärdsekosystem"
   },
   "companionDeviceEcosystemEngine": {
-    "title": "Companion-enhetsekosystem (sv)",
-    "subtitle": "Companion-orkestrering över enheter — färdplan, kontinuitet och integrationslänkar. Fas A.96 / Blueprint 36. (sv)",
-    "loading": "Laddar enhetsekosystem-dashboard… (sv)",
-    "engineTitle": "Companion Device Ecosystem Engine (sv)",
-    "connectedDevices": "Anslutna enheter (sv)",
-    "onlineDevices": "Enheter online (sv)",
-    "continuityEnabled": "Kontinuitet mellan enheter (sv)",
-    "mobileReady": "Mobilklart lager (sv)",
-    "enabled": "Aktiverad (sv)",
-    "disabled": "Inaktiverad (sv)",
-    "objectives": "Mål för enhetsekosystem (sv)",
-    "deviceRoadmap": "Enhetsprioritets färdplan (sv)",
-    "phase": "Fas (sv)",
-    "companionContinuity": "Exempel på companion-kontinuitet (sv)",
-    "voiceCompanion": "Röst-companion-principer (sv)",
-    "wearableExperiences": "Wearable-upplevelser (sv)",
-    "futureScaffold": "Framtida skelett (sv)",
-    "examplePhrases": "Exempelfraser (sv)",
-    "selfLoveConnection": "Self Love-koppling (sv)",
-    "trustConnection": "Förtroende och enhetstransparens (sv)",
-    "successCriteria": "Framgångskriterier Blueprint 36 (sv)",
-    "visionPhrases": "Visionsfraser (sv)",
-    "integrationLinks": "Relaterade ytor (sv)",
-    "statusActive": "Aktiv (sv)",
-    "statusMobileReady": "Mobilklar (sv)",
-    "statusScaffold": "Skelett (sv)",
-    "statusFuture": "Framtid (sv)",
-    "statusFutureScaffold": "Framtida skelett (sv)"
+    "title": "Companion-enhetsekosystem",
+    "subtitle": "Companion-orkestrering över enheter — färdplan, kontinuitet och integrationslänkar. Fas A.96 / Blueprint 36.",
+    "loading": "Laddar enhetsekosystem-dashboard…",
+    "engineTitle": "Motor för Kompis-enhetsekosystem",
+    "connectedDevices": "Anslutna enheter",
+    "onlineDevices": "Enheter online",
+    "continuityEnabled": "Kontinuitet mellan enheter",
+    "mobileReady": "Mobilklart lager",
+    "enabled": "Aktiverad",
+    "disabled": "Inaktiverad",
+    "objectives": "Mål för enhetsekosystem",
+    "deviceRoadmap": "Enhetsprioritets färdplan",
+    "phase": "Fas",
+    "companionContinuity": "Exempel på companion-kontinuitet",
+    "voiceCompanion": "Röst-companion-principer",
+    "wearableExperiences": "Wearable-upplevelser",
+    "futureScaffold": "Framtida skelett",
+    "examplePhrases": "Exempelfraser",
+    "selfLoveConnection": "Self Love-koppling",
+    "trustConnection": "Förtroende och enhetstransparens",
+    "successCriteria": "Framgångskriterier Blueprint 36",
+    "visionPhrases": "Visionsfraser",
+    "integrationLinks": "Relaterade ytor",
+    "statusActive": "Aktiv",
+    "statusMobileReady": "Mobilklar",
+    "statusScaffold": "Skelett",
+    "statusFuture": "Framtid",
+    "statusFutureScaffold": "Framtida skelett"
   },
   "workspaceProductivityHub": {
     "title": "Arbetsyta",
@@ -413,7 +413,7 @@
     "adoptionState": "Adoption State",
     "reliabilityScore": "Kompis reliability score",
     "reliabilityLevel": "Tillförlitlighetsnivå",
-    "trustTrend": "Förtroende trend ❤️",
+    "trustTrend": "Förtroende trend",
     "valueMomentsTitle": "Värdemoment levererade",
     "signalsTitle": "Adoption signaler",
     "recommendationsTitle": "Adoptionsrekommendationer",
@@ -474,7 +474,7 @@
     "billingLink": "Paket & Access →",
     "categories": {
       "personal_actions": "Personliga handlingar",
-      "business_actions": "Affärsåtgärder ❤️",
+      "business_actions": "Affärsåtgärder",
       "commerce_actions": "Handla om handelsaktioner",
       "companion_skills": "Companion-färdigheter"
     },
@@ -520,9 +520,9 @@
     "approvalsLink": "Godkännandecenter →",
     "marketplaceLink": "Kompis Marketplace",
     "categories": {
-      "personal_events": "Personliga händelser ❤️",
+      "personal_events": "Personliga händelser",
       "professional_events": "Professionella evenemang",
-      "health_wellbeing_events": "Hälsa och välbefinnande ❤️"
+      "health_wellbeing_events": "Hälsa och välbefinnande"
     },
     "importanceLevels": {
       "optional": "Optional",
@@ -551,7 +551,7 @@
     "briefingStyle": "Briefing stil |",
     "personalization": "Personalisering möjliggjorde",
     "saveSettings": "Spara inställningar",
-    "trustIndicatorsTitle": "Förtroendeindikatorer ❤️",
+    "trustIndicatorsTitle": "Förtroendeindikatorer",
     "milestonesTitle": "Relationsmilestones",
     "reviewsTitle": "Förhållande översyn",
     "personalizationTitle": "Personlig status 😀",
@@ -650,7 +650,7 @@
     "preferencesTitle": "Kom ihåg preferenser 🙂",
     "recentTitle": "Nyligen använt mönster",
     "suggestionsTitle": "Aipify-förslag",
-    "validationsTitle": "Minnet giltigt ❤️",
+    "validationsTitle": "Minnet giltigt",
     "settingsTitle": "Minnesinställningen",
     "memoryEnabled": "Aktivera action minne",
     "accept": "Ja, kom ihåg detta",
@@ -671,7 +671,7 @@
       "flowers_gifts": "Blommor och presenter",
       "food_catering": "Mat & catering",
       "travel": "Travel",
-      "business_actions": "Affärsåtgärder ❤️"
+      "business_actions": "Affärsåtgärder"
     },
     "confidenceLevels": {
       "learned_once": "Lärde sig en gång 🙂",
@@ -693,12 +693,12 @@
     "eventsTitle": "Orkestreringshändelser",
     "conflictsTitle": "Konflikter löste",
     "settingsTitle": "Orkestreringsinställningar",
-    "testTitle": "Försök orkestrering ❤️",
+    "testTitle": "Försök orkestrering",
     "testPlaceholder": "Beskriv vad du behöver hjälp med...",
     "testSubmit": "Orchestrate",
     "testResponseLabel": "Aipify",
     "orchestrationEnabled": "Aktivera följeslagare orkestrering",
-    "sensitivity": "Orkestrering känslighet ❤️",
+    "sensitivity": "Orkestrering känslighet",
     "notificationLevel": "Notifikationsnivå",
     "saveSettings": "Spara inställningar",
     "activeCompanions": "Aktiva följeslagare",
@@ -733,7 +733,7 @@
     "priorityLevels": {
       "1": "Säkerhet & kritisk |",
       "2": "Time-sensitive",
-      "3": "Familj & relationer ❤️",
+      "3": "Familj & relationer",
       "4": "Professional",
       "5": "Lifestyle"
     },
@@ -894,7 +894,7 @@
     "categories": {
       "userPreferences": "Användarpreferenser",
       "teamPreferences": "Team Preferences →",
-      "organizationalPreferences": "Organisationspreferenser ❤️",
+      "organizationalPreferences": "Organisationspreferenser",
       "companionPreferences": "Kompis Preferences",
       "communicationStyle": "Kommunikation Style",
       "operationalWorkflows": "Operativa arbetsflöden",
@@ -1076,7 +1076,7 @@
       "usageExamples": "Proaktiv följeslagare Examples",
       "whyGenerated": "Varför genererades detta?",
       "whyMatters": "Varför det spelar roll",
-      "dataSources": "Datakällor (sv)",
+      "dataSources": "Datakällor",
       "patternDetection": "Mönster detekterade"
     },
     "card": {
@@ -1396,8 +1396,8 @@
     },
     "sinceLastLogin": {
       "completedTasks": "Slutförda uppgifter",
-      "newNotifications": "Nya anmälningar ❤️",
-      "newSupportRequests": "Ny supportförfrågan ❤️",
+      "newNotifications": "Nya anmälningar",
+      "newSupportRequests": "Ny supportförfrågan",
       "newApprovals": "Nya godkännanden",
       "importantActivity": "Viktig aktivitet"
     },
@@ -1475,7 +1475,7 @@
     },
     "statuses": {
       "pending": "Pending",
-      "inProgress": "Pågående (sv)",
+      "inProgress": "Pågående",
       "blocked": "Blockerad",
       "completed": "Slutförd",
       "archived": "Archived",
@@ -1511,7 +1511,7 @@
     "dependencies": {
       "blocked": "Blockerade uppgifter",
       "blocking": "Blockera uppgifter |",
-      "dependentTeam": "Beroende lag ❤️",
+      "dependentTeam": "Beroende lag",
       "pendingApproval": "Väntande godkännanden"
     },
     "focusMode": {
@@ -1638,7 +1638,7 @@
       "teamDependencies": "Teamberoende",
       "assignedRequests": "Tilldelade begäran",
       "customerResponses": "Kundsvar",
-      "teamCommitments": "Team åtaganden ❤️",
+      "teamCommitments": "Team åtaganden",
       "leadershipRequests": "Ledarskapsförfrågningar"
     },
     "faq": {
@@ -1867,7 +1867,7 @@
     "emptyCta": "Generate Executive Briefing",
     "accessDenied": "Executive Kompis tillgång kräver ägare, verkställande eller auktoriserad ledarroll.",
     "filters": {
-      "search": "Sök exekutiv följeslagare... ❤️",
+      "search": "Sök exekutiv följeslagare...",
       "workspace": "Workspace View",
       "all": "All"
     },

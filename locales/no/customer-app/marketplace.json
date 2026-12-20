@@ -354,19 +354,19 @@
     "criterionPending": "Pågår"
   },
   "moduleMarketplaceFoundationEngine": {
-    "title": "Module Marketplace (no)",
-    "subtitle": "Modular SaaS catalog, tenant activation, dependencies, and configuration. (no)",
+    "title": "Modulmarked",
+    "subtitle": "Modular SaaS katalog, leietaker aktivering, avhengighet og konfigurasjon.",
     "loading": "Forbereder marketplace overview…",
-    "engineTitle": "Module Marketplace Foundation Engine (no)",
-    "modulesSettings": "Module Settings (no)",
-    "subscription": "Subscription (no)",
-    "catalog_count": "Catalog Modules (no)",
-    "active_modules": "Active Modules (no)",
-    "beta_modules": "Beta Modules (no)",
-    "future_modules": "Future Modules (no)",
-    "catalog": "Module Catalog (no)",
-    "noItems": "No modules in catalog. (no)",
-    "principles": "Principles (no)"
+    "engineTitle": "Module Marketplace Foundation Motor",
+    "modulesSettings": "Modulinnstillinger",
+    "subscription": "Abonnement",
+    "catalog_count": "Katalogmoduler",
+    "active_modules": "Aktive moduler",
+    "beta_modules": "Beta-moduler",
+    "future_modules": "Fremtidige moduler",
+    "catalog": "Modulkatalog",
+    "noItems": "Ingen moduler i katalog.",
+    "principles": "Prinsipper"
   },
   "marketplacePartnerEcosystemFoundationEngine": {
     "title": "Partnerekosystem",
