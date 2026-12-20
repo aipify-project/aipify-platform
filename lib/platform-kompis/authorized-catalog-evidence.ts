@@ -6,6 +6,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Translator } from "@/lib/i18n/translate";
+import type { LiveEvidencePack } from "./authorized-live-evidence";
 import {
   loadAppCatalogForKompisAsk,
   type KompisCatalogProductCard,
@@ -117,6 +118,66 @@ export async function loadAuthorizedCatalogEvidence(input: {
     actionKeys,
     accessUnavailable: read.accessUnavailable,
     billingUnavailable: read.billingUnavailable,
+  };
+}
+
+/**
+ * Honest owned-product prose from catalog facts.
+ * Unverified stays distinct from a confirmed empty list.
+ */
+export function buildAuthorizedCatalogNaturalDraft(
+  evidence: AuthorizedCatalogEvidence,
+  t: Translator,
+): string {
+  const lines: string[] = [];
+  const ownedUnverified = evidence.facts.includes("owned_products: unverified");
+  const noneListed = evidence.facts.includes("owned_products: none_listed");
+  const ownedFacts = evidence.facts.filter((fact) => fact.startsWith("owned_product:"));
+
+  if (
+    ownedUnverified ||
+    ((evidence.accessUnavailable || evidence.billingUnavailable) && ownedFacts.length === 0)
+  ) {
+    lines.push(t("platform.platformKompis.assistant.appProductsOwnedUnverified"));
+  } else if (ownedFacts.length > 0) {
+    lines.push(t("platform.platformKompis.assistant.appProductsOwnedIntro"));
+    for (const fact of ownedFacts.slice(0, 12)) {
+      const title = fact
+        .replace(/^owned_product:\s*/, "")
+        .replace(/\s*\(state=.*$/, "")
+        .trim();
+      if (title) lines.push(`• ${title}`);
+    }
+  } else if (noneListed) {
+    lines.push(t("platform.platformKompis.assistant.appProductsOwnedEmpty"));
+  } else {
+    lines.push(t("platform.platformKompis.assistant.appProductsUnavailable"));
+  }
+
+  lines.push("");
+  lines.push(t("platform.platformKompis.assistant.appCommercialNextStep"));
+  return lines.filter(Boolean).join("\n").trim();
+}
+
+export function authorizedCatalogToLivePack(
+  evidence: AuthorizedCatalogEvidence,
+  t: Translator,
+): LiveEvidencePack {
+  const naturalDraft = buildAuthorizedCatalogNaturalDraft(evidence, t);
+  return {
+    facts: evidence.facts,
+    naturalDraft,
+    sourceId: evidence.sourceId,
+    sourceLabel: evidence.sourceLabel,
+    actionKeys: evidence.actionKeys,
+    productCards: evidence.productCards,
+    toAuthorizedEvidence() {
+      return {
+        sourceId: evidence.sourceId,
+        sourceLabel: evidence.sourceLabel,
+        facts: evidence.facts,
+      };
+    },
   };
 }
 

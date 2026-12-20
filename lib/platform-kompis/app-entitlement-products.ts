@@ -23,9 +23,15 @@ export function isAppEntitlementProductsQuery(message: string): boolean {
     /\b(hvilke|hvilken|which|what|vilka|jakie|які|qué)\b.+\b(produkter|products|moduler|modules|produkt|moduły|модул)\b/.test(
       q,
     ) &&
-    /\b(kan|can|bruke|use|available|tilgjengelig|have|har|använda|bruge|używać|використовувати)\b/.test(
+    /\b(kan|can|bruke|use|available|tilgjengelig|have|har|använda|bruge|używać|використовувати|lisens\w*|licenses?|eier|own|owns)\b/.test(
       q,
     )
+  ) {
+    return true;
+  }
+  if (
+    /\b(produkter|products|moduler|modules)\b/.test(q) &&
+    /\b(lisens\w*|licenses?|eier|owns?|owned)\b/.test(q)
   ) {
     return true;
   }

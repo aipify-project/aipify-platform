@@ -69,10 +69,12 @@ import {
   type KompisConversationTurn,
 } from "./conversation-context";
 import {
+  authorizedCatalogToLivePack,
   loadAuthorizedCatalogEvidence,
   shouldRetrieveCatalogEvidence,
   type AuthorizedCatalogEvidence,
 } from "./authorized-catalog-evidence";
+import { isAppEntitlementProductsQuery } from "./app-entitlement-products";
 import type { PlatformAuthorizedEvidence } from "@/lib/companion-platform-knowledge/types";
 import { reasonAuthenticatedKompisAsk } from "./grounded-ask-reasoner";
 import { resolvePlatformKompisPageTitle } from "./labels";
@@ -734,6 +736,18 @@ export async function askPlatformKompis(
       ) {
         preferredActionKeys = catalogEvidence.actionKeys;
       }
+      if (
+        !liveEvidencePack &&
+        (isAppEntitlementProductsQuery(message) ||
+          conversationIntent.kind === "app_products")
+      ) {
+        liveEvidencePack = authorizedCatalogToLivePack(catalogEvidence, input.t);
+        liveNaturalAnswer = liveEvidencePack.naturalDraft;
+        liveProductCards = liveEvidencePack.productCards;
+        if (liveEvidencePack.actionKeys.length > 0) {
+          preferredActionKeys = liveEvidencePack.actionKeys;
+        }
+      }
     } catch {
       catalogEvidence = null;
     }
@@ -883,12 +897,18 @@ export async function askPlatformKompis(
         };
       })
       .filter((source) => {
-        if (!liveEvidencePack) return true;
+        if (!liveEvidencePack && !catalogEvidence) return true;
         const id = source.id.toLowerCase();
         const label = (source.label ?? "").toLowerCase();
         if (id === "knowledge-gap" || id === "grounded-live-gap") return false;
         if (id.includes("api-key") || label.includes("api key") || label.includes("api-nøkkel")) {
           return false;
+        }
+        if (id === "add-team-members" || /team.?member|legg til ansatte|add team/i.test(label)) {
+          return false;
+        }
+        if (liveEvidencePack) {
+          return id === liveEvidencePack.sourceId.toLowerCase();
         }
         return true;
       });

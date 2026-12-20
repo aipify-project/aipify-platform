@@ -123,6 +123,8 @@ assert.match(askSource, /buildAppDeniedPlatformSellerCountsEvidence/);
 assert.match(askSource, /buildAppDeniedLifetimeLicenseCustomersEvidence/);
 assert.match(askSource, /isAcademyStartQuery/);
 assert.match(askSource, /preferAuthorizedLiveDraft/);
+assert.match(askSource, /authorizedCatalogToLivePack/);
+assert.match(askSource, /add-team-members/);
 
 const deniedCounts = buildAppDeniedPlatformSellerCountsEvidence("no", "app");
 assert.match(deniedCounts.naturalDraft ?? "", /kan ikke oppgi antall aktive selgere/);
