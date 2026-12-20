@@ -2918,8 +2918,8 @@
   "enterpriseReadinessEngine": {
     "title": "Verksamhetsberedskap",
     "subtitle": "Verksamhetshälsa, styrning och utrullningsberedskap.",
-    "loading": "Förbereder översikt över enterpriseberedskap…",
-    "engineTitle": "Motor för enterpriseberedskap",
+    "loading": "Förbereder översikt över verksamhetsberedskap…",
+    "engineTitle": "Motor för verksamhetsberedskap",
     "governance": "Styrning",
     "deployments": "Distributioner",
     "enterpriseDeployment": "Verksamhetsutrullning",
