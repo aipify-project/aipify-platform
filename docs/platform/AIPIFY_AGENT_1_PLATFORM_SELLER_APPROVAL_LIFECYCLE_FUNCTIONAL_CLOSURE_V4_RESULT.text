@@ -110,8 +110,8 @@ on the live partner_status check. Production SQL was not applied.
 Follow-up: docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_STAGING_RESULT.text
 V4.1 Staging apply and functional PASS:
   docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_STAGING_RESULT.text
-V4.1 Production pack, awaiting exact YES:
-  docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_PRODUCTION_YES_PACK.text
+V4.1 Production apply:
+  docs/platform/AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4_1_PRODUCTION_RESULT.text
 Production YES for the V4 pack is withheld.
 
 ======================================================================
@@ -123,10 +123,10 @@ PLATFORM_APPLICATION_REVIEW_PASS=BLOCKED
 PLATFORM_APPLICATION_DETAIL_PASS=BLOCKED
   Detail route is LIVE and auth-gated. Authenticated owner open is
   not verified.
-PLATFORM_DECISION_PERSIST_PASS=BLOCKED
-  Staging writer is present. Live status check still blocks approve,
-  reject, and information request. Production writer remains absent.
-  No owner decision executed.
+PLATFORM_DECISION_PERSIST_PASS=PARTIAL
+  V4.1 writer is LIVE on Staging and Production. Staging persist passed.
+  Authenticated Production decision was not run. Owner application was
+  not approved.
 SEPARATE_APPROVAL_CERTIFICATION_GATES_PASS=PARTIAL
   Ordinary helper now requires both gates. Core public link resolver is
   still ungated on Production until the YES pack is applied.

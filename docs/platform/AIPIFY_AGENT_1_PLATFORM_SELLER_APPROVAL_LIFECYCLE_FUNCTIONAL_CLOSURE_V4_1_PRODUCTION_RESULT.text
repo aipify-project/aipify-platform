@@ -1,0 +1,95 @@
+AIPIFY_AGENT_1_PLATFORM_SELLER_APPROVAL_LIFECYCLE_FUNCTIONAL_CLOSURE_V4.1
+PRODUCTION RESULT
+Owner: Agent 1 | 2026-12-20
+OVERALL_COMPLETE=false
+STAGING_FUNCTIONAL_PASS=true
+PRODUCTION_SQL_APPLIED=true
+PRODUCTION_OBJECT_VERIFY=PASS
+PRODUCTION_READONLY_GATE_PASS=true
+OWNER_APPLICATION_DECIDED=false
+
+This RESULT is the consolidated Production outcome after the exact V4.1
+Production YES. The owner application was not approved.
+Merchant V3 remains a separate open owner journey.
+
+======================================================================
+1. APPROVED PRODUCTION APPLY
+======================================================================
+Production Core: qbcqoixhrvhnuwphefvw
+
+Checksum matched immediately before apply:
+  supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.sql
+  SHA256 8fa0d8934b1201749f0fe70a40bc80b698b2271484d66a732f8f1ea248b282ea
+
+Approved verify:
+  supabase/migrations/candidates/20261219220000_public_seller_application_decide_and_link_gate_v4_1.verify.sql
+  SHA256 09a2b0c8f8bb3bb4c09dd5c739090db610445aa2536eac4e0f39a751b1f57338
+  decide_present=true
+  partner_status_allows_approved=true
+  resolve_requires_live_cert_and_product_pass=true
+
+Production rollback was not executed. Apply succeeded.
+Competing Agent 3 writer PR #1146 remains open and unmerged. It was not applied.
+
+Owner application after apply:
+  partner_status=certification_required
+  certification_status=pending
+  linked registry row remains cancelled and marked removed
+  public sales link remains closed
+
+======================================================================
+2. PRODUCTION READ-ONLY VERIFICATION
+======================================================================
+Production test writes were not authorized. Persist of approve, reject,
+information request, and suspend was proven on Staging with the same SQL
+(41 / 41). Production verification stayed read-only.
+
+PASS
+- List and decide fail closed without Platform access.
+- Decide is security definer. anon cannot execute. authenticated can execute.
+- Writer body denies cancelled, archived, suspended, deleted, and removed
+  registry rows.
+- Resolver requires live passed certification, blocked registry checks, and
+  a passed product certificate.
+- Missing slug stays closed.
+- Owner public sales link stays closed.
+- Unauthenticated Production smoke: /platform/sellers 307 to login;
+  list and decide APIs 401.
+
+NOT_RUN
+- Authenticated Platform decision of a live application.
+- Owner applicant journey after a Platform decision.
+- Merchant V3 owner acceptance.
+
+======================================================================
+3. CORE CONTRACT COORDINATION
+======================================================================
+Agent 2 still owns registry restore. Approval of the existing owner
+application stays closed while the linked registry row is cancelled or
+marked removed.
+
+Agent 3 still owns welcome, mail, and notification. The V4.1 writer sends
+no email.
+
+Agent 7 still owns Academy and product certification truth.
+
+No second identity registry was created.
+
+======================================================================
+ACCEPTANCE
+======================================================================
+PLATFORM_DECISION_WRITER_LIVE=true
+PLATFORM_APPLICATION_REVIEW_PASS=BLOCKED
+  Writer is LIVE. Authenticated Platform review was not verified.
+OWNER_APPLICATION_APPROVAL_CLOSED=true
+  Registry row remains cancelled / removed.
+SELLER_ELIGIBILITY_CORE_CONNECTED=true
+AIPIFY_SELLER_OWNER_E2E=NOT_RUN
+MERCHANT_V3_OWNER_E2E=NOT_RUN
+CODE_LIVE=true
+OVERALL_COMPLETE=false
+
+OWNER NEXT STEP
+Sign in to Platform and review the waiting application.
+Do not approve while the linked registry row remains cancelled.
+Approval still does not grant certification or open sales by itself.
