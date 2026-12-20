@@ -27,13 +27,13 @@ OVERALL_COMPLETE=false
 CAUSAL DEFECTS FOUND IN V4
 1. FAQ/Articles admin previously loaded the full Knowledge Center payload. Production catalog is 6224 rows; the center response is about 10.4 MB and is not a usable operator list.
 2. Every write returned the full center again through record_knowledge_evolution_action.
-3. Translation with no selection defaulted toward the whole FAQ/article catalog. Source locale was hardcoded to no.
+3. Translation with no selection defaulted toward the whole FAQ/article catalog. Source locale was hardcoded to no whenever the list filter was All.
 4. Translation jobs listed, but pending/queued jobs could not be resumed from the jobs panel.
-5. Durable start/status/unit writer RPCs remain missing on Staging and Production. Six Production jobs remain pending_confirmation or queued.
+5. Durable start/status/unit writer RPCs remain missing on Staging and Production. Six Production jobs remain waiting.
 6. Paid FAQ/article execution remains unarmed. AIPIFY_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1 is MISSING. The earlier document proof YES is not reused. OPENAI_API_KEY is present.
 7. Production Global Language Center bundle RPC exists, but platform_language_definitions has 0 rows. Staging has no GLC bundle RPC/table. Active locales still fall back to the bootstrap registry until durable GLC rows exist.
 8. Staging has 24 articles, 12 FAQ-kind rows, 0 approved. Bulk publish E2E cannot use Staging without an approved fixture YES.
-9. Browser session available to the agent is a customer APP account, not Platform Admin. /platform/knowledge/evolution-center redirects unauthenticated users to login.
+9. Browser session available to the agent is a customer APP account, not Platform Admin. /platform/knowledge/evolution-center redirects that session to /app. Unauthenticated KC redirects to login.
 
 ORDINARY FIXES NOW LIVE
 - FAQ/Articles tabs load /api/platform-knowledge-evolution/admin-list by kind, filters, and page.
@@ -46,28 +46,30 @@ ORDINARY FIXES NOW LIVE
 - Cost estimate uses the registered Aipify Intelligence tariff. Paid start stays env-gated.
 - Locales route consumes the GLC bundle when present.
 - Overview/evolution/history request a slim center payload without article bodies.
+- Selected FAQ/article rows keep their own locale as the translation source when the list filter is All. Bulk scopes still fall back to Norwegian only when no source locale is supplied.
 
 PRODUCTION READ-ONLY FACTS 20.12.2026
-  knowledge_evolution_articles 6224 · FAQ-kind 4602 · approved 203 · published 668 · draft 5297
-  translation jobs 6 · waiting 6
-  worker start/unit RPCs absent · create/list job RPCs present
-  bounded list/compact action RPCs absent
-  Staging articles 24 · FAQ-kind 12 · approved 0 · published 7 · draft 14
+  knowledge_evolution_articles 6224 · published 668 · draft 5297
+  translation jobs 6
+  worker start/unit RPCs absent · bounded list/compact action RPCs absent
+  Staging articles 24 · published 7 · draft 14 · translation jobs 1
   AIPIFY_KC_BULK_AUTHENTICATED_ACTOR_E2E=PASS
   AIPIFY_KC_DOC_PAID_TRANSLATION_PROOF_V1=true
   AIPIFY_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1=MISSING
-  Unauthenticated KC 307 login · bulk/list/locales/translation APIs 401
+  Unauthenticated KC 307 login · admin-list 401 · locales 401
 
 ORDINARY LIVE
-  PR #1279 merge b19a40e620bf9d4758ed3f12c4c8807a90e33288
-  Feature commit 6e22db55b189e01a09b9f738bcc356bac4fc3fe0
-  aipify-platform Production dpl_75YJeKaSNetWuLeMgL8hr2UL4aHz alias app.aipify.ai Ready
-  aipify-platform-iz5z Production dpl_CfZrk5ds4A6rkFHCgtTmuzd6Xokh alias aipify.ai Ready
+  Catalog/list/job ordinary repairs: PR #1279 merge b19a40e620bf9d4758ed3f12c4c8807a90e33288
+  Source-locale ordinary repair: PR #1287 merge 357642b6fd7a9eca7082366626dab8e9f3d082f6
+  Feature commit 0cfcb9290d9dda1eaf454f36adfac3df015b4197
+  Current Production main 2cb681c9de3ed0341e03177f4e6f0a8ac97d535e includes that merge
+  aipify-platform Production dpl_33eum6wziYVucLRNKgm6fZUWZGZV alias app.aipify.ai Ready
+  aipify-platform-iz5z Production dpl_AGt1tSMKokQuRvqXnF2ExSN4jdfB alias aipify.ai Ready
   GitHub commit status success for both Production projects
-  https://github.com/aipify-project/aipify-platform/commit/b19a40e620bf9d4758ed3f12c4c8807a90e33288
+  https://github.com/aipify-project/aipify-platform/commit/2cb681c9de3ed0341e03177f4e6f0a8ac97d535e
 
 FOCUSED CHECKS
-  admin-list, bulk, content-kind, locale registry, CSV, publish-readiness, translation unit tests PASS
+  knowledge-translation unit tests PASS, including selected English FAQ source locale
   tsc --noEmit PASS
   These are not authenticated operator E2E.
 
@@ -78,22 +80,22 @@ PROTECTED / NOT APPLIED
     verify SHA256 69b66a702c573de810794d9469f4e93a07f9964eeb76414f862beaa6e4ed650e
     rollback SHA256 e9ddea8ce1803bc8a967752ffbac688cd9d7e620cb29d13d2769bd4aa8ce85b2
     TOKEN YES_KC_FAQ_ARTICLE_TRANSLATION_JOB_WORKER_V1_STAGING
-    https://github.com/aipify-project/aipify-platform/blob/b19a40e620bf9d4758ed3f12c4c8807a90e33288/docs/platform/AIPIFY_AGENT_3_FAQ_ARTICLES_TRANSLATION_JOB_WORKER_V1_STAGING_YES_PACK.text
+    https://github.com/aipify-project/aipify-platform/blob/2cb681c9de3ed0341e03177f4e6f0a8ac97d535e/docs/platform/AIPIFY_AGENT_3_FAQ_ARTICLES_TRANSLATION_JOB_WORKER_V1_STAGING_YES_PACK.text
   Bounded list Staging YES pack:
     docs/platform/AIPIFY_AGENT_3_KC_ADMIN_BOUNDED_LIST_V1_STAGING_YES_PACK.text
     SQL SHA256 63227f09281168da0b390d26b5392d1c694ff9fd05eca069df92cdd23cc2d03b
     verify SHA256 60073441be7baa1289b2b03faada1d6aa6f3dca6bb75ebb5bd0a6f5111db02aa
     rollback SHA256 05576ed20089986bcd992a082284b6e6acfd536fb2288d7fafa858f01b8290ef
     TOKEN YES_KC_ADMIN_BOUNDED_LIST_V1_STAGING
-    https://github.com/aipify-project/aipify-platform/blob/b19a40e620bf9d4758ed3f12c4c8807a90e33288/docs/platform/AIPIFY_AGENT_3_KC_ADMIN_BOUNDED_LIST_V1_STAGING_YES_PACK.text
-    https://github.com/aipify-project/aipify-platform/blob/b19a40e620bf9d4758ed3f12c4c8807a90e33288/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql
+    https://github.com/aipify-project/aipify-platform/blob/2cb681c9de3ed0341e03177f4e6f0a8ac97d535e/docs/platform/AIPIFY_AGENT_3_KC_ADMIN_BOUNDED_LIST_V1_STAGING_YES_PACK.text
+    https://github.com/aipify-project/aipify-platform/blob/2cb681c9de3ed0341e03177f4e6f0a8ac97d535e/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql
   Paid Staging YES pack:
     docs/platform/AIPIFY_AGENT_3_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1_STAGING_YES_PACK.text
     TOKEN YES_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1
     Staging FAQ d57578e4-189c-459f-97af-f95ff6e533fb → sv
     Staging article a1111111-1111-4111-8111-111111111106 → sv
     max 2 units · max 2 calls · hard cap USD 1.00 · never auto-publish
-    https://github.com/aipify-project/aipify-platform/blob/b19a40e620bf9d4758ed3f12c4c8807a90e33288/docs/platform/AIPIFY_AGENT_3_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1_STAGING_YES_PACK.text
+    https://github.com/aipify-project/aipify-platform/blob/2cb681c9de3ed0341e03177f4e6f0a8ac97d535e/docs/platform/AIPIFY_AGENT_3_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1_STAGING_YES_PACK.text
 
 REMAINING
   Authenticated FAQ/article CRUD, bulk publish, translation, CSV roundtrip, runtime retrieval, and deny tests are unverified.
