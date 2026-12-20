@@ -16,33 +16,42 @@ Comparison AIP-000001 read-only.
 
 Agent 2 owner-QA LIVE:
 - PR 1295 merge 7b1c59a340b27d5284c299d60c61876f44b2d5b2
-- APP app.aipify.ai dpl_EH9TMjgTxawjNMq1RL3WFHqjDdZ4 Ready on 7b1c59a34
-- Marketing aipify.ai dpl_B4BDGsjBozwYw7LiiXMwsMr9eg7Z Ready on 7b1c59a34
 - Canonical product store /app/explore; /app/software redirects
 - Home/Dashboard pending copy, quick actions, product offers, no Academy CTA while pending
 - Profile Selgersøker / Under behandling, Firmaopplysninger, placeholder hide, localized country
 - Lifetime only when explicit; license denial localized; pending sidebar account type
-- GLC keys for touched Agent 2 surfaces in en/no/sv/da/pl/uk/es
 
-Production read-only 2026-12-20 after LIVE:
+i18n LIVE:
+- PR 1298 and PR 1306 repaired the official baseline against then-current main
+- PR 1311 merge 508639e6ee34c2b5010aaa002a5b0a967e81fd58
+- APP app.aipify.ai dpl_35cijVWeU2yv6Ms8cErQCZT8PpsS Ready on 508639e6e
+- Marketing aipify.ai dpl_5BQXvVcTHfNLgKNHp1T489NpNEWD Ready on 508639e6e
+- Active locales verified from CUSTOMER_ACTIVE_LOCALE_ORDER: no, sv, da, en, es, pl, uk
+- Production platform_language_definitions rows=0 customer_active_rows=0; runtime uses the bootstrap registry
+- Official validate:app-i18n:release --base 508639e6ee34c2b5010aaa002a5b0a967e81fd58 PASS · 0 known missing keys
+- Strict validate:app-i18n EXIT 0
+- Deletion-only baseline ratchet recorded 83330 resolved keys; no locale removed
+- Agent 1 PR 1309 help/support/getting-started copy retained
+- Agent 3 Knowledge Center keys present in all active locales, including missingTranslation and originalMarked
+- Kompis used in no/sv/da; Buddy used in es/pl/uk
+- Paid KC translation remains closed; paidCallsAllowed=false
+
+Production read-only 2026-12-20 after i18n LIVE:
 - partner_status=certification_required certification_status=pending
-- public certification_required=1
-- applicant CSP under_review=1
-- mirrored pending public+CSP by auth=1
-- tenant_modules=0 subscriptions=0
-- postal/city placeholders still stored; display sanitizer hides them
+- customer AIP-000167 status active
+- subscriptions for applicant customer_id: 0
 - Agent did not approve, reject, or rewrite this Production application.
 
-i18n:
-- new Agent 2 keys present in all active LOCALES
-- validate:app-i18n:release FAIL origin/main baseline does not match catalog debt
-- strict validate:app-i18n FAIL existing es/pl/uk debt
+Q14 catalog coverage: PASS for APP dictionary keys in all 7 active locales.
+Q14 content coverage: BLOCKED for published Knowledge Center articles outside the currently published locales.
+Paid translation/authoring YES is still required. Do not fake localized KC content.
+Authenticated Production E2E remains NOT_RUN without an owner session.
 
 CODE_LIVE_APP_AND_MARKETING=YES
 AUTHENTICATED_E2E_PASS=NOT_RUN
 OWNER_PRE_APPROVAL_READY=false
 OVERALL_COMPLETE=NO
-Agent 3 support/KC and Agent 7 Academy remain coordinated, not closed here.
+Agent 3 support/KC reader SQL and remaining Agent 7 Academy SQL YES remain open.
 
 Protected:
 - Customer 360 writers still require existing YES tokens
