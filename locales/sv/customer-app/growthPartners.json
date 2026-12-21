@@ -2164,7 +2164,7 @@
       "workspaceLoading": "Laddar säljararbetsytan…",
       "workspaceApplyCta": "Ansök som säljare",
       "workspaceErrorTitle": "Något oväntat hände. Försök igen.",
-      "workspacePendingReviewTitle": "Din säljaransökan granskas",
+      "workspacePendingReviewTitle": "Under behandling",
       "workspaceNeedsInfoTitle": "Aipify behöver mer information",
       "workspaceNeedsInfoBody": "Säljaransökan kan inte godkännas ännu eftersom vissa uppgifter saknas eller är otydliga.",
       "workspaceRejectedTitle": "Din säljaransökan godkändes inte",

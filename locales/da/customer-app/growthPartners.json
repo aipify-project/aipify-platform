@@ -2164,7 +2164,7 @@
       "workspaceLoading": "Indlæser sælgerarbejdsområdet…",
       "workspaceApplyCta": "Ansøg som sælger",
       "workspaceErrorTitle": "Noget uventet skete. Prøv igen.",
-      "workspacePendingReviewTitle": "Din sælgeransøgning er til vurdering",
+      "workspacePendingReviewTitle": "Under behandling",
       "workspaceNeedsInfoTitle": "Aipify har brug for flere oplysninger",
       "workspaceNeedsInfoBody": "Sælgeransøgningen kan ikke godkendes endnu, fordi nogle oplysninger mangler eller er uklare.",
       "workspaceRejectedTitle": "Din sælgeransøgning blev ikke godkendt",

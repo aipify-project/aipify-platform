@@ -184,8 +184,17 @@ for (const [locale, needle] of Object.entries(pendingHomeCopyNeedles)) {
   const growthApproved = JSON.parse(
     readFileSync(join(process.cwd(), `locales/${locale}/customer-app/growthPartners.json`), "utf8"),
   ) as {
-    salesPartnerCommercial: { approvedSeller: { workspacePendingReviewBody?: string } };
+    salesPartnerCommercial: {
+      approvedSeller: { workspacePendingReviewTitle?: string; workspacePendingReviewBody?: string };
+    };
   };
+  const workspacePendingTitle =
+    growthApproved.salesPartnerCommercial.approvedSeller.workspacePendingReviewTitle;
+  assert.equal(
+    workspacePendingTitle,
+    pendingStatusByLocale[locale as keyof typeof pendingStatusByLocale],
+    locale,
+  );
   const workspacePending = growthApproved.salesPartnerCommercial.approvedSeller.workspacePendingReviewBody;
   assert.ok(workspacePending, locale);
   assert.match(workspacePending.toLowerCase(), /certif|sertif|certifier|certyfik|сертиф/, locale);

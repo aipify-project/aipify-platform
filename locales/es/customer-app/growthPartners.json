@@ -1644,7 +1644,7 @@
       "workspaceLoading": "Cargando el espacio de vendedor…",
       "workspaceApplyCta": "Solicitar como vendedor",
       "workspaceErrorTitle": "Ocurrió algo inesperado. Inténtelo de nuevo.",
-      "workspacePendingReviewTitle": "Su solicitud de vendedor está en revisión",
+      "workspacePendingReviewTitle": "En revisión",
       "workspaceNeedsInfoTitle": "Aipify necesita más información",
       "workspaceNeedsInfoBody": "La solicitud de vendedor aún no puede aprobarse porque faltan datos o no están claros.",
       "workspaceRejectedTitle": "Su solicitud de vendedor no fue aprobada",

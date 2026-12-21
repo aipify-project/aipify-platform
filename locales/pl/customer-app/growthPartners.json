@@ -1758,7 +1758,7 @@
       "workspaceLoading": "Ładowanie przestrzeni sprzedawcy…",
       "workspaceApplyCta": "Złóż zgłoszenie jako sprzedawca",
       "workspaceErrorTitle": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie.",
-      "workspacePendingReviewTitle": "Twoje zgłoszenie sprzedawcy jest w trakcie weryfikacji",
+      "workspacePendingReviewTitle": "W trakcie rozpatrywania",
       "workspaceNeedsInfoTitle": "Aipify potrzebuje więcej informacji",
       "workspaceNeedsInfoBody": "Zgłoszenie sprzedawcy nie może jeszcze zostać zatwierdzone, ponieważ brakuje danych lub są one niejasne.",
       "workspaceRejectedTitle": "Twoje zgłoszenie sprzedawcy nie zostało zatwierdzone",

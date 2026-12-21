@@ -1758,7 +1758,7 @@
       "workspaceLoading": "Завантаження робочого простору продавця…",
       "workspaceApplyCta": "Подати заявку як продавець",
       "workspaceErrorTitle": "Сталася неочікувана помилка. Спробуйте ще раз.",
-      "workspacePendingReviewTitle": "Вашу заявку продавця розглядають",
+      "workspacePendingReviewTitle": "На розгляді",
       "workspaceNeedsInfoTitle": "Aipify потребує додаткової інформації",
       "workspaceNeedsInfoBody": "Заявку продавця ще не можна схвалити, бо бракує даних або вони незрозумілі.",
       "workspaceRejectedTitle": "Вашу заявку продавця не схвалено",
