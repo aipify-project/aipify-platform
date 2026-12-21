@@ -120,8 +120,7 @@ export function PartnerAcademyPanel({ labels }: Props) {
       setMessage(labels.examSubmitted);
       await load();
     } else {
-      const err = (await res.json()) as { error?: string };
-      setMessage(err.error ?? labels.actionFailed);
+      setMessage(labels.actionFailed);
     }
     setBusy(false);
   };

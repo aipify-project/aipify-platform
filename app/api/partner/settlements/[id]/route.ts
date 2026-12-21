@@ -19,6 +19,6 @@ export async function GET(_request: Request, { params }: Params) {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load settlement" }, { status: 500 });
+    return NextResponse.json({ error: "partner_settlements_detail_failed" }, { status: 500 });
   }
 }

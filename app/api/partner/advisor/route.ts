@@ -32,6 +32,6 @@ export async function GET(request: Request) {
     }
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load advisor center" }, { status: 500 });
+    return NextResponse.json({ error: "partner_advisor_failed" }, { status: 500 });
   }
 }
