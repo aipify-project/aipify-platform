@@ -2218,7 +2218,28 @@
       "salesResultCount": "Showing {shown} of {total}",
       "salesNoMatchTitle": "No sales match your search",
       "salesNoMatchBody": "Clear the search or filters to see registered sales.",
-      "salesClearFilters": "Clear filters"
+      "salesClearFilters": "Clear filters",
+      "materialsProductUnknown": "Product",
+      "materialsUnavailable": "Not available",
+      "toolsAssetsEmptyTitle": "No published banners yet",
+      "toolsAssetsEmptyBody": "Approved product banners appear here by product and language when Aipify publishes them. Until then, use your personal sales link with approved copy.",
+      "toolsLocaleNote": "Marketing language is separate from your App language. Switch language here to preview materials for that market.",
+      "templatesLocaleNote": "Marketing language is separate from your App language. Incomplete languages stay unavailable and are never replaced by English.",
+      "templatesSendLockedBody": "Preview is available for approved templates. Sending stays locked until secure transport, consent, and approval are in place.",
+      "commissionHeroTitle": "See what is registered, earned, and ready for settlement.",
+      "commissionHeroSupport": "The timeline explains the statuses. It does not calculate a new commission.",
+      "commissionTimelineTitle": "How a sale moves",
+      "commissionRegistrationTitle": "Sale registration",
+      "commissionRegistrationBody": "A sale is registered on the first confirmed successful payment.",
+      "commissionTrialTitle": "Trials",
+      "commissionTrialBody": "Free trial periods never count as paid periods.",
+      "commissionBasisTitle": "Fixed or percent",
+      "commissionBasisBody": "A fixed amount is a one-time commission. A percent, when activated, uses the paid net amount excluding VAT after discount.",
+      "commissionIllustrationNote": "Any amounts mentioned elsewhere are illustrations, not your live offer prices.",
+      "commissionToSettlement": "Open commission overview",
+      "commissionToPayout": "Edit payout details",
+      "commissionToSales": "Open my sales",
+      "gettingStartedLinkBody": "Use your personal sales link when selling rights are open."
     }
   }
 }
