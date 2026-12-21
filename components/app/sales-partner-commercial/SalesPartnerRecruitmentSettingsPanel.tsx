@@ -63,7 +63,7 @@ type Props = {
   labels: SalesPartnerCommercialLabels;
   organizationName?: string | null;
   /** Operator UI locale — distinct from content language being edited. */
-  operatorLocale?: Locale;
+  operatorLocale?: string;
 };
 
 const ACTIVE_LOCALE_BY_CODE = Object.fromEntries(
@@ -557,7 +557,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
             <p className="text-xs text-[color:var(--aipify-text-muted)]">
               {labels.recruitmentOperatorLocaleHint.replace(
                 "{locale}",
-                LOCALE_LABELS[operatorLocale],
+                localeDisplayName(operatorLocale, {}),
               )}
             </p>
           </div>

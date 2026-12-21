@@ -72,6 +72,9 @@ Free APP welcome, personal workspace, and Kompis Bedrift help open Kompis with t
 Merchant seller message email preview keeps Spanish copy and fails closed when the requested locale copy is missing.
 APP Knowledge Center opens Kompis with the article title or the Knowledge Center page title.
 Seller branding save keeps persisted program locales and loads Global Language Center locales instead of writing a hardcoded core list.
+Support customer mail, intake confirmation, and reply subjects follow the recipient locale and fail closed when localized copy is missing. Support send gates stay closed.
+Guest reply page titles follow ticket locale when Core returns a locale hint; otherwise the visitor language is kept.
+Recruitment settings keep a well-formed operator locale instead of coercing it to English.
 
 NOT DONE
 Authenticated E2E
