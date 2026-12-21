@@ -1,24 +1,14 @@
 import { NextResponse } from "next/server";
 import { buildAdminGrantCatalog } from "@/lib/app-commerce/admin-grant-from-registry";
-import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
 import { createClient } from "@/lib/supabase/server";
 import { loadAuthoritativeVariantsForProducts } from "@/lib/product-catalog/authoritative-pricing";
+import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import { parsePlatformOverviewProducts } from "@/lib/product-catalog/core-products";
 import type { ProductVariantDefinition } from "@/lib/product-catalog/variants";
 import { getLocale } from "@/lib/i18n/get-locale";
 
 const headers = { "Cache-Control": "no-store" };
-
-const LOCALES = new Set<ProductCatalogLocaleCode>([
-  "en",
-  "no",
-  "sv",
-  "da",
-  "pl",
-  "uk",
-  "es",
-]);
 
 /**
  * PLATFORM ADMIN — administrative grant catalog from Canonical Product Registry.
@@ -40,14 +30,13 @@ export async function GET(request: Request) {
     }
 
     const url = new URL(request.url);
-    const sessionLocale = (await getLocale()).trim().toLowerCase();
-    const requested = (url.searchParams.get("locale") ?? "").trim().toLowerCase();
-    const localeRaw = requested || sessionLocale;
-    const locale = (LOCALES.has(localeRaw as ProductCatalogLocaleCode)
-      ? localeRaw
-      : LOCALES.has(sessionLocale as ProductCatalogLocaleCode)
-        ? sessionLocale
-        : "en") as ProductCatalogLocaleCode;
+    const requestedRaw = (url.searchParams.get("locale") ?? "").trim();
+    const locale = requestedRaw
+      ? resolveProductCatalogLocale(requestedRaw)
+      : resolveProductCatalogLocale(await getLocale());
+    if (!locale) {
+      return NextResponse.json({ error: "Catalog locale is required.", code: "missing_locale_copy" }, { status: 400, headers });
+    }
 
     let coreProducts = null as ReturnType<typeof parsePlatformOverviewProducts> | null;
     try {
