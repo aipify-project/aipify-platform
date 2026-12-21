@@ -317,7 +317,8 @@
     "requiredCorrectLabel": "Påkrevde riktige svar: {count}",
     "examRulesInvalid": "Oppgi et positivt antall spørsmål og en beståttgrense fra 0 til 100 prosent.",
     "examRulesBankTooSmall": "Legg til nok spørsmål i kursbanken før publisering eller eksamensstart.",
-    "examRulesStoragePending": "Eksamensreglene kunne ikke lagres ennå. Prøv igjen når kurslagringen er oppdatert."
+    "examRulesStoragePending": "Eksamensreglene kunne ikke lagres ennå. Prøv igjen når kurslagringen er oppdatert.",
+    "productStoragePending": "Det valgte produktet kunne ikke lagres ennå. Prøv igjen når kurslagringen er oppdatert."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

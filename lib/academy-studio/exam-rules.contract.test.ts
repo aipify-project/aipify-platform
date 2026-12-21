@@ -23,6 +23,18 @@ test("Studio actions validate exam rules and persist through the canonical sette
   assert.match(route, /bank_too_small/);
 });
 
+test("Studio create and edit persist the selected product through Core", () => {
+  const panel = read("components/academy-studio/AcademyStudioPanel.tsx");
+  const route = read("app/api/academy-studio/actions/route.ts");
+  const parse = read("lib/academy-studio/parse.ts");
+  assert.match(panel, /product_id: selected.productId, product_key: selected.academyKey/);
+  assert.match(panel, /product_key: selectedProductId/);
+  assert.match(panel, /course\.product_key/);
+  assert.match(route, /set_academy_studio_course_product/);
+  assert.match(route, /product_storage_pending/);
+  assert.match(parse, /csp_product_key/);
+});
+
 test("exam scoring treats zero percent as valid only after a completed test", () => {
   const quiz = read("lib/certified-sales-partner/academy-quiz.ts");
   assert.match(quiz, /answeredCount >= total/);
@@ -34,7 +46,11 @@ test("protected exam-rules SQL candidate allows zero and does not auto-change li
   assert.match(sql, /passing_threshold between 0 and 100/);
   assert.match(sql, /pass_score between 0 and 100/);
   assert.match(sql, /set_academy_studio_exam_rules/);
+  assert.match(sql, /set_academy_studio_course_product/);
   assert.match(sql, /_academy_exam_required_correct/);
   assert.match(sql, /Does NOT auto-change live Kompis Web 15-of-25/);
   assert.doesNotMatch(sql, /greatest\(1, least\(100, coalesce\(v_studio\.passing_threshold, 80\)\)\)/);
+  const verify = read("supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql");
+  assert.match(verify, /product_setter_rpc/);
+  assert.match(verify, /studio_row_returns_product_key/);
 });

@@ -100,6 +100,12 @@ function parseCourse(raw: unknown): AcademyCourse | null {
     passing_threshold: asNumber(row.passing_threshold, Number.NaN),
     exam_question_count:
       row.exam_question_count == null ? null : asNumber(row.exam_question_count, Number.NaN),
+    product_key:
+      typeof row.csp_product_key === "string" && row.csp_product_key.trim()
+        ? row.csp_product_key.trim()
+        : typeof row.product_key === "string" && row.product_key.trim()
+          ? row.product_key.trim()
+          : null,
     status: parseEnum(row.status, COURSE_STATUSES, "draft"),
     workflow_step: parseEnum(row.workflow_step, WORKFLOW_STEPS, "define_audience"),
     objective: asString(row.objective),

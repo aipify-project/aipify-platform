@@ -42,6 +42,45 @@ async function assignStudioCourseCategory(
   return null;
 }
 
+async function persistStudioCourseProduct(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  courseId: string,
+  productKey: string,
+  options?: { allowMissingOnCreate?: boolean },
+) {
+  const saved = await supabase.rpc("set_academy_studio_course_product", {
+    p_course_id: courseId,
+    p_product_key: productKey,
+  });
+  if (saved.error) {
+    if (isMissingAcademyRpcError(saved.error.message)) {
+      if (options?.allowMissingOnCreate) return null;
+      return NextResponse.json({ error: "product_storage_pending" }, { status: 503 });
+    }
+    return NextResponse.json({ error: saved.error.message }, { status: 400 });
+  }
+  const row = (saved.data ?? {}) as { ok?: boolean; error?: string };
+  if (row.ok === false) {
+    return NextResponse.json({ error: row.error ?? "product_family_required" }, { status: 400 });
+  }
+  return null;
+}
+
+async function resolveStudioProductKey(input: {
+  supabase: Awaited<ReturnType<typeof createClient>>;
+  company: boolean;
+  productId?: string;
+  productKey?: string;
+}): Promise<string | undefined> {
+  if (input.company) {
+    const productId = input.productId;
+    if (!productId) return undefined;
+    const families = await listPublishedCompanyCourseProductFamilies(input.supabase);
+    return families.find((row) => row.productId === productId)?.academyKey;
+  }
+  return input.productKey ?? input.productId;
+}
+
 async function persistStudioExamRules(
   supabase: Awaited<ReturnType<typeof createClient>>,
   courseId: string,
@@ -268,6 +307,23 @@ export async function POST(request: Request) {
         );
         if (persisted) return persisted;
       }
+      if (createdId && !generalLearning) {
+        const companyCreate =
+          surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company";
+        const productKey = await resolveStudioProductKey({
+          supabase,
+          company: companyCreate,
+          productId: asString(payload.product_id),
+          productKey: asString(payload.product_key),
+        });
+        if (!productKey) {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+        const persistedProduct = await persistStudioCourseProduct(supabase, createdId, productKey, {
+          allowMissingOnCreate: true,
+        });
+        if (persistedProduct) return persistedProduct;
+      }
     }
 
     if (body.action === "update_course") {
@@ -295,6 +351,21 @@ export async function POST(request: Request) {
           rules.rules.passMark,
         );
         if (persisted) return persisted;
+      }
+      if (studioCourseId && (payload.product_id != null || payload.product_key != null)) {
+        const companyUpdate =
+          surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company";
+        const productKey = await resolveStudioProductKey({
+          supabase,
+          company: companyUpdate,
+          productId: asString(payload.product_id),
+          productKey: asString(payload.product_key),
+        });
+        if (!productKey) {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+        const persistedProduct = await persistStudioCourseProduct(supabase, studioCourseId, productKey);
+        if (persistedProduct) return persistedProduct;
       }
     }
 
