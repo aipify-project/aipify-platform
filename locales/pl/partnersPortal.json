@@ -355,7 +355,7 @@
       },
       "settlement": {
         "title": "Prowizja i wypłaty",
-        "subtitle": "Widok miesięcznych rozliczeń tylko do odczytu. Aipify Group AS płaci ręcznie przez bank.",
+        "subtitle": "Widok rozliczeń tylko do odczytu. Aipify Group AS płaci ręcznie przez bank.",
         "readOnlyHint": "Możesz przeglądać nadchodzące i historyczne wypłaty. Nie możesz zmieniać kwot w księdze."
       },
       "academy": {
@@ -704,7 +704,7 @@
       "clearFilters": "Wyczyść filtry"
     },
     "settlements": {
-      "title": "Rozliczenia miesięczne",
+      "title": "Rozliczenia",
       "periodCol": "Miesiąc",
       "statusCol": "Status",
       "linesCol": "Uwzględniona sprzedaż",
@@ -720,7 +720,7 @@
       "balanceTitle": "Saldo prowizji",
       "balanceNone": "Brak zarejestrowanej prowizji",
       "emptyTitle": "Brak rozliczeń",
-      "emptyBody": "Pierwsze miesięczne rozliczenie pojawi się tutaj po zarobieniu prowizji. Nic nie jest wyświetlane, dopóki Aipify tego nie zarejestruje.",
+      "emptyBody": "Pierwsze rozliczenie pojawi się tutaj, gdy prowizja zostanie zarejestrowana jako zarobiona. Nic nie jest wyświetlane, dopóki Aipify tego nie zarejestruje.",
       "loadError": "Nie udało się teraz wczytać Twoich rozliczeń. Spróbuj ponownie."
     },
     "marketing": {

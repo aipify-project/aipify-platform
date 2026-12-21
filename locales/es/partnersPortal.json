@@ -355,7 +355,7 @@
       },
       "settlement": {
         "title": "Comisión y pagos",
-        "subtitle": "Vista de solo lectura de las liquidaciones mensuales. Aipify Group AS paga manualmente por banco.",
+        "subtitle": "Vista de solo lectura de las liquidaciones. Aipify Group AS paga manualmente por banco.",
         "readOnlyHint": "Puedes ver los pagos futuros e históricos. No puedes modificar los importes del libro mayor."
       },
       "academy": {
@@ -704,7 +704,7 @@
       "clearFilters": "Borrar filtros"
     },
     "settlements": {
-      "title": "Liquidaciones mensuales",
+      "title": "Liquidaciones",
       "periodCol": "Mes",
       "statusCol": "Estado",
       "linesCol": "Ventas incluidas",
@@ -720,7 +720,7 @@
       "balanceTitle": "Saldo de comisión",
       "balanceNone": "Aún no hay comisión registrada",
       "emptyTitle": "Aún no hay liquidaciones",
-      "emptyBody": "Tu primera liquidación mensual aparecerá aquí cuando hayas ganado comisión. No se muestra nada hasta que Aipify lo registre.",
+      "emptyBody": "Tu primera liquidación aparecerá aquí cuando la comisión se haya registrado como ganada. No se muestra nada hasta que Aipify lo registre.",
       "loadError": "No se han podido cargar tus liquidaciones ahora mismo. Inténtalo de nuevo."
     },
     "marketing": {

@@ -2192,6 +2192,8 @@
       "linksLoadError": "Sales links could not be loaded right now. Please try again.",
       "commissionsSettlementsTitle": "Settlements",
       "commissionsSettlementsIntro": "You can view upcoming and historical payouts. You cannot change recorded amounts.",
+      "commissionsSettlementsEmptyTitle": "No settlements yet",
+      "commissionsSettlementsEmptyBody": "Your first settlement appears here once commission has been recorded as earned. Nothing is shown until Aipify has recorded it.",
       "commissionsPayoutTitle": "Bank details for commission payout",
       "commissionsPayoutBannerBody": "Register the account you want to receive earned commission on. This page keeps sales and commission history.",
       "commissionsEditPayoutCta": "Edit commission bank details",
@@ -2283,7 +2285,8 @@
       "commissionTimelinePaidLabel": "Paid",
       "commissionTimelinePaidBody": "Payout is manual after review.",
       "commissionsStatementIssueBlocked": "A numbered document stays unavailable until the document number is assigned and the tax basis is verified.",
-      "commissionsStatementRecipientPending": "The seller's registered legal details are not on this settlement record."
+      "commissionsStatementRecipientPending": "The seller's registered legal details are not on this settlement record.",
+      "commissionsStatementCoreActivation": "Document issuing stays closed until Aipify can assign a document number."
     }
   }
 }

@@ -479,7 +479,7 @@
       },
       "settlement": {
         "title": "Provision og udbetalinger",
-        "subtitle": "Skrivebeskyttet oversigt over månedlige afregninger. Aipify Group AS betaler manuelt i banken.",
+        "subtitle": "Skrivebeskyttet oversigt over afregninger. Aipify Group AS betaler manuelt i banken.",
         "readOnlyHint": "Du kan se kommende og tidligere udbetalinger. Du kan ikke ændre beløb i hovedbogen."
       },
       "academy": {
@@ -828,7 +828,7 @@
       "clearFilters": "Ryd filtre"
     },
     "settlements": {
-      "title": "Månedlige afregninger",
+      "title": "Afregninger",
       "periodCol": "Måned",
       "statusCol": "Status",
       "linesCol": "Inkluderede salg",
@@ -844,7 +844,7 @@
       "balanceTitle": "Provisionssaldo",
       "balanceNone": "Ingen provision registreret endnu",
       "emptyTitle": "Ingen afregninger endnu",
-      "emptyBody": "Din første månedlige afregning vises her, når du har optjent provision. Intet vises, før Aipify har registreret det.",
+      "emptyBody": "Din første afregning vises her, når provision er registreret som optjent. Intet vises, før Aipify har registreret det.",
       "loadError": "Dine afregninger kunne ikke indlæses lige nu. Prøv igen."
     },
     "marketing": {
