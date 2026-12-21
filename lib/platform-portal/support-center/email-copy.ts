@@ -1,6 +1,7 @@
 /**
  * Localized customer-facing Support email copy.
- * Missing locale copy fails closed. Admin notify remains operator English.
+ * A requested locale without copy fails closed. An omitted locale uses English
+ * so customer mail still delivers. Admin notify remains operator English.
  */
 
 export const SUPPORT_EMAIL_COPY_LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
@@ -160,6 +161,17 @@ export function resolveSupportEmailCopyLocale(
   return (SUPPORT_EMAIL_COPY_LOCALES as readonly string[]).includes(mapped)
     ? (mapped as SupportEmailCopyLocale)
     : null;
+}
+
+/**
+ * Keep a requested or stored locale. When locale is omitted, deliver English
+ * copy. Do not treat an unsupported requested locale as English.
+ */
+export function resolveSupportEmailDeliveryLocale(
+  raw: string | null | undefined,
+): SupportEmailCopyLocale | null {
+  if (!(raw ?? "").trim()) return "en";
+  return resolveSupportEmailCopyLocale(raw);
 }
 
 export function getSupportEmailCopy(locale: string | null | undefined): SupportEmailCopy | null {

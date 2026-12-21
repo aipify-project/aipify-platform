@@ -82,9 +82,8 @@ async function main() {
     join(process.cwd(), "lib/platform-portal/support-center/email-transport.ts"),
     "utf8",
   );
-  assert.match(transportSource, /resolveSupportEmailCopyLocale\(request\.locale\)/);
-  assert.doesNotMatch(transportSource, /request\.locale : "en"/);
-  assert.doesNotMatch(transportSource, /: "en"/);
+  assert.match(transportSource, /resolveSupportEmailDeliveryLocale\(request\.locale\)/);
+  assert.doesNotMatch(transportSource, /resolveSupportEmailCopyLocale\(request\.locale\)/);
 
   console.log("email-transport.test.ts: ok");
 }

@@ -4,11 +4,16 @@ import {
   buildSupportIntakeCustomerBody,
   getSupportEmailCopy,
   resolveSupportEmailCopyLocale,
+  resolveSupportEmailDeliveryLocale,
 } from "./email-copy";
 
 assert.equal(resolveSupportEmailCopyLocale("nb-NO"), "no");
 assert.equal(resolveSupportEmailCopyLocale("de"), null);
 assert.equal(getSupportEmailCopy("de"), null);
+assert.equal(resolveSupportEmailDeliveryLocale(null), "en");
+assert.equal(resolveSupportEmailDeliveryLocale(""), "en");
+assert.equal(resolveSupportEmailDeliveryLocale("nb-NO"), "no");
+assert.equal(resolveSupportEmailDeliveryLocale("de"), null);
 
 assert.equal(
   buildSupportEmailSubject("public-reply-to-customer", "SUP-1", "en"),
