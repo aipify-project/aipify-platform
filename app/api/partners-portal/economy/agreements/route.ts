@@ -14,9 +14,9 @@ export async function POST(request: Request) {
       p_agreement_type: body.agreement_type ?? null,
       p_company_profile: body.company_profile ?? null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "economy_agreement_failed" }, { status: 503 });
     return NextResponse.json(parseEconomyActionResult(data));
   } catch {
-    return NextResponse.json({ error: "Agreement acceptance failed" }, { status: 500 });
+    return NextResponse.json({ error: "economy_agreement_failed" }, { status: 500 });
   }
 }

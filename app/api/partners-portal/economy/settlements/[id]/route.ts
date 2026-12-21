@@ -12,10 +12,10 @@ export async function GET(_request: Request, context: RouteContext) {
     const { data, error } = await gate.access.supabase.rpc("get_growth_partner_economy_settlement", {
       p_settlement_id: id,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "economy_settlement_unavailable" }, { status: 503 });
     return NextResponse.json(parseEconomySettlementDetail(data));
   } catch {
-    return NextResponse.json({ error: "Failed to load settlement" }, { status: 500 });
+    return NextResponse.json({ error: "economy_settlement_failed" }, { status: 500 });
   }
 }
 
@@ -29,9 +29,9 @@ export async function POST(request: Request, context: RouteContext) {
       p_settlement_id: id,
       p_approval_statement: body.approval_statement ?? null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "economy_settlement_approve_failed" }, { status: 503 });
     return NextResponse.json(parseEconomyActionResult(data));
   } catch {
-    return NextResponse.json({ error: "Settlement approval failed" }, { status: 500 });
+    return NextResponse.json({ error: "economy_settlement_approve_failed" }, { status: 500 });
   }
 }
