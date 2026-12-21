@@ -176,9 +176,23 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   const dict = JSON.parse(
     readFileSync(join(root, `locales/${locale}/customer-app/growthPartners.json`), "utf8"),
   ) as {
-    salesPartnerCommercial?: { futurePurchaseCommission?: { title?: string } };
+    salesPartnerCommercial?: {
+      futurePurchaseCommission?: { title?: string };
+      approvedSeller?: {
+        customersQualificationNote?: string;
+        commissionRenewalsBody?: string;
+        commissionHeroSupport?: string;
+      };
+    };
   };
   assert.ok(dict.salesPartnerCommercial?.futurePurchaseCommission?.title);
+  assert.ok(dict.salesPartnerCommercial?.approvedSeller?.customersQualificationNote);
+  assert.ok(dict.salesPartnerCommercial?.approvedSeller?.commissionRenewalsBody);
+  assert.ok(dict.salesPartnerCommercial?.approvedSeller?.commissionHeroSupport);
+  assert.doesNotMatch(
+    dict.salesPartnerCommercial?.approvedSeller?.customersQualificationNote ?? "",
+    /all future purchases|alle fremtidige kjøp/i,
+  );
 }
 
 console.log("future-purchase-commission-policy.test.ts: ok");
