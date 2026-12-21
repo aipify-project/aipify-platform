@@ -26,12 +26,12 @@
       "readiness": {
         "productionReady": "Gotowe do produkcji — źródło na żywo zweryfikowane.",
         "productionReadyCandidate": "Kandydat do produkcji — wymagane uwierzytelnione E2E.",
-        "connected": "Połączone z runtime Companion.",
+        "connected": "Połączone z Buddy.",
         "connectedButPartial": "Połączone z częściowymi danymi lub lukami adaptera.",
         "adapterMissing": "Manifest zarejestrowany — adapter na żywo nie jest jeszcze podłączony.",
         "sourceMissing": "Capability zdefiniowane — zatwierdzone źródło na żywo nie jest podłączone.",
         "manifestOnly": "Tylko manifest — metadane odkrywania bez odczytów na żywo.",
-        "specificationOnly": "Tylko specyfikacja — nie podłączone do runtime.",
+        "specificationOnly": "Tylko specyfikacja — niepodłączone do środowiska uruchomieniowego.",
         "placeholder": "Placeholder — oczekuje na implementację.",
         "disabled": "Wyłączone do czasu aktywacji lub uprawnień.",
         "blockedByGovernance": "Zablokowane przez governance lub politykę prywatności."
@@ -44,31 +44,31 @@
       }
     },
     "discovery": {
-      "accessDenied": "Dane Install Discovery nie są dostępne dla Twojej roli. Poproś administratora o szczegóły połączenia.",
+      "accessDenied": "Dane wykrywanie instalacji nie są dostępne dla Twojej roli. Poproś administratora o szczegóły połączenia.",
       "empty": "Nie wykryto jeszcze zatwierdzonych połączonych systemów ani źródeł danych dla tej organizacji.",
       "connectedSummary": "Zatwierdzone połączone systemy dla Twojej organizacji: {count}. Przykłady: {systems}.",
       "domainsSummary": "Skonfigurowane zatwierdzone domeny danych: {count}.",
       "missingDomains": "Domeny danych bez zatwierdzonych źródeł: {domains}.",
-      "stale": "Metadane discovery mogą być nieaktualne — sprawdź ustawienia Install, jeśli coś wygląda nieprawidłowo.",
-      "sourceLabel": "Zatwierdzone install discovery"
+      "stale": "Metadane wykrywania mogą być nieaktualne — sprawdź ustawienia instalacji, jeśli coś wygląda nieprawidłowo.",
+      "sourceLabel": "Zatwierdzone wykrywanie instalacji"
     },
     "packs": {
       "accessDenied": "Dane uprawnień Business Pack nie są dostępne dla Twojej roli. Poproś administratora o szczegóły pakietu.",
       "empty": "Nie znaleziono jeszcze aktywnych uprawnień Business Pack dla tej organizacji.",
       "entitlementBlocked": "Możliwości Business Pack są niedostępne, gdy subskrypcja organizacji jest wstrzymana lub zawieszona.",
       "activeSummary": "Aktywne Business Packs dla Twojej organizacji: {count}. {packs}.",
-      "capabilitiesSummary": "Uprawnione capabilities: {count}.",
+      "capabilitiesSummary": "Uprawnione funkcje: {count}.",
       "missingEntitlement": "Niektóre możliwości wymagają aktywnego uprawnienia Business Pack z ukończoną aktywacją.",
       "sourceLabel": "Zatwierdzone uprawnienia Business Pack"
     },
     "schema": {
-      "accessDenied": "Dane schema discovery nie są dostępne dla Twojej roli. Poproś administratora o szczegóły dostępu do encji.",
+      "accessDenied": "Dane wykrywanie schematu nie są dostępne dla Twojej roli. Poproś administratora o szczegóły dostępu do encji.",
       "empty": "Nie wykryto jeszcze zatwierdzonych encji danych ani metadanych schema dla tej organizacji.",
       "entitlementBlocked": "Widoczność schema jest niedostępna, gdy subskrypcja organizacji jest wstrzymana lub zawieszona.",
       "entitiesSummary": "Zatwierdzone encje danych dostępne dla Aipify: {count}. Przykłady: {entities}.",
       "operationsSummary": "Obsługiwane operacje: {operations}.",
       "readOnlyNote": "Operacje zapisu wymagają wyraźnej zgody i pasujących uprawnień.",
-      "sourceLabel": "Zatwierdzone schema discovery"
+      "sourceLabel": "Zatwierdzone wykrywanie schematu"
     },
     "tools": {
       "missingTool": "Brak zatwierdzonego narzędzia odczytu dla tej capability w Twojej organizacji.",
@@ -77,7 +77,7 @@
       "invalidOutput": "Aipify otrzymało dane narzędzia, których nie można było bezpiecznie zweryfikować.",
       "unavailable": "Żądane narzędzie odczytu jest tymczasowo niedostępne.",
       "unknownCapability": "Ta capability nie jest zarejestrowana dla Twoich zatwierdzonych integracji.",
-      "sourceLabel": "Rejestr narzędzi Companion"
+      "sourceLabel": "Rejestr narzędzi Buddy"
     },
     "grounded": {
       "defaultLead": "Aipify przygotowało read-only odpowiedź z zweryfikowanych danych live.",
@@ -137,7 +137,7 @@
         "automation_execution_requires_review": "Automatyzacja wymaga przeglądu",
         "workspace_policy_updated": "Zaktualizowano politykę obszaru roboczego",
         "executive_approval_queued": "Zatwierdzenie zarządcze w kolejce",
-        "companion_summary_prepared": "Przygotowano podsumowanie Companion",
+        "companion_summary_prepared": "Przygotowano podsumowanie Buddy",
         "business_pack_milestone_recorded": "Zarejestrowano kamień milowy Business Pack",
         "domain_verification_status_changed": "Zmieniono status weryfikacji domeny"
       }
@@ -218,11 +218,11 @@
       }
     },
     "explicitIntent": {
-      "registrationMetaLead": "Aipify Companion działa w Twojej przestrzeni roboczej Aipify — nie jako osobna publiczna strona.",
-      "registrationMetaExplanation": "Companion jest przypisany do kontekstu organizacji w Aipify Core. Nie ma własnej domeny ani rejestru członków.",
+      "registrationMetaLead": "Aipify Buddy działa w Twojej przestrzeni roboczej Aipify — nie jako osobna publiczna strona.",
+      "registrationMetaExplanation": "Buddy jest przypisany do kontekstu organizacji w Aipify. Nie ma własnej domeny ani rejestru członków.",
       "mediaVerificationLead": "Weryfikacja obrazów odbywa się przez podłączoną capability weryfikacji — nie przez zwykły czat.",
       "mediaVerificationExplanation": "Aipify może prowadzić przepływy weryfikacji, gdy {capability} jest aktywna i Twoja rola na to pozwala. Nie mogę weryfikować obrazów wyłącznie z rozmowy.",
-      "mediaVerificationUnavailable": "Brak podłączonego live providera weryfikacji obrazów w tej przestrzeni roboczej.",
+      "mediaVerificationUnavailable": "Brak podłączonego aktywnego dostawcy weryfikacji obrazów w tej przestrzeni roboczej.",
       "mediaVerificationUnavailableExplanation": "Podłącz i zatwierdź odpowiednią capability weryfikacji, zanim Aipify sprawdzi oczekujące obrazy.",
       "knowledgeCenterSource": "Na podstawie zatwierdzonej dokumentacji Centrum wiedzy.",
       "organizationKnowledgeSource": "Na podstawie zatwierdzonej wiedzy organizacji.",
@@ -310,11 +310,11 @@
         "idempotency_invalid": "Klucz idempotencji jest nieprawidłowy.",
         "duplicate_idempotency": "To działanie zostało już wykonane z tym samym kluczem idempotencji.",
         "irreversible_blocked": "Działania nieodwracalne nie mogą być wykonywane w tej fazie.",
-        "risk_too_high": "To działanie przekracza dozwolony poziom ryzyka dla wykonania Companion.",
-        "forbidden_action": "Ten typ działania nie jest dozwolony w runtime Companion.",
+        "risk_too_high": "To działanie przekracza dozwolony poziom ryzyka dla wykonania Buddy.",
+        "forbidden_action": "Ten typ działania nie jest dozwolony w Buddy.",
         "missing_adapter": "Brak zarejestrowanego adaptera dostawcy dla tego działania.",
         "emergency_stop": "Aktywny tryb awaryjny — wykonanie wstrzymane.",
-        "execution_disabled": "Wykonanie Companion jest wyłączone dla Twojej organizacji.",
+        "execution_disabled": "Wykonanie Buddy jest wyłączone dla Twojej organizacji.",
         "blocked": "Wykonanie zostało zablokowane przez governance.",
         "provider_failure": "Adapter dostawcy zgłosił błąd.",
         "validation_failed": "Walidacja danych wejściowych dostawcy nie powiodła się.",
@@ -348,7 +348,7 @@
       "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów dostawców. Akcje zapisu wymagają zatwierdzenia przed wykonaniem.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Połączenie dostawcy jest zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane odkrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane odkrywanie.",
       "unavailableLead": "Żaden dostawca kreatywny nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości kreatywne są odkrywane z zarejestrowanych manifestów — żaden nie pasował do tego pytania.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców kreatywnych.",
@@ -363,7 +363,7 @@
         "implemented_disconnected": "zaimplementowany ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "canva": "Canva Pro XiBYOL )",
@@ -401,7 +401,7 @@
       "capabilityLine": "{capabilityId} ( {mode} )",
       "deviceSummary": "Połączone urządzenia: {connected} · Online: {online}",
       "verifiedProvider": "Połączenie dostawcy jest zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane odkrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane odkrywanie.",
       "unavailableLead": "Żaden dostawca mediów lub urządzeń nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości mediów są odkrywane z zarejestrowanych manifestów — żaden nie pasował do tego pytania.",
       "playbackUnavailableLead": "Sterowanie odtwarzaniem i streamingiem nie jest podłączone dla Twojej organizacji.",
@@ -419,11 +419,11 @@
         "implemented_disconnected": "zaimplementowany ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
-        "companion_device_ecosystem": "Ekosystem urządzeń Companion",
-        "companion_presence_devices": "Urządzenia obecności Companion"
+        "companion_device_ecosystem": "Ekosystem urządzeń Buddy",
+        "companion_presence_devices": "Urządzenia obecności Buddy"
       },
       "searchTerms": {
         "companion_device_ecosystem": "połączone urządzenia ekosystem ciągłość między urządzeniami",
@@ -436,14 +436,14 @@
       "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów. Akcje zapisu wymagają zatwierdzenia i respektują politykę komunikacji organizacji.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Połączenie dostawcy jest zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane odkrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane odkrywanie.",
       "unavailableLead": "Żaden dostawca workspace nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości workspace są odkrywane z zarejestrowanych manifestów — żaden nie pasował do tego pytania.",
       "externalUnavailableLead": "Zewnętrzne łączniki workspace nie są podłączone dla Twojej organizacji.",
       "externalUnavailableExplanation": "Nie zarejestrowano zewnętrznego adaptera skrzynki, kalendarza ani chmury. Aipify nie uzyskuje dostępu do prywatnych wiadomości, załączników ani treści dokumentów bez wyraźnego pozwolenia i polityki.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców workspace.",
       "entitlementBlocked": "Możliwości workspace są niedostępne, gdy subskrypcja jest wstrzymana.",
-      "privacyNote": "Tylko wrażliwe metadane — treści prywatnych wiadomości, załączniki i zawartość między organizacjami nigdy nie są ujawniane w Companion runtime.",
+      "privacyNote": "Tylko wrażliwe metadane — treści prywatnych wiadomości, załączniki i zawartość między organizacjami nigdy nie są ujawniane w Buddy.",
       "policyNote": "Wysyłanie e-maili, zmiany kalendarza, udostępnianie dokumentów i drukowanie wymagają wyraźnej zgody i właściwej polityki organizacji.",
       "openWorkspaceCenter": "Otwórz centrum workspace",
       "operation": {
@@ -455,7 +455,7 @@
         "implemented_disconnected": "zaimplementowany ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "organization_calendar": "Kalendarz organizacji",
@@ -479,21 +479,21 @@
       }
     },
     "commerce": {
-      "sourceLabel": "Katalog dostawców commerce",
+      "sourceLabel": "Katalog dostawców handlu",
       "discoveryLead": "Aipify zmapował {provider} w katalogu dostawców commerce — status: {status}.",
-      "discoveryExplanation": "Poniższe capabilities pochodzą z zarejestrowanych manifestów. Import, publikacja i zmiany cen wymagają wyraźnej akceptacji.",
+      "discoveryExplanation": "Poniższe funkcje pochodzą z zarejestrowanych manifestów. Import, publikacja i zmiany cen wymagają wyraźnej akceptacji.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Połączenie platformy jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca commerce nie pasował do tego żądania dla Twojej organizacji.",
-      "unavailableExplanation": "Capabilities commerce są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
+      "unavailableExplanation": "Funkcje handlu są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery commerce nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano live adaptera Shopify, WooCommerce ani WordPress. Aipify nie wykonuje płatności, zwrotów ani usuwania w Companion runtime.",
-      "blockedOperationLead": "Ta operacja commerce nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano live adaptera Shopify, WooCommerce ani WordPress. Aipify nie wykonuje płatności, zwrotów ani usuwania w Buddy.",
+      "blockedOperationLead": "Ta operacja commerce nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Płatności, zwroty, anulowanie zamówień i usuwanie są zablokowane w tej fazie. Aipify może przygotować i rekomendować — Ty decydujesz i zatwierdzasz odwracalne zapisy.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców commerce.",
-      "entitlementBlocked": "Capabilities commerce są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
-      "privacyNote": "Inteligencja commerce metadata-first — PII klientów i dane płatności nigdy nie są ujawniane w Companion runtime.",
+      "entitlementBlocked": "Funkcje handlu są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
+      "privacyNote": "Inteligencja commerce metadata-first — PII klientów i dane płatności nigdy nie są ujawniane w Buddy.",
       "policyNote": "Import produktów, publikacja, tłumaczenie, generowanie SEO i zmiany cen wymagają wyraźnej akceptacji i uprawnienia commerce.manage.",
       "openCommerceCenter": "Otwórz centrum commerce",
       "operation": {
@@ -505,7 +505,7 @@
         "implemented_disconnected": "zaimplementowany, lecz odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "commerce_retail_operations": "Operacje handlowe detaliczne",
@@ -529,19 +529,19 @@
     "services": {
       "sourceLabel": "Katalog dostawców services",
       "discoveryLead": "Aipify zmapował {provider} w katalogu dostawców services — status: {status}.",
-      "discoveryExplanation": "Poniższe capabilities pochodzą z zarejestrowanych manifestów Services Business Pack. Rezerwacje i zlecenia wymagają akceptacji i respektują reguły dostępności.",
+      "discoveryExplanation": "Poniższe funkcje pochodzą z zarejestrowanych manifestów Services Business Pack. Rezerwacje i zlecenia wymagają akceptacji i respektują reguły dostępności.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło services jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca services nie pasował do tego żądania dla Twojej organizacji.",
-      "unavailableExplanation": "Capabilities services są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
+      "unavailableExplanation": "Funkcje usług są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery rezerwacji lub usług terenowych nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano live zewnętrznego adaptera rezerwacji ani usług terenowych. Aipify nie wykonuje płatności, anulowań ani usuwania w Companion runtime.",
-      "blockedOperationLead": "Ta operacja services nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano live zewnętrznego adaptera rezerwacji ani usług terenowych. Aipify nie wykonuje płatności, anulowań ani usuwania w Buddy.",
+      "blockedOperationLead": "Ta operacja services nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Anulowania, usuwanie, płatności i nieodwracalne zmiany są zablokowane w tej fazie. Aipify może przygotować i rekomendować — Ty decydujesz i zatwierdzasz odwracalne zapisy.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców services.",
-      "entitlementBlocked": "Capabilities services są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
-      "privacyNote": "Inteligencja services metadata-first — prywatne tytuły kalendarza i dane klientów nigdy nie są ujawniane w Companion runtime.",
+      "entitlementBlocked": "Funkcje usług są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
+      "privacyNote": "Inteligencja services metadata-first — prywatne tytuły kalendarza i dane klientów nigdy nie są ujawniane w Buddy.",
       "policyNote": "Rezerwacje i przypisania muszą respektować dostępność, czas trwania, bufory, strefę czasową, Vacation Mode i zapobieganie podwójnej rezerwacji. Zapisy wymagają wyraźnej akceptacji.",
       "doubleBookingPrevented": "Zapobieganie podwójnej rezerwacji jest aktywne dla tej organizacji.",
       "doubleBookingReviewRequired": "Zapobieganie podwójnej rezerwacji wymaga przeglądu — overbooking nie jest domyślnie włączony.",
@@ -557,7 +557,7 @@
         "implemented_disconnected": "zaimplementowany, lecz odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "appointment_booking": "Rezerwacja",
@@ -581,22 +581,22 @@
     "support": {
       "sourceLabel": "Operacje wsparcia",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców wsparcia — status: {status}.",
-      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Support Business Pack. Szkice odpowiedzi i eskalacje wymagają zatwierdzenia — Aipify nigdy nie wysyła automatycznie do klientów ani nie zamyka spraw w Companion runtime.",
+      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Support Business Pack. Szkice odpowiedzi i eskalacje wymagają zatwierdzenia — Aipify nigdy nie wysyła automatycznie do klientów ani nie zamyka spraw w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło wsparcia jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca wsparcia nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości wsparcia są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery ticketing lub helpdesk nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera wsparcia. Aipify nie wysyła odpowiedzi automatycznie, nie zamyka spraw ani nie wykonuje wrażliwych zmian konta w Companion runtime.",
-      "blockedOperationLead": "Ta operacja wsparcia nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera wsparcia. Aipify nie wysyła odpowiedzi automatycznie, nie zamyka spraw ani nie wykonuje wrażliwych zmian konta w Buddy.",
+      "blockedOperationLead": "Ta operacja wsparcia nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Wysyłanie odpowiedzi do klientów, zamykanie spraw, usuwanie i wrażliwe zmiany konta są zablokowane w tej fazie. Aipify może przygotować szkice i plany eskalacji — Ty decydujesz i zatwierdzasz.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców wsparcia.",
       "entitlementBlocked": "Możliwości wsparcia są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
-      "privacyNote": "Odczyty wsparcia zwracają tylko metadane. Dane kontaktowe, prywatne wiadomości i notatki wewnętrzne nigdy nie są pokazywane w Companion.",
+      "privacyNote": "Odczyty wsparcia zwracają tylko metadane. Dane kontaktowe, prywatne wiadomości i notatki wewnętrzne nigdy nie są pokazywane w Buddy.",
       "policyNote": "Szkice, przypisania i eskalacje wymagają wyraźnego zatwierdzenia. Izolacja tenant i rejestrowanie audytu dotyczą wszystkich działań wsparcia.",
       "autoSendBlocked": "Automatyczne wysyłanie do klientów jest zablokowane — aktywny jest tryb tylko szkiców.",
-      "caseCloseBlocked": "Zamykanie spraw jest zablokowane w Companion runtime — decydują ludzie.",
+      "caseCloseBlocked": "Zamykanie spraw jest zablokowane w Buddy — decydują ludzie.",
       "humanOversightRequired": "Nadzór człowieka jest wymagany dla zapisów wsparcia.",
       "knowledgeGapDetectionActive": "Wykrywanie luk w wiedzy jest aktywne dla operacji wsparcia.",
       "knowledgeGapDetectionAvailable": "Wykrywanie luk w wiedzy jest dostępne w ustawieniach Support Operations.",
@@ -698,12 +698,12 @@
       "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów industry pack wspieranych przez Appointments & Services. Zapisy rezerwacji wymagają zatwierdzenia i respektują dostępność, czas trwania, bufory i reguły Vacation Mode.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło industry pack jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca industry pack nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości industry pack są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery scheduling nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera industry. Aipify nie wykonuje płatności, anulowań ani usuwania w Companion runtime.",
-      "blockedOperationLead": "Ta operacja industry pack nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera industry. Aipify nie wykonuje płatności, anulowań ani usuwania w Buddy.",
+      "blockedOperationLead": "Ta operacja industry pack nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Anulowania, usuwanie, płatności i nieodwracalne zmiany są zablokowane w tej fazie. Aipify może przygotować i rekomendować — Ty decydujesz i zatwierdzasz odwracalne zapisy.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu industry pack.",
       "entitlementBlocked": "Możliwości industry pack są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
@@ -725,7 +725,7 @@
         "implemented_disconnected": "zaimplementowany ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "local_service_beauty": "Lokalna opieka osobista",
@@ -745,22 +745,22 @@
     "hosts": {
       "sourceLabel": "Katalog dostawców Aipify Hosts",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców Aipify Hosts — status: {status}.",
-      "discoveryExplanation": "Poniższe capabilities pochodzą z zarejestrowanych manifestów Business Pack Aipify Hosts. Szkice wiadomości i eksporty raportów wymagają zatwierdzenia — Aipify nigdy nie wysyła automatycznie wiadomości do gości, nie wykonuje płatności ani nie usuwa rezerwacji w Companion runtime.",
+      "discoveryExplanation": "Poniższe funkcje pochodzą z zarejestrowanych manifestów Business Pack Aipify Hosts. Szkice wiadomości i eksporty raportów wymagają zatwierdzenia — Aipify nigdy nie wysyła automatycznie wiadomości do gości, nie wykonuje płatności ani nie usuwa rezerwacji w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło Aipify Hosts jest przygotowane lub zweryfikowane dla Twojej organizacji.",
       "disconnectedProvider": "Adapter dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca Aipify Hosts nie pasował do tego żądania dla Twojej organizacji.",
-      "unavailableExplanation": "Capabilities Aipify Hosts są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
+      "unavailableExplanation": "Funkcje Aipify Hosts są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery rezerwacji kanałowych nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera kanału. Aipify nie wykonuje płatności, zwrotów, usuwania rezerwacji ani automatycznych wiadomości do gości w Companion runtime.",
-      "blockedOperationLead": "Ta operacja Aipify Hosts nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera kanału. Aipify nie wykonuje płatności, zwrotów, usuwania rezerwacji ani automatycznych wiadomości do gości w Buddy.",
+      "blockedOperationLead": "Ta operacja Aipify Hosts nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Płatności, zwroty, usuwanie rezerwacji, automatyczne wiadomości do gości i nieodwracalne zmiany są zablokowane w tej fazie. Aipify może przygotować szkice i eksporty — Ty decydujesz i zatwierdzasz.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców Aipify Hosts.",
-      "entitlementBlocked": "Capabilities Aipify Hosts są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
+      "entitlementBlocked": "Funkcje Aipify Hosts są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja hospitality metadata-first — prywatne dane gości są sanityzowane i nigdy nie są ujawniane bez uprawnień.",
       "policyNote": "Szkice wiadomości i eksporty raportów wymagają wyraźnego zatwierdzenia. Izolacja portfolio, zakres nieruchomości i rejestrowanie audytu dotyczą wszystkich akcji Hosts.",
       "autoMessageSendBlocked": "Automatyczne wysyłanie wiadomości do gości jest zablokowane — aktywny tryb tylko szkiców.",
-      "paymentExecutionBlocked": "Wykonywanie płatności i zwrotów jest zablokowane w Companion runtime.",
+      "paymentExecutionBlocked": "Wykonywanie płatności i zwrotów jest zablokowane w Buddy.",
       "reservationDeleteBlocked": "Usuwanie i anulowanie rezerwacji jest zablokowane — decydują ludzie.",
       "portfolioIsolationActive": "Izolacja portfolio jest aktywna — nieruchomości nie przekraczają między portfolio.",
       "portfolioIsolationRequired": "Wymagana jest izolacja portfolio — obowiązuje dostęp ograniczony do nieruchomości.",
@@ -779,7 +779,7 @@
         "implemented_disconnected": "zaimplementowany, ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "short_term_property": "Portfolio nieruchomości",
@@ -902,19 +902,19 @@
     "hr": {
       "sourceLabel": "Katalog dostawców HR",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców HR — status: {status}.",
-      "discoveryExplanation": "Poniższe capabilities pochodzą z zarejestrowanych manifestów Business Pack HR / People Operations. Onboarding, przypisanie zadań i aktualizacje pracowników wymagają zatwierdzenia — Aipify nigdy nie zmienia wynagrodzeń, nie zwalnia pracowników ani nie ujawnia wrażliwych danych zdrowotnych w Companion runtime.",
+      "discoveryExplanation": "Poniższe funkcje pochodzą z zarejestrowanych manifestów Business Pack HR / People Operations. Onboarding, przypisanie zadań i aktualizacje pracowników wymagają zatwierdzenia — Aipify nigdy nie zmienia wynagrodzeń, nie zwalnia pracowników ani nie ujawnia wrażliwych danych zdrowotnych w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło HR jest przygotowywane lub weryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony do tylko zarządzanych odkryć.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony do tylko zarządzanych odkryć.",
       "unavailableLead": "Żaden dostawca HR nie dopasował tej prośby do Twojej organizacji.",
       "unavailableExplanation": "Zdolności kadrowe są odkrywane z zarejestrowanych manifestów, które nie pasują do tego pytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery HRIS lub wypłaty nie są połączone dla Twojej organizacji.",
       "externalUnavailableExplanation": "Nie rejestruje się zewnętrznego adaptera HR na żywo. Aipify nie dokonuje zmian wynagrodzeń, likwidacji lub nieodwracalnych zmian dostępu w czasie pracy Towarzysza.",
-      "blockedOperationLead": "Ta operacja HR nie jest dostępna w runtime Companion.",
+      "blockedOperationLead": "Ta operacja HR nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Zmiany wynagrodzeń, rozwiązania, usuwanie pracowników, rejestry zdrowia, decyzje prawne i nieodwracalne zmiany na rachunkach są zablokowane w tym fazu. Aipify może przygotowywać odwracalne aktualizacje, o których decydujesz i akceptujesz.",
       "permissionDenied": "Twoja rola nie może uzyskać dostępu do katalogu dostawców HR.",
       "entitlementBlocked": "Możliwości HR są niedostępne, podczas gdy subskrypcja organizacji jest wstrzymana.",
-      "privacyNote": "Metadata @-@ pierwsi ludzie inteligencja wrażliwych pracowników i szczegóły zdrowotne są filtrowane i nigdy nie narażone bez pozwolenia.",
+      "privacyNote": "Inteligencja kadrowa z metadanymi na pierwszym miejscu — wrażliwe dane pracowników i informacje zdrowotne są filtrowane i nigdy nie są ujawniane bez uprawnienia.",
       "policyNote": "Wdrażanie, przypisywanie zadań i aktualizacje pracowników wymagają wyraźnego zatwierdzenia.",
       "salaryChangeBlocked": "Wynagrodzenia i odszkodowania są zablokowane w czasie trwania programu.",
       "terminationBlocked": "Wycofanie i usuwanie pracowników są blokowane przez ludzi.",
@@ -936,7 +936,7 @@
         "implemented_disconnected": "zaimplementowane, ale wyłączone",
         "partial": "częściowy",
         "specification_only": "Wyłącznie specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "workforce_employee_directory": "Katalog pracowników",
@@ -962,23 +962,23 @@
     "warehouse": {
       "sourceLabel": "Katalog dostawców magazynowych",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców magazynowych — status: {status}.",
-      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Warehouse / Inventory Business Pack. Korekty magazynowe, transfery i zlecenia kompletacji wymagają zatwierdzenia — Aipify nigdy nie usuwa stanu trwale, nie płaci dostawcom ani nie anuluje wysyłek w Companion runtime.",
+      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Warehouse / Inventory Business Pack. Korekty magazynowe, transfery i zlecenia kompletacji wymagają zatwierdzenia — Aipify nigdy nie usuwa stanu trwale, nie płaci dostawcom ani nie anuluje wysyłek w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło magazynowe jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca magazynowy nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości magazynowe są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery WMS lub logistyczne nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera magazynowego. Aipify nie wykonuje płatności dostawcom, anulowań wysyłek ani nieodwracalnych zmian magazynowych w Companion runtime.",
-      "blockedOperationLead": "Ta operacja magazynowa nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera magazynowego. Aipify nie wykonuje płatności dostawcom, anulowań wysyłek ani nieodwracalnych zmian magazynowych w Buddy.",
+      "blockedOperationLead": "Ta operacja magazynowa nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Trwałe usuwanie stanu, nieodwracalne korekty, płatności dostawcom, anulowanie wysyłek, destrukcyjne działania masowe i księgowanie finansowe bez zatwierdzenia są zablokowane w tej fazie. Aipify może przygotować odwracalne korekty i transfery — Ty decydujesz i zatwierdzasz.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców magazynowych.",
       "entitlementBlocked": "Możliwości magazynowe są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja magazynowa oparta na metadanych — wrażliwe dane dostawców są filtrowane i nigdy nie są ujawniane bez uprawnień.",
       "policyNote": "Korekty magazynowe, transfery i zlecenia kompletacji wymagają wyraźnego zatwierdzenia. Zakres magazynu, lokalizacji, filtrowanie ról i rejestrowanie audytu dotyczą wszystkich działań magazynowych.",
-      "stockDeletionBlocked": "Trwałe usuwanie stanu jest zablokowane w Companion runtime.",
+      "stockDeletionBlocked": "Trwałe usuwanie stanu jest zablokowane w Buddy.",
       "irreversibleAdjustmentBlocked": "Nieodwracalne korekty magazynowe są zablokowane — decydują ludzie.",
-      "supplierPaymentBlocked": "Płatności dostawcom są zablokowane — nigdy nie są wykonywane w Companion runtime.",
+      "supplierPaymentBlocked": "Płatności dostawcom są zablokowane — nigdy nie są wykonywane w Buddy.",
       "leastPrivilegeEnforced": "Zasada minimalnych uprawnień obowiązuje dla odczytu i zapisu magazynowego.",
       "warehouseScopeActive": "Zakres magazynu jest aktywny dla tej organizacji.",
       "locationScopeActive": "Zakres lokalizacji jest aktywny dla tej organizacji.",
@@ -994,7 +994,7 @@
         "implemented_disconnected": "zaimplementowany, ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "inventory_stock_center": "Centrum magazynu i stanów",
@@ -1014,25 +1014,25 @@
     "finance": {
       "sourceLabel": "Katalog dostawców finansowych",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców finansowych — status: {status}.",
-      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Finance Business Pack. Szkice faktur i eksporty raportów wymagają zatwierdzenia — Aipify nigdy nie wykonuje płatności, zwrotów, przelewów bankowych ani nieodwracalnych księgowań w Companion runtime.",
+      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Finance Business Pack. Szkice faktur i eksporty raportów wymagają zatwierdzenia — Aipify nigdy nie wykonuje płatności, zwrotów, przelewów bankowych ani nieodwracalnych księgowań w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło finansowe jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca finansowy nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości finansowe są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery księgowe lub płatnicze nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera finansowego. Aipify nie wykonuje płatności, zwrotów, przelewów bankowych ani nieodwracalnych zmian księgowych w Companion runtime.",
-      "blockedOperationLead": "Ta operacja finansowa nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera finansowego. Aipify nie wykonuje płatności, zwrotów, przelewów bankowych ani nieodwracalnych zmian księgowych w Buddy.",
+      "blockedOperationLead": "Ta operacja finansowa nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Wykonywanie płatności, wypłat, zwrotów, przelewów bankowych, wysyłki faktur, anulowania subskrypcji, destrukcyjnych korekt i nieodwracalnych księgowań jest zablokowane w tej fazie. Aipify może przygotować szkice faktur i eksporty raportów — Ty decydujesz i zatwierdzasz.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców finansowych.",
       "entitlementBlocked": "Możliwości finansowe są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja finansowa oparta na metadanych — wrażliwe dane kont i płatności są maskowane i nigdy nie ujawniają surowych danych kart lub banków.",
       "policyNote": "Szkice faktur i eksporty raportów wymagają wyraźnego zatwierdzenia. Uprawnienia roli finansowej, izolacja tenantów i rejestrowanie audytu dotyczą wszystkich działań finansowych.",
-      "paymentExecutionBlocked": "Wykonywanie płatności jest zablokowane w Companion runtime.",
-      "refundExecutionBlocked": "Zwroty są zablokowane — decydują i zatwierdzają ludzie poza Companion runtime.",
+      "paymentExecutionBlocked": "Wykonywanie płatności jest zablokowane w Buddy.",
+      "refundExecutionBlocked": "Zwroty są zablokowane — decydują i zatwierdzają ludzie poza Buddy.",
       "invoiceSendBlocked": "Wysyłka faktur jest zablokowana — Aipify przygotowuje tylko szkice.",
       "sensitiveDataMasked": "Wrażliwe dane kont są maskowane dla odczytu finansowego.",
-      "noRawCardOrBankDetails": "Surowe dane kart i banków nigdy nie są ujawniane w Companion runtime.",
+      "noRawCardOrBankDetails": "Surowe dane kart i banków nigdy nie są ujawniane w Buddy.",
       "financeRoleFilterActive": "Uprawnienia roli finansowej są egzekwowane dla tej organizacji.",
       "commandBriefEventsLinked": "Sygnały finansowe Command Brief są powiązane z istniejącymi źródłami faktur, subskrypcji, prognoz i przychodów.",
       "commandBriefEventsAvailable": "Sygnały finansowe Command Brief są dostępne po aktywacji silników finansowych.",
@@ -1046,7 +1046,7 @@
         "implemented_disconnected": "zaimplementowany, ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "finance_operations_center": "Centrum operacji finansowych",
@@ -1068,22 +1068,22 @@
     "sales": {
       "sourceLabel": "Katalog dostawców sprzedaży",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców sprzedaży — status: {status}.",
-      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Sales / CRM Business Pack. Follow-upy, zadania sprzedażowe i szkice odpowiedzi wymagają zatwierdzenia — Aipify nigdy nie wysyła wiadomości automatycznie, nie usuwa klientów, nie zatwierdza umów ani nie wykonuje nieodwracalnych zmian pipeline w Companion runtime.",
+      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Sales / CRM Business Pack. Follow-upy, zadania sprzedażowe i szkice odpowiedzi wymagają zatwierdzenia — Aipify nigdy nie wysyła wiadomości automatycznie, nie usuwa klientów, nie zatwierdza umów ani nie wykonuje nieodwracalnych zmian pipeline w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło sprzedaży jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca sprzedaży nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości sprzedaży są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery CRM lub sprzedaży nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera CRM. Aipify nie wysyła wiadomości automatycznie, nie usuwa klientów, nie zatwierdza umów ani nie wykonuje nieodwracalnych zmian pipeline w Companion runtime.",
-      "blockedOperationLead": "Ta operacja sprzedaży nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera CRM. Aipify nie wysyła wiadomości automatycznie, nie usuwa klientów, nie zatwierdza umów ani nie wykonuje nieodwracalnych zmian pipeline w Buddy.",
+      "blockedOperationLead": "Ta operacja sprzedaży nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Automatyczne wysyłanie, usuwanie klientów, zatwierdzanie umów, zmiany cen lub rabatów, płatności, zwroty oraz nieodwracalne zmiany pipeline lub transakcji są zablokowane w tej fazie. Aipify może przygotować follow-upy, zadania sprzedażowe i szkice odpowiedzi — Ty decydujesz i zatwierdzasz.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców sprzedaży.",
       "entitlementBlocked": "Możliwości sprzedaży są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja sprzedaży metadata-first — wrażliwe dane kontaktów i klientów są filtrowane, a atrybucja partnera nigdy nie przenosi własności klienta.",
       "policyNote": "Follow-upy, zadania sprzedażowe i szkice odpowiedzi wymagają wyraźnego zatwierdzenia. Uprawnienia roli sprzedaży, izolacja tenant i rejestrowanie audytu dotyczą wszystkich działań sprzedażowych.",
-      "autoSendBlocked": "Automatyczne wysyłanie wiadomości jest zablokowane w Companion runtime.",
-      "customerDeletionBlocked": "Usuwanie klientów jest zablokowane — decyzje podejmują ludzie poza Companion runtime.",
+      "autoSendBlocked": "Automatyczne wysyłanie wiadomości jest zablokowane w Buddy.",
+      "customerDeletionBlocked": "Usuwanie klientów jest zablokowane — decyzje podejmują ludzie poza Buddy.",
       "contractApprovalBlocked": "Zatwierdzanie umów jest zablokowane — Aipify przygotowuje tylko kontekst.",
       "partnerAttributionMetadataOnly": "Atrybucja Growth Partner to tylko metadane — partnerzy nie posiadają klientów.",
       "salesRoleFilterActive": "Uprawnienia roli sprzedaży są egzekwowane dla tej organizacji.",
@@ -1099,7 +1099,7 @@
         "implemented_disconnected": "zaimplementowany, ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "sales_revenue_pipeline": "Pipeline sprzedaży i przychodów",
@@ -1121,30 +1121,30 @@
     "security": {
       "sourceLabel": "Katalog dostawców bezpieczeństwa",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców bezpieczeństwa — status: {status}.",
-      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Security / Verification Business Pack. Żądania weryfikacji i przeglądy dostępu wymagają zatwierdzenia — Aipify nigdy nie zatwierdza tożsamości automatycznie, nie cofa dostępu trwale, nie usuwa dzienników audytu, nie wyłącza 2FA ani nie wykonuje nieodwracalnych działań bezpieczeństwa w Companion runtime.",
+      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Security / Verification Business Pack. Żądania weryfikacji i przeglądy dostępu wymagają zatwierdzenia — Aipify nigdy nie zatwierdza tożsamości automatycznie, nie cofa dostępu trwale, nie usuwa dzienników audytu, nie wyłącza 2FA ani nie wykonuje nieodwracalnych działań bezpieczeństwa w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło bezpieczeństwa jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca bezpieczeństwa nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości bezpieczeństwa są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery bezpieczeństwa lub zgodności nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera bezpieczeństwa. Aipify nie zatwierdza tożsamości automatycznie, nie usuwa dzienników audytu, nie wyłącza 2FA ani nie wykonuje nieodwracalnych zmian bezpieczeństwa w Companion runtime.",
-      "blockedOperationLead": "Ta operacja bezpieczeństwa nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera bezpieczeństwa. Aipify nie zatwierdza tożsamości automatycznie, nie usuwa dzienników audytu, nie wyłącza 2FA ani nie wykonuje nieodwracalnych zmian bezpieczeństwa w Buddy.",
+      "blockedOperationLead": "Ta operacja bezpieczeństwa nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Automatyczne zatwierdzanie tożsamości, trwałe cofnięcie dostępu, usuwanie dzienników audytu, wyłączenie 2FA, wrażliwe zmiany konta, decyzje zgodności i nieodwracalne działania bezpieczeństwa są zablokowane w tej fazie. Aipify może przygotować żądania weryfikacji i przeglądy dostępu — Ty decydujesz i zatwierdzasz.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców bezpieczeństwa.",
       "entitlementBlocked": "Możliwości bezpieczeństwa są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
-      "privacyNote": "Inteligencja bezpieczeństwa metadata-first — wrażliwe dokumenty są maskowane, a surowe dokumenty tożsamości, sekrety i dane uwierzytelniające nigdy nie są ujawniane w Companion runtime.",
+      "privacyNote": "Inteligencja bezpieczeństwa metadata-first — wrażliwe dokumenty są maskowane, a surowe dokumenty tożsamości, sekrety i dane uwierzytelniające nigdy nie są ujawniane w Buddy.",
       "policyNote": "Żądania weryfikacji i przeglądy dostępu wymagają wyraźnego zatwierdzenia. Uprawnienia oparte na rolach, izolacja tenant i rejestrowanie audytu dotyczą wszystkich działań bezpieczeństwa.",
-      "identityAutoApproveBlocked": "Automatyczne zatwierdzanie tożsamości jest zablokowane w Companion runtime.",
-      "permanentAccessRevocationBlocked": "Trwałe cofnięcie dostępu jest zablokowane — decyzje podejmują ludzie poza Companion runtime.",
+      "identityAutoApproveBlocked": "Automatyczne zatwierdzanie tożsamości jest zablokowane w Buddy.",
+      "permanentAccessRevocationBlocked": "Trwałe cofnięcie dostępu jest zablokowane — decyzje podejmują ludzie poza Buddy.",
       "auditLogDeletionBlocked": "Usuwanie dzienników audytu jest zablokowane — historia audytu jest niezmienna.",
-      "tfaDisableBlocked": "Wyłączenie 2FA jest zablokowane w Companion runtime.",
+      "tfaDisableBlocked": "Wyłączenie 2FA jest zablokowane w Buddy.",
       "sensitiveDocumentsMasked": "Wrażliwe dokumenty i dane tożsamości są maskowane dla odczytów bezpieczeństwa.",
       "secretsAndAuthDataFiltered": "Sekrety i dane uwierzytelniające są filtrowane i nigdy nie są ujawniane.",
       "roleBasedAccessActive": "Uprawnienia oparte na rolach są egzekwowane dla tej organizacji.",
       "commandBriefEventsLinked": "Sygnały bezpieczeństwa Command Brief są powiązane z istniejącymi źródłami weryfikacji, przeglądu dostępu, incydentów i zgodności.",
       "commandBriefEventsAvailable": "Sygnały bezpieczeństwa Command Brief są dostępne, gdy silniki bezpieczeństwa są aktywowane.",
-      "openSecurityCenter": "Otwórz Security Center",
+      "openSecurityCenter": "Otwórz centrum bezpieczeństwa",
       "operation": {
         "read": "odczyt",
         "write": "zapis"
@@ -1154,7 +1154,7 @@
         "implemented_disconnected": "zaimplementowany, ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "trust_center_verification": "Weryfikacja Trust Center",
@@ -1176,26 +1176,26 @@
     "community": {
       "sourceLabel": "Katalog dostawców społeczności",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców społeczności — status: {status}.",
-      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Community / Membership Business Pack. Przypisania moderacji i korekty nagród wymagają zatwierdzenia — Aipify nigdy nie usuwa członków, nie banuje na stałe, nie zatwierdza weryfikacji automatycznie, nie wykonuje nieodwracalnych zmian punktów ani transakcji finansowych w Companion runtime.",
+      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Community / Membership Business Pack. Przypisania moderacji i korekty nagród wymagają zatwierdzenia — Aipify nigdy nie usuwa członków, nie banuje na stałe, nie zatwierdza weryfikacji automatycznie, nie wykonuje nieodwracalnych zmian punktów ani transakcji finansowych w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło społeczności jest przygotowane lub zweryfikowane dla Twojej organizacji.",
-      "disconnectedProvider": "Adapter runtime dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
+      "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
       "unavailableLead": "Żaden dostawca społeczności nie pasował do tego żądania dla Twojej organizacji.",
       "unavailableExplanation": "Możliwości społeczności są wykrywane z zarejestrowanych manifestów — żaden nie pasował do tego zapytania.",
       "externalUnavailableLead": "Zewnętrzne adaptery społeczności lub zaangażowania nie są podłączone dla Twojej organizacji.",
-      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera społeczności. Aipify nie usuwa członków, nie banuje na stałe, nie zatwierdza weryfikacji automatycznie i nie wykonuje nieodwracalnych zmian nagród w Companion runtime.",
-      "blockedOperationLead": "Ta operacja społeczności nie jest dostępna w Companion runtime.",
+      "externalUnavailableExplanation": "Nie zarejestrowano aktywnego zewnętrznego adaptera społeczności. Aipify nie usuwa członków, nie banuje na stałe, nie zatwierdza weryfikacji automatycznie i nie wykonuje nieodwracalnych zmian nagród w Buddy.",
+      "blockedOperationLead": "Ta operacja społeczności nie jest dostępna w Buddy.",
       "blockedOperationExplanation": "Usuwanie członków, stałe bany, automatyczne zatwierdzanie weryfikacji, nieodwracalne zmiany punktów, transakcje finansowe oraz decyzje publikacji lub moderacji bez polityki są zablokowane w tej fazie. Aipify może przygotować przypisania moderacji i korekty nagród — Ty decydujesz i zatwierdzasz.",
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców społeczności.",
       "entitlementBlocked": "Możliwości społeczności są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja społeczności metadata-first — prywatne dane profilu i wiadomości są filtrowane, data urodzenia ograniczona do niezbędnego użycia, a dane moderacji wymagają uprawnienia.",
       "policyNote": "Przypisania moderacji i korekty nagród wymagają wyraźnego zatwierdzenia. Uprawnienia oparte na rolach, izolacja tenantów i rejestrowanie audytu dotyczą wszystkich działań społeczności.",
-      "memberDeletionBlocked": "Usuwanie członków jest zablokowane w Companion runtime.",
-      "permanentBanBlocked": "Stałe bany są zablokowane — decyzje podejmują ludzie poza Companion runtime.",
-      "verificationAutoApproveBlocked": "Automatyczne zatwierdzanie weryfikacji jest zablokowane w Companion runtime.",
+      "memberDeletionBlocked": "Usuwanie członków jest zablokowane w Buddy.",
+      "permanentBanBlocked": "Stałe bany są zablokowane — decyzje podejmują ludzie poza Buddy.",
+      "verificationAutoApproveBlocked": "Automatyczne zatwierdzanie weryfikacji jest zablokowane w Buddy.",
       "irreversiblePointsBlocked": "Nieodwracalne zmiany punktów lub nagród są zablokowane — korekty wymagają zatwierdzenia.",
       "privateProfileDataFiltered": "Prywatne dane profilu i wiadomości są filtrowane przy odczycie społeczności.",
-      "birthdayDataLimited": "Data urodzenia jest ograniczona do niezbędnego użycia companion.",
+      "birthdayDataLimited": "Data urodzenia jest ograniczona do niezbędnego użycia Buddy.",
       "moderationDataPermissionGated": "Kolejka moderacji i dane raportów wymagają uprawnień moderatora.",
       "roleBasedAccessActive": "Uprawnienia oparte na rolach są egzekwowane dla tej organizacji.",
       "commandBriefEventsLinked": "Sygnały społeczności Command Brief są powiązane z istniejącymi źródłami członków, aktywności, moderacji i nagród.",
@@ -1210,7 +1210,7 @@
         "implemented_disconnected": "zaimplementowany, ale odłączony",
         "partial": "częściowy",
         "specification_only": "tylko specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "symbol zastępczy"
       },
       "providers": {
         "community_network_center": "Wspólnotowe Centrum Sieci",
@@ -1258,7 +1258,7 @@
         },
         "intent_ambiguous": {
           "lead": "Potrzebuję trochę więcej kontekstu, aby odpowiedzieć precyzyjnie.",
-          "explanation": "Kilka capabilities może pasować do tego pytania. Doprecyzuj członków, kolejkę moderacji, zgłoszenia lub inny obszar."
+          "explanation": "Kilka funkcje może pasować do tego pytania. Doprecyzuj członków, kolejkę moderacji, zgłoszenia lub inny obszar."
         },
         "intent_unresolved": {
           "lead": "Potrzebuję trochę więcej kontekstu, żeby w tym pomóc.",
@@ -1296,7 +1296,7 @@
         "disabled": "Zdolność jest wyłączona aż do zakończenia aktywacji.",
         "adapterMissing": "Brak źródła adaptera na żywo dla tej możliwości.",
         "partial": "Źródło zwróciło tylko częściowe metadane.",
-        "productionReadyCandidate": "Authenticated live Companion E2E is required before production ready."
+        "productionReadyCandidate": "Authenticated live Buddy E2E is required before production ready."
       },
       "readinessStatus": {
         "production_ready": "produkcja gotowa",
@@ -1696,7 +1696,7 @@
     "fallback": {
       "directAnswer": "Aipify może poprowadzić Cię przez portal APP — nawigacja, rozliczenia, zespół, bezpieczeństwo, integracje i wsparcie.",
       "explanation": "Zadaj konkretne pytanie o stronę lub zadanie, a Aipify poda następny krok z bezpośrednim linkiem w Twoim obszarze roboczym.",
-      "step1": "Otwórz Aipify Companion z sekcji Intelligence lub zapytaj o konkretny temat.",
+      "step1": "Otwórz Aipify Buddy z sekcji Wywiad lub zapytaj o konkretny temat.",
       "step2": "Użyj sugerowanych linków, aby przejść bezpośrednio do odpowiedniej strony.",
       "subscriptionUnavailable": "Nie udało się teraz zweryfikować szczegółów subskrypcji. Otwórz Subskrypcję, aby sprawdzić swój plan."
     },
@@ -1723,7 +1723,7 @@
         "description": "Rachunki i historia transakcji."
       },
       "invoices": {
-        "description": "Pobieranie i przeglądanie ogłoszeń. kgm"
+        "description": "Pobieraj i przeglądaj faktury."
       },
       "upgradeOptions": {
         "description": "Porównaj plany i uaktualnij subskrypcję."
@@ -1744,7 +1744,7 @@
         "description": "Language, notificationsand workspace preferences."
       },
       "integrations": {
-        "description": "Gniazdo integracji dla podłączonych systemów. kgm"
+        "description": "Centrum integracji dla podłączonych systemów."
       },
       "connectIntegration": {
         "description": "Połącz Shopify, WordPress i inne całki."
@@ -1784,16 +1784,16 @@
         "title": "W czym Aipify może pomóc?",
         "directAnswer": "Aipify pomaga w operacjach, zarządzaniu zespołami, billingu, bezpieczeństwie, integracjach, Business Packs, raportach i wsparciu wszystkich z twojego portalu APP.",
         "explanation": "Przewodnik towarzyski obejmuje nawigację, aprobatę, komunikaty i zweryfikowany kontekst konta. Ludzie decydują; Aipify informuje i przygotowuje.",
-        "step1": "Open Aipify Companion dla wskazówek kontekstowych na dowolnej stronie.",
+        "step1": "Open Aipify Buddy dla wskazówek kontekstowych na dowolnej stronie.",
         "step2": "Użyj polecenia Brief i od ostatniego logowania do przechwytywania.",
         "searchTerms": "hva kan aipify hjelpe|what can aipify help|help me with|hjelpe meg med|capabilities|funksjoner|wyszukiwanie po polsku"
       },
       "appPanelNavigation": {
         "title": "Jak działa panel APP",
-        "directAnswer": "Portal APP jest zorganizowany w sekcjach Home, Organization, Business Packs, Operations, Intelligence, Billinging, Support, Account i Platform na boku.",
+        "directAnswer": "Portal APP jest zorganizowany w sekcjach Home, Organization, Business Packs, Operations, Wywiad, Billinging, Support, Account i Platform na boku.",
         "explanation": "Każda sekcja mapuje prawdziwe trasy w miejscu pracy. Twoja rola i plan określają, które strony można uzyskać.",
         "step1": "Użyj paska bocznego, aby poruszać się pomiędzy sekcjami.",
-        "step2": "Otwórz Aipify Companion na dowolnej stronie dla sugestii.",
+        "step2": "Otwórz Aipify Buddy na dowolnej stronie dla sugestii.",
         "step3": "Sprawdź od ostatniego logowania w wywiadzie na szybkie przechwycenie.",
         "searchTerms": "app panel|app-panelet|how does the app|hvordan fungerer app|navigation|sidebar|portal|wyszukiwanie po polsku"
       },
@@ -1868,7 +1868,7 @@
       "enable2fa": {
         "title": "Włącz uwierzytelnianie dwóch czynników",
         "directAnswer": "Włącz 2FA pod kontem → Security. Aipify zaleca uwierzytelnienie dwuczynnikowe dla wszystkich użytkowników.",
-        "explanation": "Uwierzytelnianie two @-@ factor dodaje etap weryfikacji przy signing. kody odzyskiwania są dostarczane podczas ustawiania.",
+        "explanation": "Uwierzytelnianie dwuskładnikowe dodaje krok weryfikacji przy logowaniu. Kody odzyskiwania są przekazywane podczas konfiguracji.",
         "step1": "Open Account → Bezpieczeństwo.",
         "step2": "Wybierz opcję Włącz uwierzytelnianie dwu czynników.",
         "step3": "Przeskanuj kod QR za pomocą aplikacji uwierzytelniającej i zapisz kody odzyskiwania.",
@@ -1909,14 +1909,14 @@
         "title": "Od ostatniego logowania",
         "directAnswer": "Zobacz, co zmieniło się od ostatniej wizyty w wywiadzie → Od ostatniego logowania.",
         "explanation": "Ten widok podsumowuje komunikaty, działania i elementy wymagające uwagi, co pozwala na spokojne podłapanie się przed głęboką pracą.",
-        "step1": "Open Intelligence → Od ostatniego logowania.",
+        "step1": "Open Wywiad → Od ostatniego logowania.",
         "step2": "Przegląd podkreślone zmiany i dalsze sugerowane etapy.",
         "searchTerms": "since last login|siden sist|what happened|hva har skjedd|catch up|oppdatering|wyszukiwanie po polsku"
       },
       "companionOverview": {
         "title": "Towarzysz Aipify",
-        "directAnswer": "Aipify Companion jest Twoim przewodnikiem w portalu zadawania pytań i otrzymywania bezpośrednich odpowiedzi z linkami do prawej strony.",
-        "explanation": "Jest jeden Aipify. Towarzysz jest rozszerzenie Aipify, nie oddzielny pomoc.",
+        "directAnswer": "Aipify Buddy jest Twoim przewodnikiem w portalu — zadawaj pytania i otrzymuj bezpośrednie odpowiedzi z linkami do właściwej strony.",
+        "explanation": "Jest jeden Aipify. Buddy jest rozszerzeniem Aipify, a nie osobnym asystentem.",
         "step1": "Otwórz Inteligencję → Buddy.",
         "searchTerms": "companion|aipify companion|wyszukiwanie po polsku"
       },
@@ -1924,7 +1924,7 @@
         "title": "Podsumowanie",
         "directAnswer": "Komenda Podsumowanie priorytetów i kontekst wykonawczy z centrum dowodzenia.",
         "explanation": "Używaj go do codziennego przeglądu przed rozpoczęciem pracy.",
-        "step1": "Open Intelligence → Command Brief lub centrum dowodzenia dashboard.",
+        "step1": "Open Wywiad → Command Brief lub centrum dowodzenia dashboard.",
         "searchTerms": "command brief|briefing|daily brief|wyszukiwanie po polsku"
       },
       "knowledgeCenter": {
@@ -2059,7 +2059,7 @@
         "hr_employee_directory": "Pracownicy",
         "community_member_directory": "Członkowie",
         "partner_directory": "Partnerzy i sprzedawcy",
-        "commerce_customer_directory": "Klienci commerce",
+        "commerce_customer_directory": "Klienci handlu",
         "booking_customer_directory": "Klienci rezerwacji",
         "supplier_directory": "Dostawcy",
         "app_employee_directory": "Pracownicy",
@@ -2111,7 +2111,7 @@
         "warnings": {
           "teamPartialSource": "Przypisanie zespołu korzysta z Organization Center — część pracowników może nie mieć metadanych zespołu.",
           "roleNotPermission": "Nazwa roli nie gwarantuje dostępu do modułu — skuteczne uprawnienia są oceniane osobno.",
-          "writeBlocked": "Akcje zapisu katalogu pracowników są wyłączone w Companion."
+          "writeBlocked": "Akcje zapisu katalogu pracowników są wyłączone w Buddy."
         }
       },
       "crm": {
@@ -2152,7 +2152,7 @@
         },
         "warnings": {
           "partnerNotOwner": "Atrybucja partnera to metadane — klient należy do Twojej organizacji na Aipify Platform.",
-          "writeBlocked": "Akcje zapisu CRM są wyłączone w Companion.",
+          "writeBlocked": "Akcje zapisu CRM są wyłączone w Buddy.",
           "leadNotCustomer": "Leady i klienci to oddzielne typy relacji."
         }
       },
@@ -2192,7 +2192,7 @@
           "supplierNotCustomer": "Dostawcy to nie klienci — bez automatycznego łączenia.",
           "supplierNotPartner": "Partnerzy Aipify nie są dostawcami organizacji.",
           "marketplaceNotSupplier": "Kandydaci marketplace lub produktu nie są aktywnymi dostawcami bez jawnego źródła.",
-          "writeBlocked": "Akcje zapisu katalogu dostawców są wyłączone w Companion."
+          "writeBlocked": "Akcje zapisu katalogu dostawców są wyłączone w Buddy."
         }
       }
     },
@@ -2238,13 +2238,13 @@
     },
     "booking": {
       "sourceLabel": "Usługi i rezerwacja terminów",
-      "privacyNote": "Odczyty rezerwacji zwracają wyłącznie metadane. Dane kontaktowe klienta i prywatne tytuły kalendarza nigdy nie są pokazywane w Companion.",
+      "privacyNote": "Odczyty rezerwacji zwracają wyłącznie metadane. Dane kontaktowe klienta i prywatne tytuły kalendarza nigdy nie są pokazywane w Buddy.",
       "outcomes": {
         "exactMatch": "Aipify znalazł żądane metadane rezerwacji.",
         "multipleMatches": "Dopasowano wiele rezerwacji lub usług — przejrzyj listę lub podaj ID rezerwacji.",
         "noMatch": "Żadna rezerwacja nie pasuje do tego odniesienia.",
         "permissionDenied": "Twoja rola nie może odczytywać usług, dostępności ani metadanych rezerwacji.",
-        "providerMissing": "Dla tej organizacji nie podłączono jeszcze live providera rezerwacji.",
+        "providerMissing": "Dla tej organizacji nie podłączono jeszcze aktywnego dostawcy rezerwacji.",
         "sourceMissing": "Metadane rezerwacji nie są jeszcze dostępne ze zatwierdzonego źródła.",
         "activationPending": "Odczyty rezerwacji są niedostępne, gdy aktywacja lub subskrypcja oczekują.",
         "partialResult": "Aipify zwrócił częściowe metadane rezerwacji — niektóre pola dostępności są niedostępne w bieżącym źródle.",
@@ -2253,8 +2253,8 @@
         "clarificationRequired": "Aipify potrzebuje więcej szczegółów przed przygotowaniem działania rezerwacji.",
         "proposalCreated": "Aipify przygotował propozycję rezerwacji — przejrzyj i potwierdź, zanim cokolwiek zostanie wykonane.",
         "confirmationRequired": "Wymagane jest wyraźne potwierdzenie, zanim Aipify przygotuje tę rezerwację.",
-        "executionSourceMissing": "Aipify zrozumiał prośbę o rezerwację i zapisał Twoje potwierdzenie. Rezerwacji nie można wykonać, ponieważ źródło zapisu providera nie jest jeszcze podłączone. Nie utworzono rezerwacji, nie wydano ID rezerwacji i nie wprowadzono zmian w kalendarzu.",
-        "approvalRequired": "Ta rezerwacja wymaga zatwierdzenia, zanim podłączony provider może ją wykonać.",
+        "executionSourceMissing": "Aipify zrozumiał prośbę o rezerwację i zapisał Twoje potwierdzenie. Rezerwacji nie można wykonać, ponieważ źródło zapisu dostawcy nie jest jeszcze podłączone. Nie utworzono rezerwacji, nie wydano ID rezerwacji i nie wprowadzono zmian w kalendarzu.",
+        "approvalRequired": "Ta rezerwacja wymaga zatwierdzenia, zanim podłączony dostawca może ją wykonać.",
         "executed": "Rezerwacja została wykonana przez podłączonego providera.",
         "failed": "Nie udało się wykonać rezerwacji — przejrzyj propozycję i spróbuj ponownie.",
         "blockedByPolicy": "Ta operacja rezerwacji jest zablokowana przez politykę governance.",
@@ -2322,7 +2322,7 @@
           "title": "Zalecane następne kroki",
           "emptyTitle": "Brak zalecanych następnych kroków",
           "emptyExplanation": "Aipify nie ma dodatkowych zalecanych działań z podłączonych źródeł.",
-          "emptyAction": "Zapytaj Aipify Companion"
+          "emptyAction": "Zapytaj Aipify Buddy"
         }
       },
       "actions": {
