@@ -7,20 +7,15 @@ import { AipifyAlert } from "@/components/partners-portal/design/AipifyAlert";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AcademyStudioSelect } from "@/components/academy-studio/AcademyStudioSelect";
 import {
-  DIFFICULTY_BADGES,
   parseAcademyStudioCenter,
-  STATUS_BADGES,
-  type AcademyCourse,
   type AcademyStudioCenter,
   type AcademyStudioLabels,
   type AcademySurface,
 } from "@/lib/academy-studio";
-import { AcademyStudioModuleEditor } from "@/components/academy-studio/AcademyStudioModuleEditor";
-import { AcademyStudioQuestionEditor } from "@/components/academy-studio/AcademyStudioQuestionEditor";
-import { AcademyModuleContentView } from "@/components/app/academy/AcademyModuleContentView";
+import { AcademyStudioCourseOverview } from "@/components/academy-studio/AcademyStudioCourseOverview";
+import { AcademyStudioCourseWorkspace } from "@/components/academy-studio/AcademyStudioCourseWorkspace";
 import { parseAcademyModuleContent } from "@/lib/academy-studio/module-content";
 import {
-  academyCourseDisplayTitle,
   academyProductDisplayName,
   isAcademyProductId,
 } from "@/lib/certified-sales-partner/academy/product-labels";
@@ -47,6 +42,18 @@ type StudioTab =
   | "certificates"
   | "materials"
   | "settings";
+
+type WorkspaceSection = "details" | "chapters" | "questions" | "exam" | "language" | "materials" | "publish";
+
+const WORKSPACE_SECTIONS: WorkspaceSection[] = [
+  "details",
+  "chapters",
+  "questions",
+  "exam",
+  "language",
+  "materials",
+  "publish",
+];
 
 type CompanyIssuerMissingField =
   | "legalName"
@@ -178,16 +185,20 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [categoryByCourse, setCategoryByCourse] = useState<Record<string, string>>({});
   const [courseQuery, setCourseQuery] = useState("");
   const [courseStatusFilter, setCourseStatusFilter] = useState("all");
-  const [editingCourseId, setEditingCourseId] = useState<string | null>(null);
-  const [editTitle, setEditTitle] = useState("");
-  const [editDescription, setEditDescription] = useState("");
-  const [previewCourseId, setPreviewCourseId] = useState<string | null>(null);
+  const [courseProductFilter, setCourseProductFilter] = useState("all");
+  const [courseCategoryFilter, setCourseCategoryFilter] = useState("all");
+  const [courseAudienceFilter, setCourseAudienceFilter] = useState("all");
+  const [courseLanguageFilter, setCourseLanguageFilter] = useState("all");
+  const [coursePage, setCoursePage] = useState(0);
+  const [selectedCourseId, setSelectedCourseId] = useState<string | null>(null);
+  const [workspaceSection, setWorkspaceSection] = useState<WorkspaceSection>("details");
+  const [createCourseOpen, setCreateCourseOpen] = useState(false);
   const [studioLanguages, setStudioLanguages] = useState<string[]>([]);
+  const [languageCatalogDynamic, setLanguageCatalogDynamic] = useState<boolean | null>(null);
   const [createLanguage, setCreateLanguage] = useState(locale || "en");
   const [createProductId, setCreateProductId] = useState("");
   const [createPassMark, setCreatePassMark] = useState("");
   const [createQuestionCount, setCreateQuestionCount] = useState("");
-  const [editLanguage, setEditLanguage] = useState("en");
   const [categoryNoticeTone, setCategoryNoticeTone] = useState<StudioNoticeTone>("success");
   const [platformProducts, setPlatformProducts] = useState<CompanyCourseProductFamily[]>([]);
   const [participants, setParticipants] = useState<StudioParticipant[]>([]);
@@ -215,16 +226,20 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
     if (parsed) setCenter(parsed);
     const languagesRes = await fetch("/api/academy-studio/languages");
     if (languagesRes.ok) {
-      const payload = (await languagesRes.json()) as { languages?: string[] };
+      const payload = (await languagesRes.json()) as { languages?: string[]; dynamic_catalog?: boolean };
       const nextLanguages = Array.isArray(payload.languages)
         ? payload.languages.filter((code) => typeof code === "string" && code.trim())
         : [];
       setStudioLanguages(nextLanguages);
+      setLanguageCatalogDynamic(payload.dynamic_catalog === true);
       if (nextLanguages.length > 0 && !nextLanguages.includes(createLanguage)) {
         setCreateLanguage(nextLanguages[0] ?? "en");
       }
     } else if (parsed?.supported_languages?.length) {
       setStudioLanguages(parsed.supported_languages);
+      setLanguageCatalogDynamic(false);
+    } else {
+      setLanguageCatalogDynamic(null);
     }
     if (readinessRes?.ok) {
       const payload = (await readinessRes.json()) as CompanyIssuerReadiness;
@@ -305,6 +320,18 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
     void load();
   }, [load]);
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const courseId = params.get("course");
+    const section = params.get("section");
+    if (courseId) setSelectedCourseId(courseId);
+    if (section && WORKSPACE_SECTIONS.includes(section as WorkspaceSection)) {
+      setWorkspaceSection(section as WorkspaceSection);
+    }
+    if (params.get("create") === "1") setCreateCourseOpen(true);
+    if (courseId || params.get("create") === "1") setTab("courses");
+  }, []);
+
   const handleAction = useCallback(
     async (action: string, payload: Record<string, unknown> = {}) => {
       const id = String(payload.course_id ?? action);
@@ -379,7 +406,21 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         }
         if (action === "update_course") {
           setCatalogNotice(labels.saved ?? labels.youDecide);
-          setEditingCourseId(null);
+        }
+        if (action === "create_course") {
+          const created = data.action as { course?: { id?: string } } | undefined;
+          const createdId = typeof created?.course?.id === "string" ? created.course.id : "";
+          if (createdId) {
+            setCreateCourseOpen(false);
+            setSelectedCourseId(createdId);
+            setWorkspaceSection("details");
+            setTab("courses");
+            const url = new URL(window.location.href);
+            url.searchParams.set("course", createdId);
+            url.searchParams.set("section", "details");
+            url.searchParams.delete("create");
+            window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+          }
         }
         if (action === "archive_course") {
           setCatalogNotice(labels.courseArchived ?? labels.saved ?? labels.youDecide);
@@ -439,6 +480,10 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const visibleCourses = (center.courses ?? []).filter((course) => {
     if (isAcademyStudioSeedTitle(course.title)) return false;
     if (courseStatusFilter !== "all" && course.status !== courseStatusFilter) return false;
+    if (courseProductFilter !== "all" && course.product_key !== courseProductFilter) return false;
+    if (courseCategoryFilter !== "all" && (course.category_id ?? "") !== courseCategoryFilter) return false;
+    if (courseAudienceFilter !== "all" && course.audience !== courseAudienceFilter) return false;
+    if (courseLanguageFilter !== "all" && course.language !== courseLanguageFilter) return false;
     const needle = courseQuery.trim().toLowerCase();
     if (!needle) return true;
     return (
@@ -446,7 +491,23 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
       course.description.toLowerCase().includes(needle)
     );
   });
-  const previewCourse = (center.courses ?? []).find((course) => course.id === previewCourseId) ?? null;
+  const selectedCourse = (center.courses ?? []).find((course) => course.id === selectedCourseId) ?? null;
+  const publisherProducts = isCompanyPublisher ? companyProducts : platformProducts;
+  const productFilterOptions = publisherProducts.map((product) => ({
+    value: isCompanyPublisher ? product.academyKey : product.academyKey,
+    label: product.productName,
+  }));
+
+  const syncCourseQuery = (courseId: string | null, section?: WorkspaceSection, create = false) => {
+    const url = new URL(window.location.href);
+    if (courseId) url.searchParams.set("course", courseId);
+    else url.searchParams.delete("course");
+    if (courseId && section) url.searchParams.set("section", section);
+    else url.searchParams.delete("section");
+    if (create) url.searchParams.set("create", "1");
+    else url.searchParams.delete("create");
+    window.history.replaceState(null, "", `${url.pathname}${url.search}`);
+  };
   const tabs: Array<{ id: StudioTab; label: string }> = [
     { id: "overview", label: labels.sections.overview },
     { id: "categories", label: labels.sections.categories ?? labels.sections.courses },
@@ -485,6 +546,11 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           </Link>
         </div>
         {labels.principle ? <AipifyAlert tone="info">{labels.principle}</AipifyAlert> : null}
+        {languageCatalogDynamic === false ? (
+          <AipifyAlert tone="warning">{labels.languageCatalogFallback ?? labels.languageCatalogUnavailable}</AipifyAlert>
+        ) : languageCatalogDynamic == null && studioLanguages.length === 0 ? (
+          <AipifyAlert tone="warning">{labels.languageCatalogUnavailable ?? labels.numericUnverified}</AipifyAlert>
+        ) : null}
         {catalogNotice ? (
           <AipifyAlert tone={studioAlertTone(catalogNoticeTone)}>{catalogNotice}</AipifyAlert>
         ) : null}
@@ -782,9 +848,19 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         </section>
       ) : null}
 
-      {tab === "courses" && canPublish && center.workflow && center.workflow.length > 0 ? (
+      {tab === "courses" && createCourseOpen && !selectedCourse && canPublish && center.workflow && center.workflow.length > 0 ? (
         <section id="academy-create-course" className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-semibold text-gray-900">{labels.sections.workflow}</h2>
+          <button
+            type="button"
+            className="mb-3 text-sm font-medium text-[#7C3AED]"
+            onClick={() => {
+              setCreateCourseOpen(false);
+              syncCourseQuery(null);
+            }}
+          >
+            {labels.backToCourses ?? labels.back}
+          </button>
+          <h2 className="text-lg font-semibold text-gray-900">{labels.createCourseCta ?? labels.quickActions.createCourse}</h2>
           <p className="mt-1 text-xs text-gray-500">{labels.workflow.title}</p>
           <ol className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
             {center.workflow.map((step) => (
@@ -1037,138 +1113,101 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         </section>
       ) : null}
 
-      {tab === "courses" ? (
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-        <h2 className="text-lg font-semibold text-gray-900">{labels.sections.courses}</h2>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <input
-            value={courseQuery}
-            onChange={(event) => setCourseQuery(event.target.value)}
-            placeholder={labels.searchCourses ?? labels.table.title}
-            className="min-w-[200px] flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm"
-          />
-          <AcademyStudioSelect
-            value={courseStatusFilter}
-            onChange={setCourseStatusFilter}
-            label={labels.table.status}
-            options={[
-              { value: "all", label: labels.filterAllStatuses ?? labels.table.status },
-              { value: "draft", label: labels.courseStatuses.draft },
-              { value: "published", label: labels.courseStatuses.published },
-              { value: "archived", label: labels.courseStatuses.archived },
-            ]}
-          />
-        </div>
-        {visibleCourses.length === 0 ? (
-          courseQuery.trim() || courseStatusFilter !== "all" ? (
-            <p className="mt-4 text-sm text-gray-600">{labels.coursesEmptySearch ?? labels.emptyState}</p>
-          ) : (
-          <PlatformEmptyState
-            title={labels.emptyStateTitle ?? labels.emptyState}
-            message={labels.emptyStateDescription ?? labels.emptyState}
-            primaryAction={{
-              label: labels.createFirstProgram ?? labels.quickActions.createCourse,
-              onClick: () => document.getElementById("academy-create-course")?.scrollIntoView(),
-            }}
-            secondaryAction={{
-              label: labels.viewDocumentation ?? labels.back,
-              href: "/app/settings/employee-knowledge",
-            }}
-            className="mt-4"
-          />
-          )
-        ) : (
-          <ul className="mt-4 space-y-4">
-            {visibleCourses.map((course) => (
-              <CourseRow
-                key={course.id}
-                course={course}
-                labels={labels}
-                canPublish={canPublish}
-                isCompanyPublisher={isCompanyPublisher}
-                isSuper={isSuper}
-                isPartner={isPartner}
-                busyId={busyId}
-                onAction={handleAction}
-                companyProducts={isCompanyPublisher ? companyProducts : platformProducts}
-                selectedProductId={productByCourse[course.id] ?? ""}
-                onSelectProduct={(productId) =>
-                  setProductByCourse((current) => ({ ...current, [course.id]: productId }))
-                }
-                categories={categories}
-                selectedCategoryId={categoryByCourse[course.id] ?? course.category_id ?? ""}
-                onSelectCategory={(categoryId) =>
-                  setCategoryByCourse((current) => ({ ...current, [course.id]: categoryId }))
-                }
-                locale={locale}
-                languages={studioLanguages}
-                surface={surface}
-                onCenter={(next) => setCenter(parseAcademyStudioCenter(next))}
-                onNotice={(notice, tone = "success") => {
-                  setCatalogNotice(notice);
-                  setCatalogNoticeTone(tone);
-                }}
-                editing={editingCourseId === course.id}
-                editTitle={editTitle}
-                editDescription={editDescription}
-                editLanguage={editLanguage}
-                onStartEdit={() => {
-                  setEditingCourseId(course.id);
-                  setEditTitle(course.title);
-                  setEditDescription(course.description);
-                  setEditLanguage(course.language);
-                }}
-                onEditTitle={setEditTitle}
-                onEditDescription={setEditDescription}
-                onEditLanguage={setEditLanguage}
-                onPreview={() => setPreviewCourseId(course.id)}
-              />
-            ))}
-          </ul>
-        )}
-        {previewCourse ? (
-          <div className="mt-6 rounded-2xl border border-gray-200 bg-gray-50 p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-500">
-                  {labels.previewCourse ?? labels.sections.courses}
-                </p>
-                <h3 className="mt-1 text-lg font-semibold text-gray-900">{previewCourse.title}</h3>
-                <p className="mt-2 text-sm text-gray-700">{previewCourse.description}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setPreviewCourseId(null)}
-                className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-xs"
-              >
-                {labels.back}
-              </button>
-            </div>
-            {previewCourse.modules.length > 0 ? (
-              <ol className="mt-4 space-y-2">
-                {previewCourse.modules
-                  .slice()
-                  .sort((a, b) => a.module_order - b.module_order)
-                  .map((module) => (
-                    <li key={module.id} className="rounded-lg border border-gray-100 bg-white px-3 py-2 text-sm">
-                      <p className="font-medium text-gray-900">
-                        {module.module_order}. {module.title}
-                      </p>
-                      <AcademyModuleContentView
-                        content={module.content}
-                        emptyLabel={labels.chaptersEmpty ?? labels.materialsHelp ?? labels.youDecide}
-                      />
-                    </li>
-                  ))}
-              </ol>
-            ) : (
-              <div className="mt-4">
-                <AipifyAlert tone="info">{labels.chaptersEmpty ?? labels.materialsHelp ?? labels.youDecide}</AipifyAlert>
-              </div>
-            )}
-          </div>
-        ) : null}
-      </section>
+      {tab === "courses" && selectedCourse ? (
+        <AcademyStudioCourseWorkspace
+          course={selectedCourse}
+          labels={labels}
+          locale={locale}
+          surface={surface}
+          languages={studioLanguages}
+          categories={categories}
+          products={publisherProducts}
+          isCompanyPublisher={isCompanyPublisher}
+          canPublish={canPublish}
+          busyId={busyId}
+          selectedProductId={productByCourse[selectedCourse.id] ?? ""}
+          selectedCategoryId={categoryByCourse[selectedCourse.id] ?? selectedCourse.category_id ?? ""}
+          section={workspaceSection}
+          participants={participants}
+          certificates={certificates}
+          participantsUnavailable={participantsUnavailable}
+          certificatesUnavailable={certificatesUnavailable}
+          onSection={(section) => {
+            setWorkspaceSection(section);
+            syncCourseQuery(selectedCourse.id, section);
+          }}
+          onBack={() => {
+            setSelectedCourseId(null);
+            setWorkspaceSection("details");
+            syncCourseQuery(null);
+          }}
+          onSelectProduct={(productId) =>
+            setProductByCourse((current) => ({ ...current, [selectedCourse.id]: productId }))
+          }
+          onSelectCategory={(categoryId) =>
+            setCategoryByCourse((current) => ({ ...current, [selectedCourse.id]: categoryId }))
+          }
+          onAction={handleAction}
+          onCenter={(next) => setCenter(parseAcademyStudioCenter(next))}
+          onNotice={(notice, tone = "success") => {
+            setCatalogNotice(notice);
+            setCatalogNoticeTone(tone);
+          }}
+        />
+      ) : null}
+
+      {tab === "courses" && !selectedCourse && !createCourseOpen ? (
+        <AcademyStudioCourseOverview
+          courses={visibleCourses}
+          kpiCourses={(center.courses ?? []).filter((course) => !isAcademyStudioSeedTitle(course.title))}
+          labels={labels}
+          locale={locale}
+          query={courseQuery}
+          statusFilter={courseStatusFilter}
+          productFilter={courseProductFilter}
+          categoryFilter={courseCategoryFilter}
+          audienceFilter={courseAudienceFilter}
+          languageFilter={courseLanguageFilter}
+          page={coursePage}
+          categories={categories}
+          languages={studioLanguages}
+          productOptions={productFilterOptions}
+          onQuery={(value) => {
+            setCourseQuery(value);
+            setCoursePage(0);
+          }}
+          onStatusFilter={(value) => {
+            setCourseStatusFilter(value);
+            setCoursePage(0);
+          }}
+          onProductFilter={(value) => {
+            setCourseProductFilter(value);
+            setCoursePage(0);
+          }}
+          onCategoryFilter={(value) => {
+            setCourseCategoryFilter(value);
+            setCoursePage(0);
+          }}
+          onAudienceFilter={(value) => {
+            setCourseAudienceFilter(value);
+            setCoursePage(0);
+          }}
+          onLanguageFilter={(value) => {
+            setCourseLanguageFilter(value);
+            setCoursePage(0);
+          }}
+          onPage={setCoursePage}
+          onCreate={() => {
+            setCreateCourseOpen(true);
+            syncCourseQuery(null, undefined, true);
+          }}
+          onOpen={(courseId) => {
+            setSelectedCourseId(courseId);
+            setWorkspaceSection("details");
+            setCreateCourseOpen(false);
+            syncCourseQuery(courseId, "details");
+          }}
+        />
       ) : null}
 
       {tab === "certificates" ? (
@@ -1309,7 +1348,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           <p className="mt-4 text-sm text-gray-700">
             {(labels.settingsLanguages ?? labels.table.language)}:{" "}
             {(center?.supported_languages ?? studioLanguages)
-              .map((code) => labels.languages[code] ?? code)
+              .map((code) => studioLanguageLabel(code, labels, locale))
               .join(", ")}
           </p>
           {(center?.workflow ?? []).length > 0 ? (
@@ -1373,471 +1412,5 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         </section>
       ) : null}
     </div>
-  );
-}
-
-function CourseRow({
-  course,
-  labels,
-  canPublish,
-  isCompanyPublisher,
-  isSuper,
-  isPartner,
-  busyId,
-  onAction,
-  companyProducts,
-  selectedProductId,
-  onSelectProduct,
-  categories,
-  selectedCategoryId,
-  onSelectCategory,
-  locale,
-  languages,
-  surface,
-  onCenter,
-  onNotice,
-  editing,
-  editTitle,
-  editDescription,
-  editLanguage,
-  onStartEdit,
-  onEditTitle,
-  onEditDescription,
-  onEditLanguage,
-  onPreview,
-}: {
-  course: AcademyCourse;
-  labels: AcademyStudioLabels;
-  canPublish: boolean;
-  isCompanyPublisher: boolean;
-  isSuper: boolean;
-  isPartner: boolean;
-  busyId: string | null;
-  onAction: (action: string, payload: Record<string, unknown>) => Promise<void>;
-  companyProducts: CompanyCourseProductFamily[];
-  selectedProductId: string;
-  onSelectProduct: (productId: string) => void;
-  categories: StudioCategory[];
-  selectedCategoryId: string;
-  onSelectCategory: (categoryId: string) => void;
-  locale: string;
-  languages: string[];
-  surface: AcademySurface;
-  onCenter: (center: unknown) => void;
-  onNotice: (notice: string, tone?: StudioNoticeTone) => void;
-  editing: boolean;
-  editTitle: string;
-  editDescription: string;
-  editLanguage: string;
-  onStartEdit: () => void;
-  onEditTitle: (value: string) => void;
-  onEditDescription: (value: string) => void;
-  onEditLanguage: (value: string) => void;
-  onPreview: () => void;
-}) {
-  const [translationTarget, setTranslationTarget] = useState("");
-  const [editPassMark, setEditPassMark] = useState(
-    Number.isFinite(course.passing_threshold) ? String(course.passing_threshold) : "",
-  );
-  const [editQuestionCount, setEditQuestionCount] = useState(
-    typeof course.exam_question_count === "number" && Number.isFinite(course.exam_question_count)
-      ? String(course.exam_question_count)
-      : "",
-  );
-  useEffect(() => {
-    if (!editing) return;
-    setEditPassMark(Number.isFinite(course.passing_threshold) ? String(course.passing_threshold) : "");
-    setEditQuestionCount(
-      typeof course.exam_question_count === "number" && Number.isFinite(course.exam_question_count)
-        ? String(course.exam_question_count)
-        : "",
-    );
-  }, [course.exam_question_count, course.passing_threshold, editing]);
-  const [translationBusy, setTranslationBusy] = useState(false);
-  const publishPayload = isCompanyPublisher
-    ? {
-        course_id: course.id,
-        title: course.title,
-        issuer_kind: "company" as const,
-        audience:
-          course.audience === "growth_partners" || course.certification_required
-            ? ("company_sellers" as const)
-            : course.audience === "both"
-              ? ("both" as const)
-              : ("customers" as const),
-        locale: course.language,
-        certification_required: course.certification_required,
-        learning_kind: course.certification_required ? "certification" : "general",
-        product_id: course.certification_required ? selectedProductId : undefined,
-        category_id: selectedCategoryId || undefined,
-      }
-    : {
-        course_id: course.id,
-        title: course.title,
-        issuer_kind: "platform" as const,
-        audience:
-          course.audience === "growth_partners" || course.certification_required
-            ? ("aipify_sellers" as const)
-            : course.audience === "both"
-              ? ("both" as const)
-              : ("customers" as const),
-        locale: course.language,
-        certification_required: course.certification_required,
-        learning_kind: course.certification_required ? "certification" : "general",
-        product_key: course.certification_required ? selectedProductId : undefined,
-        category_id: selectedCategoryId || undefined,
-      };
-
-  return (
-    <li className="rounded-xl border border-gray-100 px-4 py-4 text-sm">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-gray-900">
-              {course.product_key && isAcademyProductId(course.product_key)
-                ? academyCourseDisplayTitle(course.product_key, locale)
-                : course.title}
-            </span>
-            <Pill label={labels.courseStatuses[course.status]} className={STATUS_BADGES[course.status]} />
-            <Pill label={labels.difficulties[course.difficulty]} className={DIFFICULTY_BADGES[course.difficulty]} />
-          </div>
-          {editing ? (
-            <div className="mt-3 space-y-2">
-              <input
-                value={editTitle}
-                onChange={(event) => onEditTitle(event.target.value)}
-                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
-              />
-              <textarea
-                value={editDescription}
-                onChange={(event) => onEditDescription(event.target.value)}
-                placeholder={labels.descriptionLabel ?? labels.table.title}
-                className="min-h-[80px] w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
-              />
-              <AcademyStudioSelect
-                value={editLanguage}
-                onChange={onEditLanguage}
-                label={labels.table.language}
-                options={languages.map((language) => ({
-                  value: language,
-                  label: studioLanguageLabel(language, labels, locale),
-                }))}
-              />
-              <label className="flex min-h-10 items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
-                <span className="shrink-0 text-gray-600">{labels.questionCountLabel ?? labels.table.threshold}</span>
-                <input
-                  value={editQuestionCount}
-                  onChange={(event) => setEditQuestionCount(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
-                  inputMode="numeric"
-                  aria-label={labels.questionCountLabel ?? labels.table.threshold}
-                  className="w-16 bg-transparent text-right outline-none"
-                />
-              </label>
-              <label className="flex min-h-10 items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
-                <span className="shrink-0 text-gray-600">{labels.passMarkLabel ?? labels.table.threshold}</span>
-                <input
-                  value={editPassMark}
-                  onChange={(event) => setEditPassMark(event.target.value.replace(/[^\d]/g, "").slice(0, 3))}
-                  inputMode="numeric"
-                  aria-label={labels.passMarkLabel ?? labels.table.threshold}
-                  className="w-16 bg-transparent text-right outline-none"
-                />
-                <span aria-hidden>%</span>
-              </label>
-              <p className="text-xs text-gray-500">
-                {labels.bankSizeLabel ?? labels.table.modules}: {course.questions.length}
-                {(() => {
-                  const rules = validateAcademyExamRules({
-                    questionCount: editQuestionCount,
-                    passMark: editPassMark,
-                  });
-                  if (!rules.ok) return "";
-                  return ` · ${(labels.requiredCorrectLabel ?? "").replace(
-                    "{count}",
-                    String(academyRequiredCorrectCount(rules.rules.questionCount, rules.rules.passMark)),
-                  )}`;
-                })()}
-              </p>
-            </div>
-          ) : course.description ? (
-            <p className="mt-2 text-gray-600">{course.description}</p>
-          ) : null}
-          {course.objective ? <p className="mt-1 text-xs text-indigo-800">{course.objective}</p> : null}
-          <div className="mt-2 flex flex-wrap gap-3 text-xs text-gray-500">
-            <span>{labels.table.audience}: {labels.audiences[course.audience]}</span>
-            <span>{labels.table.language}: {studioLanguageLabel(course.language, labels, locale)}</span>
-            <span>{labels.table.duration}: {course.estimated_duration_minutes} min</span>
-            <span>{labels.table.threshold}: {formatStudioPercent(course.passing_threshold, locale, labels.numericUnverified ?? labels.youDecide)}</span>
-            <span>
-              {labels.questionCountLabel ?? labels.table.threshold}:{" "}
-              {typeof course.exam_question_count === "number" && Number.isFinite(course.exam_question_count)
-                ? course.exam_question_count
-                : labels.numericUnverified ?? labels.youDecide}
-            </span>
-            <span>
-              {labels.bankSizeLabel ?? labels.table.modules}: {course.questions.length}
-            </span>
-            <span>{labels.table.modules}: {course.modules.length}</span>
-          </div>
-          {canPublish && course.status !== "archived" ? (
-            <>
-              <AcademyStudioModuleEditor
-                course={course}
-                labels={labels}
-                surface={surface}
-                busy={busyId === course.id}
-                onCenter={onCenter}
-                onNotice={onNotice}
-              />
-              <AcademyStudioQuestionEditor
-                course={course}
-                labels={labels}
-                surface={surface}
-                busy={busyId === course.id}
-                onCenter={onCenter}
-                onNotice={onNotice}
-              />
-            </>
-          ) : course.modules.length > 0 ? (
-            <ul className="mt-3 space-y-1 border-t border-gray-100 pt-3">
-              {course.modules.map((m) => (
-                <li key={m.id} className="text-xs text-gray-700">
-                  {m.module_order}. {m.title} — {labels.moduleTypes[m.module_type]}
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-        <div className="flex flex-col gap-2">
-          {isPartner ? (
-            <button
-              type="button"
-              disabled={busyId === course.id}
-              onClick={() => void onAction("start_course", { course_id: course.id })}
-              className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50"
-            >
-              {labels.quickActions.startCourse}
-            </button>
-          ) : null}
-          {canPublish ? (
-            <>
-              <button
-                type="button"
-                onClick={onPreview}
-                className="text-xs font-medium text-indigo-700 hover:text-indigo-900"
-              >
-                {labels.previewCourse ?? labels.quickActions.startCourse}
-              </button>
-              {editing ? (
-                <button
-                  type="button"
-                  disabled={
-                    busyId === course.id ||
-                    !editTitle.trim() ||
-                    !validateAcademyExamRules({
-                      questionCount: editQuestionCount,
-                      passMark: editPassMark,
-                    }).ok
-                  }
-                  onClick={() => {
-                    const rules = validateAcademyExamRules({
-                      questionCount: editQuestionCount,
-                      passMark: editPassMark,
-                    });
-                    if (!rules.ok) {
-                      onNotice(labels.examRulesInvalid ?? labels.youDecide, "error");
-                      return;
-                    }
-                    void onAction("update_course", {
-                      course_id: course.id,
-                      title: editTitle.trim(),
-                      description: editDescription,
-                      language: editLanguage,
-                      passing_threshold: rules.rules.passMark,
-                      exam_question_count: rules.rules.questionCount,
-                      ...(selectedCategoryId ? { category_id: selectedCategoryId } : {}),
-                      ...(course.certification_required && selectedProductId
-                        ? isCompanyPublisher
-                          ? { product_id: selectedProductId, issuer_kind: "company" }
-                          : { product_key: selectedProductId, issuer_kind: "platform" }
-                        : {}),
-                    });
-                  }}
-                  className="text-xs font-medium text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
-                >
-                  {labels.saveCourse ?? labels.quickActions.createCourse}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={busyId === course.id}
-                  onClick={onStartEdit}
-                  className="text-xs font-medium text-indigo-700 hover:text-indigo-900"
-                >
-                  {labels.editCourse ?? labels.quickActions.createCourse}
-                </button>
-              )}
-              {canPublish && course.status !== "archived" && categories.length > 0 ? (
-                <label className="flex flex-col gap-1 text-xs text-gray-700">
-                  <span>{labels.sections.categories ?? labels.table.title}</span>
-                  <AcademyStudioSelect
-                    value={selectedCategoryId}
-                    onChange={(nextCategoryId) => {
-                      onSelectCategory(nextCategoryId);
-                      if (nextCategoryId) {
-                        void onAction("update_course", {
-                          course_id: course.id,
-                          title: course.title,
-                          description: course.description,
-                          category_id: nextCategoryId,
-                        });
-                      }
-                    }}
-                    label={labels.sections.categories ?? labels.table.title}
-                    placeholder={labels.sections.categories ?? labels.table.title}
-                    options={[
-                      { value: "", label: labels.sections.categories ?? labels.table.title },
-                      ...categories.map((category) => ({ value: category.id, label: category.title })),
-                    ]}
-                  />
-                </label>
-              ) : null}
-              {canPublish && course.certification_required && (editing || course.status !== "published") ? (
-                <label className="flex flex-col gap-1 text-xs text-gray-700">
-                  <span>{labels.selectProduct ?? labels.issuerReadiness?.selectProductFamily}</span>
-                  {companyProducts.length === 0 ? (
-                    <span>{labels.noProductsForCourse ?? labels.issuerReadiness?.noPublishedProducts}</span>
-                  ) : (
-                    <AcademyStudioSelect
-                      value={selectedProductId}
-                      onChange={onSelectProduct}
-                      label={labels.selectProduct ?? labels.issuerReadiness?.selectProductFamily ?? labels.table.title}
-                      placeholder={labels.selectProduct ?? labels.issuerReadiness?.selectProductFamily}
-                      options={companyProducts.map((product) => ({
-                        value: isCompanyPublisher ? product.productId : product.academyKey,
-                        label: product.productName,
-                      }))}
-                    />
-                  )}
-                </label>
-              ) : null}
-              {course.status !== "published" && course.status !== "archived" ? (
-                <button
-                  type="button"
-                  disabled={
-                    busyId === course.id ||
-                    (course.certification_required && !selectedProductId) ||
-                    (categories.length > 0 && !selectedCategoryId) ||
-                    (typeof course.exam_question_count === "number" &&
-                      course.questions.length < course.exam_question_count)
-                  }
-                  onClick={() => void onAction("publish_course", publishPayload)}
-                  className="text-xs font-medium text-green-700 hover:text-green-900 disabled:opacity-50"
-                >
-                  {labels.quickActions.publishCourse}
-                </button>
-              ) : null}
-              {course.status === "published" ? (
-                <button
-                  type="button"
-                  disabled={busyId === course.id}
-                  onClick={() =>
-                    void onAction("unpublish_course", {
-                      course_id: course.id,
-                      published: false,
-                    })
-                  }
-                  className="text-xs font-medium text-amber-800 hover:text-amber-950 disabled:opacity-50"
-                >
-                  {labels.unpublishCourse ?? labels.quickActions.publishCourse}
-                </button>
-              ) : null}
-              {course.status !== "archived" ? (
-                <button
-                  type="button"
-                  disabled={busyId === course.id}
-                  onClick={() =>
-                    void onAction("archive_course", {
-                      course_id: course.id,
-                    })
-                  }
-                  className="text-xs font-medium text-gray-700 hover:text-gray-900 disabled:opacity-50"
-                >
-                  {labels.archiveCourse ?? labels.archiveCategory ?? labels.unpublishCourse}
-                </button>
-              ) : null}
-              {languages.filter((language) => language !== course.language).length > 0 ? (
-                <div className="flex flex-wrap items-center gap-2">
-                  <AcademyStudioSelect
-                    value={translationTarget}
-                    onChange={setTranslationTarget}
-                    label={labels.prepareLanguageVersion ?? labels.table.language}
-                    placeholder={labels.prepareLanguageVersion ?? labels.table.language}
-                    options={languages
-                      .filter((language) => language !== course.language)
-                      .map((language) => ({
-                        value: language,
-                        label: studioLanguageLabel(language, labels, locale),
-                      }))}
-                  />
-                  <button
-                    type="button"
-                    disabled={!translationTarget || translationBusy || busyId === course.id}
-                    onClick={() => {
-                      void (async () => {
-                        setTranslationBusy(true);
-                        try {
-                          const res = await fetch("/api/academy-studio/translate", {
-                            method: "POST",
-                            headers: { "Content-Type": "application/json" },
-                            body: JSON.stringify({
-                              surface,
-                              course_id: course.id,
-                              target_locales: [translationTarget],
-                              scope: "course",
-                            }),
-                          });
-                          const data = (await res.json().catch(() => ({}))) as {
-                            ok?: boolean;
-                            plan?: { unitCount?: number };
-                          };
-                          if (!res.ok || data.ok !== true) {
-                            onNotice(labels.translationPlanFailed ?? labels.saveFailed ?? labels.youDecide, "error");
-                            return;
-                          }
-                          const ready = (labels.translationPlanReady ?? labels.saved ?? labels.youDecide).replace(
-                            "{count}",
-                            String(data.plan?.unitCount ?? 0),
-                          );
-                          onNotice(
-                            `${ready} ${labels.translationReviewRequired ?? ""}`.trim(),
-                            "info",
-                          );
-                        } finally {
-                          setTranslationBusy(false);
-                        }
-                      })();
-                    }}
-                    className="text-xs font-medium text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
-                  >
-                    {labels.prepareLanguageVersion ?? labels.table.language}
-                  </button>
-                </div>
-              ) : null}
-              {isSuper ? (
-                <button
-                  type="button"
-                  disabled={busyId === course.id}
-                  onClick={() => void onAction("export_fiverr_package", { course_id: course.id })}
-                  className="text-xs font-medium text-gray-700 hover:text-gray-900"
-                >
-                  {labels.quickActions.exportFiverr}
-                </button>
-              ) : null}
-            </>
-          ) : null}
-        </div>
-      </div>
-    </li>
   );
 }

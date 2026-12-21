@@ -25,11 +25,13 @@ test("Studio actions validate exam rules and persist through the canonical sette
 
 test("Studio create and edit persist the selected product through Core", () => {
   const panel = read("components/academy-studio/AcademyStudioPanel.tsx");
+  const workspace = read("components/academy-studio/AcademyStudioCourseWorkspace.tsx");
+  const overview = read("components/academy-studio/AcademyStudioCourseOverview.tsx");
   const route = read("app/api/academy-studio/actions/route.ts");
   const parse = read("lib/academy-studio/parse.ts");
   assert.match(panel, /product_id: selected.productId, product_key: selected.academyKey/);
-  assert.match(panel, /product_key: selectedProductId/);
-  assert.match(panel, /course\.product_key/);
+  assert.match(workspace, /product_key: selectedProductId/);
+  assert.match(overview, /course\.product_key/);
   assert.match(route, /set_academy_studio_course_product/);
   assert.match(route, /product_storage_pending/);
   assert.match(parse, /csp_product_key/);

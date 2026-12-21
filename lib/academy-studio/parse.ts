@@ -108,6 +108,9 @@ function parseCourse(raw: unknown): AcademyCourse | null {
         : typeof row.product_key === "string" && row.product_key.trim()
           ? row.product_key.trim()
           : null,
+    cover_url: typeof row.cover_url === "string" && row.cover_url.trim() ? row.cover_url.trim() : null,
+    cover_alt: typeof row.cover_alt === "string" ? row.cover_alt : null,
+    cover_caption: typeof row.cover_caption === "string" ? row.cover_caption : null,
     status: parseEnum(row.status, COURSE_STATUSES, "draft"),
     workflow_step: parseEnum(row.workflow_step, WORKFLOW_STEPS, "define_audience"),
     objective: asString(row.objective),
