@@ -568,3 +568,6 @@ V7 remaining open gates:
   Seller list pages keep a loader if the portal session is ready without a portal payload.
   APP seller tools, templates, contact, links, and remaining commission timeline copy stay on seller terms.
   Email template product names use family names and never show a raw product slug.
+  Platform seller register KPIs, directory, and profile labels use seller terms.
+  APP and Platform settlement titles stay on settlements rather than a universal monthly label.
+  Platform seller profile product names use Kompis Web, Kompis Bedrift, and Sales Partner.

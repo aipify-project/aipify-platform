@@ -2190,7 +2190,7 @@
       "salesLoadError": "Your sales could not be loaded right now. Please try again.",
       "linksFailClosed": "The seller area is not available yet. No sales links are shown until the service is ready.",
       "linksLoadError": "Sales links could not be loaded right now. Please try again.",
-      "commissionsSettlementsTitle": "Monthly settlements",
+      "commissionsSettlementsTitle": "Settlements",
       "commissionsSettlementsIntro": "You can view upcoming and historical payouts. You cannot change recorded amounts.",
       "commissionsPayoutTitle": "Bank details for commission payout",
       "commissionsPayoutBannerBody": "Register the account you want to receive earned commission on. This page keeps sales and commission history.",

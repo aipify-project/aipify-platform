@@ -2191,7 +2191,7 @@
       "salesLoadError": "Dine salg kunne ikke indlæses lige nu. Prøv igen.",
       "linksFailClosed": "Sælgerområdet er ikke tilgængeligt endnu. Der vises ingen salgslinks, før tjenesten er klar.",
       "linksLoadError": "Salgslinks kunne ikke indlæses lige nu. Prøv igen.",
-      "commissionsSettlementsTitle": "Månedlige afregninger",
+      "commissionsSettlementsTitle": "Afregninger",
       "commissionsSettlementsIntro": "Du kan se kommende og tidligere udbetalinger. Du kan ikke ændre registrerede beløb.",
       "commissionsPayoutTitle": "Bankoplysninger til provisionsudbetaling",
       "commissionsPayoutBannerBody": "Registrer den konto, du vil modtage optjent provision på. Denne side beholder salgs- og provisionshistorik.",
