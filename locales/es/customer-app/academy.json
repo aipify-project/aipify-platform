@@ -209,7 +209,7 @@
     "youDecide": "Usted decide qué se publica. Aipify prepara y recomienda.",
     "sellerCatalog": {
       "synced": "Curso publicado en el catálogo Academy de vendedores.",
-      "syncPending": "Curso publicado en Studio. La sincronización con el catálogo de vendedores se activará cuando Core esté habilitado.",
+      "syncPending": "Curso publicado en Studio. La sincronización con el catálogo de vendedores se activará cuando la sincronización del catálogo esté habilitada.",
       "syncFailed": "Curso publicado en Studio, pero la sincronización con el catálogo de vendedores no se completó. Inténtelo de nuevo o contacte con soporte de Plataforma.",
       "courseKey": "Clave del catálogo de vendedores: {key}"
     },
