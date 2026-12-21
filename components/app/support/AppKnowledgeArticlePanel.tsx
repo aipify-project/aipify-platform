@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import type { PublicKnowledgeArticle } from "@/lib/marketing/knowledge/types";
 
 type AppKnowledgeArticlePanelProps = {
@@ -11,6 +12,7 @@ type AppKnowledgeArticlePanelProps = {
     faqTitle: string;
     readingTimeLabel: string;
     publishedLabel: string;
+    askCompanion: string;
   };
   faqs?: Array<{ q: string; a: string }>;
   backHref?: string;
@@ -28,27 +30,31 @@ export function AppKnowledgeArticlePanel({
         <Link href={backHref} className="text-sm font-medium text-violet-700 hover:text-violet-900">
           ← {labels.back}
         </Link>
-        <div>
+        <div className="flex flex-wrap items-start justify-between gap-4">
           <h1 className="text-2xl font-bold tracking-tight text-gray-900">{article.title}</h1>
-          {(article.readingTime || article.publishedDate) && (
-            <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-500">
-              {article.readingTime ? (
-                <div className="flex gap-1.5">
-                  <dt>{labels.readingTimeLabel}:</dt>
-                  <dd>{article.readingTime}</dd>
-                </div>
-              ) : null}
-              {article.publishedDate ? (
-                <div className="flex gap-1.5">
-                  <dt>{labels.publishedLabel}:</dt>
-                  <dd>
-                    <time dateTime={article.publishedDate}>{article.publishedDate}</time>
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-          )}
+          <HomeKompisHelpButton
+            label={labels.askCompanion}
+            query={`${labels.askCompanion}: ${article.title}`}
+          />
         </div>
+        {(article.readingTime || article.publishedDate) && (
+          <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-500">
+            {article.readingTime ? (
+              <div className="flex gap-1.5">
+                <dt>{labels.readingTimeLabel}:</dt>
+                <dd>{article.readingTime}</dd>
+              </div>
+            ) : null}
+            {article.publishedDate ? (
+              <div className="flex gap-1.5">
+                <dt>{labels.publishedLabel}:</dt>
+                <dd>
+                  <time dateTime={article.publishedDate}>{article.publishedDate}</time>
+                </dd>
+              </div>
+            ) : null}
+          </dl>
+        )}
       </header>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">

@@ -57,6 +57,11 @@ Both Vercel projects completed on that successor SHA. The merge SHA itself was s
 Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact, support requests, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
 Production remaining SQL preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present, support paid gate present.
 
+#1388 AND #1394 LIVE
+Merge 9e2ce0f85a930d53f97a456e7b0724c9c920937e and merge e11c99a0dc5e0ac670c3f12258a32c9c883095f4 are contained in Production-ready main SHA c1816c0deeb983719572214143eb3fe4a6cdf1d9.
+Both Vercel projects completed on that successor SHA.
+Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact, support requests, support history, support knowledge, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
+
 ORDINARY CONTINUATION WHILE PRODUCTION BUILT
 Seller decision and confirmation mail keep a stored well-formed recipient locale and fail closed when localized copy is missing.
 Swedish, Danish, Polish, Ukrainian, and Spanish seller mail status labels are localized.
@@ -82,6 +87,7 @@ White-label validation keeps the bootstrap program locale list when branding loc
 Branding logo remove keeps the bootstrap program locale list when stored program locales are missing, instead of rewriting branding to English-only.
 Platform Email Studio loads Global Language Center active locales and keeps a requested well-formed locale instead of rewriting it to English.
 APP support history opens Kompis with the history page title or the selected case title.
+Getting started and Knowledge Center article pages open Kompis with the visible page or article title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

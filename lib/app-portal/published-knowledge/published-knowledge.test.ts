@@ -45,6 +45,18 @@ assert.match(appFaq, /\$\{labels\.askCompanion\}: \$\{labels\.title\}/);
 assert.match(appFaq, /fetchClientActiveLocales/);
 assert.match(appFaq, /labels\.languages/);
 assert.match(appFaq, /params\.set\("locale", contentLocale\)/);
+const appArticle = readFileSync(
+  join(process.cwd(), "components/app/support/AppKnowledgeArticlePanel.tsx"),
+  "utf8",
+);
+assert.match(appArticle, /HomeKompisHelpButton/);
+assert.match(appArticle, /query=\{`\$\{labels\.askCompanion\}: \$\{article\.title\}`\}/);
+const gettingStarted = readFileSync(
+  join(process.cwd(), "components/app/app-portal/GettingStartedPanel.tsx"),
+  "utf8",
+);
+assert.match(gettingStarted, /HomeKompisHelpButton/);
+assert.match(gettingStarted, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
 assert.doesNotMatch(appFaq, /openCompanion\(labels\.askCompanion\)/);
 assert.doesNotMatch(appFaq, /useOptionalCompanionExperience/);
 assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
