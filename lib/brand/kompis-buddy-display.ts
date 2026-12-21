@@ -1,8 +1,9 @@
 /**
  * Kompis / Buddy display-name contract (user-facing only).
  *
- * Nordic locales (no, sv, da): Kompis · Kompis Web · Kompis Bedrift · Website Kompis
- * All other locales: Buddy · Buddy Web · Buddy Business · Website Buddy
+ * Family product names are Kompis Web and Kompis Bedrift in every locale.
+ * Companion helper name: Nordic locales use Kompis; other locales use Buddy.
+ * Website install naming stays locale-aware: Website Kompis / Website Buddy.
  *
  * Technical IDs, routes, SKUs, RPC names, and JSON keys stay unchanged.
  */
@@ -42,9 +43,9 @@ export function kompisProductDisplayName(
     case "family":
       return nordic ? "Kompis" : "Buddy";
     case "kompis_web":
-      return nordic ? "Kompis Web" : "Buddy Web";
+      return "Kompis Web";
     case "kompis_bedrift":
-      return nordic ? "Kompis Bedrift" : "Buddy Business";
+      return "Kompis Bedrift";
     case "website_kompis":
       return nordic ? "Website Kompis" : "Website Buddy";
     default: {
@@ -54,28 +55,48 @@ export function kompisProductDisplayName(
   }
 }
 
+/** Display-only family product names. Companion helper names stay locale-aware. */
+export function remapKompisFamilyProductNames(text: string): string {
+  if (!text) return text;
+  return text
+    .replaceAll("Buddy Web", "Kompis Web")
+    .replaceAll("Buddy Business", "Kompis Bedrift")
+    .replaceAll("Buddy Firma", "Kompis Bedrift")
+    .replaceAll("Buddy Empresa", "Kompis Bedrift")
+    .replaceAll("Buddy Веб-сайт", "Kompis Web")
+    .replaceAll("Buddy Бізнес-довідник", "Kompis Bedrift")
+    .replaceAll("Buddy Бізнес", "Kompis Bedrift")
+    .replaceAll("Kompis Företag", "Kompis Bedrift")
+    .replaceAll("Kompis Virksomhed", "Kompis Bedrift");
+}
+
 /**
- * Rewrite legacy user-facing copy that still says Kompis* into the locale-correct
- * Buddy* form. Safe for display strings only — never run on technical IDs or keys.
+ * Rewrite leftover companion helper names for non-Nordic locales.
+ * Family product names Kompis Web / Kompis Bedrift stay unchanged.
+ * Safe for display strings only — never run on technical IDs or keys.
  */
 export function localizeKompisBuddyCopy(
   text: string,
   locale: string | null | undefined,
 ): string {
-  if (!text || isNordicKompisLocale(locale)) return text;
-  return text
+  if (!text) return text;
+  const remapped = remapKompisFamilyProductNames(text);
+  if (isNordicKompisLocale(locale)) return remapped;
+  return remapped
+    .replaceAll("Kompis Web", "«KW»")
+    .replaceAll("Kompis Bedrift", "«KB»")
     .replaceAll("Website Kompis", "Website Buddy")
-    .replaceAll("Kompis Web", "Buddy Web")
-    .replaceAll("Kompis Bedrift", "Buddy Business")
     .replaceAll("Aipify Kompis", "Aipify Buddy")
-    .replace(/\bKompis\b/g, "Buddy");
+    .replace(/\bKompis\b/g, "Buddy")
+    .replaceAll("«KW»", "Kompis Web")
+    .replaceAll("«KB»", "Kompis Bedrift");
 }
 
-/** Browser / Open Graph title fragment after the brand phrase. */
+/** Browser / Open Graph title fragment after the brand phrase. Public sales copy stays locale-aware. */
 export function kompisWebSalesBrowserProductTitle(
   locale: string | null | undefined,
 ): string {
-  return kompisProductDisplayName("kompis_web", locale);
+  return isNordicKompisLocale(locale) ? "Kompis Web" : "Buddy Web";
 }
 
 export function kompisWebSalesBrowserTitle(locale: string | null | undefined): string {

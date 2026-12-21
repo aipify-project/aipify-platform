@@ -178,13 +178,9 @@ export function buildCommercialPlanComparisonAnswer(
     family === "sales_partner"
       ? "Sales Partner"
       : family === "kompis_bedrift"
-        ? isNo || isSv || isDa
-          ? "Kompis Bedrift"
-          : "Buddy Business"
+        ? "Kompis Bedrift"
         : family === "kompis_web"
-          ? isNo || isSv || isDa
-            ? "Kompis Web"
-            : "Buddy Web"
+          ? "Kompis Web"
           : family === "design_pack"
             ? "Design Pack"
             : family;

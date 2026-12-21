@@ -29,7 +29,7 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     letter: "W",
     copy: {
       en: copy(
-        "Buddy Web",
+        "Kompis Web",
         "Website answers from approved content",
         "Aipify helps your business give visitors faster access to information from your own website, based on approved and available content."
       ),
@@ -49,17 +49,17 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
         "Aipify hjælper din virksomhed med at give besøgende hurtigere adgang til information fra jeres eget website, baseret på godkendt og tilgængeligt indhold."
       ),
       pl: copy(
-        "Buddy Web",
+        "Kompis Web",
         "Odpowiedzi witryny z zatwierdzonych treści",
         "Aipify pomaga Twojej firmie szybciej udostępniać odwiedzającym informacje z własnej witryny na podstawie zatwierdzonych i dostępnych treści."
       ),
       uk: copy(
-        "Buddy Web",
+        "Kompis Web",
         "Відповіді сайту зі схваленого вмісту",
         "Aipify допомагає вашому бізнесу швидше надавати відвідувачам інформацію з власного сайту на основі схваленого та доступного вмісту."
       ),
       es: copy(
-        "Buddy Web",
+        "Kompis Web",
         "Respuestas del sitio desde contenido aprobado",
         "Aipify ayuda a tu empresa a dar a los visitantes un acceso más rápido a la información de tu propio sitio web, basada en contenido aprobado y disponible."
       ),
@@ -79,7 +79,7 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     letter: "B",
     copy: {
       en: copy(
-        "Buddy Business",
+        "Kompis Bedrift",
         "Approved internal knowledge for teams",
         "Aipify helps your organisation make approved internal knowledge easier to find, share, and use across the team."
       ),
@@ -99,17 +99,17 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
         "Aipify hjælper din organisation med at gøre godkendt intern viden lettere at finde, dele og bruge i teamet."
       ),
       pl: copy(
-        "Buddy Business",
+        "Kompis Bedrift",
         "Zatwierdzona wiedza wewnętrzna dla zespołów",
         "Aipify pomaga Twojej organizacji ułatwić znajdowanie, udostępnianie i używanie zatwierdzonej wiedzy wewnętrznej w zespole."
       ),
       uk: copy(
-        "Buddy Business",
+        "Kompis Bedrift",
         "Схвалені внутрішні знання для команд",
         "Aipify допомагає вашій організації зробити схвалені внутрішні знання доступнішими для пошуку, обміну та використання в команді."
       ),
       es: copy(
-        "Buddy Business",
+        "Kompis Bedrift",
         "Conocimiento interno aprobado para equipos",
         "Aipify ayuda a tu organización a facilitar el acceso, el intercambio y el uso del conocimiento interno aprobado en el equipo."
       ),
@@ -185,8 +185,8 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     copy: {
       en: copy(
         "Aipify Design Pack",
-        "Premium themes for Buddy Web — per website",
-        "Unlock premium visitor themes for an active Buddy Web website after confirmed payment. Standard themes stay free. This add-on requires Buddy Web and is licensed per website."
+        "Premium themes for Kompis Web — per website",
+        "Unlock premium visitor themes for an active Kompis Web website after confirmed payment. Standard themes stay free. This add-on requires Kompis Web and is licensed per website."
       ),
       no: copy(
         "Aipify Design Pack",
@@ -205,18 +205,18 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
       ),
       pl: copy(
         "Aipify Design Pack",
-        "Motywy premium Buddy Web — per witryna",
-        "Odblokuj motywy premium dla odwiedzających na aktywnej witrynie Buddy Web po potwierdzonej płatności. Motywy standardowe pozostają darmowe. Dodatek wymaga Buddy Web i jest licencjonowany per witryna."
+        "Motywy premium Kompis Web — per witryna",
+        "Odblokuj motywy premium dla odwiedzających na aktywnej witrynie Kompis Web po potwierdzonej płatności. Motywy standardowe pozostają darmowe. Dodatek wymaga Kompis Web i jest licencjonowany per witryna."
       ),
       uk: copy(
         "Aipify Design Pack",
-        "Преміум-теми Buddy Web — на сайт",
-        "Розблокуйте преміум-теми для відвідувачів активного сайту Buddy Web після підтвердженої оплати. Стандартні теми залишаються безкоштовними. Додаток потребує Buddy Web і ліцензується на сайт."
+        "Преміум-теми Kompis Web — на сайт",
+        "Розблокуйте преміум-теми для відвідувачів активного сайту Kompis Web після підтвердженої оплати. Стандартні теми залишаються безкоштовними. Додаток потребує Kompis Web і ліцензується на сайт."
       ),
       es: copy(
         "Aipify Design Pack",
-        "Temas premium de Buddy Web — por sitio",
-        "Desbloquea temas premium para visitantes en un sitio Buddy Web activo tras el pago confirmado. Los temas estándar siguen siendo gratis. Este complemento requiere Buddy Web y se licencia por sitio."
+        "Temas premium de Kompis Web — por sitio",
+        "Desbloquea temas premium para visitantes en un sitio Kompis Web activo tras el pago confirmado. Los temas estándar siguen siendo gratis. Este complemento requiere Kompis Web y se licencia por sitio."
       ),
     },
   },
@@ -396,13 +396,13 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     accent: "violet",
     letter: "D",
     copy: {
-      en: copy("Extra domain", "Additional Buddy Web domain", "Extra domain seat for Buddy Web. Requires Buddy Web. Core owns publication and Stripe bindings."),
+      en: copy("Extra domain", "Additional Kompis Web domain", "Extra domain seat for Kompis Web. Requires Kompis Web. Core owns publication and Stripe bindings."),
       no: copy("Ekstra domene", "Ekstra Kompis Web-domene", "Ekstra domenelisens for Kompis Web. Krever Kompis Web. Core eier publisering og Stripe-bindinger."),
       sv: copy("Extra domän", "Extra Kompis Web-domän", "Extra domänplats för Kompis Web. Kräver Kompis Web. Core äger publicering och Stripe-bindningar."),
       da: copy("Ekstra domæne", "Ekstra Kompis Web-domæne", "Ekstra domænesæde til Kompis Web. Kræver Kompis Web. Core ejer publicering og Stripe-bindinger."),
-      pl: copy("Extra domain", "Dodatkowa domena Buddy Web", "Dodatkowa domena Buddy Web. Wymaga Buddy Web. Core zarządza publikacją i Stripe."),
-      uk: copy("Extra domain", "Додатковий домен Buddy Web", "Додатковий домен Buddy Web. Потребує Buddy Web. Core керує публікацією та Stripe."),
-      es: copy("Extra domain", "Dominio Buddy Web adicional", "Dominio adicional para Buddy Web. Requiere Buddy Web. Core gestiona publicación y Stripe."),
+      pl: copy("Extra domain", "Dodatkowa domena Kompis Web", "Dodatkowa domena Kompis Web. Wymaga Kompis Web. Core zarządza publikacją i Stripe."),
+      uk: copy("Extra domain", "Додатковий домен Kompis Web", "Додатковий домен Kompis Web. Потребує Kompis Web. Core керує публікацією та Stripe."),
+      es: copy("Extra domain", "Dominio Kompis Web adicional", "Dominio adicional para Kompis Web. Requiere Kompis Web. Core gestiona publicación y Stripe."),
     },
   },
   {
@@ -418,13 +418,13 @@ export const CANONICAL_PRODUCT_REGISTRY: readonly CanonicalProductDefinition[] =
     accent: "indigo",
     letter: "E",
     copy: {
-      en: copy("Extra employee license", "Additional Buddy Business seat", "Extra employee seat for Buddy Business. Requires Buddy Business. Core owns publication and Stripe bindings."),
+      en: copy("Extra employee license", "Additional Kompis Bedrift seat", "Extra employee seat for Kompis Bedrift. Requires Kompis Bedrift. Core owns publication and Stripe bindings."),
       no: copy("Ekstra ansattlisens", "Ekstra Kompis Bedrift-sete", "Ekstra ansattlisens for Kompis Bedrift. Krever Kompis Bedrift. Core eier publisering og Stripe-bindinger."),
       sv: copy("Extra medarbetarlicens", "Extra Kompis Bedrift-plats", "Extra medarbetarplats för Kompis Bedrift. Kräver Kompis Bedrift. Core äger publicering och Stripe-bindningar."),
       da: copy("Ekstra medarbejderlicens", "Ekstra Kompis Bedrift-sæde", "Ekstra medarbejdersæde til Kompis Bedrift. Kræver Kompis Bedrift. Core ejer publicering og Stripe-bindinger."),
-      pl: copy("Extra employee license", "Dodatkowe stanowisko Buddy Business", "Dodatkowe stanowisko Buddy Business. Wymaga Buddy Business. Core zarządza publikacją i Stripe."),
-      uk: copy("Extra employee license", "Додаткове місце Buddy Business", "Додаткове місце Buddy Business. Потребує Buddy Business. Core керує публікацією та Stripe."),
-      es: copy("Extra employee license", "Licencia de empleado Buddy Business", "Asiento adicional de Buddy Business. Requiere Buddy Business. Core gestiona publicación y Stripe."),
+      pl: copy("Extra employee license", "Dodatkowe stanowisko Kompis Bedrift", "Dodatkowe stanowisko Kompis Bedrift. Wymaga Kompis Bedrift. Core zarządza publikacją i Stripe."),
+      uk: copy("Extra employee license", "Додаткове місце Kompis Bedrift", "Додаткове місце Kompis Bedrift. Потребує Kompis Bedrift. Core керує публікацією та Stripe."),
+      es: copy("Extra employee license", "Licencia de empleado Kompis Bedrift", "Asiento adicional de Kompis Bedrift. Requiere Kompis Bedrift. Core gestiona publicación y Stripe."),
     },
   },
 ];
