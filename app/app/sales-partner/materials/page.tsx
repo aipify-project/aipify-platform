@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { SalesPartnerMaterialsLibraryPanel } from "@/components/app/sales-partner-commercial/SalesPartnerMaterialsLibraryPanel";
 import { SellerMarketingMaterialsCenter } from "@/components/sales-partner/marketing-materials/SellerMarketingMaterialsCenter";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
-import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { createTranslator } from "@/lib/i18n/translate";
 import { buildMarketingMaterialsLabels } from "@/lib/marketing-materials/labels";
@@ -23,7 +22,12 @@ export default async function SalesPartnerMaterialsPage() {
     redirect("/login?next=/app/sales-partner/materials");
   }
   if (access.kind === "unavailable") {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
@@ -35,7 +39,12 @@ export default async function SalesPartnerMaterialsPage() {
     ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
     : { membershipOnly: false };
   if (access.kind === "denied" && !learner.membershipOnly) {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
   if (isMerchantSellerAccess(access) || learner.membershipOnly) {
     const labels = await getSalesPartnerCommercialLabels(await getLocale());
@@ -71,16 +80,20 @@ export default async function SalesPartnerMaterialsPage() {
     );
   }
 
+  const { renderAppSellerSection } = await import("@/lib/app/render-app-seller-section");
   const locale = await getLocale();
   const dictionary = await getDictionary(locale, ["platform"]);
   const t = createTranslator(dictionary);
-  return (
-    <div className={AppLayoutClasses.page}>
+  return renderAppSellerSection({
+    titleKey: "materialsTitle",
+    subtitleKey: "materialsIntro",
+    children: () => (
       <SellerMarketingMaterialsCenter
         labels={buildMarketingMaterialsLabels(t)}
         locale={locale}
         materialsEndpoint="/api/app/sales-partner/materials"
+        hideHeader
       />
-    </div>
-  );
+    ),
+  });
 }

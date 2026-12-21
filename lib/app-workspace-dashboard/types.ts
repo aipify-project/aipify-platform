@@ -85,4 +85,6 @@ export type WorkspaceDashboardBundle = {
   partner: WorkspacePartnerSummary;
   attention: Array<{ id: string; titleKey: string; href: string | null }>;
   pendingSellerApplication: boolean;
+  approvedSellerTraining: boolean;
+  personalSellerContext: boolean;
 };

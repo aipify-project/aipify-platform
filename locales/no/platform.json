@@ -1103,6 +1103,37 @@
           "starter": "Start",
           "active": "Aktiv",
           "suspended": "Suspendert"
+        },
+        "personalSellerTitle": "Personlig Aipify-selgerforhold",
+        "personalSellerIntro": "Dette er kundens egen Aipify-selgersøknad og sertifisering. Det er adskilt fra den betalte Sales Partner-modulen og fra selgerattribusjon.",
+        "personalSellerNone": "Denne kunden har ikke et personlig Aipify-selgerforhold.",
+        "personalSellerUnavailable": "Det personlige selgerforholdet kunne ikke lastes.",
+        "personalSellerReference": "Søknadsreferanse",
+        "personalSellerStatus": "Selgerstatus",
+        "personalSellerCertification": "Sertifisering",
+        "personalSellerOpen": "Åpne selgersøknad",
+        "personalSellerStatuses": {
+          "certification_required": "Godkjent – sertifisering kreves",
+          "pending": "Til behandling",
+          "approved": "Godkjent",
+          "certified": "Sertifisert",
+          "active": "Aktiv",
+          "suspended": "Suspendert",
+          "rejected": "Avslått",
+          "registered": "Mottatt",
+          "under_review": "Under behandling",
+          "needs_information": "Trenger mer informasjon",
+          "in_academy": "Godkjent"
+        },
+        "personalSellerCertifications": {
+          "pending": "Venter",
+          "in_progress": "Pågår",
+          "passed": "Bestått",
+          "certified": "Sertifisert",
+          "verified": "Verifisert",
+          "failed": "Ikke sertifisert",
+          "expired": "Utløpt",
+          "revoked": "Tilbakekalt"
         }
       },
       "legalIdentityEdit": {

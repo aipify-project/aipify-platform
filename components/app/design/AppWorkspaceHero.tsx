@@ -21,7 +21,7 @@ export type AppWorkspaceHeroStatus = {
 export type AppWorkspaceHeroProps = {
   eyebrow: string;
   title: string;
-  description: string;
+  description: ReactNode;
   contextLabel?: string | null;
   status?: AppWorkspaceHeroStatus | null;
   primaryAction?: { label: string; href: string } | null;

@@ -23,6 +23,19 @@ export type OrganizationContextSidebarLabels = {
   sellerApplicationPendingProgram: string;
   sellerApplicationPendingStatus: string;
   sellerApplicantAccountType: string;
+  sellerAccountType: string;
+  sellerStatusApproved: string;
+  sellerStatusCertificationRequired: string;
+  sellerStatus: string;
+  sellerCertification: string;
+  sellerCertificationRemaining: string;
+  sellerCertificationComplete: string;
+  sellerStatusBlocked: string;
+};
+
+export type PersonalSellerSidebarJourney = {
+  stage: "pending" | "approved_training" | "certified" | "blocked";
+  certificationStatus?: string | null;
 };
 
 export type ProfileOrganizationFallback = {
@@ -46,6 +59,8 @@ export type SidebarOrganizationDisplay = {
   licensedTo: string;
   planName: string;
   statusLabel: string;
+  certificationLabel?: string | null;
+  sellerJourneyActive?: boolean;
 };
 
 const RETRY_DELAYS_MS = [0, 350, 900] as const;
@@ -258,6 +273,7 @@ export function resolveSidebarOrganizationDisplay(input: {
   profileFallback: ProfileOrganizationFallback | null | undefined;
   labels: OrganizationContextSidebarLabels;
   sellerApplicationPending?: boolean;
+  personalSellerJourney?: PersonalSellerSidebarJourney | null;
 }): SidebarOrganizationDisplay {
   const { phase, context, profileFallback, labels } = input;
 
@@ -314,14 +330,34 @@ export function resolveSidebarOrganizationDisplay(input: {
   const workspaceName = resolveOrganizationWorkspaceName(context, profileFallback);
   const licensedTo = resolveOrganizationLicensedTo(context, profileFallback);
   const paidPlan = Boolean(context.plan_name?.trim()) && context.has_app_access === true;
-  const planName =
-    input.sellerApplicationPending && !paidPlan
-      ? labels.sellerApplicantAccountType
-      : resolveOrganizationPlanLabel(context, labels);
-  const statusLabel =
-    input.sellerApplicationPending && !paidPlan
-      ? labels.sellerApplicationPendingStatus
-      : resolveOrganizationStatusLabel(context, labels);
+  const journey =
+    input.personalSellerJourney ??
+    (input.sellerApplicationPending ? { stage: "pending" as const } : null);
+  const sellerOnly = Boolean(journey) && !paidPlan;
+  const certificationComplete = ["passed", "certified", "verified"].includes(
+    (journey?.certificationStatus ?? "").trim().toLowerCase(),
+  );
+
+  let planName = resolveOrganizationPlanLabel(context, labels);
+  let statusLabel = resolveOrganizationStatusLabel(context, labels);
+  let certificationLabel: string | null = null;
+  if (sellerOnly && journey) {
+    if (journey.stage === "pending") {
+      planName = labels.sellerApplicantAccountType;
+      statusLabel = labels.sellerApplicationPendingStatus;
+    } else {
+      planName = labels.sellerAccountType;
+      statusLabel =
+        journey.stage === "blocked"
+          ? labels.sellerStatusBlocked
+          : journey.stage === "approved_training" && !certificationComplete
+            ? labels.sellerStatusCertificationRequired
+            : labels.sellerStatusApproved;
+      certificationLabel = certificationComplete
+        ? labels.sellerCertificationComplete
+        : labels.sellerCertificationRemaining;
+    }
+  }
 
   return {
     phase: "ready",
@@ -329,6 +365,8 @@ export function resolveSidebarOrganizationDisplay(input: {
     licensedTo: licensedTo ?? labels.organizationMissing,
     planName,
     statusLabel,
+    certificationLabel,
+    sellerJourneyActive: sellerOnly,
   };
 }
 

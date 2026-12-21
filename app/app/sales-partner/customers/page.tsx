@@ -1,19 +1,28 @@
 import { redirect } from "next/navigation";
+import { CertifiedSalesPartnerCustomersPanel } from "@/components/partners-portal/CertifiedSalesPartnerCustomersPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
+import { buildCspCustomersLabels } from "@/lib/partners-portal/csp-workspace-labels";
+import { buildAppSellerEmptyModel } from "@/lib/app/app-seller-empty-model";
 import {
   isMerchantSellerAccess,
   MERCHANT_SELLER_HOME_PATH,
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  hasApprovedPersonalSellerHost,
+  renderSellerPageUnavailable,
+} from "@/lib/app/approved-seller-native-host";
 
-/** Customers / prospects — CSP thin-host; commercial owners use sellers admin. */
 export default async function SalesPartnerCustomersPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/customers");
   }
   if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
@@ -23,6 +32,27 @@ export default async function SalesPartnerCustomersPage() {
     redirect(MERCHANT_SELLER_HOME_PATH);
   }
 
-  const PartnersProspects = (await import("@/app/partners/customers/prospects/page")).default;
-  return <PartnersProspects />;
+  return renderAppSellerSection({
+    titleKey: "customersTitle",
+    subtitleKey: "customersIntro",
+    children: ({ locale, t, tApp }) => {
+      const labels = buildCspCustomersLabels(t);
+      labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersTitle");
+      labels.intro = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersIntro");
+      labels.qualificationNote = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersQualificationNote",
+      );
+      labels.registeredCol = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersRegisteredCol",
+      );
+      return (
+        <CertifiedSalesPartnerCustomersPanel
+          labels={labels}
+          locale={locale}
+          emptyModel={buildAppSellerEmptyModel(tApp, "customers")}
+          hideHeader
+        />
+      );
+    },
+  });
 }

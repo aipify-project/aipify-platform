@@ -19,7 +19,11 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-partner/certified-seller-badge-gate";
 import { SELLER_ACADEMY_HUB_ROUTE } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import {
+  cspProductDisplayName,
+  cspProductDisplayNameMap,
+  getLocalizedCspCatalogProducts,
+} from "@/lib/certified-sales-partner/product-catalog-display";
 import { ACADEMY_VISIBLE_PRODUCT_TABS } from "@/lib/certified-sales-partner/academy/product-presentation";
 import { fillAcademyTemplate } from "@/lib/certified-sales-partner/academy/fill-template";
 import {
@@ -60,6 +64,7 @@ import { CertifiedSalesPartnerSignaturePreview } from "./CertifiedSalesPartnerSi
 import { CspSocialPlatformPicker } from "./CspSocialPlatformPicker";
 import { writeClipboard } from "./csp-sales-links-client";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 import { CommissionStatementPreview } from "@/components/certified-sales-partner/CommissionStatementPreview";
 import type { SettlementStatementLabels } from "@/lib/certified-sales-partner/settlement-statement-labels";
 
@@ -140,6 +145,7 @@ export type CspSalesLabels = {
   title: string;
   intro: string;
   productCol: string;
+  unknownProduct: string;
   statusCol: string;
   intervalCol: string;
   intervalMonthly: string;
@@ -173,6 +179,7 @@ export type CspSettlementsLabels = {
   emptyBody: string;
   loadError: string;
   retry: string;
+  unavailable: string;
 };
 
 export type CspMarketingLabels = {
@@ -408,7 +415,7 @@ export function CertifiedSalesPartnerOverviewPanel({
     parseCspCustomerRows,
     portal !== null,
   );
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   const next = deriveCspNextAction(portal);
   const status = portal.overview.partnerStatus;
@@ -616,16 +623,18 @@ export function CertifiedSalesPartnerOverviewPanel({
 export function CertifiedSalesPartnerCertificationsPanel({
   labels,
   locale,
+  hideHeader = false,
 }: {
   labels: CspCertificationsLabels;
   locale: string;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const names = useMemo(() => {
     const map: Record<string, string> = {};
     for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
     for (const key of ACADEMY_VISIBLE_PRODUCT_TABS) {
-      map[key] = academyProductDisplayName(key, locale);
+      map[key] = cspProductDisplayName(key, locale) ?? academyProductDisplayName(key, locale);
     }
     return map;
   }, [locale]);
@@ -913,10 +922,18 @@ export function CertifiedSalesPartnerCertificationsPanel({
         }}
       />
       <section className={CARD} aria-labelledby="csp-certs-title">
-        <h2 id="csp-certs-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-          {labels.title}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        {hideHeader ? (
+          <h2 id="csp-certs-title" className="sr-only">
+            {labels.title}
+          </h2>
+        ) : (
+          <>
+            <h2 id="csp-certs-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+              {labels.title}
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+          </>
+        )}
         {rows.length === 0 ? (
           <div className="mt-4">
             <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href={SELLER_ACADEMY_HUB_ROUTE} />
@@ -942,8 +959,9 @@ export function CertifiedSalesPartnerCertificationsPanel({
                   return (
                     <tr key={row.key}>
                       <td className={TD}>
-                        {titleByProductKey[row.key] ??
-                          names[row.key] ??
+                        {names[row.key] ??
+                          cspProductDisplayName(row.key, locale) ??
+                          titleByProductKey[row.key] ??
                           (isAcademyProductId(row.key)
                             ? academyProductDisplayName(row.key, locale)
                             : labels.unknownProduct)}
@@ -1068,36 +1086,39 @@ export function CertifiedSalesPartnerSalesPanel({
   locale,
   guide,
   emptyModel,
+  hideHeader = false,
 }: {
   labels: CspSalesLabels;
   locale: string;
   guide?: SalesHeroModel;
   emptyModel?: EmptyStateModel;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
-  const names = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
-    return map;
-  }, [locale]);
+  const names = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const { state, reload } = useCspList<CspSaleRow>("/api/certified-sales-partner/sales", parseCspSaleRows, portal !== null);
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   return (
-    <section className="space-y-5" aria-labelledby="csp-sales-title">
+    <section className="space-y-5" aria-labelledby={hideHeader ? undefined : "csp-sales-title"}>
       {guide ? <SalesExperienceHero hero={guide} /> : null}
       <div className={CARD}>
-      <h2 id="csp-sales-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-        {labels.title}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+      {hideHeader ? null : (
+        <>
+          <h2 id="csp-sales-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        </>
+      )}
       <div className="mt-4">
+        {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
         {state.phase === "ready" && state.rows.length === 0 ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
-            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/partners/marketing/product-catalog" />
+            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/products" />
           )
         ) : null}
         {state.phase === "ready" && state.rows.length > 0 ? (
@@ -1129,7 +1150,10 @@ export function CertifiedSalesPartnerSalesPanel({
                           : labels.intervalUnknown;
                   return (
                     <tr key={row.id ?? index}>
-                      <td className={TD}>{(row.productKey && names[row.productKey]) || row.productKey || "—"}</td>
+                      <td className={TD}>
+                        {(row.productKey && (names[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                          labels.unknownProduct}
+                      </td>
                       <td className={TD}>
                         <Pill kind={earned ? "ok" : bad ? "warn" : "info"}>{lookup(labels.status, presented.status)}</Pill>
                       </td>
@@ -1171,7 +1195,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
     portal !== null,
   );
   const [previewId, setPreviewId] = useState<string | null>(null);
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
   const preview = state.phase === "ready" ? state.rows.find((row) => row.id === previewId) ?? null : null;
 
   return (
@@ -1200,6 +1224,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
         </h2>
         <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
         <div className="mt-4">
+          {state.phase === "loading" ? <AipifyLoader centered /> : null}
           {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
           {state.phase === "ready" && state.rows.length === 0 ? (
             <EmptyState title={labels.emptyTitle} body={labels.emptyBody} />
@@ -1226,9 +1251,11 @@ export function CertifiedSalesPartnerSettlementsPanel({
                           {lookup(labels.status, row.status)}
                         </Pill>
                       </td>
-                      <td className={TD}>{row.lineCount ?? "—"}</td>
+                      <td className={TD}>{row.lineCount ?? labels.unavailable}</td>
                       <td className={TD}>
-                        {row.totalAmount !== null && row.currency ? formatMoney(row.totalAmount, row.currency, locale) : "—"}
+                        {row.totalAmount !== null && row.currency
+                          ? formatMoney(row.totalAmount, row.currency, locale)
+                          : labels.unavailable}
                       </td>
                       <td className={TD}>{statementLabels.notIssued}</td>
                       <td className={TD}>
@@ -1237,7 +1264,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
                             {statementLabels.preview}
                           </button>
                         ) : (
-                          "—"
+                          labels.unavailable
                         )}
                       </td>
                     </tr>

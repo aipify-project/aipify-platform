@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import {
+  cspProductDisplayName,
+  cspProductDisplayNameMap,
+} from "@/lib/certified-sales-partner/product-catalog-display";
 import {
   CSP_COMMISSION_QUALIFICATIONS,
   cspPaidPeriodProgress,
@@ -24,8 +27,10 @@ import {
   useCspList,
   type CspStatusLabels,
 } from "./CertifiedSalesPartnerPortalPanels";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 
 export type CspCustomersLabels = {
   title: string;
@@ -39,6 +44,7 @@ export type CspCustomersLabels = {
   /** Sale status labels (reused from the sales list). */
   saleStatus: CspStatusLabels;
   productCol: string;
+  unknownProduct: string;
   statusCol: string;
   qualificationCol: string;
   periodsCol: string;
@@ -75,18 +81,16 @@ export function CertifiedSalesPartnerCustomersPanel({
   locale,
   guide,
   emptyModel,
+  hideHeader = false,
 }: {
   labels: CspCustomersLabels;
   locale: string;
   guide?: import("./sales-experience").SalesHeroModel;
   emptyModel?: import("./sales-experience").EmptyStateModel;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
-  const productNames = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
-    return map;
-  }, [locale]);
+  const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [qualification, setQualification] = useState<CspCommissionQualification | "all">("all");
   const { state, reload } = useCspList<CspCustomerRow>(
@@ -107,28 +111,33 @@ export function CertifiedSalesPartnerCustomersPanel({
       }),
     [rows, query, qualification, productNames, labels.qualification, labels.saleStatus],
   );
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   const filtering = query.trim() !== "" || qualification !== "all";
 
   return (
     <div className="space-y-5">
       {guide ? <SalesExperienceHero hero={guide} /> : null}
-    <section className={CARD} aria-labelledby="csp-customers-title">
-      <h2 id="csp-customers-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-        {labels.title}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+    <section className={CARD} aria-labelledby={hideHeader ? undefined : "csp-customers-title"}>
+      {hideHeader ? null : (
+        <>
+          <h2 id="csp-customers-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        </>
+      )}
       <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.qualificationNote}</p>
 
       <div className="mt-4">
+        {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
 
         {state.phase === "ready" && rows.length === 0 ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
-            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/partners/referrals/links" />
+            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/links" />
           )
         ) : null}
 
@@ -205,7 +214,10 @@ export function CertifiedSalesPartnerCustomersPanel({
                         qual === "qualified" && row.snapshotAmount !== null && row.snapshotCurrency !== null;
                       return (
                         <tr key={row.id ?? index}>
-                          <td className={TD}>{(row.productKey && productNames[row.productKey]) || row.productKey || "—"}</td>
+                          <td className={TD}>
+                            {(row.productKey && (productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                              labels.unknownProduct}
+                          </td>
                           <td className={TD}>{lookup(labels.saleStatus, row.status)}</td>
                           <td className={TD}>
                             <Pill kind={qual === "qualified" ? "ok" : qual === "not_qualified" ? "warn" : "info"}>

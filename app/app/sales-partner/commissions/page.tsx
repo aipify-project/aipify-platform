@@ -1,17 +1,27 @@
+import Link from "next/link";
+import { Wallet } from "lucide-react";
 import { redirect } from "next/navigation";
+import { CertifiedSalesPartnerSettlementsPanel } from "@/components/partners-portal/CertifiedSalesPartnerPortalPanels";
+import { CommissionExplainerCard, CommissionStatusTimeline } from "@/components/partners-portal/sales-experience";
+import { SalesPartnerSellerCommissionLedgerPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSellerCommissionLedgerPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { buildSettlementStatementLabels } from "@/lib/certified-sales-partner/settlement-statement-labels";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { getDictionary } from "@/lib/i18n/get-dictionary";
+import { createTranslator } from "@/lib/i18n/translate";
+import { buildCspSettlementsLabels } from "@/lib/partners-portal/csp-workspace-labels";
+import { buildCommissionExperience } from "@/lib/partners-portal/sales-experience-content";
 import {
   isMerchantSellerAccess,
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
-import { getLocale } from "@/lib/i18n/get-locale";
-import { SalesPartnerSellerCommissionLedgerPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSellerCommissionLedgerPanel";
 
 /**
  * Commission / earnings / monthly history / payouts overview.
  * Tenant commercial → sales hub. Company sellers see their own merchant ledger.
- * CSP → thin-host settlement (bank edit stays on profile).
+ * Aipify sellers stay on the native APP commissions surface.
  */
 export default async function SalesPartnerCommissionsPage() {
   const access = await resolveCommercialPanelAccess();
@@ -19,7 +29,12 @@ export default async function SalesPartnerCommissionsPage() {
     redirect("/login?next=/app/sales-partner/commissions");
   }
   if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
@@ -44,6 +59,105 @@ export default async function SalesPartnerCommissionsPage() {
     );
   }
 
-  const PartnersSettlement = (await import("@/app/partners/settlement/page")).default;
-  return <PartnersSettlement />;
+  const locale = await getLocale();
+  const partnersDict = await getDictionary(locale, ["partnersPortal", "partnerSettlements"]);
+  const partnersT = createTranslator(partnersDict);
+  const payoutNs = "partnersPortal.certifiedSalesPartner.settlementLinks";
+  const commission = buildCommissionExperience(partnersT);
+
+  return renderAppSellerSection({
+    titleKey: "commissionsTitle",
+    subtitleKey: "commissionsIntro",
+    children: ({ locale: sectionLocale, t, tApp }) => {
+      const rules = commission.rules.map((card) => {
+        if (card.id === "monthly") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionMonthlyBody"),
+          };
+        }
+        if (card.id === "yearly") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionYearlyBody"),
+          };
+        }
+        if (card.id === "oneTime") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeBody"),
+          };
+        }
+        if (card.id === "renewals") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody"),
+          };
+        }
+        return card;
+      });
+      return (
+      <div className="space-y-6">
+        <aside className="flex flex-col gap-3 rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3EDFF] text-[#7C3AED]">
+              <Wallet className="h-5 w-5" aria-hidden />
+            </span>
+            <div>
+              <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+                {partnersT(`${payoutNs}.payoutTitle`)}
+              </p>
+              <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
+                {partnersT(`${payoutNs}.payoutBody`)}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/app/profile?tab=payout"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7C3AED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9]"
+            >
+              {partnersT(`${payoutNs}.editPayoutCta`)}
+            </Link>
+            <Link
+              href="/app/sales-partner/help/commission"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 py-2 text-sm font-semibold text-[#7C3AED]"
+            >
+              {partnersT(`${payoutNs}.howCommissionCta`)}
+            </Link>
+          </div>
+        </aside>
+
+        <CertifiedSalesPartnerSettlementsPanel
+          labels={buildCspSettlementsLabels(t)}
+          statementLabels={buildSettlementStatementLabels(partnersT)}
+          locale={sectionLocale}
+        />
+
+        <details className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-[color:var(--aipify-text-primary)]">
+            {commission.hero.title}
+          </summary>
+          <div className="mt-4 space-y-4">
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{commission.hero.support}</p>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionLedgerNote")}
+            </p>
+            <CommissionStatusTimeline title={commission.timelineTitle} steps={commission.steps} />
+            <div className="grid gap-3 md:grid-cols-2">
+              {rules.map((card) => (
+                <CommissionExplainerCard key={card.id} card={card} />
+              ))}
+            </div>
+            {commission.notes.map((note) => (
+              <p key={note} className="text-sm text-[#64748B]">
+                {note}
+              </p>
+            ))}
+          </div>
+        </details>
+      </div>
+      );
+    },
+  });
 }

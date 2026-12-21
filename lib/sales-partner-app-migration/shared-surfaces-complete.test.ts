@@ -59,8 +59,9 @@ test("APP seller contact host reuses the partner support form", () => {
     "utf8",
   );
   assert.match(contactHost, /redirectMerchantSellerFromAipifyHost/);
-  assert.match(contactHost, /app\/partners\/account\/help\/contact\/page/);
-  assert.doesNotMatch(contactHost, /blockedTitle/);
+  assert.match(contactHost, /CertifiedSalesPartnerContactPanel/);
+  assert.match(contactHost, /renderAppSellerSection/);
+  assert.doesNotMatch(contactHost, /app\/partners\/account\/help\/contact\/page/);
   assert.doesNotMatch(contactHost, /tenant_commercial/);
 });
 

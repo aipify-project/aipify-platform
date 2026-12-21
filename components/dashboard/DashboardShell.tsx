@@ -113,6 +113,14 @@ type DashboardShellProps = {
     sellerApplicationPendingProgram: string;
     sellerApplicationPendingStatus: string;
     sellerApplicantAccountType: string;
+    sellerAccountType: string;
+    sellerStatusApproved: string;
+    sellerStatusCertificationRequired: string;
+    sellerStatus: string;
+    sellerCertification: string;
+    sellerCertificationRemaining: string;
+    sellerCertificationComplete: string;
+    sellerStatusBlocked: string;
     organizationMissing: string;
     contextLoading: string;
     contextUnavailable: string;
@@ -120,6 +128,10 @@ type DashboardShellProps = {
     privacySettingsOpen: string;
   };
   sellerApplicationPending?: boolean;
+  personalSellerJourney?: {
+    stage: "pending" | "approved_training" | "certified" | "blocked";
+    certificationStatus?: string | null;
+  } | null;
   roleDisplayOverride?: string | null;
   presenceLabels?: PresenceLabels;
   companionPresenceLabels?: CompanionPresenceLabels;
@@ -206,6 +218,7 @@ export default function DashboardShell({
   platformBrandMark,
   licensePanelLabels,
   sellerApplicationPending,
+  personalSellerJourney,
   roleDisplayOverride,
   presenceLabels,
   companionPresenceLabels,
@@ -257,6 +270,7 @@ export default function DashboardShell({
           platformBrandMark={platformBrandMark}
           licensePanelLabels={licensePanelLabels}
           sellerApplicationPending={sellerApplicationPending}
+          personalSellerJourney={personalSellerJourney}
           roleDisplayOverride={roleDisplayOverride}
           presenceLabels={presenceLabels}
           companionPresenceLabels={companionPresenceLabels}
@@ -309,6 +323,7 @@ export default function DashboardShell({
       platformBrandMark={platformBrandMark}
       licensePanelLabels={licensePanelLabels}
       sellerApplicationPending={sellerApplicationPending}
+      personalSellerJourney={personalSellerJourney}
       roleDisplayOverride={roleDisplayOverride}
       presenceLabels={presenceLabels}
       companionPresenceLabels={companionPresenceLabels}
@@ -360,6 +375,7 @@ function DashboardShellFrame({
   platformBrandMark,
   licensePanelLabels,
   sellerApplicationPending = false,
+  personalSellerJourney = null,
   roleDisplayOverride = null,
   presenceLabels,
   locale = "en",
@@ -578,7 +594,7 @@ function DashboardShellFrame({
         }`}
       >
         <div className={AipifySidebarLayout.brandRegion}>{brandBlock}</div>
-        <div className={`${AipifySidebarLayout.navScrollRegion} p-4`}>
+        <div className={`${AipifySidebarLayout.navScrollRegion} p-4 pb-6`}>
           {renderProductSwitcher()}
           {sidebarNav}
         </div>
@@ -601,6 +617,7 @@ function DashboardShellFrame({
             <LicenseSidebarPanel
               labels={licensePanelLabels}
               sellerApplicationPending={sellerApplicationPending}
+              personalSellerJourney={personalSellerJourney}
             />
             <PoweredByAipifyFooter
               label={
@@ -657,7 +674,7 @@ function DashboardShellFrame({
                 </svg>
               </button>
             </div>
-            <div className={`${AipifySidebarLayout.navScrollRegion} p-4`}>
+            <div className={`${AipifySidebarLayout.navScrollRegion} p-4 pb-6`}>
               {shellVariant === "customer" && languageSelectorLabels ? (
                 <div className="mb-4 lg:hidden">
                   <AppLanguageSelector
@@ -724,6 +741,7 @@ function DashboardShellFrame({
                 <LicenseSidebarPanel
               labels={licensePanelLabels}
               sellerApplicationPending={sellerApplicationPending}
+              personalSellerJourney={personalSellerJourney}
             />
                 <PoweredByAipifyFooter
                   label={

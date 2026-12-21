@@ -1121,6 +1121,7 @@ export function buildCspSalesLabels(t: Translator): CspSalesLabels {
     title: k("title"),
     intro: t(`${CSP_NS}.pages.sales.awaitingHint`),
     productCol: k("productCol"),
+    unknownProduct: t(`${CSP_NS}.certifications.unknownProduct`),
     statusCol: k("statusCol"),
     intervalCol: k("intervalCol"),
     intervalMonthly: k("intervalMonthly"),
@@ -1177,6 +1178,7 @@ export function buildCspLeadsLabels(t: Translator): CspLeadsLabels {
     channelCol: k("channelCol"),
     stageCol: k("stageCol"),
     productCol: k("productCol"),
+    unknownProduct: t(`${CSP_NS}.certifications.unknownProduct`),
     registeredCol: k("registeredCol"),
     expiresCol: k("expiresCol"),
     noSaleYet: k("noSaleYet"),
@@ -1190,6 +1192,7 @@ export function buildCspLeadsLabels(t: Translator): CspLeadsLabels {
     loadError: k("loadError"),
     retry: t(`${CSP_NS}.workspace.retry`),
     privacyNote: k("privacyNote"),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
   };
 }
 
@@ -1206,6 +1209,7 @@ export function buildCspCustomersLabels(t: Translator): CspCustomersLabels {
     qualification: group(t, `${CSP_NS}.customers.qualification`, CUSTOMER_QUALIFICATION_KEYS),
     saleStatus: group(t, `${CSP_NS}.salesList.status`, SALE_STATUS_KEYS),
     productCol: k("productCol"),
+    unknownProduct: t(`${CSP_NS}.certifications.unknownProduct`),
     statusCol: k("statusCol"),
     qualificationCol: k("qualificationCol"),
     periodsCol: k("periodsCol"),
@@ -1244,6 +1248,7 @@ export function buildCspSettlementsLabels(t: Translator): CspSettlementsLabels {
     emptyBody: k("emptyBody"),
     loadError: k("loadError"),
     retry: t(`${CSP_NS}.workspace.retry`),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
   };
 }
 
@@ -1292,6 +1297,8 @@ export function buildCspLinkLabels(t: Translator): CspLinkLabels {
     productCol: k("productCol"),
     allProducts: k("allProducts"),
     deactivateConfirm: k("deactivateConfirm"),
+    deactivateCancel: t(`${CSP_NS}.bank.cancel`),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
     social: {
       legend: s("legend"),
       hint: s("hint"),

@@ -15,6 +15,9 @@ export type AppGrowthRecommendationLabels = {
   sellerPendingTitle: string;
   sellerPendingBody: string;
   sellerPendingCta: string;
+  sellerApprovedTitle: string;
+  sellerApprovedBody: string;
+  sellerApprovedCta: string;
   sellerCertifiedTitle: string;
   sellerCertifiedBody: string;
   sellerCertifiedCta: string;
@@ -44,6 +47,15 @@ function sellerCopy(
       body: labels.sellerCertifiedBody,
       cta: labels.sellerCertifiedCta,
       href: "/app/sales-partner",
+      showAcademy: true,
+    };
+  }
+  if (state === "approved") {
+    return {
+      title: labels.sellerApprovedTitle,
+      body: labels.sellerApprovedBody,
+      cta: labels.sellerApprovedCta,
+      href: "/app/sales-partner/academy",
       showAcademy: true,
     };
   }

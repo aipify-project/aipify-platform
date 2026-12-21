@@ -90,6 +90,7 @@ export function isCspLinkCode(value: string | null | undefined): boolean {
  * Public marketing destination for a CSP product slug — allowlist only, never an open redirect.
  *  - `kompis_web`: the root sales page IS the Kompis Web page.
  *  - `kompis_bedrift`: no public product page yet → demo booking.
+ *  - `sales_partner` / `sales_partner_commercial`: public Sales Partner page.
  *  - anything else (incl. future `aipify_voice`): `null` → caller fails closed to `/`.
  */
 export function resolveCspProductDestination(productSlug: string | null | undefined): string | null {
@@ -98,6 +99,9 @@ export function resolveCspProductDestination(productSlug: string | null | undefi
       return "/";
     case "kompis_bedrift":
       return "/book-demo";
+    case "sales_partner":
+    case "sales_partner_commercial":
+      return "/sales-partner";
     default:
       return null;
   }

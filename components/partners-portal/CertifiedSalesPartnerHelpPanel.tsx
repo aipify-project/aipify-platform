@@ -26,10 +26,18 @@ const SECTION_ICONS: Record<string, typeof Rocket> = {
   contact: MessageSquare,
 };
 
-export function CertifiedSalesPartnerHelpPanel({ labels }: { labels: CspHelpLabels }) {
+export function CertifiedSalesPartnerHelpPanel({
+  labels,
+  hideHeader = false,
+}: {
+  labels: CspHelpLabels;
+  hideHeader?: boolean;
+}) {
   return (
     <div className="w-full space-y-5">
-      <AipifyPageHeader title={labels.title} description={labels.intro} eyebrow="Aipify" />
+      {hideHeader ? null : (
+        <AipifyPageHeader title={labels.title} description={labels.intro} eyebrow="Aipify" />
+      )}
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {labels.sections.map((section) => {
           const Icon = SECTION_ICONS[section.id] ?? HelpCircle;

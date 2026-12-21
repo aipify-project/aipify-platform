@@ -13,7 +13,13 @@ export default async function SalesPartnerMyProductsPage() {
     redirect(`/login?next=${FOUNDATION_NAV_BINDINGS.salesPartnerProducts}`);
   }
   if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (await hasApprovedPersonalSellerHost()) {
+      redirect(FOUNDATION_NAV_BINDINGS.salesPartnerProducts);
+    }
+    return renderSellerPageUnavailable();
   }
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect(

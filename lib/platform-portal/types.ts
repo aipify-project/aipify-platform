@@ -576,6 +576,16 @@ export type PlatformPortalCustomerDetailLabels = {
     memberNeverLoggedIn: string;
     membersUnavailable: string;
     membersEmpty: string;
+    personalSellerTitle: string;
+    personalSellerIntro: string;
+    personalSellerNone: string;
+    personalSellerUnavailable: string;
+    personalSellerReference: string;
+    personalSellerStatus: string;
+    personalSellerCertification: string;
+    personalSellerOpen: string;
+    personalSellerStatuses: Record<string, string>;
+    personalSellerCertifications: Record<string, string>;
     salesMerchantTitle: string;
     salesMerchantIntro: string;
     salesPlan: string;

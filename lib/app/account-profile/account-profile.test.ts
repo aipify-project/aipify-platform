@@ -112,10 +112,14 @@ const sellerOnlyView = buildAccountProfileView({
   officialCustomerNumber: "AIP-000042",
   sellerApplicationReference: "SEL-ABCDEF12",
   sellerStatus: "pending",
+  sellerCertification: "pending",
+  recruiterName: "Recruiting Company",
 });
 assert.equal(sellerOnlyView.customerBillingLinksVisible, false);
 assert.equal(sellerOnlyView.relationship.officialCustomerNumber.value, "AIP-000042");
 assert.equal(sellerOnlyView.relationship.applicationReference.value, "SEL-ABCDEF12");
+assert.equal(sellerOnlyView.relationship.recruiterName.value, "Recruiting Company");
+assert.equal(sellerOnlyView.relationship.sellerCertification.value, "pending");
 
 const companyView = buildAccountProfileView({
   user: privateView.fullName.value
@@ -319,6 +323,7 @@ assert.match(formStyles, /ACCOUNT_PROFILE_FIELD_GRID_CLASS/);
 assert.match(formStyles, /border-\[rgba\(96,82,176,\.15\)\]/);
 assert.match(panel, /companyOrganizationNumber/);
 assert.match(panel, /officialCustomerNumber/);
+assert.doesNotMatch(panel, /sellerApplicant \? labels\.registryReference/);
 assert.match(panel, /companyInvoiceAddress/);
 assert.doesNotMatch(panel, /max-w-\[50rem\]/);
 assert.doesNotMatch(panel, /referenceHidden/);

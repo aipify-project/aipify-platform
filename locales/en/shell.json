@@ -75,7 +75,15 @@
     "sellerApplicationPendingProgram": "Seller application",
     "sellerApplicationPendingStatus": "Under review",
     "accountType": "Account type:",
-    "sellerApplicantAccountType": "Seller applicant"
+    "sellerApplicantAccountType": "Seller applicant",
+    "sellerAccountType": "Seller",
+    "sellerStatusApproved": "Approved",
+    "sellerStatusCertificationRequired": "Approved – certification required",
+    "sellerStatus": "Seller status:",
+    "sellerCertification": "Certification:",
+    "sellerCertificationRemaining": "Remaining",
+    "sellerCertificationComplete": "Complete",
+    "sellerStatusBlocked": "Blocked"
   },
   "branding": {
     "pulseLabel": "Aipify platform symbol"
@@ -328,6 +336,21 @@
     "saveFailed": "The country could not be saved. Try again.",
     "legalCountryNote": "The country choice is used to give you relevant guidance. Aipify does not register the business on your behalf.",
     "disclaimer": "This is general information. You make your own decisions and can seek qualified advice. Aipify does not register companies or submit applications to authorities.",
-    "norwayHint": "In Norway you can review sole proprietorship and other relevant business forms through official services such as Altinn and the Brønnøysund Register Centre."
+    "norwayHint": "In Norway you can review sole proprietorship and other relevant business forms through official services such as Altinn and the Brønnøysund Register Centre.",
+    "sellerApprovedTitle": "You are approved as a seller",
+    "sellerApprovedBody": "Complete the required Academy training and certification to open sales rights.",
+    "sellerApprovedCta": "Open Academy",
+    "homeApprovedTitle": "Congratulations, {name}!",
+    "homeApprovedTitleFallback": "Congratulations!",
+    "homeApprovedBody": "You are now approved as a seller for {company}. Complete the required sales training and certification so you can start selling.",
+    "homeApprovedCta": "Open Academy",
+    "homeApprovedContext": "Approved seller",
+    "sellerPanelTitle": "Seller panel",
+    "sellerPanelDescription": "Your registered sales and commission summary from the seller panel.",
+    "openSellerPanel": "Open seller panel",
+    "recruiter": "Recruiting company",
+    "certification": "Certification",
+    "certificationComplete": "Complete",
+    "certificationRemaining": "Remaining"
   }
 }

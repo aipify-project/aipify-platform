@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { CSP_CHANNEL_ORIGINS } from "@/lib/certified-sales-partner/constants";
 import { evaluateCspCopyLinkEligibility } from "@/lib/certified-sales-partner/copy-link-eligibility";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import { cspProductDisplayName } from "@/lib/certified-sales-partner/product-catalog-display";
 import { resolveCspProductDestination } from "@/lib/certified-sales-partner/attribution-policy";
 import {
   CSP_OTHER_SELF_SERVICE_CHANNELS,
@@ -11,6 +11,7 @@ import {
   isCspSocialPlatform,
   type CspSocialPlatform,
 } from "@/lib/certified-sales-partner/social-share";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { CspSocialPlatformPicker, type CspSocialPickerLabels } from "./CspSocialPlatformPicker";
 import {
@@ -23,6 +24,7 @@ import {
 import { SalesExperienceHero } from "./sales-experience";
 import type { SalesHeroModel } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 
 export type CspLinkLabels = {
   title: string;
@@ -68,6 +70,8 @@ export type CspLinkLabels = {
   productCol: string;
   allProducts: string;
   deactivateConfirm: string;
+  deactivateCancel: string;
+  unavailable: string;
   social: CspSocialPickerLabels;
 };
 
@@ -110,6 +114,7 @@ export function CertifiedSalesPartnerLinkPanel({
   const [copied, setCopied] = useState(false);
   const [pending, setPending] = useState(false);
   const [deactivatingCode, setDeactivatingCode] = useState<string | null>(null);
+  const [confirmDeactivateCode, setConfirmDeactivateCode] = useState<string | null>(null);
   const [social, setSocial] = useState<CspSocialPlatform[]>([]);
   const [otherChannel, setOtherChannel] = useState<string>("referral_link");
   const [productKey, setProductKey] = useState("");
@@ -117,8 +122,6 @@ export function CertifiedSalesPartnerLinkPanel({
 
   const options = useMemo(() => {
     if (!portal) return [];
-    const names: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) names[p.key] = p.title;
     return portal.overview.products
       .filter((p) => p.productKey !== null && resolveCspProductDestination(p.productKey) !== null)
       .map((p) => {
@@ -126,14 +129,14 @@ export function CertifiedSalesPartnerLinkPanel({
         const eligibility = evaluateCspCopyLinkEligibility(portal.overview, key);
         return {
           key,
-          title: names[key] ?? key,
+          title: cspProductDisplayName(key, locale) ?? labels.productNotYet,
           certified: eligibility.allowed,
           reason: eligibility.reason,
         };
       });
   }, [portal, locale]);
 
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -286,11 +289,45 @@ export function CertifiedSalesPartnerLinkPanel({
       {tab === "mine" ? (
       <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
         <h2 className="text-lg font-semibold">{labels.existingTitle}</h2>
+        {linksState.phase === "loading" ? <AipifyLoader centered /> : null}
         {linksState.phase === "unavailable" ? (
           <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">{labels.failClosed}</p>
         ) : null}
         {linksState.phase === "ready" && linksState.links.length === 0 ? (
           <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">{labels.existingEmpty}</p>
+        ) : null}
+        {confirmDeactivateCode ? (
+          <div
+            className="mt-4 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted,#F7F6F3)] p-4"
+            role="alertdialog"
+            aria-labelledby="csp-deactivate-confirm-title"
+          >
+            <p id="csp-deactivate-confirm-title" className="text-sm text-[color:var(--aipify-text-primary)]">
+              {labels.deactivateConfirm}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={Boolean(deactivatingCode) || pending}
+                onClick={() => {
+                  const code = confirmDeactivateCode;
+                  setConfirmDeactivateCode(null);
+                  void onDeactivate(code);
+                }}
+                className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-3 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                {labels.deactivate}
+              </button>
+              <button
+                type="button"
+                disabled={Boolean(deactivatingCode) || pending}
+                onClick={() => setConfirmDeactivateCode(null)}
+                className="inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-semibold disabled:opacity-50"
+              >
+                {labels.deactivateCancel}
+              </button>
+            </div>
+          </div>
         ) : null}
         {linksState.phase === "ready" && linksState.links.length > 0 ? (
           <div className="mt-4 overflow-x-auto">
@@ -314,7 +351,7 @@ export function CertifiedSalesPartnerLinkPanel({
                           (isCspSocialPlatform(link.channel)
                             ? labels.social.platforms[link.channel]
                             : link.channel)
-                        : "—"}
+                        : labels.unavailable}
                     </td>
                     <td className="px-3 py-2">
                       {link.visits == null ? labels.visitsUnknown : link.visits}
@@ -347,11 +384,7 @@ export function CertifiedSalesPartnerLinkPanel({
                           <button
                             type="button"
                             disabled={deactivatingCode === link.code || pending}
-                            onClick={() => {
-                              if (window.confirm(labels.deactivateConfirm)) {
-                                void onDeactivate(link.code);
-                              }
-                            }}
+                            onClick={() => setConfirmDeactivateCode(link.code)}
                             className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
                             aria-label={labels.deactivate}
                           >
@@ -389,7 +422,7 @@ export function CertifiedSalesPartnerLinkPanel({
                 required
                 value={productKey}
                 onChange={(e) => setProductKey(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border-strong)] bg-[color:var(--aipify-surface)] px-3 py-2"
+                className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border-strong)] bg-[color:var(--aipify-surface)] px-3 py-2 text-[color:var(--aipify-text-primary)] [color-scheme:light]"
               >
                 <option value="" disabled>
                   {labels.productPlaceholder}

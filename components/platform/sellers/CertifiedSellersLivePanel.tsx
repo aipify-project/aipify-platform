@@ -30,6 +30,7 @@ import { CertifiedSellersOverviewRanking } from "@/components/platform/sellers/C
 import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/CertifiedSellersSectionPanel";
 import { PublicSellerApplicationsPanel } from "@/components/platform/sellers/PublicSellerApplicationsPanel";
 import {
+  countDedupedApprovedSellers,
   countDedupedSellerApplicationsToReview,
   countPublicSellerApplicationsToReview,
   publicSellerApplicationDetailHref,
@@ -363,6 +364,23 @@ export function CertifiedSellersLivePanel({
     });
   }, [overview, publicApplications, publicReviewCount]);
 
+  const approvedSellers = useMemo(() => {
+    if (!overview) return null;
+    const cspApproved =
+      Object.keys(overview.partnersByStatus).length > 0
+        ? countApprovedPartners(overview.partnersByStatus)
+        : overview.partners
+          ? overview.partners.filter((row) =>
+              ["approved", "certified", "active", "in_academy"].includes((row.status ?? "").trim().toLowerCase()),
+            ).length
+          : null;
+    return countDedupedApprovedSellers({
+      publicApplications,
+      cspPartners: overview.partners,
+      cspApprovedCount: cspApproved ?? null,
+    });
+  }, [overview, publicApplications]);
+
   const metrics = useMemo(() => {
     if (!ready) return [];
     if (section === "commissions") {
@@ -427,7 +445,10 @@ export function CertifiedSellersLivePanel({
           value: applicationsToReview === null ? l.notReported : nf.format(applicationsToReview),
           note: l.kpiApplicationsNote,
         },
-        { label: l.kpiApprovedPartners, value: nf.format(countApprovedPartners(overview.partnersByStatus)) },
+        {
+          label: l.kpiApprovedPartners,
+          value: approvedSellers === null ? l.notReported : nf.format(approvedSellers),
+        },
         { label: l.kpiPartnersTotal, value: count(overview.partnersTotal) },
       ];
     }
@@ -443,7 +464,10 @@ export function CertifiedSellersLivePanel({
         value: applicationsToReview === null ? l.notReported : nf.format(applicationsToReview),
         note: l.kpiApplicationsNote,
       },
-      { label: l.kpiApprovedPartners, value: nf.format(countApprovedPartners(overview.partnersByStatus)) },
+      {
+        label: l.kpiApprovedPartners,
+        value: approvedSellers === null ? l.notReported : nf.format(approvedSellers),
+      },
       {
         label: l.kpiCertified,
         value: count(overview.certifiedPartners),
@@ -466,7 +490,7 @@ export function CertifiedSellersLivePanel({
           ]
         : []),
     ];
-  }, [ready, section, overview, settlements, commissionLines, l, nf, count, labels.sectionTitles.commissions, applicationsToReview]);
+  }, [ready, section, overview, settlements, commissionLines, l, nf, count, labels.sectionTitles.commissions, applicationsToReview, approvedSellers]);
 
   const dateOptions = {
     locale,

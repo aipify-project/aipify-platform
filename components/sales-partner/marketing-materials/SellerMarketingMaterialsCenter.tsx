@@ -49,6 +49,7 @@ type Props = {
   personalSalesLink?: string | null;
   /** Prefer commercial APP catalog; CSP partners portal remains fallback. */
   materialsEndpoint?: string;
+  hideHeader?: boolean;
 };
 
 const TAB_ICONS: Record<MarketingMaterialsSellerTab, typeof LayoutDashboard> = {
@@ -65,6 +66,7 @@ export function SellerMarketingMaterialsCenter({
   locale,
   personalSalesLink = null,
   materialsEndpoint = "/api/app/sales-partner/materials",
+  hideHeader = false,
 }: Props) {
   const [tab, setTab] = useState<MarketingMaterialsSellerTab>("overview");
   const [phase, setPhase] = useState<"loading" | "ready" | "error" | "forbidden">("loading");
@@ -387,6 +389,8 @@ export function SellerMarketingMaterialsCenter({
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
       <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
+          {hideHeader ? null : (
+            <>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--aipify-text-muted)]">
             {labels.premium.eyebrow}
             <span className="mx-2 text-[color:var(--aipify-border)]">/</span>
@@ -400,6 +404,8 @@ export function SellerMarketingMaterialsCenter({
           <p className="max-w-3xl text-base text-[color:var(--aipify-text-secondary)]">
             {labels.sellerSubtitle}
           </p>
+            </>
+          )}
           {phase === "ready" && !writesActivated ? (
             <div
               className="mt-4 max-w-3xl rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3"
