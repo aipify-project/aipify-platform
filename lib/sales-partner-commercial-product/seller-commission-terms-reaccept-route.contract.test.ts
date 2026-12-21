@@ -28,6 +28,7 @@ assert.match(apiSrc, /reaccept_seller_sales_partner_commission_terms|SELLER_COMM
 assert.match(apiSrc, /consent_required/);
 assert.match(apiSrc, /Unauthorized/);
 assert.match(apiSrc, /idempotency_required/);
+assert.match(apiSrc, /normalizeTermsLocale/);
 assert.doesNotMatch(apiSrc, /termsAccepted:\s*true\s*,\s*$/m);
 assert.doesNotMatch(apiSrc, /requireReadyAppPortalContext/);
 

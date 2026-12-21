@@ -13,6 +13,7 @@ import {
   evaluateSellerCommissionTermsReadiness,
   mapCoreVersionToUiDocument,
   normalizeSellerCommissionTermsDraft,
+  resolveSellerCommissionTermsLocale,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   toPublicSellerCommissionTerms,
@@ -121,8 +122,16 @@ export async function GET(request: Request) {
     if (!permission.ok) return permission.response;
 
     const url = new URL(request.url);
-    const language =
-      (url.searchParams.get("language") ?? "").trim().toLowerCase() || (await getLocale());
+    const language = resolveSellerCommissionTermsLocale(
+      url.searchParams.get("language"),
+      await getLocale(),
+    );
+    if (!language) {
+      return NextResponse.json(
+        { error: "missing_locale_copy" },
+        { status: 400, headers: NO_STORE },
+      );
+    }
 
     const { data, error } = await supabase.rpc(
       SELLER_COMMISSION_TERMS_CORE_RPCS.getWorkspace,

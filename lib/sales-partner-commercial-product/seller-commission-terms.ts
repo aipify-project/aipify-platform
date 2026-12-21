@@ -9,6 +9,7 @@
  */
 
 import { createHash } from "node:crypto";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
 import {
   sanitizeSellerCommissionTermsHtml,
@@ -162,10 +163,17 @@ export function hashSellerCommissionTermsBody(sanitizedHtml: string): string {
 }
 
 export function normalizeTermsLocale(raw: string | null | undefined): string | null {
-  if (typeof raw !== "string") return null;
-  const locale = raw.trim().toLowerCase();
-  if (!/^[a-z]{2}(?:-[a-z]{2})?$/.test(locale)) return null;
-  return locale;
+  return matchCustomerActiveLocale(raw);
+}
+
+/** Map a requested or session language onto an active customer locale. */
+export function resolveSellerCommissionTermsLocale(
+  requested: string | null | undefined,
+  sessionLocale: string,
+): string | null {
+  const raw = typeof requested === "string" ? requested.trim() : "";
+  if (raw) return normalizeTermsLocale(raw);
+  return normalizeTermsLocale(sessionLocale);
 }
 
 export function validateSellerCommissionTermsDraft(
