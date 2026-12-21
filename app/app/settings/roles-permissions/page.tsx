@@ -3,6 +3,7 @@ import { buildRolePermissionMatrixLabels } from "@/lib/role-permission-matrix/la
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function RolePermissionMatrixPage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function RolePermissionMatrixPage() {
   const t = createTranslator(dict);
   const labels = buildRolePermissionMatrixLabels(t);
 
-  return <RolePermissionMatrixPanel labels={labels} />;
+  return wrapAssistantPageWithKompis(labels.title, <RolePermissionMatrixPanel labels={labels} />);
 }

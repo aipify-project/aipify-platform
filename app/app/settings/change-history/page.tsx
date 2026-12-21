@@ -4,6 +4,7 @@ import { buildChangeHistoryLabels } from "@/lib/change-operations-engine/labels"
 import { getCustomerAppPageDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function AppSettingsChangeHistoryPage() {
   const locale = await getLocale();
@@ -11,7 +12,7 @@ export default async function AppSettingsChangeHistoryPage() {
   const t = createTranslator(dict);
   const labels = buildChangeHistoryLabels(t);
 
-  return (
+  return wrapAssistantPageWithKompis(labels.title, (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <SettingsSubnav
         active="updates"
@@ -23,5 +24,5 @@ export default async function AppSettingsChangeHistoryPage() {
       />
       <ChangeHistoryPanel labels={labels} />
     </div>
-  );
+  ));
 }

@@ -6,6 +6,7 @@ import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function OrganizationAccessSettingsPage() {
   const locale = await getLocale();
@@ -100,7 +101,7 @@ export default async function OrganizationAccessSettingsPage() {
     },
   };
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.organizationAccessApproval.title"), (
     <Suspense
       fallback={
         <div className="flex min-h-[320px] items-center justify-center">
@@ -110,5 +111,5 @@ export default async function OrganizationAccessSettingsPage() {
     >
       <OrganizationAccessApprovalPanel labels={labels} />
     </Suspense>
-  );
+  ));
 }

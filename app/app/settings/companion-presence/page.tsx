@@ -2,6 +2,7 @@ import { CompanionPresenceSettingsPanel } from "@/components/app/companion-prese
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function CompanionPresenceSettingsPage() {
   const locale = await getLocale();
@@ -9,7 +10,7 @@ export default async function CompanionPresenceSettingsPage() {
   const t = createTranslator(dict);
   const p = "customerApp.companionPresence.settings";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <CompanionPresenceSettingsPanel
       labels={{
         title: t(`${p}.title`),
@@ -33,5 +34,5 @@ export default async function CompanionPresenceSettingsPage() {
         quietModeHint: t(`${p}.quietModeHint`),
       }}
     />
-  );
+  ));
 }

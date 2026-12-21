@@ -3,13 +3,14 @@ import { DevicesIntegrationsSubnav } from "@/components/app/settings/devices/Dev
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function DevicesIntegrationsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard", "navigation"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.printOutput.devicesTitle"), (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <DevicesIntegrationsSubnav
         active="hub"
@@ -30,5 +31,5 @@ export default async function DevicesIntegrationsPage() {
         <p className="mt-2 text-sm text-gray-500">{t("customerApp.printOutput.devicesPrintersHint")}</p>
       </section>
     </div>
-  );
+  ));
 }

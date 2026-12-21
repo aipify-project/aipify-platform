@@ -2,6 +2,7 @@ import { WorkingStyleAdminPanel } from "@/components/app/settings/WorkingStyleAd
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import {
   AWSE_REMINDER_FREQUENCIES,
   DETAIL_LEVELS,
@@ -33,7 +34,7 @@ export default async function WorkingStyleSettingsPage() {
     ])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.workingStyle.title"), (
     <WorkingStyleAdminPanel
       labels={{
         title: t("customerApp.workingStyle.title"),
@@ -74,5 +75,5 @@ export default async function WorkingStyleSettingsPage() {
         enterpriseEmpty: t("customerApp.workingStyle.enterpriseEmpty"),
       }}
     />
-  );
+  ));
 }

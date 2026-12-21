@@ -2,6 +2,7 @@ import { RecommendationsCenterPanel } from "@/components/app/recommendations/Rec
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function RecommendationsPage() {
   const locale = await getLocale();
@@ -11,7 +12,7 @@ export default async function RecommendationsPage() {
   };
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.recommendations.title"), (
     <RecommendationsCenterPanel
       locale={locale}
       labels={{
@@ -31,5 +32,5 @@ export default async function RecommendationsPage() {
         },
       }}
     />
-  );
+  ));
 }

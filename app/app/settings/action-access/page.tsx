@@ -2,13 +2,14 @@ import { UniversalActionAccessPanel } from "@/components/app/settings/UniversalA
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function ActionAccessSettingsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard", "navigation"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.universalActionAccess.title"), (
     <UniversalActionAccessPanel
       labels={{
         title: t("customerApp.universalActionAccess.title"),
@@ -46,5 +47,5 @@ export default async function ActionAccessSettingsPage() {
         settings: t("customerApp.nav.settings"),
       }}
     />
-  );
+  ));
 }
