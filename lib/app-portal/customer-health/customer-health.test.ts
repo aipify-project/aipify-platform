@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { mapHealthScoreToHealthState } from "@/lib/design/semantic-status-system";
 import {
   dedupeHealthHistory,
@@ -237,5 +239,12 @@ const filteredSynthetic = parseCustomerHealthWorkspace({
   ],
 });
 assert.equal(filteredSynthetic.health_history?.length, 0);
+
+const customerHealthPanel = readFileSync(
+  join(process.cwd(), "components/app/app-portal/CustomerHealthPanel.tsx"),
+  "utf8",
+);
+assert.match(customerHealthPanel, /HomeKompisHelpButton/);
+assert.match(customerHealthPanel, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
 
 console.log("customer-health.test.ts: all assertions passed");

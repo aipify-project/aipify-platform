@@ -88,6 +88,7 @@ Branding logo remove keeps the bootstrap program locale list when stored program
 Platform Email Studio loads Global Language Center active locales and keeps a requested well-formed locale instead of rewriting it to English.
 APP support history opens Kompis with the history page title or the selected case title.
 Getting started and Knowledge Center article pages open Kompis with the visible page or article title.
+Success Center, Customer Success, and Customer Health open Kompis with the visible page title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

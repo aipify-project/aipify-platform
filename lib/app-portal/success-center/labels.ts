@@ -27,6 +27,7 @@ export function buildSuccessCenterLabels(t: Translator): SuccessCenterLabels {
     breadcrumbSupport: t(`${p}.breadcrumbSupport`),
     breadcrumbSuccessCenter: t(`${p}.breadcrumbSuccessCenter`),
     backToSupport: t(`${p}.backToSupport`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     purposeSummary: {
       healthy: t(`${p}.purposeSummary.healthy`),
       moderate: t(`${p}.purposeSummary.moderate`),

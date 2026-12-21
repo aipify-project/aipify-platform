@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseCustomerSuccessOverview } from "./parse";
 import {
   CUSTOMER_SUCCESS_SUPPORT_HREF,
@@ -172,5 +174,12 @@ const labelFixture = {
 assert.equal(resolveWorkflowStatusLabel("in_progress", labelFixture), "Pågår");
 assert.equal(resolveRiskImpactLabel("major", labelFixture), "Høy risiko");
 assert.equal(resolveRiskImpactLabel("moderate", labelFixture), "Krever oppmerksomhet");
+
+const customerSuccessPanel = readFileSync(
+  join(process.cwd(), "components/app/app-portal/CustomerSuccessPanel.tsx"),
+  "utf8",
+);
+assert.match(customerSuccessPanel, /HomeKompisHelpButton/);
+assert.match(customerSuccessPanel, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
 
 console.log("customer-success.test.ts: all assertions passed");

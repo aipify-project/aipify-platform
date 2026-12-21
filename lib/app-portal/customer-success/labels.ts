@@ -22,6 +22,7 @@ export function buildCustomerSuccessLabels(t: Translator): CustomerSuccessLabels
     breadcrumbSupport: t(`${p}.breadcrumbSupport`),
     breadcrumbCustomerSuccess: t(`${p}.breadcrumbCustomerSuccess`),
     backToSupport: t(`${p}.backToSupport`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     accessDenied: t(`${p}.accessDenied`),
     organizationMissing: t(`${p}.organizationMissing`),
     subscriptionRequired: t(`${p}.subscriptionRequired`),

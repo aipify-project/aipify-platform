@@ -21,6 +21,7 @@ import {
 import { ExecutiveMetricCard } from "@/components/app/design/ExecutiveMetricCard";
 import { SemanticBadge } from "@/components/ui/semantic-badge";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import {
   getSeverityPresentation,
   getWorkflowStatePresentation,
@@ -155,10 +156,16 @@ export function SuccessCenterPanel({ labels, locale, methodologyHref }: Props) {
         >
           ← {labels.backToSupport}
         </Link>
-        <div className="space-y-2">
-          <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
-          <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
-          <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-2">
+            <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
+            <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
+            <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
         {overview ? (
           <p className="rounded-2xl border border-aipify-border bg-aipify-surface-muted/60 px-5 py-4 text-sm leading-relaxed text-aipify-text">
