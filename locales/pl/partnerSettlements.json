@@ -68,7 +68,7 @@
     "documentNumber": "Numer dokumentu",
     "notIssued": "Niewystawiony",
     "coreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu.",
-    "issueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki Core nie nada numeru i nie zweryfikuje podstawy podatkowej.",
+    "issueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki numer dokumentu nie zostanie nadany i podstawa podatkowa nie zostanie zweryfikowana.",
     "taxPending": "Rozliczenie podatku wymaga weryfikacji. Podgląd nie podaje kwoty podatku.",
     "paymentUnavailable": "Data i referencja płatności pojawiają się po zapisaniu potwierdzonej wypłaty bankowej.",
     "paidConfirm": "Potwierdzam, że wypłata bankowa została wykonana",

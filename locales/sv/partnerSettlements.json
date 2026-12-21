@@ -68,7 +68,7 @@
     "documentNumber": "Dokumentnummer",
     "notIssued": "Inte utfärdat",
     "coreActivation": "Dokumentutfärdande förblir stängt tills Aipify kan tilldela ett dokumentnummer.",
-    "issueBlocked": "Ett numrerat dokument kan inte utfärdas förrän Core tilldelar numret och skatteunderlaget är verifierat.",
+    "issueBlocked": "Ett numrerat dokument kan inte utfärdas förrän dokumentnumret är tilldelat och skatteunderlaget är verifierat.",
     "taxPending": "Skattehantering kräver verifiering. Förhandsvisningen anger inget skattebelopp.",
     "paymentUnavailable": "Betalningsdatum och referens visas efter att en bekräftad bankutbetalning har lagrats.",
     "paidConfirm": "Jag bekräftar att bankutbetalningen är genomförd",

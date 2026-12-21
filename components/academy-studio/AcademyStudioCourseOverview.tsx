@@ -1,6 +1,7 @@
 "use client";
 
 import { AipifyAlert } from "@/components/partners-portal/design/AipifyAlert";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AcademyStudioSelect } from "@/components/academy-studio/AcademyStudioSelect";
 import {
   academyStudioExamCountDisplay,
@@ -57,6 +58,27 @@ function productLabel(course: AcademyCourse, locale: string, fallback: string): 
     return academyProductDisplayName(course.product_key, locale);
   }
   return course.product_key || fallback;
+}
+
+function courseStatusKind(status: AcademyCourse["status"]) {
+  if (status === "published") return "completed" as const;
+  if (status === "archived") return "restricted" as const;
+  return "waiting" as const;
+}
+
+function pageRangeLabel(
+  labels: AcademyStudioLabels,
+  page: number,
+  pageSize: number,
+  total: number,
+): string {
+  if (total < 1) return "";
+  const from = page * pageSize + 1;
+  const to = Math.min(total, page * pageSize + pageSize);
+  return (labels.pageRange ?? "{from}–{to} / {total}")
+    .replace("{from}", String(from))
+    .replace("{to}", String(to))
+    .replace("{total}", String(total));
 }
 
 export function AcademyStudioCourseOverview({
@@ -127,65 +149,83 @@ export function AcademyStudioCourseOverview({
           <dd className="mt-1 text-xl font-semibold text-gray-900">{questions}</dd>
         </div>
       </dl>
-      <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-        <input
-          value={query}
-          onChange={(event) => onQuery(event.target.value)}
-          placeholder={labels.searchCourses ?? labels.table.title}
-          className="min-h-10 rounded-lg border border-gray-200 px-3 py-2 text-sm"
-        />
-        <AcademyStudioSelect
-          value={statusFilter}
-          onChange={onStatusFilter}
-          label={labels.table.status}
-          options={[
-            { value: "all", label: labels.filterAllStatuses ?? labels.table.status },
-            { value: "draft", label: labels.courseStatuses.draft },
-            { value: "published", label: labels.courseStatuses.published },
-            { value: "archived", label: labels.courseStatuses.archived },
-          ]}
-        />
-        <AcademyStudioSelect
-          value={productFilter}
-          onChange={onProductFilter}
-          label={labels.selectProduct ?? labels.table.title}
-          options={[
-            { value: "all", label: labels.filterAllProducts ?? labels.selectProduct ?? labels.table.title },
-            ...productOptions,
-          ]}
-        />
-        <AcademyStudioSelect
-          value={categoryFilter}
-          onChange={onCategoryFilter}
-          label={labels.sections.categories ?? labels.table.title}
-          options={[
-            { value: "all", label: labels.filterAllCategories ?? labels.sections.categories ?? labels.table.title },
-            ...categories.map((category) => ({ value: category.id, label: category.title })),
-          ]}
-        />
-        <AcademyStudioSelect
-          value={audienceFilter}
-          onChange={onAudienceFilter}
-          label={labels.table.audience}
-          options={[
-            { value: "all", label: labels.filterAllAudiences ?? labels.table.audience },
-            { value: "customers", label: labels.audiences.customers },
-            { value: "growth_partners", label: labels.audiences.growth_partners },
-            { value: "both", label: labels.audienceBoth ?? labels.audiences.customers },
-          ]}
-        />
-        <AcademyStudioSelect
-          value={languageFilter}
-          onChange={onLanguageFilter}
-          label={labels.table.language}
-          options={[
-            { value: "all", label: labels.filterAllLanguages ?? labels.table.language },
-            ...languages.map((language) => ({
-              value: language,
-              label: academyStudioLanguageLabel(language, labels, locale),
-            })),
-          ]}
-        />
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.filterSearch ?? labels.searchCourses ?? labels.table.title}</span>
+          <input
+            value={query}
+            onChange={(event) => onQuery(event.target.value)}
+            placeholder={labels.searchCourses ?? labels.table.title}
+            className="min-h-10 rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.table.status}</span>
+          <AcademyStudioSelect
+            value={statusFilter}
+            onChange={onStatusFilter}
+            label={labels.table.status}
+            options={[
+              { value: "all", label: labels.filterAllStatuses ?? labels.table.status },
+              { value: "draft", label: labels.courseStatuses.draft },
+              { value: "published", label: labels.courseStatuses.published },
+              { value: "archived", label: labels.courseStatuses.archived },
+            ]}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.selectProduct ?? labels.table.title}</span>
+          <AcademyStudioSelect
+            value={productFilter}
+            onChange={onProductFilter}
+            label={labels.selectProduct ?? labels.table.title}
+            options={[
+              { value: "all", label: labels.filterAllProducts ?? labels.selectProduct ?? labels.table.title },
+              ...productOptions,
+            ]}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.sections.categories ?? labels.table.title}</span>
+          <AcademyStudioSelect
+            value={categoryFilter}
+            onChange={onCategoryFilter}
+            label={labels.sections.categories ?? labels.table.title}
+            options={[
+              { value: "all", label: labels.filterAllCategories ?? labels.sections.categories ?? labels.table.title },
+              ...categories.map((category) => ({ value: category.id, label: category.title })),
+            ]}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.table.audience}</span>
+          <AcademyStudioSelect
+            value={audienceFilter}
+            onChange={onAudienceFilter}
+            label={labels.table.audience}
+            options={[
+              { value: "all", label: labels.filterAllAudiences ?? labels.table.audience },
+              { value: "customers", label: labels.audiences.customers },
+              { value: "growth_partners", label: labels.audiences.growth_partners },
+              { value: "both", label: labels.audienceBoth ?? labels.audiences.customers },
+            ]}
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.table.language}</span>
+          <AcademyStudioSelect
+            value={languageFilter}
+            onChange={onLanguageFilter}
+            label={labels.table.language}
+            options={[
+              { value: "all", label: labels.filterAllLanguages ?? labels.table.language },
+              ...languages.map((language) => ({
+                value: language,
+                label: academyStudioLanguageLabel(language, labels, locale),
+              })),
+            ]}
+          />
+        </label>
       </div>
       {courses.length === 0 ? (
         <AipifyAlert
@@ -203,24 +243,27 @@ export function AcademyStudioCourseOverview({
           {pageRows.map((course) => {
             const exam = academyStudioExamCountDisplay({ storedStudioCount: course.exam_question_count });
             return (
-              <li key={course.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4">
+              <li key={course.id} className="flex flex-wrap items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
                 {course.cover_url ? (
                   // eslint-disable-next-line @next/next/no-img-element -- overview thumbnail uses stored cover
                   <img
                     src={course.cover_url}
                     alt={course.cover_alt || courseTitle(course, locale)}
-                    className="h-16 w-28 rounded-lg object-cover"
+                    className="h-16 w-28 shrink-0 rounded-lg object-cover"
                   />
                 ) : (
-                  <div className="flex h-16 w-28 items-center justify-center rounded-lg bg-gray-50 text-xs text-gray-500">
+                  <div className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg bg-[#F0EAFE] text-xs text-[#5B21B6]">
                     {labels.courseCoverEmpty ?? labels.courseCover}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-gray-900">{courseTitle(course, locale)}</p>
-                  <p className="mt-1 text-xs text-gray-600">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-semibold text-gray-900">{courseTitle(course, locale)}</p>
+                    <AipifyStatusBadge kind={courseStatusKind(course.status)} label={labels.courseStatuses[course.status]} />
+                  </div>
+                  <p className="mt-1 text-sm text-gray-700">
                     {productLabel(course, locale, labels.selectProduct ?? "")} · {labels.audiences[course.audience]} ·{" "}
-                    {labels.courseStatuses[course.status]} · {academyStudioLanguageLabel(course.language, labels, locale)}
+                    {academyStudioLanguageLabel(course.language, labels, locale)}
                   </p>
                   <p className="mt-1 text-xs text-gray-500">
                     {labels.table.duration}: {course.estimated_duration_minutes} · {labels.table.modules}:{" "}
@@ -245,6 +288,9 @@ export function AcademyStudioCourseOverview({
           })}
         </ul>
       )}
+      {courses.length > 0 ? (
+        <p className="text-xs text-gray-600">{pageRangeLabel(labels, page, PAGE_SIZE, courses.length)}</p>
+      ) : null}
       {courses.length > PAGE_SIZE ? (
         <div className="flex flex-wrap gap-2">
           <button

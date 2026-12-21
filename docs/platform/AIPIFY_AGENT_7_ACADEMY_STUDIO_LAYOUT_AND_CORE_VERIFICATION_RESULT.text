@@ -191,3 +191,51 @@ The leftover draft Studio course remains draft. Live covers were not seeded.
 
 See docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_YES_PACK.text
 Proposed Staging token YES_STAGING_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_V1 is unissued.
+
+OWNER QA DESIGN V2 — 21.12.2026
+Source: AIPIFY_ACADEMY_STUDIO_OWNER_QA_DESIGN_V2
+This addendum polishes the existing Platform and merchant Studio.
+No new Academy engine, queue, or parallel data source was created.
+Course overview, one-course workspace, and the seven tabs remain.
+
+OWNER_QA_DESIGN_V2=PARTIAL, ordinary design code implemented locally; not LIVE; authenticated visual QA BLOCKED
+COURSE_COVER_SAVE_AND_CORRECT_SELLER_CARD=BLOCKED, Production cover SQL unapplied; authenticated seller-card E2E unverified
+DYNAMIC_GLC_AND_PUBLISHED_LEARNER_LOCALE=BLOCKED, durable GLC catalog empty; Production locale RPC missing; bootstrap is not PASS
+NEW_PLATFORM_AND_MERCHANT_COURSE_E2E=BLOCKED, no authorized Staging admin/seller fixture session
+PROGRESS_EXAM_FAIL_PASS_AND_STATS=BLOCKED
+CERTIFICATE_AND_HISTORICAL_DATA_PRESERVED=PASS on readonly counts; authenticated regression unverified
+AUTHENTICATED_STAGING_E2E=BLOCKED
+AUTHENTICATED_PRODUCTION_READONLY=BLOCKED, /app/academy/studio still resolves to the personal workspace
+ORDINARY_CODE_LIVE=false for this V2 design addendum until CI, merge, and both Production aliases are Ready
+PROTECTED_APPROVAL_PENDING=true for Production course-cover pack and Staging progress updated_at pack
+FUNCTIONAL_COMPLETE=false
+OVERALL_COMPLETE=false
+
+Design changes:
+  Overview keeps compact rows and live KPI counts from the current Studio scope.
+  Filters now have visible labels. Status uses AipifyStatusBadge. Page range is shown.
+  Details use two desktop columns. Course image save stays separate from course-detail save.
+  Cover upload shows preview, byte progress, and concrete rejection errors.
+  Prepare remains a dry-run plan. Translate with Kompis reports that paid translation is closed.
+  Learner illustrations remain fallback until a published Core cover exists.
+  Chapters auto-select the first chapter. Empty lists offer create first chapter.
+  Move/remove use compact icon actions with aria labels and remove confirmation.
+  Question bank uses a white table, filtered range, and a focused editor.
+  Exam uses KPI cards. NULL/0 remains Ikke konfigurert. Legacy draw is shown, not written back.
+  0 percent remains valid. Count must be positive and within the bank when configuring.
+  Language tab lists GLC/Core locales with flags and honest original/not-translated status.
+  Prepare/translate remain dry-run. Paid translation stays closed.
+  Publish shows real status, audience, language, published time when present, and blockers.
+  Unpublish/archive require confirmation. Preview uses AcademyModuleContentView.
+  Materials list type, chapter, preview, and authorized open actions.
+  Kompis help opens in place.
+
+Verification:
+  origin/main ebfabfce07c47f4be6876395070cfcc4cdb32eb0
+  Pull request https://github.com/aipify-project/aipify-platform/pull/1461
+  tsc --noEmit PASS
+  owner-qa-design-v2, exam-rules, studio-media, v6-functional-closure contract tests PASS
+  npm run validate:app-i18n:release -- --base 942dbee9592c2de775002c6f62354b5543d5fc4d PASS
+  npm run validate:app-i18n PASS
+  VISUAL_QA_BLOCKED: current browser session is personal; Studio routes do not open.
+  No Production test writes. No SQL applied. Owner courses and images were not overwritten.
