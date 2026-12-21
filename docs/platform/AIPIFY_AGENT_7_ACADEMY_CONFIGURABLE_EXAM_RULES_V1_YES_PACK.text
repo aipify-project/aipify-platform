@@ -28,6 +28,14 @@ ROLLBACK
   supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
   SHA256 f4aa8203a48eeb83da8e01320649c3f74676f8ec781e89282c2319c3ce445f82
 
+GitHub commit SHA
+  ed33fa7225a921ef1d3b1da748915a594cb9132b
+  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/docs/platform/AIPIFY_AGENT_7_ACADEMY_CONFIGURABLE_EXAM_RULES_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/docs/platform/AIPIFY_AGENT_7_ACADEMY_CONFIGURABLE_EXAM_RULES_V1_YES_PACK.text
+
 Proposed tokens, unused until the owner quotes them exactly:
   YES_STAGING_ACADEMY_CONFIGURABLE_EXAM_RULES_V1
   YES_PRODUCTION_ACADEMY_CONFIGURABLE_EXAM_RULES_V1
