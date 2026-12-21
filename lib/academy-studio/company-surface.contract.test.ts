@@ -68,13 +68,51 @@ test("company Studio surface counts only the issuer-scoped course list", () => {
   ]);
 });
 
-test("platform Studio surface keeps Core overview and analytics", () => {
+test("platform Studio surface keeps Core recommendations and audit", () => {
   const parsed = parseAcademyStudioCenter({
     ...leakedAppPayload,
     surface: "platform",
   });
-  assert.equal(parsed.overview?.active_courses, 1);
-  assert.equal(parsed.analytics?.most_difficult_questions[0]?.prompt, "Platform question must not appear");
+  assert.equal(parsed.overview?.active_courses, 0);
+  assert.deepEqual(parsed.analytics?.most_difficult_questions, []);
+  assert.equal(parsed.analytics?.module_drop_off_rate, 0);
   assert.equal(parsed.recommendations?.length, 1);
   assert.equal(parsed.audit?.length, 1);
+});
+
+test("platform Studio counters follow the visible issuer course list", () => {
+  const parsed = parseAcademyStudioCenter({
+    has_access: true,
+    surface: "platform",
+    overview: {
+      active_courses: 1,
+      certified_users: 1,
+      expiring_certifications: 0,
+      completion_rate: 0,
+      courses_requiring_review: 1,
+      recommended_improvements: 0,
+    },
+    default_passing_threshold: 75,
+    courses: [
+      {
+        id: "seed",
+        title: "Growth Partner Onboarding",
+        status: "published",
+        updated_at: "2026-01-01T00:00:00Z",
+        questions: [],
+      },
+      {
+        id: "c1",
+        title: "Kompis Web – Sales certification",
+        status: "published",
+        updated_at: "2026-12-18T00:00:00Z",
+        questions: [{ id: "q1", prompt: "Issued question", difficulty_score: 40, options: [] }],
+      },
+    ],
+  });
+  assert.equal(parsed.courses?.length, 1);
+  assert.equal(parsed.overview?.active_courses, 1);
+  assert.equal(parsed.overview?.certified_users, 1);
+  assert.equal(parsed.overview?.courses_requiring_review, 0);
+  assert.equal(parsed.default_passing_threshold, undefined);
 });

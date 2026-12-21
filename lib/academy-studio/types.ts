@@ -33,6 +33,7 @@ export type AcademyQuestion = {
   question_type: QuestionType;
   prompt: string;
   options: unknown[];
+  correct_answer?: string | null;
   difficulty_score: number;
 };
 
@@ -261,4 +262,15 @@ export type AcademyStudioLabels = {
   translationPlanReady?: string;
   translationPlanFailed?: string;
   translationReviewRequired?: string;
+  editQuestion?: string;
+  addQuestion?: string;
+  saveQuestion?: string;
+  removeQuestion?: string;
+  questionPrompt?: string;
+  questionOption?: string;
+  questionCorrectAnswer?: string;
+  questionsEmpty?: string;
+  questionsUnavailable?: string;
+  questionSaved?: string;
+  questionRemoved?: string;
 };

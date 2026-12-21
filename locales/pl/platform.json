@@ -12003,6 +12003,17 @@
     "examRulesInvalid": "Podaj dodatnią liczbę pytań oraz próg zaliczenia od 0 do 100 procent.",
     "examRulesBankTooSmall": "Dodaj wystarczającą liczbę pytań do banku kursu przed publikacją lub rozpoczęciem egzaminu.",
     "examRulesStoragePending": "Reguł egzaminu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany.",
-    "productStoragePending": "Wybranego produktu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany."
+    "productStoragePending": "Wybranego produktu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany.",
+    "editQuestion": "Edytuj pytanie",
+    "addQuestion": "Dodaj pytanie",
+    "saveQuestion": "Zapisz pytanie",
+    "removeQuestion": "Usuń pytanie",
+    "questionPrompt": "Pytanie",
+    "questionOption": "Odpowiedź",
+    "questionCorrectAnswer": "Poprawna odpowiedź",
+    "questionsEmpty": "W banku tego kursu nie ma jeszcze pytań.",
+    "questionsUnavailable": "Bank pytań nie może zostać jeszcze zaktualizowany. Spróbuj ponownie po aktualizacji zapisu kursu.",
+    "questionSaved": "Pytanie zapisane.",
+    "questionRemoved": "Pytanie usunięte."
   }
 }

@@ -3,6 +3,7 @@ import { parseAcademyStudioCenter } from "@/lib/academy-studio";
 import { buildAcademyModuleContent } from "@/lib/academy-studio/module-content";
 import { isMissingAcademyRpcError } from "@/lib/aipify/academy/legacy-rpc";
 import { createClient } from "@/lib/supabase/server";
+import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
 function asString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
@@ -70,12 +71,49 @@ export async function POST(request: Request) {
         links: Array.isArray(body.links) ? (body.links as Array<{ label: string; href: string }>) : [],
         files: Array.isArray(body.files) ? (body.files as Array<{ label: string; href: string }>) : [],
       });
+      let mergedContent: Record<string, unknown> = { ...content };
+      const moduleId = asString(body.module_id);
+      if (moduleId) {
+        const admin = createServiceRoleClient();
+        const { data: existing } = await admin
+          .from("academy_studio_modules")
+          .select("content, course_id")
+          .eq("id", moduleId)
+          .eq("course_id", courseId)
+          .maybeSingle();
+        const previous =
+          existing?.content && typeof existing.content === "object" && !Array.isArray(existing.content)
+            ? (existing.content as Record<string, unknown>)
+            : {};
+        const { data: course } = await admin
+          .from("academy_studio_courses")
+          .select("language")
+          .eq("id", courseId)
+          .maybeSingle();
+        const language = typeof course?.language === "string" && course.language ? course.language : "en";
+        const previousBodies =
+          previous.bodies && typeof previous.bodies === "object" && !Array.isArray(previous.bodies)
+            ? (previous.bodies as Record<string, unknown>)
+            : {};
+        const previousTitles =
+          previous.titles && typeof previous.titles === "object" && !Array.isArray(previous.titles)
+            ? (previous.titles as Record<string, unknown>)
+            : {};
+        mergedContent = {
+          ...previous,
+          ...content,
+          lesson_id: previous.lesson_id,
+          titles: { ...previousTitles, [language]: title },
+          bodies: { ...previousBodies, [language]: content.body },
+          contains_planned_catalog_facts: previous.contains_planned_catalog_facts === true,
+        };
+      }
       const upserted = await supabase.rpc("upsert_academy_studio_module", {
         p_course_id: courseId,
         p_title: title,
         p_module_id: asString(body.module_id) ?? null,
         p_module_type: asString(body.module_type) ?? "reading",
-        p_content: content,
+        p_content: mergedContent,
         p_estimated_minutes: Number(body.estimated_minutes ?? 15),
         p_module_order: body.module_order == null ? null : Number(body.module_order),
       });

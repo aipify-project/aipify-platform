@@ -318,7 +318,18 @@
     "examRulesInvalid": "Indique un número positivo de preguntas y una nota de aprobado de 0 a 100 por ciento.",
     "examRulesBankTooSmall": "Añada suficientes preguntas al banco del curso antes de publicar o iniciar el examen.",
     "examRulesStoragePending": "Las reglas del examen aún no se pudieron guardar. Inténtelo de nuevo cuando el almacenamiento del curso esté actualizado.",
-    "productStoragePending": "El producto seleccionado aún no se pudo guardar. Inténtelo de nuevo cuando el almacenamiento del curso esté actualizado."
+    "productStoragePending": "El producto seleccionado aún no se pudo guardar. Inténtelo de nuevo cuando el almacenamiento del curso esté actualizado.",
+    "editQuestion": "Editar pregunta",
+    "addQuestion": "Añadir pregunta",
+    "saveQuestion": "Guardar pregunta",
+    "removeQuestion": "Eliminar pregunta",
+    "questionPrompt": "Pregunta",
+    "questionOption": "Respuesta",
+    "questionCorrectAnswer": "Respuesta correcta",
+    "questionsEmpty": "Todavía no hay preguntas en el banco de este curso.",
+    "questionsUnavailable": "El banco de preguntas aún no se puede actualizar. Inténtelo de nuevo cuando el almacenamiento del curso esté disponible.",
+    "questionSaved": "Pregunta guardada.",
+    "questionRemoved": "Pregunta eliminada."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

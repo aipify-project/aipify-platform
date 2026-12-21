@@ -11783,6 +11783,17 @@
     "examRulesInvalid": "Oppgi et positivt antall spørsmål og en beståttgrense fra 0 til 100 prosent.",
     "examRulesBankTooSmall": "Legg til nok spørsmål i kursbanken før publisering eller eksamensstart.",
     "examRulesStoragePending": "Eksamensreglene kunne ikke lagres ennå. Prøv igjen når kurslagringen er oppdatert.",
-    "productStoragePending": "Det valgte produktet kunne ikke lagres ennå. Prøv igjen når kurslagringen er oppdatert."
+    "productStoragePending": "Det valgte produktet kunne ikke lagres ennå. Prøv igjen når kurslagringen er oppdatert.",
+    "editQuestion": "Rediger spørsmål",
+    "addQuestion": "Legg til spørsmål",
+    "saveQuestion": "Lagre spørsmål",
+    "removeQuestion": "Fjern spørsmål",
+    "questionPrompt": "Spørsmål",
+    "questionOption": "Svar",
+    "questionCorrectAnswer": "Riktig svar",
+    "questionsEmpty": "Ingen spørsmål i denne kursbanken ennå.",
+    "questionsUnavailable": "Spørsmålsbanken kan ikke oppdateres ennå. Prøv igjen når kurslagringen er oppdatert.",
+    "questionSaved": "Spørsmålet er lagret.",
+    "questionRemoved": "Spørsmålet er fjernet."
   }
 }

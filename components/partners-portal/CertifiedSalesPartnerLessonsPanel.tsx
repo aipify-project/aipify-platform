@@ -6,6 +6,7 @@ import {
   buildAcademyProductPresentation,
   fillAcademyTemplate,
   pickLocale,
+  type CspAcademyLesson,
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner/academy";
 import { InteractiveLearningShell } from "@/components/partners-portal/academy/InteractiveLearningShell";
@@ -93,10 +94,11 @@ export function CertifiedSalesPartnerLessonsPanel({
     () => buildAcademyProductPresentation(productId, locale),
     [locale, productId],
   );
-  const lessons = useMemo(
-    () => presentation.lessons.slice().sort((a, b) => a.order - b.order),
-    [presentation.lessons],
-  );
+  const [coreLessons, setCoreLessons] = useState<CspAcademyLesson[] | null>(null);
+  const lessons = useMemo(() => {
+    const source = coreLessons && coreLessons.length > 0 ? coreLessons : presentation.lessons;
+    return source.slice().sort((a, b) => a.order - b.order);
+  }, [coreLessons, presentation.lessons]);
   const copyValues = useMemo(
     () => ({
       product: presentation.productName,
@@ -113,6 +115,30 @@ export function CertifiedSalesPartnerLessonsPanel({
   const [stepIndex, setStepIndex] = useState(0);
   /** Mobile outline collapses; desktop chapter rail stays visible. */
   const [outlineOpen, setOutlineOpen] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setCoreLessons(null);
+    void fetch(`/api/certified-sales-partner/academy/lessons?product_key=${encodeURIComponent(productId)}`, {
+      credentials: "same-origin",
+    })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        return (await response.json()) as { lessons?: CspAcademyLesson[] };
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        if (Array.isArray(payload?.lessons) && payload.lessons.length > 0) {
+          setCoreLessons(payload.lessons);
+        }
+      })
+      .catch(() => {
+        // Issued lesson files remain until Core Studio modules are linked.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [productId]);
 
   useEffect(() => {
     const first = lessons[0]?.id ?? "";
@@ -137,10 +163,19 @@ export function CertifiedSalesPartnerLessonsPanel({
 
   function markComplete() {
     if (!active || examLocked) return;
+    const lessonId = active.id;
     setCompleted((prev) => {
-      const next = { ...prev, [active.id]: true };
+      const next = { ...prev, [lessonId]: true };
       writeCompleted(productId, next);
       return next;
+    });
+    void fetch("/api/certified-sales-partner/academy/progress", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ product_key: productId, lesson_id: lessonId }),
+    }).catch(() => {
+      // Local completion remains until Core Studio modules are linked.
     });
   }
 

@@ -11507,6 +11507,17 @@
     "examRulesInvalid": "Angiv et positivt antal spørgsmål og en beståelsesgrænse fra 0 til 100 procent.",
     "examRulesBankTooSmall": "Tilføj nok spørgsmål til kursbanken før publicering eller eksamensstart.",
     "examRulesStoragePending": "Eksamensreglerne kunne ikke gemmes endnu. Prøv igen, når kurslageret er opdateret.",
-    "productStoragePending": "Det valgte produkt kunne ikke gemmes endnu. Prøv igen, når kurslageret er opdateret."
+    "productStoragePending": "Det valgte produkt kunne ikke gemmes endnu. Prøv igen, når kurslageret er opdateret.",
+    "editQuestion": "Rediger spørgsmål",
+    "addQuestion": "Tilføj spørgsmål",
+    "saveQuestion": "Gem spørgsmål",
+    "removeQuestion": "Fjern spørgsmål",
+    "questionPrompt": "Spørgsmål",
+    "questionOption": "Svar",
+    "questionCorrectAnswer": "Rigtigt svar",
+    "questionsEmpty": "Ingen spørgsmål i denne kursusbank endnu.",
+    "questionsUnavailable": "Spørgsmålsbanken kan ikke opdateres endnu. Prøv igen, når kursuslageret er opdateret.",
+    "questionSaved": "Spørgsmålet er gemt.",
+    "questionRemoved": "Spørgsmålet er fjernet."
   }
 }

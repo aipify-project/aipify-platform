@@ -1,18 +1,11 @@
 /**
  * Eligible Academy course catalog for the seller hub.
  *
- * Prefer Core RPC `csp_list_eligible_academy_courses` when available so Platform/APP
- * published courses appear without frontend registration or redeploy.
- * Until Agent 1 lands that RPC, fall back to the three published Aipify tracks with
- * platform issuer identity (honest fallback — not a fake empty catalog).
+ * Authoritative source is Core RPC `csp_list_eligible_academy_courses`.
+ * Missing Core payload fails closed. Do not invent an operational fallback catalog.
  */
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
-import {
-  ACADEMY_VISIBLE_PRODUCT_TABS,
-  buildAcademyProductPresentation,
-} from "./product-presentation";
-import { academyCourseDisplayTitle, resolveAcademyCatalogTitle } from "./product-labels";
-import type { CspAcademyProductId } from "./types";
+import { resolveAcademyCatalogTitle } from "./product-labels";
 
 export type EligibleAcademyCourseIssuer = {
   kind: "platform" | "company";
@@ -23,7 +16,7 @@ export type EligibleAcademyCourseIssuer = {
 };
 
 export type EligibleAcademyCourse = {
-  /** Stable course key from Core (or built-in track key). */
+  /** Stable course key from Core. */
   courseKey: string;
   /** Product family key used for certification / deep links. */
   productKey: string;
@@ -39,56 +32,16 @@ export type EligibleAcademyCourse = {
   issuerOrganizationId: string | null;
   /** True when lesson/exam content is available in this APP build. */
   contentAvailable: boolean;
-  source: "core_rpc" | "builtin_fallback";
+  source: "core_rpc";
 };
 
 export type EligibleAcademyCatalogResult = {
   ready: boolean;
   courses: EligibleAcademyCourse[];
-  /** When Core RPC is missing, UI may show fallback notice. */
+  /** Always false after Core catalog is the only operational source. */
   usingFallback: boolean;
   error: string | null;
 };
-
-const COURSE_ART: Record<CspAcademyProductId, string> = {
-  kompis_web: "/brand/academy/kompis_web.svg",
-  kompis_bedrift: "/brand/academy/kompis_bedrift.svg",
-  sales_partner: "/brand/academy/sales_partner.svg",
-};
-
-function platformIssuer(): EligibleAcademyCourseIssuer {
-  return {
-    kind: "platform",
-    legalName: COMPANY_CONFIG.legalCompanyName,
-    organizationNumber: COMPANY_CONFIG.organizationNumber,
-    country: COMPANY_CONFIG.country,
-    logoUrl: null,
-  };
-}
-
-function builtinFallbackCourses(
-  locale: string,
-  blurbs: Record<CspAcademyProductId, string>,
-): EligibleAcademyCourse[] {
-  return ACADEMY_VISIBLE_PRODUCT_TABS.map((productKey) => {
-    const presentation = buildAcademyProductPresentation(productKey, locale);
-    return {
-      courseKey: `${productKey}_v1`,
-      productKey,
-      title: academyCourseDisplayTitle(productKey, locale),
-      summary: blurbs[productKey] ?? "",
-      chapterCount: presentation.lessons.length,
-      examQuestionCount: presentation.questionsPerAttempt,
-      passCorrect: presentation.passCorrect,
-      passScorePct: presentation.passScorePct,
-      artworkUrl: COURSE_ART[productKey],
-      issuer: platformIssuer(),
-      issuerOrganizationId: null,
-      contentAvailable: true,
-      source: "builtin_fallback" as const,
-    };
-  });
-}
 
 function parseCoreCourseRow(row: unknown, locale: string): EligibleAcademyCourse | null {
   if (!row || typeof row !== "object") return null;
@@ -158,49 +111,55 @@ function parseCoreCourseRow(row: unknown, locale: string): EligibleAcademyCourse
 }
 
 /**
- * Build catalog for hub. Pass optional Core RPC payload when the loader has it.
- * Without Core payload → builtin three Aipify tracks (fallback).
+ * Build catalog for hub from the Core RPC payload.
+ * Without a Core payload the catalog is unavailable.
  */
 export function buildEligibleAcademyCatalog(input: {
   locale: string;
-  blurbs: Record<CspAcademyProductId, string>;
+  blurbs?: Record<string, string>;
   corePayload?: unknown;
 }): EligibleAcademyCatalogResult {
-  if (input.corePayload != null) {
-    const root =
-      typeof input.corePayload === "object" && input.corePayload !== null
-        ? (input.corePayload as Record<string, unknown>)
-        : null;
-    if (root && root.ok === false) {
-      return {
-        ready: false,
-        courses: [],
-        usingFallback: false,
-        error: typeof root.error === "string" ? root.error : "catalog_denied",
-      };
-    }
-    const list = Array.isArray(root?.courses)
-      ? root!.courses
-      : Array.isArray(input.corePayload)
-        ? input.corePayload
-        : null;
-    if (list) {
-      const courses = list
-        .map((row) => parseCoreCourseRow(row, input.locale))
-        .filter((c): c is EligibleAcademyCourse => Boolean(c));
-      return {
-        ready: true,
-        courses,
-        usingFallback: false,
-        error: null,
-      };
-    }
+  if (input.corePayload == null) {
+    return {
+      ready: false,
+      courses: [],
+      usingFallback: false,
+      error: "catalog_unavailable",
+    };
   }
 
+  const root =
+    typeof input.corePayload === "object" && input.corePayload !== null
+      ? (input.corePayload as Record<string, unknown>)
+      : null;
+  if (root && root.ok === false) {
+    return {
+      ready: false,
+      courses: [],
+      usingFallback: false,
+      error: typeof root.error === "string" ? root.error : "catalog_denied",
+    };
+  }
+  const list = Array.isArray(root?.courses)
+    ? root!.courses
+    : Array.isArray(input.corePayload)
+      ? input.corePayload
+      : null;
+  if (!list) {
+    return {
+      ready: false,
+      courses: [],
+      usingFallback: false,
+      error: "catalog_unavailable",
+    };
+  }
+  const courses = list
+    .map((row) => parseCoreCourseRow(row, input.locale))
+    .filter((c): c is EligibleAcademyCourse => Boolean(c));
   return {
     ready: true,
-    courses: builtinFallbackCourses(input.locale, input.blurbs),
-    usingFallback: true,
+    courses,
+    usingFallback: false,
     error: null,
   };
 }

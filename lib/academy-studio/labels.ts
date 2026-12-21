@@ -244,5 +244,16 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
     translationPlanReady: t(`${namespace}.translationPlanReady`),
     translationPlanFailed: t(`${namespace}.translationPlanFailed`),
     translationReviewRequired: t(`${namespace}.translationReviewRequired`),
+    editQuestion: t(`${namespace}.editQuestion`),
+    addQuestion: t(`${namespace}.addQuestion`),
+    saveQuestion: t(`${namespace}.saveQuestion`),
+    removeQuestion: t(`${namespace}.removeQuestion`),
+    questionPrompt: t(`${namespace}.questionPrompt`),
+    questionOption: t(`${namespace}.questionOption`),
+    questionCorrectAnswer: t(`${namespace}.questionCorrectAnswer`),
+    questionsEmpty: t(`${namespace}.questionsEmpty`),
+    questionsUnavailable: t(`${namespace}.questionsUnavailable`),
+    questionSaved: t(`${namespace}.questionSaved`),
+    questionRemoved: t(`${namespace}.questionRemoved`),
   };
 }
