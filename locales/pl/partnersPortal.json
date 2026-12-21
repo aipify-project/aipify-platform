@@ -565,7 +565,7 @@
       "statusLabel": "Status sprzedawcy",
       "partnerStatus": {
         "registered": "Zarejestrowany",
-        "under_review": "W trakcie oceny",
+        "under_review": "W trakcie rozpatrywania",
         "needs_information": "Potrzebne dodatkowe informacje",
         "approved": "Aktywny sprzedawca",
         "active": "Aktywny sprzedawca",
@@ -586,7 +586,7 @@
       "balanceNone": "Brak zarejestrowanej prowizji",
       "nextTitle": "Zalecany następny krok",
       "nextBody": {
-        "awaiting_approval": "Aipify rozpatruje Twoje zgłoszenie. Po zatwierdzeniu możesz rozpocząć szkolenie Academy. Osobiste linki sprzedażowe pozostają zamknięte, dopóki certyfikacja nie zostanie ukończona.",
+        "awaiting_approval": "Twój wniosek jest w trakcie rozpatrywania. Po zatwierdzeniu możesz rozpocząć szkolenie Academy. Osobiste linki sprzedażowe pozostają zamknięte, dopóki certyfikacja nie zostanie ukończona.",
         "provide_information": "Aipify potrzebuje dodatkowych informacji, zanim zgłoszenie będzie mogło zostać zatwierdzone. Szczegóły znajdziesz w e-mailu.",
         "not_active": "Twoje konto partnera jest obecnie nieaktywne. Skontaktuj się z Aipify, jeśli masz pytania.",
         "train": "Rozpocznij Aipify Academy. Po zdaniu testu produktowego możesz tworzyć własne linki sprzedażowe.",
@@ -1278,7 +1278,7 @@
       "nextCertificationCta": "Przeglądaj dostępne kursy",
       "shareCopied": "Skopiowano link weryfikacyjny",
       "welcomeTitle": "Witamy w Aipify Sales Academy.",
-      "pendingApplication": "Twoje zgłoszenie jest rozpatrywane. Możesz już rozpocząć szkolenie.",
+      "pendingApplication": "Twój wniosek jest w trakcie rozpatrywania. Academy otworzy się po zatwierdzeniu.",
       "approvedNeedCert": "Zatwierdzono — ukończ certyfikację, aby otworzyć linki sprzedażowe.",
       "passedPendingApproval": "Zdane — oczekuje na zatwierdzenie",
       "certifiedSalesPendingAccess": "Certyfikacja jest ukończona. Linki sprzedażowe otworzą się po potwierdzeniu dostępu sprzedawcy i certyfikatu produktu.",

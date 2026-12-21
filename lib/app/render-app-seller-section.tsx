@@ -34,6 +34,21 @@ export async function renderAppSellerSection(input: {
   );
   labels.title = tApp(`${APP_NS}.${input.titleKey}`);
   labels.subtitle = tApp(`${APP_NS}.${input.subtitleKey}`);
+  labels.notReadyTitle = tApp(`${APP_NS}.workspaceNotReadyTitle`);
+  labels.notReadyBody = tApp(`${APP_NS}.workspaceNotReadyBody`);
+  labels.unauthorizedTitle = tApp(`${APP_NS}.workspaceUnauthorizedTitle`);
+  labels.unauthorizedBody = tApp(`${APP_NS}.workspaceUnauthorizedBody`);
+  labels.notRegisteredTitle = tApp(`${APP_NS}.workspaceNotRegisteredTitle`);
+  labels.notRegisteredBody = tApp(`${APP_NS}.workspaceNotRegisteredBody`);
+  labels.pending.statuses.under_review = {
+    ...labels.pending.statuses.under_review,
+    body: tApp(`${APP_NS}.workspacePendingReviewBody`),
+  };
+  labels.pending.statuses.suspended = {
+    ...labels.pending.statuses.suspended,
+    title: tApp(`${APP_NS}.workspaceSuspendedTitle`),
+    body: tApp(`${APP_NS}.workspaceSuspendedBody`),
+  };
 
   const askKompis = tApp("customerApp.portalStructure.knowledge.askCompanion");
 
