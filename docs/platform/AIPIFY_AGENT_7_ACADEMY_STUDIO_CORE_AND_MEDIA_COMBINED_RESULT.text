@@ -1,30 +1,45 @@
 AIPIFY — AGENT 7 RESULT
-Academy Studio configurable exam rules and image storage
+Academy Studio configurable exam rules, image storage, and seller-catalog adoption
 21 December 2026
 
 This is an Academy partial result for Agent 1.
 It is not the combined V7 RESULT.
 OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 PROTECTED_SQL_APPLIED=false
-CANDIDATE_COMMIT=edf0d9ad60980ad191ac7dba486d63305f5f5ecb
-MERGED_MAIN=ca9742e0d0e073d18be800f8332296bdb73eb76e
+CANDIDATE_COMMIT=dfca7316dd497eb421d9a48189c0cd8cdfcdb20e
 ORDINARY_CODE_LIVE=false
 
+Owner finding:
+  Platform Academy Studio listed no administrable courses
+  APP seller Academy listed the three published Aipify certification courses
+  Root cause: the seller catalog reads published csp_academy_courses
+  Platform Studio reads academy_studio_courses
+  Production Studio had no rows linked to the three seller courses
+  The only remaining non-archived Studio rows were hidden starter titles
+  Seller catalog RPC is present, so the seller list does not need a fallback catalog
+
 Ordinary code:
-  Platform and company Studio create/edit collect question count and 0-100 pass mark
-  0 percent is explicit and valid after a completed test
-  Platform and company Studio create/edit send the selected product
-  Studio reloads the stored product key when Core returns it
-  Chapter image upload is offered first and posts to the authorized Studio media route
-  Until the private bucket exists, upload fail-closes and product-register/URL remain available
-  Until the product setter exists, draft product persistence fail-closes on edit
+  seller catalog uses Core RPC only and fail-closes when Core is unavailable
+  Platform Studio counters follow the visible issuer course list
+  hidden starter titles no longer inflate active-course or review counts
+  hardcoded default pass mark 75 is not shown as a live Studio default
+  fabricated 12.5 drop-off is treated as unverified
+  Studio course cards can administer chapters and questions
+  seller exams prefer complete Core banks and keep the issued banks until Core prompts exist
+  seller lessons prefer linked Studio modules and keep issued lessons until adoption
+  lesson completion posts progress to Core and fail-closes until Studio modules exist
+  chapter saves preserve lesson mapping fields used by the seller panel
 
 Protected packs prepared and not applied:
   exam rules FORWARD SHA256 e71e2afb38a818c5c817b045c7afd7b4cde7a4acd5809e0a55704378ae4f0594
   exam rules VERIFY SHA256 20e437921c19375d698aa46106ab581391e62632e01dc3304e7fc618fe3b9157
   exam rules ROLLBACK SHA256 2c9a593defa3459424afbb336f8ce76efb88ba37273e3c24bd78a449a207bdc4
   Studio media storage FORWARD/VERIFY/ROLLBACK unchanged
+  catalog adoption FORWARD SHA256 fe06b6a0c3c3d0fd96a11d6f282ea264fcdab25e216c363724d317f041488258
+  catalog adoption VERIFY SHA256 3af175cc072ad5d3ea7e7b58ed8555c99ac746b0f0691b0987fe3c1fbfc094fd
+  catalog adoption ROLLBACK SHA256 bf00a7b708fbed26f9f7db98eced27869d0665e2745a9c40113ec7dcfc711553
   combined YES pack AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
 
 Readonly Production baseline still unapplied:
@@ -33,11 +48,22 @@ Readonly Production baseline still unapplied:
   Studio course row does not return csp_product_key
   Studio exam_question_count column absent
   private academy-studio-media bucket absent
+  published platform seller courses 3
+  Studio courses linked to those seller courses 0
   published banks 25/20/20
+  Core question rows still lack full prompt translations
   stored exam_question_count 0
   stored pass_score 80
 
+Until PACK C is applied:
+  Platform Studio cannot administer the three seller courses
+  seller exams and lessons continue to use the issued banks
+  Core progress writeback remains unavailable
+  the whole Studio-to-seller data flow is not verified
+
 CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL
 IMAGE_UPLOAD_LIBRARY_URL=PARTIAL
+PLATFORM_STUDIO_SELLER_CATALOG_UNIFY=PARTIAL
 PROTECTED_APPROVAL_PENDING=true
+FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
