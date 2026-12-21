@@ -43,10 +43,17 @@ assert.match(linksPage, /renderAppSellerSection/);
 assert.doesNotMatch(linksPage, /@\/app\/partners\/referrals\/links\/page/);
 assert.match(read("app/app/sales-partner/leads/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/leads/page.tsx"), /hideHeader/);
+assert.match(read("app/app/sales-partner/leads/page.tsx"), /buildAppSellerEmptyModel/);
+assert.doesNotMatch(read("app/app/sales-partner/leads/page.tsx"), /buildSectionHero/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /customersQualificationNote/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /hideHeader/);
+assert.match(read("app/app/sales-partner/customers/page.tsx"), /buildAppSellerEmptyModel/);
+assert.doesNotMatch(read("app/app/sales-partner/customers/page.tsx"), /buildSectionHero/);
 assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /hideHeader/);
+assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /buildAppSellerEmptyModel/);
+assert.doesNotMatch(read("app/app/sales-partner/pipeline/page.tsx"), /buildSectionHero/);
+assert.doesNotMatch(read("app/app/sales-partner/links/page.tsx"), /buildSectionHero/);
 assert.match(read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"), /AipifyLoader/);
 assert.match(read("lib/certified-sales-partner/attribution-policy.ts"), /sales_partner_commercial/);
 assert.match(read("lib/certified-sales-partner/product-catalog-display.ts"), /sales_partner_commercial/);
@@ -55,6 +62,16 @@ assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /renderAppSellerSe
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\/partners\/settlement\/page/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingTitle/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingVisits/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingNotMeasured/);
+assert.match(
+  read("components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx"),
+  /multiplePrograms/,
+);
+assert.match(
+  read("lib/app-portal/customer-catalog/presentation.ts"),
+  /labels\.purchaseClosed/,
+);
 assert.match(read("app/app/sales-partner/help/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);

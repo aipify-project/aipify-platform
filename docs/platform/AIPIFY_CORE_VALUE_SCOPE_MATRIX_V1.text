@@ -491,15 +491,19 @@ Candidate code on PR 1372. Authenticated Platform retest NOT_RUN.
 
 V7-STORE | APP /app/explore | monthly vs annual
 Canonical store remains /app/explore. Annual savings only on annual interval.
+Unowned published cards with closed checkout show the purchase-closed label, not Available.
 Three-product purchase activation is Agent 1 checkout plus protected flag/SQL YES. Checkout remains closed until that gate.
 Agent 2 does not create prices or open checkout.
 
 V7-FRONTEND | APP /app/sales-partner/* | native APP hosts
 Approved overview leaves application-status layout.
 Help, messages, templates, leads, customers, sales list use native APP headings.
+Leads, customers, and sales lists use APP empty copy. Partner hero duplicates are removed.
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
 List loading uses AipifyLoader rather than an empty card.
+Personal referral asks to select a company only when more than one authorized program has a link.
+Landing visits stay not measured until Core stores a verified visit count. Registrations and sales stay distinct.
 Sales Partner display names and public destination /sales-partner are ready for Core keys
 sales_partner and sales_partner_commercial. Agent 2 does not publish SALE catalog rows.
 

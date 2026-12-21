@@ -3,7 +3,7 @@ import { CertifiedSalesPartnerCustomersPanel } from "@/components/partners-porta
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { buildCspCustomersLabels } from "@/lib/partners-portal/csp-workspace-labels";
-import { buildEmptyModel, buildSectionHero } from "@/lib/partners-portal/sales-experience-content";
+import { buildAppSellerEmptyModel } from "@/lib/app/app-seller-empty-model";
 import {
   isMerchantSellerAccess,
   MERCHANT_SELLER_HOME_PATH,
@@ -40,8 +40,7 @@ export default async function SalesPartnerCustomersPage() {
         <CertifiedSalesPartnerCustomersPanel
           labels={labels}
           locale={locale}
-          guide={buildSectionHero(t, "customers")}
-          emptyModel={buildEmptyModel(t, "customers", "/app/sales-partner/links")}
+          emptyModel={buildAppSellerEmptyModel(tApp, "customers")}
           hideHeader
         />
       );

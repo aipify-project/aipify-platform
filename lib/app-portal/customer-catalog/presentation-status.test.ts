@@ -17,8 +17,19 @@ const labelsEn = buildCustomerCatalogLabels(createTranslator({ customerApp: en }
 const labelsNo = buildCustomerCatalogLabels(createTranslator({ customerApp: no }));
 
 {
-  const available = catalogProductStatus(
+  const closed = catalogProductStatus(
     { state: "not_licensed", lifetime: false, checkoutEnabled: false },
+    labelsEn,
+  );
+  assert.equal(closed.label, "Not open for purchase yet");
+  assert.equal(closed.tone, "coming_later");
+  assert.equal(closed.status, "status.inactive");
+  assert.notEqual(closed.label, "Available");
+}
+
+{
+  const available = catalogProductStatus(
+    { state: "not_licensed", lifetime: false, checkoutEnabled: true },
     labelsEn,
   );
   assert.equal(available.label, "Available");

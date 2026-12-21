@@ -265,10 +265,14 @@ export function SalesPartnerSellerSalesProductsPanel({
         label: only.displayName,
       };
     }
+    const multiplePrograms =
+      Boolean(aipifyToken) && othersWithToken.length > 0
+        ? true
+        : othersWithToken.length > 1;
     return {
       token: null as string | null,
       channel: null as string | null,
-      ambiguous: true,
+      ambiguous: multiplePrograms,
       label: null as string | null,
     };
   }, [

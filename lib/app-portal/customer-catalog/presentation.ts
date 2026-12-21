@@ -66,7 +66,9 @@ export type CatalogAvailabilityPresentation = {
 
 /**
  * Catalog publication status — separate from purchase eligibility and workspace license details.
- * Unowned published products → Available. Owned → Active license (or paused/expired when known).
+ * Unowned published products with open checkout → Available.
+ * Unowned published products with closed checkout → purchase-closed label.
+ * Owned → Active license (or paused/expired when known).
  * Never fold unknown into Available (would invent ownership).
  */
 export function catalogProductStatus(
@@ -101,7 +103,13 @@ export function catalogProductStatus(
     return { status: "status.inactive", label: labels.stateComingLater, tone: "coming_later" };
   }
   if (product.state === "not_licensed") {
-    // Published / browseable unowned card — Available (checkout may still be restricted).
+    if (!product.checkoutEnabled) {
+      return {
+        status: "status.inactive",
+        label: labels.purchaseClosed,
+        tone: "coming_later",
+      };
+    }
     return { status: "status.success", label: labels.stateAvailable, tone: "available" };
   }
   return { status: "status.unknown", label: labels.stateUnknown, tone: "unknown" };

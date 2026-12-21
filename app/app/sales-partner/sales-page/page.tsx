@@ -179,10 +179,10 @@ export default async function AppSalesPartnerSalesPageAlias() {
           </Link>
         </div>
 
-        <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+        <dl className="mt-5 grid gap-3 sm:grid-cols-3">
           <div>
-            <dt className="text-sm font-semibold">{t(`${ns}.overviewRegisteredSales`)}</dt>
-            <dd>{salesMeasured && view ? String(view.salesTotal) : t(`${ns}.landingNotMeasured`)}</dd>
+            <dt className="text-sm font-semibold">{t(`${ns}.landingVisits`)}</dt>
+            <dd>{t(`${ns}.landingNotMeasured`)}</dd>
           </div>
           <div>
             <dt className="text-sm font-semibold">{t(`${ns}.overviewPotentialCustomers`)}</dt>
@@ -191,6 +191,10 @@ export default async function AppSalesPartnerSalesPageAlias() {
                 ? t(`${ns}.landingUnavailable`)
                 : String(potentialCustomers)}
             </dd>
+          </div>
+          <div>
+            <dt className="text-sm font-semibold">{t(`${ns}.overviewRegisteredSales`)}</dt>
+            <dd>{salesMeasured && view ? String(view.salesTotal) : t(`${ns}.landingNotMeasured`)}</dd>
           </div>
         </dl>
       </section>

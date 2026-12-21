@@ -13,7 +13,7 @@ import { loadSellerMerchantCatalogForPanel } from "@/lib/sales-partner-commercia
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import { buildCspLinkLabels } from "@/lib/partners-portal/csp-workspace-labels";
-import { buildLinkGuide, buildSectionHero } from "@/lib/partners-portal/sales-experience-content";
+import { buildLinkGuide } from "@/lib/partners-portal/sales-experience-content";
 
 export default async function SalesPartnerLinksPage() {
   const access = await resolveCommercialPanelAccess();
@@ -100,7 +100,6 @@ export default async function SalesPartnerLinksPage() {
         <CertifiedSalesPartnerLinkPanel
           labels={labels}
           locale={locale}
-          guide={buildSectionHero(t, "links")}
           attribution={buildLinkGuide(t)}
         />
       );

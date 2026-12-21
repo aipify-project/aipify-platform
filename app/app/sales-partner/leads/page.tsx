@@ -1,7 +1,7 @@
 import { CertifiedSalesPartnerLeadsPanel } from "@/components/partners-portal/CertifiedSalesPartnerLeadsPanel";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { buildCspLeadsLabels } from "@/lib/partners-portal/csp-workspace-labels";
-import { buildEmptyModel, buildSectionHero } from "@/lib/partners-portal/sales-experience-content";
+import { buildAppSellerEmptyModel } from "@/lib/app/app-seller-empty-model";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
 
 export default async function SalesPartnerLeadsPage() {
@@ -17,8 +17,7 @@ export default async function SalesPartnerLeadsPage() {
         <CertifiedSalesPartnerLeadsPanel
           labels={labels}
           locale={locale}
-          guide={buildSectionHero(t, "leads")}
-          emptyModel={buildEmptyModel(t, "leads", "/app/sales-partner/links")}
+          emptyModel={buildAppSellerEmptyModel(tApp, "leads")}
           hideHeader
         />
       );
