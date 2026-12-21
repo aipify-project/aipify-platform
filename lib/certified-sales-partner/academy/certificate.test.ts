@@ -27,7 +27,7 @@ test("metadata takes issuer, org number and country from COMPANY_CONFIG", () => 
   assert.equal(meta.productId, "kompis_web");
   assert.equal(meta.productName, "Kompis Web");
   assert.equal(meta.productLabel, "Certified Aipify Sales Partner – Kompis Web");
-  assert.equal(CSP_CERTIFICATE_PRODUCT_LABEL, "Certified Aipify Sales Partner – Buddy Web");
+  assert.equal(CSP_CERTIFICATE_PRODUCT_LABEL, "Certified Aipify Sales Partner – Kompis Web");
   assert.equal(meta.passedAt, passedAt);
   assert.equal(meta.locale, "no");
   assert.equal(meta.verifyPath, `/partners/academy/verify/${meta.certificateId}`);

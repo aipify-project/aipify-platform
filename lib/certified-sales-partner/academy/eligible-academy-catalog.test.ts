@@ -9,6 +9,18 @@ const blurbs = {
   sales_partner: "SP",
 } as const;
 
+test("fallback catalog uses Kompis product brands in English", () => {
+  const catalog = buildEligibleAcademyCatalog({ locale: "en", blurbs });
+  assert.deepEqual(
+    catalog.courses.map((c) => c.title),
+    [
+      "Kompis Web – Sales certification",
+      "Kompis Bedrift – Sales certification",
+      "Sales Partner – Sales certification",
+    ],
+  );
+});
+
 test("fallback catalog exposes three Aipify tracks with platform issuer", () => {
   const catalog = buildEligibleAcademyCatalog({ locale: "no", blurbs });
   assert.equal(catalog.usingFallback, true);
