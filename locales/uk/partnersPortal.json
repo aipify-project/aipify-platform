@@ -705,7 +705,7 @@
     },
     "settlements": {
       "title": "Розрахунки",
-      "periodCol": "Місяць",
+      "periodCol": "Період",
       "statusCol": "Статус",
       "linesCol": "Включені продажі",
       "totalCol": "Разом",

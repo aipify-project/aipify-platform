@@ -705,7 +705,7 @@
     },
     "settlements": {
       "title": "Liquidaciones",
-      "periodCol": "Mes",
+      "periodCol": "Periodo",
       "statusCol": "Estado",
       "linesCol": "Ventas incluidas",
       "totalCol": "Total",

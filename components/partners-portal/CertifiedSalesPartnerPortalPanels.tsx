@@ -181,6 +181,7 @@ export type CspSalesLabels = {
   noMatchTitle: string;
   noMatchBody: string;
   clearFilters: string;
+  unavailable: string;
 };
 
 export type CspSettlementsLabels = {
@@ -286,10 +287,15 @@ export function formatEmptyCommissionBalance(currency = "NOK"): string {
   return formatMoney(0, currency, "nb-NO");
 }
 
-export function formatDate(value: string | null, locale: string, month = false): string {
-  if (!value) return "—";
+export function formatDate(
+  value: string | null,
+  locale: string,
+  month: boolean,
+  emptyFallback: string,
+): string {
+  if (!value) return emptyFallback;
   const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return "—";
+  if (Number.isNaN(d.getTime())) return emptyFallback;
   try {
     return new Intl.DateTimeFormat(locale, month ? { year: "numeric", month: "long", timeZone: "UTC" } : { dateStyle: "medium" }).format(d);
   } catch {
@@ -298,7 +304,7 @@ export function formatDate(value: string | null, locale: string, month = false):
 }
 
 export function lookup(map: CspStatusLabels, key: string | null): string {
-  return (key && map[key]) || map.unknown || "—";
+  return (key && map[key]) || map.unknown || "";
 }
 
 function Icon({ kind }: { kind: "ok" | "info" | "warn" }) {
@@ -1000,7 +1006,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
                       </td>
                       <td className={TD}>{row.score === null ? labels.notRecorded : `${row.score}%`}</td>
                       <td className={TD}>
-                        {row.passedAt ? formatDate(row.passedAt, locale) : labels.notRecorded}
+                        {row.passedAt ? formatDate(row.passedAt, locale, false, labels.notRecorded) : labels.notRecorded}
                       </td>
                       <td className={TD}>
                         {passed && row.productKey ? (
@@ -1318,7 +1324,7 @@ export function CertifiedSalesPartnerSalesPanel({
                           ? formatMoney(row.snapshotAmount, row.snapshotCurrency, locale)
                           : labels.commissionPending}
                       </td>
-                      <td className={TD}>{formatDate(row.attributedAt, locale)}</td>
+                      <td className={TD}>{formatDate(row.attributedAt, locale, false, labels.unavailable)}</td>
                     </tr>
                   );
                 })}
@@ -1401,7 +1407,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
                 <tbody className="divide-y divide-[color:var(--aipify-border)]">
                   {state.rows.map((row, index) => (
                     <tr key={row.id ?? index}>
-                      <td className={TD}>{formatDate(row.periodMonth, locale, true)}</td>
+                      <td className={TD}>{formatDate(row.periodMonth, locale, true, labels.unavailable)}</td>
                       <td className={TD}>
                         <Pill kind={row.status === "paid" ? "ok" : row.status === "voided" ? "warn" : "info"}>
                           {lookup(labels.status, row.status)}

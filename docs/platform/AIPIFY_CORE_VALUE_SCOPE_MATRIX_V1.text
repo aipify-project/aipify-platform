@@ -572,4 +572,9 @@ V7 remaining open gates:
   APP and Platform settlement titles stay on settlements rather than a universal monthly label.
   Remaining APP and Platform settlement empty states and action hints stay on settlements rather than a universal monthly label.
   APP commission statement preview uses customer language for document issuing rather than an internal activation label.
+  Platform seller follow-up counts use Not reported rather than a dash when Core does not report the figure.
+  Settlement period columns use Period rather than a universal Month label.
+  Seller list dates use Not available rather than a dash when a date is missing.
+  Seller notification dates use Not available rather than a dash when a timestamp is missing.
+  Platform seller register missing dates use Not reported rather than a dash.
   Platform seller profile product names use Kompis Web, Kompis Bedrift, and Sales Partner.
