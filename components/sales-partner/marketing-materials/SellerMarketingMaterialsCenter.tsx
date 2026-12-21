@@ -365,7 +365,7 @@ export function SellerMarketingMaterialsCenter({
           id: m.id,
           title: m.title,
           productName: m.productKeys[0]
-            ? marketingMaterialsProductDisplayName(m.productKeys[0], locale)
+            ? marketingMaterialsProductDisplayName(m.productKeys[0], locale, labels.unknownProduct)
             : m.title,
           message: m.description ?? m.title,
           salesCopy: m.description ?? m.title,
@@ -519,7 +519,7 @@ export function SellerMarketingMaterialsCenter({
                             : "border-[color:var(--aipify-border)] bg-white text-[color:var(--aipify-text-primary)]"
                         }`}
                       >
-                        {marketingMaterialsProductDisplayName(key, locale)}
+                        {marketingMaterialsProductDisplayName(key, locale, labels.unknownProduct)}
                       </button>
                     );
                   })
@@ -974,7 +974,9 @@ function MaterialCard({
       </p>
       {item.productKeys.length ? (
         <p className="mt-1 text-xs text-[color:var(--aipify-text-secondary)]">
-          {item.productKeys.map((key) => marketingMaterialsProductDisplayName(key, locale)).join(", ")}
+          {item.productKeys
+            .map((key) => marketingMaterialsProductDisplayName(key, locale, labels.unknownProduct))
+            .join(", ")}
         </p>
       ) : null}
       <div className="mt-4 flex flex-wrap gap-2">

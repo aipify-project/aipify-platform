@@ -723,7 +723,11 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                       <p className="mt-1 text-xs text-[color:var(--aipify-text-muted)]">
                         {[
                           pack.productKey
-                            ? marketingMaterialsProductDisplayName(pack.productKey, locale)
+                            ? marketingMaterialsProductDisplayName(
+                                pack.productKey,
+                                locale,
+                                labels.unknownProduct,
+                              )
                             : null,
                           `${pack.variants.length}`,
                           `${pack.publishedCount} ${labels.status.published}`,
@@ -1088,7 +1092,13 @@ export function PlatformMarketingMaterialsCenter({ labels, locale }: Props) {
                           <td className="px-4 py-3">
                             {item.productKeys.length
                               ? item.productKeys
-                                  .map((key) => marketingMaterialsProductDisplayName(key, locale))
+                                  .map((key) =>
+                                    marketingMaterialsProductDisplayName(
+                                      key,
+                                      locale,
+                                      labels.unknownProduct,
+                                    ),
+                                  )
                                   .join(", ")
                               : labels.filters.allProducts}
                           </td>

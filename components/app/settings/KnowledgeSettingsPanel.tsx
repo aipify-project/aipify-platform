@@ -16,6 +16,9 @@ type KnowledgeSettingsPanelProps = {
     back: string;
     save: string;
     saved: string;
+    loadError: string;
+    retry: string;
+    saveError: string;
     upgradeTitle: string;
     upgradeBody: string;
     upgradeCta: string;
@@ -30,17 +33,24 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
   const [upgradeRequired, setUpgradeRequired] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
     const res = await fetch("/api/aipify/knowledge/settings");
     if (res.ok) {
       const parsed = parseKnowledgeSettings(await res.json());
       setHasAccess(parsed.has_access);
       setUpgradeRequired(parsed.upgrade_required);
       setSettings(parsed.settings);
+    } else {
+      setSettings(null);
+      setLoadError(labels.loadError);
     }
     setLoading(false);
-  }, []);
+  }, [labels.loadError]);
 
   useEffect(() => {
     void load();
@@ -48,11 +58,17 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
 
   async function save() {
     if (!settings) return;
-    await fetch("/api/aipify/knowledge/settings", {
+    setSaveError(null);
+    const res = await fetch("/api/aipify/knowledge/settings", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),
     });
+    if (!res.ok) {
+      setSaved(false);
+      setSaveError(labels.saveError);
+      return;
+    }
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
     void load();
@@ -64,6 +80,29 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
   }
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
+
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-4 p-6">
+        <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">{labels.back}</Link>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <h1 className="text-2xl font-semibold">{labels.title}</h1>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white hover:bg-[#6D28D9]"
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
+  }
 
   if (upgradeRequired || !hasAccess) {
     return (
@@ -125,7 +164,10 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
           <input type="number" step="0.05" min="0" max="1" className="mt-1 w-full rounded-lg border px-3 py-2"
             value={settings.create_gap_below_confidence} onChange={(e) => patch("create_gap_below_confidence", Number(e.target.value))} />
         </label>
-        <button type="button" onClick={() => void save()} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white">
+        {saveError ? (
+          <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{saveError}</p>
+        ) : null}
+        <button type="button" onClick={() => void save()} className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm text-white hover:bg-[#6D28D9]">
           {saved ? labels.saved : labels.save}
         </button>
       </div>

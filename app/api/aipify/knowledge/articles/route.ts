@@ -9,10 +9,10 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     const { data, error } = await supabase.rpc("upsert_knowledge_article", { p_patch: body });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "save_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Article save failed" }, { status: 500 });
+    return NextResponse.json({ error: "save_failed" }, { status: 500 });
   }
 }
 

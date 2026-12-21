@@ -17,13 +17,10 @@ export async function POST() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     return NextResponse.json(
-      {
-        error:
-          "Knowledge seed file import is temporarily unavailable while Production bundling is stabilized.",
-      },
+      { error: "import_unavailable", error_code: "import_unavailable" },
       { status: 503 },
     );
   } catch {
-    return NextResponse.json({ error: "Import failed" }, { status: 500 });
+    return NextResponse.json({ error: "import_failed", error_code: "import_failed" }, { status: 500 });
   }
 }

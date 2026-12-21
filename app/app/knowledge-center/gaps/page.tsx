@@ -19,6 +19,8 @@ export default async function KnowledgeGapsPage() {
         createFromGap: t("customerApp.knowledge.createFromGap"),
         dismiss: t("customerApp.knowledge.dismiss"),
         frequency: t("customerApp.relationshipIntelligenceEngine.frequency"),
+        loadError: t("customerApp.portalStructure.knowledge.loadErrorTitle"),
+        retry: t("customerApp.portalStructure.knowledge.retry"),
         askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
       }}
     />

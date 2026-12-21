@@ -15,8 +15,7 @@ export async function GET(request: NextRequest) {
 
     const data = await searchGlobalKnowledgeDocuments(supabase, q, filters);
     return NextResponse.json(parseGlobalSearchResult(data) ?? { found: false, query: q, documents: [], knowledge_articles: [], templates: [] });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "Search failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

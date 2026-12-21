@@ -11,9 +11,9 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_knowledge_evolution_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
     return NextResponse.json(parseKnowledgeEvolutionCenter(data));
   } catch {
-    return NextResponse.json({ error: "Failed to load Knowledge Evolution Center" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

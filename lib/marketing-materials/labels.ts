@@ -84,6 +84,7 @@ export type MarketingMaterialsLabels = {
   };
   featured: string;
   unavailable: string;
+  unknownProduct?: string;
   premium: {
     eyebrow: string;
     selectProduct: string;

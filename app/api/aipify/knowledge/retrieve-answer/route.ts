@@ -31,9 +31,9 @@ export async function POST(request: Request) {
       p_visibility_context: body.visibility_context ?? "authenticated",
       p_source_type: body.source_type ?? (useDeveloper ? "developer_assistant" : "admin_chat"),
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Retrieve answer failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

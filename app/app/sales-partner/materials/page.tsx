@@ -92,6 +92,9 @@ export default async function SalesPartnerMaterialsPage() {
       labels.unavailable = tApp(
         "customerApp.salesPartnerCommercial.approvedSeller.materialsUnavailable",
       );
+      labels.unknownProduct = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.materialsProductUnknown",
+      );
       return (
         <SellerMarketingMaterialsCenter
           labels={labels}

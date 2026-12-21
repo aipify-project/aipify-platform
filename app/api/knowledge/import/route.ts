@@ -11,9 +11,9 @@ export async function POST(request: Request) {
 
     const body = (await request.json()) as Record<string, unknown>;
     const { data, error } = await supabase.rpc("import_organization_knowledge", { p_payload: body });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "import_failed" }, { status: 403 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to import knowledge" }, { status: 500 });
+    return NextResponse.json({ error: "import_failed" }, { status: 500 });
   }
 }

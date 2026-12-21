@@ -35,9 +35,9 @@ export async function POST(request: Request) {
       p_user_language: locale,
       p_context_payload: {},
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 403 });
     return NextResponse.json(parseSupportAssistantContext(data));
   } catch {
-    return NextResponse.json({ error: "Failed to prepare support context" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
