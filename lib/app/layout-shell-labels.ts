@@ -33,7 +33,7 @@ export function buildLayoutLicensePanelLabels(t: Translator) {
     notConfigured: t(`${p}.notConfigured`),
     notAssigned: t(`${p}.notAssigned`),
     sellerProgram: t(`${p}.sellerProgram`),
-    sellerRoleGrowthPartner: t(`${p}.sellerRoleGrowthPartner`),
+    sellerRoleGrowthPartner: t(`${p}.sellerProgram`),
     sellerRoleCertified: t(`${p}.sellerRoleCertified`),
     sellerStatusActive: t(`${p}.sellerStatusActive`),
     sellerApplicationPendingProgram: t(`${p}.sellerApplicationPendingProgram`),
