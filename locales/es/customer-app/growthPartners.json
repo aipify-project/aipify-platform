@@ -214,7 +214,7 @@
         "messages": "Comunicación de vendedores vía Aipify Core (Agent 3).",
         "academy": "Formación y ayuda para el programa de vendedores.",
         "email_templates": "Mensajes del producto: Stripe gestiona los recibos de pago.",
-        "customers": "Leads y clientes de tu programa de vendedores — nunca cifras inventadas."
+        "customers": "Clientes potenciales y clientes de tu programa de vendedores — nunca cifras inventadas."
       },
       "nextActionsTitle": "Próximos pasos recomendados",
       "salesUnavailable": "Las ventas del periodo aparecen aquí cuando Core confirma ventas atribuidas — los datos ausentes no son cero.",
