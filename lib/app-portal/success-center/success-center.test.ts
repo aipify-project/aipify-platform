@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   dedupeTimelineEvents,
   growthOpportunityAccent,
@@ -184,4 +186,11 @@ assert.equal(aligned.overview?.health_state, "healthy");
 // 26. Open recommendations default status when API omits status field.
 assert.equal(parsed.recommendations?.every((r) => r.status === "open"), true);
 
-console.log("success-center.test.ts: all 26 scenarios passed");
+const successCenterPanel = readFileSync(
+  join(process.cwd(), "components/app/app-portal/SuccessCenterPanel.tsx"),
+  "utf8",
+);
+assert.match(successCenterPanel, /HomeKompisHelpButton/);
+assert.match(successCenterPanel, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
+
+console.log("success-center.test.ts: all 27 scenarios passed");

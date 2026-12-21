@@ -6,7 +6,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function KnowledgeCenterPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard", "portalStructure"]);
   const t = createTranslator(dict);
 
   const statuses = Object.fromEntries(
@@ -52,6 +52,8 @@ export default async function KnowledgeCenterPage() {
           knowledgeEvolution: t("customerApp.knowledge.knowledgeEvolutionLink"),
         },
         statuses,
+        retry: t("customerApp.portalStructure.knowledge.retry"),
+        askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
       }}
     />
   );

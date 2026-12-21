@@ -11,7 +11,9 @@ type PageProps = {
 export default async function BusinessPackKnowledgePage({ params, searchParams }: PageProps) {
   const { packKey } = await params;
   const { context } = await searchParams;
-  const dict = await getCustomerAppDictionaryForModule(await getLocale(), "businessPackKnowledge");
+  const dict = await getCustomerAppDictionaryForModule(await getLocale(), "businessPackKnowledge", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   const p = "customerApp.businessPackKnowledge";
 
@@ -22,6 +24,7 @@ export default async function BusinessPackKnowledgePage({ params, searchParams }
 
   const labels: Record<string, string> = {
     loading: t(`${p}.loading`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     notFoundTitle: t(`${p}.notFoundTitle`),
     notFoundMessage: t(`${p}.notFoundMessage`),
     backToMarketplace: t(`${p}.backToMarketplace`),

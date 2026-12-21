@@ -7,12 +7,18 @@ import type { buildKnowledgeFabricCenterLabels } from "@/lib/knowledge-fabric-ce
 
 type Labels = ReturnType<typeof buildKnowledgeFabricCenterLabels>;
 
-export function KnowledgeFabricCenterNav({ labels }: { labels: Labels["sections"] }) {
+export function KnowledgeFabricCenterNav({
+  labels,
+  ariaLabel,
+}: {
+  labels: Labels["sections"];
+  ariaLabel: string;
+}) {
   const pathname = usePathname();
   const active = getKftw597ActiveSection(pathname);
 
   return (
-    <nav aria-label="Knowledge Fabric Center" className="flex flex-wrap gap-2 border-b border-zinc-200 pb-4">
+    <nav aria-label={ariaLabel} className="flex flex-wrap gap-2 border-b border-zinc-200 pb-4">
       {KFTW597_SECTIONS.map((item) => (
         <Link
           key={item.key}

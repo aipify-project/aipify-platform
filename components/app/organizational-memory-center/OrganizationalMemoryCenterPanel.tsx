@@ -1,6 +1,7 @@
 "use client";
 
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -14,6 +15,7 @@ import {
 type PanelLabels = {
   title: string;
   subtitle: string;
+  askKompis: string;
   loading: string;
   corePrinciple: string;
   philosophyTitle: string;
@@ -124,8 +126,16 @@ export function OrganizationalMemoryCenterPanel({ labels }: Props) {
       </div>
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
-        <p className="mt-2 text-gray-600">{labels.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
+            <p className="mt-2 text-gray-600">{labels.subtitle}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
         <p className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-900">
           {labels.corePrinciple}: {ORG_MEMORY_CORE_PRINCIPLE}
         </p>

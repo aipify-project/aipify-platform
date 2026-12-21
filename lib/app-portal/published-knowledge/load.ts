@@ -98,7 +98,7 @@ export async function listPublishedAppKnowledgeFromCore(input: {
   limit?: number;
   offset?: number;
 }): Promise<AppPublishedKnowledgeList> {
-  const locale = input.locale.trim().toLowerCase() || "en";
+  const locale = input.locale.trim().toLowerCase();
   const category = (input.category ?? "").trim() || null;
   const search = (input.search ?? "").trim().toLowerCase();
   const limit = Math.min(Math.max(input.limit ?? 20, 1), 50);
@@ -144,7 +144,7 @@ export async function getPublishedAppKnowledgeArticleFromCore(input: {
   articleRef: string;
   locale: string;
 }): Promise<AppPublishedKnowledgeItem | null> {
-  const locale = input.locale.trim().toLowerCase() || "en";
+  const locale = input.locale.trim().toLowerCase();
   const ref = input.articleRef.trim();
   if (!ref) return null;
   const rows = await loadEligiblePublishedArticles();

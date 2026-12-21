@@ -61,7 +61,7 @@ export function parseAppPublishedKnowledgeList(value: unknown): AppPublishedKnow
     : [];
   return {
     found: row.found === true,
-    locale: asString(row.locale) || "en",
+    locale: asString(row.locale),
     total: typeof row.total === "number" ? row.total : items.length,
     limit: typeof row.limit === "number" ? row.limit : items.length,
     offset: typeof row.offset === "number" ? row.offset : 0,

@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -67,6 +68,10 @@ export function CommunicationDetailPanel({ communicationId, labels }: Props) {
   if (!detail?.found || !detail.communication) {
     return (
       <div className="space-y-4">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
         <p className="text-slate-600">{labels.notFound}</p>
         <Link href="/app/organization/communications" className="text-sm text-indigo-700 hover:underline">← {labels.back}</Link>
       </div>
@@ -78,11 +83,17 @@ export function CommunicationDetailPanel({ communicationId, labels }: Props) {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <Link href="/app/organization/communications" className="text-sm font-medium text-indigo-700 hover:underline">← {labels.back}</Link>
-      <div>
-        <h1 className="text-2xl font-semibold text-slate-900">{c.title}</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          {labels.types[c.communication_type]} · {labels.statuses[c.status]} · {labels.priorities[c.priority]}
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold text-slate-900">{c.title}</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            {labels.types[c.communication_type]} · {labels.statuses[c.status]} · {labels.priorities[c.priority]}
+          </p>
+        </div>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${c.title}`}
+        />
       </div>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">

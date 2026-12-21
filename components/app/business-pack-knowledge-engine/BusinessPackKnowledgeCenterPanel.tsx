@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { packLandingRoute } from "@/lib/aipify/business-pack-identity-engine";
 import {
@@ -169,11 +170,17 @@ export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialConte
 
   if (!center?.found || !center.definition) {
     return (
-      <PlatformEmptyState
-        title={labels.notFoundTitle}
-        message={labels.notFoundMessage}
-        primaryAction={{ label: labels.backToMarketplace, href: "/app/marketplace/activation" }}
-      />
+      <div className="space-y-4">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.knowledgeCenter}`}
+        />
+        <PlatformEmptyState
+          title={labels.notFoundTitle}
+          message={labels.notFoundMessage}
+          primaryAction={{ label: labels.backToMarketplace, href: "/app/marketplace/activation" }}
+        />
+      </div>
     );
   }
 
@@ -188,7 +195,11 @@ export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialConte
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-gray-900">{center.definition.pack_name}</h1>
           {center.principle && <p className="mt-2 text-sm text-gray-600">{center.principle}</p>}
         </div>
-        <div className="flex flex-wrap gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${center.definition.pack_name}`}
+          />
           <Link href={packLandingRoute(packKey)} className="font-medium text-indigo-700 hover:text-indigo-900">
             {labels.viewPack}
           </Link>

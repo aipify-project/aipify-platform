@@ -11,7 +11,9 @@ export async function ImplementationOnboardingSectionPage({
   activeSection: ImplementationOnboardingSection;
 }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "implementationOnboardingCenter");
+  const dict = await getCustomerAppDictionaryForModule(locale, "implementationOnboardingCenter", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   const labels = buildImplementationOnboardingCenterLabels(t);
 

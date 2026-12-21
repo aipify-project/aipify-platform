@@ -163,6 +163,7 @@ export type CustomerSuccessLabels = {
   breadcrumbSupport: string;
   breadcrumbCustomerSuccess: string;
   backToSupport: string;
+  askKompis: string;
   accessDenied: string;
   organizationMissing: string;
   subscriptionRequired: string;

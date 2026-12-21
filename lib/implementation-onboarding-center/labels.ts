@@ -5,6 +5,7 @@ export function buildImplementationOnboardingCenterLabels(t: Translator) {
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     welcomeHeadline: t(`${p}.welcomeHeadline`),
     welcomeSubheadline: t(`${p}.welcomeSubheadline`),
     organizationName: t(`${p}.organizationName`),

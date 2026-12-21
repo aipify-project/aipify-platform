@@ -7,7 +7,9 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function CommunityNetworkLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "communityNetworkCenter");
+  const dict = await getCustomerAppDictionaryForModule(locale, "communityNetworkCenter", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   const labels = buildCommunityNetworkCenterLabels(t);
   return (

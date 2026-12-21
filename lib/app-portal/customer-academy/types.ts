@@ -124,6 +124,7 @@ export type CustomerAcademyLabels = {
   eyebrow: string;
   title: string;
   subtitle: string;
+  askKompis: string;
   loading: string;
   breadcrumbSupport: string;
   breadcrumbAcademy: string;

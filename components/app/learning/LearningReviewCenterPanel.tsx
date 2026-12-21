@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyEmptyState } from "@/components/branding";
@@ -12,6 +13,7 @@ type LearningReviewCenterPanelProps = {
   locale: string;
   labels: {
     title: string;
+    askKompis: string;
     subtitle: string;
     principle: string;
     loading: string;
@@ -96,7 +98,11 @@ export function LearningReviewCenterPanel({ locale, labels }: LearningReviewCent
 
   if (!bundle?.has_customer) {
     return (
-      <div className="p-6">
+      <div className="space-y-4 p-6">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
         <AipifyEmptyState message={labels.empty} pulseLabel={labels.pulseLabel} />
       </div>
     );
@@ -108,10 +114,16 @@ export function LearningReviewCenterPanel({ locale, labels }: LearningReviewCent
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
-        <p className="mt-2 text-gray-600">{labels.subtitle}</p>
-        <p className="mt-3 text-sm text-indigo-700">{bundle.principle ?? labels.principle}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
+          <p className="mt-2 text-gray-600">{labels.subtitle}</p>
+          <p className="mt-3 text-sm text-indigo-700">{bundle.principle ?? labels.principle}</p>
+        </div>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
       </div>
 
       <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">

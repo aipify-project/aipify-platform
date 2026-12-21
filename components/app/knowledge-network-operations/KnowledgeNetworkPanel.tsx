@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
@@ -100,7 +101,15 @@ export function KnowledgeNetworkPanel({
   }
 
   if (!center?.found) {
-    return <p className="p-6 text-sm text-red-600">{labels.emptyState}</p>;
+    return (
+      <div className="space-y-4 p-6">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+        <p className="text-sm text-red-600">{labels.emptyState}</p>
+      </div>
+    );
   }
 
   const overview = center.overview ?? {};
@@ -125,17 +134,23 @@ export function KnowledgeNetworkPanel({
         <Link href={backHref} className="text-sm font-medium text-indigo-600 hover:text-indigo-700">
           ← {labels.back}
         </Link>
-        <div className="mt-3 flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
-            {titleOverride ?? labels.title}
-          </h1>
-          <span
-            className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${
-              WISDOM_STATUS_BADGES[wisdomStatus] ?? WISDOM_STATUS_BADGES.strong_learning_culture
-            }`}
-          >
-            {labels.wisdomStatuses[wisdomStatus] ?? wisdomStatus.replace(/_/g, " ")}
-          </span>
+        <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
+              {titleOverride ?? labels.title}
+            </h1>
+            <span
+              className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${
+                WISDOM_STATUS_BADGES[wisdomStatus] ?? WISDOM_STATUS_BADGES.strong_learning_culture
+              }`}
+            >
+              {labels.wisdomStatuses[wisdomStatus] ?? wisdomStatus.replace(/_/g, " ")}
+            </span>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${titleOverride ?? labels.title}`}
+          />
         </div>
         <p className="mt-2 max-w-3xl text-zinc-600">{subtitleOverride ?? labels.subtitle}</p>
         <p className="mt-4 rounded-2xl border border-zinc-100 bg-zinc-50 px-5 py-4 text-sm text-zinc-800">

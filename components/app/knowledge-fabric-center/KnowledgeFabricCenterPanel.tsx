@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import {
   parseKnowledgeFabricCenter,
   trustLevelLabel,
@@ -83,9 +84,15 @@ export function KnowledgeFabricCenterPanel({
 
   if (!center?.found) {
     return (
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
-        <p className="font-medium">{labels.empty}</p>
-        {center?.error ? <p className="mt-2 text-sm">{center.error}</p> : null}
+      <div className="space-y-4">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
+          <p className="font-medium">{labels.empty}</p>
+          {center?.error ? <p className="mt-2 text-sm">{center.error}</p> : null}
+        </div>
       </div>
     );
   }

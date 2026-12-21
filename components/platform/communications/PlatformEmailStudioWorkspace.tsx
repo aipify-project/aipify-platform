@@ -24,7 +24,6 @@ import {
 import {
   applyLocaleVariantToDraft,
   buildAllLocaleTranslationDrafts,
-  markEmailStudioTranslationReviewed,
 } from "@/lib/email-studio/translation-workflow";
 import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
 
@@ -475,16 +474,16 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
                       session.working,
                       localeOptions.map((def) => def.locale),
                     );
-                    const no = variants.find((v) => v.locale === "no");
-                    if (!no) return;
-                    const reviewed = markEmailStudioTranslationReviewed(no);
-                    const nextDraft = applyLocaleVariantToDraft(session.working, reviewed);
-                    setSession({
-                      ...session,
-                      working: nextDraft,
-                      locale: reviewed.locale,
-                      approvalState: "draft",
-                    });
+                    const current = variants.find((variant) => variant.locale === session.locale);
+                    if (current && current.locale !== session.working.locale) {
+                      const nextDraft = applyLocaleVariantToDraft(session.working, current);
+                      setSession({
+                        ...session,
+                        working: nextDraft,
+                        locale: current.locale,
+                        approvalState: "draft",
+                      });
+                    }
                     setTranslationCount(variants.length);
                   }}
                 >

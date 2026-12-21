@@ -4,6 +4,7 @@ import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { parseKnowledgeCenter, type KnowledgeCenter } from "@/lib/aipify/knowledge";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 
 type KnowledgeCenterPanelProps = {
   labels: {
@@ -20,8 +21,10 @@ type KnowledgeCenterPanelProps = {
     actions: { createArticle: string; importSeed: string; createFromGap: string; dismiss: string; publish: string };
     emptyArticles: string;
     emptyGaps: string;
-    links: { gaps: string; settings: string; organizationalMemory?: string; organizationalLearning?: string; knowledgeEvolution?: string };
+    links: { gaps: string; settings: string; organizationalMemory: string; organizationalLearning: string; knowledgeEvolution: string };
     statuses: Record<string, string>;
+    retry: string;
+    askKompis: string;
   };
 };
 
@@ -88,14 +91,20 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
     return (
       <div className="mx-auto max-w-4xl space-y-4 p-6">
         <Link href="/app" className="text-sm text-indigo-600 hover:underline">{labels.back}</Link>
-        <h1 className="text-2xl font-semibold">{labels.title}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <h1 className="text-2xl font-semibold">{labels.title}</h1>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
         <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{loadError}</p>
         <button
           type="button"
           onClick={() => void refresh()}
           className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white hover:bg-[#6D28D9]"
         >
-          Retry
+          {labels.retry}
         </button>
       </div>
     );
@@ -109,7 +118,13 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
     return (
       <div className="mx-auto max-w-4xl space-y-4 p-6">
         <Link href="/app" className="text-sm text-indigo-600 hover:underline">{labels.back}</Link>
-        <h1 className="text-2xl font-semibold">{labels.title}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <h1 className="text-2xl font-semibold">{labels.title}</h1>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
         <div className="rounded-2xl border bg-white p-6 shadow-sm">
           <h2 className="text-lg font-medium">{labels.upgradeTitle}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.upgradeBody}</p>
@@ -129,10 +144,14 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
           <p className="mt-2 text-xs text-gray-500">{labels.privacy}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
           <Link href="/app/knowledge-center/gaps" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.gaps}</Link>
-          <Link href="/app/knowledge-center/knowledge-evolution" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.knowledgeEvolution ?? "Knowledge Evolution"}</Link>
-          <Link href="/app/knowledge-center/organizational-learning" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.organizationalLearning ?? "Organizational Learning"}</Link>
-          <Link href="/app/knowledge-center/organizational-memory" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.organizationalMemory ?? "Organizational Memory"}</Link>
+          <Link href="/app/knowledge-center/knowledge-evolution" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.knowledgeEvolution}</Link>
+          <Link href="/app/knowledge-center/organizational-learning" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.organizationalLearning}</Link>
+          <Link href="/app/knowledge-center/organizational-memory" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.organizationalMemory}</Link>
           <Link href="/app/settings/knowledge" className="rounded-lg border px-3 py-1.5 text-sm">{labels.links.settings}</Link>
           <button type="button" onClick={() => void importSeed()} className="rounded-lg border px-3 py-1.5 text-sm">{labels.actions.importSeed}</button>
         </div>

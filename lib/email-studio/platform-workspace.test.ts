@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   advancePlatformEmailStudioApproval,
   applyKompisToPlatformSession,
@@ -35,5 +37,12 @@ const german = openPlatformEmailStudioSession({
 });
 assert.ok(!("ok" in german && (german as { ok: false }).ok === false));
 assert.equal((german as Exclude<typeof german, { ok: false }>).locale, "de");
+
+const platformEmailStudio = readFileSync(
+  join(process.cwd(), "components/platform/communications/PlatformEmailStudioWorkspace.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(platformEmailStudio, /locale === "no"/);
+assert.match(platformEmailStudio, /variant\.locale === session\.locale/);
 
 console.log("email-studio/platform-workspace.test.ts: ok");

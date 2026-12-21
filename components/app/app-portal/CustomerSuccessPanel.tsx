@@ -17,6 +17,7 @@ import { AppEmptyState, AppErrorState, AppLoadingState, PriorityRecommendationCa
 import { ExecutiveMetricCard } from "@/components/app/design/ExecutiveMetricCard";
 import { SemanticBadge } from "@/components/ui/semantic-badge";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import {
   getHealthPresentation,
   getSeverityPresentation,
@@ -328,10 +329,16 @@ export function CustomerSuccessPanel({ labels, locale }: Props) {
               <li className="font-medium text-aipify-text">{labels.breadcrumbCustomerSuccess}</li>
             </ol>
           </nav>
-          <div className="space-y-2">
-            <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
-            <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
-            <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-2">
+              <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
+              <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
+              <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+            </div>
+            <HomeKompisHelpButton
+              label={labels.askKompis}
+              query={`${labels.askKompis}: ${labels.title}`}
+            />
           </div>
         </header>
         <AppEmptyState
@@ -366,10 +373,16 @@ export function CustomerSuccessPanel({ labels, locale }: Props) {
         >
           ← {labels.backToSupport}
         </Link>
-        <div className="space-y-2">
-          <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
-          <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
-          <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-2">
+            <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
+            <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
+            <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
         {data.pilot_status?.active ? (
           <PilotStatusRow pilot={data.pilot_status} labels={labels} locale={locale} />

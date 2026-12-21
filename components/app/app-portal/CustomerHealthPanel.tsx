@@ -22,6 +22,7 @@ import {
   PriorityRecommendationCard,
 } from "@/components/app/design";
 import { ExecutiveMetricCard } from "@/components/app/design/ExecutiveMetricCard";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { MetricsLineChart } from "@/components/platform/metrics/MetricsCharts";
 import { SemanticBadge } from "@/components/ui/semantic-badge";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
@@ -743,10 +744,16 @@ function PanelHeader({ labels }: { labels: CustomerHealthLabels }) {
       >
         ← {labels.backToSupport}
       </Link>
-      <div className="space-y-2">
-        <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
-        <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
-        <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="space-y-2">
+          <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
+          <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
+          <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+        </div>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
       </div>
     </>
   );
