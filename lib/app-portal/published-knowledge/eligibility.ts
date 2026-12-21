@@ -1,3 +1,5 @@
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
+
 export type PublishedKnowledgeArticleRow = {
   id: string;
   title: string | null;
@@ -48,8 +50,14 @@ export function knowledgeGroupKey(row: Pick<PublishedKnowledgeArticleRow, "id" |
   return externalId || row.id;
 }
 
+export function resolvePublishedKnowledgeLocale(
+  value: string | null | undefined,
+): string | null {
+  return matchCustomerActiveLocale(value);
+}
+
 function localeRank(locale: string | null | undefined, preferred: string): number {
-  const value = (locale ?? "").trim().toLowerCase();
+  const value = resolvePublishedKnowledgeLocale(locale) ?? (locale ?? "").trim().toLowerCase();
   if (preferred && value === preferred) return 1;
   return 0;
 }
@@ -59,7 +67,7 @@ export function pickPublishedKnowledgeLocale(
   locale: string,
 ): PublishedKnowledgeArticleRow | null {
   if (rows.length === 0) return null;
-  const preferred = locale.trim().toLowerCase();
+  const preferred = resolvePublishedKnowledgeLocale(locale) ?? locale.trim().toLowerCase();
   return [...rows].sort((left, right) => {
     const localeDelta = localeRank(right.locale, preferred) - localeRank(left.locale, preferred);
     if (localeDelta !== 0) return localeDelta;

@@ -4,8 +4,13 @@ import { join } from "node:path";
 import {
   isAppPublishedKnowledgeArticleEligible,
   pickPublishedKnowledgeLocale,
+  resolvePublishedKnowledgeLocale,
 } from "./eligibility";
-import { parseAppPublishedKnowledgeList } from "./parse";
+import {
+  markPublishedKnowledgeItemLocale,
+  markPublishedKnowledgeListLocale,
+  parseAppPublishedKnowledgeList,
+} from "./parse";
 import { isMissingPublishedKnowledgeContract } from "./rpc-error";
 import { CUSTOMER_ACTIVE_LOCALE_ORDER } from "@/lib/i18n/customer-active-locale-registry";
 
@@ -30,6 +35,30 @@ const parsed = parseAppPublishedKnowledgeList({
 });
 assert.equal(parsed.items.length, 1);
 assert.equal(parsed.categories[0]?.key, "support");
+assert.equal(
+  markPublishedKnowledgeItemLocale(
+    {
+      id: "11111111-1111-4111-8111-111111111111",
+      title: "Contact support",
+      slug: "contact-support-en",
+      summary: "How to open a case.",
+      locale: "en",
+      category_key: "support",
+      subcategory_key: null,
+      external_id: null,
+      published_at: null,
+      updated_at: null,
+      translation_missing: false,
+      original_locale: "en",
+    },
+    "no",
+  ).translation_missing,
+  true,
+);
+assert.equal(
+  markPublishedKnowledgeListLocale(parsed, "no").items[0]?.translation_missing,
+  false,
+);
 
 const appFaq = readFileSync(
   join(process.cwd(), "components/app/app-portal/AppPortalKnowledgePanel.tsx"),
@@ -73,8 +102,13 @@ assert.match(listRoute, /listPublishedAppKnowledgeFromCore/);
 assert.match(articleRoute, /getPublishedAppKnowledgeArticleFromCore/);
 assert.match(listRoute, /getLocale/);
 assert.match(articleRoute, /getLocale/);
+assert.match(listRoute, /matchCustomerActiveLocale/);
+assert.match(articleRoute, /matchCustomerActiveLocale/);
 assert.doesNotMatch(listRoute, /\?\? "en"/);
 assert.doesNotMatch(articleRoute, /\?\? "en"/);
+assert.equal(resolvePublishedKnowledgeLocale("nb-NO"), "no");
+assert.equal(resolvePublishedKnowledgeLocale("en-US"), "en");
+assert.equal(resolvePublishedKnowledgeLocale("fr-FR"), null);
 assert.doesNotMatch(listRoute, /public_aipify/);
 assert.doesNotMatch(articleRoute, /public_aipify/);
 assert.equal(
@@ -217,6 +251,48 @@ assert.equal(
     "sv",
   )?.locale,
   "en",
+);
+assert.equal(
+  pickPublishedKnowledgeLocale(
+    [
+      {
+        id: "no",
+        title: "NO",
+        slug: "no",
+        summary: "",
+        locale: "no",
+        category_key: "support",
+        subcategory_key: null,
+        external_id: "faq-1",
+        published_at: null,
+        updated_at: "2026-01-01",
+        audiences: ["app_customer"],
+        audience_classification_status: "classified",
+        visibility_purposes: ["faq_display"],
+        program_scope: null,
+        workflow_status: "published",
+      },
+      {
+        id: "en",
+        title: "EN",
+        slug: "en",
+        summary: "",
+        locale: "en",
+        category_key: "support",
+        subcategory_key: null,
+        external_id: "faq-1",
+        published_at: null,
+        updated_at: "2026-01-03",
+        audiences: ["app_customer"],
+        audience_classification_status: "classified",
+        visibility_purposes: ["faq_display"],
+        program_scope: null,
+        workflow_status: "published",
+      },
+    ],
+    "nb-NO",
+  )?.locale,
+  "no",
 );
 assert.equal(parseAppPublishedKnowledgeList({ found: true, items: [] }).locale, "");
 
