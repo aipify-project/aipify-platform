@@ -2259,7 +2259,7 @@
       "breadcrumbSuccessCenter": "Framgångscenter",
       "backToSupport": "Tillbaka till kundservice",
       "purposeSummary": {
-        "healthy": "Organisationen visar stark adoption och engagemang. Aipify rekommenderar att behålla momentum och utforska fler paket där de tillför värde.",
+        "healthy": "Organisationen visar starkt införande och engagemang. Aipify rekommenderar att behålla momentum och utforska fler paket där de tillför värde.",
         "moderate": "Organisationen gör framsteg men kan stärka adoption och teamengagemang. Granska rekommendationerna nedan för de viktigaste nästa stegen.",
         "poor": "Flera framgångsindikatorer behöver uppmärksamhet. Fokusera på teamadoption, integrationer och öppna operativa ärenden.",
         "critical": "Framgångsindikatorerna tyder på betydande adoptionsgap. Prioritera onboarding, teaminbjudningar och lösta support- eller godkännandeärenden."
@@ -2293,7 +2293,7 @@
         "recommendedNextAction": "Rekommenderad nästa åtgärd"
       },
       "scoreExplanations": {
-        "adoption": "Återspeglar teambredd, paket-adoption och anslutna integrationer — inte enbart rättigheter.",
+        "adoption": "Återspeglar teambredd, införande av paket och anslutna integrationer — inte enbart rättigheter.",
         "engagement": "Baserat på andelen teammedlemmar aktiva senaste 14 dagarna i förhållande till teamstorlek.",
         "utilization": "Baserat på operativ aktivitet mot aktiverade kapabiliteter — inte enbart licensierade moduler."
       },
@@ -2683,7 +2683,7 @@
         "customerSuccessExpansion": "Djupt antagande över ytterligare möjligheter.",
         "securityHardening": "Stärka säkerhetskonfigurationen över administratörer.",
         "integrationsExpansion": "Anslut ytterligare system för att utöka operativ räckvidd.",
-        "packsBreadth": "Broaden paket antagande över användningsfall.",
+        "packsBreadth": "Bredda införandet av paket över användningsområden.",
         "decisionsFormalization": "Formalisera beslutsspårning för viktiga organisatoriska val.",
         "memoryDocumentation": "Stärka dokumentationen av operativ historia och resultat."
       },
@@ -2726,7 +2726,7 @@
       "recommendations": {
         "enable2fa": "Aktivera tvåfaktorsautentisering för administratörer.",
         "improveFollowUps": "Förbättra uppföljningsgraden över verksamheten.",
-        "expandPacks": "Expand paket adoption över din organisation.",
+        "expandPacks": "Utöka införandet av paket i hela organisationen.",
         "formalizeDecisions": "Formalisera beslutsspårning för redovisningsskyldighet.",
         "adminCoverage": "Öka administratörstäckningen för organisatorisk styrning.",
         "strengthenDocs": "Stärka organisationsdokumentationen i Kunskapscenter.",
@@ -5910,7 +5910,7 @@
       "emptyTitle": "Inga paket har installerats ännu.",
       "emptyBody": "Paket hjälper organisationer att låsa upp specialiserade funktioner inom Aipify.",
       "emptyCta": "Utforska paket",
-      "accessDenied": "Paket Success Center är inte tillgänglig för din roll.",
+      "accessDenied": "Framgångscentret för paket är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök framgångsinsikter för paket...",
         "pack": "Paket",
@@ -5995,8 +5995,8 @@
       },
       "faq": {
         "title": "Vanliga frågor om framgångscenter för paket",
-        "whatIs": "Vad är paket Success Center?",
-        "whatIsAnswer": "Paket Success Center hjälper organisationer att maximera värdet av sina installerade paket genom ombordstigningsvägledning, antagandeinsikter och bästa praxis rekommendationer.",
+        "whatIs": "Vad är framgångscentret för paket?",
+        "whatIsAnswer": "Framgångscentret för paket hjälper organisationer att få ut mesta möjliga värde av installerade paket genom vägledning vid införande, insikter om användning och rekommendationer om bästa praxis.",
         "improveAutomatically": "Kan Aipify förbättra antagandet av paket automatiskt?",
         "improveAutomaticallyAnswer": "Nej. Aipify ger rekommendationer och insikter medan organisationer fortfarande ansvarar för implementeringen.",
         "whyImportant": "Varför är adoptionsinsikter viktiga?",
@@ -6010,7 +6010,7 @@
       "principle": "Aipify ger rådgivande rekommendationer - organisationer bestämmer alltid vad man ska installera.",
       "emptyTitle": "Inga rekommendationer finns tillgängliga vid denna tidpunkt.",
       "emptyBody": "Aipify identifierar kontinuerligt möjligheter som kan hjälpa din organisation att växa.",
-      "emptyCta": "Utforska paket Marketplace",
+      "emptyCta": "Utforska katalogen med paket",
       "accessDenied": "Paket-rekommendationer är inte tillgängliga för din roll.",
       "filters": {
         "search": "Sök rekommendationer...",
@@ -6113,7 +6113,7 @@
       },
       "faq": {
         "title": "Vanliga frågor om rekommendationer för paket",
-        "whatIs": "Vad är paket Recommendation Engine?",
+        "whatIs": "Vad är rekommendationsmotorn för paket?",
         "whatIsAnswer": "Rekommendationsmotorn hjälper organisationer att upptäcka paket som kan ge värde baserat på deras nuvarande kapacitet och behov.",
         "autoInstall": "Installerar Aipify automatiskt paket?",
         "autoInstallAnswer": "Organisationer bestämmer alltid om de ska installera ytterligare paket.",
@@ -6123,7 +6123,7 @@
     },
     "businessPackLifecycle": {
       "title": "Livscykelcenter för paket",
-      "subtitle": "Govern paket från utvärdering och implementering genom optimering och pensionering.",
+      "subtitle": "Styr paket från utvärdering och införande genom optimering och avveckling.",
       "loading": "Aipify granskar ditt paket-ekosystem...",
       "principle": "Organisationer förblir i full kontroll över paket aktivering och pensionering - Aipify rekommendationer är rådgivande.",
       "emptyTitle": "Ingen paket-livscykelinformation är tillgänglig ännu.",
@@ -6233,8 +6233,8 @@
       },
       "faq": {
         "title": "Vanliga frågor om livscykelcenter för paket",
-        "whatIs": "Vad är Lifecycle Center?",
-        "whatIsAnswer": "Lifecycle Center hjälper organisationer att styra paket från utvärdering och implementering genom optimering och pensionering.",
+        "whatIs": "Vad är livscykelcentret?",
+        "whatIsAnswer": "Livscykelcentret hjälper organisationer att styra paket från utvärdering och införande genom optimering och avveckling.",
         "autoRetire": "Kan Aipify pensionera paket automatiskt?",
         "autoRetireAnswer": "Organisationer är fortfarande ansvariga för alla aktivering, optimering och pensionsbeslut.",
         "whyReviews": "Varför är livscykelrecensioner viktiga?",
@@ -6336,8 +6336,8 @@
       },
       "faq": {
         "title": "Vanliga frågor om värdecenter för paket",
-        "whatIs": "Vad är Value Center?",
-        "whatIsAnswer": "Value Center hjälper organisationer att förstå den uppskattade effekten och värdet som genereras av deras paket-investeringar.",
+        "whatIs": "Vad är värdecentret?",
+        "whatIsAnswer": "Värdecentret hjälper organisationer att förstå den uppskattade effekten och värdet av investeringarna i paket.",
         "exactRoi": "Är ROI-beräkningar exakta?",
         "exactRoiAnswer": "Nej. Värdeinsikter är uppskattningar som syftar till att stödja planering, optimering och verkställande beslutsfattande.",
         "whyImportant": "Varför är värdeförverkligande viktigt?",
@@ -6347,12 +6347,12 @@
     "businessPackCommandCenter": {
       "title": "Kommandocenter för paket",
       "subtitle": "En enhetlig operativ översikt över hela ditt paket ekosystem.",
-      "loading": "Aipify förbereder ditt paket Command Center",
+      "loading": "Aipify förbereder kommandocentret för dina paket…",
       "principle": "Organisationer är fortfarande ansvariga för alla operativa beslut - Aipifys rekommendationer är rådgivande.",
       "emptyTitle": "Inga paket-insikter är tillgängliga än.",
-      "emptyBody": "Aipify Command Center samlar ditt paket-ekosystem tillsammans i en enhetlig upplevelse.",
+      "emptyBody": "Aipify Command Center samlar ditt ekosystem av paket i en enhetlig upplevelse.",
       "emptyCta": "Utforska paket",
-      "accessDenied": "Paket Command Center är inte tillgängligt för din roll.",
+      "accessDenied": "Kommandocentret för paket är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök paket...",
         "packKey": "Paket",
@@ -6452,9 +6452,9 @@
       },
       "faq": {
         "title": "Vanliga frågor om kommandocenter för paket",
-        "whatIs": "Vad är paket Command Center?",
-        "whatIsAnswer": "Paket Command Center ger en enhetlig översikt över paket-prestanda, adoption, värdeförverkligande och optimeringsmöjligheter.",
-        "replacePages": "Ersätter Command Center enskilda paket-sidor?",
+        "whatIs": "Vad är kommandocentret för paket?",
+        "whatIsAnswer": "Kommandocentret för paket ger en enhetlig översikt över prestanda, införande, värderealisering och möjligheter till optimering.",
+        "replacePages": "Ersätter kommandocentret de enskilda paketsidorna?",
         "replacePagesAnswer": "Nej. Kommandocentret sammanfattar ekosystemet samtidigt som användarna kan borra ner i enskilda paket när det behövs.",
         "autoManage": "Kan Aipify hantera paket automatiskt?",
         "autoManageAnswer": "Organisationer ansvarar för alla operativa beslut medan Aipify ger insikter och rekommendationer."
@@ -6467,7 +6467,7 @@
       "principle": "Organisationer är fortfarande ansvariga för alla genomförandebeslut - Aipifys rekommendationer är rådgivande.",
       "emptyTitle": "Inga ekosysteminsikter finns ännu.",
       "emptyBody": "Aipify hjälper organisationer att förstå hur paket arbetar tillsammans för att skapa större värde.",
-      "emptyCta": "Utforska paket Ecosystem",
+      "emptyCta": "Utforska ekosystemet för paket",
       "accessDenied": "Ekosystem Intelligence är inte tillgänglig för din roll.",
       "filters": {
         "search": "Sök paket...",
@@ -6565,7 +6565,7 @@
       },
       "faq": {
         "title": "Vanliga frågor om ekosysteminsikt för paket",
-        "whatIs": "Vad är Ecosystem Intelligence?",
+        "whatIs": "Vad är ekosysteminsikt för paket?",
         "whatIsAnswer": "Ekosystem Intelligence hjälper organisationer att förstå hur paket interagerar och där möjligheter finns för att stärka den totala effektiviteten.",
         "autoOptimize": "Kan Aipify automatiskt optimera ekosystemet?",
         "autoOptimizeAnswer": "Nej. Aipify ger synlighet och rekommendationer medan organisationer fortfarande ansvarar för genomförandebeslut.",
@@ -6581,7 +6581,7 @@
       "emptyTitle": "Inga automatiseringsinsikter finns ännu.",
       "emptyBody": "Aipify hjälper organisationer att upptäcka automatiseringsmöjligheter samtidigt som man behåller mänsklig kontroll.",
       "emptyCta": "Utforska Automation Opportunities",
-      "accessDenied": "Automation Center är inte tillgängligt för din roll.",
+      "accessDenied": "Automationscentret för paket är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök automationer...",
         "category": "Kategori",
@@ -6677,8 +6677,8 @@
       },
       "faq": {
         "title": "Automatiseringscenter FAQ",
-        "whatIs": "Vad är Automation Center?",
-        "whatIsAnswer": "Automation Center hjälper organisationer att upptäcka, styra och optimera paket-automationer.",
+        "whatIs": "Vad är automationscentret?",
+        "whatIsAnswer": "Automationscentret hjälper organisationer att upptäcka, styra och optimera automationer för paket.",
         "autoActivate": "Kan Aipify aktivera automationer automatiskt?",
         "autoActivateAnswer": "Nej. Det krävs alltid ett uttryckligt godkännande innan automatiseringen aktiveras.",
         "whyGovernance": "Varför är styrningen viktig för automatisering?",
@@ -6692,8 +6692,8 @@
       "principle": "Organisationer är fortfarande ansvariga för styrningsbeslut – Aipifys rekommendationer är rådgivande och ägande tilldelas aldrig automatiskt.",
       "emptyTitle": "Inga styrningsinsikter finns ännu.",
       "emptyBody": "Stark styrning säkerställer att paket förblir ansvariga, effektiva och hållbara.",
-      "emptyCta": "Recension för paket Governance",
-      "accessDenied": "Governance Center är inte tillgängligt för din roll.",
+      "emptyCta": "Granska styrningen av paket",
+      "accessDenied": "Styrningscentret för paket är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök paket...",
         "governanceStatus": "Styrelsestatus",
@@ -6785,8 +6785,8 @@
       },
       "faq": {
         "title": "Vanliga frågor om styrningscenter",
-        "whatIs": "Vad är Governance Center?",
-        "whatIsAnswer": "Governance Center hjälper organisationer att skapa tydlig äganderätt och ansvarsskyldighet för paket.",
+        "whatIs": "Vad är styrningscentret?",
+        "whatIsAnswer": "Styrningscentret hjälper organisationer att skapa tydligt ägarskap och ansvar för paket.",
         "whyOwners": "Varför behöver paket ägarna?",
         "whyOwnersAnswer": "Ägarskapet förbättrar ansvarsskyldigheten, stärker styrningen och säkerställer att kapaciteten fortsätter att leverera värde.",
         "autoAssign": "Kan Aipify tilldela paket-ägare automatiskt?",
@@ -6801,7 +6801,7 @@
       "emptyTitle": "Inga överensstämmelseinsikter finns ännu. <<",
       "emptyBody": "Aipify hjälper organisationer att stärka paket-styrningen genom synlighet och strukturerade granskningar.",
       "emptyCta": "Starta efterlevnadsgranskning",
-      "accessDenied": "Compliance Center är inte tillgängligt för din roll.",
+      "accessDenied": "Efterlevnadscentret för paket är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök paket...",
         "complianceStatus": "Överensstämmelsestatus",
@@ -6908,8 +6908,8 @@
       },
       "faq": {
         "title": "Efterlevnadscenter FAQ",
-        "whatIs": "Vad är Compliance Center?",
-        "whatIsAnswer": "Compliance Center hjälper organisationer att övervaka paket policy anpassning och styrning granskning verksamhet.",
+        "whatIs": "Vad är efterlevnadscentret?",
+        "whatIsAnswer": "Efterlevnadscentret hjälper organisationer att följa om paketen stämmer med policyer och att granska styrningen.",
         "legalAdvice": "Ger Aipify juridisk rådgivning?",
         "legalAdviceAnswer": "Nej. Aipify ger synlighet och styrningsstöd men ersätter inte juridiska, lagstadgade eller professionella råd.",
         "completeCompliance": "Kan Aipify säkerställa fullständig efterlevnad?",
@@ -6947,7 +6947,7 @@
         "portfolioInsights": "Portfolio insikter",
         "recommendedActions": "Portföljrekommendationer",
         "timeline": "Portfolio tidslinje",
-        "healthOverview": "Executive paket översikt",
+        "healthOverview": "Ledningsöversikt över paket",
         "maturityLevel": "Portfolio mognadsnivå"
       },
       "overview": {
@@ -7045,7 +7045,7 @@
       "faq": {
         "title": "Vanliga frågor om ledningsportfölj",
         "whatIs": "Vad är Executive Portfolio Center?",
-        "whatIsAnswer": "Executive Portfolio Center ger ledare en strategisk översikt över paket prestanda, värde och styrning över hela organisationen.",
+        "whatIsAnswer": "Det ledningsmässiga portföljcentret ger ledare en strategisk översikt över prestanda, värde och styrning för paket i hela organisationen.",
         "investmentDecisions": "Gör Aipify investeringsbeslut?",
         "investmentDecisionsAnswer": "Nej. Aipify ger synlighet och rekommendationer medan chefer fortfarande ansvarar för alla investerings- och portföljbeslut.",
         "whyOversight": "Varför är portföljsyn viktigt?",
@@ -7138,7 +7138,7 @@
       "recommendations": {
         "expandLearningInitiatives": "Utöka inlärningsinitiativ",
         "strengthenExecutiveReviews": "Stärka verkställande granskningspraxis",
-        "increaseBusinessPackAdoption": "Öka paket adoption",
+        "increaseBusinessPackAdoption": "Öka införandet av paket",
         "reviewGovernanceResponsibilities": "Granskningsansvaret",
         "prioritizeStrategicExecution": "Prioritera strategiska genomförandeförbättringar",
         "celebrateMaturityAdvancements": "Fira mognad framsteg"
