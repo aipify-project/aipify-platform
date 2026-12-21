@@ -4262,7 +4262,7 @@
       },
       "dashboard": {
         "adoptionScore": "Оцінка впровадження",
-        "utilizationScore": "Utilization Score",
+        "utilizationScore": "Оцінка використання",
         "recommendedActions": "Recommended Actions",
         "recentlyImproved": "Recently Improved Areas",
         "areasAttention": "Areas Requiring Attention",
@@ -4271,11 +4271,11 @@
         "personalProgress": "Personal progress"
       },
       "scores": {
-        "learningCompletion": "Learning Completion",
+        "learningCompletion": "Завершення навчання",
         "featureAdoption": "Впровадження функцій",
         "userEngagement": "Залученість користувачів",
         "operationalMaturity": "Operational Maturity",
-        "securityCompletion": "Security Completion",
+        "securityCompletion": "Завершення налаштування безпеки",
         "integrationUsage": "Integration Usage"
       },
       "statuses": {
@@ -4324,7 +4324,7 @@
         "opportunity": "Opportunity",
         "recommended": "Recommended",
         "important": "Important",
-        "highImpact": "High Impact"
+        "highImpact": "Високий вплив"
       },
       "faq": {
         "title": "Поширені запитання щодо успіху клієнтів",
@@ -4401,22 +4401,22 @@
       },
       "statuses": {
         "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Здоровий",
+        "stable": "Стабільний",
         "requiresAttention": "Requires Attention",
-        "criticalSupportNeeded": "Critical Support Needed"
+        "criticalSupportNeeded": "Потрібна критична підтримка"
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Стабільний",
         "declining": "Declining",
         "insufficientData": "Insufficient Data"
       },
       "priorities": {
-        "informational": "Informational",
+        "informational": "Інформаційний",
         "opportunity": "Opportunity",
-        "important": "Important",
-        "highPriority": "High Priority"
+        "important": "Важливо",
+        "highPriority": "Високий пріоритет"
       },
       "recommendations": {
         "scheduleOnboardingRefresh": "Schedule onboarding refresh training.",

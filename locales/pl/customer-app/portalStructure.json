@@ -3512,7 +3512,7 @@
       },
       "dashboard": {
         "adoptionScore": "Wynik adopcji",
-        "utilizationScore": "Utilization Score",
+        "utilizationScore": "Wynik wykorzystania",
         "recommendedActions": "Recommended Actions",
         "recentlyImproved": "Recently Improved Areas",
         "areasAttention": "Areas Requiring Attention",
@@ -3521,11 +3521,11 @@
         "personalProgress": "Personal progress"
       },
       "scores": {
-        "learningCompletion": "Learning Completion",
+        "learningCompletion": "Ukończenie nauki",
         "featureAdoption": "Adopcja funkcji",
         "userEngagement": "Zaangażowanie użytkowników",
         "operationalMaturity": "Operational Maturity",
-        "securityCompletion": "Security Completion",
+        "securityCompletion": "Ukończenie zabezpieczeń",
         "integrationUsage": "Integration Usage",
         "teamCount": "Członkowie zespołu",
         "businessPacks": "Pakiety biznesowe",
@@ -3607,7 +3607,7 @@
         "opportunity": "Możliwości",
         "recommended": "Zalecane",
         "important": "Ważne",
-        "highImpact": "High Impact"
+        "highImpact": "Wysoki wpływ"
       },
       "faq": {
         "title": "FAQ sukcesu klienta",
@@ -3642,7 +3642,7 @@
         "organizationOverview": "Przegląd sukcesu organizacji",
         "healthScore": "Ocena stanu zdrowia klienta",
         "adoptionScore": "Ocena przyjęcia",
-        "utilizationScore": "Feature Utilization Score",
+        "utilizationScore": "Wynik wykorzystania",
         "engagementScore": "Wynik zaangażowania",
         "healthStatus": "Status zdrowotny",
         "advisory": "Wyniki i wskaźniki są doradzone. użyj ich wraz z osądem człowieka podczas planowania kolejnych kroków.",
@@ -3868,22 +3868,22 @@
       },
       "statuses": {
         "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Zdrowy",
+        "stable": "Stabilny",
         "requiresAttention": "Requires Attention",
-        "criticalSupportNeeded": "Critical Support Needed"
+        "criticalSupportNeeded": "Wymagane krytyczne wsparcie"
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Stabilny",
         "declining": "Declining",
         "insufficientData": "Insufficient Data"
       },
       "priorities": {
-        "informational": "Informational",
+        "informational": "Informacyjny",
         "opportunity": "Opportunity",
-        "important": "Important",
-        "highPriority": "High Priority"
+        "important": "Ważne",
+        "highPriority": "Wysoki priorytet"
       },
       "recommendations": {
         "scheduleOnboardingRefresh": "Schedule onboarding refresh training.",
@@ -3903,7 +3903,7 @@
           "action": "Przeglądanie dostępnych pakietów"
         },
         "enableIntegrations": {
-          "title": "Włącz interakcje",
+          "title": "Włącz integracje",
           "reason": "Systemy połączeniowe pomagają Aipify pracować tam, gdzie działa twój zespół.",
           "action": "Otwarte integracje"
         },
@@ -4022,7 +4022,7 @@
         "activeUsers": "Użytkownicy aktywni",
         "teamSize": "Rozmiar zespołu",
         "businessPacks": "Zainstalowany Business Packs",
-        "integrations": "Związane interakcje",
+        "integrations": "Połączone integracje",
         "openSupport": "Pomoc rozwiązana",
         "pendingApprovals": "Zatwierdzenia jasne",
         "openFollowUps": "Zarządzany follow-"
@@ -4041,7 +4041,7 @@
         "activeUsers": "Niska aktywność użytkownika",
         "teamSize": "Ograniczona szerokość zespołu",
         "businessPacks": "Brak zainstalowanych Business Packs",
-        "integrations": "Brak połączonych liczb",
+        "integrations": "Brak połączonych integracji",
         "openSupport": "Otwarte wnioski o wsparcie",
         "pendingApprovals": "Oczekujące zatwierdzenia",
         "openFollowUps": "Otwórz działania następcze"

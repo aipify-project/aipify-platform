@@ -2691,7 +2691,7 @@
         "governanceAction": "Granska roller, behörigheter och väntande godkännanden.",
         "operationsAction": "Fullständiga öppna uppföljningar och granska operativa prioriteringar.",
         "collaborationAction": "Bjud in gruppmedlemmar och granska samarbetsmönster.",
-        "knowledgeAction": "Utforska Knowledge Center och dokumentera viktiga procedurer.",
+        "knowledgeAction": "Utforska kunskapscentret och dokumentera viktiga procedurer.",
         "customerSuccessAction": "Besök framgångscentret och få igångsatta guider.",
         "securityAction": "Aktivera tvåfaktorsautentisering och granska säkerhetsinställningar.",
         "integrationsAction": "Anslut och validera integrations hälsa.",
@@ -5245,7 +5245,7 @@
         "activeUsers": "Aktiva användare",
         "teamSize": "Teamstorlek",
         "businessPacks": "Business Packs",
-        "integrations": "Integrations",
+        "integrations": "Anslutna integrationer",
         "openSupport": "Support",
         "pendingApprovals": "Approvals",
         "openFollowUps": "Follow-ups"
@@ -5254,7 +5254,7 @@
         "activeUsers": "Active users",
         "teamSize": "Team size",
         "businessPacks": "Business Packs",
-        "integrations": "Integrations",
+        "integrations": "Inga integrationer anslutna",
         "openSupport": "Support",
         "pendingApprovals": "Approvals",
         "openFollowUps": "Follow-ups"
@@ -5262,14 +5262,14 @@
       "risks": {
         "openSupportBacklog": "Stöd tillbaka →",
         "pendingApprovals": "Approvals",
-        "securityNotConfigured": "Security",
-        "lowEngagement": "Engagement"
+        "securityNotConfigured": "Lucka i säkerhetskonfiguration",
+        "lowEngagement": "Lågt teamengagemang"
       },
       "operationalSignals": {
         "teamActivity": "Team aktivitet",
         "businessPacksInstalled": "Business Packs",
         "capabilitiesEnabled": "Capabilities",
-        "operationsActivity": "Operations"
+        "operationsActivity": "Driftaktivitet"
       },
       "trend": {
         "periodLabel": "Period",
@@ -5310,7 +5310,7 @@
           "highImpact": "Hög påverkan",
           "medium": "Medel",
           "important": "Viktig",
-          "low": "Low"
+          "low": "Låg"
         }
       },
       "history": {
@@ -5340,7 +5340,7 @@
           "action": "Action"
         },
         "enableIntegrations": {
-          "title": "Integrations",
+          "title": "Aktivera integrationer",
           "reason": "Reason",
           "action": "Action"
         },
@@ -5365,7 +5365,7 @@
           "action": "Action"
         },
         "configureSecurity": {
-          "title": "Security",
+          "title": "Konfigurera säkerhet",
           "reason": "Reason",
           "action": "Action"
         },

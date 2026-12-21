@@ -3512,7 +3512,7 @@
       },
       "dashboard": {
         "adoptionScore": "Оцінка впровадження",
-        "utilizationScore": "Utilization Score",
+        "utilizationScore": "Оцінка використання",
         "recommendedActions": "Recommended Actions",
         "recentlyImproved": "Recently Improved Areas",
         "areasAttention": "Areas Requiring Attention",
@@ -3521,11 +3521,11 @@
         "personalProgress": "Personal progress"
       },
       "scores": {
-        "learningCompletion": "Learning Completion",
+        "learningCompletion": "Завершення навчання",
         "featureAdoption": "Впровадження функцій",
         "userEngagement": "Залученість користувачів",
         "operationalMaturity": "Operational Maturity",
-        "securityCompletion": "Security Completion",
+        "securityCompletion": "Завершення налаштування безпеки",
         "integrationUsage": "Integration Usage",
         "teamCount": "Учасники команди",
         "businessPacks": "Бізнес-пакети",
@@ -3607,7 +3607,7 @@
         "opportunity": "Оппортунь",
         "recommended": "Рекомендовані",
         "important": "Головна",
-        "highImpact": "High Impact"
+        "highImpact": "Високий вплив"
       },
       "faq": {
         "title": "Поширені запитання щодо успіху клієнтів",
@@ -3642,7 +3642,7 @@
         "organizationOverview": "Огляд успіху організації",
         "healthScore": "Оцінка успіху клієнтів",
         "adoptionScore": "Прийняття балу",
-        "utilizationScore": "Feature Utilization Score",
+        "utilizationScore": "Оцінка використання",
         "engagementScore": "Оцінка залученості",
         "healthStatus": "Статус на сервери",
         "advisory": "Оцінка та показники є дорадчими. Використовуйте їх разом з людським судом при плануванні наступних кроків.",
@@ -3868,22 +3868,22 @@
       },
       "statuses": {
         "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Здоровий",
+        "stable": "Стабільний",
         "requiresAttention": "Requires Attention",
-        "criticalSupportNeeded": "Critical Support Needed"
+        "criticalSupportNeeded": "Потрібна критична підтримка"
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Стабільний",
         "declining": "Declining",
         "insufficientData": "Insufficient Data"
       },
       "priorities": {
-        "informational": "Informational",
+        "informational": "Інформаційний",
         "opportunity": "Opportunity",
-        "important": "Important",
-        "highPriority": "High Priority"
+        "important": "Важливо",
+        "highPriority": "Високий пріоритет"
       },
       "recommendations": {
         "scheduleOnboardingRefresh": "Schedule onboarding refresh training.",
@@ -4022,7 +4022,7 @@
         "activeUsers": "Активні користувачі",
         "teamSize": "Розмір команди",
         "businessPacks": "Business Packs встановлена версія",
-        "integrations": "Інтеграція з",
+        "integrations": "Підключені інтеграції",
         "openSupport": "Підтримка розв’язання",
         "pendingApprovals": "Затвердження явних",
         "openFollowUps": "Підписатися на розсилку"
@@ -4041,7 +4041,7 @@
         "activeUsers": "Низький активний користувач",
         "teamSize": "Обмежена команда хліба",
         "businessPacks": "Business Packs не встановлено",
-        "integrations": "Ні інтеграцій, що підключені до Інтернету",
+        "integrations": "Немає підключених інтеграцій",
         "openSupport": "Відкриті запити підтримки",
         "pendingApprovals": "Очікувані погодження",
         "openFollowUps": "Відкрити спостереження"
@@ -4049,8 +4049,8 @@
       "risks": {
         "openSupportBacklog": "Підтримка backlog",
         "pendingApprovals": "Затвердження затримки",
-        "securityNotConfigured": "Конфігурація безпеки заглушка",
-        "lowEngagement": "Низькі команди залучені"
+        "securityNotConfigured": "Прогалина в налаштуванні безпеки",
+        "lowEngagement": "Низька залученість команди"
       },
       "riskDescriptions": {
         "openSupportBacklog": "{count} open support запит(s)",
@@ -4062,7 +4062,7 @@
         "teamActivity": "Командна діяльність",
         "businessPacksInstalled": "Бізнес-пакети",
         "capabilitiesEnabled": "Активні можливості",
-        "operationsActivity": "Робота в Україні"
+        "operationsActivity": "Операційна активність"
       },
       "signalDescriptions": {
         "teamActivity": "{count} активний учасник (s) в останні 14 днів",

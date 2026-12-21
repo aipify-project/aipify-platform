@@ -4262,7 +4262,7 @@
       },
       "dashboard": {
         "adoptionScore": "Puntuación de adopción",
-        "utilizationScore": "Utilization Score",
+        "utilizationScore": "Puntuación de utilización",
         "recommendedActions": "Recommended Actions",
         "recentlyImproved": "Recently Improved Areas",
         "areasAttention": "Areas Requiring Attention",
@@ -4271,11 +4271,11 @@
         "personalProgress": "Personal progress"
       },
       "scores": {
-        "learningCompletion": "Learning Completion",
+        "learningCompletion": "Finalización del aprendizaje",
         "featureAdoption": "Adopción de funciones",
         "userEngagement": "Compromiso de usuarios",
         "operationalMaturity": "Operational Maturity",
-        "securityCompletion": "Security Completion",
+        "securityCompletion": "Finalización de seguridad",
         "integrationUsage": "Integration Usage"
       },
       "statuses": {
@@ -4324,7 +4324,7 @@
         "opportunity": "Opportunity",
         "recommended": "Recommended",
         "important": "Important",
-        "highImpact": "High Impact"
+        "highImpact": "Alto impacto"
       },
       "faq": {
         "title": "Preguntas frecuentes de éxito del cliente",
@@ -4401,22 +4401,22 @@
       },
       "statuses": {
         "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Saludable",
+        "stable": "Estable",
         "requiresAttention": "Requires Attention",
-        "criticalSupportNeeded": "Critical Support Needed"
+        "criticalSupportNeeded": "Se necesita soporte crítico"
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Estable",
         "declining": "Declining",
         "insufficientData": "Insufficient Data"
       },
       "priorities": {
-        "informational": "Informational",
+        "informational": "Informativo",
         "opportunity": "Opportunity",
-        "important": "Important",
-        "highPriority": "High Priority"
+        "important": "Importante",
+        "highPriority": "Prioridad alta"
       },
       "recommendations": {
         "scheduleOnboardingRefresh": "Schedule onboarding refresh training.",
