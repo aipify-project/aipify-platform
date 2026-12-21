@@ -44,7 +44,7 @@ export function AvailableBusinessPacksPanel({
   labels,
   detailLabels,
   t,
-  locale = "en",
+  locale = "",
   backLabel,
   upgradeTitle,
   upgradeBody,

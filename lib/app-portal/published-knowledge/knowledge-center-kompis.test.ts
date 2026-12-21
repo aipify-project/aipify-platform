@@ -530,6 +530,25 @@ const productImportPanel = readFileSync(
 assert.doesNotMatch(productImportPanel, /formatMoney\(p\.priceMinor, p\.currency, "en"\)/);
 assert.doesNotMatch(productImportPanel, /localeHint \|\| "en"/);
 
+const desktopHistoryPage = readFileSync(
+  join(process.cwd(), "app/app/desktop/history/page.tsx"),
+  "utf8",
+);
+assert.match(desktopHistoryPage, /locale=\{locale\}/);
+
+const appStoreHome = readFileSync(
+  join(process.cwd(), "components/app/app-store/AppStoreHomePanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(appStoreHome, /locale = "en"/);
+
+const catalogCopy = readFileSync(
+  join(process.cwd(), "lib/app-portal/customer-catalog/resolve-product-copy.ts"),
+  "utf8",
+);
+assert.doesNotMatch(catalogCopy, /locale: string = "en"/);
+assert.doesNotMatch(catalogCopy, /locale \|\| "en"/);
+
 const globalExpansionPanel = readFileSync(
   join(process.cwd(), "components/app/global-expansion/GlobalExpansionDashboardPanel.tsx"),
   "utf8",

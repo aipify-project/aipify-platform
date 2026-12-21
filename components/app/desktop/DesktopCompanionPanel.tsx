@@ -49,7 +49,7 @@ export function DesktopCompanionPanel({
   labels,
   mode = "full",
   companionLabels,
-  locale = "en",
+  locale = "",
 }: DesktopCompanionPanelProps) {
   const [card, setCard] = useState<DesktopCompanionCard | null>(null);
   const [history, setHistory] = useState<DesktopNotification[]>([]);

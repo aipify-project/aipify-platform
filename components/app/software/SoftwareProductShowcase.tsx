@@ -70,7 +70,7 @@ export function SoftwareProductShowcase({
   contactAipify,
   notForPurchase,
   plannedPriceNote,
-  locale = "en",
+  locale = "",
 }: {
   embedded?: boolean;
   showcase: ShowcaseLabels;

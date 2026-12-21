@@ -163,7 +163,7 @@ function SectionGrid({
   );
 }
 
-export function BusinessPackMarketplaceHomePanel({ labels, locale = "en" }: Props) {
+export function BusinessPackMarketplaceHomePanel({ labels, locale = "" }: Props) {
   const [home, setHome] = useState<BusinessPackMarketplaceHome | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);

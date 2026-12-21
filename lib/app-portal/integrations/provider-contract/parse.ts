@@ -270,7 +270,7 @@ export function parseCoreAppIntegrationProviderContract(
       ? asString(row.externalLoginInstruction ?? row.external_login_instruction) || null
       : null,
     adminOpenInstruction: asString(row.adminOpenInstruction ?? row.admin_open_instruction) || `Open ${adminDisplayName}`,
-    localeFallback: asString(row.localeFallback ?? row.locale_fallback, "en") || "en",
+    localeFallback: asString(row.localeFallback ?? row.locale_fallback).trim(),
   };
 
   return { ok: true, contract };

@@ -49,7 +49,7 @@ function Badge({ label, tone }: { label: string; tone: string }) {
 
 export function CustomerWebsiteRuntimeReadinessCard({
   labels,
-  locale = "en",
+  locale = "",
   initialStatus = null,
 }: Props) {
   const [state, setState] = useState<LoadState>(() =>
