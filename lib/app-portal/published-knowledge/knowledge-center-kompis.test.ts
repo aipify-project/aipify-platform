@@ -853,8 +853,23 @@ const organizationKnowledgeSearchRoute = readFileSync(
 assert.match(knowledgeCenterRoute, /read_failed/);
 assert.doesNotMatch(knowledgeCenterRoute, /error: message/);
 assert.match(organizationKnowledgeSearchRoute, /matchCustomerActiveLocale/);
-assert.match(organizationKnowledgeSearchRoute, /missing_locale_copy/);
+assert.match(organizationKnowledgeSearchRoute, /getLocale/);
+assert.match(
+  organizationKnowledgeSearchRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
+assert.doesNotMatch(organizationKnowledgeSearchRoute, /missing_locale_copy/);
 assert.doesNotMatch(organizationKnowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeListRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+assert.match(knowledgeArticleRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+const appKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/app/knowledge/route.ts"),
+  "utf8",
+);
+assert.match(appKnowledgeRoute, /read_failed/);
+assert.doesNotMatch(appKnowledgeRoute, /error\.message/);
+assert.doesNotMatch(appKnowledgeRoute, /Failed to load knowledge/);
+assert.doesNotMatch(appKnowledgeRoute, /err\.message/);
 assert.match(knowledgeSearchRoute, /read_failed/);
 assert.doesNotMatch(knowledgeSearchRoute, /error\.message/);
 assert.match(knowledgeAnswerRoute, /read_failed/);

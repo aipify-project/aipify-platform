@@ -24,9 +24,9 @@ export async function GET(
     }
 
     const requestedRaw = (new URL(request.url).searchParams.get("locale") ?? "").trim();
-    const locale = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const locale =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!locale) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
     }
