@@ -79,12 +79,15 @@ Email studio logo save keeps persisted program locales and does not rewrite miss
 Seller invite rendering fails closed when greeting copy is missing and does not send a blank greeting.
 APP Knowledge Center lists Global Language Center active locales and loads articles in the selected content language.
 White-label validation keeps the bootstrap program locale list when branding locales are missing, instead of collapsing to English-only.
+Branding logo remove keeps the bootstrap program locale list when stored program locales are missing, instead of rewriting branding to English-only.
+Platform Email Studio loads Global Language Center active locales and keeps a requested well-formed locale instead of rewriting it to English.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
 Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.
 Published articles 668; published app_customer 3; published Norwegian app_customer 0.
 Guest reply token store remains present. Guest reply session still returns locale null.
+Guest reply locale SQL remains unapplied on Staging and Production.
 
 NOT DONE
 Authenticated E2E
