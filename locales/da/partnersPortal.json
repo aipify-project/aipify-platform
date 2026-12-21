@@ -695,6 +695,7 @@
         "active": "Aktiv sælger",
         "certified": "Aktiv sælger",
         "in_academy": "I akademiet",
+        "certification_required": "Godkendt – certificering kræves",
         "rejected": "Ikke godkendt",
         "suspended": "Suspenderet",
         "unknown": "Status ikke tilgængelig"
@@ -1832,7 +1833,7 @@
       },
       "contact": {
         "title": "Kontakt Aipify",
-        "subtitle": "Send en supportanmodning om din partnerkonto.",
+        "subtitle": "Send en supportanmodning om din sælgerkonto.",
         "intro": "Beskriv, hvad du har brug for hjælp til. Når sagsindtag er aktivt, registreres anmodningen hos Aipify. Indtil da: brug e-mail eller beskeder — vi opretter ikke et falsk sagsnummer.",
         "category": "Kategori",
         "priority": "Prioritet",
@@ -1841,12 +1842,12 @@
         "submit": "Send anmodning",
         "submitting": "Sender…",
         "blockedTitle": "Sagsindtag er ikke aktivt endnu",
-        "blockedBody": "Partnersager kan ikke oprettes automatisk endnu. Brug e-mail eller beskeder indtil videre — vi opretter ikke et falsk sagsnummer.",
+        "blockedBody": "Henvendelser kan ikke oprettes automatisk endnu. Brug e-mail eller beskeder indtil videre — vi opretter ikke et falsk sagsnummer.",
         "mailtoCta": "Send e-mail til Aipify",
         "messagesCta": "Åbn beskeder",
         "success": "Din anmodning blev registreret.",
         "error": "Anmodningen kunne ikke sendes. Prøv igen eller brug beskeder.",
-        "senderTitle": "Din partnerprofil",
+        "senderTitle": "Din profil",
         "senderName": "Navn",
         "senderEmail": "E-mail",
         "categories": {

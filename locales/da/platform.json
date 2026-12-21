@@ -8954,7 +8954,8 @@
         "unknown": "Status utilgængelig",
         "active": "Aktiv",
         "certified": "Certificeret",
-        "in_academy": "I academy"
+        "in_academy": "I Akademiet",
+        "certification_required": "Godkendt – certificering kræves"
       },
       "viewApplication": "Se ansøgning",
       "sectionAttributionBody": "Salgslinks, klik og registreringer pr. sælger.",

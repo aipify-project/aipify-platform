@@ -571,6 +571,7 @@
         "active": "Aktywny sprzedawca",
         "certified": "Aktywny sprzedawca",
         "in_academy": "W Akademii",
+        "certification_required": "Zatwierdzony – wymagana certyfikacja",
         "rejected": "Niezatwierdzony",
         "suspended": "Zawieszony",
         "unknown": "Status niedostępny"
@@ -1709,7 +1710,7 @@
       },
       "contact": {
         "title": "Kontakt z Aipify",
-        "subtitle": "Wyślij zgłoszenie dotyczące konta partnerskiego.",
+        "subtitle": "Wyślij zgłoszenie dotyczące konta sprzedawcy.",
         "intro": "Opisz, z czym potrzebujesz pomocy. Gdy przyjmowanie zgłoszeń jest aktywne, prośba trafia do Aipify. Do tego czasu użyj e-maila lub wiadomości — nie tworzymy fałszywego numeru sprawy.",
         "category": "Kategoria",
         "priority": "Priorytet",
@@ -1718,12 +1719,12 @@
         "submit": "Wyślij zgłoszenie",
         "submitting": "Wysyłanie…",
         "blockedTitle": "Przyjmowanie zgłoszeń nie jest jeszcze aktywne",
-        "blockedBody": "Automatyczne zgłoszenia partnerskie nie są jeszcze aktywne. Na razie użyj e-maila lub wiadomości — nie tworzymy fałszywego numeru sprawy.",
+        "blockedBody": "Zgłoszenia nie mogą być jeszcze tworzone automatycznie. Na razie użyj e-maila lub wiadomości — nie tworzymy fałszywego numeru sprawy.",
         "mailtoCta": "Napisz do Aipify",
         "messagesCta": "Otwórz wiadomości",
         "success": "Twoje zgłoszenie zostało zarejestrowane.",
         "error": "Nie udało się wysłać zgłoszenia. Spróbuj ponownie lub użyj wiadomości.",
-        "senderTitle": "Twój profil partnerski",
+        "senderTitle": "Twój profil",
         "senderName": "Imię i nazwisko",
         "senderEmail": "E-mail",
         "categories": {

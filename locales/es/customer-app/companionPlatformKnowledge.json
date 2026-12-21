@@ -2333,176 +2333,176 @@
           "summary": "Aipify detectó un evento de una fuente conectada."
         },
         "activity_change": {
-          "title": "activity change requiere revisión",
-          "summary": "Las fuentes conectadas reportaron activity change."
+          "title": "El cambio de actividad requiere revisión",
+          "summary": "Las fuentes conectadas informaron un cambio de actividad."
         },
         "new_members": {
-          "title": "new members requiere revisión",
-          "summary": "Las fuentes conectadas reportaron new members."
+          "title": "Los nuevos miembros requieren revisión",
+          "summary": "Las fuentes conectadas informaron nuevos miembros."
         },
         "reward_milestone": {
-          "title": "reward milestone requiere revisión",
-          "summary": "Las fuentes conectadas reportaron reward milestone."
+          "title": "El hito de recompensa requiere revisión",
+          "summary": "Las fuentes conectadas informaron un hito de recompensa."
         },
         "pending_moderation": {
-          "title": "pending moderation requiere revisión",
-          "summary": "Las fuentes conectadas reportaron pending moderation."
+          "title": "La moderación pendiente requiere revisión",
+          "summary": "Las fuentes conectadas informaron moderación pendiente."
         },
         "reports_requiring_attention": {
-          "title": "reports requiring attention requiere revisión",
-          "summary": "Las fuentes conectadas reportaron reports requiring attention."
+          "title": "Los informes que requieren atención necesitan revisión",
+          "summary": "Las fuentes conectadas informaron informes que requieren atención."
         },
         "listing_review": {
-          "title": "listing review requiere revisión",
-          "summary": "Las fuentes conectadas reportaron listing review."
+          "title": "La revisión del anuncio requiere revisión",
+          "summary": "Las fuentes conectadas informaron un anuncio pendiente de revisión."
         },
         "new_lead": {
-          "title": "new lead requiere revisión",
-          "summary": "Las fuentes conectadas reportaron new lead."
+          "title": "El nuevo contacto requiere revisión",
+          "summary": "Las fuentes conectadas informaron un nuevo contacto."
         },
         "lead_without_follow_up": {
-          "title": "lead without follow up requiere revisión",
-          "summary": "Las fuentes conectadas reportaron lead without follow up."
+          "title": "El contacto sin seguimiento requiere revisión",
+          "summary": "Las fuentes conectadas informaron un contacto sin seguimiento."
         },
         "recommended_follow_up": {
-          "title": "recommended follow up requiere revisión",
-          "summary": "Las fuentes conectadas reportaron recommended follow up."
+          "title": "El seguimiento recomendado requiere revisión",
+          "summary": "Las fuentes conectadas informaron un seguimiento recomendado."
         },
         "deal_status_change": {
-          "title": "deal status change requiere revisión",
-          "summary": "Las fuentes conectadas reportaron deal status change."
+          "title": "El cambio de estado del acuerdo requiere revisión",
+          "summary": "Las fuentes conectadas informaron un cambio de estado del acuerdo."
         },
         "sales_target_deviation": {
-          "title": "sales target deviation requiere revisión",
-          "summary": "Las fuentes conectadas reportaron sales target deviation."
+          "title": "La desviación del objetivo de ventas requiere revisión",
+          "summary": "Las fuentes conectadas informaron una desviación del objetivo de ventas."
         },
         "customer_health_warning": {
-          "title": "customer health warning requiere revisión",
-          "summary": "Las fuentes conectadas reportaron customer health warning."
+          "title": "La advertencia de salud del cliente requiere revisión",
+          "summary": "Las fuentes conectadas informaron una advertencia de salud del cliente."
         },
         "churn_risk": {
-          "title": "churn risk requiere revisión",
-          "summary": "Las fuentes conectadas reportaron churn risk."
+          "title": "El riesgo de baja requiere revisión",
+          "summary": "Las fuentes conectadas informaron un riesgo de baja."
         },
         "conversion_deviation": {
-          "title": "conversion deviation requiere revisión",
-          "summary": "Las fuentes conectadas reportaron conversion deviation."
+          "title": "La desviación de conversión requiere revisión",
+          "summary": "Las fuentes conectadas informaron una desviación de conversión."
         },
         "overdue_invoice": {
-          "title": "overdue invoice requiere revisión",
-          "summary": "Las fuentes conectadas reportaron overdue invoice."
+          "title": "La factura vencida requiere revisión",
+          "summary": "Las fuentes conectadas informaron una factura vencida."
         },
         "subscription_change": {
-          "title": "subscription change requiere revisión",
-          "summary": "Las fuentes conectadas reportaron subscription change."
+          "title": "El cambio de suscripción requiere revisión",
+          "summary": "Las fuentes conectadas informaron un cambio de suscripción."
         },
         "forecast_warning": {
-          "title": "forecast warning requiere revisión",
-          "summary": "Las fuentes conectadas reportaron forecast warning."
+          "title": "La advertencia de previsión requiere revisión",
+          "summary": "Las fuentes conectadas informaron una advertencia de previsión."
         },
         "revenue_deviation": {
-          "title": "revenue deviation requiere revisión",
-          "summary": "Las fuentes conectadas reportaron revenue deviation."
+          "title": "La desviación de ingresos requiere revisión",
+          "summary": "Las fuentes conectadas informaron una desviación de ingresos."
         },
         "payment_failure": {
-          "title": "payment failure requiere revisión",
-          "summary": "Las fuentes conectadas reportaron payment failure."
+          "title": "El error de pago requiere revisión",
+          "summary": "Las fuentes conectadas informaron un error de pago."
         },
         "payout_attention": {
-          "title": "payout attention requiere revisión",
-          "summary": "Las fuentes conectadas reportaron payout attention."
+          "title": "El pago pendiente requiere revisión",
+          "summary": "Las fuentes conectadas informaron un pago que requiere atención."
         },
         "reconciliation_issue": {
-          "title": "reconciliation issue requiere revisión",
-          "summary": "Las fuentes conectadas reportaron reconciliation issue."
+          "title": "El problema de conciliación requiere revisión",
+          "summary": "Las fuentes conectadas informaron un problema de conciliación."
         },
         "verification_pending": {
-          "title": "verification pending requiere revisión",
-          "summary": "Las fuentes conectadas reportaron verification pending."
+          "title": "La verificación pendiente requiere revisión",
+          "summary": "Las fuentes conectadas informaron una verificación pendiente."
         },
         "access_review_required": {
-          "title": "access review required requiere revisión",
-          "summary": "Las fuentes conectadas reportaron access review required."
+          "title": "Se requiere revisión de acceso",
+          "summary": "Las fuentes conectadas informaron que se requiere revisión de acceso."
         },
         "security_incident": {
-          "title": "security incident requiere revisión",
-          "summary": "Las fuentes conectadas reportaron security incident."
+          "title": "El incidente de seguridad requiere revisión",
+          "summary": "Las fuentes conectadas informaron un incidente de seguridad."
         },
         "failed_login_2fa_issue": {
-          "title": "failed login 2fa issue requiere revisión",
-          "summary": "Las fuentes conectadas reportaron failed login 2fa issue."
+          "title": "El inicio de sesión fallido o el problema de doble factor requiere revisión",
+          "summary": "Las fuentes conectadas informaron un inicio de sesión fallido o un problema de doble factor."
         },
         "expiring_certificate": {
-          "title": "expiring certificate requiere revisión",
-          "summary": "Las fuentes conectadas reportaron expiring certificate."
+          "title": "El certificado que caduca requiere revisión",
+          "summary": "Las fuentes conectadas informaron un certificado que caduca."
         },
         "compliance_attention": {
-          "title": "compliance attention requiere revisión",
-          "summary": "Las fuentes conectadas reportaron compliance attention."
+          "title": "El cumplimiento requiere revisión",
+          "summary": "Las fuentes conectadas informaron una señal de cumplimiento."
         },
         "unresolved_risk_signal": {
-          "title": "unresolved risk signal requiere revisión",
-          "summary": "Las fuentes conectadas reportaron unresolved risk signal."
+          "title": "La señal de riesgo sin resolver requiere revisión",
+          "summary": "Las fuentes conectadas informaron una señal de riesgo sin resolver."
         },
         "permission_anomaly": {
-          "title": "permission anomaly requiere revisión",
-          "summary": "Las fuentes conectadas reportaron permission anomaly."
+          "title": "La anomalía de permisos requiere revisión",
+          "summary": "Las fuentes conectadas informaron una anomalía de permisos."
         },
         "onboarding_in_progress": {
-          "title": "onboarding in progress requiere revisión",
-          "summary": "Las fuentes conectadas reportaron onboarding in progress."
+          "title": "La incorporación en curso requiere revisión",
+          "summary": "Las fuentes conectadas informaron una incorporación en curso."
         },
         "absence_upcoming": {
-          "title": "absence upcoming requiere revisión",
-          "summary": "Las fuentes conectadas reportaron absence upcoming."
+          "title": "La ausencia próxima requiere revisión",
+          "summary": "Las fuentes conectadas informaron una ausencia próxima."
         },
         "expiring_certifications": {
-          "title": "expiring certifications requiere revisión",
-          "summary": "Las fuentes conectadas reportaron expiring certifications."
+          "title": "Las certificaciones que caducan requieren revisión",
+          "summary": "Las fuentes conectadas informaron certificaciones que caducan."
         },
         "training_pending": {
-          "title": "training pending requiere revisión",
-          "summary": "Las fuentes conectadas reportaron training pending."
+          "title": "La formación pendiente requiere revisión",
+          "summary": "Las fuentes conectadas informaron formación pendiente."
         },
         "pending_invitations": {
-          "title": "pending invitations requiere revisión",
-          "summary": "Las fuentes conectadas reportaron pending invitations."
+          "title": "Las invitaciones pendientes requieren revisión",
+          "summary": "Las fuentes conectadas informaron invitaciones pendientes."
         },
         "performance_reviews": {
-          "title": "performance reviews requiere revisión",
-          "summary": "Las fuentes conectadas reportaron performance reviews."
+          "title": "Las evaluaciones de desempeño requieren revisión",
+          "summary": "Las fuentes conectadas informaron evaluaciones de desempeño."
         },
         "low_stock": {
-          "title": "low stock requiere revisión",
-          "summary": "Las fuentes conectadas reportaron low stock."
+          "title": "El stock bajo requiere revisión",
+          "summary": "Las fuentes conectadas informaron stock bajo."
         },
         "delayed_receipt": {
-          "title": "delayed receipt requiere revisión",
-          "summary": "Las fuentes conectadas reportaron delayed receipt."
+          "title": "La recepción retrasada requiere revisión",
+          "summary": "Las fuentes conectadas informaron una recepción retrasada."
         },
         "transfer_in_progress": {
-          "title": "transfer in progress requiere revisión",
-          "summary": "Las fuentes conectadas reportaron transfer in progress."
+          "title": "La transferencia en curso requiere revisión",
+          "summary": "Las fuentes conectadas informaron una transferencia en curso."
         },
         "inventory_discrepancy": {
-          "title": "inventory discrepancy requiere revisión",
-          "summary": "Las fuentes conectadas reportaron inventory discrepancy."
+          "title": "La discrepancia de inventario requiere revisión",
+          "summary": "Las fuentes conectadas informaron una discrepancia de inventario."
         },
         "replenishment_required": {
-          "title": "replenishment required requiere revisión",
-          "summary": "Las fuentes conectadas reportaron replenishment required."
+          "title": "Se requiere reposición",
+          "summary": "Las fuentes conectadas informaron que se requiere reposición."
         },
         "unresolved_support_case": {
-          "title": "unresolved support case requiere revisión",
-          "summary": "Las fuentes conectadas reportaron unresolved support case."
+          "title": "El caso de atención sin resolver requiere revisión",
+          "summary": "Las fuentes conectadas informaron un caso de atención sin resolver."
         },
         "sla_risk": {
-          "title": "sla risk requiere revisión",
-          "summary": "Las fuentes conectadas reportaron sla risk."
+          "title": "El riesgo de nivel de servicio requiere revisión",
+          "summary": "Las fuentes conectadas informaron un riesgo de nivel de servicio."
         },
         "escalation_required": {
-          "title": "escalation required requiere revisión",
-          "summary": "Las fuentes conectadas reportaron escalation required."
+          "title": "Se requiere escalado",
+          "summary": "Las fuentes conectadas informaron que se requiere escalado."
         }
       }
     },

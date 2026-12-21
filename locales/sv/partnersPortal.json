@@ -695,6 +695,7 @@
         "active": "Aktiv säljare",
         "certified": "Aktiv säljare",
         "in_academy": "I akademin",
+        "certification_required": "Godkänd – certifiering krävs",
         "rejected": "Inte godkänd",
         "suspended": "Pausad",
         "unknown": "Status inte tillgänglig"
@@ -1832,7 +1833,7 @@
       },
       "contact": {
         "title": "Kontakta Aipify",
-        "subtitle": "Skicka en supportförfrågan om ditt partnerkonto.",
+        "subtitle": "Skicka en supportförfrågan om ditt säljarkonto.",
         "intro": "Beskriv vad du behöver hjälp med. När ärendeintag är aktivt registreras förfrågan hos Aipify. Tills dess: använd e-post eller meddelanden — vi skapar inget falskt ärendenummer.",
         "category": "Kategori",
         "priority": "Prioritet",
@@ -1841,12 +1842,12 @@
         "submit": "Skicka förfrågan",
         "submitting": "Skickar…",
         "blockedTitle": "Ärendeintag är inte aktivt ännu",
-        "blockedBody": "Partnerärenden kan inte skapas automatiskt ännu. Använd e-post eller meddelanden under tiden — vi skapar inget falskt ärendenummer.",
+        "blockedBody": "Ärenden kan inte skapas automatiskt ännu. Använd e-post eller meddelanden under tiden — vi skapar inget falskt ärendenummer.",
         "mailtoCta": "Mejla Aipify",
         "messagesCta": "Öppna meddelanden",
         "success": "Din förfrågan registrerades.",
         "error": "Förfrågan kunde inte skickas. Försök igen eller använd meddelanden.",
-        "senderTitle": "Din partnerprofil",
+        "senderTitle": "Din profil",
         "senderName": "Namn",
         "senderEmail": "E-post",
         "categories": {

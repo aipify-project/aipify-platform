@@ -34,7 +34,7 @@ export function buildLicensePanelLabels(t: Translator) {
     notConfigured: t("license.sidebar.notConfigured"),
     notAssigned: t("license.sidebar.notAssigned"),
     sellerProgram: t("shell.licenseSidebar.sellerProgram"),
-    sellerRoleGrowthPartner: t("shell.licenseSidebar.sellerRoleGrowthPartner"),
+    sellerRoleGrowthPartner: t("shell.licenseSidebar.sellerProgram"),
     sellerRoleCertified: t("shell.licenseSidebar.sellerRoleCertified"),
     sellerStatusActive: t("shell.licenseSidebar.sellerStatusActive"),
     sellerApplicationPendingProgram: t("shell.licenseSidebar.sellerApplicationPendingProgram"),

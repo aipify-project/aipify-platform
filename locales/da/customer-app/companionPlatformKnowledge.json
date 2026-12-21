@@ -2349,176 +2349,176 @@
           "summary": "Aipify registrerede en hændelse fra en tilsluttet kilde."
         },
         "activity_change": {
-          "title": "activity change kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede activity change."
+          "title": "Aktivitetsændring kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en aktivitetsændring."
         },
         "new_members": {
-          "title": "new members kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede new members."
+          "title": "Nye medlemmer kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede nye medlemmer."
         },
         "reward_milestone": {
-          "title": "reward milestone kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede reward milestone."
+          "title": "Belønningsmilepæl kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en belønningsmilepæl."
         },
         "pending_moderation": {
-          "title": "pending moderation kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede pending moderation."
+          "title": "Afventende moderation kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede afventende moderation."
         },
         "reports_requiring_attention": {
-          "title": "reports requiring attention kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede reports requiring attention."
+          "title": "Rapporter der kræver opmærksomhed",
+          "summary": "Tilsluttede kilder rapporterede sager der kræver opmærksomhed."
         },
         "listing_review": {
-          "title": "listing review kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede listing review."
+          "title": "Gennemgang af opslag kræver behandling",
+          "summary": "Tilsluttede kilder rapporterede et opslag der venter på gennemgang."
         },
         "new_lead": {
-          "title": "new lead kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede new lead."
+          "title": "Ny henvendelse kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en ny henvendelse."
         },
         "lead_without_follow_up": {
-          "title": "lead without follow up kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede lead without follow up."
+          "title": "Henvendelse uden opfølgning kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en henvendelse uden opfølgning."
         },
         "recommended_follow_up": {
-          "title": "recommended follow up kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede recommended follow up."
+          "title": "Anbefalet opfølgning kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede anbefalet opfølgning."
         },
         "deal_status_change": {
-          "title": "deal status change kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede deal status change."
+          "title": "Ændring i aftalestatus kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en ændring i aftalestatus."
         },
         "sales_target_deviation": {
-          "title": "sales target deviation kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede sales target deviation."
+          "title": "Afvigelse fra salgsmål kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede afvigelse fra salgsmål."
         },
         "customer_health_warning": {
-          "title": "customer health warning kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede customer health warning."
+          "title": "Advarsel om kundetilstand kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en advarsel om kundetilstand."
         },
         "churn_risk": {
-          "title": "churn risk kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede churn risk."
+          "title": "Risiko for frafald kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede risiko for frafald."
         },
         "conversion_deviation": {
-          "title": "conversion deviation kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede conversion deviation."
+          "title": "Afvigelse i konvertering kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede afvigelse i konvertering."
         },
         "overdue_invoice": {
-          "title": "overdue invoice kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede overdue invoice."
+          "title": "Forfalden faktura kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en forfalden faktura."
         },
         "subscription_change": {
-          "title": "subscription change kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede subscription change."
+          "title": "Ændring i abonnement kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en ændring i abonnement."
         },
         "forecast_warning": {
-          "title": "forecast warning kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede forecast warning."
+          "title": "Prognoseadvarsel kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en prognoseadvarsel."
         },
         "revenue_deviation": {
-          "title": "revenue deviation kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede revenue deviation."
+          "title": "Indtægtsafvigelse kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en indtægtsafvigelse."
         },
         "payment_failure": {
-          "title": "payment failure kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede payment failure."
+          "title": "Betalingsfejl kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en betalingsfejl."
         },
         "payout_attention": {
-          "title": "payout attention kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede payout attention."
+          "title": "Udbetaling kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en udbetaling der kræver opmærksomhed."
         },
         "reconciliation_issue": {
-          "title": "reconciliation issue kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede reconciliation issue."
+          "title": "Afstemningsproblem kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede et afstemningsproblem."
         },
         "verification_pending": {
-          "title": "verification pending kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede verification pending."
+          "title": "Afventende verificering kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede afventende verificering."
         },
         "access_review_required": {
-          "title": "access review required kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede access review required."
+          "title": "Adgangsgennemgang kræves",
+          "summary": "Tilsluttede kilder rapporterede at adgangsgennemgang kræves."
         },
         "security_incident": {
-          "title": "security incident kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede security incident."
+          "title": "Sikkerhedshændelse kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en sikkerhedshændelse."
         },
         "failed_login_2fa_issue": {
-          "title": "failed login 2fa issue kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede failed login 2fa issue."
+          "title": "Mislykket login eller totrinsbekræftelse kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede mislykket login eller problem med totrinsbekræftelse."
         },
         "expiring_certificate": {
-          "title": "expiring certificate kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede expiring certificate."
+          "title": "Certifikat der udløber kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede et certifikat der udløber."
         },
         "compliance_attention": {
-          "title": "compliance attention kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede compliance attention."
+          "title": "Overholdelse kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede et overholdelsessignal."
         },
         "unresolved_risk_signal": {
-          "title": "unresolved risk signal kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede unresolved risk signal."
+          "title": "Uløst risikosignal kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede et uløst risikosignal."
         },
         "permission_anomaly": {
-          "title": "permission anomaly kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede permission anomaly."
+          "title": "Afvigelse i adgange kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en afvigelse i adgange."
         },
         "onboarding_in_progress": {
-          "title": "onboarding in progress kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede onboarding in progress."
+          "title": "Opstart er i gang og kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede opstart der er i gang."
         },
         "absence_upcoming": {
-          "title": "absence upcoming kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede absence upcoming."
+          "title": "Kommende fravær kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede kommende fravær."
         },
         "expiring_certifications": {
-          "title": "expiring certifications kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede expiring certifications."
+          "title": "Certificeringer der udløber kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede certificeringer der udløber."
         },
         "training_pending": {
-          "title": "training pending kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede training pending."
+          "title": "Afventende oplæring kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede afventende oplæring."
         },
         "pending_invitations": {
-          "title": "pending invitations kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede pending invitations."
+          "title": "Afventende invitationer kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede afventende invitationer."
         },
         "performance_reviews": {
-          "title": "performance reviews kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede performance reviews."
+          "title": "Medarbejdersamtaler kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede medarbejdersamtaler."
         },
         "low_stock": {
-          "title": "low stock kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede low stock."
+          "title": "Lav beholdning kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede lav beholdning."
         },
         "delayed_receipt": {
-          "title": "delayed receipt kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede delayed receipt."
+          "title": "Forsinket modtagelse kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en forsinket modtagelse."
         },
         "transfer_in_progress": {
-          "title": "transfer in progress kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede transfer in progress."
+          "title": "Overførsel er i gang og kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en overførsel der er i gang."
         },
         "inventory_discrepancy": {
-          "title": "inventory discrepancy kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede inventory discrepancy."
+          "title": "Lagerafvigelse kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en lagerafvigelse."
         },
         "replenishment_required": {
-          "title": "replenishment required kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede replenishment required."
+          "title": "Genopfyldning kræves",
+          "summary": "Tilsluttede kilder rapporterede at genopfyldning kræves."
         },
         "unresolved_support_case": {
-          "title": "unresolved support case kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede unresolved support case."
+          "title": "Uløst kundeservicesag kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede en uløst kundeservicesag."
         },
         "sla_risk": {
-          "title": "sla risk kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede sla risk."
+          "title": "Risiko for serviceniveau kræver gennemgang",
+          "summary": "Tilsluttede kilder rapporterede risiko for serviceniveau."
         },
         "escalation_required": {
-          "title": "escalation required kræver gennemgang",
-          "summary": "Tilsluttede kilder rapporterede escalation required."
+          "title": "Eskalering kræves",
+          "summary": "Tilsluttede kilder rapporterede at eskalering kræves."
         }
       }
     }
