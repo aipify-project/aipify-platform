@@ -1555,10 +1555,10 @@
         "placeholder": "plassholder"
       },
       "providers": {
-        "proactive_insights_engine": "Proactive Insights Motor",
-        "companion_recommendation_engine": "Kompis Anbefalingsmotor",
+        "proactive_insights_engine": "Motor for proaktive innsikter",
+        "companion_recommendation_engine": "Kompis anbefalingsmotor",
         "proactive_organization_center": "Proaktivt organisasjonssenter",
-        "command_brief_operational": "Kommandokortdrift",
+        "command_brief_operational": "Command Brief-drift",
         "domain_signal_bus": "Domenesignalbuss",
         "proactive_pack_adapter": "Ekstern proaktiv adapter"
       },

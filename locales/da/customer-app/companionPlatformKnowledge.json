@@ -1382,21 +1382,21 @@
       "commandBriefEventsAvailable": "Command Briefs proaktive signaler er tilgængelige, når proaktive motorer er aktiveret.",
       "openProactiveCenter": "Åbn Command Brief",
       "operation": {
-        "read": "read",
-        "write": "write"
+        "read": "læs",
+        "write": "skriv"
       },
       "status": {
-        "connected": "connected",
+        "connected": "tilsluttet",
         "implemented_disconnected": "implementeret, men afbrudt",
-        "partial": "partial",
+        "partial": "delvis",
         "specification_only": "kun specifikation",
-        "placeholder": "placeholder"
+        "placeholder": "pladsholder"
       },
       "providers": {
         "proactive_insights_engine": "Motor til proaktive indsigter",
-        "companion_recommendation_engine": "Kompis Recommendation Engine",
-        "proactive_organization_center": "Proactive Organisation Center",
-        "command_brief_operational": "Kommandokorthed",
+        "companion_recommendation_engine": "Kompis anbefalingsmotor",
+        "proactive_organization_center": "Proaktivt organisationscenter",
+        "command_brief_operational": "Command Brief-drift",
         "domain_signal_bus": "Domænesignalbus",
         "proactive_pack_adapter": "Ekstern proaktiv adapter"
       },

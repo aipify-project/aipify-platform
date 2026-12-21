@@ -1367,7 +1367,7 @@
       "openProactiveCenter": "Abrir Command Brief",
       "operation": {
         "read": "lectura",
-        "write": "escribir"
+        "write": "escritura"
       },
       "status": {
         "connected": "conectado",
@@ -1377,12 +1377,12 @@
         "placeholder": "marcador"
       },
       "providers": {
-        "proactive_insights_engine": "Proactive Insights Engine",
-        "companion_recommendation_engine": "Companion Recommendation Engine combinado",
+        "proactive_insights_engine": "Motor de perspectivas proactivas",
+        "companion_recommendation_engine": "Motor de recomendaciones de Buddy",
         "proactive_organization_center": "Centro de organización proactiva",
-        "command_brief_operational": "Comando breve operación",
-        "domain_signal_bus": "Autobús señal de dominio",
-        "proactive_pack_adapter": "Adaptador Proactivo Externo"
+        "command_brief_operational": "Command Brief operativo",
+        "domain_signal_bus": "Bus de señales de dominio",
+        "proactive_pack_adapter": "Adaptador proactivo externo"
       },
       "searchTerms": {
         "proactive_insights_engine": "proactive insight alert anomaly monitoring pattern detection risk|búsqueda en español",

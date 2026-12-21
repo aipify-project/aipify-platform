@@ -1390,14 +1390,14 @@
         "implemented_disconnected": "zaimplementowane, ale wyłączone",
         "partial": "częściowy",
         "specification_only": "Wyłącznie specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "element zastępczy"
       },
       "providers": {
-        "proactive_insights_engine": "Silnik proaktywny",
-        "companion_recommendation_engine": "Silnik rekomendacji towarzyszącej",
+        "proactive_insights_engine": "Silnik proaktywnych wniosków",
+        "companion_recommendation_engine": "Silnik rekomendacji Buddy",
         "proactive_organization_center": "Centrum proaktywnej organizacji",
-        "command_brief_operational": "Operacyjna wersja poleceń",
-        "domain_signal_bus": "Autobus sygnałowy Domeny",
+        "command_brief_operational": "Command Brief operacyjny",
+        "domain_signal_bus": "Szyna sygnałów domenowych",
         "proactive_pack_adapter": "Zewnętrzny adapter proaktywny"
       },
       "searchTerms": {

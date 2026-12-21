@@ -1382,23 +1382,23 @@
       "commandBriefEventsAvailable": "Command Briefs proaktiva signaler är tillgängliga när proaktiva motorer är aktiverade.",
       "openProactiveCenter": "Öppna Command Brief",
       "operation": {
-        "read": "read",
-        "write": "write"
+        "read": "läs",
+        "write": "skriv"
       },
       "status": {
-        "connected": "connected",
+        "connected": "ansluten",
         "implemented_disconnected": "implementerad men frånkopplad",
-        "partial": "partial",
+        "partial": "delvis",
         "specification_only": "specifikation endast",
-        "placeholder": "placeholder"
+        "placeholder": "platshållare"
       },
       "providers": {
         "proactive_insights_engine": "Proaktiva insikter motor",
-        "companion_recommendation_engine": "Kompis Recommendation Engine",
+        "companion_recommendation_engine": "Kompis rekommendationsmotor",
         "proactive_organization_center": "Proaktivt organisationscentrum",
-        "command_brief_operational": "Kommando Brief Operational",
-        "domain_signal_bus": "Domän Signal Bus",
-        "proactive_pack_adapter": "Externa proaktiva adapter"
+        "command_brief_operational": "Command Brief operativ",
+        "domain_signal_bus": "Domänsignalbuss",
+        "proactive_pack_adapter": "Extern proaktiv adapter"
       },
       "searchTerms": {
         "proactive_insights_engine": "proactive insight alert anomaly monitoring pattern detection risk|svensk sökning",
