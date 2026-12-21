@@ -38,3 +38,26 @@ if (ok.ok) {
   assert.match(ok.subject, /Acme AS/);
   assert.equal(ok.from, "noreply@customer.example");
 }
+
+const spanish = previewTenantSellerEmail({
+  templateKey: "message_received",
+  locale: "es",
+  companyDisplayName: "Acme AS",
+  verifiedFrom: "noreply@customer.example",
+  verifiedReplyTo: "partners@customer.example",
+});
+assert.equal(spanish.ok, true);
+if (spanish.ok) {
+  assert.equal(spanish.locale, "es");
+  assert.match(spanish.subject, /Nuevo mensaje de Acme AS/);
+}
+
+const missingLocale = previewTenantSellerEmail({
+  templateKey: "message_received",
+  locale: "de",
+  companyDisplayName: "Acme AS",
+  verifiedFrom: "noreply@customer.example",
+  verifiedReplyTo: "partners@customer.example",
+});
+assert.equal(missingLocale.ok, false);
+if (!missingLocale.ok) assert.equal(missingLocale.reason, "missing_locale_copy");
