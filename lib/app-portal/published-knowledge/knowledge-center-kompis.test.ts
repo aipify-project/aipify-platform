@@ -309,6 +309,18 @@ assert.match(supportIntakeWebRoute, /matchCustomerActiveLocale/);
 assert.match(supportIntakeWebRoute, /mappedLocale \|\| \(await getLocale\(\)\)/);
 assert.doesNotMatch(supportIntakeWebRoute, /unsupported_locale/);
 assert.doesNotMatch(supportIntakeWebRoute, /mappedLocale \|\| requestedLocale/);
+const languageCenterRoute = readFileSync(
+  join(process.cwd(), "app/api/platform/language-center/route.ts"),
+  "utf8",
+);
+const supportEligibleProductsRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-requests/eligible-products/route.ts"),
+  "utf8",
+);
+assert.match(languageCenterRoute, /matchCustomerActiveLocale/);
+assert.match(languageCenterRoute, /missing_locale_copy/);
+assert.match(supportEligibleProductsRoute, /matchCustomerActiveLocale/);
+assert.match(supportEligibleProductsRoute, /missing_locale_copy/);
 
 const assistantRoute = readFileSync(join(process.cwd(), "app/api/assistant/route.ts"), "utf8");
 assert.match(assistantRoute, /p_language: locale/);

@@ -6,6 +6,7 @@ import { appendHistory, upsertDraftLocale } from "@/lib/global-language-center/d
 import { planSupportReplyLocales } from "@/lib/global-language-center/email-studio-locale";
 import type { MetadataLocaleInput } from "@/lib/global-language-center/locale-registry";
 import { runTranslationBatch } from "@/lib/global-language-center/translation-adapter";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 
 export const dynamic = "force-dynamic";
@@ -150,15 +151,37 @@ export async function POST(request: Request) {
     }
 
     if (action === "preview_bilingual_support") {
+      const requestedStaff = String(payload.staffUiLocale ?? "").trim();
+      const staffUiLocale = requestedStaff
+        ? matchCustomerActiveLocale(requestedStaff)
+        : matchCustomerActiveLocale(await getLocale());
+      const requestedRecipient = payload.recipientPreferredLocale
+        ? String(payload.recipientPreferredLocale).trim()
+        : "";
+      const recipientPreferredLocale = requestedRecipient
+        ? matchCustomerActiveLocale(requestedRecipient)
+        : null;
+      const requestedOrg = payload.organizationDefaultLocale
+        ? String(payload.organizationDefaultLocale).trim()
+        : "";
+      const organizationDefaultLocale = requestedOrg
+        ? matchCustomerActiveLocale(requestedOrg)
+        : null;
+      if (
+        !staffUiLocale ||
+        (requestedRecipient && !recipientPreferredLocale) ||
+        (requestedOrg && !organizationDefaultLocale)
+      ) {
+        return NextResponse.json(
+          { ok: false, error: "missing_locale_copy" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
       const planned = planSupportReplyLocales({
         originalText: String(payload.originalText ?? ""),
-        staffUiLocale: String(payload.staffUiLocale ?? (await getLocale())),
-        recipientPreferredLocale: payload.recipientPreferredLocale
-          ? String(payload.recipientPreferredLocale)
-          : null,
-        organizationDefaultLocale: payload.organizationDefaultLocale
-          ? String(payload.organizationDefaultLocale)
-          : null,
+        staffUiLocale,
+        recipientPreferredLocale,
+        organizationDefaultLocale,
       });
       return NextResponse.json(
         {
