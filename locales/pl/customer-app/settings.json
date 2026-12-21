@@ -3409,7 +3409,7 @@
     "categories": "Kategorie",
     "mostViewed": "Widoki",
     "outdated": "Zaległe",
-    "accessDenied": "Centrum wiedzy wymaga uprawnienia knowledge.view.",
+    "accessDenied": "Nie masz dostępu do Centrum wiedzy. Poproś administratora o dostęp, jeśli potrzebujesz tego obszaru.",
     "documentsLink": "Otwórz centrum dokumentów",
     "search": "Szukaj",
     "searchPlaceholder": "Jak radzimy sobie z refundacjami?",

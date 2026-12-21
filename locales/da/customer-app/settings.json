@@ -2442,7 +2442,7 @@
     "categories": "Kategorier",
     "mostViewed": "Visninger",
     "outdated": "Forældet indhold",
-    "accessDenied": "Videnscenter kræver knowledge.view-tilladelse.",
+    "accessDenied": "Du har ikke adgang til videnscentret. Bed en administrator om adgang, hvis du har brug for dette område.",
     "documentsLink": "Åbn dokumentcenter",
     "search": "Søg",
     "searchPlaceholder": "Hvordan håndterer vi refusioner? Onboarding-procedure…",
