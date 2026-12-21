@@ -152,7 +152,7 @@ export async function GET() {
       : classifyAppPortalError(message);
     console.error("[sales-partner/branding GET]", message);
     return NextResponse.json(
-      { error: message, access_state, found: false, persisted: false },
+      { error: "branding_failed", access_state, found: false, persisted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
@@ -271,7 +271,7 @@ export async function PATCH(request: Request) {
           saved: false,
           persisted: false,
           writesActivated: true,
-          error: error.message,
+          error: "branding_save_failed",
           access_state: "database_execution_error",
         },
         { status: 503 },
@@ -322,7 +322,7 @@ export async function PATCH(request: Request) {
       : classifyAppPortalError(message);
     console.error("[sales-partner/branding PATCH]", message);
     return NextResponse.json(
-      { error: message, access_state, saved: false, persisted: false },
+      { error: "branding_save_failed", access_state, saved: false, persisted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
