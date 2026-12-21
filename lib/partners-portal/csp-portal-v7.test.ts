@@ -73,8 +73,10 @@ test("personal link keeps the seller code and an allowlisted language", () => {
   assert.ok(path?.startsWith("/p/csp-0123456789ab/kompis_web?"));
   const target = new URL("https://example.com/");
   appendAllowlistedShareLocale(target, "es");
-  appendAllowlistedShareLocale(target, "fr");
+  appendAllowlistedShareLocale(target, "not a locale");
   assert.equal(target.searchParams.get("lang"), "es");
+  appendAllowlistedShareLocale(target, "de");
+  assert.equal(target.searchParams.get("lang"), "de");
   assert.equal(isCspShareLocale("uk"), true);
   assert.equal(resolveCspProductDestination("aipify_voice"), null);
   assert.equal(buildCspPublicLinkPath({ code: "csp-0123456789ab", productKey: "aipify_voice", channel: "referral_link" }), null);

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
 import { getCspEmailTemplateById, resolveCspEmailTemplate } from "@/lib/certified-sales-partner/email-templates";
 import { cspMarketingProductDescription } from "@/lib/certified-sales-partner/email-templates/product-copy";
-import type { CspEmailPlaceholderValues, CspEmailTemplateLocale } from "@/lib/certified-sales-partner/email-templates/types";
+import type { CspEmailPlaceholderValues } from "@/lib/certified-sales-partner/email-templates/types";
 import { isCspEmailTemplateLocale } from "@/lib/certified-sales-partner/email-templates/resolve";
 import {
   evaluateCspMarketingSendGate,
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
     };
     const resolved = resolveCspEmailTemplate({
       templateId,
-      locale: locale as CspEmailTemplateLocale,
+      locale,
       values,
     });
     const partnerActive = ACTIVE.includes(String(view.overview.partnerStatus ?? ""));

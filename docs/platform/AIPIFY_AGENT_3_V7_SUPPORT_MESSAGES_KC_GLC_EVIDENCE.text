@@ -8,35 +8,34 @@ This file is Agent 3 evidence only.
 OVERALL_COMPLETE=false
 FUNCTIONAL_COMPLETE=false
 
-READ-ONLY PRODUCTION SNAPSHOT AFTER PR #1354
-Support paid gate remains true. Seller support helper remains false.
-Published APP knowledge reader RPC remains false.
-Approved seller locale: application preferred locale missing, user preferred locale no, organization default en.
-Approved seller CSP status active. Recruiter message count 0.
-Last decision metadata is a single approved event. Owner approval mail was not resent.
-Published APP FAQ eligible count 3. Norwegian published APP FAQ 0.
-KC reader CTE repair remains unapplied.
-Unauthenticated Production routes /app/support/requests, /app/sales-partner/messages, /app/sales-partner/tools and /app/sales-partner/email-templates redirect to login.
-Authenticated Production E2E was not run.
+PR #1362 PRODUCTION
+Merge commit e38fcb7f893bf996a7cf3b6539dffb9a66c5cf7a is an ancestor of origin/main.
+GitHub commit status for both Vercel projects is success: Deployment has completed.
+Unauthenticated Production: /app/sales-partner/email-templates and /app/sales-partner/tools redirect to login.
+Unauthenticated /api/global-language-center/active-locales and /api/academy-studio/languages return 401.
+Authenticated Production E2E was not run. German was not activated as a test.
+
+READ-ONLY CORE SNAPSHOT 21.12.2026
+Staging support helper is present and the paid support gate is off.
+Production support still requires the paid APP license gate. Seller company helper is absent.
+KC APP reader, KC worker start RPC, and KC admin bounded list are absent on Staging and Production.
+Optional-field writers are absent on Staging and Production.
+Pending inbox helper is absent on Staging and Production.
+Customer-active language list RPC is absent on Staging and Production.
+Staging platform_language_definitions is absent. Production table exists with 0 published customer-active rows.
+German customer-active is false. Owner approval mail was not resent.
 
 ORDINARY CODE ALREADY ON MAIN
 PR #1354 merge 2a9eaf5af — decision locale, messages reply gate, template preview.
 PR #1358 merge 2ee2cf5ad — seller tools product brands and contextual Kompis.
-Both remain ancestors of later main. Production Ready for #1354 was recorded earlier.
-Do not repeat hung deployment listing.
+PR #1362 merge e38fcb7f8 — GLC language APIs, course translation planner, Kompis product split.
 
-ADDENDUM ORDINARY CODE IN THIS BRANCH
-Studio language lists, Knowledge Center create locales, and seller marketing language choices load Global Language Center active locales, including newly activated metadata such as de.
-Inactive metadata stays hidden. Missing marketing translations stay unavailable and do not fall back silently to English.
-Course translation planner keeps one course identity, estimates with the existing translation adapter, blocks paid calls, never auto-publishes, and does not send exam answer keys to learner Kompis.
-Durable course-translation persistence is not invented as a parallel Academy engine. Agent 7 owns Studio writers.
-Kompis comparison copy distinguishes Kompis i Aipify, Kompis Web, Kompis Bedrift and Kompis i Plattform without claiming the full internal toolkit for Website Kompis.
-UI save or translation dry-run is not notification delivery proof.
+REMAINING ORDINARY CODE IN THIS BRANCH
+Seller tools language buttons load Global Language Center active locales.
+Share redirects keep a well-formed marketing language tag, including a newly activated locale such as de.
+Email template resolve accepts a well-formed marketing locale and still returns unavailable when that published translation is missing.
+Missing translations do not fall back silently to English.
 
 PROTECTED — NOT APPLIED
-Production support: YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION
-Pending seller inbox Staging: YES_CSP_PENDING_SELLER_MESSAGES_INBOX_V1_STAGING
-KC reader CTE repair Staging YES remains outstanding.
-Optional-field persistence Staging YES remains outstanding.
-Customer-active language list RPC: YES_LIST_CUSTOMER_ACTIVE_LANGUAGE_DEFINITIONS_V1_STAGING
+See docs/platform/AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
 German is not activated in Production as a test.

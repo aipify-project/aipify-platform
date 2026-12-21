@@ -1,7 +1,7 @@
+import { isBcp47LocaleTagFormat } from "@/lib/platform-kompis/locale-contract";
 import { getCspEmailTemplateById } from "./registry";
 import {
   CSP_EMAIL_PLACEHOLDERS,
-  CSP_EMAIL_TEMPLATE_LOCALES,
   type CspEmailLocalizedFields,
   type CspEmailPlaceholder,
   type CspEmailPlaceholderValues,
@@ -11,7 +11,7 @@ import {
 const PLACEHOLDER_RE = /\{\{\s*([a-z0-9_]+)\s*\}\}/gi;
 
 export function isCspEmailTemplateLocale(value: string): value is CspEmailTemplateLocale {
-  return (CSP_EMAIL_TEMPLATE_LOCALES as readonly string[]).includes(value);
+  return isBcp47LocaleTagFormat(value.trim().toLowerCase());
 }
 
 /** Escape text for HTML email bodies — never allow raw HTML/JS from placeholders. */
@@ -91,11 +91,12 @@ export function resolveCspEmailTemplate(input: {
   const template = getCspEmailTemplateById(input.templateId);
   if (!template) return { ok: false, reason: "template_not_found" };
   if (!template.published) return { ok: false, reason: "template_not_published" };
-  if (!isCspEmailTemplateLocale(input.locale)) {
+  const locale = input.locale.trim().toLowerCase();
+  if (!isCspEmailTemplateLocale(locale)) {
     return { ok: false, reason: "locale_unavailable", detail: input.locale };
   }
-  const fields = template.locales[input.locale];
-  if (!fields) return { ok: false, reason: "locale_unavailable", detail: input.locale };
+  const fields = template.locales[locale];
+  if (!fields) return { ok: false, reason: "locale_unavailable", detail: locale };
 
   const unknown = [
     ...assertKnownPlaceholders(fields.subject),
@@ -163,7 +164,7 @@ export function resolveCspEmailTemplate(input: {
   return {
     ok: true,
     templateId: template.id,
-    locale: input.locale,
+    locale,
     fields,
     textBody: referralUrl ? `${textBody}\n\n${referralUrl}` : textBody,
     htmlBody,
