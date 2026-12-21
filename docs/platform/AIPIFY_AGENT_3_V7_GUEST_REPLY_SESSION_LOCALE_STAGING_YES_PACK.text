@@ -61,7 +61,15 @@ PRECONDITIONS
 - Production apply requires a later exact Production YES after Staging PASS
 
 COMMIT
-Pending push. Direct file links will be stamped on the sealed artifact commit.
+fb856a071a0dc2d4bbddce672c63bf9c4a60936c
+https://github.com/aipify-project/aipify-platform/commit/fb856a071a0dc2d4bbddce672c63bf9c4a60936c
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.preflight_readonly.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_STAGING_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_RESULT.text
 
 EXACT YES TOKEN
 YES_SUPPORT_GUEST_REPLY_SESSION_LOCALE_V1_STAGING

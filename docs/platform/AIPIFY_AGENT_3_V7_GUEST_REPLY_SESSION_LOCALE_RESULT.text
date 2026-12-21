@@ -6,6 +6,8 @@ FUNCTIONAL_COMPLETE=false
 
 YES pack:
 docs/platform/AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_STAGING_YES_PACK.text
+Artifact commit fb856a071a0dc2d4bbddce672c63bf9c4a60936c
+https://github.com/aipify-project/aipify-platform/commit/fb856a071a0dc2d4bbddce672c63bf9c4a60936c
 
 Staging and Production guest reply session RPCs currently return locale null.
 Guest contact rows have no locale column.
