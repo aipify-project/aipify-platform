@@ -6579,7 +6579,7 @@
     "abosImpactEngine": "Impact Engine",
     "socialImpactPurposeEngine": "Social impact och syfte",
     "legacyEngine": "Legacy Engine",
-    "curiosityDiscoveryEngine": "Curiosity & Discovery",
+    "curiosityDiscoveryEngine": "Nyfikenhet och upptäckt",
     "wonderEngine": "Wonder Engine",
     "gratitudeRecognitionEngine": "Gratitude & Recognition",
     "presenceComfortProtocol": "Presence & Comfort",
@@ -17177,7 +17177,7 @@
     "adaptiveAutomationLink": "Adaptive Automation →",
     "sections": {
       "executiveOverview": "Executive overview",
-      "aipifyInsights": "Aipify Insights",
+      "aipifyInsights": "Aipify Insikter",
       "businessAutomations": "Business automations",
       "selfHealingCenter": "Self-healing center",
       "activityFeed": "Automation activity feed",
@@ -28133,7 +28133,7 @@
         "relatedCommitments": "Related commitments",
         "relatedDecisions": "Related decisions",
         "relatedFollowUps": "Relevanta uppföljningar",
-        "previousSummary": "Previous meeting summary",
+        "previousSummary": "Föregående mötessammanfattning",
         "preparationTopics": "Suggested preparation topics"
       },
       "health": {
@@ -31744,7 +31744,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Companion Proactive Insights Engine",
+    "title": "Kompis motor för proaktiva insikter",
     "subtitle": "Meaningful observations and patterns surfaced before you ask — Aipify observes, humans decide.",
     "loading": "Aipify is analyzing activity patterns...",
     "principle": "Surface meaningful observations. Explain reasoning. High signal, low noise.",

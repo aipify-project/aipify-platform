@@ -58,8 +58,8 @@
         }
       },
       "knowledgeLearning": {
-        "title": "Viden om læring",
-        "description": "Viden Centerer, læring diskotek, og Business DNA",
+        "title": "Viden og læring",
+        "description": "Videnscenter, opdagelse af læring og Business DNA.",
         "links": {
           "1": {
             "href": "/app/settings/knowledge",
@@ -67,11 +67,11 @@
           },
           "2": {
             "href": "/app/learning",
-            "label": "Indlæring"
+            "label": "Opdagelse af læring"
           },
           "3": {
             "href": "/app/settings/business-dna",
-            "label": "Forretning DNA"
+            "label": "Forretnings-DNA"
           },
           "4": {
             "href": "/app/website-kompis/faq",

@@ -2142,7 +2142,7 @@
       "cta": "Otwórz ustawienia inteligencji"
     },
     "upgrade": {
-      "title": "Aipify Insights wymaga Business Pro lub Enterprise",
+      "title": "Wnioski Aipify wymagają Business Pro lub Enterprise",
       "body": "Wywiad organizacyjny jest dostępny w Aipify Business Pro i Enterprise, ponieważ zapewnia on operacyjne spostrzeżenia na temat swojej połączonej działalności gospodarczej.",
       "cta": "Wyświetlanie pakietów"
     },
@@ -2196,7 +2196,7 @@
     "addUnit": "Dodaj jednostkę",
     "addResponsibility": "Dodaj odpowiedzialność",
     "save": "Zapisz",
-    "insightsLink": "← Powrót do Aipify Insights"
+    "insightsLink": "← Powrót do wniosków Aipify"
   },
   "workflows": {
     "title": "Przepływy pracy",
@@ -2210,7 +2210,7 @@
     "category": "Adoption category",
     "responseTime": "Oczekiwany czas reakcji",
     "openItems": "Otwórz elementy",
-    "insightsLink": "← Powrót do Aipify Insights"
+    "insightsLink": "← Powrót do wniosków Aipify"
   },
   "predictions": {
     "title": "Przewidywania",
@@ -2359,15 +2359,15 @@
     }
   },
   "knowledge": {
-    "title": "Aipify Knowledge Centrum",
+    "title": "Centrum wiedzy Aipify",
     "subtitle": "Zarządzanie wiedzą Aipify wykorzystuje do wspierania siebie i swoich klientów.",
     "loading": "Przygotowanie przeglądu centrum wiedzy",
     "back": "Wróć do przeglądu",
     "privacy": "Szukaj najpierw Centrum Wiedzy. Odpowiedź tylko od znanych uczestników.",
     "upgrade": {
-      "title": "Centrum Wiedzy wymaga wzrostu lub wyższego",
-      "body": "Knowledge Center jest dostępny w Aipify wzrost i powyżej, ponieważ pozwala Aipify wspierać się z zaufanych, edytowalnych dokumentów.",
-      "cta": "Wyświetlanie pakietów"
+      "title": "Centrum wiedzy wymaga planu Growth lub wyższego",
+      "body": "Centrum wiedzy jest dostępne w Aipify Growth i wyższych planach, ponieważ pozwala Aipify korzystać z zaufanej, edytowalnej dokumentacji.",
+      "cta": "Zobacz pakiety"
     },
     "metrics": {
       "published": "Opublikowane artykuły",

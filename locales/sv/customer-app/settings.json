@@ -59,7 +59,7 @@
       },
       "knowledgeLearning": {
         "title": "Kunskap och lärande",
-        "description": "Knowledge Center, lärande upptäckt och Business DNA.",
+        "description": "Kunskapscenter, upptäckt av lärande och Business DNA.",
         "links": {
           "1": {
             "href": "/app/settings/knowledge",
@@ -67,7 +67,7 @@
           },
           "2": {
             "href": "/app/learning",
-            "label": "Lära sig upptäcka"
+            "label": "Upptäckt av lärande"
           },
           "3": {
             "href": "/app/settings/business-dna",

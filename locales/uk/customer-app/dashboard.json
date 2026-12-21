@@ -2124,7 +2124,7 @@
     }
   },
   "insights": {
-    "title": "Aipify Insights: новости",
+    "title": "Аналітика Aipify",
     "subtitle": "Підтримайте те, що відбувається у вашому бізнесі і де потрібна увага.",
     "loading": "Підготовка інсайтів оглядів...",
     "back": "Назад до огляду",
@@ -2142,7 +2142,7 @@
       "cta": "Відкриті налаштування розвідки"
     },
     "upgrade": {
-      "title": "Aipify Insights вимагає Business Pro або Enterprise",
+      "title": "Аналітика Aipify потребує Business Pro або Enterprise",
       "body": "Організаційна розвідувальна система доступна в Aipify Business Pro та Enterprise, оскільки вона забезпечує оперативні інсайти, пов’язані з діяльністю бізнесу.",
       "cta": "Переглянути пакети"
     },
@@ -2196,7 +2196,7 @@
     "addUnit": "Додати блок",
     "addResponsibility": "Додати відповідальність",
     "save": "Зберегти",
-    "insightsLink": "← Назад до Aipify Insights"
+    "insightsLink": "← Назад до аналітики Aipify"
   },
   "workflows": {
     "title": "Робочі процеси",
@@ -2210,10 +2210,10 @@
     "category": "Adoption category",
     "responseTime": "Випробувано відповідь",
     "openItems": "Відкриті елементи",
-    "insightsLink": "← Назад до Aipify Insights"
+    "insightsLink": "← Назад до аналітики Aipify"
   },
   "predictions": {
-    "title": "Футбол прогноз / прогноз",
+    "title": "Прогнози",
     "subtitle": "Дізнайтеся, що, швидше за все, станеться поруч - і діяти перед проблемами, що розвиваються.",
     "loading": "Підготовка прогнозів огляд...",
     "back": "Назад до огляду",
@@ -2221,22 +2221,22 @@
     "refresh": "Прогнозування пробігу сканування",
     "openAlerts": "Відкриті сповіщення",
     "upcomingWeek": "У зв'язку з цим",
-    "horizon": "Футбол прогноз / прогноз",
+    "horizon": "Горизонт прогнозу",
     "noAlerts": "Не продемонстровано оповіщення прямо зараз. Aipify підійдуть поверхневі ризики, оскільки шаблони виявляються.",
     "predictedDate": "Продиктований за замовчуванням",
-    "settingsLink": "налаштування Футбол прогнозу",
+    "settingsLink": "Налаштування прогнозів",
     "notEnabled": {
       "title": "Попереднє пояснення не ввімкнено",
       "body": "Увімкнути попередній розвідувальний аналіз у налаштуваннях, щоб отримувати сповіщення про пересилання.",
       "cta": "Налаштування Відкритих прогнозів"
     },
     "upgrade": {
-      "title": "Футбол прогноз / прогноз / прогноз / прогноз / прогноз Business Pro або Enterprise",
+      "title": "Прогнози потребують Business Pro або Enterprise",
       "body": "Предикційний інтелект доступний в Aipify Business Pro і Enterprise, оскільки він ідентифікує, ймовірно, майбутні ризики і можливості від затвердженої діяльності бізнесу.",
       "cta": "Переглянути пакети"
     },
     "severities": {
-      "info": "Новини",
+      "info": "Інформація",
       "low": "Низький",
       "medium": "Середній",
       "high": "Високий",
@@ -2365,8 +2365,8 @@
     "back": "Назад до огляду",
     "privacy": "Відповідайте тільки від відомого контенту. Створіть Gap знання, коли впевненість у собі низька.",
     "upgrade": {
-      "title": "Центр знань вимагає зростання або вище",
-      "body": "Центр знань доступний в Aipify Growth і вище, тому що він дає змогу отримати підтримку з довіреною, редагуванною документацією.",
+      "title": "Центр знань потребує плану Growth або вищого",
+      "body": "Центр знань доступний у Aipify Growth і вищих планах, бо дає змогу спиратися на перевірену редаговану документацію.",
       "cta": "Переглянути пакети"
     },
     "metrics": {
@@ -3351,7 +3351,7 @@
     "partners": "Партнери"
   },
   "globalExpansion": {
-    "title": "Global Expansion & Localization (Українська)",
+    "title": "Глобальне розширення та локалізація",
     "subtitle": "Один майданчик. Місцевий досвід. Глобальний вплив — мови, регіональна конфігурація та розширення ігрових книг.",
     "loading": "Підготовляти огляд глобального розширення...",
     "globalReadiness": "Глобальна Готовність",
@@ -3890,7 +3890,7 @@
     "pendingApprovals": "Затвердження Затвердження Затвердження",
     "supportOverview": "Огляд підтримки",
     "recentNotifications": "Останні повідомлення про недавнє повідомлення",
-    "aiRecommendations": "Aipify Insights: новости",
+    "aiRecommendations": "Аналітика Aipify",
     "integrationHealth": "Інтеграція здоров'я здоров'я",
     "knowledgeCenterStatus": "Статус на сервери",
     "auditActivity": "Аудиторська діяльність",
@@ -4277,7 +4277,7 @@
     "newUsers": "Нові користувачі",
     "failedIntegrations": "Неперервна інтеграція",
     "knowledgeUpdates": "Освітні оновлення",
-    "aiRecommendations": "Aipify Insights: новости",
+    "aiRecommendations": "Аналітика Aipify",
     "dailyBriefing": "Щоденне випробування",
     "pendingTasks": "Очікувані завдання",
     "recommendedActions": "Рекомендовані дії",
@@ -4843,7 +4843,7 @@
     "humanWisdomAugmentedJudgmentEngine": "Мудрість і судження",
     "humanAgencyAutonomyEngine": "Агенція та автономія",
     "humanDignityHumilityEngine": "Непристойність & Гумор",
-    "humanHopePossibilityEngine": "Надія & nbsp &",
+    "humanHopePossibilityEngine": "Надія і можливості",
     "humanWonderExplorationEngine": "Подив і дослідження",
     "humanLegacyEternalStewardshipEngine": "Legacy Стюардеса",
     "universalStewardshipSharedFuturesEngine": "Універсальний Stewardship",
@@ -5919,7 +5919,7 @@
     "criticalInsights": "Критична інсайтів",
     "dismissedInsights": "Витратили інсайти",
     "avgConfidence": "Середня впевненість в собі",
-    "predictionTypes": "Футбол прогноз / прогноз",
+    "predictionTypes": "Типи прогнозів",
     "insightsSection": "Активні прогнози",
     "integrationSummaries": "Підсумки інтеграцій",
     "confidence": "Впевненість",
@@ -7706,7 +7706,7 @@
       "title": "Географічна розширювальна система"
     },
     "revenueOpportunityEngine": {
-      "title": "Revenue Opportunity Engine (Українська)"
+      "title": "Рушій можливостей доходу"
     },
     "executiveMarketDashboard": {
       "title": "Виконавчий ринок Dashboard"
@@ -8885,8 +8885,8 @@
     "openExpansionIntelligence": "Відкрити придбання майна та розширення інформації про нерухомість",
     "openCompanion": "Відкритий гостинність Companion",
     "openMarketplace": "Open Hosts Market, Велика Британія",
-    "openReferrals": "Відкрити Referral & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp; & nbsp",
-    "openKnowledge": "Open Hosts Knowledge Center (Українська)",
+    "openReferrals": "Відкрити реферальну програму та зростання",
+    "openKnowledge": "Відкрити центр знань Hosts",
     "openReports": "Open Hosts Звіти Центр",
     "openOperations": "Open Hosts Операції Центр",
     "openPropertyCenter": "Open Hosts Property Center - Центр нерухомості",

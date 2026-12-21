@@ -262,7 +262,7 @@
         }
       },
       "knowledgeLearning": {
-        "title": "Conocimiento y Learning",
+        "title": "Conocimiento y aprendizaje",
         "description": "Centro de conocimientos, descubrimiento de aprendizaje y ADN de negocios.",
         "links": {
           "1": {
@@ -271,7 +271,7 @@
           },
           "2": {
             "href": "/app/learning",
-            "label": "Aprender descubrimiento"
+            "label": "Descubrimiento de aprendizaje"
           },
           "3": {
             "href": "/app/settings/business-dna",
@@ -279,7 +279,7 @@
           },
           "4": {
             "href": "/app/website-kompis/faq",
-            "label": "Sitio web Buddy Preguntas frecuentes"
+            "label": "Preguntas frecuentes de Website Buddy"
           }
         }
       },
@@ -524,8 +524,8 @@
         "gapConfidence": "Crear brecha por debajo de confianza"
       },
       "upgrade": {
-        "title": "El Centro de Conocimiento requiere Crecimiento o Sobresaliente",
-        "body": "El Centro de Conocimiento está disponible en Aipify Growth y arriba porque permite que Aipify se apoye con documentación confiable y editable.",
+        "title": "El Centro de conocimiento requiere Growth o superior",
+        "body": "El Centro de conocimiento está disponible en Aipify Growth y superiores porque permite que Aipify se apoye en documentación fiable y editable.",
         "cta": "Ver paquetes"
       }
     },
@@ -2564,7 +2564,7 @@
     "categories": "Categorías",
     "mostViewed": "Vistas",
     "outdated": "Contenido obsoleto",
-    "accessDenied": "Centro de Conocimiento requiere conocimiento.",
+    "accessDenied": "El Centro de conocimiento requiere el permiso knowledge.view.",
     "documentsLink": "Abrir el Centro de Documentos",
     "search": "Buscar",
     "searchPlaceholder": "¿Cómo manejamos los reembolsos? Procedimiento de embarque...",
