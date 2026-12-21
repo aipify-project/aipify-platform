@@ -7,13 +7,13 @@ import { useCspPortal } from "@/components/partners-portal/CspPortalSessionProvi
 import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES } from "@/lib/certified-sales-partner/partner-overview";
 
 const STEPS = [
-  { id: "identity", href: "/partners/account/profile?tab=person" },
-  { id: "payout", href: "/partners/account/profile?tab=payout" },
-  { id: "academy", href: "/partners/academy/training" },
-  { id: "link", href: "/partners/referrals/links" },
-  { id: "materials", href: "/partners/marketing/assets" },
-  { id: "share", href: "/partners/customers/leads" },
-  { id: "follow", href: "/partners/settlement" },
+  { id: "identity", href: "/app/profile" },
+  { id: "payout", href: "/app/profile?tab=payout" },
+  { id: "academy", href: "/app/sales-partner/academy" },
+  { id: "link", href: "/app/sales-partner/links" },
+  { id: "materials", href: "/app/sales-partner/materials" },
+  { id: "share", href: "/app/sales-partner/leads" },
+  { id: "follow", href: "/app/sales-partner/commissions" },
 ] as const;
 
 export type CspGettingStartedLabels = {
@@ -32,7 +32,13 @@ export type CspGettingStartedLabels = {
  * Onboarding checklist driven by Core portal overview — never invents completion.
  * Payout/materials/share/follow stay informational until separate Core signals exist.
  */
-export function CertifiedSalesPartnerGettingStartedPanel({ labels }: { labels: CspGettingStartedLabels }) {
+export function CertifiedSalesPartnerGettingStartedPanel({
+  labels,
+  hideHeader = false,
+}: {
+  labels: CspGettingStartedLabels;
+  hideHeader?: boolean;
+}) {
   const portal = useCspPortal();
 
   const done = useMemo(() => {
@@ -63,14 +69,18 @@ export function CertifiedSalesPartnerGettingStartedPanel({ labels }: { labels: C
 
   return (
     <article className="space-y-6">
-      <header className="rounded-2xl border border-[color:var(--aipify-border)] bg-[linear-gradient(135deg,rgba(124,58,237,0.08),rgba(255,255,255,0.95))] p-6 shadow-sm">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#7C3AED]">Aipify</p>
-        <h1 className="mt-2 text-2xl font-semibold text-[color:var(--aipify-text-primary)]">{labels.title}</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
-          {labels.intro}
-        </p>
-        <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">{labels.dailyGoalNote}</p>
-      </header>
+      {hideHeader ? (
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.dailyGoalNote}</p>
+      ) : (
+        <header className="rounded-2xl border border-[color:var(--aipify-border)] bg-[linear-gradient(135deg,rgba(124,58,237,0.08),rgba(255,255,255,0.95))] p-6 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#7C3AED]">Aipify</p>
+          <h1 className="mt-2 text-2xl font-semibold text-[color:var(--aipify-text-primary)]">{labels.title}</h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[color:var(--aipify-text-secondary)]">
+            {labels.intro}
+          </p>
+          <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">{labels.dailyGoalNote}</p>
+        </header>
+      )}
 
       <ol className="space-y-3">
         {STEPS.map((step, index) => {

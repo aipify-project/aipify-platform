@@ -68,12 +68,14 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
   companyName,
   contactEmail,
   avatarUrl,
+  hideHeader = false,
 }: {
   labels: CspEmailTemplatesPanelLabels;
   portalLocale: string;
   companyName: string;
   contactEmail: string;
   avatarUrl: string | null;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const [product, setProduct] = useState<CspEmailTemplateProduct>("kompis_web");
@@ -200,7 +202,9 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
 
   return (
     <div className="w-full space-y-5">
-      <AipifyPageHeader title={labels.title} description={labels.intro} eyebrow="Aipify" />
+      {hideHeader ? null : (
+        <AipifyPageHeader title={labels.title} description={labels.intro} eyebrow="Aipify" />
+      )}
 
       <AipifyCard padding="sm">
         <p className="text-xs font-semibold uppercase tracking-wide text-[#94A3B8]">{labels.productLabel}</p>

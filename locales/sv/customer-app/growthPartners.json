@@ -2062,7 +2062,19 @@
       "profileBodyApproved": "Granska dina personuppgifter, företagsuppgifter och säljarrelationen.",
       "salesClosedAfterApproval": "Säljlänkar förblir stängda tills certifiering och produkträttigheter är klara.",
       "commissionsTitle": "Mina provisioner",
-      "commissionsIntro": "Följ väntande, intjänad och utbetald provision från registrerade försäljningar. Utbetalningsuppgifter finns i din profil."
+      "commissionsIntro": "Följ väntande, intjänad och utbetald provision från registrerade försäljningar. Utbetalningsuppgifter finns i din profil.",
+      "helpTitle": "Hjälp för säljare",
+      "helpIntro": "Guider för att komma igång, sälja Aipify-produkter och förstå provision.",
+      "helpGettingStartedTitle": "Kom igång som säljare",
+      "helpGettingStartedIntro": "Slutför varje steg i ordning. Framstegen följer din verkliga säljarstatus, certifiering och utbetalningsuppgifter.",
+      "helpCommissionTitle": "Så fungerar provision",
+      "helpCommissionIntro": "Provision tjänas in när ett köp uppfyller de publicerade villkoren i det aktuella säljarprogrammet.",
+      "messagesTitle": "Meddelanden",
+      "messagesIntro": "Meddelanden från säljprogrammet kopplat till din säljarrelation.",
+      "templatesTitle": "E-postmallar",
+      "templatesIntro": "Välj produkt, godkänd mall och marknadsspråk. Utskick förblir låst tills säker transport och samtyckeskontroll finns.",
+      "helpContactTitle": "Kontakta Aipify",
+      "helpContactIntro": "Beskriv vad du behöver hjälp med. När ärendeintag är aktivt registreras förfrågan. Tills dess kan du använda e-post eller meddelanden."
     }
   }
 }

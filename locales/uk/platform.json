@@ -1254,6 +1254,37 @@
           "starter": "Start",
           "active": "Активний",
           "suspended": "Призупинений"
+        },
+        "personalSellerTitle": "Особисті відносини продавця Aipify",
+        "personalSellerIntro": "Це власна заявка та сертифікація продавця Aipify клієнта. Вони відокремлені від комерційного Sales Partner і від атрибуції продавця.",
+        "personalSellerNone": "Цей клієнт не має особистих відносин продавця Aipify.",
+        "personalSellerUnavailable": "Не вдалося завантажити особисті відносини продавця.",
+        "personalSellerReference": "Номер заявки",
+        "personalSellerStatus": "Статус продавця",
+        "personalSellerCertification": "Сертифікація",
+        "personalSellerOpen": "Відкрити заявку продавця",
+        "personalSellerStatuses": {
+          "certification_required": "Очікує розгляду",
+          "pending": "Очікує розгляду",
+          "approved": "Схвалено",
+          "certified": "Сертифіковано",
+          "active": "Активний",
+          "suspended": "Призупинено",
+          "rejected": "Відхилено",
+          "registered": "Отримано",
+          "under_review": "На розгляді",
+          "needs_information": "Потрібна додаткова інформація",
+          "in_academy": "Схвалено"
+        },
+        "personalSellerCertifications": {
+          "pending": "Очікує",
+          "in_progress": "Триває",
+          "passed": "Складено",
+          "certified": "Сертифіковано",
+          "verified": "Підтверджено",
+          "failed": "Не сертифіковано",
+          "expired": "Прострочено",
+          "revoked": "Відкликано"
         }
       },
       "legalIdentityEdit": {

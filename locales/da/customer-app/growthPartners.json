@@ -2062,7 +2062,19 @@
       "profileBodyApproved": "Gennemgå dine personlige oplysninger, virksomhedsoplysninger og sælgerforhold.",
       "salesClosedAfterApproval": "Salgslinks forbliver lukket, indtil certificering og produktrettigheder er fuldført.",
       "commissionsTitle": "Mine provisioner",
-      "commissionsIntro": "Følg afventende, optjent og udbetalt provision fra registrerede salg. Udbetalingsoplysninger ligger i din profil."
+      "commissionsIntro": "Følg afventende, optjent og udbetalt provision fra registrerede salg. Udbetalingsoplysninger ligger i din profil.",
+      "helpTitle": "Hjælp til sælgere",
+      "helpIntro": "Vejledninger til at komme i gang, sælge Aipify-produkter og forstå provision.",
+      "helpGettingStartedTitle": "Kom i gang som sælger",
+      "helpGettingStartedIntro": "Fuldfør hvert trin i rækkefølge. Fremskridtet følger din faktiske sælgerstatus, certificering og udbetalingsopsætning.",
+      "helpCommissionTitle": "Sådan fungerer provision",
+      "helpCommissionIntro": "Provision optjenes, når et salg opfylder de offentliggjorte vilkår i det aktuelle sælgerprogram.",
+      "messagesTitle": "Beskeder",
+      "messagesIntro": "Beskeder fra salgsprogrammet knyttet til dit sælgerforhold.",
+      "templatesTitle": "E-mailskabeloner",
+      "templatesIntro": "Vælg produkt, godkendt skabelon og markedssprog. Afsendelse forbliver låst, indtil sikker transport og samtykkekontrol er tilgængelig.",
+      "helpContactTitle": "Kontakt Aipify",
+      "helpContactIntro": "Beskriv, hvad du har brug for hjælp til. Når sagsindtag er aktivt, registreres anmodningen. Indtil da kan du bruge e-mail eller beskeder."
     }
   }
 }

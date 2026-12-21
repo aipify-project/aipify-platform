@@ -253,9 +253,11 @@ export function ProductStorePlans({
                   <th scope="col" className="px-3 py-2 font-medium">
                     {labels.priceColumn}
                   </th>
-                  <th scope="col" className="px-3 py-2 font-medium">
-                    {labels.annualSavingsColumn}
-                  </th>
+                  {activeInterval === "year" ? (
+                    <th scope="col" className="px-3 py-2 font-medium">
+                      {labels.annualSavingsColumn}
+                    </th>
+                  ) : null}
                 </tr>
               </thead>
               <tbody>
@@ -299,20 +301,22 @@ export function ProductStorePlans({
                             ? formatCatalogPrice(price.amount, price.currency, locale)
                             : labels.priceUnavailable}
                       </td>
-                      <td className="px-3 py-3 text-emerald-800">
-                        {rowSavings && yPrice
-                          ? (() => {
-                              const amt = formatCatalogPrice(
-                                rowSavings.savingsMajor,
-                                yPrice.currency,
-                                locale,
-                              );
-                              return amt
-                                ? labels.annualSavings.replace("{amount}", amt)
-                                : null;
-                            })()
-                          : null}
-                      </td>
+                      {activeInterval === "year" ? (
+                        <td className="px-3 py-3 text-emerald-800">
+                          {rowSavings && yPrice
+                            ? (() => {
+                                const amt = formatCatalogPrice(
+                                  rowSavings.savingsMajor,
+                                  yPrice.currency,
+                                  locale,
+                                );
+                                return amt
+                                  ? labels.annualSavings.replace("{amount}", amt)
+                                  : null;
+                              })()
+                            : null}
+                        </td>
+                      ) : null}
                     </tr>
                   );
                 })}
@@ -407,7 +411,7 @@ export function ProductStorePlans({
                     {!quote && !displayPrice ? (
                       <span className="text-sm text-[var(--app-text-muted)]">{labels.priceUnavailable}</span>
                     ) : null}
-                    {planSavingsText && (activeInterval === "month" || activeInterval === "year") ? (
+                    {planSavingsText && activeInterval === "year" ? (
                       <span className="text-sm font-medium text-emerald-800">{planSavingsText}</span>
                     ) : null}
                   </span>

@@ -2062,7 +2062,19 @@
       "profileBodyApproved": "Se gjennom personlige opplysninger, firmaopplysninger og selgerforholdet ditt.",
       "salesClosedAfterApproval": "Salgslenker forblir stengt til sertifisering og produktrettigheter er fullført.",
       "commissionsTitle": "Mine provisjoner",
-      "commissionsIntro": "Følg avventende, opptjent og utbetalt provisjon fra registrerte salg. Utbetalingsdetaljer ligger i profilen din."
+      "commissionsIntro": "Følg avventende, opptjent og utbetalt provisjon fra registrerte salg. Utbetalingsdetaljer ligger i profilen din.",
+      "helpTitle": "Hjelp for selgere",
+      "helpIntro": "Veiledninger for å komme i gang, selge Aipify-produkter og forstå provisjon.",
+      "helpGettingStartedTitle": "Kom i gang som selger",
+      "helpGettingStartedIntro": "Fullfør hvert steg i rekkefølge. Fremdriften følger faktisk selgerstatus, sertifisering og utbetalingsoppsett.",
+      "helpCommissionTitle": "Slik fungerer provisjon",
+      "helpCommissionIntro": "Provisjonen opptjenes når salget oppfyller de publiserte vilkårene i det aktuelle selgerprogrammet.",
+      "messagesTitle": "Meldinger",
+      "messagesIntro": "Meldinger fra salgsprogrammet knyttet til selgerforholdet ditt.",
+      "templatesTitle": "E-postmaler",
+      "templatesIntro": "Velg produkt, godkjent mal og markedsspråk. Sending forblir låst til sikker transport og samtykkekontroll er tilgjengelig.",
+      "helpContactTitle": "Kontakt Aipify",
+      "helpContactIntro": "Beskriv hva du trenger hjelp til. Når saksinntak er aktivt, registreres forespørselen. Inntil da kan du bruke e-post eller meldinger."
     }
   }
 }

@@ -40,8 +40,18 @@ export default async function SalesPartnerMessagesPage() {
     );
   }
   if (ctx.mode === "csp") {
-    const PartnersMessages = (await import("@/app/partners/account/messages/page")).default;
-    return <PartnersMessages />;
+    const { PartnersMessagesCenterPanel } = await import(
+      "@/components/partners-portal/PartnersMessagesCenterPanel"
+    );
+    const { renderAppSellerSection } = await import("@/lib/app/render-app-seller-section");
+    const { buildPartnersPortalMessagesLabels } = await import("@/lib/partners-portal/shell-labels");
+    return renderAppSellerSection({
+      titleKey: "messagesTitle",
+      subtitleKey: "messagesIntro",
+      children: ({ locale, t }) => (
+        <PartnersMessagesCenterPanel locale={locale} labels={buildPartnersPortalMessagesLabels(t)} />
+      ),
+    });
   }
   if (ctx.mode !== "tenant_commercial") {
     return null;

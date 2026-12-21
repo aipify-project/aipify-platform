@@ -13,8 +13,7 @@ export default async function SalesPartnerSellersAdminPage() {
     redirect("/app/sales-partner/products");
   }
   if (ctx.mode === "csp") {
-    const PartnersProspects = (await import("@/app/partners/customers/prospects/page")).default;
-    return <PartnersProspects />;
+    redirect("/app/sales-partner/customers");
   }
   if (ctx.mode !== "tenant_commercial") {
     return null;

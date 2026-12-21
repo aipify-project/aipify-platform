@@ -761,6 +761,37 @@
           "starter": "Start",
           "active": "Activo",
           "suspended": "Suspendido"
+        },
+        "personalSellerTitle": "Relación personal de vendedor Aipify",
+        "personalSellerIntro": "Esta es la solicitud y certificación de vendedor Aipify del propio cliente. Está separada de Sales Partner comercial y de la atribución de vendedor.",
+        "personalSellerNone": "Este cliente no tiene una relación personal de vendedor Aipify.",
+        "personalSellerUnavailable": "No se pudo cargar la relación personal de vendedor.",
+        "personalSellerReference": "Referencia de solicitud",
+        "personalSellerStatus": "Estado del vendedor",
+        "personalSellerCertification": "Certificación",
+        "personalSellerOpen": "Abrir solicitud de vendedor",
+        "personalSellerStatuses": {
+          "certification_required": "Pendiente de revisión",
+          "pending": "Pendiente de revisión",
+          "approved": "Aprobada",
+          "certified": "Certificada",
+          "active": "Activa",
+          "suspended": "Suspendida",
+          "rejected": "Rechazada",
+          "registered": "Recibida",
+          "under_review": "En revisión",
+          "needs_information": "Necesita más información",
+          "in_academy": "Aprobada"
+        },
+        "personalSellerCertifications": {
+          "pending": "Pendiente",
+          "in_progress": "En curso",
+          "passed": "Aprobado",
+          "certified": "Certificada",
+          "verified": "Verificado",
+          "failed": "No certificada",
+          "expired": "Caducado",
+          "revoked": "Revocado"
         }
       },
       "legalIdentityEdit": {

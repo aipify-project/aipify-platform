@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   loadCustomerMembershipSummary,
   loadCustomerProductScope,
+  loadCustomerPersonalSellerScope,
   loadCustomerSalesPartnerScope,
   loadCustomerSalesScope,
   loadCustomerSupportScope,
@@ -56,16 +57,17 @@ export async function GET(
     if (data == null) return jsonError("Customer not found.", 404);
 
     const admin = createServiceRoleClient();
-    const [memberships, products, salesPartner, support, sales] = await Promise.all([
+    const [memberships, products, salesPartner, support, sales, personalSeller] = await Promise.all([
       loadCustomerMembershipSummary(admin, customerId),
       loadCustomerProductScope(admin, customerId),
       loadCustomerSalesPartnerScope(admin, customerId),
       loadCustomerSupportScope(admin, customerId),
       loadCustomerSalesScope(admin, customerId),
+      loadCustomerPersonalSellerScope(admin, customerId),
     ]);
 
     return NextResponse.json(
-      { memberships, products, salesPartner, support, sales },
+      { memberships, products, salesPartner, support, sales, personalSeller },
       { headers: NO_STORE },
     );
   } catch {

@@ -47,6 +47,22 @@ assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /renderAppSellerSe
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\/partners\/settlement\/page/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingTitle/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /renderAppSellerSection/);
+assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
+assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
+assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /@\/app\/partners\//);
+assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /renderAppSellerSection/);
+assert.doesNotMatch(read("app/app/sales-partner/help/commission/page.tsx"), /@\/app\/partners\//);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /CertifiedSalesPartnerContactPanel/);
+assert.doesNotMatch(read("app/app/sales-partner/help/contact/page.tsx"), /Merchant Support intake/);
+assert.doesNotMatch(read("app/app/sales-partner/help/contact/page.tsx"), /@\/app\/partners\//);
+assert.match(read("app/app/sales-partner/email-templates/page.tsx"), /renderAppSellerSection/);
+assert.doesNotMatch(read("app/app/sales-partner/email-templates/page.tsx"), /@\/app\/partners\//);
+assert.match(read("app/app/sales-partner/messages/page.tsx"), /renderAppSellerSection/);
+assert.doesNotMatch(read("app/app/sales-partner/messages/page.tsx"), /@\/app\/partners\//);
+assert.match(read("app/app/sales-partner/sellers/page.tsx"), /\/app\/sales-partner\/customers/);
+assert.doesNotMatch(read("app/app/sales-partner/sellers/page.tsx"), /@\/app\/partners\//);
 
 const competingApply = read("app/(kompis-sales)/certified-sales-partner/page.tsx");
 assert.match(competingApply, /growth-partners/);

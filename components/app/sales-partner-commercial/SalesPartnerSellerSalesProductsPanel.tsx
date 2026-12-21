@@ -559,6 +559,9 @@ export function SalesPartnerSellerSalesProductsPanel({
           <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
             {labels.sellerProductsSubtitle}
           </p>
+          <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.sellerProductsKompisHint}
+          </p>
         </div>
         {showSellerIntervalToggle && model.rows.length > 0 && !showRecruitment ? (
           <div

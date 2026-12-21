@@ -65,9 +65,7 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
       ]);
       officialCustomerNumber = readOfficialCustomerNumber(data?.customer_number);
       customerPhone = typeof data?.phone === "string" ? data.phone.trim() || null : null;
-      recruiterName =
-        (await loadSellerRecruiterName(sellerProfile?.organizationId)) ||
-        (typeof data?.company_name === "string" ? data.company_name.trim() || null : null);
+      recruiterName = sellerProfile ? await loadSellerRecruiterName() : null;
       company = companyProfile;
     } catch {
       officialCustomerNumber = null;
@@ -138,7 +136,7 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     sellerStatus: sellerProfile ? sellerApplicationStatusKey(sellerProfile) : null,
     sellerCertification: sellerProfile?.certificationStatus ?? null,
     recruiterName,
-    workspaceFallback: recruiterName,
+    workspaceFallback: sellerProfile?.companyName ?? null,
     companySubmittedNotVerified: sellerCompany.submittedNotVerified,
   });
 }

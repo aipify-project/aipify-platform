@@ -2,20 +2,29 @@ import "server-only";
 
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
-/** Recruiting organization display name from the seller's canonical customer/org. */
-export async function loadSellerRecruiterName(
-  organizationId: string | null | undefined,
-): Promise<string | null> {
-  const id = organizationId?.trim();
-  if (!id) return null;
+/**
+ * Recruiting organization for the public Aipify seller program.
+ * The applicant customer on growth_partner_app_profiles.organization_id is not the recruiter.
+ */
+export async function loadSellerRecruiterName(): Promise<string | null> {
   try {
     const admin = createServiceRoleClient();
-    const { data } = await admin
+    const { data: company, error: companyError } = await admin
+      .from("companies")
+      .select("id")
+      .eq("is_platform", true)
+      .limit(1)
+      .maybeSingle();
+    if (companyError || !company?.id) return null;
+
+    const { data: customer, error: customerError } = await admin
       .from("customers")
       .select("company_name")
-      .eq("id", id)
+      .eq("company_id", company.id)
+      .limit(1)
       .maybeSingle();
-    return typeof data?.company_name === "string" ? data.company_name.trim() || null : null;
+    if (customerError) return null;
+    return typeof customer?.company_name === "string" ? customer.company_name.trim() || null : null;
   } catch {
     return null;
   }

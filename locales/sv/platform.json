@@ -1254,6 +1254,37 @@
           "starter": "Start",
           "active": "Aktiv",
           "suspended": "Avstängd"
+        },
+        "personalSellerTitle": "Personlig Aipify-säljarrelation",
+        "personalSellerIntro": "Det här är kundens egen Aipify-säljaransökan och certifiering. Den är skild från den betalda Sales Partner-modulen och från säljarattribution.",
+        "personalSellerNone": "Den här kunden har ingen personlig Aipify-säljarrelation.",
+        "personalSellerUnavailable": "Den personliga säljarrelationen kunde inte läsas in.",
+        "personalSellerReference": "Ansökningsreferens",
+        "personalSellerStatus": "Säljarstatus",
+        "personalSellerCertification": "Certifiering",
+        "personalSellerOpen": "Öppna säljaransökan",
+        "personalSellerStatuses": {
+          "certification_required": "Väntar på granskning",
+          "pending": "Väntar på granskning",
+          "approved": "Godkänd",
+          "certified": "Certifierad",
+          "active": "Aktiv",
+          "suspended": "Avstängd",
+          "rejected": "Avslagen",
+          "registered": "Mottagen",
+          "under_review": "Under granskning",
+          "needs_information": "Behöver mer information",
+          "in_academy": "Godkänd"
+        },
+        "personalSellerCertifications": {
+          "pending": "Väntar",
+          "in_progress": "Pågår",
+          "passed": "Godkänd",
+          "certified": "Certifierad",
+          "verified": "Verifierad",
+          "failed": "Inte certifierad",
+          "expired": "Utgången",
+          "revoked": "Återkallad"
         }
       },
       "legalIdentityEdit": {

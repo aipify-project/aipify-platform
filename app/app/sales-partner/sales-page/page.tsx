@@ -188,7 +188,7 @@ export default async function AppSalesPartnerSalesPageAlias() {
             <dt className="text-sm font-semibold">{t(`${ns}.overviewPotentialCustomers`)}</dt>
             <dd>
               {potentialCustomers == null
-                ? t("customerApp.portalStructure.sellerApplication.companyUnavailable")
+                ? t(`${ns}.landingUnavailable`)
                 : String(potentialCustomers)}
             </dd>
           </div>

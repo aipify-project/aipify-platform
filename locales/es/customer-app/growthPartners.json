@@ -1542,7 +1542,19 @@
       "profileBodyApproved": "Revisa tus datos personales, de empresa y de la relación de vendedor.",
       "salesClosedAfterApproval": "Los enlaces de venta permanecen cerrados hasta completar la certificación y los derechos de producto.",
       "commissionsTitle": "Mis comisiones",
-      "commissionsIntro": "Siga la comisión pendiente, obtenida y pagada de las ventas registradas. Los datos de pago permanecen en su perfil."
+      "commissionsIntro": "Siga la comisión pendiente, obtenida y pagada de las ventas registradas. Los datos de pago permanecen en su perfil.",
+      "helpTitle": "Ayuda para vendedores",
+      "helpIntro": "Guías para empezar, vender productos Aipify y entender la comisión.",
+      "helpGettingStartedTitle": "Empiece como vendedor",
+      "helpGettingStartedIntro": "Complete cada paso en orden. El progreso sigue su estado real de vendedor, la certificación y los datos de pago.",
+      "helpCommissionTitle": "Cómo funciona la comisión",
+      "helpCommissionIntro": "La comisión se obtiene cuando una venta cumple las condiciones publicadas del programa de vendedores vigente.",
+      "messagesTitle": "Mensajes",
+      "messagesIntro": "Mensajes del programa de ventas vinculados a su relación de vendedor.",
+      "templatesTitle": "Plantillas de correo",
+      "templatesIntro": "Elija un producto, una plantilla aprobada y un idioma de mercado. El envío permanece bloqueado hasta que existan transporte seguro y control de consentimiento.",
+      "helpContactTitle": "Contactar a Aipify",
+      "helpContactIntro": "Describa en qué necesita ayuda. Cuando la recepción de tickets esté activa, su solicitud se registra. Mientras tanto, use el correo o los mensajes."
     }
   },
   "partnerCertification": {

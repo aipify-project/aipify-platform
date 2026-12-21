@@ -1,12 +1,17 @@
 import { redirect } from "next/navigation";
+import { CertifiedSalesPartnerEmailTemplatesPanel } from "@/components/partners-portal/CertifiedSalesPartnerEmailTemplatesPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { publicEmailAvatarUrl } from "@/lib/certified-sales-partner/email-crm/signature";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import {
   isMerchantSellerAccess,
   MERCHANT_SELLER_HOME_PATH,
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
-/** Marketing email templates — CSP thin-host; commercial uses settings communication. */
+/** Marketing email templates — native APP host for Aipify sellers. */
 export default async function SalesPartnerEmailTemplatesPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
@@ -23,8 +28,73 @@ export default async function SalesPartnerEmailTemplatesPage() {
     redirect(MERCHANT_SELLER_HOME_PATH);
   }
 
-  const PartnersEmailTemplates = (
-    await import("@/app/partners/marketing/email-templates/page")
-  ).default;
-  return <PartnersEmailTemplates />;
+  const supabase = await createClient();
+  const user = await getAuthenticatedUserFromSession(supabase);
+  const meta = (user?.user_metadata ?? {}) as Record<string, unknown>;
+  const companyName =
+    typeof meta.company_name === "string"
+      ? meta.company_name
+      : typeof meta.company === "string"
+        ? meta.company
+        : "";
+  const contactEmail = user?.email ?? "";
+  const rawAvatar = [meta.avatar_url, meta.profile_image_url, meta.picture].find(
+    (value) => typeof value === "string",
+  ) as string | undefined;
+  const avatarUrl = publicEmailAvatarUrl(rawAvatar) || null;
+
+  return renderAppSellerSection({
+    titleKey: "templatesTitle",
+    subtitleKey: "templatesIntro",
+    children: ({ locale, t }) => {
+      const p = "partnersPortal.certifiedSalesPartner.emailTemplates";
+      return (
+        <CertifiedSalesPartnerEmailTemplatesPanel
+          hideHeader
+          labels={{
+            title: t(`${p}.title`),
+            intro: t(`${p}.intro`),
+            productLabel: t(`${p}.productLabel`),
+            templateTypeLabel: t(`${p}.templateTypeLabel`),
+            localeLabel: t(`${p}.localeLabel`),
+            localeNote: t(`${p}.localeNote`),
+            localeUnavailable: t(`${p}.localeUnavailable`),
+            recipientLabel: t(`${p}.recipientLabel`),
+            recipientHint: t(`${p}.recipientHint`),
+            previewTitle: t(`${p}.previewTitle`),
+            sendCta: t(`${p}.sendCta`),
+            sendLockedTitle: t(`${p}.sendLockedTitle`),
+            sendLockedBody: t(`${p}.sendLockedBody`),
+            consentLabel: t(`${p}.consentLabel`),
+            certRequired: t(`${p}.certRequired`),
+            noTemplates: t(`${p}.noTemplates`),
+            previewSubject: t(`${p}.previewSubject`),
+            inboxLink: t(`${p}.inboxLink`),
+            copySubject: t(`${p}.copySubject`),
+            copyBody: t(`${p}.copyBody`),
+            copyWithLink: t(`${p}.copyWithLink`),
+            copied: t(`${p}.copied`),
+            copyFailed: t(`${p}.copyFailed`),
+            linkUnavailable: t(`${p}.linkUnavailable`),
+            personalLinkLabel: t(`${p}.personalLinkLabel`),
+            types: {
+              product_introduction: t(`${p}.types.product_introduction`),
+              follow_up: t(`${p}.types.follow_up`),
+              meeting_request: t(`${p}.types.meeting_request`),
+              product_information: t(`${p}.types.product_information`),
+            },
+            products: {
+              kompis_web: t("partnersPortal.certifiedSalesPartner.marketing.filterKompisWeb"),
+              kompis_bedrift: t("partnersPortal.certifiedSalesPartner.marketing.filterKompisBedrift"),
+              sales_partner: t("partnersPortal.certifiedSalesPartner.academyHub.salesPartner"),
+            },
+          }}
+          portalLocale={locale}
+          companyName={companyName}
+          contactEmail={contactEmail}
+          avatarUrl={avatarUrl}
+        />
+      );
+    },
+  });
 }

@@ -86,7 +86,7 @@ export default async function AppPortalHomePage() {
       const sellerProfile = sellerProfileRead.profile;
       pendingSellerApplication = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
       sellerApplicationRef = sellerProfile?.applicationReference ?? null;
-      const recruiterName = await loadSellerRecruiterName(sellerProfile?.organizationId);
+      const recruiterName = sellerProfile ? await loadSellerRecruiterName() : null;
       const journey = resolvePersonalSellerJourney(sellerProfile, recruiterName);
       sellerJourneyStage = journey.stage;
       approvedSellerTraining = journey.stage === "approved_training";

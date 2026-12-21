@@ -1656,7 +1656,19 @@
       "profileBodyApproved": "Sprawdź dane osobowe, dane firmy i relację sprzedawcy.",
       "salesClosedAfterApproval": "Linki sprzedażowe pozostają zamknięte do ukończenia certyfikacji i praw produktowych.",
       "commissionsTitle": "Moje prowizje",
-      "commissionsIntro": "Śledź oczekującą, naliczoną i wypłaconą prowizję z zarejestrowanych sprzedaży. Dane wypłaty pozostają w profilu."
+      "commissionsIntro": "Śledź oczekującą, naliczoną i wypłaconą prowizję z zarejestrowanych sprzedaży. Dane wypłaty pozostają w profilu.",
+      "helpTitle": "Pomoc dla sprzedawców",
+      "helpIntro": "Przewodniki dotyczące rozpoczęcia pracy, sprzedaży produktów Aipify i zrozumienia prowizji.",
+      "helpGettingStartedTitle": "Zacznij jako sprzedawca",
+      "helpGettingStartedIntro": "Wykonaj każdy krok po kolei. Postęp wynika z rzeczywistego statusu sprzedawcy, certyfikacji i danych wypłaty.",
+      "helpCommissionTitle": "Jak działa prowizja",
+      "helpCommissionIntro": "Prowizja jest naliczana, gdy sprzedaż spełnia opublikowane warunki bieżącego programu sprzedawców.",
+      "messagesTitle": "Wiadomości",
+      "messagesIntro": "Wiadomości z programu sprzedaży powiązane z Twoją relacją sprzedawcy.",
+      "templatesTitle": "Szablony e-mail",
+      "templatesIntro": "Wybierz produkt, zatwierdzony szablon i język rynku. Wysyłka pozostaje zablokowana, dopóki nie będzie bezpiecznego transportu i kontroli zgody.",
+      "helpContactTitle": "Kontakt z Aipify",
+      "helpContactIntro": "Opisz, z czym potrzebujesz pomocy. Gdy przyjmowanie zgłoszeń jest aktywne, prośba zostaje zarejestrowana. Do tego czasu użyj e-maila lub wiadomości."
     }
   },
   "partnerCertification": {

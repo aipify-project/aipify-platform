@@ -2061,7 +2061,19 @@
       "statusLabelApproved": "Seller status",
       "salesClosedAfterApproval": "Sales links stay closed until certification and product rights are complete.",
       "commissionsTitle": "My commissions",
-      "commissionsIntro": "Follow pending, earned, and paid commission from registered sales. Payout details stay in your profile."
+      "commissionsIntro": "Follow pending, earned, and paid commission from registered sales. Payout details stay in your profile.",
+      "helpTitle": "Help for sellers",
+      "helpIntro": "Guides for getting started, selling Aipify products, and understanding commission.",
+      "helpGettingStartedTitle": "Get started as a seller",
+      "helpGettingStartedIntro": "Complete each step in order. Progress follows your real seller status, certification, and payout setup.",
+      "helpCommissionTitle": "How commission works",
+      "helpCommissionIntro": "Commission is earned when a sale meets the published terms of the current seller program.",
+      "messagesTitle": "Messages",
+      "messagesIntro": "Messages from your sales program linked to your seller relationship.",
+      "templatesTitle": "Email templates",
+      "templatesIntro": "Choose a product, an approved template, and a marketing language. Sending stays locked until secure transport and consent checks are available.",
+      "helpContactTitle": "Contact Aipify",
+      "helpContactIntro": "Describe what you need help with. When ticket intake is active, your request is registered. Until then, use email or messages."
     }
   }
 }

@@ -70,12 +70,14 @@ import { buildCustomer360SalesCommissionsView } from "@/lib/platform-portal/cust
 import {
   Customer360MembersPanel,
   Customer360MerchantSalesPanel,
+  Customer360PersonalSellerPanel,
   Customer360SalesLedgerPanel,
   Customer360SupportPanel,
 } from "@/components/platform/platform-portal/Customer360ScopePanels";
 import type {
   CustomerMembershipSummary,
   CustomerProductScope,
+  CustomerPersonalSellerScope,
   CustomerSalesPartnerScope,
   CustomerSalesScope,
   CustomerSupportScope,
@@ -1272,7 +1274,8 @@ export function PlatformPortalCustomerDetailPanel({
     salesPartner: CustomerSalesPartnerScope | null;
     support: CustomerSupportScope | null;
     sales: CustomerSalesScope | null;
-  }>({ memberships: null, products: null, salesPartner: null, support: null, sales: null });
+    personalSeller: CustomerPersonalSellerScope | null;
+  }>({ memberships: null, products: null, salesPartner: null, support: null, sales: null, personalSeller: null });
   const [websiteKompisOpen, setWebsiteKompisOpen] = useState(false);
   const [websiteKompisSuccess, setWebsiteKompisSuccess] = useState<string | null>(
     null,
@@ -1345,6 +1348,7 @@ export function PlatformPortalCustomerDetailPanel({
             salesPartner?: CustomerSalesPartnerScope;
             support?: CustomerSupportScope;
             sales?: CustomerSalesScope;
+            personalSeller?: CustomerPersonalSellerScope;
           };
           setScope({
             memberships: scopeBody.memberships ?? null,
@@ -1352,12 +1356,13 @@ export function PlatformPortalCustomerDetailPanel({
             salesPartner: scopeBody.salesPartner ?? null,
             support: scopeBody.support ?? null,
             sales: scopeBody.sales ?? null,
+            personalSeller: scopeBody.personalSeller ?? null,
           });
         } else {
-          setScope({ memberships: null, products: null, salesPartner: null, support: null, sales: null });
+          setScope({ memberships: null, products: null, salesPartner: null, support: null, sales: null, personalSeller: null });
         }
       } catch {
-        setScope({ memberships: null, products: null, salesPartner: null, support: null, sales: null });
+        setScope({ memberships: null, products: null, salesPartner: null, support: null, sales: null, personalSeller: null });
       }
     } catch {
       if (!soft) setLoadState({ kind: "error" });
@@ -1799,6 +1804,14 @@ export function PlatformPortalCustomerDetailPanel({
           {activeTab === "sales" ? (
             <SectionCard title={labels.sectionSales} compact>
               <p className="text-sm text-slate-600 dark:text-slate-300">{labels.salesCommissionsIntro}</p>
+              <div className="mt-4">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  {labels.scope.personalSellerTitle}
+                </h3>
+                <div className="mt-2">
+                  <Customer360PersonalSellerPanel scope={scope.personalSeller} labels={labels.scope} />
+                </div>
+              </div>
               <div className="mt-4">
                 <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   {labels.scope.salesMerchantTitle}
