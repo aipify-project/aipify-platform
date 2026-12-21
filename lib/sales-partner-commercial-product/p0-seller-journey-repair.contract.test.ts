@@ -217,6 +217,9 @@ assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsSet
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsSettlementsEmptyBody/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsStatementCoreActivation/);
 assert.doesNotMatch(read("locales/en/partnerSettlements.json"), /Requires Core activation/);
+for (const locale of ["en", "no", "sv", "da", "es", "pl", "uk"]) {
+  assert.doesNotMatch(read(`locales/${locale}/partnerSettlements.json`), /Core/);
+}
 assert.doesNotMatch(read("locales/en/customer-app/growthPartners.json"), /"commissionsSettlementsTitle": "Monthly settlements"/);
 assert.doesNotMatch(read("locales/en/partnersPortal.json"), /"title": "Monthly settlements"/);
 assert.doesNotMatch(read("locales/en/platform.json"), /monthly settlement/);
