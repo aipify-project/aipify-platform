@@ -21,7 +21,7 @@ const labels = {
     certified: "Certified",
     rejected: "Rejected",
   },
-} as AccountProfileLabels;
+} as unknown as AccountProfileLabels;
 
 const pendingView = buildAccountProfileView({
   user: {
