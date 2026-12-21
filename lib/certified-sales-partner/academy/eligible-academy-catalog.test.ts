@@ -112,3 +112,15 @@ test("Core slug titles become localized course names", () => {
   assert.equal(catalog.courses[0]?.title, "Kompis Web – Salgssertifisering");
   assert.equal(catalog.courses[0]?.productKey, "kompis_web");
 });
+
+test("English catalog titles match the live seller Academy Kompis brands", () => {
+  const catalog = buildEligibleAcademyCatalog({ locale: "en", blurbs });
+  assert.deepEqual(
+    catalog.courses.map((c) => c.title),
+    [
+      "Kompis Web – Sales certification",
+      "Kompis Bedrift – Sales certification",
+      "Sales Partner – Sales certification",
+    ],
+  );
+});

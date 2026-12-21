@@ -31,6 +31,21 @@ export type CommissionAdminTermsNotesV1 = {
 
 export const COMMISSION_ADMIN_NOTES_PREFIX = "aipify.commission_terms.v1:";
 
+/** True only when Core notes actually encode v1 commission terms. */
+export function commissionAdminTermsNotesAreEncoded(
+  notes: string | null | undefined,
+): boolean {
+  if (!notes || !notes.startsWith(COMMISSION_ADMIN_NOTES_PREFIX)) return false;
+  try {
+    const raw = JSON.parse(
+      notes.slice(COMMISSION_ADMIN_NOTES_PREFIX.length),
+    ) as Partial<CommissionAdminTermsNotesV1>;
+    return raw.v === 1;
+  } catch {
+    return false;
+  }
+}
+
 /** Sensible defaults by interval — companies may override in the editor. */
 export function defaultCommissionAdminTerms(
   interval: ProductBillingInterval,

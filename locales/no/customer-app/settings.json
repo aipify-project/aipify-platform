@@ -2543,7 +2543,7 @@
     "categories": "Kategorier",
     "mostViewed": "Visninger",
     "outdated": "Utdatert innhold",
-    "accessDenied": "Kunnskapssenter krever knowledge.view-tillatelse.",
+    "accessDenied": "Du har ikke tilgang til kunnskapssenteret. Be en administrator om tilgang hvis du trenger dette området.",
     "documentsLink": "Åpne dokumentsenter",
     "search": "Søk",
     "searchPlaceholder": "Hvordan håndterer vi refusjoner? Onboarding-prosedyre…",

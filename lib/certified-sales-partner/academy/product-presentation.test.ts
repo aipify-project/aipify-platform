@@ -17,6 +17,7 @@ test("product presentation is dynamic per track", () => {
   const sp = buildAcademyProductPresentation("sales_partner", "en");
   assert.equal(web.questionsPerAttempt, 15);
   assert.equal(web.passCorrect, 12);
+  assert.equal(web.productName, "Kompis Web");
   assert.equal(bedrift.productName, "Kompis Bedrift");
   assert.equal(bedrift.questionsPerAttempt, 20);
   assert.equal(bedrift.passCorrect, 16);
