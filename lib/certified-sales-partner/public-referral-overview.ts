@@ -53,8 +53,7 @@ export function buildCspPublicReferralProductCards(input: {
   );
   if (allowed.size === 0) return [];
   const channel = (input.channel ?? "referral_link").trim() || "referral_link";
-  const locale = input.locale?.trim() ?? "";
-  if (!locale) return [];
+  const locale = input.locale?.trim() || "en";
   const cards: PublicReferralProductCard[] = [];
   const seen = new Set<string>();
 

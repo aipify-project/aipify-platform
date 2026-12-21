@@ -7,6 +7,7 @@ import {
   EXPLICIT_LOCALE_HEADER,
   getLocaleCookieOptions,
 } from "@/lib/i18n/locale-cookie";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { isPublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
 import {
   buildCustomerPortalUrl,
@@ -34,8 +35,8 @@ function readExplicitLocaleParam(request: NextRequest): string | null {
   const raw =
     request.nextUrl.searchParams.get("lang") ??
     request.nextUrl.searchParams.get("locale");
-  const value = raw?.trim().toLowerCase() ?? "";
-  return isPublicFooterEnabledLocale(value) ? value : null;
+  const matched = matchCustomerActiveLocale(raw);
+  return matched && isPublicFooterEnabledLocale(matched) ? matched : null;
 }
 
 export function persistExplicitPublicLocale(
