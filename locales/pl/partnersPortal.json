@@ -286,7 +286,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Obszar sprzedawcy nie jest aktywowany",
       "notReadyBody": "Księga sprzedawcy i rozliczenia nie są jeszcze aktywne w tym środowisku. Funkcje pozostają niedostępne, dopóki Aipify ich nie włączy."
     },
     "kompis": {
@@ -335,7 +335,7 @@
       "home": {
         "title": "Przegląd partnera",
         "subtitle": "Twój status, certyfikaty i kolejny krok jako Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "Gdy obszar sprzedawcy jest aktywny, tutaj pojawiają się dane o produktach, sprzedaży i wypłatach."
       },
       "products": {
         "title": "Produkty do sprzedaży",
@@ -558,7 +558,7 @@
       "closeDetails": "Zamknij",
       "featuresHeading": "Warto wiedzieć",
       "vatUnknown": "VAT wynika z opublikowanej ceny klienta.",
-      "catalogLoadError": "Aipify nie mógł wczytać prowizji wariantów. Lista nadal pokazuje opublikowane produkty Core."
+      "catalogLoadError": "Aipify nie mógł wczytać prowizji wariantów. Lista nadal pokazuje opublikowane produkty."
     },
     "overview": {
       "title": "Twój przegląd partnera",
@@ -637,7 +637,7 @@
       "emptyCta": "Przejdź do Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Podpis sprzedawcy",
-      "signatureIntro": "Profesjonalny podpis ze zdjęciem, odznaką Certified Aipify Sales Partner, brandingiem Aipify i osobistym linkiem sprzedażowym, gdy certyfikacja jest aktywna.",
+      "signatureIntro": "Profesjonalny podpis ze zdjęciem, odznaką Certified Aipify Sales Partner, oznaczeniem Aipify i osobistym linkiem sprzedażowym, gdy certyfikacja jest aktywna.",
       "signatureLockedNote": "Odznaka, logo i twierdzenie o certyfikacji należą do systemu. Zdjęcie i link pochodzą z zatwierdzonego konta.",
       "signatureBadgeActive": "Odznaka aktywna dla Kompis Web",
       "signatureBadgeInactive": "Odznaka pojawia się po zdaniu egzaminu, gdy konto partnera pozostaje zatwierdzone.",
@@ -645,7 +645,7 @@
       "signatureCopied": "Skopiowano",
       "signatureCopyText": "Kopiuj tekst",
       "signatureCopyLink": "Kopiuj osobisty link sprzedażowy",
-      "signatureMissing": "Zalicz certyfikację, utrzymaj zatwierdzony status partnera i utwórz aktywny link sprzedażowy, zanim użyjesz żywej sygnatury."
+      "signatureMissing": "Zalicz certyfikację, utrzymaj zatwierdzony status partnera i utwórz aktywny link sprzedażowy, zanim użyjesz aktywnego podpisu."
     },
     "salesList": {
       "title": "Zarejestrowana sprzedaż",
@@ -967,7 +967,7 @@
       "messagesCta": "Otwórz wiadomości",
       "homeCta": "Wróć do strony głównej",
       "unreadTitle": "Nieprzeczytane wiadomości z Platformy",
-      "unreadBody": "Otwórz Wiadomości, aby przeczytać i odpowiedzieć. Tutaj są tylko zdarzenia z realnego źródła Core."
+      "unreadBody": "Otwórz Wiadomości, aby przeczytać i odpowiedzieć. Tutaj są tylko zdarzenia z rzeczywistego źródła."
     },
     "leads": {
       "title": "Twoje przypisane rejestracje",
@@ -1184,7 +1184,7 @@
       "readOnlyHint": "Ta wartość pochodzi z profilu partnera i nie można jej tu zmienić.",
       "coreBlockedHint": "Tej informacji nie ma w profilu partnera. To pole niczego nie zapisuje.",
       "formIntroPerson": "Imię i nazwisko, e-mail logowania i kraj pochodzą z profilu partnera. Tutaj można zmienić tylko zdjęcie.",
-      "formIntroCompany": "Dane firmy są oddzielone od imienia i nazwiska. Pola są tylko do odczytu, dopóki aktualizacja partnera nie istnieje w Core.",
+      "formIntroCompany": "Dane firmy są oddzielone od imienia i nazwiska. Pola są tylko do odczytu, dopóki dane partnera nie zostaną zaktualizowane.",
       "companyContact": "Kontakt firmy",
       "organizationNumber": "Numer organizacji",
       "address": "Adres",
@@ -1271,7 +1271,7 @@
       "previewSubject": "Temat",
       "sendCta": "Wyślij",
       "sendLockedTitle": "Wysyłka jest zablokowana",
-      "sendLockedBody": "Podgląd jest zawsze dostępny dla zatwierdzonych szablonów. Rzeczywista wysyłka marketingowa wymaga zweryfikowanego nadawcy Aipify, odblokowania przez właściciela, certyfikacji, potwierdzenia zgody i gotowości Core. Akceptacja dostawcy nie jest dowodem dostarczenia.",
+      "sendLockedBody": "Podgląd jest zawsze dostępny dla zatwierdzonych szablonów. Rzeczywista wysyłka marketingowa wymaga zweryfikowanego nadawcy Aipify, odblokowania przez właściciela, certyfikacji, potwierdzenia zgody i gotowości wysyłki. Akceptacja dostawcy nie jest dowodem dostarczenia.",
       "consentLabel": "Potwierdzam podstawę prawną kontaktu z tym odbiorcą w sprawie tego produktu (np. wcześniejsza relacja lub udokumentowana zgoda). Marketingu nie zakłada się tylko dlatego, że znany jest adres e-mail.",
       "certRequired": "Ukończ certyfikację produktu i utwórz aktywny osobisty link sprzedażowy przed wysyłką.",
       "noTemplates": "Brak opublikowanych szablonów dla tego produktu i typu.",

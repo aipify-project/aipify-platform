@@ -410,7 +410,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Säljarområdet är inte aktiverat",
       "notReadyBody": "Säljarledger och avräkning är ännu inte aktiva i den här miljön. Funktionerna förblir otillgängliga tills Aipify aktiverar dem."
     },
     "kompis": {
@@ -419,7 +419,7 @@
     },
     "workspace": {
       "loading": "Laddar partnerarbetsyta…",
-      "notReadyTitle": "Partnerbackend är inte aktiv ännu",
+      "notReadyTitle": "Partnerområdet är inte aktivt ännu",
       "notReadyBody": "Partnerområdet är inte tillgängligt ännu. Inga försäljningar eller provisioner visas förrän tjänsten är redo.",
       "retry": "Försök igen",
       "errorTitle": "Något oväntat hände. Försök igen.",
@@ -459,7 +459,7 @@
       "home": {
         "title": "Partneröversikt",
         "subtitle": "Din status, dina certifieringar och nästa steg som Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "När säljarområdet är aktivt visas översiktssiffror för produkter, försäljning och utbetalningar här."
       },
       "products": {
         "title": "Produkter att sälja",
@@ -682,7 +682,7 @@
       "closeDetails": "Stäng",
       "featuresHeading": "Bra att veta",
       "vatUnknown": "Moms följer det publicerade kundpriset.",
-      "catalogLoadError": "Aipify kunde inte hämta variantprovision. Produktlistan visar fortfarande publicerade Core-produkter."
+      "catalogLoadError": "Aipify kunde inte hämta variantprovision. Produktlistan visar fortfarande publicerade produkter."
     },
     "overview": {
       "title": "Din partneröversikt",
@@ -769,7 +769,7 @@
       "signatureCopied": "Kopierat",
       "signatureCopyText": "Kopiera text",
       "signatureCopyLink": "Kopiera personlig säljlänk",
-      "signatureMissing": "Klara certifieringen, behåll godkänd partnerstatus och skapa en aktiv säljlänk innan du använder en live-signatur."
+      "signatureMissing": "Klara certifieringen, behåll godkänd partnerstatus och skapa en aktiv säljlänk innan du använder en aktiv signatur."
     },
     "salesList": {
       "title": "Registrerad försäljning",
@@ -1090,7 +1090,7 @@
       "messagesCta": "Öppna meddelanden",
       "homeCta": "Till startsidan",
       "unreadTitle": "Olästa meddelanden från Plattformen",
-      "unreadBody": "Öppna Meddelanden för att läsa och svara. Endast händelser med verklig Core-källa listas här."
+      "unreadBody": "Öppna Meddelanden för att läsa och svara. Endast händelser med verklig källa listas här."
     },
     "leads": {
       "title": "Dina attribuerade registreringar",
@@ -1307,7 +1307,7 @@
       "readOnlyHint": "Värdet kommer från partnerprofilen och kan inte ändras här.",
       "coreBlockedHint": "Den här uppgiften finns inte på partnerprofilen. Fältet sparar ingenting.",
       "formIntroPerson": "Namn, inloggningsadress och land visas från partnerprofilen. Här kan du bara byta profilbild.",
-      "formIntroCompany": "Företagsidentiteten hålls åtskild från personnamnet. Fälten är skrivskyddade tills en partneruppdatering finns i Core.",
+      "formIntroCompany": "Företagsidentiteten hålls åtskild från personnamnet. Fälten är skrivskyddade tills partneruppgifterna uppdateras.",
       "companyContact": "Företagskontakt",
       "organizationNumber": "Organisationsnummer",
       "address": "Adress",
@@ -1394,7 +1394,7 @@
       "previewSubject": "Ämne",
       "sendCta": "Skicka",
       "sendLockedTitle": "Utskick är låst",
-      "sendLockedBody": "Förhandsgranskning är alltid tillgänglig för godkända mallar. Riktig marknadsföringsutsändning kräver verifierad Aipify-avsändare, ägarupplåsning, certifiering, samtyckesbekräftelse och Core-beredskap. Provideraccept är inte leveransbevis.",
+      "sendLockedBody": "Förhandsgranskning är alltid tillgänglig för godkända mallar. Riktig marknadsföringsutsändning kräver verifierad Aipify-avsändare, ägarupplåsning, certifiering, samtyckesbekräftelse och att utskicket är klart. Godkännande hos leverantören är inte leveransbevis.",
       "consentLabel": "Jag bekräftar en laglig grund att kontakta denna mottagare om denna produkt (till exempel befintligt kundförhållande eller dokumenterat samtycke). Marknadsföring antas inte bara för att e-postadressen är känd.",
       "certRequired": "Slutför produktcertifiering och skapa en aktiv personlig säljlänk innan du skickar.",
       "noTemplates": "Inga publicerade mallar för denna produkt och typ ännu.",
