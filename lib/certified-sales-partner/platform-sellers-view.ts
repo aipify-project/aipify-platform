@@ -237,6 +237,30 @@ export function countPendingApplications(byStatus: Record<string, number>): numb
   return (byStatus.registered ?? 0) + (byStatus.under_review ?? 0) + (byStatus.needs_information ?? 0);
 }
 
+/**
+ * Approved seller cohort for Platform KPIs.
+ * Core may report `active` after CSP promote; that remains an approved seller, not a certified one.
+ */
+const APPROVED_PARTNER_STATUSES = [
+  "approved",
+  "active",
+  "certified",
+  "in_academy",
+  "certification_required",
+] as const;
+
+export function countApprovedPartners(byStatus: Record<string, number>): number {
+  return APPROVED_PARTNER_STATUSES.reduce((sum, status) => sum + (byStatus[status] ?? 0), 0);
+}
+
+export function partnerMatchesStatusFilter(status: string, filter: string): boolean {
+  if (filter === "all") return true;
+  if (filter === "approved") {
+    return (APPROVED_PARTNER_STATUSES as readonly string[]).includes(status);
+  }
+  return status === filter;
+}
+
 export function parseSettlementList(payload: unknown): SellersSettlementRow[] | null {
   const list = optionalList(rec(payload), "settlements");
   if (!list) return null;
@@ -258,17 +282,21 @@ export function parseSettlementList(payload: unknown): SellersSettlementRow[] | 
   });
 }
 
-const PARTNER_STATUS_KIND: Record<CspPartnerStatus, AipifyStatusKind> = {
+const PARTNER_STATUS_KIND: Record<string, AipifyStatusKind> = {
   registered: "information",
   under_review: "waiting",
   needs_information: "needs_attention",
   approved: "verified",
+  active: "verified",
+  certified: "verified",
+  in_academy: "verified",
+  certification_required: "verified",
   rejected: "not_allowed",
   suspended: "restricted",
 };
 
 export function partnerStatusKind(status: string): AipifyStatusKind {
-  return PARTNER_STATUS_KIND[status as CspPartnerStatus] ?? "information";
+  return PARTNER_STATUS_KIND[status] ?? "information";
 }
 
 const SETTLEMENT_STATUS_KIND: Record<CspSettlementStatus, AipifyStatusKind> = {
@@ -294,6 +322,10 @@ export function suggestedPartnerStatus(status: string): CspPartnerStatus {
     case "suspended":
       return "approved";
     case "approved":
+    case "active":
+    case "certified":
+    case "in_academy":
+    case "certification_required":
       return "suspended";
     default:
       return "under_review";

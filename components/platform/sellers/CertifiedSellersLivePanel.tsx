@@ -40,7 +40,9 @@ import {
 } from "@/lib/platform/public-seller-applications-view";
 import { classifyCspApiResponse } from "@/lib/certified-sales-partner/ui-support";
 import {
+  countApprovedPartners,
   countPendingApplications,
+  partnerMatchesStatusFilter,
   isFinalSettlementStatus,
   nextSettlementStep,
   parseSellersOverview,
@@ -107,6 +109,9 @@ const PARTNER_STATUS_ORDER = [
   "under_review",
   "needs_information",
   "approved",
+  "active",
+  "certified",
+  "in_academy",
   "rejected",
   "suspended",
 ] as const;
@@ -421,7 +426,7 @@ export function CertifiedSellersLivePanel({
           value: applicationsToReview === null ? l.notReported : nf.format(applicationsToReview),
           note: l.kpiApplicationsNote,
         },
-        { label: l.kpiApprovedPartners, value: nf.format(overview.partnersByStatus.approved ?? 0) },
+        { label: l.kpiApprovedPartners, value: nf.format(countApprovedPartners(overview.partnersByStatus)) },
         { label: l.kpiPartnersTotal, value: count(overview.partnersTotal) },
       ];
     }
@@ -437,7 +442,7 @@ export function CertifiedSellersLivePanel({
         value: applicationsToReview === null ? l.notReported : nf.format(applicationsToReview),
         note: l.kpiApplicationsNote,
       },
-      { label: l.kpiApprovedPartners, value: nf.format(overview.partnersByStatus.approved ?? 0) },
+      { label: l.kpiApprovedPartners, value: nf.format(countApprovedPartners(overview.partnersByStatus)) },
       {
         label: l.kpiCertified,
         value: count(overview.certifiedPartners),
@@ -655,7 +660,7 @@ export function CertifiedSellersLivePanel({
                 </div>
                 {(() => {
                   const matched = overview.partners!.filter((p) => {
-                    if (statusFilter !== "all" && p.status !== statusFilter) {
+                    if (!partnerMatchesStatusFilter(p.status, statusFilter)) {
                       return false;
                     }
                     const q = partnerQuery.trim().toLowerCase();
