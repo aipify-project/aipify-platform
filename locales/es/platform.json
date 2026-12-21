@@ -1835,7 +1835,7 @@
       "priceNotCommission": "La comisión fija no es el precio para el cliente.",
       "languageNotStored": "El contenido de idioma solo se guarda cuando guarda un borrador o aprueba. Los idiomas faltantes siguen faltando; no se inventa nada.",
       "percentUnavailable": "La comisión porcentual no se puede guardar. La regla vigente sigue siendo un importe fijo único.",
-      "publishMeaning": "Seller publish controls partner visibility only. It does not publish the product in APP.",
+      "publishMeaning": "La publicación para vendedores solo controla la visibilidad para vendedores. No publica el producto en APP.",
       "productTabMedia": "Perfil y medios",
       "productTabAppPanel": "Panel APP",
       "productTabSalePanel": "Panel de venta",

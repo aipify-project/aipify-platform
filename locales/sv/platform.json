@@ -9244,7 +9244,7 @@
       "priceNotCommission": "Den fasta provisionen är inte kundpriset.",
       "languageNotStored": "Språkinnehåll sparas bara när du uttryckligen sparar utkast eller godkänner. Saknade språk förblir saknade — inget hittas på.",
       "percentUnavailable": "Procentprovision kan inte sparas. Gällande regel är fortfarande ett fast engångsbelopp.",
-      "publishMeaning": "Seller publish controls partner visibility only. It does not publish the product in APP.",
+      "publishMeaning": "Säljarpublicering styr bara säljarsynlighet. Den publicerar inte produkten i APP.",
       "productTabMedia": "Profil och media",
       "productTabAppPanel": "APP-panel",
       "productTabSalePanel": "Säljpanel",

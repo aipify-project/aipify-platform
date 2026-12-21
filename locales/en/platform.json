@@ -9241,7 +9241,7 @@
       "priceNotCommission": "The fixed commission is not the customer price.",
       "languageNotStored": "Locale copy is saved only when you explicitly save a draft or approve. Missing locales stay missing — nothing is invented.",
       "percentUnavailable": "Percent commission cannot be saved. The current rule remains a fixed one-time amount.",
-      "publishMeaning": "Seller publish controls partner visibility only. It does not publish the product in APP.",
+      "publishMeaning": "Seller publish controls seller visibility only. It does not publish the product in APP.",
       "productTabMedia": "Profile & media",
       "productTabAppPanel": "APP panel",
       "productTabSalePanel": "Sale panel",

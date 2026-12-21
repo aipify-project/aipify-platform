@@ -8973,7 +8973,7 @@
       "priceNotCommission": "Den faste provisjonen er ikke kundeprisen.",
       "languageNotStored": "Språkinnhold lagres bare når du eksplisitt lagrer kladd eller godkjenner. Manglende språk forblir manglende — ingenting diktes opp.",
       "percentUnavailable": "Prosentprovisjon kan ikke lagres. Gjeldende regel er fortsatt et fast engangsbeløp.",
-      "publishMeaning": "Selger-publisering styrer bare partnersynlighet. Den publiserer ikke produktet i APP.",
+      "publishMeaning": "Selger-publisering styrer bare selgersynlighet. Den publiserer ikke produktet i APP.",
       "productTabMedia": "Profil og medier",
       "productTabAppPanel": "APP-panel",
       "productTabSalePanel": "Salgs-panel",
