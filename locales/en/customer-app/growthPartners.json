@@ -1598,7 +1598,7 @@
       "recruitBenefitOverview": "Overview of sales, commission, and payouts.",
       "recruitCta": "Apply to become an Aipify seller",
       "applicationPending": "Application submitted",
-      "applicationPendingBody": "Your Aipify seller application is under review. You cannot submit another application while this one is pending.",
+      "applicationPendingBody": "Your Aipify seller application is under review. You cannot submit another application while this one is under review.",
       "approvedNotCertified": "You are approved. Complete the required Academy certification before product-specific sales links are available.",
       "suspended": "Aipify seller access is suspended. Historical financial records remain available according to policy.",
       "commissionMustConfigure": "Commission must be configured",
