@@ -135,6 +135,21 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     join(process.cwd(), "components/platform/communications/PlatformEmailStudioWorkspace.tsx"),
     "utf8",
   );
+  const packLanguageParse = readFileSync(
+    join(process.cwd(), "lib/aipify/business-pack-language-engine/parse.ts"),
+    "utf8",
+  );
+  const packLanguagePanel = readFileSync(
+    join(
+      process.cwd(),
+      "components/app/business-pack-language-engine/BusinessPackLanguageCenterPanel.tsx",
+    ),
+    "utf8",
+  );
+  assert.doesNotMatch(packLanguageParse, /default_language \?\? "en"/);
+  assert.doesNotMatch(packLanguageParse, /default_language_label \?\? "English"/);
+  assert.doesNotMatch(packLanguagePanel, /\?\? "English"/);
+  assert.match(packLanguagePanel, /HomeKompisHelpButton/);
   assert.match(platformEmailStudio, /fetchClientActiveLocales/);
   assert.doesNotMatch(platformEmailStudio, /locale === "no"/);
   const platformEmailStudioSession = readFileSync(

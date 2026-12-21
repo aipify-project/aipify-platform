@@ -82,8 +82,11 @@ const packKnowledgeRoute = readFileSync(
 assert.match(packKnowledgePage, /initialLocale=\{locale\}/);
 assert.match(packKnowledgePanel, /useState\(initialLocale\)/);
 assert.match(packKnowledgePanel, /fetchClientActiveLocales/);
+assert.match(packKnowledgePanel, /HomeKompisHelpButton/);
+assert.match(packKnowledgePage, /wrapAssistantPageWithKompis/);
 assert.doesNotMatch(packKnowledgePanel, /useState<PackLocale>\("en"\)/);
 assert.doesNotMatch(packKnowledgePanel, /\["en", "no", "sv", "da"\]/);
+assert.match(packKnowledgePanel, /toLocaleDateString\(dateLocale\)/);
 assert.match(packKnowledgeRoute, /getLocale/);
 assert.doesNotMatch(packKnowledgeRoute, /\?\? "en"/);
 
@@ -355,6 +358,12 @@ for (const file of [
   "app/app/growth-partner/campaigns/page.tsx",
   "app/app/growth-partner/core-values/page.tsx",
   "app/app/growth-partner/marketing/page.tsx",
+  "app/app/marketplace/packs/[packKey]/page.tsx",
+  "app/app/marketplace/packs/[packKey]/knowledge/page.tsx",
+  "app/app/marketplace/packs/[packKey]/languages/page.tsx",
+  "app/app/marketplace/packs/[packKey]/legal/page.tsx",
+  "app/app/marketplace/packs/[packKey]/license/page.tsx",
+  "app/app/marketplace/packs/[packKey]/install/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /wrapAssistantPageWithKompis/);

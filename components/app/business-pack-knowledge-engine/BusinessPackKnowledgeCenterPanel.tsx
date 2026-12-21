@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { packLandingRoute } from "@/lib/aipify/business-pack-identity-engine";
@@ -25,6 +26,7 @@ type PackLocaleOption = { id: string; nativeName: string };
 function ArticleCard({
   article,
   labels,
+  locale,
   expanded,
   onToggle,
   onHelpful,
@@ -33,12 +35,14 @@ function ArticleCard({
 }: {
   article: KnowledgeArticle;
   labels: Record<string, string>;
+  locale: string;
   expanded: boolean;
   onToggle: () => void;
   onHelpful: () => void;
   onNotHelpful: () => void;
   busy: boolean;
 }) {
+  const dateLocale = locale.trim() || undefined;
   const categoryStyle = CATEGORY_STYLE[article.category] ?? CATEGORY_STYLE.advanced_topics;
   const categoryLabel = labels[`category_${article.category}`] ?? article.category.replace(/_/g, " ");
 
@@ -69,8 +73,8 @@ function ArticleCard({
         <div className="border-t border-gray-100 px-4 pb-4 pt-3">
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-gray-700">{article.body}</p>
           <p className="mt-3 text-xs text-gray-500">
-            {labels.published} {new Date(article.published_at).toLocaleDateString()} · {labels.updated}{" "}
-            {new Date(article.updated_at).toLocaleDateString()}
+            {labels.published} {new Date(article.published_at).toLocaleDateString(dateLocale)} · {labels.updated}{" "}
+            {new Date(article.updated_at).toLocaleDateString(dateLocale)}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <span className="text-xs font-medium text-gray-600">{labels.wasHelpful}</span>
@@ -193,7 +197,7 @@ export function BusinessPackKnowledgeCenterPanel({
   if (loading && !center) {
     return (
       <div className="flex min-h-[320px] items-center justify-center">
-        <AipifyLoader label={labels.loading} />
+        <AipifyLoader accessibilityLabel={labels.loading} />
       </div>
     );
   }
@@ -201,6 +205,10 @@ export function BusinessPackKnowledgeCenterPanel({
   if (!center?.found || !center.definition) {
     return (
       <div className="space-y-4">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.knowledgeCenter}`}
+        />
         <PlatformEmptyState
           title={labels.notFoundTitle}
           message={labels.notFoundMessage}
@@ -222,6 +230,10 @@ export function BusinessPackKnowledgeCenterPanel({
           {center.principle && <p className="mt-2 text-sm text-gray-600">{center.principle}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${center.definition.pack_name} ${labels.knowledgeCenter}`}
+          />
           <Link href={packLandingRoute(packKey)} className="font-medium text-indigo-700 hover:text-indigo-900">
             {labels.viewPack}
           </Link>
@@ -348,6 +360,7 @@ export function BusinessPackKnowledgeCenterPanel({
               key={article.id}
               article={article}
               labels={labels}
+              locale={locale}
               expanded={expandedId === article.id}
               onToggle={() => openArticle(article)}
               onHelpful={() => void runAction("rate_article", { article_id: article.id, helpful: true })}

@@ -1,4 +1,5 @@
 import { BusinessPackIdentityLandingPanel } from "@/components/app/business-pack-identity-engine";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -50,9 +51,9 @@ export default async function BusinessPackLandingPage({ params }: PageProps) {
   for (const key of statusKeys) labels[`status_${key}`] = t(`${p}.statuses.${key}`);
   for (const key of categoryKeys) labels[`category_${key}`] = t(`${p}.categories.${key}`);
 
-  return (
+  return wrapAssistantPageWithKompis(labels.viewKnowledgeCenter, (
     <div className="mx-auto max-w-4xl p-6">
       <BusinessPackIdentityLandingPanel packKey={packKey} labels={labels} />
     </div>
-  );
+  ));
 }

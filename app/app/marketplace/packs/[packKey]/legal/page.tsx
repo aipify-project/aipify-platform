@@ -1,4 +1,5 @@
 import { BusinessPackLegalCenterPanel } from "@/components/app/business-pack-legal-engine";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -49,9 +50,9 @@ export default async function BusinessPackLegalPage({ params }: PageProps) {
 
   for (const key of termKeys) labels[`term_${key}`] = t(`${p}.terms.${key}`);
 
-  return (
+  return wrapAssistantPageWithKompis(labels.legalCenter, (
     <div className="mx-auto max-w-4xl p-6">
       <BusinessPackLegalCenterPanel packKey={packKey} labels={labels} />
     </div>
-  );
+  ));
 }
