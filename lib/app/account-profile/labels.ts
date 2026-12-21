@@ -97,6 +97,10 @@ export type AccountProfileLabels = {
   roleSellerApplicant: string;
   applicationUnderReview: string;
   approvedCertificationRequired: string;
+  sellerStatusCertified: string;
+  sellerCertificationRemaining: string;
+  sellerCertificationComplete: string;
+  sellerStatuses: Record<string, string>;
   completeMissingCompany: string;
   copyCustomerNumber: string;
   copiedCustomerNumber: string;
@@ -223,6 +227,24 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     roleSellerApplicant: t(`${NS}.roleSellerApplicant`),
     applicationUnderReview: t(`${NS}.applicationUnderReview`),
     approvedCertificationRequired: t(`${NS}.approvedCertificationRequired`),
+    sellerStatusCertified: t("customerApp.portalStructure.sellerApplication.statuses.certified"),
+    sellerCertificationRemaining: t("shell.licenseSidebar.sellerCertificationRemaining"),
+    sellerCertificationComplete: t("shell.licenseSidebar.sellerCertificationComplete"),
+    sellerStatuses: {
+      pending: t(`${NS}.applicationUnderReview`),
+      under_review: t(`${NS}.applicationUnderReview`),
+      certification_required: t("customerApp.portalStructure.sellerApplication.statuses.certification_required"),
+      needs_information: t("customerApp.portalStructure.sellerApplication.statuses.needs_information"),
+      registered: t("customerApp.portalStructure.sellerApplication.statuses.registered"),
+      applied: t("customerApp.portalStructure.sellerApplication.statuses.applied"),
+      approved: t("customerApp.portalStructure.sellerApplication.statuses.approved"),
+      active: t("customerApp.portalStructure.sellerApplication.statuses.active"),
+      certified: t("customerApp.portalStructure.sellerApplication.statuses.certified"),
+      in_academy: t("customerApp.portalStructure.sellerApplication.statuses.in_academy"),
+      rejected: t("customerApp.portalStructure.sellerApplication.statuses.rejected"),
+      suspended: t("customerApp.portalStructure.sellerApplication.statuses.suspended"),
+      cancelled: t("customerApp.portalStructure.sellerApplication.statuses.cancelled"),
+    },
     completeMissingCompany: t(`${NS}.completeMissingCompany`),
     copyCustomerNumber: t(`${NS}.copyCustomerNumber`),
     copiedCustomerNumber: t(`${NS}.copiedCustomerNumber`),
