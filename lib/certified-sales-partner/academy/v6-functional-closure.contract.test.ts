@@ -7,6 +7,8 @@ function read(rel: string): string {
 }
 
 const studio = read("components/academy-studio/AcademyStudioPanel.tsx");
+const studioOverview = read("components/academy-studio/AcademyStudioCourseOverview.tsx");
+const studioWorkspace = read("components/academy-studio/AcademyStudioCourseWorkspace.tsx");
 const actions = read("app/api/academy-studio/actions/route.ts");
 const categories = read("app/api/academy-studio/categories/route.ts");
 const player = read("components/app/academy/AcademyCoursePlayerPanel.tsx");
@@ -28,10 +30,10 @@ const platformMaterialsCenter = read(
   "components/platform/marketing-materials/PlatformMarketingMaterialsCenter.tsx",
 );
 
-assert.match(studio, /searchCourses/);
-assert.match(studio, /unpublish_course/);
-assert.match(studio, /archive_course/);
-assert.match(studio, /previewCourse/);
+assert.match(studioOverview, /searchCourses/);
+assert.match(studioWorkspace, /unpublish_course/);
+assert.match(studioWorkspace, /archive_course/);
+assert.match(studioWorkspace, /previewCourse/);
 assert.match(studio, /archiveCategory/);
 assert.match(actions, /unpublish_academy_studio_course/);
 assert.match(actions, /sellerSyncFailed/);
@@ -66,7 +68,9 @@ assert.match(sql, /'content', m.content/);
 assert.doesNotMatch(sql, /create or replace function public\.get_academy_dashboard/);
 assert.doesNotMatch(sql, /create or replace function public\.csp_record_academy_attempt/);
 assert.doesNotMatch(sql, /insert into public\.csp_academy_questions/);
-assert.match(studio, /AcademyStudioModuleEditor/);
+assert.match(studioWorkspace, /AcademyStudioModuleEditor/);
+assert.match(studio, /AcademyStudioCourseOverview/);
+assert.match(studio, /AcademyStudioCourseWorkspace/);
 assert.match(studio, /createLanguage/);
 assert.match(studio, /list_academy_studio_participants|\/api\/academy-studio\/participants/);
 assert.doesNotMatch(studio, /generate_quiz/);

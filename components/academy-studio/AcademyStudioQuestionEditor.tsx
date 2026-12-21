@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { AipifyAlert } from "@/components/partners-portal/design/AipifyAlert";
+import { SalesPartnerConfirmDialog } from "@/components/app/sales-partner-commercial/SalesPartnerConfirmDialog";
 import type { AcademyCourse, AcademyQuestion, AcademyStudioLabels } from "@/lib/academy-studio";
 
 type Props = {
@@ -34,13 +36,31 @@ function emptyDraft() {
   };
 }
 
+const PAGE_SIZE = 20;
+
 export function AcademyStudioQuestionEditor({ course, labels, surface, busy, onCenter, onNotice }: Props) {
   const [draft, setDraft] = useState(emptyDraft);
   const [saving, setSaving] = useState(false);
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(0);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [baseline, setBaseline] = useState(emptyDraft);
+  const [pendingDraft, setPendingDraft] = useState<null | { kind: "create" } | { kind: "edit"; question: AcademyQuestion } | { kind: "close" }>(
+    null,
+  );
+  const dirty = editorOpen && JSON.stringify(draft) !== JSON.stringify(baseline);
 
-  const startEdit = (question: AcademyQuestion) => {
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase();
+    if (!needle) return course.questions;
+    return course.questions.filter((question) => question.prompt.toLowerCase().includes(needle));
+  }, [course.questions, query]);
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const pageRows = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+
+  const applyEdit = (question: AcademyQuestion) => {
     const options = question.options;
-    setDraft({
+    const next = {
       questionId: question.id,
       prompt: question.prompt,
       a: optionText(options[0]),
@@ -48,7 +68,33 @@ export function AcademyStudioQuestionEditor({ course, labels, surface, busy, onC
       c: optionText(options[2]),
       d: optionText(options[3]),
       correct: (question.correct_answer ?? "a").trim().toLowerCase() || "a",
-    });
+    };
+    setDraft(next);
+    setBaseline(next);
+    setEditorOpen(true);
+  };
+
+  const applyCreate = () => {
+    const next = emptyDraft();
+    setDraft(next);
+    setBaseline(next);
+    setEditorOpen(true);
+  };
+
+  const startEdit = (question: AcademyQuestion) => {
+    if (dirty) {
+      setPendingDraft({ kind: "edit", question });
+      return;
+    }
+    applyEdit(question);
+  };
+
+  const startCreate = () => {
+    if (dirty) {
+      setPendingDraft({ kind: "create" });
+      return;
+    }
+    applyCreate();
   };
 
   const post = async (payload: Record<string, unknown>) => {
@@ -77,104 +123,200 @@ export function AcademyStudioQuestionEditor({ course, labels, surface, busy, onC
   };
 
   return (
-    <div className="mt-4 space-y-3 border-t border-gray-100 pt-3">
-      <h3 className="text-sm font-medium text-gray-900">{labels.bankSizeLabel ?? labels.sections.assessments}</h3>
-      {course.questions.length === 0 ? (
-        <p className="text-xs text-gray-600">{labels.questionsEmpty ?? labels.emptyState}</p>
-      ) : (
-        <ol className="space-y-2">
-          {course.questions.map((question, index) => (
-            <li key={question.id} className="rounded-lg border border-gray-100 px-3 py-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-gray-800">
-                  {index + 1}. {question.prompt}
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    className="text-xs font-medium text-indigo-700"
-                    onClick={() => startEdit(question)}
-                  >
-                    {labels.editQuestion ?? labels.editCourse}
-                  </button>
-                  {course.certification_required && course.status === "published" ? null : (
-                    <button
-                      type="button"
-                      disabled={busy || saving}
-                      className="text-xs font-medium text-amber-800 disabled:opacity-50"
-                      onClick={() => {
-                        void post({ action: "delete", question_id: question.id }).then((ok) => {
-                          if (ok) onNotice(labels.questionRemoved ?? labels.saved ?? labels.youDecide, "success");
-                        });
-                      }}
-                    >
-                      {labels.removeQuestion ?? labels.archiveCourse}
-                    </button>
-                  )}
-                </div>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-      <div className="grid gap-2">
-        <input
-          value={draft.prompt}
-          onChange={(event) => setDraft((prev) => ({ ...prev, prompt: event.target.value }))}
-          placeholder={labels.questionPrompt ?? labels.bankSizeLabel}
-          className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-        />
-        {(["a", "b", "c", "d"] as const).map((letter) => (
-          <input
-            key={letter}
-            value={draft[letter]}
-            onChange={(event) => setDraft((prev) => ({ ...prev, [letter]: event.target.value }))}
-            placeholder={`${labels.questionOption ?? labels.bankSizeLabel} ${letter.toUpperCase()}`}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-          />
-        ))}
-        <label className="text-xs text-gray-600">
-          {labels.questionCorrectAnswer ?? labels.passMarkLabel}
-          <select
-            value={draft.correct}
-            onChange={(event) => setDraft((prev) => ({ ...prev, correct: event.target.value }))}
-            className="mt-1 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
-          >
-            <option value="a">A</option>
-            <option value="b">B</option>
-            <option value="c">C</option>
-            <option value="d">D</option>
-          </select>
-        </label>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-sm font-semibold text-gray-900">{labels.bankSizeLabel ?? labels.sections.assessments}</h3>
         <button
           type="button"
-          disabled={busy || saving || !draft.prompt.trim()}
-          className="rounded-lg bg-[#7C3AED] px-3 py-2 text-xs font-medium text-white disabled:opacity-50"
-          onClick={() => {
-            const options = [
-              { id: "a", text: draft.a },
-              { id: "b", text: draft.b },
-              { id: "c", text: draft.c },
-              { id: "d", text: draft.d },
-            ].filter((option) => option.text.trim());
-            void post({
-              action: "upsert",
-              question_id: draft.questionId || undefined,
-              prompt: draft.prompt,
-              options,
-              correct_answer: draft.correct,
-            }).then((ok) => {
-              if (!ok) return;
-              setDraft(emptyDraft());
-              onNotice(labels.questionSaved ?? labels.saved ?? labels.youDecide, "success");
-            });
-          }}
+          className="rounded-lg bg-[#7C3AED] px-3 py-1.5 text-xs font-medium text-white"
+          onClick={startCreate}
         >
-          {draft.questionId
-            ? labels.saveQuestion ?? labels.saveChapter ?? labels.editCourse
-            : labels.addQuestion ?? labels.addChapter ?? labels.editCourse}
+          {labels.addQuestion ?? labels.addChapter}
         </button>
       </div>
+      <input
+        value={query}
+        onChange={(event) => {
+          setQuery(event.target.value);
+          setPage(0);
+        }}
+        placeholder={labels.searchQuestions ?? labels.searchCourses}
+        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+      />
+      {filtered.length === 0 ? (
+        <p className="text-sm text-gray-600">{labels.questionsEmpty ?? labels.emptyState}</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
+                <th className="px-2 py-2">#</th>
+                <th className="px-2 py-2">{labels.questionPrompt ?? labels.table.title}</th>
+                <th className="px-2 py-2">{labels.table.actions}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {pageRows.map((question, index) => (
+                <tr key={question.id} className="border-b border-gray-50">
+                  <td className="px-2 py-2 text-gray-500">{page * PAGE_SIZE + index + 1}</td>
+                  <td className="px-2 py-2 text-gray-900">{question.prompt}</td>
+                  <td className="px-2 py-2">
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        className="text-xs font-medium text-indigo-700"
+                        onClick={() => startEdit(question)}
+                      >
+                        {labels.editQuestion ?? labels.editCourse}
+                      </button>
+                      {course.certification_required && course.status === "published" ? null : (
+                        <button
+                          type="button"
+                          disabled={busy || saving}
+                          className="text-xs font-medium text-amber-800 disabled:opacity-50"
+                          onClick={() => {
+                            void post({ action: "delete", question_id: question.id }).then((ok) => {
+                              if (ok) onNotice(labels.questionRemoved ?? labels.saved ?? labels.youDecide, "success");
+                            });
+                          }}
+                        >
+                          {labels.removeQuestion ?? labels.archiveCourse}
+                        </button>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {filtered.length > PAGE_SIZE ? (
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            disabled={page === 0}
+            className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs disabled:opacity-50"
+            onClick={() => setPage((current) => Math.max(0, current - 1))}
+          >
+            {labels.previousPage ?? labels.back}
+          </button>
+          <button
+            type="button"
+            disabled={page + 1 >= pageCount}
+            className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs disabled:opacity-50"
+            onClick={() => setPage((current) => current + 1)}
+          >
+            {labels.nextPage ?? labels.table.actions}
+          </button>
+        </div>
+      ) : null}
+      {editorOpen ? (
+        <div className="space-y-2 rounded-2xl border border-gray-200 bg-gray-50 p-4">
+          <label className="flex flex-col gap-1 text-sm text-gray-700">
+            <span>{labels.questionPrompt}</span>
+            <input
+              value={draft.prompt}
+              onChange={(event) => setDraft((prev) => ({ ...prev, prompt: event.target.value }))}
+              className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+            />
+          </label>
+          {(["a", "b", "c", "d"] as const).map((letter) => (
+            <label key={letter} className="flex flex-col gap-1 text-sm text-gray-700">
+              <span>
+                {labels.questionOption} {letter.toUpperCase()}
+              </span>
+              <input
+                value={draft[letter]}
+                onChange={(event) => setDraft((prev) => ({ ...prev, [letter]: event.target.value }))}
+                className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              />
+            </label>
+          ))}
+          <fieldset className="space-y-1">
+            <legend className="text-sm text-gray-700">{labels.questionCorrectAnswer}</legend>
+            {(["a", "b", "c", "d"] as const).map((letter) => (
+              <label key={letter} className="flex items-center gap-2 text-sm text-gray-800">
+                <input
+                  type="radio"
+                  name={`correct-${course.id}`}
+                  checked={draft.correct === letter}
+                  onChange={() => setDraft((prev) => ({ ...prev, correct: letter }))}
+                />
+                {letter.toUpperCase()}
+              </label>
+            ))}
+          </fieldset>
+          {!draft.prompt.trim() ? (
+            <AipifyAlert tone="warning">{labels.questionPromptRequired ?? labels.questionPrompt}</AipifyAlert>
+          ) : null}
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={busy || saving || !draft.prompt.trim()}
+              className="rounded-lg bg-[#7C3AED] px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+              onClick={() => {
+                const options = [
+                  { id: "a", text: draft.a },
+                  { id: "b", text: draft.b },
+                  { id: "c", text: draft.c },
+                  { id: "d", text: draft.d },
+                ].filter((option) => option.text.trim());
+                void post({
+                  action: "upsert",
+                  question_id: draft.questionId || undefined,
+                  prompt: draft.prompt,
+                  options,
+                  correct_answer: draft.correct,
+                }).then((ok) => {
+                  if (!ok) return;
+                  setDraft(emptyDraft());
+                  setBaseline(emptyDraft());
+                  setEditorOpen(false);
+                  onNotice(labels.questionSaved ?? labels.saved ?? labels.youDecide, "success");
+                });
+              }}
+            >
+              {draft.questionId ? labels.saveQuestion ?? labels.saveChapter : labels.addQuestion}
+            </button>
+            <button
+              type="button"
+              className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+              onClick={() => {
+                if (dirty) {
+                  setPendingDraft({ kind: "close" });
+                  return;
+                }
+                setDraft(emptyDraft());
+                setBaseline(emptyDraft());
+                setEditorOpen(false);
+              }}
+            >
+              {labels.cancelEdit ?? labels.back}
+            </button>
+          </div>
+        </div>
+      ) : null}
+      <SalesPartnerConfirmDialog
+        open={Boolean(pendingDraft)}
+        title={labels.unsavedChangesTitle ?? labels.unsavedChangesConfirm ?? labels.youDecide}
+        body={labels.unsavedChangesConfirm ?? labels.youDecide}
+        confirmLabel={labels.leaveWithoutSaving ?? labels.cancelEdit ?? labels.back}
+        cancelLabel={labels.keepEditing ?? labels.cancelEdit ?? labels.back}
+        onCancel={() => setPendingDraft(null)}
+        onConfirm={() => {
+          const next = pendingDraft;
+          setPendingDraft(null);
+          if (!next) return;
+          if (next.kind === "create") applyCreate();
+          else if (next.kind === "edit") applyEdit(next.question);
+          else {
+            setDraft(emptyDraft());
+            setBaseline(emptyDraft());
+            setEditorOpen(false);
+          }
+        }}
+      />
     </div>
   );
 }

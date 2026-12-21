@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseAcademyStudioCenter } from "@/lib/academy-studio";
+import { overlayAcademyStudioCourseCovers } from "@/lib/academy-studio/studio-cover-overlay";
 import { buildAcademyModuleContent } from "@/lib/academy-studio/module-content";
 import { isMissingAcademyRpcError } from "@/lib/aipify/academy/legacy-rpc";
 import { createClient } from "@/lib/supabase/server";
@@ -134,7 +135,10 @@ export async function POST(request: Request) {
     if (refresh.error) {
       return NextResponse.json({ ok: true });
     }
-    return NextResponse.json({ ok: true, center: parseAcademyStudioCenter(refresh.data) });
+    return NextResponse.json({
+      ok: true,
+      center: await overlayAcademyStudioCourseCovers(parseAcademyStudioCenter(refresh.data)),
+    });
   } catch {
     return NextResponse.json({ error: "Academy chapter action failed" }, { status: 500 });
   }

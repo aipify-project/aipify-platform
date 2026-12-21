@@ -6,3 +6,5 @@ export * from "./platform-surface";
 export * from "./labels";
 export * from "./module-content";
 export * from "./exam-rules";
+export * from "./exam-display";
+export * from "./language-label";
