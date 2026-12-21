@@ -13,7 +13,7 @@
       "restrictedAction": "Niektóre działania wymagają dostępu właściciela lub administratora. Skontaktuj się z administratorem organizacji, jeśli potrzebujesz pomocy."
     },
     "sources": {
-      "knowledgeCenter": "Na podstawie zatwierdzonego dokumentu Centrum Wiedzy.",
+      "knowledgeCenter": "Na podstawie zatwierdzonej dokumentacji Centrum wiedzy.",
       "organizationKnowledge": "W oparciu o zatwierdzoną wiedzę organizacji.",
       "platformGuide": "Przewodnik wiedzy platformy Aipify",
       "verifiedIntegration": "Zweryfikowana integracja Unonight"
@@ -224,10 +224,10 @@
       "mediaVerificationExplanation": "Aipify może prowadzić przepływy weryfikacji, gdy {capability} jest aktywna i Twoja rola na to pozwala. Nie mogę weryfikować obrazów wyłącznie z rozmowy.",
       "mediaVerificationUnavailable": "Brak podłączonego live providera weryfikacji obrazów w tej przestrzeni roboczej.",
       "mediaVerificationUnavailableExplanation": "Podłącz i zatwierdź odpowiednią capability weryfikacji, zanim Aipify sprawdzi oczekujące obrazy.",
-      "knowledgeCenterSource": "Na podstawie zatwierdzonej dokumentacji Knowledge Center.",
+      "knowledgeCenterSource": "Na podstawie zatwierdzonej dokumentacji Centrum wiedzy.",
       "organizationKnowledgeSource": "Na podstawie zatwierdzonej wiedzy organizacji.",
       "knowledgeGapLead": "Nie udało się pobrać zatwierdzonej sekcji FAQ lub wiedzy dla {provider} z podłączonych źródeł.",
-      "knowledgeGapExplanation": "Aipify potrzebuje zatwierdzonego providera wiedzy lub artykułu Knowledge Center, zanim zwróci tę sekcję.",
+      "knowledgeGapExplanation": "Aipify potrzebuje zatwierdzonego źródła wiedzy lub artykułu w Centrum wiedzy, zanim pokaże tę sekcję.",
       "providerFallback": "żądanego providera",
       "integrationCheckLead": "Mogę sprawdzić status instalacji {integration} tylko gdy adapter integracji jest podłączony i Twoja rola pozwala na odczyt.",
       "integrationCheckExplanation": "Podłącz integrację w ustawieniach Install i zatwierdź dostęp do odczytu. Aipify porówna wtedy sygnały live zamiast zgadywać z czatu.",
@@ -1390,14 +1390,14 @@
         "implemented_disconnected": "zaimplementowane, ale wyłączone",
         "partial": "częściowy",
         "specification_only": "Wyłącznie specyfikacja",
-        "placeholder": "posiadacz"
+        "placeholder": "element zastępczy"
       },
       "providers": {
-        "proactive_insights_engine": "Silnik proaktywny",
-        "companion_recommendation_engine": "Silnik rekomendacji towarzyszącej",
+        "proactive_insights_engine": "Silnik proaktywnych wniosków",
+        "companion_recommendation_engine": "Silnik rekomendacji Buddy",
         "proactive_organization_center": "Centrum proaktywnej organizacji",
-        "command_brief_operational": "Operacyjna wersja poleceń",
-        "domain_signal_bus": "Autobus sygnałowy Domeny",
+        "command_brief_operational": "Command Brief operacyjny",
+        "domain_signal_bus": "Szyna sygnałów domenowych",
         "proactive_pack_adapter": "Zewnętrzny adapter proaktywny"
       },
       "searchTerms": {
@@ -1542,7 +1542,7 @@
           "intro": "Zweryfikowana integracja Unonight raportuje te obsługiwane języki: {languages}."
         },
         "sourceTrust": {
-          "intro": "Aipify właśnie sprawdziło zweryfikowaną integrację Unonight tylko do odczytu ({checkedAt}). Ostatnia weryfikacja: {lastVerified}. Ostatnie użycie: {lastUsed}. Dostęp jest tylko do odczytu, a źródłem są dane integracji — nie artykuły Knowledge Center."
+          "intro": "Aipify właśnie sprawdziło zweryfikowaną integrację Unonight tylko do odczytu ({checkedAt}). Ostatnia weryfikacja: {lastVerified}. Ostatnie użycie: {lastUsed}. Dostęp jest tylko do odczytu, a źródłem są dane integracji — nie artykuły Centrum wiedzy."
         },
         "unsupported": {
           "title": "Liczba członków nie jest dostępna z integracji",
@@ -1929,8 +1929,8 @@
       },
       "knowledgeCenter": {
         "title": "Centrum wiedzy",
-        "directAnswer": "Zatwierdzone przewodniki i artykuły FAQ żyć pod Wsparcie → Wiedza Center.",
-        "explanation": "Centrum Wiedzy uzupełnia Companion opublikowanym dokumentem.",
+        "directAnswer": "Zatwierdzone przewodniki i artykuły FAQ znajdują się w Wsparcie → Centrum wiedzy.",
+        "explanation": "Centrum wiedzy uzupełnia Buddy opublikowaną dokumentacją.",
         "step1": "Otwórz Pomoc → Centrum wiedzy.",
         "searchTerms": "knowledge center|kunnskap|faq|help articles|wyszukiwanie po polsku"
       },
