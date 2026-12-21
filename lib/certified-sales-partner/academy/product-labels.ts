@@ -6,22 +6,22 @@ import { pickLocale, type CspAcademyProductId, type CspLocaleBlock, localeBlock 
 
 const PRODUCT_NAMES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> = {
   kompis_web: L(
-    "Buddy Web",
     "Kompis Web",
     "Kompis Web",
     "Kompis Web",
-    "Buddy Web",
-    "Buddy Web",
-    "Buddy Web",
+    "Kompis Web",
+    "Kompis Web",
+    "Kompis Web",
+    "Kompis Web",
   ),
   kompis_bedrift: L(
-    "Buddy Business",
     "Kompis Bedrift",
     "Kompis Bedrift",
     "Kompis Bedrift",
-    "Buddy Business",
-    "Buddy Business",
-    "Buddy Business",
+    "Kompis Bedrift",
+    "Kompis Bedrift",
+    "Kompis Bedrift",
+    "Kompis Bedrift",
   ),
   sales_partner: L(
     "Sales Partner",
@@ -36,22 +36,22 @@ const PRODUCT_NAMES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> = {
 
 const CERTIFICATE_TITLES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> = {
   kompis_web: L(
-    "Certified Aipify Sales Partner – Buddy Web",
     "Certified Aipify Sales Partner – Kompis Web",
     "Certified Aipify Sales Partner – Kompis Web",
     "Certified Aipify Sales Partner – Kompis Web",
-    "Certified Aipify Sales Partner – Buddy Web",
-    "Certified Aipify Sales Partner – Buddy Web",
-    "Certified Aipify Sales Partner – Buddy Web",
+    "Certified Aipify Sales Partner – Kompis Web",
+    "Certified Aipify Sales Partner – Kompis Web",
+    "Certified Aipify Sales Partner – Kompis Web",
+    "Certified Aipify Sales Partner – Kompis Web",
   ),
   kompis_bedrift: L(
-    "Certified Aipify Sales Partner – Buddy Business",
     "Certified Aipify Sales Partner – Kompis Bedrift",
     "Certified Aipify Sales Partner – Kompis Bedrift",
     "Certified Aipify Sales Partner – Kompis Bedrift",
-    "Certified Aipify Sales Partner – Buddy Business",
-    "Certified Aipify Sales Partner – Buddy Business",
-    "Certified Aipify Sales Partner – Buddy Business",
+    "Certified Aipify Sales Partner – Kompis Bedrift",
+    "Certified Aipify Sales Partner – Kompis Bedrift",
+    "Certified Aipify Sales Partner – Kompis Bedrift",
+    "Certified Aipify Sales Partner – Kompis Bedrift",
   ),
   sales_partner: L(
     "Certified Aipify Sales Partner – Sales Partner",
@@ -66,22 +66,22 @@ const CERTIFICATE_TITLES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> 
 
 const COURSE_TITLES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> = {
   kompis_web: L(
-    "Buddy Web – Sales certification",
+    "Kompis Web – Sales certification",
     "Kompis Web – Salgssertifisering",
     "Kompis Web – Säljcertifiering",
     "Kompis Web – Salgscertificering",
-    "Buddy Web – Certyfikacja sprzedażowa",
-    "Buddy Web – Сертифікація з продажу",
-    "Buddy Web – Certificación de ventas",
+    "Kompis Web – Certyfikacja sprzedażowa",
+    "Kompis Web – Сертифікація з продажу",
+    "Kompis Web – Certificación de ventas",
   ),
   kompis_bedrift: L(
-    "Buddy Business – Sales certification",
+    "Kompis Bedrift – Sales certification",
     "Kompis Bedrift – Salgssertifisering",
     "Kompis Bedrift – Säljcertifiering",
     "Kompis Bedrift – Salgscertificering",
-    "Buddy Business – Certyfikacja sprzedażowa",
-    "Buddy Business – Сертифікація з продажу",
-    "Buddy Business – Certificación de ventas",
+    "Kompis Bedrift – Certyfikacja sprzedażowa",
+    "Kompis Bedrift – Сертифікація з продажу",
+    "Kompis Bedrift – Certificación de ventas",
   ),
   sales_partner: L(
     "Sales Partner – Sales certification",
