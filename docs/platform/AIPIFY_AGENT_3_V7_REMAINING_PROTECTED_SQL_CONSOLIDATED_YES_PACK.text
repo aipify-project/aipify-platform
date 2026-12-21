@@ -1,0 +1,186 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_YES_PACK
+STATUS: APPROVAL_READY · NOT APPLIED
+
+This pack consolidates remaining Agent 3 protected SQL.
+Do not apply any item without that item's exact YES token.
+This pack does not authorize mail, payments, Auth-policy, paid translation,
+German activation, seller application mutation, or Production test writes.
+
+SQL AND VERIFY COMMIT
+61dbdea509eef368a71045b825aa5eeb994e9402
+https://github.com/aipify-project/aipify-platform/commit/61dbdea509eef368a71045b825aa5eeb994e9402
+
+RESULT
+docs/platform/AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_RESULT.text
+
+PREFLIGHT — READ ONLY
+docs/platform/sql-candidates/20261221043000_agent3_v7_remaining_protected_sql_preflight_readonly.sql
+SHA256 d261526c2d66d3790b12898a999958fd9c3c67d171c3be4aa2fbb671d9b66479
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221043000_agent3_v7_remaining_protected_sql_preflight_readonly.sql
+
+STAGING FIRST
+Core: auedugihkduoaikfusqe
+Production apply of Staging-first items is excluded until Staging PASS and a later exact Production YES.
+
+ORDER
+0. Preflight. Remaining writers/RPCs listed below must currently be absent.
+1. Optional seller application fields
+2. KC translation job worker
+3. KC admin bounded list
+4. KC APP published reader CTE repair
+5. Pending seller messages inbox
+6. Customer-active language list RPC
+
+PACK 1 — SHARED SELLER OPTIONAL APPLICATION FIELDS
+TOKEN
+YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING
+FORWARD
+supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
+SHA256 41eb139af2b8be0e89493ded88a7e0c978218f6f9eecb3644d134c47e5d7d9e7
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.sql
+VERIFY
+supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
+SHA256 91e4cf9366a40de8904a2244b7235f371e331bdb90242ee61a08ac8b2c480754
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.verify.sql
+ROLLBACK
+supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
+SHA256 be260baa2a05e07d6ef2f349674f66d4f6e737154280e2c1da07532d75d92d6f
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/supabase/migrations/candidates/20261220150000_shared_seller_optional_application_fields_v1.rollback.sql
+Rollback drops the new writers. Added nullable merchant columns stay. No customer rows are deleted.
+
+PACK 2 — KC TRANSLATION JOB WORKER
+TOKEN
+YES_KC_FAQ_ARTICLE_TRANSLATION_JOB_WORKER_V1_STAGING
+FORWARD
+docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.sql
+SHA256 99e7fa543bf4e22bd7511222f28cafb96bb0c447451ca48b28bcf427c2218fac
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.sql
+VERIFY
+docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.verify.sql
+SHA256 69b66a702c573de810794d9469f4e93a07f9964eeb76414f862beaa6e4ed650e
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.verify.sql
+ROLLBACK
+docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.rollback.sql
+SHA256 e9ddea8ce1803bc8a967752ffbac688cd9d7e620cb29d13d2769bd4aa8ce85b2
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261220120000_platform_knowledge_translation_job_worker_v1.rollback.sql
+Worker apply does not open paid translation. AIPIFY_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1 stays closed.
+
+PACK 3 — KC ADMIN BOUNDED LIST
+TOKEN
+YES_KC_ADMIN_BOUNDED_LIST_V1_STAGING
+FORWARD
+docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql
+SHA256 63227f09281168da0b390d26b5392d1c694ff9fd05eca069df92cdd23cc2d03b
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.sql
+VERIFY
+docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.verify.sql
+SHA256 60073441be7baa1289b2b03faada1d6aa6f3dca6bb75ebb5bd0a6f5111db02aa
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.verify.sql
+ROLLBACK
+docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.rollback.sql
+SHA256 05576ed20089986bcd992a082284b6e6acfd536fb2288d7fafa858f01b8290ef
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261220133000_platform_knowledge_admin_bounded_list_v1.rollback.sql
+
+PACK 4 — KC APP PUBLISHED READER CTE REPAIR
+TOKEN
+YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING
+FORWARD
+docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.sql
+SHA256 ed72838c4b57e2eb9608be64c3c01eb9ce23f7283c04fe4e92ff5d9d05fc8f16
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.sql
+VERIFY
+docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.verify.sql
+SHA256 2688c3a040da08cb7fcbc834111d6d3b35032a5d48915cd60bfcad056bc0355f
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.verify.sql
+AUTHZ
+docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.authz.sql
+SHA256 44bcd026bec7fa448699b9aa4913f7b9157e6f6aabb0734a41bb0b220b9d9662
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.authz.sql
+ROLLBACK
+docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.rollback.sql
+SHA256 4a64d02cee1bfcd08fef3bed61329a2004e4d473583468f658561bffd93565c2
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.rollback.sql
+Do not reapply original V1 reader SQL. CTE repair recreates the reader. No FAQ seed. No paid translation.
+
+PACK 5 — PENDING SELLER MESSAGES INBOX
+TOKEN
+YES_CSP_PENDING_SELLER_MESSAGES_INBOX_V1_STAGING
+FORWARD
+docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.sql
+SHA256 7f25925339789fd705168b2fa96b10f47b86b440d938ee3a4448321ffc0c84db
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.sql
+VERIFY
+docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.verify.sql
+SHA256 4d75ce600cefdaa1645f80de62423e8213877aa221e3c1077cf45836f6e4835e
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.verify.sql
+AUTHZ
+docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.authz.sql
+SHA256 91a546c5c74379222cef68066fbb7c7d1b1694a3ea2dba89c4679c2b20c9b90e
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.authz.sql
+ROLLBACK
+docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.rollback.sql
+SHA256 4301840aa2463be214da1422a4aca6d666bc6f964f4e6cae19896d182e9d54d1
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.rollback.sql
+Do not fabricate Staging seller fixtures or inbound messages.
+
+PACK 6 — CUSTOMER-ACTIVE LANGUAGE LIST RPC
+TOKEN
+YES_LIST_CUSTOMER_ACTIVE_LANGUAGE_DEFINITIONS_V1_STAGING
+FORWARD
+docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.sql
+SHA256 09169402d906d90003adaea67c37dc11ac33e84431c61db07882a0926fcbf00e
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.sql
+VERIFY
+docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.verify.sql
+SHA256 7a326f13979ce72d6a355d30becceecd1ad0c7070e1694ea3ceae0f65be3fe84
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.verify.sql
+AUTHZ
+docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.authz.sql
+SHA256 b415c758116108fe4e7bcf4c08a30faab2242d928787afeb39e92ea4b71f7201
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.authz.sql
+ROLLBACK
+docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.rollback.sql
+SHA256 a26d75696ed80a01eac4248832e415e20e6c16c165c9f82f43549e6362b6cbda
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.rollback.sql
+Does not activate German. Staging table is currently absent; RPC returns an empty list until the catalog exists.
+
+PRODUCTION — STAGING SUPPORT ALREADY PASSED
+TOKEN
+YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION
+Core: qbcqoixhrvhnuwphefvw
+FORWARD
+docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.sql
+SHA256 8785f16ed58eb45bfbd1b1ab2bf9fd2faf0c9c67fd9ad3063a5cecfe65f2ede2
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.sql
+VERIFY
+docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.verify.sql
+SHA256 2ade8ee622f147d0aeac856efb4f58e5f1101d43e9b8edca40ee4a0b7fb725e8
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.verify.sql
+AUTHZ
+docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.authz.sql
+SHA256 55c724d3a072ed641f24f0e173ff020a9cb2fb1b78096e5d51d37ac493df9aac
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.authz.sql
+ROLLBACK
+docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.rollback.sql
+SHA256 8394726a4010be3897821010ba31ca9ffd24050143e1815d71c967ba8f8bcd33
+https://github.com/aipify-project/aipify-platform/blob/61dbdea509eef368a71045b825aa5eeb994e9402/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.rollback.sql
+Staging already has seller helper true and paid support gate false.
+Production currently has seller helper false and paid support gate true.
+
+RECOVERY
+If a later pack fails, roll back that pack only. Do not roll back a verified earlier pack unless recovery requires it.
+
+NOT IN THIS PACK
+YES_KC_FAQ_ARTICLE_TRANSLATION_PAID_V1
+Production apply of Staging-first items
+German activation
+Live publication as QA
+Owner seller approval
+Account cleanup
+Merchant public apply activation
+Decision-mail Production send
+
+STATUS
+NOT APPLIED
+OVERALL_COMPLETE=false

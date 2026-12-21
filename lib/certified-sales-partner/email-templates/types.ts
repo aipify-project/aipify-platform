@@ -13,9 +13,9 @@ export type CspEmailTemplateType = (typeof CSP_EMAIL_TEMPLATE_TYPES)[number];
 export const CSP_EMAIL_TEMPLATE_PRODUCTS = ["kompis_web", "kompis_bedrift", "sales_partner"] as const;
 export type CspEmailTemplateProduct = (typeof CSP_EMAIL_TEMPLATE_PRODUCTS)[number];
 
-/** Marketing language — never silent-fallback to English when missing. */
+/** Published template language keys currently in the code registry. */
 export const CSP_EMAIL_TEMPLATE_LOCALES = CUSTOMER_ACTIVE_LOCALE_ORDER;
-export type CspEmailTemplateLocale = (typeof CSP_EMAIL_TEMPLATE_LOCALES)[number];
+export type CspEmailTemplateLocale = string;
 
 export const CSP_EMAIL_PLACEHOLDERS = [
   "seller_display_name",
@@ -44,7 +44,7 @@ export type CspEmailTemplateDefinition = {
   /** Platform publish state for this code registry entry. */
   published: boolean;
   /** Locale → fields. Missing locale = unavailable (never invent). */
-  locales: Partial<Record<CspEmailTemplateLocale, CspEmailLocalizedFields>>;
+  locales: Partial<Record<string, CspEmailLocalizedFields>>;
 };
 
 export type CspEmailPlaceholderValues = Record<CspEmailPlaceholder, string>;

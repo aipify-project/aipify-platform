@@ -16,14 +16,14 @@ import {
   getPublishedProductImage,
   listPublishedSalesCopyForLocale,
 } from "@/lib/certified-sales-partner/sales-materials-catalog";
-import { isCspShareLocale } from "@/lib/certified-sales-partner/share-locale";
+import { isCspShareLocale, isCspShareLocaleTag } from "@/lib/certified-sales-partner/share-locale";
 import {
   buildCspSocialShareUrl,
   composeCspShareText,
   cspSocialPlatformSupportsWebShare,
   type CspSocialPlatform,
 } from "@/lib/certified-sales-partner/social-share";
-import { LOCALES, LOCALE_LABELS, type Locale } from "@/lib/i18n/config";
+import { LOCALES, LOCALE_LABELS } from "@/lib/i18n/config";
 import { evaluateSalesLinkGates } from "@/lib/certified-sales-partner/partner-overview";
 import { AipifyAlert, AipifyCard, AipifyPageHeader, AipifyTabs } from "./design";
 import { CspSocialPlatformPicker } from "./CspSocialPlatformPicker";
@@ -73,7 +73,15 @@ export function CertifiedSalesPartnerMarketingCenter({
   const router = useRouter();
   const pathname = usePathname();
   const [product, setProduct] = useState<ProductKey>("kompis_web");
-  const [marketingLocale, setMarketingLocale] = useState<Locale>(isCspShareLocale(locale) ? locale : "en");
+  const [availableLocales, setAvailableLocales] = useState<Array<{ id: string; nativeName: string }>>(
+    LOCALES.filter((code) => isCspShareLocale(code)).map((code) => ({
+      id: code,
+      nativeName: LOCALE_LABELS[code] ?? code.toUpperCase(),
+    })),
+  );
+  const [marketingLocale, setMarketingLocale] = useState<string>(
+    isCspShareLocaleTag(locale) ? locale.trim().toLowerCase() : "en",
+  );
   const [tab, setTab] = useState<CenterTab>("texts");
   const [section, setSection] = useState<"center" | "library">(initialSection);
   const [workspace, setWorkspace] = useState<"process" | "conversations" | "materials" | "sharing">(
@@ -92,6 +100,35 @@ export function CertifiedSalesPartnerMarketingCenter({
     setSection(library ? "library" : "center");
     if (library) setWorkspace("materials");
   }, [initialSection]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/global-language-center/active-locales")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload: { locales?: Array<{ id?: string; nativeName?: string }> } | null) => {
+        if (cancelled || !payload || !Array.isArray(payload.locales) || payload.locales.length === 0) {
+          return;
+        }
+        const next = payload.locales
+          .filter((row) => typeof row.id === "string" && row.id.trim())
+          .map((row) => ({
+            id: row.id!.trim().toLowerCase(),
+            nativeName:
+              (typeof row.nativeName === "string" && row.nativeName.trim()) ||
+              LOCALE_LABELS[row.id as keyof typeof LOCALE_LABELS] ||
+              row.id!.toUpperCase(),
+          }));
+        if (next.length === 0) return;
+        setAvailableLocales(next);
+        setMarketingLocale((current) =>
+          next.some((row) => row.id === current) ? current : next[0]!.id,
+        );
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function chooseSection(next: "center" | "library") {
     setSection(next);
@@ -577,18 +614,18 @@ export function CertifiedSalesPartnerMarketingCenter({
                 </p>
                 <p className="mt-1 text-xs text-[#64748B]">{labels.marketingLocaleNote}</p>
                 <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={labels.localeTabs}>
-                  {LOCALES.filter((l) => isCspShareLocale(l)).map((code) => (
+                  {availableLocales.map((entry) => (
                     <button
-                      key={code}
+                      key={entry.id}
                       type="button"
-                      onClick={() => setMarketingLocale(code)}
+                      onClick={() => setMarketingLocale(entry.id)}
                       className={`inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold ${
-                        marketingLocale === code
+                        marketingLocale === entry.id
                           ? "bg-[#F3EDFF] text-[#7C3AED] ring-1 ring-[#D3C7FF]"
                           : "border border-[#E8E4F2] text-[#475569]"
                       }`}
                     >
-                      {LOCALE_LABELS[code] ?? code.toUpperCase()}
+                      {entry.nativeName}
                     </button>
                   ))}
                 </div>

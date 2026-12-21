@@ -14,6 +14,8 @@ test("seller tools open contextual Kompis and show the three sales products", ()
   assert.match(center, /dispatchOpenKompis\(labels\.askKompis\)/);
   assert.match(center, /"sales_partner"/);
   assert.doesNotMatch(center, /aipify_voice/);
+  assert.match(center, /\/api\/global-language-center\/active-locales/);
+  assert.doesNotMatch(center, /LOCALES\.filter\(\(l\) => isCspShareLocale\(l\)\)/);
 });
 
 test("approved seller sales copy uses Kompis product brands in every active locale", () => {
