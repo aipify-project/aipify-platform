@@ -100,7 +100,7 @@ export async function POST(request: Request) {
     );
     if (capacityError) {
       return NextResponse.json(
-        { activated: false, error: capacityError.message },
+        { activated: false, error: "seller_capacity_unavailable" },
         { status: 503 },
       );
     }
@@ -113,7 +113,7 @@ export async function POST(request: Request) {
 
     if (error) {
       return NextResponse.json(
-        { activated: false, error: error.message, capacity },
+        { activated: false, error: "seller_activate_failed", capacity },
         { status: 503 },
       );
     }
@@ -130,7 +130,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, activated: false },
+      { error: "seller_activate_failed", access_state, activated: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

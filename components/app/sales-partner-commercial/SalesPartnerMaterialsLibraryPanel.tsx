@@ -202,7 +202,7 @@ export function SalesPartnerMaterialsLibraryPanel({ labels }: Props) {
       });
       const body = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
       if (!res.ok || !body?.ok) {
-        setNotice(body?.error ?? labels.retry);
+        setNotice(labels.retry);
         return;
       }
       await load();
@@ -237,7 +237,11 @@ export function SalesPartnerMaterialsLibraryPanel({ labels }: Props) {
       } | null;
       const materialId = upsertBody?.material_id ?? null;
       if (!upsertRes.ok || !upsertBody?.ok || !materialId) {
-        setNotice(upsertBody?.error ?? labels.uploadBlocked);
+        setNotice(
+          upsertBody?.error === "materials_writes_not_activated"
+            ? labels.storagePending
+            : labels.uploadBlocked,
+        );
         return;
       }
 
@@ -301,7 +305,7 @@ export function SalesPartnerMaterialsLibraryPanel({ labels }: Props) {
         error?: string;
       } | null;
       if (!attach.ok || !attachBody?.ok) {
-        setNotice(attachBody?.error ?? labels.retry);
+        setNotice(labels.retry);
         return;
       }
 

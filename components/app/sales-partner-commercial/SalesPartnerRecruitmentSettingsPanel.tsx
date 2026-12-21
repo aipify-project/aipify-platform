@@ -457,8 +457,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
         setNotice(labels.recruitmentSaveBlocked);
         return false;
       }
-      const reason = (data?.error ?? data?.notice ?? "").trim();
-      setNotice(reason ? `${labels.retry} (${reason})` : labels.retry);
+      setNotice(labels.retry);
       return false;
     } finally {
       setSaving(false);
@@ -531,8 +530,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
         setNotice(labels.recruitmentPublishBlocked);
         return;
       }
-      const reason = (data?.error ?? data?.notice ?? "").trim();
-      setNotice(reason ? `${labels.retry} (${reason})` : labels.retry);
+      setNotice(labels.retry);
     } finally {
       setPublishing(false);
     }

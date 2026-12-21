@@ -157,7 +157,7 @@ export async function GET() {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false },
+      { error: "activity_load_failed", access_state, ok: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }

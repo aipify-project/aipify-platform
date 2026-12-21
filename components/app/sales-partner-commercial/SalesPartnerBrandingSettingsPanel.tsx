@@ -183,8 +183,7 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
         return;
       }
       const mapped = labels.brandingIssues[reason as keyof typeof labels.brandingIssues];
-      // Never collapse unknown Core reasons into "not available" — that hid live RPC failures.
-      setNotice(mapped ?? (reason ? `${labels.retry} (${reason})` : labels.retry));
+      setNotice(mapped ?? labels.retry);
     } finally {
       setSaving(false);
     }
