@@ -10,16 +10,18 @@ FUNCTIONAL_COMPLETE=false
 
 STAGING SQL
 Six exact YES tokens were applied sequentially on Staging. VERIFY and AUTHZ passed.
+Language Center Y1 persistence was later applied on Staging after exact YES. VERIFY and AUTHZ passed.
 See docs/platform/AIPIFY_AGENT_3_V7_STAGING_PROTECTED_SQL_APPLY_RESULT.text
+See docs/platform/AIPIFY_AGENT_3_V7_GLC_Y1_STAGING_PERSISTENCE_APPLY_RESULT.text
 Production SQL was not applied. Production support remains paid-gated.
 
 GLC
-Staging durable Language Center tables are absent. The Staging list RPC returns an empty language array.
-Production platform_language_definitions exists with 0 rows.
+Staging durable Language Center tables now exist with 0 rows. The Staging list RPC returns an empty language array.
+Production platform_language_definitions exists with 0 rows. Production list RPC remains absent.
 Empty list or bootstrap seven-locale fallback is not dynamic language-control proof.
 Active-locale, Knowledge Center, and Academy Studio language APIs report bootstrap_fallback and dynamic_catalog=false when durable GLC metadata is missing.
 The Staging list RPC still labels an empty array as global_language_center. Ordinary loaders treat that empty array as bootstrap fallback, not dynamic proof.
-German was not activated.
+German was not activated. No language rows were seeded. fi was not created.
 
 ORDINARY CODE
 Seller tools and email marketing load active locale metadata when durable GLC rows exist.
@@ -34,14 +36,25 @@ Staging and Production both have partner intake, merchant intake, APP support li
 Production APP support remains paid-gated until YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION.
 Merchant intake API still fail-closes without a server-resolved program membership. No tickets were created.
 
+KNOWLEDGE COUNTS READ ONLY
+Production published articles 668; published app_customer 3; published Norwegian app_customer 0.
+Staging published articles 7; published app_customer 1; published Norwegian app_customer 0.
+No FAQ seed or publication was performed.
+
 #1367 LIVE
 Merge 4e80adea6101df777e30c8bb5728e557940aadab is contained in later Production-ready main SHAs, including 8c78c805b and c284a641f.
 Both Vercel projects completed on those SHAs.
 Unauthenticated Production: active-locales 401; seller tools and email templates 307 to login; aipify.ai and app.aipify.ai respond.
+
+#1376 LIVE
+Merge 982602dd650a3326a1dfcbb6909bea24a82ebfbe is contained in later Production-ready SHA cb32b42fcecb7f3d5b0ff01fbae93b9bab95e49a.
+Both Vercel projects completed on that successor SHA.
+Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact and support requests 307 to login; aipify.ai 200.
 
 NOT DONE
 Authenticated E2E
 Production apply of Staging-first SQL
 Production support without paid license
 Owner two-way messaging while inbox count remains 0
-Dynamic GLC catalog while Production language definitions remain empty
+Dynamic GLC catalog while language definitions remain empty
+Norwegian APP FAQ publication
