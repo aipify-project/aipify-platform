@@ -359,6 +359,14 @@ assert.match(
   read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
   /s\.lineCount === null \? l\.notReported : nf\.format\(s\.lineCount\)/,
 );
+assert.doesNotMatch(
+  read("components/platform/sellers/CertifiedSellersMessageDesk.tsx"),
+  /item\.count === null \? "—" : item\.count/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellersMessageDesk.tsx"),
+  /item\.count === null \? l\.notReported : item\.count/,
+);
 assert.match(salesLayoutDenied, /SellerAppDeniedNotice/);
 assert.doesNotMatch(salesLayoutDenied, /AipifySystemNotice/);
 const sellerDeniedNotice = read("components/app/sales-partner-commercial/SellerAppDeniedNotice.tsx");
