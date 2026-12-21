@@ -13,7 +13,7 @@ async function main() {
   const partnerMessages = read("app/api/certified-sales-partner/messages/route.ts");
   assert.match(partnerMessages, /csp_list_partner_messages/);
   assert.match(partnerMessages, /csp_send_partner_message/);
-  assert.match(partnerMessages, /resolveCspPartnerScope/);
+  assert.match(partnerMessages, /resolveCspPartnerMessagesScope/);
   assert.match(partnerMessages, /partner_to_admin/);
   assert.match(partnerMessages, /spoof|forbidden/);
 
@@ -27,7 +27,7 @@ async function main() {
   assert.match(messages, /guardPrivilegedPlatformApi/);
   assert.match(messages, /csp_list_partner_messages/);
   assert.match(messages, /csp_send_partner_message/);
-  assert.match(messages, /isCspPartnerPortalStatusAllowed/);
+  assert.match(messages, /isCspPartnerMessagesInboxStatusAllowed/);
   assert.match(messagesRead, /csp_mark_partner_message_read/);
   assert.match(messagesRead, /guardPrivilegedPlatformApi/);
   assert.match(materials, /guardPrivilegedPlatformApi/);

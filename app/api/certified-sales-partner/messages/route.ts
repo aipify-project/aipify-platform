@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
-import { resolveCspPartnerScope } from "@/lib/certified-sales-partner/partner-scoped-read";
+import { resolveCspPartnerMessagesScope } from "@/lib/certified-sales-partner/partner-scoped-read";
 import { guardCspMessagesLedgerPlane } from "@/lib/certified-sales-partner/messages-plane-guard";
 import { requirePartnersPortalApiAccess } from "@/lib/partners-portal/server-access";
 
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     const gate = await requirePartnersPortalApiAccess();
     if (!gate.ok) return gate.response;
 
-    const scope = await resolveCspPartnerScope(gate.access.userId);
+    const scope = await resolveCspPartnerMessagesScope(gate.access.userId);
     if (!scope.ok) {
       if (scope.reason === "partner_not_active") {
         return NextResponse.json({ found: false, error: "partner_not_active" }, { status: 403, headers: NO_STORE });

@@ -1,6 +1,7 @@
 /**
  * Platform Admin message recipient helpers — searchable partner directory for compose.
- * Pure / client-safe. Eligibility mirrors portal allowlist (approved/active/certified/in_academy).
+ * Pure / client-safe. Eligibility includes pending applicants for the recruiter inbox.
+ * Sales rights stay on the approved/active portal allowlist.
  * Keep this module free of server/service-role imports so unit tests stay lightweight.
  */
 
@@ -11,12 +12,18 @@ export type CspMessageRecipient = {
   country: string | null;
 };
 
-/** Same set as `CSP_PARTNER_PORTAL_ALLOWED_STATUSES` — duplicated to stay client/test safe. */
+/** Same set as `CSP_PARTNER_MESSAGES_INBOX_STATUSES` — duplicated to stay client/test safe. */
 export const CSP_MESSAGE_ELIGIBLE_STATUSES = [
   "approved",
   "active",
   "certified",
   "in_academy",
+  "applied",
+  "pending",
+  "registered",
+  "under_review",
+  "needs_information",
+  "certification_required",
 ] as const;
 
 const UUID_RE =

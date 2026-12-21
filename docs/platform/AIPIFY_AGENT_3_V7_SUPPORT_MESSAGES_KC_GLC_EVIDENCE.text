@@ -8,36 +8,40 @@ This file is Agent 3 evidence only.
 OVERALL_COMPLETE=false
 FUNCTIONAL_COMPLETE=false
 
-PR #1362 PRODUCTION
-Merge commit e38fcb7f893bf996a7cf3b6539dffb9a66c5cf7a is an ancestor of origin/main.
-GitHub commit status for both Vercel projects is success: Deployment has completed.
-Unauthenticated Production: /app/sales-partner/email-templates and /app/sales-partner/tools redirect to login.
-Unauthenticated /api/global-language-center/active-locales and /api/academy-studio/languages return 401.
-Authenticated Production E2E was not run. German was not activated as a test.
+STAGING SQL
+Six exact YES tokens were applied sequentially on Staging. VERIFY and AUTHZ passed.
+See docs/platform/AIPIFY_AGENT_3_V7_STAGING_PROTECTED_SQL_APPLY_RESULT.text
+Production SQL was not applied. Production support remains paid-gated.
 
-READ-ONLY CORE SNAPSHOT 21.12.2026
-Staging support helper is present and the paid support gate is off.
-Production support still requires the paid APP license gate. Seller company helper is absent.
-KC APP reader, KC worker start RPC, and KC admin bounded list are absent on Staging and Production.
-Optional-field writers are absent on Staging and Production.
-Pending inbox helper is absent on Staging and Production.
-Customer-active language list RPC is absent on Staging and Production.
-Staging platform_language_definitions is absent. Production table exists with 0 published customer-active rows.
-German customer-active is false. Owner approval mail was not resent.
+GLC
+Staging durable Language Center tables are absent. The Staging list RPC returns an empty language array.
+Production platform_language_definitions exists with 0 rows.
+Empty list or bootstrap seven-locale fallback is not dynamic language-control proof.
+Active-locale, Knowledge Center, and Academy Studio language APIs report bootstrap_fallback and dynamic_catalog=false when durable GLC metadata is missing.
+The Staging list RPC still labels an empty array as global_language_center. Ordinary loaders treat that empty array as bootstrap fallback, not dynamic proof.
+German was not activated.
 
-ORDINARY CODE ALREADY ON MAIN
-PR #1354 merge 2a9eaf5af — decision locale, messages reply gate, template preview.
-PR #1358 merge 2ee2cf5ad — seller tools product brands and contextual Kompis.
-PR #1362 merge e38fcb7f8 — GLC language APIs, course translation planner, Kompis product split.
+ORDINARY CODE
+Seller tools and email marketing load active locale metadata when durable GLC rows exist.
+Missing translations stay unavailable and do not fall back silently to English.
+APP seller contact at /app/sales-partner/help/contact reuses the existing partner support form.
+Company sellers remain redirected off that Aipify seller host.
+Pending applicants can reply in the recruiter inbox. Platform can message pending applicants.
+Sales rights remain closed for pending statuses. No messages were created for QA.
 
-REMAINING ORDINARY CODE IN THIS BRANCH
-Seller tools language buttons load Global Language Center active locales.
-Share redirects keep a well-formed marketing language tag, including a newly activated locale such as de.
-Email template resolve accepts a well-formed marketing locale and still returns unavailable when that published translation is missing.
-Missing translations do not fall back silently to English.
+SUPPORT OBJECTS READ ONLY
+Staging and Production both have partner intake, merchant intake, APP support list, and partner ticket list.
+Production APP support remains paid-gated until YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION.
+Merchant intake API still fail-closes without a server-resolved program membership. No tickets were created.
 
-PROTECTED — NOT APPLIED
-docs/platform/AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
-docs/platform/AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_RESULT.text
-SQL commit 61dbdea509eef368a71045b825aa5eeb994e9402
-German is not activated in Production as a test.
+#1367 LIVE
+Merge 4e80adea6101df777e30c8bb5728e557940aadab is contained in later Production-ready main SHAs, including 8c78c805b and c284a641f.
+Both Vercel projects completed on those SHAs.
+Unauthenticated Production: active-locales 401; seller tools and email templates 307 to login; aipify.ai and app.aipify.ai respond.
+
+NOT DONE
+Authenticated E2E
+Production apply of Staging-first SQL
+Production support without paid license
+Owner two-way messaging while inbox count remains 0
+Dynamic GLC catalog while Production language definitions remain empty

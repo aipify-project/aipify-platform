@@ -45,6 +45,18 @@ export function isCspPartnerPanelStatusAllowed(status: unknown): boolean {
   );
 }
 
+/**
+ * Pending applicants may read and reply in the existing recruiter inbox.
+ * This does not grant sales rights. Rejected / suspended stay closed here.
+ */
+export const CSP_PARTNER_MESSAGES_INBOX_STATUSES = [
+  ...CSP_PARTNER_PANEL_ALLOWED_STATUSES,
+] as const;
+
+export function isCspPartnerMessagesInboxStatusAllowed(status: unknown): boolean {
+  return isCspPartnerPanelStatusAllowed(status);
+}
+
 /** Pending Aipify applicants must not use operational seller materials or sales links. */
 export function isCspOperationalSellerStatus(status: unknown): boolean {
   return isCspPartnerPortalStatusAllowed(status);

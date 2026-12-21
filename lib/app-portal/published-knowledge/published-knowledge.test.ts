@@ -40,6 +40,7 @@ assert.match(appFaq, /\/api\/app-portal\/knowledge/);
 assert.match(appFaq, /labels.loadMore/);
 assert.match(appFaq, /dispatchOpenKompis/);
 assert.match(appFaq, /labels.askCompanion/);
+assert.match(appFaq, /companionPromptForArticle/);
 assert.doesNotMatch(appFaq, /useOptionalCompanionExperience/);
 assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
 

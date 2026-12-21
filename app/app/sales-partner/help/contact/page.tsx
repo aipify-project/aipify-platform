@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 
 /**
  * Personal Aipify seller contact — native APP host.
+ * Reuses the existing partner support form without a partners-page bounce.
  * Merchant sellers are redirected off this Aipify-program surface.
  */
 export default async function SalesPartnerHelpContactPage() {

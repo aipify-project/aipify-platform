@@ -8,6 +8,7 @@ import {
   listActiveLocaleIds,
   mergeLocaleRegistryOptions,
   metadataLocalesFromActiveLocaleRpc,
+  isDynamicActiveLocaleCatalogSource,
   metadataLocalesFromLanguageDefinitionRows,
   type ActiveLocaleCatalogOption,
 } from "@/lib/global-language-center/active-locale-catalog";
@@ -24,7 +25,21 @@ export type LoadedActiveLocales = {
   locales: ActiveLocaleCatalogOption[];
   languageIds: string[];
   source: "language_center_bundle" | "customer_active_rpc" | "durable_catalog" | "bootstrap";
+  dynamicCatalog: boolean;
 };
+
+function loadedResult(
+  options: LocaleRegistryOptions,
+  source: LoadedActiveLocales["source"],
+): LoadedActiveLocales {
+  return {
+    options,
+    locales: listActiveLocaleCatalogOptions(options),
+    languageIds: listActiveLocaleIds(options),
+    source,
+    dynamicCatalog: isDynamicActiveLocaleCatalogSource(source),
+  };
+}
 
 async function loadFromBundle(supabase: SupabaseClient): Promise<MetadataLocaleInput[]> {
   const { data, error } = await supabase.rpc(LANGUAGE_CENTER_RPC.getBundle);
@@ -65,42 +80,18 @@ export async function loadAuthoritativeActiveLocales(
   const drafts = draftsAsMetadataLocales();
   const fromBundle = await loadFromBundle(supabase);
   if (fromBundle.length > 0) {
-    const options = mergeLocaleRegistryOptions(fromBundle, drafts);
-    return {
-      options,
-      locales: listActiveLocaleCatalogOptions(options),
-      languageIds: listActiveLocaleIds(options),
-      source: "language_center_bundle",
-    };
+    return loadedResult(mergeLocaleRegistryOptions(fromBundle, drafts), "language_center_bundle");
   }
 
   const fromCustomerRpc = await loadFromCustomerRpc(supabase);
   if (fromCustomerRpc.length > 0) {
-    const options = mergeLocaleRegistryOptions(fromCustomerRpc, drafts);
-    return {
-      options,
-      locales: listActiveLocaleCatalogOptions(options),
-      languageIds: listActiveLocaleIds(options),
-      source: "customer_active_rpc",
-    };
+    return loadedResult(mergeLocaleRegistryOptions(fromCustomerRpc, drafts), "customer_active_rpc");
   }
 
   const fromCatalog = await loadFromDurableCatalog();
   if (fromCatalog.length > 0) {
-    const options = mergeLocaleRegistryOptions(fromCatalog, drafts);
-    return {
-      options,
-      locales: listActiveLocaleCatalogOptions(options),
-      languageIds: listActiveLocaleIds(options),
-      source: "durable_catalog",
-    };
+    return loadedResult(mergeLocaleRegistryOptions(fromCatalog, drafts), "durable_catalog");
   }
 
-  const options = mergeLocaleRegistryOptions(drafts);
-  return {
-    options,
-    locales: listActiveLocaleCatalogOptions(options),
-    languageIds: listActiveLocaleIds(options),
-    source: "bootstrap",
-  };
+  return loadedResult(mergeLocaleRegistryOptions(drafts), "bootstrap");
 }

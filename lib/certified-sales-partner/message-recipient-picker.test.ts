@@ -33,7 +33,9 @@ async function main() {
   assert.equal(isCspMessageRecipientEligible("in_academy"), true);
   assert.equal(isCspMessageRecipientEligible("suspended"), false);
   assert.equal(isCspMessageRecipientEligible("rejected"), false);
-  assert.equal(isCspMessageRecipientEligible("under_review"), false);
+  assert.equal(isCspMessageRecipientEligible("under_review"), true);
+  assert.equal(isCspMessageRecipientEligible("needs_information"), true);
+  assert.equal(isCspMessageRecipientEligible("pending"), true);
 
   const recipients = parseCspMessageRecipients({
     partners: [
