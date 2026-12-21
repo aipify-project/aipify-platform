@@ -68,7 +68,7 @@
     "documentNumber": "Document number",
     "notIssued": "Not issued",
     "coreActivation": "Document issuing stays closed until Aipify can assign a document number.",
-    "issueBlocked": "A numbered document stays unavailable until Core assigns the number and the tax basis is verified.",
+    "issueBlocked": "A numbered document stays unavailable until the document number is assigned and the tax basis is verified.",
     "taxPending": "Tax treatment requires verification. This preview states no tax amount.",
     "paymentUnavailable": "Payment date and reference appear after a confirmed bank payout is stored.",
     "paidConfirm": "I confirm that the bank payout has been completed",
