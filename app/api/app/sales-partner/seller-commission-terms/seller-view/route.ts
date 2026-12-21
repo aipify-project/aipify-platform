@@ -107,7 +107,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "seller_commission_terms_failed", access_state },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

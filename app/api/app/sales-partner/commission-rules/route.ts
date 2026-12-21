@@ -90,7 +90,7 @@ export async function GET() {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "commission_rule_unavailable", access_state },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
@@ -173,7 +173,7 @@ export async function PATCH(request: Request) {
         persisted: false,
         writesActivated: true,
         notice: "commission_rule_core_writer_pending",
-        error: error.message,
+        error: "commission_rule_unavailable",
       });
     }
 
@@ -207,7 +207,7 @@ export async function PATCH(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, saved: false, persisted: false },
+      { error: "commission_rule_unavailable", access_state, saved: false, persisted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

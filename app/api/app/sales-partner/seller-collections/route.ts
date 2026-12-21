@@ -64,7 +64,7 @@ export async function GET(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { ok: false, error: error.message, writesActivated: true },
+          { ok: false, error: "seller_collections_unavailable", writesActivated: true },
           { status: 500, headers: NO_STORE },
         );
       }
@@ -88,7 +88,7 @@ export async function GET(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { ok: false, error: error.message, writesActivated: true },
+          { ok: false, error: "seller_collections_unavailable", writesActivated: true },
           { status: 500, headers: NO_STORE },
         );
       }
@@ -263,7 +263,7 @@ export async function POST(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { ok: false, error: error.message, writesActivated: true },
+          { ok: false, error: "seller_collections_unavailable", writesActivated: true },
           { status: 500, headers: NO_STORE },
         );
       }

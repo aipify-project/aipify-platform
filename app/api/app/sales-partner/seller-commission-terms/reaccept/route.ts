@@ -160,7 +160,7 @@ export async function POST(request: Request) {
         );
       }
       return NextResponse.json(
-        { ok: false, persisted: false, error: error.message },
+        { ok: false, persisted: false, error: "reaccept_failed" },
         { status: 503, headers: NO_STORE },
       );
     }
@@ -192,7 +192,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { ok: false, persisted: false, error: message, access_state },
+      { ok: false, persisted: false, error: "reaccept_failed", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
