@@ -8,6 +8,8 @@ OVERALL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 PROTECTED_SQL_APPLIED=false
 CANDIDATE_COMMIT=d55e93af2e57c913c21c6899366c76edfe36b235
+MERGED_MAIN=9c26bdc07771c3bb7cca05b5355e53c7029a3230
+ORDINARY_CODE_LIVE=true
 
 Ordinary code:
   Platform and company Studio create/edit collect question count and 0-100 pass mark
@@ -19,6 +21,14 @@ Protected packs prepared and not applied:
   exam rules FORWARD/VERIFY/ROLLBACK
   Studio media storage FORWARD/VERIFY/ROLLBACK
   combined YES pack AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
+
+Readonly Production after LIVE:
+  setter RPC absent
+  Studio exam_question_count column absent
+  private academy-studio-media bucket absent
+  published banks 25/20/20
+  stored exam_question_count 0
+  stored pass_score 80
 
 CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL
 IMAGE_UPLOAD_LIBRARY_URL=PARTIAL
