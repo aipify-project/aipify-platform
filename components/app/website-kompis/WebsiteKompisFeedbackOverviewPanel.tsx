@@ -90,7 +90,7 @@ function StatusBadge({
 export function WebsiteKompisFeedbackOverviewPanel({
   labels,
   embedded = false,
-  locale = "en",
+  locale = "",
 }: {
   labels: WebsiteKompisFeedbackLabels;
   embedded?: boolean;

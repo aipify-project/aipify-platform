@@ -101,6 +101,12 @@ export function SuperPartnerCommunicationsPanel({ labels }: Props) {
 
   const sendTest = async () => {
     if (!selectedTemplate || !testEmail.trim()) return;
+    const selected = templates.find((template) => template.template_key === selectedTemplate);
+    const language = selected?.default_language.trim() ?? "";
+    if (!language) {
+      setMessage(labels.actionFailed);
+      return;
+    }
     setBusy(true);
     setMessage(null);
     const res = await fetch("/api/super/partner-communications/templates", {
@@ -109,6 +115,7 @@ export function SuperPartnerCommunicationsPanel({ labels }: Props) {
       body: JSON.stringify({
         template_key: selectedTemplate,
         recipient_email: testEmail.trim(),
+        language,
       }),
     });
     if (res.ok) {
@@ -247,7 +254,9 @@ export function SuperPartnerCommunicationsPanel({ labels }: Props) {
                 </thead>
                 <tbody className="divide-y divide-zinc-100">
                   {filteredTemplates.map((template) => {
-                    const en = template.translations.find((t) => t.language_code === "en");
+                    const localized = template.translations.find(
+                      (t) => t.language_code === template.default_language,
+                    );
                     return (
                       <tr key={template.id}>
                         <td className="px-4 py-3 font-medium text-zinc-900">{template.template_key}</td>
@@ -267,7 +276,7 @@ export function SuperPartnerCommunicationsPanel({ labels }: Props) {
                           </button>
                         </td>
                         <td className="max-w-xs truncate px-4 py-3 text-zinc-600">
-                          {en?.subject_template ?? "—"}
+                          {localized?.subject_template ?? "—"}
                         </td>
                       </tr>
                     );

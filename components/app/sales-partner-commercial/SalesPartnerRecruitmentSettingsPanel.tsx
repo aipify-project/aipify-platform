@@ -51,10 +51,7 @@ import {
   writeRecruitmentPreviewToLocalStorage,
 } from "@/lib/sales-partner-commercial-product/recruitment-preview-storage";
 import { LOCALE_LABELS, type Locale } from "@/lib/i18n/config";
-import {
-  getCustomerActiveLocaleDefinitions,
-  isCustomerActiveLocale,
-} from "@/lib/i18n/customer-active-locale-registry";
+import { getCustomerActiveLocaleDefinitions } from "@/lib/i18n/customer-active-locale-registry";
 import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { useOptionalCompanionExperience } from "@/components/app/companion-experience";
@@ -99,7 +96,7 @@ function LocaleFlagMark({
 export function SalesPartnerRecruitmentSettingsPanel({
   labels,
   organizationName,
-  operatorLocale = "en",
+  operatorLocale = "",
 }: Props) {
   const companion = useOptionalCompanionExperience();
   const defaults = useMemo(
@@ -234,12 +231,12 @@ export function SalesPartnerRecruitmentSettingsPanel({
           landing.benefitsText = labels.recruitmentPreviewBenefitsFallback;
         }
         setDraft(landing);
-        const initialLocale =
+        const storedContentLocale =
           data?.contentLocale && data.contentLocale.trim()
             ? data.contentLocale.trim().toLowerCase()
-            : isCustomerActiveLocale(operatorLocale)
-              ? operatorLocale
-              : "en";
+            : "";
+        const operatorSessionLocale = operatorLocale.trim();
+        const initialLocale = storedContentLocale || operatorSessionLocale;
         setContentLocale(initialLocale);
         const map: RecruitmentLocaleVersionMap = {
           ...(data?.localeVersions ?? {}),
@@ -359,6 +356,10 @@ export function SalesPartnerRecruitmentSettingsPanel({
   }
 
   function openFullPagePreview() {
+    if (!contentLocale.trim()) {
+      setNotice(labels.retry);
+      return;
+    }
     const model = {
       companyDisplayName: draft.companyDisplayName,
       programDisplayName: draft.programDisplayName,
@@ -399,6 +400,10 @@ export function SalesPartnerRecruitmentSettingsPanel({
     if (saving) return false;
     if (!writesActivated) {
       setNotice(labels.recruitmentSaveBlocked);
+      return false;
+    }
+    if (!contentLocale.trim()) {
+      setNotice(labels.retry);
       return false;
     }
     const validated = validateRecruitmentLandingDraft(draft);

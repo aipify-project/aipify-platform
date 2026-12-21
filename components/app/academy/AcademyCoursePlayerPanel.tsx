@@ -23,7 +23,7 @@ function lessonStorageKey(courseId: string): string {
 export function AcademyCoursePlayerPanel({
   courseId,
   labels,
-  locale = "en",
+  locale = "",
   catalogHref = "/app/academy?tab=catalog",
 }: Props) {
   const router = useRouter();

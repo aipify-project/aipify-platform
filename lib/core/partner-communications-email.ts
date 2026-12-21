@@ -80,11 +80,15 @@ export async function queueSuperPartnerCommunicationTest(
   orgId?: string,
   language?: string,
 ): Promise<Record<string, unknown>> {
+  const resolvedLanguage = language?.trim() ?? "";
+  if (!resolvedLanguage) {
+    throw new Error("missing_locale_copy");
+  }
   const { data, error } = await supabase.rpc("queue_super_partner_communication_test", {
     p_template_key: templateKey,
     p_recipient_email: recipientEmail,
     p_org_id: orgId ?? null,
-    p_language: language ?? "en",
+    p_language: resolvedLanguage,
   });
   if (error) throw new Error(error.message);
   return (data as Record<string, unknown>) ?? {};

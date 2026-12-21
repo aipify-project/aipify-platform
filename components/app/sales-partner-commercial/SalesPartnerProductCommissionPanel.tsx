@@ -58,7 +58,7 @@ const TRIGGERS: ProductEarningTrigger[] = [
   "every_qualifying_payment",
 ];
 
-export function SalesPartnerProductCommissionPanel({ labels, locale = "en" }: Props) {
+export function SalesPartnerProductCommissionPanel({ labels, locale = "" }: Props) {
   const [rows, setRows] = useState<ListRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);

@@ -490,4 +490,110 @@ const gpForecastPanel = readFileSync(
 assert.doesNotMatch(gpForecastPanel, /locale = "en"/);
 assert.match(gpForecastPanel, /locale: string/);
 
+const knowledgeParse = readFileSync(
+  join(process.cwd(), "lib/aipify/knowledge/parse.ts"),
+  "utf8",
+);
+assert.doesNotMatch(knowledgeParse, /asString\(data\.language, "en"\)/);
+assert.doesNotMatch(knowledgeParse, /default_language: asString\(settings\.default_language, "en"\)/);
+assert.doesNotMatch(knowledgeParse, /fallback_language: asString\(settings\.fallback_language, "en"\)/);
+
+const recruitmentSettings = readFileSync(
+  join(
+    process.cwd(),
+    "components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx",
+  ),
+  "utf8",
+);
+assert.doesNotMatch(recruitmentSettings, /operatorLocale = "en"/);
+assert.doesNotMatch(recruitmentSettings, /: "en"/);
+assert.match(recruitmentSettings, /storedContentLocale \|\| operatorSessionLocale/);
+
+const settingsHub = readFileSync(
+  join(process.cwd(), "components/app/sales-partner-commercial/SalesPartnerSettingsHubPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(settingsHub, /locale\.trim\(\) \|\| "en"/);
+assert.match(settingsHub, /CommerceIntegrationCenterPanel labels=\{labels\} locale=\{locale\}/);
+
+const salesCommissionHub = readFileSync(
+  join(process.cwd(), "components/app/sales-partner-commercial/SalesPartnerSalesCommissionHubPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(salesCommissionHub, /locale = "en"/);
+assert.doesNotMatch(salesCommissionHub, /locale \|\| "en"/);
+
+const productImportPanel = readFileSync(
+  join(process.cwd(), "components/app/sales-partner-commercial/CommerceProductImportPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(productImportPanel, /formatMoney\(p\.priceMinor, p\.currency, "en"\)/);
+assert.doesNotMatch(productImportPanel, /localeHint \|\| "en"/);
+
+const desktopHistoryPage = readFileSync(
+  join(process.cwd(), "app/app/desktop/history/page.tsx"),
+  "utf8",
+);
+assert.match(desktopHistoryPage, /locale=\{locale\}/);
+
+const appStoreHome = readFileSync(
+  join(process.cwd(), "components/app/app-store/AppStoreHomePanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(appStoreHome, /locale = "en"/);
+
+const catalogCopy = readFileSync(
+  join(process.cwd(), "lib/app-portal/customer-catalog/resolve-product-copy.ts"),
+  "utf8",
+);
+assert.doesNotMatch(catalogCopy, /locale: string = "en"/);
+assert.doesNotMatch(catalogCopy, /locale \|\| "en"/);
+
+const merchantDecideRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/sellers/applications/decide/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(merchantDecideRoute, /: "en"/);
+
+const sellerEmailPreviewRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/email/preview/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(sellerEmailPreviewRoute, /: "en"/);
+assert.match(sellerEmailPreviewRoute, /getLocale/);
+
+assert.doesNotMatch(sellerEmailStudioRoute, /: "en"/);
+
+const inviteStagingOnce = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/sellers/invite/staging-transport-once/route.ts"),
+  "utf8",
+);
+const inviteProductionOnce = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/sellers/invite/production-transport-once/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(inviteStagingOnce, /: "en"/);
+assert.doesNotMatch(inviteProductionOnce, /: "en"/);
+assert.match(inviteStagingOnce, /missing_locale_copy/);
+assert.match(inviteProductionOnce, /missing_locale_copy/);
+
+const globalExpansionPanel = readFileSync(
+  join(process.cwd(), "components/app/global-expansion/GlobalExpansionDashboardPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(globalExpansionPanel, /default_language \?\? "en"/);
+
+const partnerCommsParse = readFileSync(
+  join(process.cwd(), "lib/partner-communications-email/parse.ts"),
+  "utf8",
+);
+assert.doesNotMatch(partnerCommsParse, /default_language: str\(t\.default_language, "en"\)/);
+
+const partnerCommsQueue = readFileSync(
+  join(process.cwd(), "lib/core/partner-communications-email.ts"),
+  "utf8",
+);
+assert.doesNotMatch(partnerCommsQueue, /language \?\? "en"/);
+assert.match(partnerCommsQueue, /missing_locale_copy/);
+
 console.log("knowledge-center-kompis.test.ts: ok");

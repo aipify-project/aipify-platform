@@ -123,6 +123,14 @@ assert.match(
 assert.match(read("app/app/sales-partner/help/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSalesLinksBody/);
 assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSharedProfileBody/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /helpAcademyBody/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /helpContactBody/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSharedTitle/);
+assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /Platform Admin/);
+assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionRefundsTitle/);
+assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionPayoutBody/);
+assert.match(read("app/app/sales-partner/messages/page.tsx"), /messagesNotReadyBody/);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactAccountCategory/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /@\/app\/partners\//);

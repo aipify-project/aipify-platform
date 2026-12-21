@@ -11,6 +11,7 @@ export default async function DesktopHistoryPage() {
   return (
     <DesktopCompanionPanel
       mode="history"
+      locale={locale}
       labels={{
         title: t("customerApp.desktop.title"),
         subtitle: t("customerApp.desktop.subtitle"),

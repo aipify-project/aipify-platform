@@ -118,11 +118,11 @@ export function resolveDependencyProductLabel(
 export function resolveCatalogProductDescription(
   product: CatalogProduct,
   labels: CustomerCatalogLabels,
-  locale: string = "en",
+  locale: string = "",
 ): string | null {
   const localized = localizedFamilyDescription(product, labels);
   const core = product.description?.trim() || null;
-  const uiLocale = (locale || "en").toLowerCase().split("-")[0] ?? "en";
+  const uiLocale = locale.trim().toLowerCase().split("-")[0] ?? "";
 
   // Prefer approved locale seed when Core still ships one-line stubs.
   if (localized && (!core || core.length < 160 || !/\n\n/.test(core))) {
@@ -146,9 +146,9 @@ export function resolveCatalogProductDescription(
 export function resolveCatalogProductBenefits(
   product: CatalogProduct,
   labels: CustomerCatalogLabels,
-  locale: string = "en",
+  locale: string = "",
 ): string[] {
-  const uiLocale = (locale || "en").toLowerCase().split("-")[0] ?? "en";
+  const uiLocale = locale.trim().toLowerCase().split("-")[0] ?? "";
   const familyBenefits = localizedFamilyBenefits(product, labels);
   const coreFeatures = product.features.filter((item) => item.trim().length > 0);
 

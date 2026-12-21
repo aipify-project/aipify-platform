@@ -194,7 +194,7 @@ export function GlobalDeploymentEnterpriseInfrastructureDashboardPanel({ labels 
         <button
           type="button"
           disabled={acting}
-          onClick={() => void runAction("add_country", { country_name: "New market", primary_language: "en", currency_code: "USD" })}
+          onClick={() => void runAction("add_country", { country_name: "New market", primary_language: "", currency_code: "USD" })}
           className="mt-4 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium disabled:opacity-50"
         >
           {labels.addCountry}
