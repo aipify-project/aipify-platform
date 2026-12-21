@@ -30,11 +30,12 @@ test("academy studio actions soft-call seller catalog sync on publish", () => {
 
 test("academy studio panel surfaces seller catalog sync notice", () => {
   const src = read("components/academy-studio/AcademyStudioPanel.tsx");
+  const workspace = read("components/academy-studio/AcademyStudioCourseWorkspace.tsx");
   assert.match(src, /seller_catalog/);
   assert.match(src, /sellerCatalog\.synced/);
   assert.match(src, /sellerCatalog\.syncPending/);
-  assert.match(src, /"aipify_sellers"/);
-  assert.match(src, /"company_sellers"/);
+  assert.match(workspace, /"aipify_sellers"/);
+  assert.match(workspace, /"company_sellers"/);
   assert.match(src, /"growth_partners"/);
   assert.match(src, /canPublish/);
   assert.match(src, /isCompanyPublisher/);

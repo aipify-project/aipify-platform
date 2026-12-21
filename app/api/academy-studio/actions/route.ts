@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { parseAcademyStudioCenter } from "@/lib/academy-studio";
+import { overlayAcademyStudioCourseCovers } from "@/lib/academy-studio/studio-cover-overlay";
+
+async function studioCenterFromRpc(data: unknown) {
+  return overlayAcademyStudioCourseCovers(parseAcademyStudioCenter(data));
+}
 import { isMissingAcademyRpcError } from "@/lib/aipify/academy/legacy-rpc";
 import { resolveCallerCompanyOrganizationId } from "@/lib/certified-sales-partner/academy/studio-company-org";
 import {
@@ -258,7 +263,7 @@ export async function POST(request: Request) {
       const refreshUnpublish = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
       return NextResponse.json({
         action: unpublished.data,
-        center: refreshUnpublish.error ? undefined : parseAcademyStudioCenter(refreshUnpublish.data),
+        center: refreshUnpublish.error ? undefined : await studioCenterFromRpc(refreshUnpublish.data),
       });
     }
     if (body.action === "publish_course") {
@@ -266,7 +271,7 @@ export async function POST(request: Request) {
       if (studioCourseId) {
         const refreshPublish = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
         if (!refreshPublish.error) {
-          const center = parseAcademyStudioCenter(refreshPublish.data);
+          const center = await studioCenterFromRpc(refreshPublish.data);
           const course = (center.courses ?? []).find((row) => row.id === studioCourseId);
           if (
             course &&
@@ -471,7 +476,7 @@ export async function POST(request: Request) {
             {
               error: sellerCatalog && sellerCatalog.ok === false ? sellerCatalog.error : "sync_failed",
               seller_catalog: sellerCatalog,
-              center: refreshFailed.error ? undefined : parseAcademyStudioCenter(refreshFailed.data),
+              center: refreshFailed.error ? undefined : await studioCenterFromRpc(refreshFailed.data),
             },
             { status: 409 },
           );
@@ -498,7 +503,7 @@ export async function POST(request: Request) {
         action: data,
         seller_catalog: sellerCatalog,
         publish_notice: publishNotice,
-        center: parseAcademyStudioCenter(refresh.data),
+        center: await studioCenterFromRpc(refresh.data),
       });
     }
 

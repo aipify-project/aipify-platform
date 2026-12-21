@@ -1,0 +1,147 @@
+AIPIFY — AGENT 7 RESULT
+Academy Studio professional layout and Core verification
+21 December 2026
+
+This is an Academy partial result for Agent 1.
+It is not the combined V7 RESULT.
+Agent 1 owns the combined V7 RESULT.
+FUNCTIONAL_COMPLETE=false
+OVERALL_COMPLETE=false
+PRODUCTION_TEST_WRITES=false
+SQL_REPLAYED=false
+
+Baseline at work start:
+  origin/main 3974bd73d, later merged through 7c3a1ac49e61ee80f192ab65ec8dafbf312e86df
+  Production PACK A / PACK B / PACK C V1.1 remain applied and were not reapplied
+  PACK C V1 remains obsolete and was not applied
+  three published platform seller courses remain Studio-linked
+  attempts Production 1 / Staging 4 preserved
+  certificates Production 1 / Staging 8 preserved
+
+Owner finding 21.12.2026 09:00–09:09:
+  Platform Studio listed the three courses, but course admin rendered every
+  chapter, question bank, and create/edit form on one long page.
+  Exam count showed Ikke verifisert.
+  New chapter save appeared inactive without a title.
+  Course image could not be saved from the new-chapter form.
+
+Root causes:
+  Shared AcademyStudioPanel rendered every course editor inline.
+  Studio has no cover column or cover setter.
+  Seller catalog artwork_url exists and is null on the published platform courses.
+  Learner cards previously fell back to a product-name illustration heuristic.
+  Chapter upload wrote the filename into alt text and treated upload as chapter save.
+  Studio NULL exam count was rendered as unverified instead of not configured.
+  GLC durable catalog is empty on Production and Staging.
+  Production is missing list_customer_active_language_definitions.
+  Languages API can return bootstrap locales when the durable catalog is empty.
+  Bootstrap fallback is not a PASS for dynamic language control.
+
+Ordinary code in this delivery:
+  Platform and APP Studio course tab is a compact overview.
+  Create course is a separate surface and remains product-first.
+  Opening one course uses workspace tabs Kursdetaljer | Kapitler |
+  Spørsmålsbank | Eksamen | Språk | Materiell | Publisering.
+  Deep link uses course and section query parameters.
+  Chapter editor is two-pane; new chapter opens the editor only.
+  Minutes have a unit label. Save stays disabled without a title and shows why.
+  Chapter image upload no longer copies the filename into alt text.
+  Upload success is informational until the chapter or cover is saved.
+  Course image is a separate Kursdetaljer control.
+  Cover save calls /api/academy-studio/cover and fail-closes until the setter exists.
+  Seller cards now render persisted artworkUrl only. Product-art fallback removed.
+  Certification hero is unchanged.
+  NULL / 0 Studio exam count is shown as Ikke konfigurert.
+  Bank size stays separate. Legacy 15 / 20 / 25 draw is documented, not written back.
+  Language dropdowns use /api/academy-studio/languages and DisplayNames for unknown codes.
+  Bootstrap / unavailable catalogs are labeled and are not treated as PASS.
+  Unsaved course, chapter, and question edits use an in-app confirmation dialog.
+  Per-course participant and certificate counts use the existing Studio lists.
+
+Protected cover pack prepared, not applied:
+  FORWARD supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+  SHA256 fddd8cb522b0fe41cc3fbe55238149dad9bc9d8b834b5130e57097ddf44beaf0
+  VERIFY supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+  SHA256 95ac35e4b2bac20823db71e88a170001b2244b6c1402106487da8762149c085e
+  ROLLBACK supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+  SHA256 d03cc420cba3b38d3f89eac1ffcf66ec575bc671fda1575e757dcf72b0e4e55f
+
+Readonly pre-apply VERIFY:
+  Production and Staging: cover columns false, setter false, row builder cover false
+  published linked platform courses 3 / 3
+  attempts 1 / 4
+  certificates 1 / 8
+  catalog artwork_url set 0 / 0
+  GLC definition rows 0 / 0
+  Production customer-active locale RPC missing
+  Staging customer-active locale RPC present
+
+Acceptance cases:
+L01 COMPACT_COURSE_OVERVIEW
+  PARTIAL. Ordinary overview implemented. Authenticated Production visual BLOCKED.
+L02 SINGLE_COURSE_WORKSPACE
+  PARTIAL. Workspace tabs and deep link implemented. Authenticated journey BLOCKED.
+L03 CHAPTER_AND_QUESTION_EDIT
+  PARTIAL. Editors and unsaved confirmation implemented. Persist/readback BLOCKED.
+L04 CREATE_PRODUCT_FIRST
+  PARTIAL. Create surface remains product-first. Authenticated empty/deny BLOCKED.
+L05 COURSE_COVER_PLATFORM_TO_SELLER
+  BLOCKED. Cover setter is not applied. No Production cover write.
+L06 NEW_COURSE_AND_MEDIA
+  BLOCKED. No authorized Staging fixture session for a new platform or merchant course.
+L07 MEDIA_ISOLATION_AND_ERRORS
+  PARTIAL. Ordinary authz and fail-closed upload remain. Authenticated replace/remove BLOCKED.
+L08 GLC_DYNAMIC_NEW_LANGUAGE
+  BLOCKED. Durable GLC catalog is empty. No Staging locale was activated.
+  Production German was not activated.
+L09 LOCALE_VERSIONING
+  BLOCKED. No authorized translation publish fixture.
+L10 NEW_COURSE_PROGRESS_STATS
+  BLOCKED. No authorized new-course Staging journey.
+L11 EXAM_FAIL_PASS_HISTORY
+  BLOCKED. No Production exam write. Staging fail/pass not run on this session.
+L12 EXAM_CONFIG_0_PERCENT
+  PARTIAL. Ordinary scoring and Studio save remain. Authenticated 0 percent E2E BLOCKED.
+L13 CERT_AND_GATE
+  BLOCKED. No certificate issue. Owner cert E2E pending.
+L14 EXISTING_THREE_COURSES
+  PARTIAL. Readonly counts preserved. Authenticated lesson/exam readback BLOCKED.
+L15 TENANT_ROLE_LICENSE_MATRIX
+  BLOCKED. Current browser session is a personal workspace, not Platform Admin or seller.
+L16 SHARED_DESIGN_AND_COPY
+  PARTIAL. Shared Select, alerts, and locales updated. Owner visual QA pending.
+L17 KOMPIS_CONTEXT_AND_EXAM_SAFETY
+  PARTIAL with Agent 3. No new Kompis engine.
+L18 PUBLISHED_CONTENT_TRUTH
+  PARTIAL. Prices and commissions were not activated.
+L19 PRODUCTION_AUTHENTICATED_READBACK
+  BLOCKED. /platform/academy redirected to personal APP home.
+  /app/sales-partner/academy showed Sales Partner license required.
+L20 RELEASE_RUNTIME
+  NOT_RUN until this ordinary code is merged and both Production aliases are Ready.
+
+SHARED_STUDIO_LAYOUT_PLATFORM_AND_MERCHANT=PARTIAL, ordinary code ready, authenticated visual unverified
+DYNAMIC_GLC_ACTIVATION_TO_STUDIO_AND_LEARNER=BLOCKED, durable GLC catalog empty; Production locale RPC missing
+COURSE_COVER_SAVE_READBACK=BLOCKED, protected cover pack not applied
+COURSE_COVER_PLATFORM_TO_CORRECT_AIPIFY_SELLER_CARD=BLOCKED, artwork_url null and cover setter absent
+CHAPTER_MEDIA_SEPARATE_FROM_COVER=PARTIAL, ordinary UI separated; persist pending cover pack and authenticated upload
+MEDIA_AUTHZ_AND_REPLACE_REMOVE=PARTIAL, ordinary authz present; authenticated replace/remove unverified
+NEW_PLATFORM_COURSE_E2E=BLOCKED
+NEW_MERCHANT_COURSE_E2E=BLOCKED
+COURSE_PROGRESS_AND_RESUME=BLOCKED
+PER_COURSE_ATTEMPT_AND_PARTICIPANT_STATS=PARTIAL, ordinary per-course counts wired; authenticated readback unverified
+EXAM_FAIL_PASS_SCORE_AND_HISTORY=BLOCKED
+CONFIGURABLE_EXAM_RULES_ALL_ISSUERS_0_PERCENT=PARTIAL, Core persistence already applied; authenticated save/readback unverified
+CERTIFICATE_SIGN_AND_SALES_GATES=BLOCKED
+EXISTING_COURSES_AND_HISTORICAL_DATA_PRESERVED=PASS on readonly counts; authenticated regression unverified
+AUTHENTICATED_STAGING_E2E=BLOCKED, no authorized Staging admin/seller fixture session
+AUTHENTICATED_PRODUCTION_READONLY=BLOCKED, current session is personal workspace
+OWNER_VISUAL_QA=pending
+PROTECTED_APPROVAL_PENDING=true for the course-cover pack
+ORDINARY_CODE_LIVE=false until merge and both Production aliases Ready
+FUNCTIONAL_COMPLETE=false
+OVERALL_COMPLETE=false
+
+No Production course, exam, certificate, progress, media, GLC, or seller-application write was performed.
+Owner course images were not seeded.
+The three adopted courses were not changed.
