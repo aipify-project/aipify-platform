@@ -34,7 +34,7 @@ import {
   buildSupportEmailSubject,
   fillSupportEmailCopy,
   getSupportEmailCopy,
-  resolveSupportEmailCopyLocale,
+  resolveSupportEmailDeliveryLocale,
 } from "./email-copy";
 
 export type SupportEmailDeliveryStatus =
@@ -290,7 +290,7 @@ export async function sendSupportTransactionalEmail(
     };
   }
 
-  const locale = resolveSupportEmailCopyLocale(request.locale);
+  const locale = resolveSupportEmailDeliveryLocale(request.locale);
   const copy = locale ? getSupportEmailCopy(locale) : null;
   const subject = locale
     ? buildSupportEmailSubject(request.templateKey, request.ticketNumber, locale)

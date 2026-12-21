@@ -9,7 +9,10 @@ import { parseConfiguredNotifyEmails } from "@/lib/growth-partner-signup/admin-n
 import { sendSupportTransactionalEmail } from "./email-transport";
 import { persistSupportGuestReplyToken } from "./guest-reply-portal";
 import { normalizeSupportRecipientEmail } from "./guest-reply-token";
-import { buildSupportIntakeCustomerBody } from "./email-copy";
+import {
+  buildSupportIntakeCustomerBody,
+  resolveSupportEmailDeliveryLocale,
+} from "./email-copy";
 
 type RpcClient = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -59,7 +62,7 @@ export async function dispatchSupportIntakeEmails(input: {
   rpc?: RpcClient;
 }): Promise<SupportIntakeEmailDispatchResult> {
   const customerEmail = normalizeSupportRecipientEmail(input.contactEmail ?? "");
-  const locale = input.locale?.trim() || "";
+  const locale = resolveSupportEmailDeliveryLocale(input.locale);
   const subjectLine = (input.subject ?? "").trim().slice(0, 160);
 
   let customerConfirmation: SupportIntakeEmailDispatchResult["customerConfirmation"] = {

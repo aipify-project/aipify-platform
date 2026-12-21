@@ -12,6 +12,7 @@ import {
 } from "./email-transport";
 import { persistSupportGuestReplyToken } from "./guest-reply-portal";
 import { normalizeSupportRecipientEmail } from "./guest-reply-token";
+import { resolveSupportEmailDeliveryLocale } from "./email-copy";
 
 type RpcClient = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -165,6 +166,7 @@ export async function dispatchSupportReplyCustomerEmail(
     };
   }
 
+  const locale = resolveSupportEmailDeliveryLocale(input.locale);
   const result = await sendSupportTransactionalEmail({
     templateKey: "public-reply-to-customer",
     ticketId: input.ticketId,
@@ -176,7 +178,7 @@ export async function dispatchSupportReplyCustomerEmail(
       input.idempotencyKey?.trim() ||
       `support-public-reply:${input.ticketId}:${input.messageId}`,
     includeGuestReplyToken: Boolean(input.includeGuestReplyToken),
-    locale: input.locale ?? null,
+    locale,
   });
 
   let guestTokenPersist: SupportReplyEmailDispatchResult["guestTokenPersist"] =
@@ -188,7 +190,7 @@ export async function dispatchSupportReplyCustomerEmail(
       recipientEmailNormalized: result.guestTokenRecord.recipientEmailNormalized,
       expiresAtIso: result.guestTokenRecord.expiresAtIso,
       messageId: input.messageId,
-      locale: input.locale ?? null,
+      locale,
       rpc: input.rpc,
     });
     guestTokenPersist = persisted.ok
