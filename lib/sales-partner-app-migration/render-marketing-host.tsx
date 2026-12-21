@@ -22,11 +22,32 @@ export async function renderSalesPartnerMarketingHost(initialSection: "center" |
       labels.materialsIntro = tApp(
         "customerApp.salesPartnerCommercial.approvedSeller.materialsIntro",
       );
+      labels.materialsTitle = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.toolsMaterialsTitle",
+      );
+      labels.certRequired = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.toolsCertRequired",
+      );
+      labels.askKompis = tApp("customerApp.portalStructure.knowledge.askCompanion");
+      const experience = buildToolsExperience(t);
+      experience.steps = experience.steps.map((step) =>
+        step.id === "follow" && step.action
+          ? {
+              ...step,
+              action: {
+                ...step.action,
+                label: tApp(
+                  "customerApp.salesPartnerCommercial.approvedSeller.toolsFollowPotentialCustomers",
+                ),
+              },
+            }
+          : step,
+      );
       return (
         <CertifiedSalesPartnerMarketingCenter
           labels={labels}
           locale={locale}
-          experience={buildToolsExperience(t)}
+          experience={experience}
           initialSection={initialSection}
           hideHeader
         />

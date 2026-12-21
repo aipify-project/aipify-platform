@@ -104,6 +104,10 @@ export default async function SalesPartnerLinksPage() {
       labels.existingEmpty = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksEmpty");
       labels.failClosed = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksFailClosed");
       labels.error = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksLoadError");
+      labels.channels = {
+        ...labels.channels,
+        partner_code: tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsSellerCode"),
+      };
       const guide = buildLinkGuide(t);
       return (
         <CertifiedSalesPartnerLinkPanel
