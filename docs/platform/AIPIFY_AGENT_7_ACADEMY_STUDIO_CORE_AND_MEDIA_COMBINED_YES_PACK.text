@@ -1,6 +1,6 @@
 AIPIFY — COMBINED PROTECTED YES PACK
 Agent 7 Academy Studio Core exam rules, image storage, and seller-catalog adoption
-21 December 2026 | CANDIDATE ONLY — NOT APPLIED
+21 December 2026 | STAGING PACK A AND PACK B APPLIED — PACK C V1 FAILED — V1.1 NOT APPLIED
 
 This document is not a SQL YES and not a storage YES.
 Do not apply any pack without an exact owner YES naming the target,
@@ -8,22 +8,32 @@ hashes, and environment.
 
 Do not reuse earlier Academy YES tokens.
 Do not reapply completed V7 Studio publication or CSP approval-gate packs.
+Do not reapply Staging PACK A or PACK B. Their VERIFY checks already pass.
 
-Apply order after an exact owner YES:
-  1. Staging exam-rules FORWARD
-  2. Staging exam-rules VERIFY
-  3. Staging Studio media storage FORWARD
-  4. Staging Studio media storage VERIFY
-  5. Staging catalog adoption FORWARD
-  6. Staging catalog adoption VERIFY
-  7. Staging authorized isolation checks
-  8. Separate Production YES
-  9. Production exam-rules FORWARD
-  10. Production exam-rules VERIFY
-  11. Production Studio media storage FORWARD
-  12. Production Studio media storage VERIFY
-  13. Production catalog adoption FORWARD
-  14. Production catalog adoption VERIFY
+Used token:
+  YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
+  Staging PACK A applied and VERIFY passed
+  Staging PACK B applied and VERIFY passed
+  Staging PACK C V1 failed closed on Studio exam_question_count 0
+  Staging PACK C V1 rolled back; no adopted Studio rows remain
+  Production was not touched
+
+PACK C V1 is obsolete for apply. Studio allows exam_question_count only
+when the value is NULL or greater than 0. Issued Core courses still store 0.
+
+Apply order after a new exact owner YES for PACK C V1.1:
+  1. Staging exam-rules VERIFY, do not reapply
+  2. Staging Studio media storage VERIFY, do not reapply
+  3. Staging catalog adoption V1.1 FORWARD
+  4. Staging catalog adoption V1.1 VERIFY
+  5. Staging authorized isolation checks
+  6. Separate Production YES
+  7. Production exam-rules FORWARD
+  8. Production exam-rules VERIFY
+  9. Production Studio media storage FORWARD
+  10. Production Studio media storage VERIFY
+  11. Production catalog adoption V1.1 FORWARD
+  12. Production catalog adoption V1.1 VERIFY
 
 PACK A — configurable exam rules
 FORWARD
@@ -47,7 +57,7 @@ ROLLBACK
   supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
   SHA256 b35bea4b20e6fe5c57ca6c39560a92d75dba288546b4459b4c652fcba850ecf4
 
-PACK C — adopt the three published platform seller courses into Academy Studio
+PACK C V1 — obsolete, do not apply
 FORWARD
   supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1.sql
   SHA256 fe06b6a0c3c3d0fd96a11d6f282ea264fcdab25e216c363724d317f041488258
@@ -57,31 +67,29 @@ VERIFY
 ROLLBACK
   supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_rollback.sql
   SHA256 bf00a7b708fbed26f9f7db98eced27869d0665e2745a9c40113ec7dcfc711553
+
+PACK C V1.1 — adopt the three published platform seller courses into Academy Studio
+FORWARD
+  supabase/candidates/20261221140000_academy_studio_csp_catalog_adoption_v1_1.sql
+  SHA256 6421ee45493827f62622cb206ec27e0ff6acabaf76529ba0e5f570dc90c7aec5
+VERIFY
+  supabase/candidates/20261221140000_academy_studio_csp_catalog_adoption_v1_1_verify.sql
+  SHA256 f8ae9698c95d347b1e8e868b338c1a99c50cb2e42f63ac7f45d7cee70f50483d
+ROLLBACK
+  supabase/candidates/20261221140000_academy_studio_csp_catalog_adoption_v1_1_rollback.sql
+  SHA256 16a0e1b8aa0b02b792c0e020f6209ad663506539f69b8f82e96515574007b2b6
 PAYLOAD
   supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
   The payload copies existing lesson and question translations.
   It does not contain answer keys.
+  V1.1 stores NULL on Studio when the issued Core exam_question_count is 0.
+  Core stored exam_question_count remains 0.
 
 GitHub SQL candidate commit SHA
-  dfca7316dd497eb421d9a48189c0cd8cdfcdb20e
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221060000_academy_studio_media_storage_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221060000_academy_studio_media_storage_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
-GitHub documentation follow-up commit SHA
-  c92c96fc8e849934c82778df28442fdff94b7034
-  https://github.com/aipify-project/aipify-platform/blob/c92c96fc8e849934c82778df28442fdff94b7034/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/c92c96fc8e849934c82778df28442fdff94b7034/docs/platform/AIPIFY_AGENT_7_V7_APPROVED_SELLER_ACADEMY_COORDINATION.text
-
+  recorded in the documentation follow-up commit
 Proposed tokens, unused until the owner quotes them exactly:
-  YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
-  YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
+  YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
+  YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
 
 The combined pack:
   allows pass mark 0-100 and stores exam_question_count
