@@ -66,6 +66,14 @@ assert.equal(branding.allowRemoveVendorAttribution, false);
 assert.deepEqual(branding.programLocales, ["en", "no", "sv", "da", "pl", "uk", "es"]);
 const valid = validateSalesPartnerWhiteLabel(branding);
 assert.equal(valid.ok, true);
+const missingLocales = validateSalesPartnerWhiteLabel({
+  ...branding,
+  programLocales: undefined,
+});
+assert.equal(missingLocales.ok, true);
+if (missingLocales.ok) {
+  assert.deepEqual(missingLocales.value.programLocales, ["en", "no", "sv", "da", "pl", "uk", "es"]);
+}
 const invalid = validateSalesPartnerWhiteLabel({ ...branding, primaryColor: "bad" });
 assert.equal(invalid.ok, false);
 if (!invalid.ok) assert.ok(invalid.issues.includes("invalid_primary_color"));

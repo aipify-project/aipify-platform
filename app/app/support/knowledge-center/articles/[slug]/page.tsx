@@ -47,6 +47,7 @@ export default async function AppSupportKnowledgeArticlePage({ params }: PagePro
         faqTitle: hubLabels.faqTitle,
         readingTimeLabel: hubLabels.readingTimeLabel,
         publishedLabel: hubLabels.publishedLabel,
+        askCompanion: t("customerApp.portalStructure.knowledge.askCompanion"),
       }}
     />
   );

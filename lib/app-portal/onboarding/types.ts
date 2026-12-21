@@ -72,6 +72,7 @@ export type OnboardingLabels = {
   breadcrumbSupport: string;
   breadcrumbGettingStarted: string;
   backToSupport: string;
+  askKompis: string;
   sections: {
     progress: string;
     nextAction: string;

@@ -20,6 +20,7 @@ export function buildSupportHistoryLabels(t: Translator): SupportHistoryLabels {
     errorBody: t(`${p}.errorBody`),
     retry: t(`${p}.retry`),
     backToOverview: t(`${p}.backToOverview`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     sections: {
       overview: t(`${p}.sections.overview`),
       filters: t(`${p}.sections.filters`),

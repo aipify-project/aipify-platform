@@ -14,6 +14,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppEmptyState, AppErrorState, AppLoadingState } from "@/components/app/design";
 import { SemanticBadge } from "@/components/ui/semantic-badge";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { formatDateTime } from "@/lib/i18n/format-date";
 import {
   GETTING_STARTED_SUPPORT_HREF,
@@ -173,16 +174,26 @@ export function GettingStartedPanel({ labels, locale, webAppResource }: Props) {
         >
           ← {labels.backToSupport}
         </Link>
-        <div className="space-y-2">
-          <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
-          <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
-          <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-2">
+            <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
+            <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
+            <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
       </header>
 
       {showStartEmpty ? (
         <div className="space-y-4">
           <AppEmptyState title={labels.empty.title} description={labels.empty.body} />
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
           <button
             type="button"
             disabled={busy}

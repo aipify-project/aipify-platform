@@ -123,4 +123,23 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   );
   assert.doesNotMatch(brandingPanel, /CORE_LOCALES/);
   assert.doesNotMatch(brandingPanel, /defaultLocale: "en"/);
+  const brandingLogoRoute = readFileSync(
+    join(process.cwd(), "app/api/app/sales-partner/branding/logo/route.ts"),
+    "utf8",
+  );
+  assert.doesNotMatch(brandingLogoRoute, /program_locales \?\? \["en"\]/);
+  assert.match(brandingLogoRoute, /defaultSalesPartnerWhiteLabel\(\)\.programLocales/);
+  const platformEmailStudio = readFileSync(
+    join(process.cwd(), "components/platform/communications/PlatformEmailStudioWorkspace.tsx"),
+    "utf8",
+  );
+  assert.match(platformEmailStudio, /fetchClientActiveLocales/);
+  const platformEmailStudioSession = readFileSync(
+    join(process.cwd(), "lib/email-studio/platform-workspace.ts"),
+    "utf8",
+  );
+  assert.doesNotMatch(
+    platformEmailStudioSession,
+    /supportedEmailStudioLocales\(\)\.includes\(input\.locale as Locale\)/,
+  );
 });

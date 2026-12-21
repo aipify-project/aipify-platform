@@ -36,7 +36,7 @@ SHA256 45276557afc9d21904447b09a073e3e967a27f7f596e5a12e20619c3330599a0
 Rollback restores the previous persist and session functions and drops the locale column.
 Existing guest tokens and ticket messages stay in place.
 
-OBSERVED PREFLIGHT 21.12.2026
+OBSERVED PREFLIGHT 21.12.2026, RECONFIRMED THE SAME MORNING
 Staging auedugihkduoaikfusqe:
 guest_reply_table=true
 guest_reply_session=true

@@ -13,7 +13,7 @@ export const EMAIL_STUDIO_TRANSLATION_WORKFLOW_VERSION = "1.0.0" as const;
 export type EmailStudioTranslationField = "subject" | "heading" | "body" | "ctaLabel" | "signature";
 
 export type EmailStudioLocaleVariant = {
-  locale: Locale;
+  locale: string;
   fields: Record<EmailStudioTranslationField, string>;
   status: "draft" | "reviewed" | "approved";
   source: "kompis_mock" | "manual" | "original";
@@ -30,7 +30,7 @@ export function emailStudioTranslationLocales(): readonly Locale[] {
  */
 export function draftEmailStudioLocaleVariant(input: {
   sourceDraft: EmailStudioDraft;
-  targetLocale: Locale;
+  targetLocale: string;
 }): EmailStudioLocaleVariant {
   const fields: Record<EmailStudioTranslationField, string> = {
     subject: "",
@@ -98,8 +98,9 @@ export function markEmailStudioTranslationApproved(
 
 export function buildAllLocaleTranslationDrafts(
   sourceDraft: EmailStudioDraft,
+  locales: readonly string[] = emailStudioTranslationLocales(),
 ): readonly EmailStudioLocaleVariant[] {
-  return emailStudioTranslationLocales().map((locale) =>
+  return locales.map((locale) =>
     draftEmailStudioLocaleVariant({ sourceDraft, targetLocale: locale }),
   );
 }

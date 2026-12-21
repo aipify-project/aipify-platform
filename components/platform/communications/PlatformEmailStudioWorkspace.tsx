@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Eye, Languages, RotateCcw, Sparkles } from "lucide-react";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
@@ -26,7 +26,12 @@ import {
   buildAllLocaleTranslationDrafts,
   markEmailStudioTranslationReviewed,
 } from "@/lib/email-studio/translation-workflow";
-import type { Locale } from "@/lib/i18n/config";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
+
+type StudioLocaleOption = {
+  locale: string;
+  nativeLabel: string;
+};
 
 type Labels = {
   workspaceTitle: string;
@@ -75,7 +80,12 @@ type PersistBlocker =
 
 export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
   const library = useMemo(() => listPlatformEmailStudioLibrary(), []);
-  const locales = useMemo(() => supportedEmailStudioLocales(), []);
+  const [localeDefs, setLocaleDefs] = useState<StudioLocaleOption[]>(() =>
+    supportedEmailStudioLocales().map((locale) => ({
+      locale,
+      nativeLabel: locale,
+    })),
+  );
   const [session, setSession] = useState<PlatformEmailStudioSession | null>(null);
   const [kompisAction, setKompisAction] = useState<EmailStudioKompisAction>("improve_text");
   const [translationCount, setTranslationCount] = useState(0);
@@ -85,6 +95,27 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
   const [persistError, setPersistError] = useState<string | null>(null);
 
   const preview = session ? previewPlatformEmailStudioSession(session) : null;
+  const localeOptions = useMemo(() => {
+    if (!session) return localeDefs;
+    if (localeDefs.some((def) => def.locale === session.locale)) return localeDefs;
+    return [...localeDefs, { locale: session.locale, nativeLabel: session.locale }];
+  }, [localeDefs, session]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      setLocaleDefs(
+        locales.map((row) => ({
+          locale: row.id,
+          nativeLabel: row.nativeName,
+        })),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   function blockerLabel(blocker: PersistBlocker): string | null {
     switch (blocker) {
@@ -103,7 +134,7 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
     }
   }
 
-  async function selectTemplate(templateKey: string, locale: Locale = "en") {
+  async function selectTemplate(templateKey: string, locale = "en") {
     const opened = openPlatformEmailStudioSession({ templateKey, locale });
     if ("ok" in opened && opened.ok === false) return;
     const next = opened as PlatformEmailStudioSession;
@@ -243,11 +274,11 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
                 <select
                   className="mt-1 h-11 w-full rounded-lg border border-slate-200 px-3"
                   value={session.locale}
-                  onChange={(e) => selectTemplate(session.libraryItem.templateKey, e.target.value as Locale)}
+                  onChange={(e) => selectTemplate(session.libraryItem.templateKey, e.target.value)}
                 >
-                  {locales.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
+                  {localeOptions.map((def) => (
+                    <option key={def.locale} value={def.locale}>
+                      {def.nativeLabel}
                     </option>
                   ))}
                 </select>
@@ -440,7 +471,10 @@ export function PlatformEmailStudioWorkspace({ labels }: { labels: Labels }) {
                   type="button"
                   className="mt-2 inline-flex h-11 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm"
                   onClick={() => {
-                    const variants = buildAllLocaleTranslationDrafts(session.working);
+                    const variants = buildAllLocaleTranslationDrafts(
+                      session.working,
+                      localeOptions.map((def) => def.locale),
+                    );
                     const no = variants.find((v) => v.locale === "no");
                     if (!no) return;
                     const reviewed = markEmailStudioTranslationReviewed(no);

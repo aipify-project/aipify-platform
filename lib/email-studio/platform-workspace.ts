@@ -20,6 +20,9 @@ import { planEmailStudioLocale } from "@/lib/global-language-center/email-studio
 import { SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED } from "@/lib/communication/shared-system-email-events";
 import { CORE_LOCALES, EXTENDED_LOCALES, type Locale } from "@/lib/i18n/config";
 
+const STUDIO_LOCALE_TAG_FORMAT =
+  /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?(-([a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*$/i;
+
 export const PLATFORM_EMAIL_STUDIO_WORKSPACE_VERSION = "1.0.0" as const;
 
 export const EMAIL_STUDIO_APPROVAL_STATES = [
@@ -43,7 +46,7 @@ export type PlatformEmailStudioLibraryItem = {
 
 export type PlatformEmailStudioSession = {
   libraryItem: PlatformEmailStudioLibraryItem;
-  locale: Locale;
+  locale: string;
   original: EmailStudioDraft;
   working: EmailStudioDraft;
   approvalState: EmailStudioApprovalState;
@@ -70,6 +73,13 @@ export function supportedEmailStudioLocales(): readonly Locale[] {
   return [...CORE_LOCALES, ...EXTENDED_LOCALES] as Locale[];
 }
 
+function resolvePlatformEmailStudioLocale(requested?: string): string {
+  const tag = (requested ?? "").trim().toLowerCase();
+  if (!tag) return "en";
+  if (STUDIO_LOCALE_TAG_FORMAT.test(tag)) return tag;
+  return "en";
+}
+
 export function openPlatformEmailStudioSession(input: {
   templateKey: string;
   locale?: string;
@@ -77,9 +87,7 @@ export function openPlatformEmailStudioSession(input: {
   const item = listPlatformEmailStudioLibrary().find((r) => r.templateKey === input.templateKey);
   if (!item) return { ok: false, reason: "unknown_template" };
 
-  const locale = (supportedEmailStudioLocales().includes(input.locale as Locale)
-    ? input.locale
-    : "en") as Locale;
+  const locale = resolvePlatformEmailStudioLocale(input.locale);
 
   const original = createEmailStudioDraftFromTemplate(
     item.templateKey,

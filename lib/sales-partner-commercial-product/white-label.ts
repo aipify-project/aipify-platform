@@ -179,7 +179,7 @@ export function validateSalesPartnerWhiteLabel(
     issues.push("logo_mime_rejected");
   }
 
-  const programLocales = (input.programLocales ?? ["en"]).map((l) => l.trim()).filter(Boolean);
+  const programLocales = (input.programLocales ?? [...LOCALES]).map((l) => l.trim()).filter(Boolean);
   const defaultLocale = String(input.defaultLocale ?? "en").trim();
   if (!programLocales.includes(defaultLocale)) issues.push("default_locale_not_in_program");
 
