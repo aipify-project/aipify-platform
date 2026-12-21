@@ -1378,7 +1378,7 @@
       "noFalseAlerts": "Inga falska varningar — signaler kräver källmetadata från den underliggande motorn.",
       "sensitiveDataSanitized": "Känsliga fält rensas från sammanfattningar av proaktiva signaler.",
       "roleBasedAccessActive": "Rollbaserade åtkomstbehörigheter upprätthålls för den här organisationen.",
-      "commandBriefEventsLinked": "Command Briefs proaktiva signaler är kopplade från befintliga källor för övervakning, rekommendationer och domänmotorer.",
+      "commandBriefEventsLinked": "Command Briefs proaktiva signaler är kopplade till befintliga källor för övervakning, rekommendationer och domänmotorer.",
       "commandBriefEventsAvailable": "Command Briefs proaktiva signaler är tillgängliga när proaktiva motorer är aktiverade.",
       "openProactiveCenter": "Öppna Command Brief",
       "operation": {

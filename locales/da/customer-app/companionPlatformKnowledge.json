@@ -1378,7 +1378,7 @@
       "noFalseAlerts": "Ingen falske advarsler — signaler kræver kildemetadata fra den underliggende motor.",
       "sensitiveDataSanitized": "Følsomme felter renses fra oversigter over proaktive signaler.",
       "roleBasedAccessActive": "Rollebaserede adgangstilladelser håndhæves for denne organisation.",
-      "commandBriefEventsLinked": "Command Briefs proaktive signaler er koblet fra eksisterende kilder til overvågning, anbefalinger og domænemotorer.",
+      "commandBriefEventsLinked": "Command Briefs proaktive signaler er knyttet til eksisterende kilder for overvågning, anbefalinger og domænemotorer.",
       "commandBriefEventsAvailable": "Command Briefs proaktive signaler er tilgængelige, når proaktive motorer er aktiveret.",
       "openProactiveCenter": "Åbn Command Brief",
       "operation": {

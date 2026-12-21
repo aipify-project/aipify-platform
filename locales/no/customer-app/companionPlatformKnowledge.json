@@ -1522,7 +1522,7 @@
       "signalSummaryLead": "Aipify prioriterte {count} proaktive signaler for organisasjonen din.",
       "signalSummaryExplanation": "Signaler sorteres etter alvorlighetsgrad, ferskhet, konfidens, forretningspåvirkning og uløst status — kun elementer med verifiserte kildedata vises.",
       "verifiedProvider": "Proaktiv kilde er klargjort eller verifisert for organisasjonen din.",
-      "disconnectedProvider": "Leverandørens runtime-adapter er ikke tilkoblet — kun styrt oppdagelse.",
+      "disconnectedProvider": "Leverandørens kjøretidsadapter er ikke tilkoblet — kun styrt oppdagelse.",
       "unavailableLead": "Ingen proaktiv leverandør matchet denne forespørselen for organisasjonen din.",
       "unavailableExplanation": "Proaktive funksjoner oppdages fra registrerte manifest — ingen matchet dette spørsmålet.",
       "emptySignalBasisLead": "Ingen proaktive signaler med verifisert kildedata matchet denne forespørselen.",
@@ -1540,7 +1540,7 @@
       "noFalseAlerts": "Ingen falske varsler — signaler krever kildemetadata fra underliggende motor.",
       "sensitiveDataSanitized": "Sensitive felt renses fra sammendrag av proaktive signaler.",
       "roleBasedAccessActive": "Rollebaserte tilganger håndheves for denne organisasjonen.",
-      "commandBriefEventsLinked": "Command Brief proaktive signaler er koblet fra eksisterende overvåkings-, anbefalings- og domenemotorkilder.",
+      "commandBriefEventsLinked": "Command Briefs proaktive signaler er knyttet til eksisterende kilder for overvåking, anbefalinger og domenemotorer.",
       "commandBriefEventsAvailable": "Command Brief proaktive signaler er tilgjengelige når proaktive motorer er aktivert.",
       "openProactiveCenter": "Åpne Command Brief",
       "operation": {
