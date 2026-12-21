@@ -193,6 +193,35 @@ function num(v: unknown): number | null {
   return null;
 }
 
+/**
+ * Distinct own customers with at least one qualified sale.
+ * `customer_org_id` stays on the server; the returned payload never includes it.
+ * Rejected sales do not count. A missing org id cannot be grouped and is omitted.
+ */
+export async function countCspPartnerUniqueCustomers(
+  client: CspListClient,
+  partnerId: string,
+): Promise<number> {
+  requirePartnerId(partnerId);
+  const sales = ownRows(
+    await rows(
+      client
+        .from("csp_qualified_sales")
+        .select("partner_id, customer_org_id, status")
+        .eq("partner_id", partnerId)
+        .limit(CSP_PARTNER_LIST_LIMIT),
+    ),
+    partnerId,
+  );
+  const orgs = new Set<string>();
+  for (const sale of sales) {
+    if (str(sale.status) === "rejected") continue;
+    const org = str(sale.customer_org_id);
+    if (org) orgs.add(org);
+  }
+  return orgs.size;
+}
+
 /** Own qualified sales — status, dates and commission snapshot only. */
 export async function loadCspPartnerCustomers(
   client: CspListClient,

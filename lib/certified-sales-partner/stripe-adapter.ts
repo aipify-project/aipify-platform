@@ -2,8 +2,9 @@
  * CSP ↔ Stripe adapter — PURE MAPPER ONLY.
  *
  * Documents how an already-VERIFIED Stripe invoice/charge event maps onto
- * `applyVerifiedPaidPeriod()` (payment-periods.ts), which is the single source of
- * truth for the "commission after 2nd successful paid period" rule.
+ * `applyVerifiedPaidPeriod()` (payment-periods.ts). Monthly Aipify sales earn
+ * after the 2nd successful paid period. Annual and one-time sales earn on the
+ * first confirmed paid period. Missing interval stays on the monthly path.
  *
  * Hard boundaries (do not relax without a separate owner payment-consent task):
  *  - NO Stripe SDK import, NO network call, NO live or test charge.
@@ -58,6 +59,8 @@ export type CspStripeVerifiedEventInput = {
   processedEventIds?: readonly string[];
   /** Carry over an earlier reversal-review flag so it is never silently cleared. */
   currentNeedsReversalReview?: boolean;
+  /** Aipify program interval. Missing stays on the monthly path. */
+  billingInterval?: string | null;
 };
 
 export type CspStripeMapResult =
@@ -84,6 +87,7 @@ export function mapVerifiedStripeEventToPaidPeriod(input: CspStripeVerifiedEvent
     eventPeriodOrdinal: input.periodOrdinal,
     isDuplicate,
     currentNeedsReversalReview: input.currentNeedsReversalReview,
+    billingInterval: input.billingInterval,
   };
 
   if (isIn(CSP_STRIPE_SUCCESS_EVENT_TYPES, type)) {

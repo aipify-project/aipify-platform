@@ -127,6 +127,16 @@ test("refund before earn creates no commission", () => {
   }
 });
 
+test("annual first verified invoice.paid earns on the first period", () => {
+  const r = mapVerifiedStripeEventToPaidPeriod(ev({ billingInterval: "annual" }));
+  assert.ok(r.mapped && r.kind === "paid_period");
+  if (r.mapped) {
+    assert.equal(r.state.paidPeriods, 1);
+    assert.equal(r.state.status, "earned");
+    assert.equal(r.state.newlyEarned, true);
+  }
+});
+
 test("fixture builder maps offline events without enabling live wiring", () => {
   const input = buildPaidPeriodEventFromStripeFixture(
     { eventId: "evt_fx_1", eventType: "invoice.paid", amountPaid: 4900, periodOrdinal: 1 },
