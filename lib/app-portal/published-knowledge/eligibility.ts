@@ -34,6 +34,7 @@ export function isAppPublishedKnowledgeArticleEligible(
   const visibility = list(row.visibility_purposes);
   if (row.workflow_status !== "published") return false;
   if (!audiences.includes("app_customer")) return false;
+  if (audiences.includes("public_aipify")) return false;
   if (audiences.includes("platform_admin") || audiences.includes("platform_support")) return false;
   if ((row.audience_classification_status ?? "") !== "classified") return false;
   if (!visibility.includes("faq_display")) return false;

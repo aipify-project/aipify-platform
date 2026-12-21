@@ -19,7 +19,10 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        { error: "unauthorized", error_code: "unauthorized" },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     const locale = await getLocale();
@@ -38,7 +41,7 @@ export async function GET() {
     return NextResponse.json({ products }, { headers: NO_STORE });
   } catch {
     return NextResponse.json(
-      { error: "Failed to load eligible products" },
+      { error: "read_failed", error_code: "read_failed" },
       { status: 500, headers: NO_STORE },
     );
   }

@@ -12,38 +12,42 @@ YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING was applied on Staging.
 Static verify and authz passed. Authenticated list failed:
 relation "filtered" does not exist.
 Matching rollback was applied. Reader functions are absent again.
+The same V1 token was presented again on 21.12.2026. V1 was not reapplied.
+This pack supersedes the earlier CTE repair hashes.
 
 TOKEN
 YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING
 
 ARTIFACTS
 1. docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.sql
-   SHA256 b8a295184f53c9d4483a87126d74e3268865a1da3bb3d34a00b6b36a738985cf
+   SHA256 ed72838c4b57e2eb9608be64c3c01eb9ce23f7283c04fe4e92ff5d9d05fc8f16
 2. docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.verify.sql
-   SHA256 fb7ed627d57f2fe2e591ca1fb47c95bb6688164ae34643e1a1d22dabf02650e3
+   SHA256 eae782867c710b43b2fa5f8c87188ba87494121bae83ca5c95d5287bea789d8f
 3. docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.rollback.sql
    SHA256 4a64d02cee1bfcd08fef3bed61329a2004e4d473583468f658561bffd93565c2
 4. docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.authz.sql
-   SHA256 0df79b7e1b5bd29ab255bcc9fc83b46f972d14f8a244dd8bfac18f3b30524022
+   SHA256 44bcd026bec7fa448699b9aa4913f7b9157e6f6aabb0734a41bb0b220b9d9662
 
 COMMIT
-SQL artifacts: 6d02dc895a22e9e63f8acd5e6538cfdb42658bf7
-https://github.com/aipify-project/aipify-platform/commit/6d02dc895a22e9e63f8acd5e6538cfdb42658bf7
-https://github.com/aipify-project/aipify-platform/blob/6d02dc895a22e9e63f8acd5e6538cfdb42658bf7/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.sql
-https://github.com/aipify-project/aipify-platform/blob/6d02dc895a22e9e63f8acd5e6538cfdb42658bf7/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.verify.sql
-https://github.com/aipify-project/aipify-platform/blob/6d02dc895a22e9e63f8acd5e6538cfdb42658bf7/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.rollback.sql
-https://github.com/aipify-project/aipify-platform/blob/6d02dc895a22e9e63f8acd5e6538cfdb42658bf7/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.authz.sql
-https://github.com/aipify-project/aipify-platform/blob/6d02dc895a22e9e63f8acd5e6538cfdb42658bf7/docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_RESULT.text
+SQL artifacts: a9768db45fd044ceee4938b71f4400da906e9233
+https://github.com/aipify-project/aipify-platform/commit/a9768db45fd044ceee4938b71f4400da906e9233
+https://github.com/aipify-project/aipify-platform/blob/a9768db45fd044ceee4938b71f4400da906e9233/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.sql
+https://github.com/aipify-project/aipify-platform/blob/a9768db45fd044ceee4938b71f4400da906e9233/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/a9768db45fd044ceee4938b71f4400da906e9233/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/a9768db45fd044ceee4938b71f4400da906e9233/docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/a9768db45fd044ceee4938b71f4400da906e9233/docs/platform/AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_RESULT.text
 
 SCOPE
 Keep the same APP-audience published FAQ reader contract.
 Repair list_app_portal_published_knowledge so total, items, and categories
 are computed in one WITH statement.
-No seed. No paid translation. No RLS widening. No marketing-public FAQ.
+Exclude marketing-public public_aipify articles, including dual-tagged rows.
+No seed. No paid translation. No RLS widening.
 
 APPLY ORDER
 1. Apply repair SQL on Staging after the exact token
 2. Run verify SQL; all flags true, including list_reader_keeps_cte_scope
+   and audience_excludes_public_aipify
 3. Run authz SQL; all flags true
 4. Staging authenticated test: existing account can list published APP FAQ;
    Norwegian request marks missing translation when only another locale exists;

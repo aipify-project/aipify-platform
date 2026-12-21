@@ -94,6 +94,16 @@ assert.equal(
 assert.equal(
   isAppPublishedKnowledgeArticleEligible({
     workflow_status: "published",
+    audiences: ["app_customer", "public_aipify"],
+    audience_classification_status: "classified",
+    visibility_purposes: ["faq_display"],
+    program_scope: null,
+  }),
+  false,
+);
+assert.equal(
+  isAppPublishedKnowledgeArticleEligible({
+    workflow_status: "published",
     audiences: ["app_customer", "platform_admin"],
     audience_classification_status: "classified",
     visibility_purposes: ["faq_display"],
@@ -160,6 +170,17 @@ assert.match(knowledgeSql, /app_customer/);
 assert.match(knowledgeSql, /faq_display/);
 assert.match(knowledgeSql, /classified/);
 assert.doesNotMatch(knowledgeSql, /public_aipify/);
+
+const knowledgeRepairSql = readFileSync(
+  join(
+    process.cwd(),
+    "docs/platform/sql-candidates/20261221011500_app_published_knowledge_reader_v1_cte_repair.sql",
+  ),
+  "utf8",
+);
+assert.match(knowledgeRepairSql, /app_customer/);
+assert.match(knowledgeRepairSql, /public_aipify/);
+assert.match(knowledgeRepairSql, /into v_total, v_items, v_categories/);
 
 const articlePage = readFileSync(
   join(process.cwd(), "app/app/support/knowledge/[id]/page.tsx"),
