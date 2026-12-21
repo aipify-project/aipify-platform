@@ -1,12 +1,15 @@
 import { CertifiedSalesPartnerHelpPanel } from "@/components/partners-portal/CertifiedSalesPartnerHelpPanel";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { buildCspHelpLabels } from "@/lib/partners-portal/csp-section-labels";
+import { loadAppPendingSellerHelpLocked } from "@/lib/sales-partner-commercial-product/load-app-pending-seller-help-gate";
+import { hidePendingSellerHelpOperationalCtas } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
 
 const APP_NS = "customerApp.salesPartnerCommercial.approvedSeller";
 
 export default async function SalesPartnerHelpPage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/help");
+  const pendingHelpLocked = await loadAppPendingSellerHelpLocked();
   return renderAppSellerSection({
     titleKey: "helpTitle",
     subtitleKey: "helpIntro",
@@ -53,6 +56,9 @@ export default async function SalesPartnerHelpPage() {
         const copy = sectionCopy[section.id];
         return copy ? { ...section, ...copy } : section;
       });
+      if (pendingHelpLocked) {
+        labels.sections = hidePendingSellerHelpOperationalCtas(labels.sections);
+      }
       labels.sharedAppTitle = tApp(`${APP_NS}.helpSharedTitle`);
       const sharedCopy: Record<string, { title: string; body: string; cta: string }> = {
         profile: {

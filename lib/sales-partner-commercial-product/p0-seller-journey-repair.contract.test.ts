@@ -124,6 +124,14 @@ assert.match(read("app/app/sales-partner/help/page.tsx"), /renderAppSellerSectio
 assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSalesLinksBody/);
 assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSharedProfileBody/);
 assert.match(read("app/app/sales-partner/help/page.tsx"), /helpAcademyBody/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /hidePendingSellerHelpOperationalCtas/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /loadAppPendingSellerHelpLocked/);
+assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /pendingHelpLocked/);
+assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /pendingHelpLocked/);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerGettingStartedPanel.tsx"),
+  /pendingHelpLocked/,
+);
 assert.match(read("app/app/sales-partner/help/page.tsx"), /helpContactBody/);
 assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSharedTitle/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /Platform Admin/);
