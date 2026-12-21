@@ -126,6 +126,7 @@ for (const [locale, needle] of Object.entries(pendingHomeCopyNeedles)) {
         homeAttentionBody: string;
         homeAttentionTitle: string;
         homeStatus: string;
+        profileBody: string;
       };
     };
   };
@@ -135,10 +136,11 @@ for (const [locale, needle] of Object.entries(pendingHomeCopyNeedles)) {
     assert.match(copy.nextPending.toLowerCase(), /under review/);
     assert.match(copy.homeAttentionTitle.toLowerCase(), /under review/);
     assert.match(copy.homeAttentionBody.toLowerCase(), /under review|being reviewed/);
+    assert.match(copy.profileBody.toLowerCase(), /under review/);
   } else {
-    for (const value of [copy.nextPending, copy.homeAttentionBody, copy.homeAttentionTitle, copy.homeStatus]) {
+    for (const value of [copy.nextPending, copy.homeAttentionBody, copy.homeAttentionTitle, copy.homeStatus, copy.profileBody]) {
       assert.match(value.toLowerCase(), new RegExp(needle), locale);
-      assert.doesNotMatch(value, /til vurdering|granskas|weryfikacji|розглядають|being reviewed/);
+      assert.doesNotMatch(value, /til vurdering|granskas|weryfikacji|розглядають|being reviewed|søknaden behandles|ansökan behandlas|ansøgningen behandles/);
     }
   }
   const growth = JSON.parse(

@@ -1059,7 +1059,7 @@
       "recruitBenefitOverview": "Resumen de ventas, comisiones y pagos.",
       "recruitCta": "Solicitar ser vendedor de Aipify",
       "applicationPending": "Solicitud enviada",
-      "applicationPendingBody": "Su solicitud para ser vendedor de Aipify está en revisión. No puede enviar otra solicitud mientras esta esté pendiente.",
+      "applicationPendingBody": "Su solicitud para ser vendedor de Aipify está en revisión. No puede enviar otra solicitud mientras esta esté en revisión.",
       "approvedNotCertified": "Está aprobado. Complete la certificación requerida de Academy antes de que estén disponibles los enlaces de venta de cada producto.",
       "suspended": "El acceso de vendedor de Aipify está suspendido. Los registros financieros históricos siguen disponibles según la política.",
       "commissionMustConfigure": "Debe configurarse la comisión",
