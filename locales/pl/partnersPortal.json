@@ -311,7 +311,7 @@
         "contactCta": "Skontaktuj się z Aipify",
         "under_review": {
           "title": "Twoje zgłoszenie jest w trakcie rozpatrywania",
-          "body": "Aipify otrzymało Twoje zgłoszenie i oczekuje ono na zatwierdzenie. Academy otworzy się po zatwierdzeniu. Linki sprzedażowe i prowizje pozostają zamknięte do ukończenia certyfikacji.",
+          "body": "Aipify otrzymała Twoje zgłoszenie i oczekuje ono na zatwierdzenie. Po zatwierdzeniu może otworzyć się szkolenie Academy. Osobiste linki sprzedażowe, uprawnienia do sprzedaży i prowizje pozostają zamknięte, dopóki wymagana certyfikacja nie zostanie ukończona.",
           "next": "Teraz nie musisz nic robić. Poinformujemy Cię o decyzji, a na tę stronę możesz wrócić w dowolnym momencie."
         },
         "needs_information": {
@@ -586,7 +586,7 @@
       "balanceNone": "Brak zarejestrowanej prowizji",
       "nextTitle": "Zalecany następny krok",
       "nextBody": {
-        "awaiting_approval": "Aipify rozpatruje Twoje zgłoszenie. Po zatwierdzeniu będziesz mógł się szkolić i tworzyć linki sprzedażowe.",
+        "awaiting_approval": "Twój wniosek jest w trakcie rozpatrywania. Po zatwierdzeniu możesz rozpocząć szkolenie Academy. Osobiste linki sprzedażowe pozostają zamknięte, dopóki certyfikacja nie zostanie ukończona.",
         "provide_information": "Aipify potrzebuje dodatkowych informacji, zanim zgłoszenie będzie mogło zostać zatwierdzone. Szczegóły znajdziesz w e-mailu.",
         "not_active": "Twoje konto partnera jest obecnie nieaktywne. Skontaktuj się z Aipify, jeśli masz pytania.",
         "train": "Rozpocznij Aipify Academy. Po zdaniu testu produktowego możesz tworzyć własne linki sprzedażowe.",

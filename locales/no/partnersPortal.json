@@ -435,7 +435,7 @@
         "contactCta": "Kontakt Aipify",
         "under_review": {
           "title": "Søknaden din er under behandling",
-          "body": "Aipify har mottatt søknaden din, og den venter på godkjenning. Academy åpnes etter godkjenning. Salgslenker og provisjon forblir stengt til sertifiseringen er fullført.",
+          "body": "Aipify har mottatt søknaden din, og den venter på godkjenning. Etter godkjenning kan Academy-opplæringen åpnes. Personlige salgslenker, salgsrettigheter og provisjon forblir stengt til nødvendig sertifisering er fullført.",
           "next": "Du trenger ikke gjøre noe nå. Du får beskjed når det foreligger en beslutning, og du kan komme tilbake til denne siden når som helst."
         },
         "needs_information": {
@@ -710,7 +710,7 @@
       "balanceNone": "Ingen provisjon registrert ennå",
       "nextTitle": "Anbefalt neste steg",
       "nextBody": {
-        "awaiting_approval": "Aipify vurderer søknaden din. Du kan starte opplæring og lage salgslenker når du er godkjent.",
+        "awaiting_approval": "Søknaden er under behandling. Etter godkjenning kan du starte Academy-opplæring. Personlige salgslenker forblir stengt til sertifiseringen er fullført.",
         "provide_information": "Aipify trenger litt mer informasjon før søknaden kan godkjennes. Se e-posten din for detaljer.",
         "not_active": "Partnerkontoen din er ikke aktiv for øyeblikket. Ta kontakt med Aipify hvis du har spørsmål.",
         "train": "Start Aipify Academy. Når du har bestått produkttesten, kan du lage dine egne salgslenker.",

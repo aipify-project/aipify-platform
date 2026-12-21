@@ -435,7 +435,7 @@
         "contactCta": "Contact Aipify",
         "under_review": {
           "title": "Your application is under review",
-          "body": "Aipify has received your application and it is awaiting approval. Academy opens after approval. Sales links and commissions stay closed until certification is complete.",
+          "body": "Aipify has received your application and it is awaiting approval. After approval, Academy training can open. Personal sales links, selling rights, and commissions stay closed until the required certification is complete.",
           "next": "No action is needed from you right now. You will be notified when there is a decision, and you can return to this page at any time."
         },
         "needs_information": {
@@ -710,7 +710,7 @@
       "balanceNone": "No commission recorded yet",
       "nextTitle": "Recommended next step",
       "nextBody": {
-        "awaiting_approval": "Aipify is reviewing your application. You will be able to train and create sales links once you are approved.",
+        "awaiting_approval": "Your application is under review. After approval you can start Academy training. Personal sales links stay closed until certification is complete.",
         "provide_information": "Aipify needs a little more information before your application can be approved. Please check your email for details.",
         "not_active": "Your partner account is not active at the moment. Contact Aipify if you have questions.",
         "train": "Start the Aipify Academy. Once you pass the product test, you can create your own sales links.",
