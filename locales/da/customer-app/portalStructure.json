@@ -1576,7 +1576,7 @@
     },
     "executiveInsights": {
       "title": "Ledelsesindsigt",
-      "subtitle": "En kortfattet oversigt over organisationsmæssig sundhed, prioriteter, risici, muligheder, og anbefalede næste trin af beslutningsstøtte, ikke analytiker.",
+      "subtitle": "Et kortfattet overblik over organisationens sundhed, prioriteter, risici, muligheder og anbefalede næste skridt — beslutningsstøtte, ikke analyse.",
       "loading": "Aipify forbereder din ledelsesindsigt…",
       "principle": "Ledelsesindsigt støtter beslutninger. Endelige beslutninger forbliver under menneskelig kontrol.",
       "accessDeniedTitle": "Krævet adgang til den daglige drift",
@@ -1614,7 +1614,7 @@
         "businessPacksInstalled": "Installeret Business Packs",
         "tasksCompleted": "Fuldførte opgaver",
         "majorEvents": "Større operationelle begivenheder",
-        "billingEvents": "Afbildning"
+        "billingEvents": "Faktureringshændelser"
       },
       "recommendation": {
         "why": "Hvorfor",

@@ -1610,7 +1610,7 @@
         "businessPacksInstalled": "Business Packs installert",
         "tasksCompleted": "Fullførte oppgaver",
         "majorEvents": "Store operasjonelle hendelser",
-        "billingEvents": "Fakturering"
+        "billingEvents": "Faktureringshendelser"
       },
       "recommendation": {
         "why": "Hvorfor",
@@ -1627,7 +1627,7 @@
         "whatIs": "Hva er Ledelsesinnsikt?",
         "whatIsAnswer": "Ledelsesinnsikt gir ledere en kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalte neste trinn som genereres fra aktivitet over hele Aipify-økosystemet.",
         "autoDecisions": "Tar Ledelsesinnsikt beslutninger automatisk?",
-        "autoDecisionsAnswer": "Nei. Ledelsesinnsikt støtter beslutningstaking ved å presentere informasjon og anbefalinger.",
+        "autoDecisionsAnswer": "Nei. Ledelsesinnsikt støtter beslutningstaking ved å presentere informasjon og anbefalinger. De endelige beslutningene forblir under menneskelig kontroll.",
         "updateFrequency": "Hvor ofte oppdateres Ledelsesinnsikt?",
         "updateFrequencyAnswer": "Innsiktene oppdateres automatisk etter hvert som det oppstår nye hendelser i hele organisasjonen."
       },

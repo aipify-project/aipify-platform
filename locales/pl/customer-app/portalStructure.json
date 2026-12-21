@@ -111,7 +111,7 @@
     },
     "executiveInsights": {
       "title": "Wnioski zarządcze",
-      "subtitle": "Zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecił dalsze kroki w zakresie wspierania decyzji, a nie analizy.",
+      "subtitle": "Zwięzły przegląd kondycji organizacji, priorytetów, ryzyk, szans i zalecanych kolejnych kroków — wsparcie decyzji, nie analityka.",
       "loading": "Aipify przygotowuje wnioski zarządcze…",
       "principle": "Wnioski zarządcze wspiera podejmowanie decyzji. Ostateczne decyzje pozostają pod kontrolą człowieka.",
       "accessDeniedTitle": "Wymagany dostęp wykonawczy",
@@ -149,7 +149,7 @@
         "businessPacksInstalled": "Zainstalowany Business Packs",
         "tasksCompleted": "Zadania zakończone",
         "majorEvents": "Główne zdarzenia operacyjne",
-        "billingEvents": "Wypłata należności"
+        "billingEvents": "Zdarzenia rozliczeniowe"
       },
       "recommendation": {
         "why": "Dlaczego?",
