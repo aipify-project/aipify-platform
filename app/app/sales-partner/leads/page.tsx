@@ -19,6 +19,7 @@ export default async function SalesPartnerLeadsPage() {
           locale={locale}
           guide={buildSectionHero(t, "leads")}
           emptyModel={buildEmptyModel(t, "leads", "/app/sales-partner/links")}
+          hideHeader
         />
       );
     },

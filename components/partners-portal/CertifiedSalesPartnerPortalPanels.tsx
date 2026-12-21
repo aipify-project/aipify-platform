@@ -1055,11 +1055,13 @@ export function CertifiedSalesPartnerSalesPanel({
   locale,
   guide,
   emptyModel,
+  hideHeader = false,
 }: {
   labels: CspSalesLabels;
   locale: string;
   guide?: SalesHeroModel;
   emptyModel?: EmptyStateModel;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const names = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
@@ -1067,20 +1069,24 @@ export function CertifiedSalesPartnerSalesPanel({
   if (!portal) return null;
 
   return (
-    <section className="space-y-5" aria-labelledby="csp-sales-title">
+    <section className="space-y-5" aria-labelledby={hideHeader ? undefined : "csp-sales-title"}>
       {guide ? <SalesExperienceHero hero={guide} /> : null}
       <div className={CARD}>
-      <h2 id="csp-sales-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-        {labels.title}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+      {hideHeader ? null : (
+        <>
+          <h2 id="csp-sales-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        </>
+      )}
       <div className="mt-4">
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
         {state.phase === "ready" && state.rows.length === 0 ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
-            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/partners/marketing/product-catalog" />
+            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/products" />
           )
         ) : null}
         {state.phase === "ready" && state.rows.length > 0 ? (

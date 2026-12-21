@@ -2051,6 +2051,7 @@
       "leadsIntro": "Registrations that came through your personal sales links in the published attribution period.",
       "customersTitle": "My customers",
       "customersIntro": "Customers linked to you, with sale status and qualification from the published product terms.",
+      "customersQualificationNote": "Commission follows the published terms for the selected product. Status cannot be changed on this page.",
       "salesListTitle": "My sales",
       "salesListIntro": "Registered sales stay pending until the published product commission terms are met.",
       "linksTitle": "My sales links",

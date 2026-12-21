@@ -33,12 +33,16 @@ export default async function SalesPartnerCustomersPage() {
       const labels = buildCspCustomersLabels(t);
       labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersTitle");
       labels.intro = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersIntro");
+      labels.qualificationNote = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersQualificationNote",
+      );
       return (
         <CertifiedSalesPartnerCustomersPanel
           labels={labels}
           locale={locale}
           guide={buildSectionHero(t, "customers")}
           emptyModel={buildEmptyModel(t, "customers", "/app/sales-partner/links")}
+          hideHeader
         />
       );
     },

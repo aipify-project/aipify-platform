@@ -2050,6 +2050,7 @@
       "leadsIntro": "Registreringer som kom via dine personlige salgslenker i den publiserte tilordningsperioden.",
       "customersTitle": "Dine kunder",
       "customersIntro": "Kunder knyttet til deg, med salgsstatus og kvalifisering etter de publiserte produktvilkårene.",
+      "customersQualificationNote": "Provisjonen følger de publiserte vilkårene for valgt produkt. Status kan ikke endres på denne siden.",
       "salesListTitle": "Mine salg",
       "salesListIntro": "Registrerte salg venter til vilkårene i den publiserte produktprovisjonen er oppfylt.",
       "linksTitle": "Mine salgslenker",

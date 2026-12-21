@@ -78,11 +78,13 @@ export function CertifiedSalesPartnerCustomersPanel({
   locale,
   guide,
   emptyModel,
+  hideHeader = false,
 }: {
   labels: CspCustomersLabels;
   locale: string;
   guide?: import("./sales-experience").SalesHeroModel;
   emptyModel?: import("./sales-experience").EmptyStateModel;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
@@ -113,11 +115,15 @@ export function CertifiedSalesPartnerCustomersPanel({
   return (
     <div className="space-y-5">
       {guide ? <SalesExperienceHero hero={guide} /> : null}
-    <section className={CARD} aria-labelledby="csp-customers-title">
-      <h2 id="csp-customers-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-        {labels.title}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+    <section className={CARD} aria-labelledby={hideHeader ? undefined : "csp-customers-title"}>
+      {hideHeader ? null : (
+        <>
+          <h2 id="csp-customers-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        </>
+      )}
       <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.qualificationNote}</p>
 
       <div className="mt-4">
@@ -127,7 +133,7 @@ export function CertifiedSalesPartnerCustomersPanel({
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
-            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/partners/referrals/links" />
+            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/links" />
           )
         ) : null}
 

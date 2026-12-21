@@ -1530,6 +1530,7 @@
       "leadsIntro": "Registros que llegaron a través de tus enlaces de ventas personales en el periodo de atribución publicado.",
       "customersTitle": "Mis clientes",
       "customersIntro": "Clientes vinculados a ti, con estado de venta y cualificación según las condiciones publicadas del producto.",
+      "customersQualificationNote": "La comisión sigue las condiciones publicadas del producto seleccionado. El estado no se puede cambiar en esta página.",
       "salesListTitle": "Mis ventas",
       "salesListIntro": "Las ventas registradas permanecen pendientes hasta que se cumplan las condiciones de comisión publicadas del producto.",
       "linksTitle": "Mis enlaces de ventas",

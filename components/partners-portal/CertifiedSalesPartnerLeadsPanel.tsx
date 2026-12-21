@@ -72,11 +72,13 @@ export function CertifiedSalesPartnerLeadsPanel({
   locale,
   guide,
   emptyModel,
+  hideHeader = false,
 }: {
   labels: CspLeadsLabels;
   locale: string;
   guide?: import("./sales-experience").SalesHeroModel;
   emptyModel?: import("./sales-experience").EmptyStateModel;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
@@ -109,11 +111,15 @@ export function CertifiedSalesPartnerLeadsPanel({
   return (
     <div className="space-y-5">
       {guide ? <SalesExperienceHero hero={guide} /> : null}
-    <section className={CARD} aria-labelledby="csp-leads-title">
-      <h2 id="csp-leads-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-        {labels.title}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+    <section className={CARD} aria-labelledby={hideHeader ? undefined : "csp-leads-title"}>
+      {hideHeader ? null : (
+        <>
+          <h2 id="csp-leads-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        </>
+      )}
 
       <div className="mt-4">
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
@@ -122,7 +128,7 @@ export function CertifiedSalesPartnerLeadsPanel({
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
-            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/partners/referrals/links" />
+            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/links" />
           )
         ) : null}
 

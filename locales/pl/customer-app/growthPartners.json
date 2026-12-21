@@ -1644,6 +1644,7 @@
       "leadsIntro": "Rejestracje, które przyszły przez Twoje osobiste linki sprzedaży w opublikowanym okresie przypisania.",
       "customersTitle": "Moi klienci",
       "customersIntro": "Klienci powiązani z Tobą, ze statusem sprzedaży i kwalifikacją według opublikowanych warunków produktu.",
+      "customersQualificationNote": "Prowizja wynika z opublikowanych warunków wybranego produktu. Statusu nie można zmienić na tej stronie.",
       "salesListTitle": "Moja sprzedaż",
       "salesListIntro": "Zarejestrowana sprzedaż pozostaje oczekująca, dopóki nie zostaną spełnione opublikowane warunki prowizji produktu.",
       "linksTitle": "Moje linki sprzedaży",

@@ -19,6 +19,7 @@ export default async function SalesPartnerPipelinePage() {
           locale={locale}
           guide={buildSectionHero(t, "sales")}
           emptyModel={buildEmptyModel(t, "sales", "/app/sales-partner/products")}
+          hideHeader
         />
       );
     },

@@ -49,7 +49,11 @@ export default async function SalesPartnerMessagesPage() {
       titleKey: "messagesTitle",
       subtitleKey: "messagesIntro",
       children: ({ locale, t }) => (
-        <PartnersMessagesCenterPanel locale={locale} labels={buildPartnersPortalMessagesLabels(t)} />
+        <PartnersMessagesCenterPanel
+          locale={locale}
+          labels={buildPartnersPortalMessagesLabels(t)}
+          hideHeader
+        />
       ),
     });
   }
