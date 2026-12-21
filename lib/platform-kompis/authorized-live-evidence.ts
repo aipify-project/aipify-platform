@@ -273,12 +273,12 @@ export function buildKompisWebPlanDiffEvidence(locale: string): LiveEvidencePack
 
   const draft = isNoFamily(locale)
     ? `Kompis Web Standard koster ${stdMonth.amountDisplay} NOK/mnd (${stdYear.amountDisplay} NOK/år). Pro koster ${proMonth.amountDisplay} NOK/mnd (${proYear.amountDisplay} NOK/år). Prisforskjell: ${monthDiff} NOK/mnd og ${yearDiff} NOK/år. Kapasitet: Standard ${truth.paidAnswerQuota} svar, Pro ${truth.proAnswerQuota} svar (katalog).`
-    : `Buddy Web Standard is ${stdMonth.amountDisplay} NOK/month (${stdYear.amountDisplay} NOK/year). Pro is ${proMonth.amountDisplay} NOK/month (${proYear.amountDisplay} NOK/year). Difference: ${monthDiff} NOK/month and ${yearDiff} NOK/year. Capacity: Standard ${truth.paidAnswerQuota} answers, Pro ${truth.proAnswerQuota} answers (catalog).`;
+    : `Kompis Web Standard is ${stdMonth.amountDisplay} NOK/month (${stdYear.amountDisplay} NOK/year). Pro is ${proMonth.amountDisplay} NOK/month (${proYear.amountDisplay} NOK/year). Difference: ${monthDiff} NOK/month and ${yearDiff} NOK/year. Capacity: Standard ${truth.paidAnswerQuota} answers, Pro ${truth.proAnswerQuota} answers (catalog).`;
 
   const productCards: KompisCatalogProductCard[] = [
     {
       id: "kompis_web_standard",
-      title: isNoFamily(locale) ? "Kompis Web Standard" : "Buddy Web Standard",
+      title: "Kompis Web Standard",
       state: "not_licensed",
       lifetime: false,
       priceLabel: `${stdMonth.amountDisplay} NOK/mnd`,
@@ -288,7 +288,7 @@ export function buildKompisWebPlanDiffEvidence(locale: string): LiveEvidencePack
     },
     {
       id: "kompis_web_pro",
-      title: isNoFamily(locale) ? "Kompis Web Pro" : "Buddy Web Pro",
+      title: "Kompis Web Pro",
       state: "not_licensed",
       lifetime: false,
       priceLabel: `${proMonth.amountDisplay} NOK/mnd`,
@@ -302,7 +302,7 @@ export function buildKompisWebPlanDiffEvidence(locale: string): LiveEvidencePack
     facts,
     naturalDraft: draft,
     sourceId: "kompis-web-plan-diff",
-    sourceLabel: isNoFamily(locale) ? "Kompis Web priser" : "Buddy Web pricing",
+    sourceLabel: isNoFamily(locale) ? "Kompis Web priser" : "Kompis Web pricing",
     actionKeys: ["public.kompisWeb", "platform.sellersOverview"],
     productCards,
   });
@@ -565,8 +565,8 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
     : [
         "One technology. Your companion, fitted to the task.",
         "Buddy in Aipify helps you use Aipify within your access.",
-        "Buddy Web helps website visitors with approved knowledge — public/customer installation. It is not an administrator and not the full Aipify toolkit.",
-        "Buddy Business helps employees internally with role-based access — not the same as the Web widget.",
+        "Kompis Web helps website visitors with approved knowledge — public/customer installation. It is not an administrator and not the full Aipify toolkit.",
+        "Kompis Bedrift helps employees internally with role-based access — not the same as the Web widget.",
         "Buddy in Platform is Aipify’s administrative assistant for authorized operators, not an extra commercial package.",
         web?.answer ?? "",
         bedrift?.answer ?? "",
@@ -578,7 +578,7 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
   const productCards: KompisCatalogProductCard[] = [
     {
       id: "kompis_web",
-      title: isNoFamily(locale) ? "Kompis Web" : "Buddy Web",
+      title: "Kompis Web",
       state: "not_licensed",
       lifetime: false,
       priceLabel: null,
@@ -588,7 +588,7 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
     },
     {
       id: "kompis_bedrift",
-      title: isNoFamily(locale) ? "Kompis Bedrift" : "Buddy Business",
+      title: "Kompis Bedrift",
       state: "not_licensed",
       lifetime: false,
       priceLabel: null,
@@ -602,7 +602,7 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
     facts,
     naturalDraft: draft,
     sourceId: "web-vs-bedrift-catalog",
-    sourceLabel: isNoFamily(locale) ? "Kompis Web og Bedrift" : "Buddy Web and Business",
+    sourceLabel: isNoFamily(locale) ? "Kompis Web og Bedrift" : "Kompis Web and Kompis Bedrift",
     actionKeys: ["public.kompisWeb", "public.start"],
     productCards,
   });
@@ -620,12 +620,12 @@ export function buildEcommerceHelpEvidence(locale: string): LiveEvidencePack {
   ];
   const draft = isNoFamily(locale)
     ? "Driver du nettbutikk, kan Kompis Web hjelpe besøkende med produkt-, frakt- og retursvar fra godkjent kunnskap på nettstedet — uten at de må logge inn i Aipify. Interne ansatte kan bruke Kompis Bedrift når dere trenger rollebasert intern hjelp. Sales Partner er aktuelt bare hvis bedriften skal kjøre eget selgerprogram — det er ikke det samme som Web. Jeg beskriver bare integrasjoner som faktisk er tilgjengelige i Core."
-    : "If you run an online store, Buddy Web can help visitors with product, shipping, and returns answers from approved site knowledge — without logging into Aipify. Internal staff can use Buddy Business for role-based internal help. Sales Partner only applies if the company wants its own seller program — that is not the same as Web. I only describe integrations that are genuinely available in Core.";
+    : "If you run an online store, Kompis Web can help visitors with product, shipping, and returns answers from approved site knowledge — without logging into Aipify. Internal staff can use Kompis Bedrift for role-based internal help. Sales Partner only applies if the company wants its own seller program — that is not the same as Web. I only describe integrations that are genuinely available in Core.";
 
   const productCards: KompisCatalogProductCard[] = [
     {
       id: "kompis_web",
-      title: isNoFamily(locale) ? "Kompis Web" : "Buddy Web",
+      title: "Kompis Web",
       state: "not_licensed",
       lifetime: false,
       priceLabel: web.plans[0]
@@ -637,7 +637,7 @@ export function buildEcommerceHelpEvidence(locale: string): LiveEvidencePack {
     },
     {
       id: "kompis_bedrift",
-      title: isNoFamily(locale) ? "Kompis Bedrift" : "Buddy Business",
+      title: "Kompis Bedrift",
       state: "not_licensed",
       lifetime: false,
       priceLabel: bedrift.plans[0]

@@ -1460,7 +1460,7 @@
     "previewFull": "Página completa",
     "approvalRequired": "La publicación sigue requiriendo tu aprobación explícita.",
     "requestPublish": "Solicitar aprobación de publicación",
-    "entitlementRequired": "Se requiere una suscripción activa de Buddy Web para crear sitios aquí.",
+    "entitlementRequired": "Se requiere una suscripción activa de Kompis Web para crear sitios aquí.",
     "emptyTitle": "Aún no hay borrador",
     "emptyBody": "Describe tu sitio arriba. Buddy creará páginas editables, navegación y diseño en Page Studio.",
     "generateError": "Buddy no pudo crear el borrador. Inténtalo de nuevo o ajusta la solicitud.",

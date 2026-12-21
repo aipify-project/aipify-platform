@@ -1541,7 +1541,7 @@
     "previewFull": "Pełna strona",
     "approvalRequired": "Publikacja nadal wymaga Twojej wyraźnej zgody.",
     "requestPublish": "Poproś o zgodę na publikację",
-    "entitlementRequired": "Do tworzenia stron potrzebna jest aktywna subskrypcja Buddy Web.",
+    "entitlementRequired": "Do tworzenia stron potrzebna jest aktywna subskrypcja Kompis Web.",
     "emptyTitle": "Brak szkicu",
     "emptyBody": "Opisz stronę powyżej. Buddy utworzy edytowalne strony, nawigację i wygląd w Page Studio.",
     "generateError": "Buddy nie mógł utworzyć szkicu. Spróbuj ponownie lub zmień prośbę.",

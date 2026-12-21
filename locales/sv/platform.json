@@ -119,7 +119,7 @@
       "saleProducts": {
         "sales_partner": "Sales Partner",
         "kompis_web": "Kompis Web",
-        "kompis_bedrift": "Kompis Företag",
+        "kompis_bedrift": "Kompis Bedrift",
         "design_pack": "Designpaket",
         "app_subscription": "APP-prenumeration"
       },
@@ -1122,7 +1122,7 @@
       "productTruthLayersNote": "Avtal, licens, rättighet, webbplats och runtime är åtskilda. Ett grönt lager aktiverar inte de andra.",
       "truthProductApp": "APP-licens",
       "truthProductWebsiteKompis": "Website Kompis",
-      "truthProductBedrift": "Kompis Företag",
+      "truthProductBedrift": "Kompis Bedrift",
       "truthProductSalesPartner": "Sales Partner",
       "truthLayerAgreement": "Avtal",
       "truthLayerEntitlement": "Rättighet",
@@ -10515,11 +10515,11 @@
       },
       "services": {
         "kompisWebStandard": {
-          "name": "Buddy Web — standard (one compatible site)",
+          "name": "Kompis Web — standard (one compatible site)",
           "description": "Bounded install and verification on one authorized domain."
         },
         "kompisWebExtended": {
-          "name": "Buddy Web — extended",
+          "name": "Kompis Web — extended",
           "description": "Extended scoped work after approved quote."
         },
         "consultingHourly": {
@@ -10541,7 +10541,7 @@
       }
     },
     "productLabels": {
-      "kompis_web": "Buddy Web",
+      "kompis_web": "Kompis Web",
       "kompis_bedrift": "Buddy Företag",
       "kompis_bedrift_app": "Buddy Företag",
       "sales_partner": "Sales Partner",
@@ -11013,8 +11013,8 @@
     "catalogUnavailable": "Produktregistret är otillgängligt. Försök igen.",
     "selectPlan": "Välj en plan",
     "dependsOn": "Beror på",
-    "productKompisWeb": "Buddy Web",
-    "productKompisBedrift": "Buddy Business",
+    "productKompisWeb": "Kompis Web",
+    "productKompisBedrift": "Kompis Bedrift",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack"
   },
