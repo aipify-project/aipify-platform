@@ -18,11 +18,11 @@ import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attributio
 
 assert.equal(resolveSellerFamilyTitle("kompis_web", "no"), "Kompis Web");
 assert.equal(resolveSellerFamilyTitle("kompis_bedrift", "no"), "Kompis Bedrift");
-assert.equal(resolveSellerFamilyTitle("kompis_web", "en"), "Kompis Web");
-assert.equal(resolveSellerFamilyTitle("kompis_bedrift", "en"), "Kompis Bedrift");
+assert.equal(resolveSellerFamilyTitle("kompis_web", "en"), "Buddy Web");
+assert.equal(resolveSellerFamilyTitle("kompis_bedrift", "en"), "Buddy Business");
 assert.equal(resolveSellerFamilyTitle("sales_partner_commercial", "en"), "Sales Partner");
 assert.notEqual(resolveSellerFamilyTitle("kompis_web", "no"), "Pro");
-assert.notEqual(resolveSellerFamilyTitle("kompis_bedrift", "en"), "Buddy Business");
+assert.notEqual(resolveSellerFamilyTitle("kompis_bedrift", "no"), "Buddy Business");
 
 const nav = buildSellerCompanyNavModel([
   {
