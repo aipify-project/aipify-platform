@@ -121,6 +121,14 @@ assert.match(
   /multiplePrograms/,
 );
 assert.match(
+  read("components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx"),
+  /labels\.sellerProductsNoIntervalVariant/,
+);
+assert.doesNotMatch(
+  read("components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx"),
+  /aria-label=\{labels\.sellerProductsNoIntervalVariant\}[\s\S]{0,80}—/,
+);
+assert.match(
   read("lib/app-portal/customer-catalog/presentation.ts"),
   /labels\.purchaseClosed/,
 );
