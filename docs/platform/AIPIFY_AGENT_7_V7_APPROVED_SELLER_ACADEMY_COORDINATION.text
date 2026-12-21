@@ -90,10 +90,10 @@ Catalog PR #1360 merged before the Kompis brand repair landed.
 Follow-up PR #1370 then landed the same Kompis brands on main.
 
 This addendum is updated onto current main
-ea9911efece6ed0c5f8f21f3a545d7146f5f4e00 by merge, without rebase.
+f468ca233c4653d9c75c024e8f96f5f18e3733d4 by merge, without rebase.
 
-APP i18n against origin/main ea9911efece6ed0c5f8f21f3a545d7146f5f4e00:
-  npm run validate:app-i18n:release -- --base ea9911efece6ed0c5f8f21f3a545d7146f5f4e00
+APP i18n against origin/main f468ca233c4653d9c75c024e8f96f5f18e3733d4:
+  npm run validate:app-i18n:release -- --base f468ca233c4653d9c75c024e8f96f5f18e3733d4
     PASS · 0 known missing keys · 0 new · 0 resolved
     Global APP completion: PASS
   npm run validate:app-i18n
@@ -158,7 +158,9 @@ AIPIFY_ACADEMY_CERTIFICATES_HERO_V1
   merchant company Academy pages do not receive the Aipify seller hero
   this addendum alone does not close V7
   OWNER_VISUAL_QA remains pending until the seller certificates page can be opened
-  APP i18n against origin/main ea9911efece6ed0c5f8f21f3a545d7146f5f4e00: PASS
+  APP i18n against origin/main f468ca233c4653d9c75c024e8f96f5f18e3733d4: PASS
+  Academy tests reconfirmed after the main merge: Kompis Web / Kompis Bedrift copy
+  and canonical 25/20/20 exam banks remain in ordinary code
 
 CANONICAL_ACADEMY_CORE_REUSED=PASS
 PLATFORM_STUDIO_FULL_ADMIN=PARTIAL
