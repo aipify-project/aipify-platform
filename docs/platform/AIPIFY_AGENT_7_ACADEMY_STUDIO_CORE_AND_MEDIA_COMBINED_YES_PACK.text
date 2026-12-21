@@ -1,6 +1,6 @@
 AIPIFY — COMBINED PROTECTED YES PACK
 Agent 7 Academy Studio Core exam rules, image storage, and seller-catalog adoption
-21 December 2026 | STAGING PACK A AND PACK B APPLIED — PACK C V1 FAILED — V1.1 NOT APPLIED
+21 December 2026 | STAGING PACK A, PACK B, AND PACK C V1.1 APPLIED — PRODUCTION NOT APPLIED
 
 This document is not a SQL YES and not a storage YES.
 Do not apply any pack without an exact owner YES naming the target,
@@ -21,19 +21,21 @@ Used token:
 PACK C V1 is obsolete for apply. Studio allows exam_question_count only
 when the value is NULL or greater than 0. Issued Core courses still store 0.
 
-Apply order after a new exact owner YES for PACK C V1.1:
-  1. Staging exam-rules VERIFY, do not reapply
-  2. Staging Studio media storage VERIFY, do not reapply
-  3. Staging catalog adoption V1.1 FORWARD
-  4. Staging catalog adoption V1.1 VERIFY
-  5. Staging authorized isolation checks
-  6. Separate Production YES
-  7. Production exam-rules FORWARD
-  8. Production exam-rules VERIFY
-  9. Production Studio media storage FORWARD
-  10. Production Studio media storage VERIFY
-  11. Production catalog adoption V1.1 FORWARD
-  12. Production catalog adoption V1.1 VERIFY
+Used token:
+  YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
+  Staging PACK A VERIFY reconfirmed; PACK A not reapplied
+  Staging PACK B VERIFY reconfirmed; PACK B not reapplied
+  Staging PACK C V1.1 applied and VERIFY passed
+  Staging isolation checks passed
+  Production was not touched
+
+Apply order after a separate exact Production YES:
+  1. Production exam-rules FORWARD
+  2. Production exam-rules VERIFY
+  3. Production Studio media storage FORWARD
+  4. Production Studio media storage VERIFY
+  5. Production catalog adoption V1.1 FORWARD
+  6. Production catalog adoption V1.1 VERIFY
 
 PACK A — configurable exam rules
 FORWARD
@@ -99,8 +101,9 @@ GitHub SQL candidate commit SHA
   https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
   https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
   https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
-Proposed tokens, unused until the owner quotes them exactly:
+Used Staging token:
   YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
+Proposed Production token, unused until the owner quotes it exactly:
   YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
 
 The combined pack:

@@ -7,11 +7,11 @@ It is not the combined V7 RESULT.
 OVERALL_COMPLETE=false
 FUNCTIONAL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
-PROTECTED_SQL_APPLIED=PARTIAL_STAGING_A_B
+PROTECTED_SQL_APPLIED=PARTIAL_STAGING_A_B_C
 STAGING_PACK_A_APPLIED=true
 STAGING_PACK_B_APPLIED=true
 STAGING_PACK_C_V1_APPLIED=false
-STAGING_PACK_C_V1_1_APPLIED=false
+STAGING_PACK_C_V1_1_APPLIED=true
 PRODUCTION_PACKS_APPLIED=false
 CANDIDATE_COMMIT=8829dcb40480554938cf61095ebc6db4f8264f70
 DOCUMENTATION_COMMIT=6d3f8ab09c1613752760622953395fb8c0fa44d4
@@ -54,12 +54,27 @@ Owner YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1:
   stored platform pass_score remains 80
   Production packs remain unapplied
 
-PACK C V1.1 prepared and not applied:
+Owner YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1:
+  Staging PACK A VERIFY still true; PACK A not reapplied
+  Staging PACK B VERIFY still true; PACK B not reapplied
+  Staging PACK C V1.1 applied
+  V1.1 VERIFY all true
+  adopted published platform Studio courses 3
+  Studio modules 6/20/20 with lesson mapping 46
+  Studio questions 25/20/20 linked with prompts and answer keys
+  Core locale prompts 65
+  Core title blocks filled on the three platform courses
+  Core stored exam_question_count remains 0
+  Studio exam_question_count stored NULL
+  stored pass_score remains 80
+  attempts remain 4
+  certificates remain 8
+  company issued course preserved
+  unlinked starter titles archived
+  Production packs remain unapplied
   FORWARD SHA256 6421ee45493827f62622cb206ec27e0ff6acabaf76529ba0e5f570dc90c7aec5
   VERIFY SHA256 f8ae9698c95d347b1e8e868b338c1a99c50cb2e42f63ac7f45d7cee70f50483d
   ROLLBACK SHA256 16a0e1b8aa0b02b792c0e020f6209ad663506539f69b8f82e96515574007b2b6
-  Studio stores NULL when issued Core count is 0
-  Core stored 0 is unchanged
 
 Readonly Production baseline after ordinary LIVE, packs still unapplied:
   exam-rules setter RPC absent
@@ -77,11 +92,9 @@ Readonly Production baseline after ordinary LIVE, packs still unapplied:
   stored pass_score 80
   catalog, Studio center, and seller sync RPCs present
 
-Until PACK C V1.1 is applied:
-  Platform Studio cannot administer the three seller courses
-  seller exams and lessons continue to use the issued banks
-  Core progress writeback remains unavailable
-  the whole Studio-to-seller data flow is not verified
+Staging Core now holds the three adopted Studio courses.
+Production Platform Studio still cannot administer those courses until a separate Production YES.
+Seller journey, Studio publish, progress writeback, and counters are not Production-verified.
 
 CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL
 IMAGE_UPLOAD_LIBRARY_URL=PARTIAL
