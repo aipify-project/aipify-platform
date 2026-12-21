@@ -7,14 +7,17 @@ It is not the combined V7 RESULT.
 OVERALL_COMPLETE=false
 FUNCTIONAL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
-PROTECTED_SQL_APPLIED=PARTIAL_STAGING_A_B_C
+PROTECTED_SQL_APPLIED=true
 STAGING_PACK_A_APPLIED=true
 STAGING_PACK_B_APPLIED=true
 STAGING_PACK_C_V1_APPLIED=false
 STAGING_PACK_C_V1_1_APPLIED=true
-PRODUCTION_PACKS_APPLIED=false
+PRODUCTION_PACK_A_APPLIED=true
+PRODUCTION_PACK_B_APPLIED=true
+PRODUCTION_PACK_C_V1_APPLIED=false
+PRODUCTION_PACK_C_V1_1_APPLIED=true
 CANDIDATE_COMMIT=8829dcb40480554938cf61095ebc6db4f8264f70
-DOCUMENTATION_COMMIT=6d3f8ab09c1613752760622953395fb8c0fa44d4
+DOCUMENTATION_COMMIT=pending
 MERGE_COMMIT=1ca3c86eef6d5b7c237cc277cebd7efaf365140e
 ORDINARY_CODE_LIVE=true
 
@@ -52,7 +55,7 @@ Owner YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1:
   published platform question rows remain 65
   stored platform exam_question_count remains 0
   stored platform pass_score remains 80
-  Production packs remain unapplied
+  Production packs remain unapplied at that time
 
 Owner YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1:
   Staging PACK A VERIFY still true; PACK A not reapplied
@@ -71,34 +74,50 @@ Owner YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1:
   certificates remain 8
   company issued course preserved
   unlinked starter titles archived
-  Production packs remain unapplied
+  Production packs remain unapplied at that time
   FORWARD SHA256 6421ee45493827f62622cb206ec27e0ff6acabaf76529ba0e5f570dc90c7aec5
   VERIFY SHA256 f8ae9698c95d347b1e8e868b338c1a99c50cb2e42f63ac7f45d7cee70f50483d
   ROLLBACK SHA256 16a0e1b8aa0b02b792c0e020f6209ad663506539f69b8f82e96515574007b2b6
 
-Readonly Production baseline after ordinary LIVE, packs still unapplied:
-  exam-rules setter RPC absent
-  product setter RPC absent
-  Studio course row does not return csp_product_key
-  Studio exam_question_count column absent
-  private academy-studio-media bucket absent
-  published platform seller courses 3
-  Studio courses linked to those seller courses 0
-  non-archived Studio rows 2
-  Studio question upsert RPC absent
-  published banks 25/20/20
-  Core question rows still lack full prompt translations
-  stored exam_question_count 0
-  stored pass_score 80
-  catalog, Studio center, and seller sync RPCs present
+Owner YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1:
+  hashes matched the YES pack before apply
+  Production PACK A applied; all exam-rules VERIFY flags true
+  Production PACK B applied; private raster bucket VERIFY true
+  Production PACK C V1 was not applied
+  Production PACK C V1.1 applied
+  V1.1 VERIFY all true
+  adopted published platform Studio courses 3
+  linked product keys kompis_web / kompis_bedrift / sales_partner
+  audience remains growth_partners
+  Studio modules 6/20/20 with lesson mapping 46
+  Studio questions 25/20/20 linked with prompts and answer keys
+  Core locale prompts 65
+  Core title blocks filled on the three platform courses
+  Core stored exam_question_count remains 0
+  Studio exam_question_count stored NULL
+  stored pass_score remains 80
+  published platform question rows remain 65
+  attempts remain 1
+  certificates remain 1
+  unpublished company issued course preserved
+  unlinked starter titles archived
+  published visible Studio courses 3
+  exam-rules setter RPC present
+  private academy-studio-media bucket present
+  Studio question upsert RPC present
+  Studio center without a platform session returns Not authorized
+  seller catalog without a seller session returns unauthorized
+  unauthenticated Academy APIs return Unauthorized
+  Platform and seller Academy routes redirect to login without a session
+  no Production course start, exam start, certificate issue, or media upload was performed
+  authenticated Studio list, seller lesson readback, progress writeback, and owner visual QA remain unverified on the current session
 
-Staging Core now holds the three adopted Studio courses.
-Production Platform Studio still cannot administer those courses until a separate Production YES.
-Seller journey, Studio publish, progress writeback, and counters are not Production-verified.
+Production Platform Studio now has the three adopted courses in Core.
+Authenticated Studio-to-seller publish, progress, exam results, and counters still need the real customer journey.
 
-CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL
-IMAGE_UPLOAD_LIBRARY_URL=PARTIAL
-PLATFORM_STUDIO_SELLER_CATALOG_UNIFY=PARTIAL
-PROTECTED_APPROVAL_PENDING=true
+CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, Core persistence applied; authenticated save/readback unverified
+IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, private bucket applied; authenticated upload unverified
+PLATFORM_STUDIO_SELLER_CATALOG_UNIFY=PARTIAL, Core adoption applied; authenticated Studio list unverified
+PROTECTED_APPROVAL_PENDING=false for this combined pack
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
