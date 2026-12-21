@@ -4826,7 +4826,7 @@
         "workflowsBenefits": "Automatyzacja procesów i poprawa spójności operacyjnej."
       },
       "aipifySuggestions": {
-        "considerAipifyHosts": "Rozważ instalację Aipify Hosts. color",
+        "considerAipifyHosts": "Rozważ instalację Aipify Hosts.",
         "exploreGovernance": "Zbadaj dodatkowe programy zarządzania.",
         "reviewCommerceIntelligence": "Przegląd Wywiad Handlowy.",
         "strengthenSupport": "Wzmocnienie działań wspierających.",
@@ -4953,7 +4953,7 @@
         "celebrateMatureImplementations": "Świętuj dojrzałe implementacje"
       },
       "faq": {
-        "title": "FAQ centrum cyklu życia pakiet",
+        "title": "FAQ centrum cyklu życia pakietów",
         "whatIs": "Co to jest Center Życia?",
         "whatIsAnswer": "Centrum Lifecycle pomaga organizacjom zarządzać pakiety od oceny i wdrażania poprzez optymalizację i emeryturę.",
         "autoRetire": "Czy Aipify może przejść na emeryturę automatycznie?",
