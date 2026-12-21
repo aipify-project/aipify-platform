@@ -11,9 +11,9 @@ export async function POST(request: Request) {
 
     const body = await request.json();
     const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
-    const language = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const language =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!language) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
