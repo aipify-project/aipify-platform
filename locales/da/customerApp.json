@@ -24744,9 +24744,9 @@
         "whatIs": "Hvad er Ledelsesindsigt?",
         "whatIsAnswer": "Ledelsesindsigt giver ledere et kortfattet overblik over organisationsmæssig sundhed, prioriteter, risici, muligheder og anbefalede næste trin, der genereres fra aktivitet på tværs af Aipify økosystemet.",
         "autoDecisions": "Træffer Ledelsesindsigt beslutninger automatisk?",
-        "autoDecisionsAnswer": "Nr. Ledelsesindsigt støtter beslutninger ved at fremlægge oplysninger og anbefalinger.",
+        "autoDecisionsAnswer": "Nej. Ledelsesindsigt understøtter beslutningstagning ved at præsentere information og anbefalinger. De endelige beslutninger forbliver under menneskelig kontrol.",
         "updateFrequency": "Hvor ofte opdateres Ledelsesindsigt?",
-        "updateFrequencyAnswer": "Indsigt er genopfrisket automatisk, da nye begivenheder opstår i hele din organisation."
+        "updateFrequencyAnswer": "Indsigten opdateres automatisk, når der opstår nye hændelser i hele organisationen."
       },
       "executiveInsights": "Ledelsesindsigt"
     },
