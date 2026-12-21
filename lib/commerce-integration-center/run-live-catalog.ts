@@ -116,11 +116,11 @@ export async function runCicLiveCatalog(opts: {
       };
     }
     return { ok: true, page, connectionId: bound.connectionId };
-  } catch (err) {
+  } catch {
     return {
       ok: false,
       error: "live_fetch_failed",
-      detail: err instanceof Error ? err.message : "live_fetch_failed",
+      detail: "live_fetch_failed",
     };
   }
 }
@@ -165,11 +165,11 @@ export async function runCicLiveHealth(opts: {
       detail: probe.detail,
       connectionId: bound.connectionId,
     };
-  } catch (err) {
+  } catch {
     return {
       ok: false,
       error: "health_failed",
-      detail: err instanceof Error ? err.message : "health_failed",
+      detail: "health_failed",
       evidence: "live",
     };
   }
