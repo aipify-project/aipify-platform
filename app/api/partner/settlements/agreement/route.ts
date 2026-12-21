@@ -16,8 +16,7 @@ export async function POST(request: Request) {
     const parsed = parsePartnerSettlementsOverview(data);
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to accept agreement";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_settlements_agreement_failed" }, { status: 500 });
   }
 }

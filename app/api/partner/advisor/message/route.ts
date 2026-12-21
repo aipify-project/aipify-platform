@@ -21,6 +21,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ error: "Unknown action" }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: "Failed to process advisor action" }, { status: 500 });
+    return NextResponse.json({ error: "partner_advisor_message_failed" }, { status: 500 });
   }
 }

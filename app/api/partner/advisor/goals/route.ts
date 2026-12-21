@@ -22,6 +22,6 @@ export async function GET(request: Request) {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load goals" }, { status: 500 });
+    return NextResponse.json({ error: "partner_advisor_goals_failed" }, { status: 500 });
   }
 }

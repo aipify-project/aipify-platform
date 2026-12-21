@@ -24,6 +24,6 @@ export async function GET(request: Request) {
       courses: parsePartnerAcademyCourses(data),
     });
   } catch {
-    return NextResponse.json({ error: "Failed to load academy courses" }, { status: 500 });
+    return NextResponse.json({ error: "partner_academy_courses_failed" }, { status: 500 });
   }
 }

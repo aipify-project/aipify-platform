@@ -16,8 +16,7 @@ export async function PATCH(request: Request) {
     const parsed = parsePartnerComplianceOverview(data);
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to update profile";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_compliance_profile_failed" }, { status: 500 });
   }
 }

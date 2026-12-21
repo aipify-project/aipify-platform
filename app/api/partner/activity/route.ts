@@ -14,6 +14,6 @@ export async function GET() {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load partner activity" }, { status: 500 });
+    return NextResponse.json({ error: "partner_activity_failed" }, { status: 500 });
   }
 }

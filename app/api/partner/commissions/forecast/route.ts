@@ -14,6 +14,6 @@ export async function GET() {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load commission forecast" }, { status: 500 });
+    return NextResponse.json({ error: "partner_commissions_forecast_failed" }, { status: 500 });
   }
 }

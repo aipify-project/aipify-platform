@@ -13,8 +13,7 @@ export async function POST() {
     const parsed = parsePartnerCommissionsDashboard(data);
     if (!parsed) return NextResponse.json({ has_access: false }, { status: 403 });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to recalculate commissions";
-    return NextResponse.json({ error: message }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "partner_commissions_recalculate_failed" }, { status: 400 });
   }
 }

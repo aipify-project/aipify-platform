@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load opportunities" }, { status: 500 });
+    return NextResponse.json({ error: "partner_opportunities_failed" }, { status: 500 });
   }
 }
 
@@ -44,8 +44,7 @@ export async function POST(request: Request) {
     const parsed = parsePartnerOpportunityDetail(data);
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to create opportunity";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_opportunities_failed" }, { status: 500 });
   }
 }

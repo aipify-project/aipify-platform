@@ -16,6 +16,6 @@ export async function GET() {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load pipeline" }, { status: 500 });
+    return NextResponse.json({ error: "partner_opportunities_pipeline_failed" }, { status: 500 });
   }
 }
