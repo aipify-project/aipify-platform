@@ -7,9 +7,9 @@ export async function GET() {
     const gate = await requirePartnersPortalApiAccess();
     if (!gate.ok) return gate.response;
     const { data, error } = await gate.access.supabase.rpc("list_growth_partner_economy_commissions");
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "economy_commissions_unavailable" }, { status: 503 });
     return NextResponse.json({ commissions: parseEconomyCommissions(data) });
   } catch {
-    return NextResponse.json({ error: "Failed to load commission history" }, { status: 500 });
+    return NextResponse.json({ error: "economy_commissions_failed" }, { status: 500 });
   }
 }
