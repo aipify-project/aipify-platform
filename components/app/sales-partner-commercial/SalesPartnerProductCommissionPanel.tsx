@@ -192,7 +192,11 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "" }: Prop
         setDraft(defaultProductCommissionDraft());
         await reload();
       } else if (Array.isArray(data?.issues) && data!.issues!.length) {
-        setNotice(`${labels.productCommissionInvalid}: ${data!.issues!.join(", ")}`);
+        setNotice(
+          publish
+            ? labels.productCommissionNeedsPriceCommission
+            : labels.productCommissionInvalid,
+        );
         setMappingOpen(true);
       } else {
         setNotice(labels.productCommissionSaveFailed);
@@ -491,7 +495,7 @@ export function SalesPartnerProductCommissionPanel({ labels, locale = "" }: Prop
                   const nextDraft = { ...row.draft, ...patch };
                   const validated = validateProductCommissionDraft(nextDraft);
                   if (!validated.ok) {
-                    return { ok: false, error: validated.issues.join(", ") };
+                    return { ok: false, error: labels.productCommissionInvalid };
                   }
                   const res = await fetch("/api/app/sales-partner/product-commissions", {
                     method: "POST",
