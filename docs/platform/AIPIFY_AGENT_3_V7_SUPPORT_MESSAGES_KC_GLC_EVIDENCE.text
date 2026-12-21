@@ -32,7 +32,14 @@ Staging and Production both have partner intake, merchant intake, APP support li
 Production APP support remains paid-gated until YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION.
 Merchant intake API still fail-closes without a server-resolved program membership. No tickets were created.
 
+#1367 LIVE
+Merge 4e80adea6101df777e30c8bb5728e557940aadab is contained in later Production-ready main SHAs, including 8c78c805b and c284a641f.
+Both Vercel projects completed on those SHAs.
+Unauthenticated Production: active-locales 401; seller tools and email templates 307 to login; aipify.ai and app.aipify.ai respond.
+
 NOT DONE
 Authenticated E2E
-Production apply
+Production apply of Staging-first SQL
+Production support without paid license
 Owner two-way messaging while inbox count remains 0
+Dynamic GLC catalog while Production language definitions remain empty
