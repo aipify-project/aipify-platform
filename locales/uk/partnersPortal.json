@@ -639,7 +639,7 @@
       "signatureTitle": "Підпис продавця",
       "signatureIntro": "Професійний підпис із фото, значком Certified Aipify Sales Partner, брендингом Aipify та особистим посиланням для продажів, коли сертифікація активна.",
       "signatureLockedNote": "Значок, логотип і твердження про сертифікацію належать системі. Фото та посилання беруться з вашого схваленого акаунта.",
-      "signatureBadgeActive": "Badge active for Buddy Web",
+      "signatureBadgeActive": "Значок активний для Kompis Web",
       "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
       "signatureCopyHtml": "Copy HTML",
       "signatureCopied": "Copied",
@@ -722,8 +722,8 @@
       "localeTabs": "Мова",
       "voiceNote": "Aipify Voice незабаром і недоступний для активних банерів продажів.",
       "signatureNote": "Значки сертифікації та зафіксований текст продукту контролює Aipify. Ви можете додати лише ім’я, фото та автентифіковане посилання у дозволені поля.",
-      "filterKompisWeb": "Buddy Web",
-      "filterKompisBedrift": "Buddy Business",
+      "filterKompisWeb": "Kompis Web",
+      "filterKompisBedrift": "Kompis Bedrift",
       "filterVoice": "Aipify Voice"
     },
     "verify": {
@@ -1197,8 +1197,8 @@
     },
     "academyHub": {
       "productTabsLabel": "Продукти Academy",
-      "kompisWeb": "Buddy Web",
-      "kompisBedrift": "Buddy Business",
+      "kompisWeb": "Kompis Web",
+      "kompisBedrift": "Kompis Bedrift",
       "salesPartner": "Sales Partner",
       "officialCertification": "Офіційна сертифікація",
       "practiceMode": "Режим практики",

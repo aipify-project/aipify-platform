@@ -153,6 +153,8 @@ export type CspSettlementsLabels = {
 };
 
 export type CspMarketingLabels = {
+  askKompis: string;
+  filterSalesPartner: string;
   title: string;
   intro: string;
   centerTitle: string;
@@ -1142,7 +1144,7 @@ export function CertifiedSalesPartnerMarketingPanel({
   const portal = useCspPortal();
   const router = useRouter();
   const pathname = usePathname();
-  const [product, setProduct] = useState<"kompis_web" | "kompis_bedrift" | "aipify_voice">("kompis_web");
+  const [product, setProduct] = useState<"kompis_web" | "kompis_bedrift" | "sales_partner">("kompis_web");
   const [marketingLocale, setMarketingLocale] = useState<Locale>(isCspShareLocale(locale) ? locale : "en");
   const [section, setSection] = useState<"tools" | "library">("tools");
   const [platforms, setPlatforms] = useState<CspSocialPlatform[]>([]);
@@ -1166,7 +1168,7 @@ export function CertifiedSalesPartnerMarketingPanel({
 
   const activeLink = portal?.links.find((l) => l.active && l.code) ?? null;
   const publicPath =
-    activeLink?.code && product !== "aipify_voice"
+    activeLink?.code
       ? (() => {
           const path = buildCspPublicLinkPath({
             code: activeLink.code,
@@ -1180,10 +1182,6 @@ export function CertifiedSalesPartnerMarketingPanel({
   const [coreMaterials, setCoreMaterials] = useState<ReturnType<typeof listPublishedSalesMaterials> | null>(null);
   useEffect(() => {
     let cancelled = false;
-    if (product === "aipify_voice") {
-      setCoreMaterials([]);
-      return;
-    }
     void (async () => {
       try {
         const res = await fetch(
@@ -1246,19 +1244,15 @@ export function CertifiedSalesPartnerMarketingPanel({
     };
   }, [product]);
   const materials = useMemo(() => {
-    if (product === "aipify_voice") return [];
-    // Core publish gate only — no fictional catalog rows when Core answered.
     return coreMaterials ?? [];
   }, [product, coreMaterials]);
   const copyItems = useMemo(
     () =>
-      product === "aipify_voice"
-        ? []
-        : listPublishedSalesCopyForLocale({ productKey: product, locale: marketingLocale }),
+      listPublishedSalesCopyForLocale({ productKey: product, locale: marketingLocale }),
     [product, marketingLocale],
   );
   const selectedCopy = copyItems.find((c) => c.id === copyId) ?? copyItems[0] ?? null;
-  const productImage = product === "aipify_voice" ? null : getPublishedProductImage(product);
+  const productImage = getPublishedProductImage(product);
 
   async function copyText() {
     if (!selectedCopy) {
@@ -1363,7 +1357,7 @@ export function CertifiedSalesPartnerMarketingPanel({
             [
               ["kompis_web", labels.filterKompisWeb],
               ["kompis_bedrift", labels.filterKompisBedrift],
-              ["aipify_voice", labels.filterVoice],
+              ["sales_partner", labels.filterSalesPartner],
             ] as const
           ).map(([key, label]) => (
             <button
@@ -1407,10 +1401,7 @@ export function CertifiedSalesPartnerMarketingPanel({
           </select>
         </label>
 
-        {product === "aipify_voice" ? (
-          <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{labels.voiceNote}</p>
-        ) : (
-          <div className="mt-5 space-y-5">
+        <div className="mt-5 space-y-5">
             <CspSocialPlatformPicker labels={labels.social} value={platforms} onChange={setPlatforms} />
 
             <div>
@@ -1506,8 +1497,7 @@ export function CertifiedSalesPartnerMarketingPanel({
                 {notice}
               </p>
             ) : null}
-          </div>
-        )}
+        </div>
       </section>
       </>
       ) : null}
@@ -1519,9 +1509,7 @@ export function CertifiedSalesPartnerMarketingPanel({
         </h3>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.materialsIntro}</p>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.materialsLanguageNote}</p>
-        {product === "aipify_voice" ? (
-          <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{labels.voiceNote}</p>
-        ) : filledCategories.length === 0 ? (
+        {filledCategories.length === 0 ? (
           <div className="mt-4">
             <EmptyState title={labels.assetsEmptyTitle} body={labels.assetsEmptyBody} />
           </div>

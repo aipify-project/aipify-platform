@@ -1309,10 +1309,12 @@ export function buildCspMarketingLabels(t: Translator): CspMarketingLabels {
     marketingLocaleNote: k("marketingLocaleNote"),
     copyTextAndLink: k("copyTextAndLink"),
     certRequired: k("certRequired"),
+    askKompis: t(`${CSP_NS}.messages.askKompis`),
+    filterSalesPartner: t(`${CSP_NS}.academyHub.salesPartner`),
     productName: {
       kompis_web: k("filterKompisWeb"),
       kompis_bedrift: k("filterKompisBedrift"),
-      aipify_voice: k("filterVoice"),
+      sales_partner: t(`${CSP_NS}.academyHub.salesPartner`),
     },
     linkTitle: k("linkTitle"),
     linkEmpty: k("linkEmpty"),

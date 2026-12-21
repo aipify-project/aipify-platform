@@ -94,8 +94,8 @@ test("workspace guidance stays honest about missing actions", () => {
     new URL("components/partners-portal/CertifiedSalesPartnerEmailTemplatesPanel.tsx", root),
     "utf8",
   );
-  assert.match(email, /disabled=\{!sellable \|\| !resolved \|\| !resolved\.ok/);
-  assert.match(email, /disabled=\{!values\.referral_url\}/);
+  assert.match(email, /disabled=\{!sellable \|\| !sendResolved \|\| !sendResolved\.ok/);
+  assert.match(email, /disabled=\{!referralUrl\}/);
   const contact = readFileSync(
     new URL("components/partners-portal/CertifiedSalesPartnerContactPanel.tsx", root),
     "utf8",

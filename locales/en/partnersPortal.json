@@ -763,7 +763,7 @@
       "signatureTitle": "Seller signature",
       "signatureIntro": "Professional signature with your photo, Certified Aipify Sales Partner badge, Aipify branding and personal sales link when certification is active.",
       "signatureLockedNote": "Badge, logo and certification claim are system-owned. Profile photo and sales link come from your approved account.",
-      "signatureBadgeActive": "Badge active for Buddy Web",
+      "signatureBadgeActive": "Badge active for Kompis Web",
       "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
       "signatureCopyHtml": "Copy HTML",
       "signatureCopied": "Copied",
@@ -846,8 +846,8 @@
       "localeTabs": "Language",
       "voiceNote": "Aipify Voice is coming soon and is not available for active sales banners.",
       "signatureNote": "Certification badges and locked product wording are controlled by Aipify. You may add only your name, photo and authenticated sales link in allowed slots.",
-      "filterKompisWeb": "Buddy Web",
-      "filterKompisBedrift": "Buddy Business",
+      "filterKompisWeb": "Kompis Web",
+      "filterKompisBedrift": "Kompis Bedrift",
       "filterVoice": "Aipify Voice"
     },
     "verify": {
@@ -1320,8 +1320,8 @@
     },
     "academyHub": {
       "productTabsLabel": "Academy products",
-      "kompisWeb": "Buddy Web",
-      "kompisBedrift": "Buddy Business",
+      "kompisWeb": "Kompis Web",
+      "kompisBedrift": "Kompis Bedrift",
       "salesPartner": "Sales Partner",
       "officialCertification": "Official certification",
       "practiceMode": "Practice mode",

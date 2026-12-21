@@ -639,7 +639,7 @@
       "signatureTitle": "Podpis sprzedawcy",
       "signatureIntro": "Profesjonalny podpis ze zdjęciem, odznaką Certified Aipify Sales Partner, brandingiem Aipify i osobistym linkiem sprzedażowym, gdy certyfikacja jest aktywna.",
       "signatureLockedNote": "Odznaka, logo i twierdzenie o certyfikacji należą do systemu. Zdjęcie i link pochodzą z zatwierdzonego konta.",
-      "signatureBadgeActive": "Badge active for Buddy Web",
+      "signatureBadgeActive": "Odznaka aktywna dla Kompis Web",
       "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
       "signatureCopyHtml": "Copy HTML",
       "signatureCopied": "Copied",
@@ -722,8 +722,8 @@
       "localeTabs": "Język",
       "voiceNote": "Aipify Voice wkrótce — nie jest dostępny dla aktywnych banerów sprzedażowych.",
       "signatureNote": "Odznaki certyfikacji i zablokowane teksty produktów kontroluje Aipify. Możesz dodać tylko imię, zdjęcie i uwierzytelniony link w dozwolonych polach.",
-      "filterKompisWeb": "Buddy Web",
-      "filterKompisBedrift": "Buddy Business",
+      "filterKompisWeb": "Kompis Web",
+      "filterKompisBedrift": "Kompis Bedrift",
       "filterVoice": "Aipify Voice"
     },
     "verify": {
@@ -1197,8 +1197,8 @@
     },
     "academyHub": {
       "productTabsLabel": "Produkty Academy",
-      "kompisWeb": "Buddy Web",
-      "kompisBedrift": "Buddy Business",
+      "kompisWeb": "Kompis Web",
+      "kompisBedrift": "Kompis Bedrift",
       "salesPartner": "Sales Partner",
       "officialCertification": "Oficjalna certyfikacja",
       "practiceMode": "Tryb ćwiczeń",
