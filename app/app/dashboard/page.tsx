@@ -17,6 +17,11 @@ import { getRequestAuthenticatedUser } from "@/lib/tenant/request-auth-user";
 import { buildWebsiteKompisConnectionAttention } from "@/lib/app/foundation-home-attention";
 import { loadWebsiteKompisConnectionSummary } from "@/lib/website-kompis-connection/load-summary";
 import { loadWebsiteKompisEntitlementForAppTenant } from "@/lib/marketing/website-kompis-licensed-availability-server";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  personalSellerJourneyActive,
+  resolvePersonalSellerJourney,
+} from "@/lib/app/personal-seller-journey";
 
 function emptyForbiddenBundle(): WorkspaceDashboardBundle {
   return {
@@ -97,10 +102,17 @@ export default async function AppWorkspaceDashboardPage() {
         let licenseStatusLabel: string | null = null;
         let licenseStatusTone: WorkspaceDashboardBundle["licenseStatusTone"] = "slate";
         let webNeedsSetup = false;
+        const sellerProfile = (await tryLoadPublicSellerCanonicalProfile(user.id)).profile;
+        const sellerJourney = resolvePersonalSellerJourney(sellerProfile);
+        const sellerWorkspaceName = sellerProfile?.companyName?.trim() || null;
+        const sellerOnlyWithoutPaidPlan =
+          personalSellerJourneyActive(sellerJourney.stage) &&
+          (context.state !== "ready" || context.has_app_access !== true);
 
         if (context.state === "ready") {
-          organizationName = context.workspace_name ?? context.licensed_to ?? null;
-          planLabel = context.plan_name ?? null;
+          organizationName =
+            context.workspace_name ?? context.licensed_to ?? sellerWorkspaceName ?? null;
+          planLabel = sellerOnlyWithoutPaidPlan ? null : context.plan_name ?? null;
           licenseStatusLabel = presentWorkspaceLicenseStatusLabel(context.license_status, t);
           licenseStatusTone = workspaceLicenseStatusTone(context.license_status);
           try {
@@ -125,6 +137,9 @@ export default async function AppWorkspaceDashboardPage() {
           } catch {
             // Setup signal stays false when connection cannot be read.
           }
+        } else if (sellerOnlyWithoutPaidPlan) {
+          organizationName = sellerWorkspaceName;
+          planLabel = null;
         }
 
         bundle = await loadWorkspaceDashboardBundle({
@@ -147,11 +162,15 @@ export default async function AppWorkspaceDashboardPage() {
             licenseStatusLabel: t("customerApp.portalStructure.sellerApplication.homeStatus"),
             licenseStatusTone: "amber",
           };
-        } else if (bundle.approvedSellerTraining && !bundle.planLabel) {
+        } else if (bundle.personalSellerContext && sellerOnlyWithoutPaidPlan) {
           bundle = {
             ...bundle,
-            licenseStatusLabel: t("customerApp.portalStructure.workspaceDashboard.notAvailable"),
-            licenseStatusTone: "slate",
+            planLabel: null,
+            licenseStatusLabel:
+              sellerJourney.stage === "certified"
+                ? t("customerApp.portalStructure.sellerApplication.statuses.certified")
+                : t("customerApp.portalStructure.accountProfile.approvedCertificationRequired"),
+            licenseStatusTone: sellerJourney.stage === "certified" ? "emerald" : "amber",
           };
         }
       }

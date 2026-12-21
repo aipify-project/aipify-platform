@@ -431,3 +431,79 @@ OWNER_PRE_APPROVAL_READY=false
   Agent 2 store/home/profile/billing code is LIVE. Authenticated Q01-Q18 and Agent 3/7 gates remain.
   Owner approval and owner live E2E remain false/NOT_RUN until owner acts.
 OVERALL_COMPLETE=NO
+
+================================================================================
+V7 ADDENDUM — APPROVED SELLER PRODUCTION FUNCTIONAL CLOSURE
+Date: 2026-12-21
+Assignment: AIPIFY_V7_APPROVED_SELLER_COMPLETE_PRODUCTION_FUNCTIONAL_CLOSURE
+Candidate branch: agent2/v7-approved-seller-app-status
+PR: 1372. Not claimed LIVE on this addendum.
+OVERALL_COMPLETE remains NO.
+================================================================================
+
+Production read-only 2026-12-21:
+  AIP-000167 customer status active.
+  growth_partner_app_profiles partner_status approved, certification_status pending.
+  SEL reference derived from profile 056abb6d-….
+  organization_id equals the applicant customer, not the recruiter.
+  Recruiter customer is the platform company customer Aipify Group AS.
+  CSP mirror status active, updated 2026-12-21 00:43:01 UTC.
+  Public approved count 1, public pending 0.
+  CSP active 1, suspended 3. Public application and CSP mirror are one cohort.
+  Applicant tenant_modules 0. No paid Kompis Web / Kompis Bedrift / Sales Partner entitlement inferred.
+  Agent 2 did not approve, reset, or write Production.
+
+V7-SHELL | APP shell | personal seller journey
+Source: growth_partner_app_profiles + resolvePersonalSellerJourney.
+Seller-only without paid APP plan: account type Selger, status Godkjent, certification Gjenstår.
+Do not map that context to Pakke Ikke tildelt / Status Ikke konfigurert.
+Dual role keeps the real subscription separately.
+Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+
+V7-HOME | APP /app | organization, products, attention
+Organization uses workspace/applicant company, not recruiter.
+Recruiter shown on approved greeting from platform customer.
+Seller-only unowned Kompis Web / Kompis Bedrift show unavailable, not data-unavailable, unless a verified entitlement is true.
+Alt i orden only when no remaining seller action and product reads are verified.
+Billing quick actions hidden for seller-only without paid plan.
+Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+
+V7-DASHBOARD | APP /app/dashboard | Selgerpanel
+Personal seller context uses Selgerpanel / Åpne selgerpanel.
+Paid merchant product name Sales Partner stays on merchant surfaces.
+Seller panel remains visible when personal seller context is approved even if economy KPIs are unread; unread KPIs stay unavailable, not 0.
+Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+
+V7-PROFILE | APP /app/profile | status, recruiter, package
+SEL/AIP refs, recruiter, localized seller status and certification.
+Package/license stay separate from seller approval. Pending is not used as package text after approval.
+Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+
+V7-C360 | Platform Customer 360 | personal seller relation
+Source: growth_partner_app_profiles.organization_id = customer id.
+Does not use attribution fields. Merchant Sales Partner license remains a separate block.
+Candidate code on PR 1372. Authenticated Platform retest NOT_RUN.
+
+V7-KPI | Platform seller register | approved count
+Approved includes approved noncertified public applications and does not double-count CSP mirrors.
+Unknown stays notReported. Counts are not hardcoded.
+Candidate code on PR 1372. Authenticated Platform retest NOT_RUN.
+
+V7-STORE | APP /app/explore | monthly vs annual
+Canonical store remains /app/explore. Annual savings only on annual interval.
+Three-product purchase activation is Agent 1 checkout plus protected flag/SQL YES. Checkout remains closed until that gate.
+Agent 2 does not create prices or open checkout.
+
+V7-FRONTEND | APP /app/sales-partner/* | native APP hosts
+Approved overview leaves application-status layout.
+Help, messages, templates, leads, customers, sales list use native APP headings.
+Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
+Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
+
+V7 remaining open gates:
+  Authenticated owner APP/Platform E2E NOT_RUN.
+  Agent 1 three-product checkout PR 1377 and protected activation YES.
+  Agent 3 support/KC/messages/paid translation.
+  Agent 7 Academy/cert/materials.
+  Paid KC translation YES missing.
+  OVERALL_COMPLETE=NO.
