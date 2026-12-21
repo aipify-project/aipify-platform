@@ -39,9 +39,24 @@ for (const file of [
   "components/app/learning-engine/LearningEngineAuditPanel.tsx",
   "components/app/knowledge-network-operations/KnowledgeNetworkPanel.tsx",
   "components/app/knowledge-graph-operations/KnowledgeGraphPanel.tsx",
+  "app/app/knowledge-fabric/layout.tsx",
+  "components/app/knowledge-fabric-center/KnowledgeFabricCenterPanel.tsx",
+  "app/app/business-pack-knowledge-engine/page.tsx",
+  "components/app/business-pack-knowledge-engine/BusinessPackKnowledgeCenterPanel.tsx",
+  "components/app/app-portal/CustomerAcademyPanel.tsx",
+  "app/app/aipify-hosts/knowledge/page.tsx",
+  "app/app/desktop/knowledge/page.tsx",
+  "components/app/implementation-onboarding-center/ImplementationOnboardingCenterPanel.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
 }
+
+const desktopKnowledge = readFileSync(
+  join(process.cwd(), "app/app/desktop/knowledge/page.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(desktopKnowledge, /Open Knowledge Center/);
+assert.match(desktopKnowledge, /customerApp\.portalStructure\.nav\.knowledgeCenter/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

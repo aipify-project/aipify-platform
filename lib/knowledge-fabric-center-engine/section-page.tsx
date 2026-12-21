@@ -7,7 +7,9 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export async function KnowledgeFabricCenterSectionPage({ activeSection }: { activeSection: Kftw597Section }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "knowledgeFabricCenter");
+  const dict = await getCustomerAppDictionaryForModule(locale, "knowledgeFabricCenter", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   return <KnowledgeFabricCenterPanel labels={buildKnowledgeFabricCenterLabels(t)} activeSection={activeSection} />;
 }

@@ -100,6 +100,8 @@ Corporate memory, playbooks, organizational memory, organizational learning, kno
 Employee knowledge, Knowledge Center settings, organization communications, communication detail, and service communications open Kompis with the visible page title.
 Learning dashboard, review, rules, settings, feedback, and audit open Kompis with the visible page title.
 Knowledge Network and Knowledge Graph open Kompis with the visible page title.
+Customer Academy, pack knowledge, Knowledge Fabric, Hosts knowledge, desktop knowledge, and onboarding knowledge open Kompis with the visible page title.
+Desktop knowledge uses the localized Knowledge Center name instead of English-only link text.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
