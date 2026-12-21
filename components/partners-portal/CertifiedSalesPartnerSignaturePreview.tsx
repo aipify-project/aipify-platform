@@ -40,7 +40,7 @@ export function CertifiedSalesPartnerSignaturePreview({
   partnerActive,
   partnerName,
   companyName,
-  productLabel = "Buddy Web",
+  productLabel = "Kompis Web",
   certifiedProductKeys = null,
   issuerByProductKey = null,
   productLabelByKey = null,

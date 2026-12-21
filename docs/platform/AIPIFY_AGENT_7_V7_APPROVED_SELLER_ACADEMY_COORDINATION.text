@@ -63,6 +63,12 @@ ORDINARY CODE IN THIS PASS
 Seller Academy catalog now:
   replaces raw kompis_web / kompis_bedrift / sales_partner titles with
   localized course names
+  uses the same Kompis product brands as the live seller Academy tabs
+  in every active locale
+  English titles:
+    Kompis Web – Sales certification
+    Kompis Bedrift – Sales certification
+    Sales Partner – Sales certification
   Norwegian titles:
     Kompis Web – Salgssertifisering
     Kompis Bedrift – Salgssertifisering
@@ -78,7 +84,24 @@ Certificates page now:
   shows the course pass requirement instead of a universal 80% claim
   uses Not recorded yet instead of dash placeholders
 
-Seller signature fallback uses the localized Kompis/Buddy product name.
+Seller signature fallback uses the localized Kompis product name.
+
+Catalog PR #1360 merged before this Kompis brand repair landed.
+This follow-up keeps seller Academy titles, certificates, and signatures
+on the same Kompis brands as the live Academy tabs.
+
+This follow-up is updated onto current main
+4e80adea6101df777e30c8bb5728e557940aadab by merge, without rebase.
+
+APP i18n against origin/main 4e80adea6101df777e30c8bb5728e557940aadab:
+  npm run validate:app-i18n:release -- --base 4e80adea6101df777e30c8bb5728e557940aadab
+    PASS · 0 known missing keys · 0 new · 0 resolved
+    Global APP completion: PASS
+  npm run validate:app-i18n
+    PASS · all checked locale files include English key structure
+    potential hardcoded English placeholders remain outside this catalog change
+    partnersPortal is a partners portal dictionary; the English file changed
+    with the earlier catalog localization, so the official APP gate is recorded
 
 A4/QR:
   existing download and public verify contract unchanged
