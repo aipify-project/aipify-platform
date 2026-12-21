@@ -306,6 +306,9 @@ assert.match(marketplaceHomeRoute, /missing_locale_copy/);
 assert.match(platformEmailStudioRoute, /resolveEmailStudioWorkingLocale/);
 assert.match(platformEmailStudioRoute, /missing_locale_copy/);
 assert.match(supportIntakeWebRoute, /matchCustomerActiveLocale/);
+assert.match(supportIntakeWebRoute, /mappedLocale \|\| \(await getLocale\(\)\)/);
+assert.doesNotMatch(supportIntakeWebRoute, /unsupported_locale/);
+assert.doesNotMatch(supportIntakeWebRoute, /mappedLocale \|\| requestedLocale/);
 
 const assistantRoute = readFileSync(join(process.cwd(), "app/api/assistant/route.ts"), "utf8");
 assert.match(assistantRoute, /p_language: locale/);
