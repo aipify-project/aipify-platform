@@ -90,10 +90,10 @@ Catalog PR #1360 merged before the Kompis brand repair landed.
 Follow-up PR #1370 then landed the same Kompis brands on main.
 
 This addendum is updated onto current main
-7c5e5c1a3cadfa2c58df9ea307c8ed6853a08179 by merge, without rebase.
+ea9911efece6ed0c5f8f21f3a545d7146f5f4e00 by merge, without rebase.
 
-APP i18n against origin/main 7c5e5c1a3cadfa2c58df9ea307c8ed6853a08179:
-  npm run validate:app-i18n:release -- --base 7c5e5c1a3cadfa2c58df9ea307c8ed6853a08179
+APP i18n against origin/main ea9911efece6ed0c5f8f21f3a545d7146f5f4e00:
+  npm run validate:app-i18n:release -- --base ea9911efece6ed0c5f8f21f3a545d7146f5f4e00
     PASS · 0 known missing keys · 0 new · 0 resolved
     Global APP completion: PASS
   npm run validate:app-i18n
