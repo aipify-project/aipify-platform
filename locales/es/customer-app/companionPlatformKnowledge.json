@@ -1160,7 +1160,7 @@
     "community": {
       "sourceLabel": "Catálogo de proveedores de comunidad",
       "discoveryLead": "Aipify mapeó {provider} en su catálogo de proveedores de comunidad — estado: {status}.",
-      "discoveryExplanation": "Las capacidades siguientes provienen de manifiestos registrados de Community / Membership Business Pack. Las asignaciones de moderación y ajustes de recompensas requieren aprobación — Aipify nunca elimina miembros, banea permanentemente, aprueba verificación automáticamente, ejecuta cambios irreversibles de puntos ni realiza transacciones financieras en Buddy.",
+      "discoveryExplanation": "Las capacidades siguientes provienen de manifiestos registrados del paquete de comunidad y membresía. Las asignaciones de moderación y ajustes de recompensas requieren aprobación — Aipify nunca elimina miembros, no aplica expulsiones permanentes, no aprueba la verificación automáticamente, no ejecuta cambios irreversibles de puntos ni realiza transacciones financieras en Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "La fuente de comunidad está preparada o verificada para su organización.",
       "disconnectedProvider": "El adaptador de ejecución del proveedor no está conectado — solo descubrimiento gobernado.",
@@ -1184,7 +1184,7 @@
       "roleBasedAccessActive": "Los permisos basados en roles se aplican para esta organización.",
       "commandBriefEventsLinked": "Las señales de comunidad de Command Brief están vinculadas desde fuentes existentes de miembros, actividad, moderación y recompensas.",
       "commandBriefEventsAvailable": "Las señales de comunidad de Command Brief están disponibles cuando los motores de comunidad están activados.",
-      "openCommunityCenter": "Abrir Community Center",
+      "openCommunityCenter": "Abrir el centro de comunidad",
       "operation": {
         "read": "leer",
         "write": "escribir"
@@ -1255,39 +1255,39 @@
       "searchTerms": "community provider adapter live read member moderation verification listing activity|búsqueda en español",
       "sourceLabel": "Adaptador de proveedor comunitario verificado",
       "unavailableLead": "El adaptador de proveedor comunitario no está disponible para su organización.",
-      "unavailableExplanation": "No se cumplieron los requisitos de activación. Aipify no estimará las métricas comunitarias sin una fuente verificada de sólo lectura.",
+      "unavailableExplanation": "No se cumplieron los requisitos de activación. Aipify no estimará las cifras de la comunidad sin una fuente verificada de solo lectura.",
       "activatingLead": "La activación del adaptador de proveedor comunitario está en curso.",
-      "activatingExplanation": "Plan, derecho, configuración de proveedores, permisos y cheques de conexión sólo lectura deben completarse antes de que se muestren lecturas comunitarias en vivo.",
+      "activatingExplanation": "El plan, el derecho, la configuración del proveedor, los permisos y la conexión de solo lectura deben completarse antes de mostrar datos comunitarios en vivo.",
       "emptyLead": "Ningún dato comunitario en vivo coincide con esta solicitud ahora mismo.",
       "emptyExplanation": "El adaptador está conectado, pero la fuente subyacente no devolvió ningún resumen contable para esta capacidad. Aipify no inventará números.",
       "groundedLead": "{capability}: {count} (resumen de solo lectura de fuente verificada).",
       "metricGapLead": "Preguntas por {metric} a través de {capability}.",
       "metricGapExplanation": "El proveedor comunitario está conectado, pero Aipify aún no tiene una lectura exacta de {metric} para este periodo. Aipify no adivina ni sustituye cifras no relacionadas.",
-      "sourceLine": "Fuente: {source} · Espectáculo: {checkedAt} · Frescura: {freshness} · Complejidad: {completeness}",
-      "readinessLine": "Preparación para la capacidad: {status}",
-      "privacyNote": "La primera comunidad metadata sólo lee: no se devuelven mensajes privados, secretos o campos de perfil completo.",
+      "sourceLine": "Fuente: {source} · Obtenido: {checkedAt} · Actualidad: {freshness} · Integridad: {completeness}",
+      "readinessLine": "Estado de la función: {status}",
+      "privacyNote": "Solo lectura comunitaria con metadatos primero — no se devuelven mensajes privados, secretos ni campos de perfil completo.",
       "gate": {
-        "subscriptionBlocked": "La suscripción a la organización se detiene o suspende.",
-        "entitlementBlocked": "Los derechos de la comunidad no están disponibles para esta organización.",
+        "subscriptionBlocked": "La suscripción de la organización está pausada o suspendida.",
+        "entitlementBlocked": "Los derechos de comunidad no están disponibles para esta organización.",
         "providerNotConnected": "La conexión de proveedor verificada no está configurada.",
-        "schemaUnavailable": "Las fuentes requeridas de RPC no están disponibles.",
-        "permissionDenied": "Su papel carece de permiso para el proveedor comunitario leer.",
-        "readOnlyConnectionMissing": "No se verifica la conexión de proveedor solo lectura.",
-        "smokeTestPending": "La prueba de humo solo de lectura no ha finalizado con éxito todavía.",
+        "schemaUnavailable": "Las fuentes comunitarias necesarias no están disponibles.",
+        "permissionDenied": "Su rol no tiene permiso para leer datos del proveedor comunitario.",
+        "readOnlyConnectionMissing": "La conexión de solo lectura con el proveedor no está verificada.",
+        "smokeTestPending": "La prueba de solo lectura aún no se ha completado correctamente.",
         "activating": "La activación todavía está en progreso."
       },
       "readiness": {
-        "disabled": "La capacidad está desactivada hasta que la activación se complete.",
-        "adapterMissing": "No hay fuente de adaptador en vivo disponible para esta capacidad.",
-        "partial": "Fuente devolvió metadatos parciales solamente.",
-        "productionReadyCandidate": "Authenticated live Buddy E2E is required before production ready."
+        "disabled": "La función está desactivada hasta que se complete la activación.",
+        "adapterMissing": "No hay una fuente de adaptador activa disponible para esta función.",
+        "partial": "La fuente devolvió solo metadatos parciales.",
+        "productionReadyCandidate": "Se requiere una comprobación autenticada de Buddy en vivo antes de marcar la función como lista para producción."
       },
       "readinessStatus": {
-        "production_ready": "producción listo",
-        "production_ready_candidate": "producción lista candidata",
-        "connected_but_partial": "conectado pero parcial",
-        "adapter_missing": "adaptador desaparecido",
-        "disabled": "discapacitados"
+        "production_ready": "lista para producción",
+        "production_ready_candidate": "candidata a lista para producción",
+        "connected_but_partial": "conectada pero parcial",
+        "adapter_missing": "adaptador no disponible",
+        "disabled": "desactivada"
       },
       "freshness": {
         "fresh": "fresco",
@@ -1332,7 +1332,7 @@
         "moderation_queue_read": "Cola de moderación",
         "report_read": "Informes",
         "verification_status_read": "Estado de verificación",
-        "listing_read": "Listado de mercado moda"
+        "listing_read": "Anuncios del marketplace"
       }
     },
     "proactive": {
