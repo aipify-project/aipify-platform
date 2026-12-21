@@ -4,7 +4,7 @@
     "retry": "Prøv igjen",
     "saveError": "Innstillingene for supportoperasjoner kunne ikke lagres. Prøv igjen.",
     "proactiveError": "Den proaktive sjekken kunne ikke fullføres. Prøv igjen.",
-    "triageError": "Triage kunne ikke fullføres. Prøv igjen."
+    "triageError": "Saksvurderingen kunne ikke fullføres. Prøv igjen."
   },
   "supportAiEngine": {
     "loadError": "Aipify-støtte kunne ikke lastes. Prøv igjen.",

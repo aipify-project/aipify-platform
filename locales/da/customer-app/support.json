@@ -4,7 +4,7 @@
     "retry": "Prøv igen",
     "saveError": "Indstillingerne for supportoperationer kunne ikke gemmes. Prøv igen.",
     "proactiveError": "Den proaktive kontrol kunne ikke gennemføres. Prøv igen.",
-    "triageError": "Triage kunne ikke gennemføres. Prøv igen."
+    "triageError": "Sagsvurderingen kunne ikke gennemføres. Prøv igen."
   },
   "supportAiEngine": {
     "loadError": "Aipify-support kunne ikke indlæses. Prøv igen.",

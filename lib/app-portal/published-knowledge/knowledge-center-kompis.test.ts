@@ -975,9 +975,26 @@ const supportCopyEn = readFileSync(join(process.cwd(), "locales/en/customer-app/
 const supportCopyNo = readFileSync(join(process.cwd(), "locales/no/customer-app/support.json"), "utf8");
 assert.match(supportCopyEn, /Support operations could not be loaded/);
 assert.match(supportCopyEn, /The draft could not be approved/);
+assert.match(supportCopyEn, /The case assessment could not be completed/);
 assert.match(supportCopyNo, /Supportoperasjoner kunne ikke lastes/);
+assert.match(supportCopyNo, /Saksvurderingen kunne ikke fullføres/);
 assert.doesNotMatch(supportCopyEn, /Customer service cases could not be loaded/);
 assert.doesNotMatch(supportCopyNo, /Kundeservicesakene kunne ikke lastes/);
+
+for (const locale of ["en", "no", "sv", "da", "es", "pl", "uk"]) {
+  const supportCopy = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/support.json`), "utf8"),
+  ) as {
+    supportOperations: Record<string, string>;
+    supportAiEngine: Record<string, string>;
+  };
+  for (const value of [
+    ...Object.values(supportCopy.supportOperations),
+    ...Object.values(supportCopy.supportAiEngine),
+  ]) {
+    assert.doesNotMatch(value, /[Tt]riage|triaje|triażu|тріаж|трієт/);
+  }
+}
 
 const agent3Evidence = readFileSync(
   join(process.cwd(), "docs/platform/AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE.text"),

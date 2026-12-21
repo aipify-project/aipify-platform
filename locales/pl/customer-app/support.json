@@ -4,7 +4,7 @@
     "retry": "Spróbuj ponownie",
     "saveError": "Nie udało się zapisać ustawień operacji wsparcia. Spróbuj ponownie.",
     "proactiveError": "Nie udało się ukończyć kontroli proaktywnej. Spróbuj ponownie.",
-    "triageError": "Nie udało się ukończyć triażu. Spróbuj ponownie."
+    "triageError": "Nie udało się dokończyć oceny sprawy. Spróbuj ponownie."
   },
   "supportAiEngine": {
     "loadError": "Nie udało się wczytać wsparcia Aipify. Spróbuj ponownie.",

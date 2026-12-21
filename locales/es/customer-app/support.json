@@ -4,7 +4,7 @@
     "retry": "Intentar de nuevo",
     "saveError": "No se pudieron guardar los ajustes de operaciones de soporte. Inténtelo de nuevo.",
     "proactiveError": "No se pudo completar la comprobación proactiva. Inténtelo de nuevo.",
-    "triageError": "No se pudo completar el triaje. Inténtelo de nuevo."
+    "triageError": "No se pudo completar la evaluación del caso. Inténtelo de nuevo."
   },
   "supportAiEngine": {
     "loadError": "No se pudo cargar Aipify Soporte. Inténtelo de nuevo.",
