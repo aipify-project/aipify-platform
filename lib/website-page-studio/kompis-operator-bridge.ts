@@ -61,7 +61,10 @@ export async function runIntelligentPageStudioBuildFromOperator(input: {
     };
   }
 
-  const defaultLocale = (input.defaultLocale ?? "en").trim() || "en";
+  const defaultLocale = (input.defaultLocale ?? "").trim();
+  if (!defaultLocale) {
+    return { ok: false, errorCode: "locale_required", detail: "A stored locale is required." };
+  }
   const locales =
     input.locales && input.locales.length > 0
       ? input.locales.filter((l) => typeof l === "string" && l.trim())
@@ -70,6 +73,7 @@ export async function runIntelligentPageStudioBuildFromOperator(input: {
   const capabilityLinks = resolvePageStudioCapabilityLinks({
     organizationId: input.organizationId,
     entitlements,
+    locale: defaultLocale,
   });
 
   const generated = generateIntelligentWebsiteFromIntent({

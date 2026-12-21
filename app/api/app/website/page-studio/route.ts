@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
 import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
+import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { reviseIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-revision";
 import { translateIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-translation";
@@ -36,17 +37,10 @@ export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store" };
 
 async function entitlementOk(locale: string): Promise<boolean> {
+  const catalogLocale = resolveProductCatalogLocale(locale);
+  if (!catalogLocale) return false;
   try {
-    const catalog = await loadAppSoftwareCatalog(
-      locale === "no" ||
-        locale === "sv" ||
-        locale === "da" ||
-        locale === "pl" ||
-        locale === "uk" ||
-        locale === "es"
-        ? locale
-        : "en",
-    );
+    const catalog = await loadAppSoftwareCatalog(catalogLocale);
     return (
       catalog.activeProductKeys.has("kompis_web") ||
       catalog.activeProductKeys.has("website_kompis")
@@ -280,16 +274,10 @@ export async function PATCH(request: Request) {
       nextDocument = attached.document;
       messageKey = "websitePageStudio.draftSaved";
     } else if (action === "apply_white_label") {
-      const catalog = await loadAppSoftwareCatalog(
-        loaded.document.defaultLocale === "no" ||
-          loaded.document.defaultLocale === "sv" ||
-          loaded.document.defaultLocale === "da" ||
-          loaded.document.defaultLocale === "pl" ||
-          loaded.document.defaultLocale === "uk" ||
-          loaded.document.defaultLocale === "es"
-          ? loaded.document.defaultLocale
-          : "en",
-      ).catch(() => null);
+      const catalogLocale = resolveProductCatalogLocale(loaded.document.defaultLocale);
+      const catalog = catalogLocale
+        ? await loadAppSoftwareCatalog(catalogLocale).catch(() => null)
+        : null;
       const entitlements = resolvePageStudioEntitlements(catalog?.activeProductKeys ?? null);
       const applied = applyWhiteLabelRecruitmentBranding({
         document: loaded.document,

@@ -56,9 +56,9 @@ export function resolvePageStudioCapabilityLinks(input: {
     : null;
 
   const installationId = input.installationId?.trim() || "";
-  const locale = input.locale?.trim() || "en";
+  const locale = input.locale?.trim() || "";
   const bookingMount =
-    bookingOk && installationId
+    bookingOk && installationId && locale
       ? resolvePageStudioMount({
           kind: "aipify_booking_widget",
           organizationId: input.organizationId,
@@ -70,7 +70,7 @@ export function resolvePageStudioCapabilityLinks(input: {
         })
       : null;
   const rentalMount =
-    rentalOk && installationId
+    rentalOk && installationId && locale
       ? resolvePageStudioMount({
           kind: "aipify_rental_inquiry",
           organizationId: input.organizationId,

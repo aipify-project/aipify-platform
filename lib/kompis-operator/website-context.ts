@@ -103,7 +103,7 @@ export async function resolveKompisWebsiteContext(
     installTrustOk: Boolean(installationId) && acknowledgementOk,
     siteEnvironment: "production",
     supportedLocales: locales,
-    defaultLocale: locales.includes("en" as never) ? "en" : locales[0] ?? "en",
+    defaultLocale: cms.website?.defaultLocale?.trim() || "",
     draftCapability: patch.draftCapability,
     previewCapability: patch.previewCapability,
     publishCapability: patch.publishCapability,

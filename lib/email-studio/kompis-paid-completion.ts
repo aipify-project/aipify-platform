@@ -21,7 +21,8 @@ import {
 } from "./intelligence-credentials";
 
 function buildSystemPrompt(action: EmailStudioKompisAction, targetLocale?: string): string {
-  const locale = (targetLocale ?? "en").trim() || "en";
+  const locale = (targetLocale ?? "").trim();
+  const localeHint = locale ? ` for locale=${locale}` : "";
   const base =
     "You are Aipify Intelligence assisting with Sales Partner email drafts. " +
     "Return only the improved draft text. Preserve {{placeholders}} exactly. " +
@@ -29,17 +30,17 @@ function buildSystemPrompt(action: EmailStudioKompisAction, targetLocale?: strin
     "Draft only — do not claim the email was sent.";
   switch (action) {
     case "improve_text":
-      return `${base} Improve clarity and grammar for locale=${locale}.`;
+      return `${base} Improve clarity and grammar${localeHint}.`;
     case "translate":
       return `${base} Translate the draft into locale=${locale}. Keep placeholders.`;
     case "more_professional":
-      return `${base} Make the tone more professional for locale=${locale}.`;
+      return `${base} Make the tone more professional${localeHint}.`;
     case "more_personal":
-      return `${base} Make the tone warmer and more personal for locale=${locale}.`;
+      return `${base} Make the tone warmer and more personal${localeHint}.`;
     case "shorter":
-      return `${base} Shorten the draft while keeping the key message for locale=${locale}.`;
+      return `${base} Shorten the draft while keeping the key message${localeHint}.`;
     case "propose_subject":
-      return `${base} Propose a concise email subject line (max 80 chars) for locale=${locale}.`;
+      return `${base} Propose a concise email subject line (max 80 chars)${localeHint}.`;
     default:
       return base;
   }
@@ -78,6 +79,10 @@ export async function completeEmailStudioKompisPaidAssist(input: {
       detail: preflight.detail,
       preflight,
     };
+  }
+
+  if (input.action === "translate" && !(input.targetLocale ?? "").trim()) {
+    return { ok: false, reason: "missing_locale_copy", preflight };
   }
 
   const usageGate = beginEmailStudioKompisPaidUsage(input.organizationId);

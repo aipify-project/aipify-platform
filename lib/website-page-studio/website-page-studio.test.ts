@@ -97,6 +97,7 @@ test("F1 fixture completes without claiming LIVE", () => {
     organizationId: "org_a",
     kind: "recruitment",
     path: "/join",
+    defaultLocale: "no",
   });
   assert.equal(draft.ok, true);
 
@@ -114,6 +115,7 @@ test("design tokens project brand + preview breakpoints", () => {
     organizationId: "org_a",
     kind: "landing",
     path: "/welcome",
+    defaultLocale: "no",
   });
   assert.equal(draft.ok, true);
   if (!draft.ok) return;
@@ -202,6 +204,15 @@ test("intelligent generation builds persisted-ready editable documents", () => {
   });
   assert.equal(denied.ok, false);
 
+  const missingLocale = generateIntelligentWebsiteFromIntent({
+    organizationId: "org_a",
+    actorId: "u1",
+    customerIntent: "Build a modern booking site for Aurora Clinic",
+    entitlementGranted: true,
+  });
+  assert.equal(missingLocale.ok, false);
+  if (!missingLocale.ok) assert.equal(missingLocale.reason, "locale_required");
+
   const generated = generateIntelligentWebsiteFromIntent({
     organizationId: "org_a",
     actorId: "u1",
@@ -264,6 +275,7 @@ test("entitlements gate capabilities and white-label/media attach", () => {
     organizationId: "org_a",
     kind: "recruitment",
     path: "/join",
+    defaultLocale: "no",
   });
   assert.equal(draft.ok, true);
   if (!draft.ok) return;
@@ -297,10 +309,18 @@ test("entitlements gate capabilities and white-label/media attach", () => {
 });
 
 test("section reorder keeps footer last and design patch accepts hex only", () => {
+  const missingDraftLocale = createWebsitePageDraft({
+    organizationId: "org_a",
+    kind: "website_home",
+    path: "/",
+  });
+  assert.equal(missingDraftLocale.ok, false);
+
   const draft = createWebsitePageDraft({
     organizationId: "org_a",
     kind: "website_home",
     path: "/",
+    defaultLocale: "no",
   });
   assert.equal(draft.ok, true);
   if (!draft.ok) return;

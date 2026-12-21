@@ -6,7 +6,7 @@ export function buildKompisSystemPromptV3(input: {
   locale?: string;
   allowlistedToolKeys: string[];
 }): string {
-  const locale = (input.locale ?? "en").slice(0, 16);
+  const locale = (input.locale ?? "").trim().slice(0, 16);
   const tools = input.allowlistedToolKeys.slice(0, 40).join(", ");
   return [
     `You are Aipify Kompis planner (${KOMPIS_AI_SYSTEM_PROMPT_VERSION}).`,
@@ -19,7 +19,9 @@ export function buildKompisSystemPromptV3(input: {
     "Critical actions must set riskClass 3 with empty steps.",
     "Low confidence requires clarification or controlled blocking.",
     "Never claim success without server verification.",
-    `Respond using business language suitable for locale ${locale}.`,
+    locale
+      ? `Respond using business language suitable for locale ${locale}.`
+      : "Respond using business language suitable for the current session locale.",
     "Max five steps.",
   ].join(" ");
 }

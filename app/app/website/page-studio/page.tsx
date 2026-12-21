@@ -10,6 +10,7 @@ import {
   resolveHubWorkspaceContext,
 } from "@/lib/app-portal/hubs/resolve-workspace-context";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
+import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { buildWebsitePageStudioLabels } from "@/lib/website-page-studio/labels";
 import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
@@ -36,24 +37,18 @@ export default async function WebsitePageStudioPage({ searchParams }: PageProps)
   const params = (await searchParams) ?? {};
   const draftId = typeof params.draftId === "string" ? params.draftId : null;
 
-  const catalogLocale =
-    locale === "no" ||
-    locale === "sv" ||
-    locale === "da" ||
-    locale === "pl" ||
-    locale === "uk" ||
-    locale === "es"
-      ? locale
-      : "en";
+  const catalogLocale = resolveProductCatalogLocale(locale);
 
   let entitled = false;
-  try {
-    const catalog = await loadAppSoftwareCatalog(catalogLocale);
-    entitled =
-      catalog.activeProductKeys.has("kompis_web") ||
-      catalog.activeProductKeys.has("website_kompis");
-  } catch {
-    entitled = false;
+  if (catalogLocale) {
+    try {
+      const catalog = await loadAppSoftwareCatalog(catalogLocale);
+      entitled =
+        catalog.activeProductKeys.has("kompis_web") ||
+        catalog.activeProductKeys.has("website_kompis");
+    } catch {
+      entitled = false;
+    }
   }
 
   return wrapAssistantPageWithKompis(labels.title, (

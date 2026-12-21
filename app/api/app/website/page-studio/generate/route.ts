@@ -3,6 +3,8 @@ import { createClient } from "@/lib/supabase/server";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
 import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { generateIntelligentWebsiteFromIntent } from "@/lib/website-page-studio/intelligent-generation";
 import { persistIntelligentWebsiteDocuments } from "@/lib/website-page-studio/persist";
@@ -64,31 +66,34 @@ export async function POST(request: Request) {
     const customerIntent =
       typeof body.customerIntent === "string" ? body.customerIntent : "";
     const defaultLocale =
-      typeof body.defaultLocale === "string" ? body.defaultLocale : "en";
+      typeof body.defaultLocale === "string" && body.defaultLocale.trim()
+        ? body.defaultLocale.trim()
+        : await getLocale();
+    if (!defaultLocale) {
+      return NextResponse.json(
+        { ok: false, code: "missing_locale_copy" },
+        { status: 400, headers },
+      );
+    }
     const locales = Array.isArray(body.locales)
       ? body.locales.filter((l): l is string => typeof l === "string")
       : [defaultLocale];
 
     let entitlements = resolvePageStudioEntitlements(null);
-    try {
-      const catalog = await loadAppSoftwareCatalog(
-        defaultLocale === "no" ||
-          defaultLocale === "sv" ||
-          defaultLocale === "da" ||
-          defaultLocale === "pl" ||
-          defaultLocale === "uk" ||
-          defaultLocale === "es"
-          ? defaultLocale
-          : "en",
-      );
-      entitlements = resolvePageStudioEntitlements(catalog.activeProductKeys);
-    } catch {
-      entitlements = resolvePageStudioEntitlements(null);
+    const catalogLocale = resolveProductCatalogLocale(defaultLocale);
+    if (catalogLocale) {
+      try {
+        const catalog = await loadAppSoftwareCatalog(catalogLocale);
+        entitlements = resolvePageStudioEntitlements(catalog.activeProductKeys);
+      } catch {
+        entitlements = resolvePageStudioEntitlements(null);
+      }
     }
 
     const capabilityLinks = resolvePageStudioCapabilityLinks({
       organizationId,
       entitlements,
+      locale: defaultLocale,
       overrides: {
         bookingPath:
           typeof body.bookingPath === "string" ? body.bookingPath : undefined,

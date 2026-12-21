@@ -35,7 +35,7 @@ function mapManifest(raw: unknown): WebsiteCmsManifest {
           return {
             pageId: String(p.page_id ?? p.id ?? ""),
             path: typeof p.path === "string" ? p.path : "/",
-            locale: typeof p.locale === "string" ? p.locale : "en",
+            locale: typeof p.locale === "string" ? p.locale : "",
             revisionNumber: Number(p.revision_number ?? 0),
             title: typeof p.title === "string" ? p.title : "",
             content: asRecord(p.content),
@@ -46,7 +46,7 @@ function mapManifest(raw: unknown): WebsiteCmsManifest {
       : [],
     extras: Array.isArray(manifest.extras) ? manifest.extras.map(asRecord) : [],
     locales: asStringArray(manifest.locales),
-    defaultLocale: typeof manifest.default_locale === "string" ? manifest.default_locale : "en",
+    defaultLocale: typeof manifest.default_locale === "string" ? manifest.default_locale : "",
     generatedAt: typeof manifest.generated_at === "string" ? manifest.generated_at : null,
   };
 }
@@ -77,7 +77,7 @@ export async function resolveWebsiteStagingAccessToken(token: string): Promise<W
     websiteId: String(row.website_id ?? ""),
     versionId: String(row.version_id ?? ""),
     versionNumber: Number(row.version_number ?? 0),
-    defaultLocale: typeof row.default_locale === "string" ? row.default_locale : "en",
+    defaultLocale: typeof row.default_locale === "string" ? row.default_locale : "",
     activeLocales: asStringArray(row.active_locales),
     manifest: mapManifest(row.manifest),
     contentChecksum: typeof row.content_checksum === "string" ? row.content_checksum : "",

@@ -18,7 +18,7 @@ function asManifest(value: unknown): WebsiteCmsManifest {
           return {
             pageId: String(p.page_id ?? p.id ?? ""),
             path: typeof p.path === "string" ? p.path : "/",
-            locale: typeof p.locale === "string" ? p.locale : "en",
+            locale: typeof p.locale === "string" ? p.locale : "",
             revisionNumber: Number(p.revision_number ?? 0),
             title: typeof p.title === "string" ? p.title : "",
             content: asRecord(p.content),
@@ -29,7 +29,7 @@ function asManifest(value: unknown): WebsiteCmsManifest {
       : [],
     extras: Array.isArray(manifest.extras) ? manifest.extras.map(asRecord) : [],
     locales: Array.isArray(manifest.locales) ? manifest.locales.filter((l): l is string => typeof l === "string") : [],
-    defaultLocale: typeof manifest.default_locale === "string" ? manifest.default_locale : "en",
+    defaultLocale: typeof manifest.default_locale === "string" ? manifest.default_locale : "",
     generatedAt: typeof manifest.generated_at === "string" ? manifest.generated_at : null,
   };
 }
@@ -155,7 +155,7 @@ export async function resolveWebsitePreviewById(
       versionId,
       versionNumber: Number(detail.version_number ?? 0),
       versionStatus: typeof detail.status === "string" ? detail.status : "candidate",
-      locale: typeof previewRow.locale === "string" ? previewRow.locale : "en",
+      locale: typeof previewRow.locale === "string" ? previewRow.locale : "",
       noindex: previewRow.noindex !== false,
       expiresAt: typeof previewRow.expires_at === "string" ? previewRow.expires_at : "",
       expired: previewRow.expired === true,

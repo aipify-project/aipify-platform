@@ -378,7 +378,10 @@ async function executeTool(
       const locale =
         typeof safeInput.locale === "string" && safeInput.locale.trim()
           ? safeInput.locale.trim().slice(0, 16)
-          : "en";
+          : "";
+      if (!locale) {
+        return { ok: false, verified: false, summary: "A stored locale is required.", errorCode: "locale_required" };
+      }
       const idempotencyKey =
         typeof safeInput.idempotencyKey === "string" && safeInput.idempotencyKey
           ? safeInput.idempotencyKey
@@ -613,12 +616,21 @@ async function executeTool(
           errorCode: "actor_required",
         };
       }
+      const websiteContext = await resolveKompisWebsiteContext(supabase);
       const defaultLocale =
         typeof safeInput.defaultLocale === "string" && safeInput.defaultLocale.trim()
           ? safeInput.defaultLocale.trim()
           : typeof safeInput.locale === "string" && safeInput.locale.trim()
             ? safeInput.locale.trim()
-            : "en";
+            : websiteContext.defaultLocale.trim();
+      if (!defaultLocale) {
+        return {
+          ok: false,
+          verified: false,
+          summary: "A stored locale is required to build the website draft.",
+          errorCode: "locale_required",
+        };
+      }
       const locales = Array.isArray(safeInput.locales)
         ? safeInput.locales.filter((l): l is string => typeof l === "string" && Boolean(l.trim()))
         : [defaultLocale];
@@ -628,17 +640,14 @@ async function executeTool(
         const { loadAppSoftwareCatalog } = await import(
           "@/lib/product-catalog/load-app-software-catalog"
         );
-        const catalogLocale =
-          defaultLocale === "no" ||
-          defaultLocale === "sv" ||
-          defaultLocale === "da" ||
-          defaultLocale === "pl" ||
-          defaultLocale === "uk" ||
-          defaultLocale === "es"
-            ? defaultLocale
-            : "en";
-        const catalog = await loadAppSoftwareCatalog(catalogLocale);
-        activeProductKeys = [...catalog.activeProductKeys];
+        const { resolveProductCatalogLocale } = await import(
+          "@/lib/product-catalog/catalog-locale"
+        );
+        const catalogLocale = resolveProductCatalogLocale(defaultLocale);
+        if (catalogLocale) {
+          const catalog = await loadAppSoftwareCatalog(catalogLocale);
+          activeProductKeys = [...catalog.activeProductKeys];
+        }
       } catch {
         activeProductKeys = null;
       }

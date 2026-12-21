@@ -203,12 +203,26 @@ export function sanitizeWebsitePageDocument(
   }
 
   const path = String(raw.path).trim();
+  const localesRaw = Array.isArray(raw.locales) ? raw.locales : [];
+  const storedVariantLocale = localesRaw
+    .map((entry) =>
+      entry && typeof entry === "object" && typeof (entry as { locale?: unknown }).locale === "string"
+        ? String((entry as { locale: string }).locale).trim()
+        : "",
+    )
+    .find(Boolean);
   const defaultLocale =
     typeof raw.defaultLocale === "string" && raw.defaultLocale.trim()
       ? raw.defaultLocale.trim()
-      : "en";
+      : storedVariantLocale ?? "";
+  if (!defaultLocale) {
+    return {
+      ok: false,
+      errorCode: "locale_required",
+      detail: "A stored page locale is required.",
+    };
+  }
 
-  const localesRaw = Array.isArray(raw.locales) ? raw.locales : [];
   const locales: WebsitePageLocaleVariant[] = [];
   for (const entry of localesRaw) {
     const variant = sanitizeLocaleVariant(entry, path, defaultLocale);
