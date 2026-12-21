@@ -73,6 +73,12 @@ export function sellerApplicationVisibleStatusKey(status: string | null | undefi
   return REVIEW_DISPLAY_AS_PENDING.has(value) ? "pending" : value;
 }
 
+/** Pending home stays on application status; help, messages, and notices stay readable. */
+export function pendingSellerSupportContentPath(pathname: string | null | undefined): boolean {
+  const path = pathOnly(pathname);
+  return path !== "/app/sales-partner" && isPendingSellerSupportPath(path);
+}
+
 /** Pending help may explain later seller steps without offering operational CTAs. */
 export function hidePendingSellerHelpOperationalCtas<
   T extends { id: string; href?: string; cta?: string },

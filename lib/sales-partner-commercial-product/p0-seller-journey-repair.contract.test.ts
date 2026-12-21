@@ -77,7 +77,11 @@ assert.match(read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.ts
 assert.match(read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"), /CspPortalUnavailableFallback/);
 assert.match(
   read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
-  /state === "ready" \|\| state === "error" \|\| state === "closed"/,
+  /state === "ready"/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
+  /pendingSellerSupportContentPath\(pathname\)/,
 );
 assert.match(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /countCspPartnerUniqueCustomers/);
 assert.match(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /paidCommissionFromEconomyPayload/);
@@ -138,6 +142,9 @@ assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /Platform Admin
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionRefundsTitle/);
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionPayoutBody/);
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /messagesNotReadyBody/);
+assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceNotReadyBody/);
+assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceSuspendedTitle/);
+assert.doesNotMatch(read("lib/app/render-app-seller-section.tsx"), /Partner area/);
 assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactAccountCategory/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
@@ -176,6 +183,12 @@ assert.match(salesLayout, /CspSalesPartnerAppShell/);
 assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
 assert.match(salesLayout, /tryLoadPublicSellerCanonicalProfile/);
 assert.match(salesLayout, /publicSellerAwaitingProgramDecision/);
+assert.match(salesLayout, /pendingSellerSupportContentPath/);
+assert.match(salesLayout, /PendingSellerSupportLayout/);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
+  /pendingSellerSupportContentPath/,
+);
 assert.match(salesLayout, /sellerApplicationVisibleStatusKey/);
 assert.match(salesLayout, /sellerApplicationDisplayStatusLabel/);
 assert.match(salesLayout, /shouldPreserveMerchantSalesPartnerSurface/);

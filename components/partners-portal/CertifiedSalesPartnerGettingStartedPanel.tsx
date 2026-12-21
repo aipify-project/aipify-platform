@@ -5,8 +5,7 @@ import { useMemo } from "react";
 import { CheckCircle2, Circle } from "lucide-react";
 import { useCspPortal } from "@/components/partners-portal/CspPortalSessionProvider";
 import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES } from "@/lib/certified-sales-partner/partner-overview";
-
-const PENDING_HELP_OPEN_STEPS = new Set(["identity", "payout"]);
+import { pendingSellerGettingStartedStepOpen } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 
 const STEPS = [
   { id: "identity", href: "/app/profile" },
@@ -116,7 +115,7 @@ export function CertifiedSalesPartnerGettingStartedPanel({
                   </p>
                 </div>
               </div>
-              {pendingHelpLocked && !PENDING_HELP_OPEN_STEPS.has(step.id) ? null : (
+              {pendingHelpLocked && !pendingSellerGettingStartedStepOpen(step.id) ? null : (
                 <Link
                   href={step.href}
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"

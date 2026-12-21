@@ -64,6 +64,10 @@
       "portalStructure.supportRequests.retry",
       "portalStructure.sellerApplication.statuses.pending",
       "portalStructure.sellerApplication.statuses.under_review",
+      "portalStructure.sellerApplication.nextPending",
+      "portalStructure.sellerApplication.homeAttentionBody",
+      "portalStructure.sellerApplication.homeAttentionTitle",
+      "portalStructure.sellerApplication.homeStatus",
       "portalStructure.accountProfile.applicationUnderReview"
     ],
     "customer-app/growthPartners.json": [

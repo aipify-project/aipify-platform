@@ -434,7 +434,7 @@
         "nextTitle": "Hva skjer nå",
         "contactCta": "Kontakt Aipify",
         "under_review": {
-          "title": "Søknaden din er til vurdering",
+          "title": "Søknaden din er under behandling",
           "body": "Aipify har mottatt søknaden din, og den venter på godkjenning. Etter godkjenning kan Academy-opplæringen åpnes. Personlige salgslenker, salgsrettigheter og provisjon forblir stengt til nødvendig sertifisering er fullført.",
           "next": "Du trenger ikke gjøre noe nå. Du får beskjed når det foreligger en beslutning, og du kan komme tilbake til denne siden når som helst."
         },
@@ -689,7 +689,7 @@
       "statusLabel": "Selgerstatus",
       "partnerStatus": {
         "registered": "Registrert",
-        "under_review": "Under vurdering",
+        "under_review": "Under behandling",
         "needs_information": "Trenger mer informasjon",
         "approved": "Aktiv selger",
         "active": "Aktiv selger",
@@ -710,7 +710,7 @@
       "balanceNone": "Ingen provisjon registrert ennå",
       "nextTitle": "Anbefalt neste steg",
       "nextBody": {
-        "awaiting_approval": "Aipify vurderer søknaden din. Etter godkjenning kan du starte Academy-opplæring. Personlige salgslenker forblir stengt til sertifiseringen er fullført.",
+        "awaiting_approval": "Søknaden er under behandling. Etter godkjenning kan du starte Academy-opplæring. Personlige salgslenker forblir stengt til sertifiseringen er fullført.",
         "provide_information": "Aipify trenger litt mer informasjon før søknaden kan godkjennes. Se e-posten din for detaljer.",
         "not_active": "Partnerkontoen din er ikke aktiv for øyeblikket. Ta kontakt med Aipify hvis du har spørsmål.",
         "train": "Start Aipify Academy. Når du har bestått produkttesten, kan du lage dine egne salgslenker.",
@@ -1401,7 +1401,7 @@
       "nextCertificationCta": "Se tilgjengelige kurs",
       "shareCopied": "Verifiseringslenke kopiert",
       "welcomeTitle": "Velkommen til Aipify Sales Academy.",
-      "pendingApplication": "Søknaden din behandles. Du kan starte opplæringen nå.",
+      "pendingApplication": "Søknaden din er under behandling. Academy åpnes etter godkjenning.",
       "approvedNeedCert": "Godkjent – fullfør sertifiseringen for å åpne salgslenker.",
       "passedPendingApproval": "Bestått – venter på godkjenning",
       "certifiedSalesPendingAccess": "Sertifiseringen er fullført. Salgslenker åpnes når selgertilgangen og produktsertifikatet er bekreftet.",
