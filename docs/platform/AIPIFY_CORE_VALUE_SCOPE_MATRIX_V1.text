@@ -505,6 +505,7 @@ Commission qualification copy points to published product terms. Agent 1 owns le
 List loading uses AipifyLoader rather than an empty card.
 Personal referral asks to select a company only when more than one authorized program has a link.
 Landing visits stay not measured until Core stores a verified visit count. Registrations and sales stay distinct.
+A failed potential-customer count stays unavailable and is not presented as a sales-page load failure.
 Sales Partner display names and public destination /sales-partner are ready for Core keys
 sales_partner and sales_partner_commercial. Agent 2 does not publish SALE catalog rows.
 APP link help, getting-started, commission renewals, and list search copy use seller terms rather than Leads/partner/attribution jargon.

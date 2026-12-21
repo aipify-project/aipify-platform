@@ -70,6 +70,11 @@ assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingTitle/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingVisits/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingNotMeasured/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingCountUnavailable/);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /potentialCustomers == null[\s\S]{0,80}landingUnavailable/,
+);
 assert.match(
   read("components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx"),
   /multiplePrograms/,
