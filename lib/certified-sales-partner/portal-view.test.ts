@@ -80,3 +80,20 @@ test("sales filter: product and presented status stay distinct from a true empty
   assert.equal(filterCspSaleRows(rows, { query: "kompis_bedrift" }).length, 1);
   assert.equal(filterCspSaleRows(rows, { productKey: "sales_partner" }).length, 0);
 });
+
+test("sales date and currency filters stay distinct from a true empty list", () => {
+  const rows = parseCspSaleRows({
+    sales: [
+      { id: "s1", snapshot_currency: "NOK", attributed_at: "2026-12-20T12:00:00.000Z" },
+      { id: "s2", snapshot_currency: "EUR", attributed_at: "2026-12-10T12:00:00.000Z" },
+      { id: "s3" },
+    ],
+  });
+  assert.equal(filterCspSaleRows(rows, { currency: "NOK" }).length, 1);
+  const newer = new Date("2026-12-20T12:00:00.000Z");
+  const older = new Date("2026-12-10T12:00:00.000Z");
+  const newerLocal = `${newer.getFullYear()}-${String(newer.getMonth() + 1).padStart(2, "0")}-${String(newer.getDate()).padStart(2, "0")}`;
+  const olderLocal = `${older.getFullYear()}-${String(older.getMonth() + 1).padStart(2, "0")}-${String(older.getDate()).padStart(2, "0")}`;
+  assert.equal(filterCspSaleRows(rows, { dateFrom: newerLocal })[0]?.id, "s1");
+  assert.equal(filterCspSaleRows(rows, { dateTo: olderLocal })[0]?.id, "s2");
+});

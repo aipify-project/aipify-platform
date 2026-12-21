@@ -19,6 +19,10 @@ export default async function SalesPartnerPipelinePage() {
       labels.filterAllStatuses = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesFilterAll");
       labels.productFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilter");
       labels.productFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilterAll");
+      labels.dateFromLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listDateFrom");
+      labels.dateToLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listDateTo");
+      labels.currencyFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listCurrencyFilter");
+      labels.currencyFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listCurrencyFilterAll");
       labels.resultCount = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesResultCount");
       labels.noMatchTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesNoMatchTitle");
       labels.noMatchBody = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesNoMatchBody");
