@@ -7,7 +7,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function SupportOperationsSettingsPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure", "support"]);
   const t = createTranslator(dict);
   const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
@@ -39,6 +39,11 @@ export default async function SupportOperationsSettingsPage() {
         runProactive: t("customerApp.supportOperations.runProactive"),
         youControl: t("customerApp.supportOperations.youControl"),
         empty: t("customerApp.supportOperations.empty"),
+        loadError: t("customerApp.supportOperations.loadError"),
+        retry: t("customerApp.supportOperations.retry"),
+        saveError: t("customerApp.supportOperations.saveError"),
+        proactiveError: t("customerApp.supportOperations.proactiveError"),
+        triageError: t("customerApp.supportOperations.triageError"),
         sections: {
           health: t("customerApp.supportOperations.sections.health"),
           autonomy: t("customerApp.supportOperations.sections.autonomy"),

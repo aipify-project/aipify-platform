@@ -1,0 +1,15 @@
+{
+  "supportOperations": {
+    "loadError": "Support operations could not be loaded. Try again.",
+    "retry": "Try again",
+    "saveError": "Support operations settings could not be saved. Try again.",
+    "proactiveError": "The proactive check could not be completed. Try again.",
+    "triageError": "The case assessment could not be completed. Try again."
+  },
+  "supportAiEngine": {
+    "loadError": "Aipify Support could not be loaded. Try again.",
+    "retry": "Try again",
+    "approveError": "The draft could not be approved. Try again.",
+    "sendError": "The reply could not be sent. Try again."
+  }
+}

@@ -14,9 +14,17 @@ export async function POST(
 
     const { caseId } = await params;
     const { data, error } = await supabase.rpc("suggest_support_ai_response", { p_case_id: caseId });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) {
+      return NextResponse.json(
+        { error: "suggest_failed", error_code: "suggest_failed" },
+        { status: 403 }
+      );
+    }
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to suggest response" }, { status: 500 });
+    return NextResponse.json(
+      { error: "suggest_failed", error_code: "suggest_failed" },
+      { status: 500 }
+    );
   }
 }

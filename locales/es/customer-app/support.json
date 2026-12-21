@@ -1,0 +1,15 @@
+{
+  "supportOperations": {
+    "loadError": "No se pudieron cargar las operaciones de soporte. Inténtelo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "saveError": "No se pudieron guardar los ajustes de operaciones de soporte. Inténtelo de nuevo.",
+    "proactiveError": "No se pudo completar la comprobación proactiva. Inténtelo de nuevo.",
+    "triageError": "No se pudo completar la evaluación del caso. Inténtelo de nuevo."
+  },
+  "supportAiEngine": {
+    "loadError": "No se pudo cargar Aipify Soporte. Inténtelo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "approveError": "No se pudo aprobar el borrador. Inténtelo de nuevo.",
+    "sendError": "No se pudo enviar la respuesta. Inténtelo de nuevo."
+  }
+}
