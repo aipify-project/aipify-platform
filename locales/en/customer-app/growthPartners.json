@@ -2239,7 +2239,29 @@
       "commissionToSettlement": "Open commission overview",
       "commissionToPayout": "Edit payout details",
       "commissionToSales": "Open my sales",
-      "gettingStartedLinkBody": "Use your personal sales link when selling rights are open."
+      "gettingStartedLinkBody": "Use your personal sales link when selling rights are open.",
+      "gettingStartedIdentityTitle": "Complete person and identity",
+      "gettingStartedIdentityBody": "Make sure your profile name and photo are ready.",
+      "gettingStartedPayoutTitle": "Add secure payout details",
+      "gettingStartedPayoutBody": "Store bank details under My profile → Payout.",
+      "gettingStartedAcademyTitle": "Pass product certification",
+      "gettingStartedAcademyBody": "Finish Academy and keep your certificate ready.",
+      "gettingStartedLinkTitle": "Create a personal sales link",
+      "gettingStartedMaterialsTitle": "Choose approved materials",
+      "gettingStartedMaterialsBody": "Pick the right language and approved assets before sharing.",
+      "gettingStartedFollowTitle": "Track sales and commission",
+      "gettingStartedFollowBody": "Monitor sales, commission status, and payout history.",
+      "gettingStartedDailyGoal": "Optional guidance: aim for up to 10 relevant, allowed posts or shares per day. Never spam and never break platform rules.",
+      "gettingStartedStepLabel": "Step {n}",
+      "gettingStartedOpenStep": "Open",
+      "gettingStartedMotivation": "Steady, helpful outreach builds trust. Aipify supports your selling. You decide what you send.",
+      "gettingStartedDone": "Done",
+      "gettingStartedPending": "Next step",
+      "commissionMonthlyTitle": "Monthly subscriptions",
+      "commissionYearlyTitle": "Yearly subscriptions",
+      "commissionOneTimeTitle": "One-time purchases",
+      "commissionRenewalsTitle": "Renewals",
+      "commissionPayoutTopicTitle": "Payouts"
     }
   }
 }
