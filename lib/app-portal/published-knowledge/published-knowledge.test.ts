@@ -6,6 +6,7 @@ import {
   pickPublishedKnowledgeLocale,
 } from "./eligibility";
 import { parseAppPublishedKnowledgeList } from "./parse";
+import { isMissingPublishedKnowledgeContract } from "./rpc-error";
 
 const parsed = parseAppPublishedKnowledgeList({
   found: true,
@@ -53,6 +54,22 @@ assert.match(listRoute, /listPublishedAppKnowledgeFromCore/);
 assert.match(articleRoute, /getPublishedAppKnowledgeArticleFromCore/);
 assert.doesNotMatch(listRoute, /public_aipify/);
 assert.doesNotMatch(articleRoute, /public_aipify/);
+assert.equal(
+  isMissingPublishedKnowledgeContract(
+    "Could not find the function public.list_app_portal_published_knowledge",
+  ),
+  true,
+);
+assert.equal(
+  isMissingPublishedKnowledgeContract('relation "filtered" does not exist'),
+  false,
+);
+assert.equal(
+  isMissingPublishedKnowledgeContract(
+    "function public.list_app_portal_published_knowledge(text, text, text, integer, integer) does not exist",
+  ),
+  true,
+);
 
 assert.equal(
   isAppPublishedKnowledgeArticleEligible({
