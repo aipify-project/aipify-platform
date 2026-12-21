@@ -14,16 +14,16 @@ SQL AND VERIFY COMMIT
 203fd2ced51b261634da28e29e7043457c5c4afd
 https://github.com/aipify-project/aipify-platform/commit/203fd2ced51b261634da28e29e7043457c5c4afd
 Artifact files first landed in 2cd8b8b6223322e50063e52d39c89118d6a56197
-Pack text reconfirmed 21.12.2026 at 1ecf85d21c57208acf2b4687076f1f3c8c73fa19
-https://github.com/aipify-project/aipify-platform/commit/1ecf85d21c57208acf2b4687076f1f3c8c73fa19
+Pack text reconfirmed 21.12.2026 at 026c669313d82cf18a2083d483986b76f999fb4e
+https://github.com/aipify-project/aipify-platform/commit/026c669313d82cf18a2083d483986b76f999fb4e
 
 RESULT
 docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_RESULT.text
-https://github.com/aipify-project/aipify-platform/blob/1ecf85d21c57208acf2b4687076f1f3c8c73fa19/docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/026c669313d82cf18a2083d483986b76f999fb4e/docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_RESULT.text
 
 THIS YES PACK
 docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
-https://github.com/aipify-project/aipify-platform/blob/1ecf85d21c57208acf2b4687076f1f3c8c73fa19/docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/026c669313d82cf18a2083d483986b76f999fb4e/docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
 
 PREFLIGHT — READ ONLY
 docs/platform/sql-candidates/20261221050000_agent3_v7_production_remaining_sql_preflight_readonly.sql

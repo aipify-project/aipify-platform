@@ -12,8 +12,8 @@ Production YES pack:
 docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
 SQL artifact commit 203fd2ced51b261634da28e29e7043457c5c4afd
 https://github.com/aipify-project/aipify-platform/commit/203fd2ced51b261634da28e29e7043457c5c4afd
-Pack text reconfirmed 1ecf85d21c57208acf2b4687076f1f3c8c73fa19
-https://github.com/aipify-project/aipify-platform/commit/1ecf85d21c57208acf2b4687076f1f3c8c73fa19
+Pack text reconfirmed 026c669313d82cf18a2083d483986b76f999fb4e
+https://github.com/aipify-project/aipify-platform/commit/026c669313d82cf18a2083d483986b76f999fb4e
 
 Production SQL was not applied. German was not activated. Paid translation remains closed.
 Production Y1 schema remains present with 0 language rows. Production list RPC remains absent.
