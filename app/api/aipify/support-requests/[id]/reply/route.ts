@@ -23,12 +23,14 @@ export async function POST(request: Request, context: RouteContext) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const payload = (await request.json()) as Body;
     const body = typeof payload.body === "string" ? payload.body.trim() : "";
     if (body.length < 1 || body.length > 5000) {
-      return NextResponse.json({ error: "invalid_body" }, { status: 400 });
+      return NextResponse.json({ error: "invalid_body", error_code: "invalid_body" }, { status: 400 });
     }
 
     const existing = await supabase.rpc("get_app_portal_support_request", { p_id: id });
@@ -37,16 +39,16 @@ export async function POST(request: Request, context: RouteContext) {
         message: (existing.error.message ?? "").slice(0, 300),
         requestId: id,
       });
-      return NextResponse.json({ error: "reply_unavailable" }, { status: 400 });
+      return NextResponse.json({ error: "reply_unavailable", error_code: "reply_unavailable" }, { status: 400 });
     }
     const detail = parseSupportRequestDetail(existing.data);
     if (!detail.found) {
-      return NextResponse.json({ error: "not_found" }, { status: 404 });
+      return NextResponse.json({ error: "not_found", error_code: "not_found" }, { status: 404 });
     }
     const closed = assertCustomerReplyAllowed(detail.request?.status);
     if (!closed.ok) {
       return NextResponse.json(
-        { error: closed.error, requires_reopen: true },
+        { error: closed.error, error_code: closed.error, requires_reopen: true },
         { status: 409 },
       );
     }
@@ -66,25 +68,28 @@ export async function POST(request: Request, context: RouteContext) {
         requestId: id,
       });
       if (/function .* does not exist|could not find/i.test(message)) {
-        return NextResponse.json({ error: "reply_unavailable" }, { status: 503 });
+        return NextResponse.json({ error: "reply_unavailable", error_code: "reply_unavailable" }, { status: 503 });
       }
       if (/foreign key|author_user_id_fkey|violates foreign key/i.test(message)) {
-        return NextResponse.json({ error: "reply_identity_blocked" }, { status: 409 });
+        return NextResponse.json(
+          { error: "reply_identity_blocked", error_code: "reply_identity_blocked" },
+          { status: 409 },
+        );
       }
       if (/case_closed/i.test(message)) {
         return NextResponse.json(
-          { error: "case_closed", requires_reopen: true },
+          { error: "case_closed", error_code: "case_closed", requires_reopen: true },
           { status: 409 },
         );
       }
       if (/access denied|unauthorized|not authenticated/i.test(message)) {
-        return NextResponse.json({ error: "unauthorized" }, { status: 403 });
+        return NextResponse.json({ error: "permission_denied", error_code: "permission_denied" }, { status: 403 });
       }
-      return NextResponse.json({ error: "reply_failed" }, { status: 400 });
+      return NextResponse.json({ error: "reply_failed", error_code: "reply_failed" }, { status: 400 });
     }
 
     return NextResponse.json({ ok: true, result: data });
   } catch {
-    return NextResponse.json({ error: "Failed to post reply" }, { status: 500 });
+    return NextResponse.json({ error: "reply_failed", error_code: "reply_failed" }, { status: 500 });
   }
 }

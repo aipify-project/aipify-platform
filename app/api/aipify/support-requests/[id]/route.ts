@@ -10,15 +10,19 @@ export async function GET(_request: Request, context: RouteContext) {
     const { id } = await context.params;
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const { data, error } = await supabase.rpc("get_app_portal_support_request", { p_id: id });
     if (error) return supportRpcJsonError(error.message, "read_failed");
     const parsed = parseSupportRequestDetail(data);
-    if (!parsed.found) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    if (!parsed.found) {
+      return NextResponse.json({ error: "not_found", error_code: "not_found" }, { status: 404 });
+    }
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load support request" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }
 
@@ -37,7 +41,9 @@ export async function PATCH(request: Request, context: RouteContext) {
     const { id } = await context.params;
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const body = (await request.json()) as PatchBody;
     const { data, error } = await supabase.rpc("update_app_portal_support_request", {
@@ -54,6 +60,6 @@ export async function PATCH(request: Request, context: RouteContext) {
     const item = parseSupportRequestItem(data);
     return NextResponse.json({ updated: true, request: item });
   } catch {
-    return NextResponse.json({ error: "Failed to update support request" }, { status: 500 });
+    return NextResponse.json({ error: "create_failed", error_code: "create_failed" }, { status: 500 });
   }
 }

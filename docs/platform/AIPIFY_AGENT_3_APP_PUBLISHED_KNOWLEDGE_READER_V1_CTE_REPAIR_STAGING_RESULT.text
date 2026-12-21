@@ -10,15 +10,20 @@ Authenticated list failed: relation "filtered" does not exist.
 Rollback applied. Reader functions absent. Articles unchanged.
 Production reader remains absent.
 
+The V1 token was presented again on 21.12.2026.
+Broken V1 SQL was not reapplied.
+
 Repair candidate SHA256:
-FORWARD b8a295184f53c9d4483a87126d74e3268865a1da3bb3d34a00b6b36a738985cf
-VERIFY fb7ed627d57f2fe2e591ca1fb47c95bb6688164ae34643e1a1d22dabf02650e3
+FORWARD ed72838c4b57e2eb9608be64c3c01eb9ce23f7283c04fe4e92ff5d9d05fc8f16
+VERIFY eae782867c710b43b2fa5f8c87188ba87494121bae83ca5c95d5287bea789d8f
 ROLLBACK 4a64d02cee1bfcd08fef3bed61329a2004e4d473583468f658561bffd93565c2
-AUTHZ 0df79b7e1b5bd29ab255bcc9fc83b46f972d14f8a244dd8bfac18f3b30524022
-SQL commit 6d02dc895a22e9e63f8acd5e6538cfdb42658bf7
+AUTHZ 44bcd026bec7fa448699b9aa4913f7b9157e6f6aabb0734a41bb0b220b9d9662
+SQL commit a9768db45fd044ceee4938b71f4400da906e9233
 
 YES token required:
 YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING
 
 Ordinary matcher now treats relation/column errors as read failures,
 not as a missing reader contract.
+Ordinary APP fallback now excludes marketing-public public_aipify rows,
+including dual-tagged APP articles.

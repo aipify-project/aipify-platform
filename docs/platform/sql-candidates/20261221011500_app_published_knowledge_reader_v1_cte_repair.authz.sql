@@ -10,8 +10,9 @@ select jsonb_build_object(
   'anon_cannot_list',
     not has_function_privilege('anon', 'public.list_app_portal_published_knowledge(text,text,text,integer,integer)', 'execute'),
   'audience_requires_app_customer',
-    position('app_customer' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0
-    and position('public_aipify' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) = 0,
+    position('app_customer' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0,
+  'audience_excludes_public_aipify',
+    position('public_aipify' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0,
   'audience_excludes_platform_admin',
     position('platform_admin' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0,
   'eligibility_requires_classified_faq',
