@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isDeveloperKnowledgeQuestion } from "@/lib/aipify/knowledge/developer-detection";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -17,7 +18,8 @@ export async function POST(request: Request) {
 
     const { data, error } = await supabase.rpc(rpc, {
       p_query: query,
-      p_language: body.language ?? "en",
+      p_language:
+        (typeof body.language === "string" && body.language.trim()) || (await getLocale()),
       p_visibility_context: body.visibility_context ?? "authenticated",
       p_source_type: body.source_type ?? (useDeveloper ? "developer_assistant" : "admin_chat"),
     });

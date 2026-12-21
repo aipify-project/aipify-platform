@@ -86,4 +86,45 @@ assert.doesNotMatch(packKnowledgePanel, /\["en", "no", "sv", "da"\]/);
 assert.match(packKnowledgeRoute, /getLocale/);
 assert.doesNotMatch(packKnowledgeRoute, /\?\? "en"/);
 
+const sellerSectionHost = readFileSync(
+  join(process.cwd(), "lib/app/render-app-seller-section.tsx"),
+  "utf8",
+);
+const sellerSalesPage = readFileSync(
+  join(process.cwd(), "app/app/sales-partner/sales-page/page.tsx"),
+  "utf8",
+);
+assert.match(sellerSectionHost, /HomeKompisHelpButton/);
+assert.match(sellerSectionHost, /query=\{`\$\{askKompis\}: \$\{labels\.title\}`\}/);
+assert.match(sellerSalesPage, /HomeKompisHelpButton/);
+
+const installationWizard = readFileSync(
+  join(process.cwd(), "components/app/app-portal/InstallationWizard.tsx"),
+  "utf8",
+);
+assert.match(installationWizard, /fetchClientActiveLocales/);
+assert.match(installationWizard, /listInstallationLocales/);
+
+const storeRoute = readFileSync(join(process.cwd(), "app/api/app/store/route.ts"), "utf8");
+const knowledgeSearchRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/search/route.ts"),
+  "utf8",
+);
+const knowledgeAnswerRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/retrieve-answer/route.ts"),
+  "utf8",
+);
+const sellerEmailStudioRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/email-studio/route.ts"),
+  "utf8",
+);
+assert.match(storeRoute, /getLocale/);
+assert.doesNotMatch(storeRoute, /\?\? "en"/);
+assert.match(knowledgeSearchRoute, /getLocale/);
+assert.doesNotMatch(knowledgeSearchRoute, /\?\? "en"/);
+assert.match(knowledgeAnswerRoute, /getLocale/);
+assert.doesNotMatch(knowledgeAnswerRoute, /\?\? "en"/);
+assert.match(sellerEmailStudioRoute, /getLocale/);
+assert.doesNotMatch(sellerEmailStudioRoute, /\?\? "en"/);
+
 console.log("knowledge-center-kompis.test.ts: ok");

@@ -109,6 +109,9 @@ Desktop knowledge uses the localized Knowledge Center name instead of English-on
 APP Knowledge Center keeps the requested or session locale and marks a missing article translation instead of preferring Norwegian or inventing English.
 Remaining APP knowledge engines and community knowledge open Kompis with the visible page title.
 Pack Knowledge Center starts on the current session locale and uses Global Language Center names instead of English-only bootstrap.
+Native APP seller sections and the seller sales page open Kompis with the visible page title.
+Installation wizard keeps the bootstrap language list until Global Language Center returns active locales.
+APP store, knowledge search, knowledge answers, and seller email studio keep the requested or session locale instead of inventing English.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
