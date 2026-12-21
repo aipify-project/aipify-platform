@@ -158,6 +158,12 @@ Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Su
 
 Email Studio Kompis assist keeps the requested locale and does not invent English when that locale is missing. APP product media, website preview, rollback preview, and Page Studio keep the requested or session locale. Page Studio drafts keep a stored locale and fail closed when that locale is missing. Website CMS preview and Kompis operator locale stay on stored website or session locale. Public Website Kompis visitor files stay frozen.
 
+#1424 AND #1427 LIVE
+Merge 72864b255fba335a416268b313a9e2e3f25fd96d and merge 76fc2d55d652ddcb110d15c1ff3e0b5064e13f57 are contained in Production-ready main SHA 8bb0efe77155d81545d4eac09ccf1cef765b7801.
+Both Vercel projects completed on that successor SHA: aipify-platform Ready dpl_49Rne6zyS5hszykDyVaksLUy9jqp aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_GVMW2QcKTBAYJfoFNVvgaLvqKkEv aliased aipify.ai and www.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center locales 401; partner and platform product media, partner presentation, and Knowledge Center video 401; seller help 307 to login.
+Partner catalog, product media, Knowledge Center video, and approved product-content parse keep the requested or session locale and fail closed when that locale is missing. Later Agent 1 pending-seller help and public sales locale fallback on main stay intact.
+
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
 Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.

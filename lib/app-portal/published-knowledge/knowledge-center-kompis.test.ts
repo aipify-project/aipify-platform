@@ -681,4 +681,17 @@ assert.match(knowledgeVideoPlayback, /missing_locale_copy/);
 assert.match(knowledgeVideoAuthorized, /missing_locale_copy/);
 assert.doesNotMatch(approvedProductContentParse, /requestedLocale: asString\(root\.requested_locale \?\? root\.requestedLocale\) \?\? "en"/);
 
+const knowledgeListRoute = readFileSync(
+  join(process.cwd(), "app/api/app-portal/knowledge/route.ts"),
+  "utf8",
+);
+const knowledgeArticleRoute = readFileSync(
+  join(process.cwd(), "app/api/app-portal/knowledge/[id]/route.ts"),
+  "utf8",
+);
+assert.match(knowledgeListRoute, /getLocale/);
+assert.match(knowledgeListRoute, /missing_locale_copy/);
+assert.match(knowledgeArticleRoute, /getLocale/);
+assert.match(knowledgeArticleRoute, /missing_locale_copy/);
+
 console.log("knowledge-center-kompis.test.ts: ok");

@@ -21,6 +21,9 @@ export async function GET(
 
     const requestedLocale = (new URL(request.url).searchParams.get("locale") ?? "").trim().toLowerCase();
     const locale = requestedLocale || (await getLocale());
+    if (!locale) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
+    }
     const { data, error } = await supabase.rpc("get_app_portal_published_knowledge_article", {
       p_article_ref: id,
       p_locale: locale,
