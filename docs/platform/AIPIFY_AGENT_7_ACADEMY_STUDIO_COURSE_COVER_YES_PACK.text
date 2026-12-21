@@ -55,10 +55,10 @@ Rollback drops the setter and restores the previous Studio row builder.
 Nullable cover columns remain. History is not deleted.
 
 GitHub commit SHA
-  596473156cd51197f1e81980b19be3912fc1c40f
-  https://github.com/aipify-project/aipify-platform/blob/596473156cd51197f1e81980b19be3912fc1c40f/supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/596473156cd51197f1e81980b19be3912fc1c40f/supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/596473156cd51197f1e81980b19be3912fc1c40f/supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/596473156cd51197f1e81980b19be3912fc1c40f/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/596473156cd51197f1e81980b19be3912fc1c40f/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_YES_PACK.text
+  4436b5bd89ad6da4bdfc9affc429c3227214964f
+  https://github.com/aipify-project/aipify-platform/blob/4436b5bd89ad6da4bdfc9affc429c3227214964f/supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/4436b5bd89ad6da4bdfc9affc429c3227214964f/supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/4436b5bd89ad6da4bdfc9affc429c3227214964f/supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/4436b5bd89ad6da4bdfc9affc429c3227214964f/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/4436b5bd89ad6da4bdfc9affc429c3227214964f/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_YES_PACK.text
 Ordinary LIVE merge SHA remains 1564b838aaf1d79ae2faa03132f53a1590542137.
