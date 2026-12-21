@@ -74,6 +74,10 @@ GitHub SQL candidate commit SHA
   https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_verify.sql
   https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_rollback.sql
   https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
+GitHub documentation follow-up commit SHA
+  6d3f8ab09c1613752760622953395fb8c0fa44d4
+  https://github.com/aipify-project/aipify-platform/blob/6d3f8ab09c1613752760622953395fb8c0fa44d4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/6d3f8ab09c1613752760622953395fb8c0fa44d4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
 
 Proposed tokens, unused until the owner quotes them exactly:
   YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
