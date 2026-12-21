@@ -1382,22 +1382,22 @@
       "commandBriefEventsAvailable": "Проактивні сигнали Command Brief доступні, коли проактивні рушії ввімкнено.",
       "openProactiveCenter": "Відкрити Command Brief",
       "operation": {
-        "read": "читати далi",
-        "write": "написати"
+        "read": "читати",
+        "write": "записати"
       },
       "status": {
-        "connected": "з'єднання",
-        "implemented_disconnected": "впроваджено, але відключення",
-        "partial": "partial",
+        "connected": "підключено",
+        "implemented_disconnected": "впроваджено, але відключено",
+        "partial": "частково",
         "specification_only": "специфікація тільки",
-        "placeholder": "місцевласник"
+        "placeholder": "заповнювач"
       },
       "providers": {
-        "proactive_insights_engine": "Проактивні інсайти двигуна",
-        "companion_recommendation_engine": "Рекомендація Companion",
+        "proactive_insights_engine": "Рушій проактивних висновків",
+        "companion_recommendation_engine": "Рушій рекомендацій Buddy",
         "proactive_organization_center": "Проактивний організаційний центр",
-        "command_brief_operational": "Команда Короткий Операційне обслуговування",
-        "domain_signal_bus": "Статус на сервери",
+        "command_brief_operational": "Command Brief операційний",
+        "domain_signal_bus": "Шина доменних сигналів",
         "proactive_pack_adapter": "Зовнішній проактивний адаптер"
       },
       "searchTerms": {
