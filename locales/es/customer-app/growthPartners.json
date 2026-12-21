@@ -1742,7 +1742,26 @@
       "commissionYearlyTitle": "Suscripciones anuales",
       "commissionOneTimeTitle": "Compras únicas",
       "commissionRenewalsTitle": "Renovaciones",
-      "commissionPayoutTopicTitle": "Pagos de comisión"
+      "commissionPayoutTopicTitle": "Pagos de comisión",
+      "toolsMaterialsTitle": "Materiales de venta aprobados",
+      "toolsCertRequired": "Complete la certificación del producto antes de usar las herramientas de venta de este producto.",
+      "toolsFollowPotentialCustomers": "Ver clientes potenciales",
+      "templatesRecipientHint": "Solo un destinatario. El envío masivo no está disponible.",
+      "templatesCertRequired": "Complete la certificación del producto y cree un enlace de venta personal antes de enviar.",
+      "helpContactSenderTitle": "Su perfil de vendedor",
+      "helpContactCommissionCategory": "Comisión / pago",
+      "commissionTimelineRegisteredLabel": "Registrada",
+      "commissionTimelineRegisteredBody": "La venta se registra después de un pago confirmado.",
+      "commissionTimelineQualifyingLabel": "En calificación",
+      "commissionTimelineQualifyingBody": "La venta se comprueba según las condiciones de comisión publicadas.",
+      "commissionTimelineEarnedLabel": "Devengada",
+      "commissionTimelineEarnedBody": "La comisión se registra cuando se cumplen las condiciones publicadas del pago calificado.",
+      "commissionTimelineApprovedLabel": "Aprobada",
+      "commissionTimelineApprovedBody": "El importe está aprobado para la liquidación. Aún no se ha pagado.",
+      "commissionTimelinePaidLabel": "Pagada",
+      "commissionTimelinePaidBody": "El pago se realiza de forma manual después de la revisión.",
+      "commissionsStatementIssueBlocked": "Un documento numerado permanece no disponible hasta que se asigne el número de documento y se verifique la base fiscal.",
+      "commissionsStatementRecipientPending": "Los datos legales registrados del vendedor no figuran en este registro de liquidación."
     }
   },
   "partnerCertification": {

@@ -50,7 +50,7 @@ export default async function SalesPartnerHelpContactPage() {
             appSupportCta: t(`${p}.appSupportCta`),
             success: t(`${p}.success`),
             error: t(`${p}.error`),
-            senderTitle: t(`${p}.senderTitle`),
+            senderTitle: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpContactSenderTitle"),
             senderName: t(`${p}.senderName`),
             senderEmail: t(`${p}.senderEmail`),
             categories: {
@@ -59,7 +59,9 @@ export default async function SalesPartnerHelpContactPage() {
               account: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpContactAccountCategory"),
               technical: t(`${p}.categories.technical`),
               other: t(`${p}.categories.other`),
-              partner_commission: t(`${p}.categories.partner_commission`),
+              partner_commission: tApp(
+                "customerApp.salesPartnerCommercial.approvedSeller.helpContactCommissionCategory",
+              ),
             },
             priorities: {
               normal: t(`${p}.priorities.normal`),
