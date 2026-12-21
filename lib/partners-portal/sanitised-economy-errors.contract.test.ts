@@ -43,6 +43,22 @@ assert.doesNotMatch(
 );
 assert.match(
   read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
+  /overviewRes\.status === 401 \|\| overviewRes\.status === 403/,
+);
+assert.match(
+  read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
+  /denied \? labels\.accessDenied : labels\.loadError/,
+);
+assert.match(
+  read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
+  /\{error\}/,
+);
+assert.match(
+  read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
+  /labels\.retry/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
   /setError\(labels\.accessDenied\)/,
 );
 
