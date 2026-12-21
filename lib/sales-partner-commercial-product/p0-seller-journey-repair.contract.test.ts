@@ -116,7 +116,14 @@ assert.doesNotMatch(read("app/app/sales-partner/help/contact/page.tsx"), /@\/app
 assert.match(read("app/app/sales-partner/email-templates/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/email-templates/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/messages/page.tsx"), /hasApprovedPersonalSellerHost/);
 assert.doesNotMatch(read("app/app/sales-partner/messages/page.tsx"), /@\/app\/partners\//);
+assert.doesNotMatch(read("app/app/sales-partner/page.tsx"), /return null/);
+assert.doesNotMatch(read("app/app/sales-partner/sales/page.tsx"), /return null/);
+assert.doesNotMatch(read("app/app/sales-partner/marketing/page.tsx"), /return null/);
+assert.doesNotMatch(read("app/app/sales-partner/sellers/page.tsx"), /return null/);
+assert.match(read("app/app/sales-partner/sales/page.tsx"), /hasApprovedPersonalSellerHost/);
+assert.match(read("app/app/sales-partner/settings/page.tsx"), /hasApprovedPersonalSellerHost/);
 assert.match(read("app/app/sales-partner/sellers/page.tsx"), /\/app\/sales-partner\/customers/);
 assert.doesNotMatch(read("app/app/sales-partner/sellers/page.tsx"), /@\/app\/partners\//);
 

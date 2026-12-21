@@ -5,8 +5,13 @@ import { SalesPartnerSettingsHubPanel } from "@/components/app/sales-partner-com
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { resolveAuthorizedMerchantDisplayName } from "@/lib/sales-partner-commercial-product/authorized-merchant-display-name";
+import {
+  hasApprovedPersonalSellerHost,
+  renderSellerPageUnavailable,
+} from "@/lib/app/approved-seller-native-host";
 
 /**
  * Resolve authorized company display name from Sales Partner branding Core,
@@ -43,7 +48,15 @@ async function resolveAuthorizedCompanyName(): Promise<string | null> {
 export default async function SalesPartnerSettingsPage() {
   const ctx = await loadCommercialSalesPartnerPage();
   if (ctx.mode === "unauthorized") {
-    redirect("/login?next=/app/sales-partner/settings");
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (!user) {
+      redirect("/login?next=/app/sales-partner/settings");
+    }
+    if (await hasApprovedPersonalSellerHost()) {
+      redirect("/app/sales-partner/help");
+    }
+    return renderSellerPageUnavailable();
   }
   if (ctx.mode === "tenant_seller") {
     redirect("/app/sales-partner/products");
@@ -52,8 +65,14 @@ export default async function SalesPartnerSettingsPage() {
     // Sellers do not get the merchant settings hub.
     redirect("/app/sales-partner/help");
   }
+  if (ctx.mode === "temporarily_unavailable" || ctx.mode === "activation_pending") {
+    if (await hasApprovedPersonalSellerHost()) {
+      redirect("/app/sales-partner/help");
+    }
+    return renderSellerPageUnavailable();
+  }
   if (ctx.mode !== "tenant_commercial") {
-    return null;
+    return renderSellerPageUnavailable();
   }
 
   const locale = await getLocale();

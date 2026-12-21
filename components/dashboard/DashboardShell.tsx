@@ -593,7 +593,7 @@ function DashboardShellFrame({
         }`}
       >
         <div className={AipifySidebarLayout.brandRegion}>{brandBlock}</div>
-        <div className={`${AipifySidebarLayout.navScrollRegion} p-4`}>
+        <div className={`${AipifySidebarLayout.navScrollRegion} p-4 pb-6`}>
           {renderProductSwitcher()}
           {sidebarNav}
         </div>
@@ -673,7 +673,7 @@ function DashboardShellFrame({
                 </svg>
               </button>
             </div>
-            <div className={`${AipifySidebarLayout.navScrollRegion} p-4`}>
+            <div className={`${AipifySidebarLayout.navScrollRegion} p-4 pb-6`}>
               {shellVariant === "customer" && languageSelectorLabels ? (
                 <div className="mb-4 lg:hidden">
                   <AppLanguageSelector

@@ -89,7 +89,10 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
       return renderSellerOverview(profile, user.id);
     }
     if (ctx.mode === "temporarily_unavailable") {
-      return null;
+      const { renderSellerPageUnavailable } = await import(
+        "@/lib/app/approved-seller-native-host"
+      );
+      return renderSellerPageUnavailable();
     }
     const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
     if (learner.allowed) {
@@ -115,7 +118,10 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     return <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />;
   }
   if (ctx.mode !== "tenant_commercial") {
-    return null;
+    const { renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    return renderSellerPageUnavailable();
   }
 
   const params = (await searchParams) ?? {};
