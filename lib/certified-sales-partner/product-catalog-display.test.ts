@@ -3,6 +3,7 @@ import test from "node:test";
 import { LOCALES } from "@/lib/i18n/config";
 import {
   CSP_CATALOG_PRODUCTS,
+  cspProductDisplayName,
   filterCspCatalogProducts,
   getLocalizedCspCatalogProducts,
   localizeCspCatalogProduct,
@@ -31,9 +32,14 @@ test("catalog: every product has text for every locale and no commission data", 
     assert.equal("commission" in product, false);
   }
   assert.equal(getLocalizedCspCatalogProducts("no")[0].description.includes("Kompis hjelper kundene"), true);
-  assert.equal(getLocalizedCspCatalogProducts("en").find((p) => p.key === "kompis_web")?.title, "Kompis Web");
-  assert.equal(getLocalizedCspCatalogProducts("en").find((p) => p.key === "kompis_bedrift")?.title, "Kompis Bedrift");
-  assert.equal(getLocalizedCspCatalogProducts("es").find((p) => p.key === "kompis_bedrift")?.title, "Kompis Bedrift");
+  assert.equal(getLocalizedCspCatalogProducts("en").find((p) => p.key === "kompis_web")?.title, "Buddy Web");
+  assert.equal(getLocalizedCspCatalogProducts("en").find((p) => p.key === "kompis_bedrift")?.title, "Buddy Business");
+  assert.equal(getLocalizedCspCatalogProducts("es").find((p) => p.key === "kompis_bedrift")?.title, "Buddy Business");
+  assert.equal(getLocalizedCspCatalogProducts("no").find((p) => p.key === "kompis_web")?.title, "Kompis Web");
+  assert.equal(getLocalizedCspCatalogProducts("sv").find((p) => p.key === "kompis_bedrift")?.title, "Kompis Bedrift");
+  assert.equal(cspProductDisplayName("kompis_bedrift", "en"), "Buddy Business");
+  assert.equal(cspProductDisplayName("kompis_bedrift", "no"), "Kompis Bedrift");
+  assert.equal(cspProductDisplayName("sales_partner", "en"), "Sales Partner");
 });
 
 test("catalog: planned price is marked planned_not_stripe_live", () => {

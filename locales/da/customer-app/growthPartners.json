@@ -2047,6 +2047,7 @@
       "landingOpen": "Åbn",
       "landingNotMeasured": "Ikke målt endnu",
       "landingCountUnavailable": "Antal ikke tilgængeligt",
+      "commissionMonthlyBody": "Månedlig kvalificering følger de offentliggjorte produktvilkår. Den første betalte periode registrerer salget.",
       "commissionYearlyBody": "Årlig kvalificering følger de offentliggjorte produktvilkår. Oversigten opfinder ikke en årlig sats.",
       "commissionOneTimeBody": "Kvalificering for engangskøb følger de offentliggjorte produktvilkår. Oversigten opfinder ikke en engangssats.",
       "commissionLedgerNote": "Beløb på hvert salg kommer fra det registrerede sælgerregnskab. Denne forklaring opretter ikke en udbetaling.",

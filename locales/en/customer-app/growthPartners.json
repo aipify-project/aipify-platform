@@ -2048,6 +2048,7 @@
       "landingOpen": "Open",
       "landingNotMeasured": "Not measured yet",
       "landingCountUnavailable": "Count unavailable",
+      "commissionMonthlyBody": "Monthly qualification follows the published product terms. The first paid period registers the sale.",
       "commissionYearlyBody": "Annual qualification follows the published product terms. This overview does not invent a yearly rate.",
       "commissionOneTimeBody": "One-time qualification follows the published product terms. This overview does not invent a one-time rate.",
       "commissionLedgerNote": "Amounts on each sale come from the recorded seller ledger. This explanation does not create a payout.",

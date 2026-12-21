@@ -71,7 +71,8 @@ test("Norwegian home hero uses the approved sentence", () => {
   assert.match(buildToolsExperience(translator("no")).hero.title, /gode spørsmål/);
   const commission = buildCommissionExperience(translator("no"));
   assert.match(commission.rules.find((rule) => rule.id === "yearly")?.body ?? "", /beregner ikke årsintervall/);
-  assert.match(commission.notes.join(" "), /andre vellykkede betalte periode/);
+  assert.match(commission.notes.join(" "), /publiserte produktvilkårene for provisjon/);
+  assert.doesNotMatch(commission.notes.join(" "), /andre vellykkede betalte periode/);
 });
 
 test("presentation components stay free of tenant brand names", () => {

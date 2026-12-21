@@ -65,6 +65,12 @@ export default async function SalesPartnerCommissionsPage() {
     subtitleKey: "commissionsIntro",
     children: ({ locale: sectionLocale, t, tApp }) => {
       const rules = commission.rules.map((card) => {
+        if (card.id === "monthly") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionMonthlyBody"),
+          };
+        }
         if (card.id === "yearly") {
           return {
             ...card,

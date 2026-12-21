@@ -66,6 +66,7 @@ assert.match(read("lib/certified-sales-partner/product-catalog-display.ts"), /sa
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /hideHeader/);
 assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionMonthlyBody/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionYearlyBody/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionRenewalsBody/);
 assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\/partners\/settlement\/page/);
