@@ -151,6 +151,9 @@ Current 21.12.2026 status lives in:
   docs/platform/AIPIFY_AGENT_7_ACADEMY_MARKETING_COURSES_MATERIALS_BANNERS_FUNCTIONAL_CLOSURE_V6_RESULT.text
 
 Staging Studio publication and certificate control later PASSed and rolled
-back. The pending owner application remains under review.
-Do not approve the owner application.
+back. At that earlier pass the owner application was still under review.
+A later read-only Production reconfirm shows partner_status=approved,
+certification_status=pending, and CSP status=active. Agent 7 did not
+approve, reject, or reverse the application.
+Do not reverse the owner application.
 OVERALL_COMPLETE=false
