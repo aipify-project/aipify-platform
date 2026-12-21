@@ -489,6 +489,7 @@ V7-C360 | Platform Customer 360 | personal seller relation
 Source: growth_partner_app_profiles.organization_id = customer id.
 Does not use attribution fields. Merchant Sales Partner license remains a separate block.
 Approved sellers without completed certification show Approved – certification required, not Awaiting review.
+Public applications whose stored status is still certification_required remain awaiting review until Platform approval.
 LIVE on PR 1372 / 5ec11a5e5. Authenticated Platform retest NOT_RUN.
 
 V7-KPI | Platform seller register | approved count

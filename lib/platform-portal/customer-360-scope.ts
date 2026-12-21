@@ -127,15 +127,20 @@ export function mapScopeStatusLabel(
   return labels[key] ?? labels[value ?? ""] ?? fallback;
 }
 
-/** Approved sellers without completed certification stay approved-but-uncertified, not awaiting review. */
+/**
+ * Customer 360 seller status.
+ * Public signup stores certification_required before Platform approval, so that value
+ * stays awaiting review. Approved sellers without completed certification use
+ * Approved – certification required. Missing certification is not invented.
+ */
 export function customer360PersonalSellerStatusKey(
   partnerStatus: string | null | undefined,
   certificationStatus: string | null | undefined,
 ): string | null {
   const partner = (partnerStatus ?? "").trim().toLowerCase();
   if (!partner) return null;
-  if (partner === "certification_required") return "certification_required";
-  const approved = partner === "approved" || partner === "in_academy" || partner === "active";
+  if (partner === "certification_required" || partner === "applied") return "pending";
+  const approved = partner === "approved" || partner === "in_academy" || partner === "active" || partner === "certified";
   const certification = (certificationStatus ?? "").trim().toLowerCase();
   const certified = certification === "passed" || certification === "certified" || certification === "verified";
   if (approved && certification && !certified) return "certification_required";
