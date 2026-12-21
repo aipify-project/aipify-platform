@@ -71,6 +71,7 @@ APP email studio library and preview show missing translation instead of unmarke
 Free APP welcome, personal workspace, and Kompis Bedrift help open Kompis with the visible page title.
 Merchant seller message email preview keeps Spanish copy and fails closed when the requested locale copy is missing.
 APP Knowledge Center opens Kompis with the article title or the Knowledge Center page title.
+Seller branding save keeps persisted program locales and loads Global Language Center locales instead of writing a hardcoded core list.
 
 NOT DONE
 Authenticated E2E

@@ -78,6 +78,7 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     "components/partners-portal/CertifiedSalesPartnerMarketingCenter.tsx",
     "components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx",
     "components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx",
+    "components/app/sales-partner-commercial/SalesPartnerBrandingSettingsPanel.tsx",
     "lib/global-language-center/fetch-active-locales-client.ts",
   ];
   for (const file of files) {
@@ -110,4 +111,13 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   assert.doesNotMatch(emailStudioPanel, /defaultSubject\.en/);
   assert.doesNotMatch(emailStudioPanel, /defaultIntro\.en/);
   assert.match(emailStudioPanel, /studio\.missingTranslation/);
+  const brandingPanel = readFileSync(
+    join(
+      process.cwd(),
+      "components/app/sales-partner-commercial/SalesPartnerBrandingSettingsPanel.tsx",
+    ),
+    "utf8",
+  );
+  assert.doesNotMatch(brandingPanel, /CORE_LOCALES/);
+  assert.doesNotMatch(brandingPanel, /defaultLocale: "en"/);
 });
