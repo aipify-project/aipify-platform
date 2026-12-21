@@ -1,4 +1,4 @@
-AIPIFY GROUP AS | AGENT 3 | 20.12.2026
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
 AIPIFY_AGENT_3_V6_OWNER_QA_SUPPORT_AND_APP_KC_RESULT
 Parent: AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
 Agent 1 collects the shared V6 RESULT. This file is Agent 3 evidence only.
@@ -82,6 +82,15 @@ The V1 list function used WITH only for the count statement.
 Get article remained callable. Matching rollback was applied.
 Reader functions are absent again on Staging. Articles were not changed.
 A CTE-scope repair candidate is prepared and stays unapplied until a new exact YES.
+The V1 token was presented again on 21.12.2026. Broken V1 SQL was not reapplied.
+Updated repair SHA256:
+FORWARD ed72838c4b57e2eb9608be64c3c01eb9ce23f7283c04fe4e92ff5d9d05fc8f16
+VERIFY eae782867c710b43b2fa5f8c87188ba87494121bae83ca5c95d5287bea789d8f
+ROLLBACK 4a64d02cee1bfcd08fef3bed61329a2004e4d473583468f658561bffd93565c2
+AUTHZ 44bcd026bec7fa448699b9aa4913f7b9157e6f6aabb0734a41bb0b220b9d9662
+SQL commit a9768db45fd044ceee4938b71f4400da906e9233
+Repair token: YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING
+The repair also excludes marketing-public public_aipify articles.
 
 Production qbcqoixhrvhnuwphefvw remains unapplied:
 support context still calls the paid gate; seller helper absent; knowledge reader absent.
@@ -117,9 +126,13 @@ REMAINING
 Unpaid/pending Staging list proof needs an authorized existing fixture with a ready
 customer or seller relation and a paused license. Do not fabricate accounts.
 Production support-access SQL still needs a separate YES after Staging PASS.
-The knowledge reader CTE repair needs a new exact Staging YES before apply.
+The knowledge reader CTE repair needs YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING.
 APP Knowledge LIVE content also needs published Norwegian APP-audience FAQ.
+Production has 1 approved unpublished Norwegian APP-only FAQ and 18 review-required
+Norwegian APP FAQ drafts. Publishing those is a separate content YES. No FAQ was seeded.
 Marketing-public Norwegian FAQ stays excluded.
+Support case detail, reply, and eligible-product APIs now return stable error codes.
+A failed case load shows retry and Kompis help instead of a false not-found state.
 Authenticated Production owner test remains with the owner. Do not approve the pending seller.
 V6 optional-field persistence still needs YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING.
 KC worker, bounded list, and paid translation remain closed.
