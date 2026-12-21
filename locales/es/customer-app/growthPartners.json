@@ -1527,6 +1527,7 @@
       "landingOpen": "Abrir",
       "landingNotMeasured": "Aún no medido",
       "landingCountUnavailable": "Recuento no disponible",
+      "pageUnavailable": "No se pudo cargar esta página de vendedor. Inténtalo de nuevo.",
       "commissionMonthlyBody": "La calificación mensual sigue las condiciones publicadas del producto. El primer periodo pagado registra la venta.",
       "commissionYearlyBody": "La calificación anual sigue las condiciones publicadas del producto. Esta vista no inventa una tarifa anual.",
       "commissionOneTimeBody": "La calificación de compra única sigue las condiciones publicadas del producto. Esta vista no inventa una tarifa de pago único.",

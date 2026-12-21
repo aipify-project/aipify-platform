@@ -25,7 +25,12 @@ export default async function SalesPartnerProductsAdminPage() {
     redirect("/login?next=/app/sales-partner/products");
   }
   if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
   if (shouldUseTenantCommercialOwnerSurface(access)) {
     redirect(

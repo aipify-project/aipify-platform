@@ -1641,6 +1641,7 @@
       "landingOpen": "Otwórz",
       "landingNotMeasured": "Jeszcze nie zmierzono",
       "landingCountUnavailable": "Liczba niedostępna",
+      "pageUnavailable": "Nie udało się wczytać tej strony sprzedawcy. Spróbuj ponownie.",
       "commissionMonthlyBody": "Kwalifikacja miesięczna wynika z opublikowanych warunków produktu. Pierwszy opłacony okres rejestruje sprzedaż.",
       "commissionYearlyBody": "Kwalifikacja roczna wynika z opublikowanych warunków produktu. Ten przegląd nie wymyśla stawki rocznej.",
       "commissionOneTimeBody": "Kwalifikacja zakupu jednorazowego wynika z opublikowanych warunków produktu. Ten przegląd nie wymyśla stawki jednorazowej.",

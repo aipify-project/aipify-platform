@@ -173,6 +173,7 @@ export type CspSettlementsLabels = {
   emptyBody: string;
   loadError: string;
   retry: string;
+  unavailable: string;
 };
 
 export type CspMarketingLabels = {
@@ -1222,9 +1223,11 @@ export function CertifiedSalesPartnerSettlementsPanel({
                           {lookup(labels.status, row.status)}
                         </Pill>
                       </td>
-                      <td className={TD}>{row.lineCount ?? "—"}</td>
+                      <td className={TD}>{row.lineCount ?? labels.unavailable}</td>
                       <td className={TD}>
-                        {row.totalAmount !== null && row.currency ? formatMoney(row.totalAmount, row.currency, locale) : "—"}
+                        {row.totalAmount !== null && row.currency
+                          ? formatMoney(row.totalAmount, row.currency, locale)
+                          : labels.unavailable}
                       </td>
                       <td className={TD}>{statementLabels.notIssued}</td>
                       <td className={TD}>
@@ -1233,7 +1236,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
                             {statementLabels.preview}
                           </button>
                         ) : (
-                          "—"
+                          labels.unavailable
                         )}
                       </td>
                     </tr>

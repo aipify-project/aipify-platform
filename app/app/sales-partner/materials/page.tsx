@@ -23,7 +23,12 @@ export default async function SalesPartnerMaterialsPage() {
     redirect("/login?next=/app/sales-partner/materials");
   }
   if (access.kind === "unavailable") {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
@@ -35,7 +40,12 @@ export default async function SalesPartnerMaterialsPage() {
     ? await resolveAcademyLearnerAccess({ supabase, authUserId: user.id })
     : { membershipOnly: false };
   if (access.kind === "denied" && !learner.membershipOnly) {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
   if (isMerchantSellerAccess(access) || learner.membershipOnly) {
     const labels = await getSalesPartnerCommercialLabels(await getLocale());

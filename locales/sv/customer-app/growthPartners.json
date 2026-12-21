@@ -2047,6 +2047,7 @@
       "landingOpen": "Öppna",
       "landingNotMeasured": "Inte mätt ännu",
       "landingCountUnavailable": "Antal inte tillgängligt",
+      "pageUnavailable": "Den här säljarsidan kunde inte laddas. Försök igen.",
       "commissionMonthlyBody": "Månadsvis kvalificering följer de publicerade produktvillkoren. Den första betalda perioden registrerar försäljningen.",
       "commissionYearlyBody": "Årlig kvalificering följer de publicerade produktvillkoren. Översikten hittar inte på en årlig sats.",
       "commissionOneTimeBody": "Kvalificering för engångsköp följer de publicerade produktvillkoren. Översikten hittar inte på en engångssats.",

@@ -60,6 +60,7 @@ export type CspLeadsLabels = {
   loadError: string;
   retry: string;
   privacyNote: string;
+  unavailable: string;
 };
 
 function fill(template: string, values: Record<string, string | number>): string {
@@ -225,8 +226,8 @@ export function CertifiedSalesPartnerLeadsPanel({
                               labels.noSaleYet
                             )}
                           </td>
-                          <td className={`${TD} font-mono`}>{row.linkCode ?? "—"}</td>
-                          <td className={TD}>{row.channel ? lookup(labels.channels, row.channel) : "—"}</td>
+                          <td className={`${TD} font-mono`}>{row.linkCode ?? labels.unavailable}</td>
+                          <td className={TD}>{row.channel ? lookup(labels.channels, row.channel) : labels.unavailable}</td>
                           <td className={TD}>{formatDate(row.windowExpiresAt, locale)}</td>
                         </tr>
                       );

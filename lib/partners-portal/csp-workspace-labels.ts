@@ -1185,6 +1185,7 @@ export function buildCspLeadsLabels(t: Translator): CspLeadsLabels {
     loadError: k("loadError"),
     retry: t(`${CSP_NS}.workspace.retry`),
     privacyNote: k("privacyNote"),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
   };
 }
 
@@ -1240,6 +1241,7 @@ export function buildCspSettlementsLabels(t: Translator): CspSettlementsLabels {
     emptyBody: k("emptyBody"),
     loadError: k("loadError"),
     retry: t(`${CSP_NS}.workspace.retry`),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
   };
 }
 
@@ -1289,6 +1291,7 @@ export function buildCspLinkLabels(t: Translator): CspLinkLabels {
     allProducts: k("allProducts"),
     deactivateConfirm: k("deactivateConfirm"),
     deactivateCancel: t(`${CSP_NS}.bank.cancel`),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
     social: {
       legend: s("legend"),
       hint: s("hint"),

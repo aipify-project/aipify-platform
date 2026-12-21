@@ -29,7 +29,12 @@ export default async function SalesPartnerCommissionsPage() {
     redirect("/login?next=/app/sales-partner/commissions");
   }
   if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+    const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {

@@ -70,6 +70,12 @@ assert.match(
   read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
   /state === "ready" \|\| state === "error" \|\| state === "closed"/,
 );
+assert.match(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /countCspPartnerUniqueCustomers/);
+assert.match(read("app/app/sales-partner/customers/page.tsx"), /hasApprovedPersonalSellerHost/);
+assert.match(read("app/app/sales-partner/products/page.tsx"), /hasApprovedPersonalSellerHost/);
+assert.match(read("app/app/sales-partner/links/page.tsx"), /hasApprovedPersonalSellerHost/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"), /labels.unavailable/);
+assert.doesNotMatch(read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"), /row.lineCount \?\? "—"/);
 assert.match(read("lib/certified-sales-partner/attribution-policy.ts"), /sales_partner_commercial/);
 assert.match(read("lib/certified-sales-partner/product-catalog-display.ts"), /sales_partner_commercial/);
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /hideHeader/);

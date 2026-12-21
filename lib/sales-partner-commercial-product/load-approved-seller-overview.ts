@@ -4,7 +4,7 @@ import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import { parsePartnerOverview } from "@/lib/certified-sales-partner/partner-overview";
 import {
   createCspListClient,
-  loadCspPartnerCustomers,
+  countCspPartnerUniqueCustomers,
   loadCspPartnerLeads,
   resolveCspPartnerScope,
 } from "@/lib/certified-sales-partner/partner-scoped-read";
@@ -79,10 +79,10 @@ export async function loadApprovedSellerOverview(input: {
         const client = createCspListClient();
         const [leads, customers] = await Promise.all([
           loadCspPartnerLeads(client, partnerId),
-          loadCspPartnerCustomers(client, partnerId),
+          countCspPartnerUniqueCustomers(client, partnerId),
         ]);
         kpis.potentialCustomers = leads.length;
-        kpis.customers = customers.length;
+        kpis.customers = customers;
       } catch {
         kpis.potentialCustomers = null;
         kpis.customers = null;

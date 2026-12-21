@@ -71,6 +71,7 @@ export type CspLinkLabels = {
   allProducts: string;
   deactivateConfirm: string;
   deactivateCancel: string;
+  unavailable: string;
   social: CspSocialPickerLabels;
 };
 
@@ -350,7 +351,7 @@ export function CertifiedSalesPartnerLinkPanel({
                           (isCspSocialPlatform(link.channel)
                             ? labels.social.platforms[link.channel]
                             : link.channel)
-                        : "—"}
+                        : labels.unavailable}
                     </td>
                     <td className="px-3 py-2">
                       {link.visits == null ? labels.visitsUnknown : link.visits}

@@ -9,6 +9,10 @@ import {
   MERCHANT_SELLER_HOME_PATH,
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
+import {
+  hasApprovedPersonalSellerHost,
+  renderSellerPageUnavailable,
+} from "@/lib/app/approved-seller-native-host";
 
 export default async function SalesPartnerCustomersPage() {
   const access = await resolveCommercialPanelAccess();
@@ -16,7 +20,9 @@ export default async function SalesPartnerCustomersPage() {
     redirect("/login?next=/app/sales-partner/customers");
   }
   if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
