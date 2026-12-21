@@ -76,8 +76,11 @@ function mockTransform(
       if (suggested && !/[.!?]$/.test(suggested)) suggested = `${suggested}.`;
       return suggested;
     }
-    case "translate":
-      return original ? `[${(targetLocale ?? "en").toUpperCase()} draft] ${original}` : original;
+    case "translate": {
+      const locale = (targetLocale ?? "").trim();
+      if (!original) return original;
+      return locale ? `[${locale.toUpperCase()} draft] ${original}` : original;
+    }
     case "more_professional":
       return original
         ? original.replace(/\bhey\b/gi, "Hello").replace(/\bthanks\b/gi, "Thank you")
