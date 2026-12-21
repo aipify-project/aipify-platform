@@ -6,6 +6,7 @@ import {
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { createClient } from "@/lib/supabase/server";
 import {
+  normalizeTermsLocale,
   parseSellerCommissionTermsDocument,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
@@ -66,7 +67,7 @@ export async function POST(request: Request) {
         : null;
     const locale =
       typeof body?.acceptedTermsLocale === "string"
-        ? body.acceptedTermsLocale.trim().toLowerCase()
+        ? (normalizeTermsLocale(body.acceptedTermsLocale) ?? "")
         : "";
     const idempotencyKey =
       typeof body?.idempotencyKey === "string" ? body.idempotencyKey.trim() : "";
@@ -159,7 +160,7 @@ export async function POST(request: Request) {
         );
       }
       return NextResponse.json(
-        { ok: false, persisted: false, error: error.message },
+        { ok: false, persisted: false, error: "reaccept_failed" },
         { status: 503, headers: NO_STORE },
       );
     }
@@ -191,7 +192,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { ok: false, persisted: false, error: message, access_state },
+      { ok: false, persisted: false, error: "reaccept_failed", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
