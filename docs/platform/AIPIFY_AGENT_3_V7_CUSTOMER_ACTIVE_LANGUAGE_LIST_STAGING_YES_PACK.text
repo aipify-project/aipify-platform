@@ -1,0 +1,39 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_3_V7_CUSTOMER_ACTIVE_LANGUAGE_LIST_STAGING_YES_PACK
+21 December 2026
+Environment: Staging first
+Project ref expected: auedugihkduoaikfusqe
+Do not apply without the exact YES token below.
+This pack does not authorize Production apply, German activation, paid translation, mail, or payments.
+
+PURPOSE
+Authenticated APP, Studio, and seller readers cannot call the platform-admin Language Center bundle.
+This candidate adds a customer-safe list of published, customer-active Global Language Center locales.
+Ordinary code already reads the same catalog server-side when this RPC is absent.
+Do not activate German in Production as a test.
+
+ORDERED SQL
+1. Apply
+   docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.sql
+   SHA256 09169402d906d90003adaea67c37dc11ac33e84431c61db07882a0926fcbf00e
+2. Verify
+   docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.verify.sql
+   SHA256 162b0b434cd85bbfde65cea034479f4d3509d5a43929e4c9be3e99f5e5d17cab
+3. Authz
+   docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.authz.sql
+   SHA256 c7289dfaf27f1d74a056d90868f895b0b3b7e21df4c3c8b7cba4ddbb483e42cf
+
+ROLLBACK / RECOVERY
+docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.rollback.sql
+SHA256 a26d75696ed80a01eac4248832e415e20e6c16c165c9f82f43549e6362b6cbda
+Rollback drops only the list RPC. Language rows and activation stay unchanged.
+
+COMMIT
+0276d0560d88f4d47ff325049926c8ad867b8a93
+https://github.com/aipify-project/aipify-platform/blob/0276d0560d88f4d47ff325049926c8ad867b8a93/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/0276d0560d88f4d47ff325049926c8ad867b8a93/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/0276d0560d88f4d47ff325049926c8ad867b8a93/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/0276d0560d88f4d47ff325049926c8ad867b8a93/docs/platform/sql-candidates/20261221040000_list_customer_active_language_definitions_v1.rollback.sql
+
+YES TOKEN
+YES_LIST_CUSTOMER_ACTIVE_LANGUAGE_DEFINITIONS_V1_STAGING

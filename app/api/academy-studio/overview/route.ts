@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { parseAcademyStudioCenter } from "@/lib/academy-studio";
+import { loadAuthoritativeActiveLocales } from "@/lib/global-language-center/load-active-locales";
 import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
 
@@ -18,9 +19,11 @@ export async function GET(request: Request) {
     if (!center.has_access) {
       return NextResponse.json({ error: "Forbidden", has_access: false }, { status: 403 });
     }
+    const loaded = await loadAuthoritativeActiveLocales(supabase);
     return NextResponse.json({
       ...center,
-      supported_languages: [...listAuthoritativeEnabledLocalesForFaq()],
+      supported_languages: [...listAuthoritativeEnabledLocalesForFaq(loaded.options)],
+      supported_language_options: loaded.locales,
     });
   } catch {
     return NextResponse.json({ error: "Failed to load Academy Studio" }, { status: 500 });

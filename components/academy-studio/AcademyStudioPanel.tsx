@@ -1450,7 +1450,7 @@ function CourseRow({
           {course.objective ? <p className="mt-1 text-xs text-indigo-800">{course.objective}</p> : null}
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-gray-500">
             <span>{labels.table.audience}: {labels.audiences[course.audience]}</span>
-            <span>{labels.table.language}: {labels.languages[course.language] ?? course.language}</span>
+            <span>{labels.table.language}: {studioLanguageLabel(course.language, labels, locale)}</span>
             <span>{labels.table.duration}: {course.estimated_duration_minutes} min</span>
             <span>{labels.table.threshold}: {formatStudioPercent(course.passing_threshold, locale, labels.numericUnverified ?? labels.youDecide)}</span>
             <span>{labels.table.modules}: {course.modules.length}</span>

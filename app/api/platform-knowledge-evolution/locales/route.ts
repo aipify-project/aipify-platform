@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { loadKnowledgeLocaleRegistryOptions } from "@/lib/platform-knowledge-evolution/admin/glc-locales";
+import { loadAuthoritativeActiveLocales } from "@/lib/global-language-center/load-active-locales";
 import {
   listKnowledgeActiveLocales,
   listKnowledgeTranslationTargetLocales,
@@ -31,7 +31,8 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const source = (url.searchParams.get("source") || "").trim().toLowerCase();
 
-    const registryOptions = await loadKnowledgeLocaleRegistryOptions(supabase);
+    const loaded = await loadAuthoritativeActiveLocales(supabase);
+    const registryOptions = loaded.options;
     const active = listKnowledgeActiveLocales(registryOptions);
     const translationTargets = source
       ? listKnowledgeTranslationTargetLocales(source, registryOptions)

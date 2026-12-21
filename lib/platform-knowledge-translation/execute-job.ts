@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadKnowledgeAdminCatalog } from "@/lib/platform-knowledge-evolution/admin/load-admin-catalog";
 import { recordKnowledgeAdminAction } from "@/lib/platform-knowledge-evolution/admin/record-action";
+import { loadAuthoritativeActiveLocales } from "@/lib/global-language-center/load-active-locales";
 import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import type { KnowledgeArticle } from "@/lib/platform-knowledge-evolution/types";
 import {
@@ -70,6 +71,8 @@ export async function executeKnowledgeTranslationJob(input: {
     (input.excludeKeys ?? []).map((value) => value.trim().toLowerCase()).filter(Boolean),
   );
   const results: KnowledgeTranslationUnitResult[] = [];
+  const loadedLocales = await loadAuthoritativeActiveLocales(input.supabase);
+  const faqLocales = [...listAuthoritativeEnabledLocalesForFaq(loadedLocales.options)];
   let articles = await loadCenterArticles(input.supabase);
 
   while (Date.now() - startedAt < KNOWLEDGE_TRANSLATION_START_BUDGET_MS) {
@@ -82,7 +85,7 @@ export async function executeKnowledgeTranslationJob(input: {
 
     const batch = pending.slice(0, KNOWLEDGE_TRANSLATION_MAX_UNITS_PER_START);
     for (const unit of batch) {
-      const result = await executeUnit(input.supabase, articles, unit, input.mode);
+      const result = await executeUnit(input.supabase, articles, unit, input.mode, faqLocales);
       results.push(result);
       if (result.status === "failed" || result.status === "conflict") {
         excludeKeys.add(knowledgeTranslationUnitKey(unit));
@@ -111,6 +114,7 @@ async function executeUnit(
   articles: readonly KnowledgeArticle[],
   unit: KnowledgeTranslationUnitPlan,
   mode: "mock" | "provider",
+  faqLocales: readonly string[],
 ): Promise<KnowledgeTranslationUnitResult> {
   const source = articles.find((article) => article.id === unit.sourceArticleId);
   if (!source) {
@@ -194,7 +198,7 @@ async function executeUnit(
     source: source.source,
     slug,
     locale: unit.targetLocale,
-    locales: [...listAuthoritativeEnabledLocalesForFaq()],
+    locales: [...faqLocales],
     external_id: translationExternalId(unit.identityKey, unit.targetLocale),
     category_key: source.category_key ?? null,
     subcategory_key: source.subcategory_key ?? null,

@@ -11,6 +11,7 @@ import {
   listPublishedCompanyCourseProductFamilies,
   resolveCompanyCourseProductBinding,
 } from "@/lib/sales-partner-commercial-product/company-course-product-bind";
+import { loadAuthoritativeActiveLocales } from "@/lib/global-language-center/load-active-locales";
 import { assertLocaleAllowedForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
 
@@ -63,10 +64,12 @@ export async function POST(request: Request) {
     const requestedLanguage = asString(payload.language) ?? asString(payload.locale);
     if (
       (body.action === "create_course" || body.action === "update_course") &&
-      requestedLanguage &&
-      !assertLocaleAllowedForFaq(requestedLanguage)
+      requestedLanguage
     ) {
-      return NextResponse.json({ error: "language_unavailable" }, { status: 400 });
+      const loaded = await loadAuthoritativeActiveLocales(supabase);
+      if (!assertLocaleAllowedForFaq(requestedLanguage, loaded.options)) {
+        return NextResponse.json({ error: "language_unavailable" }, { status: 400 });
+      }
     }
     let boundCompanyProductKey: string | undefined;
     const certificationRequired = payload.certification_required === true;
