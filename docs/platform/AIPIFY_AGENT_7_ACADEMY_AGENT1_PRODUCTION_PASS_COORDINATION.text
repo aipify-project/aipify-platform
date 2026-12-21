@@ -23,15 +23,15 @@ CSP Academy Approval Gate V1:
   applied/pending/under_review/certification_required do not train
   helper is not executable by anon or authenticated
 
-Readonly Production after both packs:
+Readonly Production after both packs, earlier 21.12.2026 pass:
   questions 65 preserved
   CSP courses 4 preserved
   Studio courses 2 / modules 4 preserved
-  CSP status counts unchanged: suspended 3, under_review 1
-  pending owner seller application remains under review
+  CSP status counts at that pass: suspended 3, under_review 1
+  owner seller application was still under review at that pass
 
-Authenticated pending owner session, read-only, 21.12.2026:
-  application remained under review
+Authenticated pending owner session, earlier read-only pass, 21.12.2026:
+  application remained under review at that pass
   home and dashboard showed no Academy CTA
   seller panel Academy stayed closed until approval
   /app/sales-partner/academy redirected to pending application status
@@ -54,9 +54,21 @@ Both now require approved/active/certified/in_academy for seller training.
 Ordinary APP Academy, merchant Sales Partner, and Aipify seller Academy remain
 distinct scopes.
 
-Approved seller Academy, exam, certificate, and sales unlock stay closed until
-a later legitimate approval. Do not treat this pending read-only PASS as owner
-pre-approval or V6 OVERALL_COMPLETE.
+The earlier pending read-only PASS is not owner pre-approval or V6
+OVERALL_COMPLETE.
+
+Later read-only Production reconfirm, 21.12.2026 after 00:47 UTC:
+  owner seller application partner_status=approved
+  certification_status=pending
+  CSP status=active
+  program approved=true
+  certification complete=false
+  Agent 1 and Agent 7 did not approve, reject, or reverse the application
+  seller training may open on approved status
+  sales rights remain closed until certification is complete
+  approved-seller certificate download remains 403 certification_not_passed
+OWNER_PRE_APPROVAL_READY=false
+OVERALL_COMPLETE=false
 
 Evidence:
   docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_PRODUCTION_RESULT.text

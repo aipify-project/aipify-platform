@@ -358,10 +358,10 @@ Certificate builder contracts:
   learner-identity.contract.test.ts PASS 7/7
   A4 landscape PDF builder and QR verification URL remain in ordinary code
 
-Production readonly after Staging probes:
+Production readonly after Staging probes, earlier pass:
   questions 65
-  CSP counts unchanged: suspended 3, under_review 1
-  pending application remains under review
+  CSP counts at that pass: suspended 3, under_review 1
+  owner application remained under review at that pass
   Studio certificates 0
   V7 and CSP helpers still require approval
   unauthenticated certificate download 401

@@ -28,18 +28,25 @@ V7 vs CSP:
   Both seller-training helpers now require approval
   Ordinary APP Academy remains a separate learner surface
 
-Authenticated pending owner session, read-only:
-  application remained under review
+Authenticated pending owner session, earlier read-only pass:
+  application remained under review at that pass
   home/dashboard hid Academy CTA
   seller Academy route redirected to pending application status
   ordinary /app/academy remained reachable without seller courses
   Agent 7 did not approve, reject, reset, or modify the application
 
+Later read-only Production reconfirm, 21.12.2026 after 00:47 UTC:
+  owner seller application partner_status=approved
+  certification_status=pending
+  CSP status=active
+  Agent 1 and Agent 7 did not approve, reject, or reverse the application
+  sales rights remain closed until certification is complete
+
 ACADEMY_PENDING_GATE_PASS=PASS
 AUTHENTICATED_PRODUCTION_PENDING_READONLY=PASS
 ACADEMY_ISSUER_PRODUCT_SELL_GATE_PASS remains PARTIAL until approved seller
-Academy, certificate, and product-sale gates are proven after a later
-legitimate approval.
+Academy, certificate, and product-sale gates are proven after a passed
+certification.
 
 Do not reapply completed SQL packs.
 Do not approve the owner application.
