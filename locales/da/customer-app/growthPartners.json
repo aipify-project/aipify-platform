@@ -734,7 +734,7 @@
         "messages": "Sælgerkommunikation i Beskeder.",
         "academy": "Træning og hjælp til sælgerprogrammet.",
         "email_templates": "Produktsystembeskeder — Stripe ejer betalingskvitteringer.",
-        "customers": "Leads og kunder til sælgerprogrammet — aldrig opdigtede tal."
+        "customers": "Potentielle kunder og kunder til sælgerprogrammet — aldrig opdigtede tal."
       },
       "nextActionsTitle": "Anbefalede næste trin",
       "salesUnavailable": "Periodens salg vises her, når attribuerede salg er bekræftet for programmet — manglende data er utilgængelig, ikke nul.",

@@ -734,7 +734,7 @@
         "messages": "Säljarkommunikation i Meddelanden.",
         "academy": "Utbildning och hjälp för säljarprogrammet.",
         "email_templates": "Produktsystemmeddelanden — Stripe äger betalningskvitton.",
-        "customers": "Leads och kunder för säljarprogrammet — aldrig påhittade siffror."
+        "customers": "Potentiella kunder och kunder för säljarprogrammet — aldrig påhittade siffror."
       },
       "nextActionsTitle": "Rekommenderade nästa steg",
       "salesUnavailable": "Periodens försäljning visas här när attribuerad försäljning bekräftats för programmet — saknad data är otillgänglig, inte noll.",
