@@ -146,6 +146,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const explicitRequestedLocale =
+      (typeof body.locale === "string" && body.locale.trim()) ||
+      (typeof body.preferred_locale === "string" && body.preferred_locale.trim()) ||
+      "";
+    if (explicitRequestedLocale && !matchCustomerActiveLocale(explicitRequestedLocale)) {
+      return NextResponse.json(
+        {
+          error: "unsupported_locale",
+          code: "unsupported_locale",
+          ...getSupportIntakeGateState(),
+        },
+        { status: 400, headers: NO_STORE },
+      );
+    }
+
     const gate = getSupportIntakeGateState();
     const idempotencyKey = readSupportIntakeIdempotencyKey(body);
     if (!idempotencyKey) {
@@ -218,12 +233,11 @@ export async function POST(request: NextRequest) {
       "@/lib/platform-portal/support-center/intake-email-dispatch"
     );
     const requestedLocale =
-      (typeof body.locale === "string" && body.locale.trim()) ||
-      (typeof body.preferred_locale === "string" && body.preferred_locale.trim()) ||
+      explicitRequestedLocale ||
       request.cookies.get(LOCALE_COOKIE)?.value ||
       "";
     const mappedLocale = matchCustomerActiveLocale(requestedLocale);
-    const locale = mappedLocale || requestedLocale.trim().slice(0, 16) || (await getLocale());
+    const locale = mappedLocale || (await getLocale());
     const emailDelivery = await dispatchSupportIntakeEmails({
       ticketId: result.ticketId,
       ticketNumber: result.ticketNumber,
