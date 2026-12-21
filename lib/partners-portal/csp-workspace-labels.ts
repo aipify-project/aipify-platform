@@ -734,7 +734,7 @@ const SELLERS_DRAWER_ACTIVITY_KEYS = [
   "qualified_sale_recorded",
 ] as const;
 
-const SELLERS_DRAWER_PRODUCT_KEYS = ["kompis_web", "unknown"] as const;
+const SELLERS_DRAWER_PRODUCT_KEYS = ["kompis_web", "kompis_bedrift", "sales_partner", "unknown"] as const;
 const SELLERS_DRAWER_CERT_STATUS_KEYS = [
   "not_started",
   "in_progress",

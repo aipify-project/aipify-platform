@@ -2191,7 +2191,7 @@
       "salesLoadError": "Salgene dine kunne ikke lastes nå. Prøv igjen.",
       "linksFailClosed": "Selgerområdet er ikke tilgjengelig ennå. Ingen salgslenker vises før tjenesten er klar.",
       "linksLoadError": "Salgslenker kunne ikke lastes nå. Prøv igjen.",
-      "commissionsSettlementsTitle": "Månedlige oppgjør",
+      "commissionsSettlementsTitle": "Oppgjør",
       "commissionsSettlementsIntro": "Du kan se kommende og tidligere utbetalinger. Du kan ikke endre registrerte beløp.",
       "commissionsPayoutTitle": "Bankopplysninger for provisjonsutbetaling",
       "commissionsPayoutBannerBody": "Registrer kontoen du vil motta opptjent provisjon på. Denne siden beholder salgs- og provisjonshistorikk.",
