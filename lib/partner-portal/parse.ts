@@ -50,7 +50,7 @@ export function parsePartnerPortalProfile(data: unknown): PartnerPortalProfile |
       contact_phone: String(profile.contact_phone ?? ""),
       website: String(profile.website ?? ""),
       country_code: String(profile.country_code ?? ""),
-      preferred_language: String(profile.preferred_language ?? "en"),
+      preferred_language: String(profile.preferred_language ?? "").trim(),
       bank_account_holder: String(profile.bank_account_holder ?? ""),
       bank_account_number: String(profile.bank_account_number ?? ""),
       bank_routing: String(profile.bank_routing ?? ""),

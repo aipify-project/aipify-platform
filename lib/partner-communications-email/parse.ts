@@ -96,7 +96,7 @@ export function parseSuperPartnerEmailTemplates(data: unknown): SuperPartnerEmai
     sender_key: str(t.sender_key),
     preference_key: str(t.preference_key),
     is_system_critical: Boolean(t.is_system_critical),
-    default_language: str(t.default_language, "en"),
+    default_language: str(t.default_language).trim(),
     translations: Array.isArray(t.translations)
       ? (t.translations as Record<string, unknown>[]).map((tr) => ({
           language_code: str(tr.language_code),

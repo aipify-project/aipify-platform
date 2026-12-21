@@ -33,7 +33,7 @@ export function renderPartnerEmailHtml(input: PartnerEmailRenderInput): string {
   const prefsHref = input.preferencesUrl ?? `${appOrigin}/partner/communications`;
   const sender = input.senderName ?? "Aipify Group AS";
   const systemFooter = renderAipifySystemEmailFooter({
-    locale: input.locale ?? "en",
+    locale: input.locale ?? "",
     eligibility: input.marketingEligible
       ? marketingEmailFooterEligibility(true)
       : transactionalEmailFooterEligibility(),
@@ -48,7 +48,7 @@ export function renderPartnerEmailHtml(input: PartnerEmailRenderInput): string {
     : "";
 
   return `<!DOCTYPE html>
-<html lang="${escapeHtml(input.locale ?? "en")}">
+<html lang="${escapeHtml(input.locale ?? "")}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -150,7 +150,7 @@ function formatBody(body: string): string {
 
 export function renderPartnerEmailPlainText(input: PartnerEmailRenderInput): string {
   const systemFooter = renderAipifySystemEmailFooter({
-    locale: input.locale ?? "en",
+    locale: input.locale ?? "",
     eligibility: input.marketingEligible
       ? marketingEmailFooterEligibility(true)
       : transactionalEmailFooterEligibility(),

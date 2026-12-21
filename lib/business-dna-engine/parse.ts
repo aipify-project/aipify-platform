@@ -19,7 +19,7 @@ export function parseBusinessDnaCenter(data: unknown): BusinessDnaCenterBundle {
           company_name: String(profile.company_name ?? ""),
           industry: String(profile.industry ?? ""),
           business_description: String(profile.business_description ?? ""),
-          primary_language: String(profile.primary_language ?? "en"),
+          primary_language: String(profile.primary_language ?? "").trim(),
           supported_languages: asArray<string>(profile.supported_languages),
           tone_of_voice: String(profile.tone_of_voice ?? ""),
           support_style: String(profile.support_style ?? ""),

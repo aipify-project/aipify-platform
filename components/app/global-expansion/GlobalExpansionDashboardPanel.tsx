@@ -370,7 +370,7 @@ export function GlobalExpansionDashboardPanel({ labels }: GlobalExpansionDashboa
         {[
           { label: labels.activeMarkets, value: dashboard.active_markets ?? 0 },
           { label: labels.plannedMarkets, value: dashboard.planned_markets ?? 0 },
-          { label: labels.defaultLanguage, value: dashboard.default_language ?? "en" },
+          { label: labels.defaultLanguage, value: dashboard.default_language?.trim() || "" },
           { label: labels.defaultCurrency, value: dashboard.default_currency ?? "EUR" },
         ].map((m) => (
           <div key={m.label} className="rounded-lg border border-gray-100 bg-gray-50 p-3">

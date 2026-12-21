@@ -315,7 +315,10 @@ export async function POST(request: Request) {
 
     if (action === "restore") {
       const templateKey = typeof body.templateKey === "string" ? body.templateKey.trim() : "";
-      const locale = typeof body.locale === "string" ? body.locale.trim() : "en";
+      const locale =
+        typeof body.locale === "string" && body.locale.trim()
+          ? body.locale.trim()
+          : await getLocale();
       if (!templateKey) {
         return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
       }

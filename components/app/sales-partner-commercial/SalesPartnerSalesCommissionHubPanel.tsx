@@ -55,7 +55,7 @@ type KpiCard = {
 export function SalesPartnerSalesCommissionHubPanel({
   labels,
   licenseActive,
-  locale = "en",
+  locale = "",
 }: Props) {
   const params = useSearchParams();
   const router = useRouter();
@@ -161,7 +161,7 @@ export function SalesPartnerSalesCommissionHubPanel({
   ];
 
   const unverified = labels.salesHubKpiUnverifiedValue;
-  const displayLocale = locale || "en";
+  const displayLocale = locale.trim();
   const currency = results?.kpis.currency ?? null;
   const emptyVerified = results?.kind === "empty";
   const unavailable = !results || results.kind === "unavailable" || results.kind === "core_pending";

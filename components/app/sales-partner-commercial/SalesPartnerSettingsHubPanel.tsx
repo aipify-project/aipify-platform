@@ -163,7 +163,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         <SalesPartnerRecruitmentSettingsPanel
           labels={labels}
           organizationName={organizationName}
-          operatorLocale={locale.trim() || "en"}
+          operatorLocale={locale.trim()}
         />
       ) : null}
       {visibleTab === "communication" ? (
@@ -173,7 +173,7 @@ export function SalesPartnerSettingsHubPanel({ labels, locale, organizationName 
         <SalesPartnerSellerCommissionTermsAdminPanel labels={labels} locale={locale} />
       ) : null}
       {visibleTab === "tracking" ? (
-        <CommerceIntegrationCenterPanel labels={labels} />
+        <CommerceIntegrationCenterPanel labels={labels} locale={locale} />
       ) : null}
     </div>
   );

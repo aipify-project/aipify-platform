@@ -73,7 +73,7 @@ function parseLocalized(
     return {
       kind: "locale_map",
       values: mapped,
-      fallbackLocale: str(row.fallbackLocale) ?? "en",
+      fallbackLocale: str(row.fallbackLocale) ?? "",
     };
   }
   issues.push(issue(path, "unsupported_localized_kind", "kind must be locale_key or locale_map"));
@@ -534,7 +534,7 @@ export function parseInstallationContract(
       compatibility_range: str(versioning.compatibility_range) ?? undefined,
     },
     rtl_support: bool(row.rtl_support),
-    locale_fallback: str(row.locale_fallback) ?? "en",
+    locale_fallback: str(row.locale_fallback) ?? "",
   };
 
   return { ok: true, contract, warnings };

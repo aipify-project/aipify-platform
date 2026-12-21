@@ -180,7 +180,7 @@ function Section({
 
 export function AppStoreHomePanel({
   labels,
-  locale = "en",
+  locale = "",
   catalogRouting,
   hideHeader = false,
   initialTab = "marketplace",

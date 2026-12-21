@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   const confirm = typeof body.confirm === "string" ? body.confirm.trim() : "";
   const invitationId = typeof body.invitationId === "string" ? body.invitationId.trim() : "";
   const rawToken = typeof body.rawToken === "string" ? body.rawToken.trim() : "";
-  const locale = typeof body.locale === "string" && body.locale.trim() ? body.locale.trim() : "en";
+  const locale = typeof body.locale === "string" ? body.locale.trim() : "";
   const companyName =
     typeof body.companyName === "string" && body.companyName.trim()
       ? body.companyName.trim().slice(0, 120)
@@ -75,6 +75,9 @@ export async function POST(request: Request) {
   }
   if (!rawToken || rawToken.length < 16) {
     return NextResponse.json({ ok: false, reason: "invalid_token" }, { status: 400 });
+  }
+  if (!locale) {
+    return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400 });
   }
 
   const branding = defaultSalesPartnerWhiteLabel(companyName, programName);
