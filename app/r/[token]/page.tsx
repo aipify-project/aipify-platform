@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { isValidLocale, LOCALE_COOKIE } from "@/lib/i18n/config";
+import { isValidLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -36,19 +36,21 @@ type PublicReferralCopy = {
   openProduct: string;
 };
 
-function resolveLocale(cookieLocale: string | undefined, acceptLanguage: string | null): string {
-  const fromCookie = cookieLocale?.trim().toLowerCase();
-  if (fromCookie && isValidLocale(fromCookie)) return fromCookie;
-  const primary = String(acceptLanguage ?? "")
-    .split(",")[0]
-    ?.trim()
-    .toLowerCase()
-    .slice(0, 2);
-  if (primary && isValidLocale(primary)) return primary;
-  return "en";
+function isWellFormedLocaleTag(value: string): boolean {
+  return /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(value);
 }
 
-function fallbackCopy(locale: string): PublicReferralCopy {
+function resolveLocale(cookieLocale: string | undefined, acceptLanguage: string | null): string {
+  const fromCookie = cookieLocale?.trim();
+  if (fromCookie && isWellFormedLocaleTag(fromCookie)) return fromCookie;
+  const primary = String(acceptLanguage ?? "")
+    .split(",")[0]
+    ?.trim();
+  if (primary && isWellFormedLocaleTag(primary)) return primary;
+  return "";
+}
+
+function fallbackCopy(locale: string): PublicReferralCopy | null {
   if (locale === "no") {
     return {
       title: "Produkter fra Aipify",
@@ -62,23 +64,55 @@ function fallbackCopy(locale: string): PublicReferralCopy {
       openProduct: "Se produkt",
     };
   }
-  return {
-    title: "Products from Aipify",
-    subtitle: "Choose the product that fits. Prices are shown without commission.",
-    chooseProduct: "Available products",
-    unavailableTitle: "This sales link is not available",
-    unavailableBody: "This sales link is invalid or no longer active.",
-    unavailableHome: "Back to Aipify",
-    merchantTitle: "Products from this company",
-    merchantSubtitle: "Choose a published product. Commission details are not shown here.",
-    openProduct: "View product",
-  };
+  if (locale === "en") {
+    return {
+      title: "Products from Aipify",
+      subtitle: "Choose the product that fits. Prices are shown without commission.",
+      chooseProduct: "Available products",
+      unavailableTitle: "This sales link is not available",
+      unavailableBody: "This sales link is invalid or no longer active.",
+      unavailableHome: "Back to Aipify",
+      merchantTitle: "Products from this company",
+      merchantSubtitle: "Choose a published product. Commission details are not shown here.",
+      openProduct: "View product",
+    };
+  }
+  return null;
 }
 
-async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy> {
-  const fallback = fallbackCopy(locale);
+function completeCopy(section: Partial<PublicReferralCopy> | undefined): PublicReferralCopy | null {
+  if (!section) return null;
+  const keys: (keyof PublicReferralCopy)[] = [
+    "title",
+    "subtitle",
+    "chooseProduct",
+    "unavailableTitle",
+    "unavailableBody",
+    "unavailableHome",
+    "merchantTitle",
+    "merchantSubtitle",
+    "openProduct",
+  ];
+  const copy = {} as PublicReferralCopy;
+  for (const key of keys) {
+    const value = section[key];
+    if (typeof value !== "string" || value.trim().length === 0) return null;
+    copy[key] = value;
+  }
+  return copy;
+}
+
+async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy | null> {
+  if (!locale) return null;
+  const base = locale.split("-")[0]?.toLowerCase() ?? "";
+  const dictionaryLocale = isValidLocale(locale)
+    ? locale
+    : isValidLocale(base)
+      ? base
+      : "";
+  if (!dictionaryLocale) return fallbackCopy(locale);
   try {
-    const dict = await getCustomerAppDictionaryForSplits(locale as "en", ["growthPartners"]);
+    const dict = await getCustomerAppDictionaryForSplits(dictionaryLocale as Locale, ["growthPartners"]);
     const section = (
       dict as {
         customerApp?: {
@@ -86,20 +120,9 @@ async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCop
         };
       }
     ).customerApp?.salesPartnerCommercial?.publicReferral;
-    if (!section) return fallback;
-    return {
-      title: String(section.title ?? fallback.title),
-      subtitle: String(section.subtitle ?? fallback.subtitle),
-      chooseProduct: String(section.chooseProduct ?? fallback.chooseProduct),
-      unavailableTitle: String(section.unavailableTitle ?? fallback.unavailableTitle),
-      unavailableBody: String(section.unavailableBody ?? fallback.unavailableBody),
-      unavailableHome: String(section.unavailableHome ?? fallback.unavailableHome),
-      merchantTitle: String(section.merchantTitle ?? fallback.merchantTitle),
-      merchantSubtitle: String(section.merchantSubtitle ?? fallback.merchantSubtitle),
-      openProduct: String(section.openProduct ?? fallback.openProduct),
-    };
+    return completeCopy(section) ?? fallbackCopy(dictionaryLocale);
   } catch {
-    return fallback;
+    return fallbackCopy(dictionaryLocale);
   }
 }
 
@@ -159,9 +182,11 @@ export default async function PublicReferralTokenPage({
     redirect(`/p/${encodeURIComponent(token)}?channel=${encodeURIComponent(channel)}`);
   }
 
+  const labels = await loadPublicReferralCopy(locale);
+  if (!labels) notFound();
+
   if (kind === "merchant_referral") {
     const merchantCards = await listPublicMerchantReferralProducts(token);
-    const labels = await loadPublicReferralCopy(locale);
     if (merchantCards.length === 0) {
       return <UnavailableReferral labels={labels} />;
     }
@@ -210,8 +235,6 @@ export default async function PublicReferralTokenPage({
         allowedProductKeys: resolvedCsp.productKeys,
       })
     : [];
-
-  const labels = await loadPublicReferralCopy(locale);
 
   if (cards.length === 0) {
     return <UnavailableReferral labels={labels} />;
