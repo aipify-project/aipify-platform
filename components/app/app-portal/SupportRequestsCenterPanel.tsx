@@ -295,23 +295,17 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
         <PlatformEmptyState
           title={labels.loadErrorTitle}
           message={
-            loadErrorCode === "subscription_required"
-              ? labels.loadErrorSubscription
-              : loadErrorCode === "permission_denied"
-                ? labels.loadErrorPermission
-                : loadErrorCode === "customer_link_missing"
-                  ? labels.loadErrorCustomerLink
-                  : loadErrorCode === "organization_selection_required"
-                    ? labels.loadErrorSelection
-                    : loadErrorCode === "contract_missing"
-                      ? labels.loadErrorContract
-                      : labels.loadErrorBody
+            loadErrorCode === "permission_denied"
+              ? labels.loadErrorPermission
+              : loadErrorCode === "customer_link_missing"
+                ? labels.loadErrorCustomerLink
+                : loadErrorCode === "organization_selection_required"
+                  ? labels.loadErrorSelection
+                  : loadErrorCode === "contract_missing"
+                    ? labels.loadErrorContract
+                    : labels.loadErrorBody
           }
-          primaryAction={
-            loadErrorCode === "subscription_required"
-              ? { label: labels.openLicense, href: "/app/license" }
-              : { label: labels.retry, onClick: () => void load() }
-          }
+          primaryAction={{ label: labels.retry, onClick: () => void load() }}
         />
         <div className="flex justify-center">
           <HomeKompisHelpButton

@@ -1,7 +1,6 @@
 export const SUPPORT_REQUEST_ERROR_CODES = [
   "unauthorized",
   "permission_denied",
-  "subscription_required",
   "customer_link_missing",
   "organization_selection_required",
   "contract_missing",
@@ -19,9 +18,8 @@ export function classifySupportRpcError(message: string | null | undefined): Sup
     return "organization_selection_required";
   }
   if (/could not find|does not exist|schema cache/.test(text)) return "contract_missing";
-  if (/active subscription required/.test(text)) return "subscription_required";
   if (
-    /support_permission_denied|access denied|app portal access denied|permission denied|unauthorized/.test(
+    /support_permission_denied|access denied|app portal access denied|permission denied|unauthorized|active subscription required/.test(
       text,
     )
   ) {
