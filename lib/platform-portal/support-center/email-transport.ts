@@ -290,9 +290,7 @@ export async function sendSupportTransactionalEmail(
     };
   }
 
-  const locale = resolveSupportEmailCopyLocale(
-    request.locale && request.locale.trim() ? request.locale : "en",
-  );
+  const locale = resolveSupportEmailCopyLocale(request.locale);
   const copy = locale ? getSupportEmailCopy(locale) : null;
   const subject = locale
     ? buildSupportEmailSubject(request.templateKey, request.ticketNumber, locale)

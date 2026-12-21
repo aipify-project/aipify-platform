@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   getSupportEmailTransportGateState,
   sendSupportTransactionalEmail,
@@ -75,6 +77,14 @@ async function main() {
   assert.equal(normalizeSupportGuestReplyLocale("de"), "de");
   assert.equal(normalizeSupportGuestReplyLocale("not a locale"), null);
   assert.equal(supportGuestMustNotAutoLinkAccount(), true);
+
+  const transportSource = readFileSync(
+    join(process.cwd(), "lib/platform-portal/support-center/email-transport.ts"),
+    "utf8",
+  );
+  assert.match(transportSource, /resolveSupportEmailCopyLocale\(request\.locale\)/);
+  assert.doesNotMatch(transportSource, /request\.locale : "en"/);
+  assert.doesNotMatch(transportSource, /: "en"/);
 
   console.log("email-transport.test.ts: ok");
 }
