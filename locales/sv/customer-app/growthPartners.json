@@ -1966,7 +1966,7 @@
       "termsMissing": "Detta företag har inte publicerat säljar- och provisionsvillkor ännu. Ansökningar är stängda tills villkor publiceras.",
       "termsUnavailable": "Läser in företagets villkor…",
       "staleVersion": "Villkorsversionen har ändrats. Uppdatera och godkänn den aktuella publicerade versionen.",
-      "kompisPrompt": "Jag kan hjälpa dig att strukturera säljar- och provisionsvillkor. Berätta hur säljare tjänar provision, när ni betalar ut och vilka regler som ska gälla.",
+      "kompisPrompt": "Jag kan hjälpa dig att strukturera säljar- och provisionsvillkoren utifrån fakta som redan är sparade för det här programmet. Förklara den publicerade modellen för framtida köp om den finns, håll kundkopplingen åtskild från ett senare direktköp och skilj ett nytt produktköp från en vanlig förnyelse. Hitta inte på satser, giltighetstider, kunduppgifter eller ett löfte om att varje senare köp ger provision.",
       "kompisOpened": "Kompis är öppen bredvid den här sidan. Utkastet stannar här.",
       "kompisUnavailable": "Kompis är inte tillgänglig på den här skärmen just nu. Stanna på sidan och försök igen via Kompis-knappen.",
       "draftPreviewTitle": "Förhandsgranskning av utkast",

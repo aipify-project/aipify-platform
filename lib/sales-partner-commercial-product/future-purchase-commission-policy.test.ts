@@ -178,6 +178,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   ) as {
     salesPartnerCommercial?: {
       futurePurchaseCommission?: { title?: string };
+      sellerCommissionTerms?: { kompisPrompt?: string };
       approvedSeller?: {
         customersQualificationNote?: string;
         commissionRenewalsBody?: string;
@@ -189,6 +190,11 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(dict.salesPartnerCommercial?.approvedSeller?.customersQualificationNote);
   assert.ok(dict.salesPartnerCommercial?.approvedSeller?.commissionRenewalsBody);
   assert.ok(dict.salesPartnerCommercial?.approvedSeller?.commissionHeroSupport);
+  assert.ok(dict.salesPartnerCommercial?.sellerCommissionTerms?.kompisPrompt);
+  assert.match(
+    dict.salesPartnerCommercial?.sellerCommissionTerms?.kompisPrompt ?? "",
+    /renewal|fornyelse|förnyelse|odnowienia|поновлення|renovación/i,
+  );
   assert.doesNotMatch(
     dict.salesPartnerCommercial?.approvedSeller?.customersQualificationNote ?? "",
     /all future purchases|alle fremtidige kjøp/i,

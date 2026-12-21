@@ -1965,7 +1965,7 @@
       "termsMissing": "This company has not published seller and commission terms yet. Applications are closed until terms are published.",
       "termsUnavailable": "Loading company terms…",
       "staleVersion": "The terms version changed. Refresh and accept the current published version.",
-      "kompisPrompt": "I can help you structure seller and commission terms. Tell me how sellers earn commission, when you pay out, and which rules should apply.",
+      "kompisPrompt": "I can help you structure seller and commission terms from the facts already stored for this program. Explain the published future-purchase model if one exists, keep customer attribution separate from a later direct purchase, and distinguish a new product purchase from an ordinary renewal. Do not invent rates, durations, customer details, or a promise that every later purchase earns commission.",
       "kompisOpened": "Buddy is open beside this page. Your draft stays here.",
       "kompisUnavailable": "Buddy is not available on this screen right now. Stay on this page and try again from the Buddy button.",
       "draftPreviewTitle": "Draft preview",

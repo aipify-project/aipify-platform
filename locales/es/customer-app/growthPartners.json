@@ -1431,7 +1431,7 @@
       "termsMissing": "Esta empresa aún no ha publicado términos de vendedor y comisión. Las solicitudes están cerradas hasta que se publiquen.",
       "termsUnavailable": "Cargando términos de la empresa…",
       "staleVersion": "La versión de los términos cambió. Actualice y acepte la versión publicada actual.",
-      "kompisPrompt": "Puedo ayudarte a estructurar los términos de vendedor y comisión. Cuéntame cómo ganan comisión los vendedores, cuándo pagáis y qué reglas deben aplicarse.",
+      "kompisPrompt": "Puedo ayudarte a estructurar los términos de vendedor y comisión a partir de los hechos ya guardados para este programa. Explica el modelo publicado de compras futuras si existe, mantén la atribución del cliente separada de una compra directa posterior y distingue la compra de un producto nuevo de una renovación ordinaria. No inventes tarifas, duraciones, datos del cliente ni la promesa de que cada compra posterior genera comisión.",
       "kompisOpened": "Buddy está abierto junto a esta página. Tu borrador permanece aquí.",
       "kompisUnavailable": "Buddy no está disponible en esta pantalla ahora. Permanece en la página e inténtalo de nuevo desde el botón de Buddy.",
       "draftPreviewTitle": "Vista previa del borrador",

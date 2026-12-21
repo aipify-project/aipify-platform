@@ -1966,7 +1966,7 @@
       "termsMissing": "Dette selskapet har ikke publisert selger- og provisjonsvilkår ennå. Søknader er stengt til vilkår er publisert.",
       "termsUnavailable": "Laster selskapets vilkår…",
       "staleVersion": "Vilkårsversjonen er endret. Oppdater og godta den gjeldende publiserte versjonen.",
-      "kompisPrompt": "Jeg kan hjelpe deg med å strukturere selger- og provisjonsvilkårene. Fortell meg hvordan selgerne tjener provisjon, når dere betaler ut og hvilke regler som skal gjelde.",
+      "kompisPrompt": "Jeg kan hjelpe deg med å strukturere selger- og provisjonsvilkårene ut fra fakta som allerede er lagret for dette programmet. Forklar den publiserte modellen for fremtidige kjøp hvis den finnes, hold kundetilknytning atskilt fra et senere direkte kjøp, og skill et nytt produktkjøp fra en vanlig fornyelse. Ikke finn på satser, varigheter, kundedetaljer eller et løfte om at hvert senere kjøp gir provisjon.",
       "kompisOpened": "Kompis er åpen ved siden av denne siden. Utkastet ditt blir her.",
       "kompisUnavailable": "Kompis er ikke tilgjengelig på denne skjermen akkurat nå. Bli på denne siden og prøv igjen fra Kompis-knappen.",
       "draftPreviewTitle": "Forhåndsvisning av utkast",

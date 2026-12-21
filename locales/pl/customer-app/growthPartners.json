@@ -1560,7 +1560,7 @@
       "termsMissing": "Ta firma nie opublikowała jeszcze warunków sprzedawcy i prowizji. Wnioski są zamknięte do czasu publikacji.",
       "termsUnavailable": "Ładowanie warunków firmy…",
       "staleVersion": "Wersja warunków się zmieniła. Odśwież i zaakceptuj bieżącą opublikowaną wersję.",
-      "kompisPrompt": "Mogę pomóc ustrukturyzować warunki sprzedawcy i prowizji. Powiedz, jak sprzedawcy zarabiają prowizję, kiedy wypłacacie i jakie zasady mają obowiązywać.",
+      "kompisPrompt": "Mogę pomóc ustrukturyzować warunki sprzedawcy i prowizji na podstawie faktów już zapisanych dla tego programu. Wyjaśnij opublikowany model przyszłych zakupów, jeśli istnieje, oddziel powiązanie klienta od późniejszego zakupu bezpośredniego i odróżnij zakup nowego produktu od zwykłego odnowienia. Nie wymyślaj stawek, okresów, danych klienta ani obietnicy, że każdy późniejszy zakup daje prowizję.",
       "kompisOpened": "Buddy jest otwarty obok tej strony. Szkic pozostaje tutaj.",
       "kompisUnavailable": "Buddy jest teraz niedostępny na tym ekranie. Pozostań na stronie i spróbuj ponownie z przycisku Buddy.",
       "draftPreviewTitle": "Podgląd szkicu",
