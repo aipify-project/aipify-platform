@@ -191,3 +191,31 @@ Approved seller Academy and the owner single final E2E remain after a later
 legitimate approval. Agent 1 collects the combined V6 RESULT.
 
 OVERALL_COMPLETE=false
+
+================================================================================
+7. STAGING STUDIO PUBLICATION AND CERTIFICATE CONTROL
+================================================================================
+21 December 2026. Owner authorized Staging Studio publication and certificate
+control without changing the real pending seller application.
+
+STAGING_STUDIO_PUBLICATION_PASS=PASS
+STAGING_CERTIFICATE_CONTROL_PASS=PASS
+PRODUCTION_TEST_WRITES=false
+The pending owner seller application remains under review.
+
+Staging V7 VERIFY PASS, CSP VERIFY PASS, questions 80 preserved.
+Platform publish/unpublish/archive, company-admin publish, cross-tenant deny,
+learner catalog hide/show, notify published/not_published, certificate list
+authorization, exam session lock, and pending/blocked complete denial all
+passed on existing Staging identities. Fixture writes rolled back.
+Studio certificates stayed 0. Product certificates stayed 8.
+CSP counts stayed active 8, suspended 1, terminated 17.
+
+Production readonly after those Staging probes:
+  questions 65
+  under_review 1
+  suspended 3
+  application unchanged
+
+Live authenticated A4 download and issued QR remain PARTIAL.
+OVERALL_COMPLETE=false

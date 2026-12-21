@@ -44,3 +44,8 @@ legitimate approval.
 Do not reapply completed SQL packs.
 Do not approve the owner application.
 OVERALL_COMPLETE=false
+
+Staging 21.12.2026: Studio publish/unpublish/archive and certificate control
+passed on existing identities and rolled back. Pending seller complete and
+exam submit remained denied. Merchant membership stayed independent of a
+temporary pending Aipify status. Agent 2 matrix files were not rewritten.

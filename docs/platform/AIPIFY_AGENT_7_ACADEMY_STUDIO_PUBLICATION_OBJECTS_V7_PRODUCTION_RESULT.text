@@ -141,15 +141,16 @@ Agent 3 owns shared application fields, decision email, and Knowledge Center.
 Agent 7 did not rewrite those files and did not approve the owner application.
 
 ================================================================================
-5. NEXT ACTION
+5. SUPERSEDED 20.12 NEXT ACTION
 ================================================================================
-After this RESULT and the updated YES PACK are committed and the remote
-hashes match, the next protected request is:
+The 20.12 request for YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1 is complete.
+Production CSP FORWARD/VERIFY later PASSed. Do not reapply that pack.
 
-  YES_PRODUCTION_CSP_ACADEMY_APPROVAL_GATE_V1
+Current 21.12.2026 status lives in:
+  docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_APPROVAL_GATE_V1_PRODUCTION_RESULT.text
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_MARKETING_COURSES_MATERIALS_BANNERS_FUNCTIONAL_CLOSURE_V6_RESULT.text
 
-Do not apply Production CSP SQL until that exact token is quoted.
+Staging Studio publication and certificate control later PASSed and rolled
+back. The pending owner application remains under review.
 Do not approve the owner application.
-Authenticated Production owner-applicant E2E remains blocked.
-
 OVERALL_COMPLETE=false
