@@ -7,6 +7,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import {
+  countApprovedPartners,
   countPendingApplications,
   parseSellersOverview,
 } from "@/lib/certified-sales-partner/platform-sellers-view";
@@ -218,35 +219,26 @@ export async function loadPlatformSellerCountsEvidence(
 
   const overview = parseSellersOverview(result.data);
   const pending = countPendingApplications(overview.partnersByStatus);
-  const approved = overview.partnersByStatus.approved ?? 0;
-  const active =
-    (overview.partnersByStatus.active ?? 0) +
-    (overview.partnersByStatus.certified ?? 0) +
-    approved;
+  const approved = countApprovedPartners(overview.partnersByStatus);
+  const certified = overview.partnersByStatus.certified ?? 0;
   const total = overview.partnersTotal;
 
   const facts = [
     `seller_status_definition: pending_approval = registered + under_review + needs_information`,
-    `seller_status_definition: active_approved = approved (plus active/certified when Core reports them)`,
+    `seller_status_definition: approved = approved + active + certified + in_academy + certification_required`,
     `sellers_pending_approval_count: ${pending}`,
     `sellers_approved_count: ${approved}`,
-    `sellers_active_estimate_count: ${active}`,
+    `sellers_certified_count: ${certified}`,
     total == null ? "sellers_total: unavailable" : `sellers_total: ${total}`,
     "authorized_platform_route: Seller overview; href=/platform/sellers",
     `partners_by_status_json: ${JSON.stringify(overview.partnersByStatus)}`,
   ];
 
   const draft = isNoFamily(locale)
-    ? `Fra Core selgeroversikt: ${pending} venter på godkjenning (registrert / under vurdering / trenger info). ${approved} er godkjent` +
-      (overview.partnersByStatus.active || overview.partnersByStatus.certified
-        ? ` (aktive/sertifiserte felter rapportert separat i Core).`
-        : ".") +
+    ? `Fra Core selgeroversikt: ${pending} venter på godkjenning (registrert / under vurdering / trenger info). ${approved} er godkjent. Sertifiserte rapporteres separat: ${certified}.` +
       (total == null ? "" : ` Totalt partnere: ${total}.`) +
       ` Statusdefinisjoner følger Core partners_by_status. Åpne Selgeroversikt for detaljer.`
-    : `From Core seller overview: ${pending} awaiting approval (registered / under review / needs information). ${approved} approved` +
-      (overview.partnersByStatus.active || overview.partnersByStatus.certified
-        ? ` (active/certified fields reported separately when Core provides them).`
-        : ".") +
+    : `From Core seller overview: ${pending} awaiting approval (registered / under review / needs information). ${approved} approved. Certified sellers are reported separately: ${certified}.` +
       (total == null ? "" : ` Partners total: ${total}.`) +
       ` Status definitions follow Core partners_by_status. Open Seller overview for detail.`;
 

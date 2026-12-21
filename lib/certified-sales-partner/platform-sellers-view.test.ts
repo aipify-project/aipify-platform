@@ -1,10 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  countApprovedPartners,
   countPendingApplications,
   nextSettlementStep,
   parseSellersOverview,
   parseSettlementList,
+  partnerMatchesStatusFilter,
   partnerStatusKind,
   suggestedPartnerStatus,
 } from "./platform-sellers-view";
@@ -21,6 +23,7 @@ test("overview: parses the Core payload and keeps unreported figures null", () =
   });
   assert.equal(o.partnersTotal, 6);
   assert.equal(countPendingApplications(o.partnersByStatus), 3);
+  assert.equal(countApprovedPartners(o.partnersByStatus), 3);
   assert.equal(o.openSettlementsByCurrency.NOK, 1500);
   assert.equal(o.certifiedPartners, null);
   assert.equal(o.qualifiedSales, null);
@@ -34,6 +37,17 @@ test("overview: empty / malformed payload never fabricates numbers", () => {
   assert.equal(o.partnersTotal, null);
   assert.deepEqual(o.partnersByStatus, {});
   assert.equal(countPendingApplications(o.partnersByStatus), 0);
+  assert.equal(countApprovedPartners(o.partnersByStatus), 0);
+});
+
+test("approved cohort includes Core active sellers without treating them as certified", () => {
+  assert.equal(
+    countApprovedPartners({ active: 1, suspended: 3, certified: 0 }),
+    1,
+  );
+  assert.equal(partnerStatusKind("active"), "verified");
+  assert.equal(partnerMatchesStatusFilter("active", "approved"), true);
+  assert.equal(partnerMatchesStatusFilter("suspended", "approved"), false);
 });
 
 test("overview: optional lists distinguish absent from empty", () => {
@@ -151,4 +165,5 @@ test("status presentation: unknown codes get a safe kind, suggestions are valid 
   assert.equal(partnerStatusKind("something_new"), "information");
   assert.equal(suggestedPartnerStatus("under_review"), "approved");
   assert.equal(suggestedPartnerStatus("approved"), "suspended");
+  assert.equal(suggestedPartnerStatus("active"), "suspended");
 });
