@@ -634,7 +634,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
     const map: Record<string, string> = {};
     for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
     for (const key of ACADEMY_VISIBLE_PRODUCT_TABS) {
-      map[key] = academyProductDisplayName(key, locale);
+      map[key] = cspProductDisplayName(key, locale) ?? academyProductDisplayName(key, locale);
     }
     return map;
   }, [locale]);
@@ -959,8 +959,9 @@ export function CertifiedSalesPartnerCertificationsPanel({
                   return (
                     <tr key={row.key}>
                       <td className={TD}>
-                        {titleByProductKey[row.key] ??
-                          names[row.key] ??
+                        {names[row.key] ??
+                          cspProductDisplayName(row.key, locale) ??
+                          titleByProductKey[row.key] ??
                           (isAcademyProductId(row.key)
                             ? academyProductDisplayName(row.key, locale)
                             : labels.unknownProduct)}

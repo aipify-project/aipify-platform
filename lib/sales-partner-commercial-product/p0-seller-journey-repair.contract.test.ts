@@ -191,6 +191,14 @@ assert.match(read("app/app/sales-partner/academy/page.tsx"), /SellerAppDeniedNot
 assert.match(read("app/app/sales-partner/certificates/page.tsx"), /SellerAppDeniedNotice/);
 assert.match(read("app/app/sales-partner/certificates/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/certificates/page.tsx"), /hideHeader/);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /cspProductDisplayName\(key, locale\) \?\? academyProductDisplayName/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /names\[row\.key\] \?\?/,
+);
 assert.match(read("app/app/sales-partner/materials/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/tools/page.tsx"), /renderSalesPartnerMarketingHost/);
 assert.match(read("lib/sales-partner-app-migration/render-marketing-host.tsx"), /renderAppSellerSection/);

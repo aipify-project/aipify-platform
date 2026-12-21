@@ -506,6 +506,7 @@ Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backen
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
 APP commission explainer monthly, yearly, one-time, and renewal cards follow published terms rather than a universal rate.
 Seller product names follow locale companion naming: Kompis in no/sv/da, Buddy in en/es/pl/uk.
+Certificate product names use the same locale companion names. Academy course mapping remains Agent 7.
 List loading uses AipifyLoader rather than an empty card.
 Portal-dependent list panels keep the loader while the seller session is still loading.
 Approved seller customers KPI uses the distinct customer count, not sale-row length.
