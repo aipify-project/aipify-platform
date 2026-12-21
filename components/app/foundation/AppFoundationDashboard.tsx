@@ -14,6 +14,7 @@ import type { FoundationAttentionItem } from "@/lib/app/foundation-home-attentio
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
 import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
+import { LocalHomeWelcome } from "@/components/app/foundation/LocalHomeWelcome";
 
 export type AppFoundationDashboardLabels = {
   eyebrow: string;
@@ -90,7 +91,6 @@ export type AppFoundationDashboardProps = {
   labels: AppFoundationDashboardLabels;
   organizationName: string | null;
   profileName: string | null;
-  greetingPeriod: "morning" | "afternoon" | "evening";
   websiteKompisAvailable: boolean | null;
   kompisBedriftAvailable: boolean | null;
   planLabel: string | null;
@@ -136,7 +136,6 @@ export function AppFoundationDashboard({
   labels,
   organizationName,
   profileName,
-  greetingPeriod,
   websiteKompisAvailable,
   kompisBedriftAvailable,
   planLabel,
@@ -148,21 +147,6 @@ export function AppFoundationDashboard({
   pendingSellerApplication = null,
   approvedSellerHome = null,
 }: AppFoundationDashboardProps) {
-  const greeting =
-    greetingPeriod === "morning"
-      ? labels.greetingMorning
-      : greetingPeriod === "afternoon"
-        ? labels.greetingAfternoon
-        : labels.greetingEvening;
-
-  const person = profileName?.trim() || null;
-  const org = organizationName?.trim() || null;
-  const welcome = person
-    ? labels.welcomePersonNamed.replace("{name}", person).replace("{greeting}", greeting)
-    : org
-      ? labels.welcomeNamed.replace("{organization}", org)
-      : labels.welcomeGeneric;
-
   const webCard = webHomeCardState(websiteKompisAvailable);
   const bedriftCard = bedriftHomeCardState(kompisBedriftAvailable);
   const webStatus =
@@ -178,6 +162,7 @@ export function AppFoundationDashboard({
         ? { label: labels.statusUnavailable, tone: "slate" as const }
         : { label: labels.dataUnavailable, tone: "slate" as const };
 
+  const org = organizationName?.trim() || null;
   const sellerHomeCard = pendingSellerApplication ?? approvedSellerHome;
   const contextBits = sellerHomeCard
     ? [sellerHomeCard.contextLabel]
@@ -193,7 +178,13 @@ export function AppFoundationDashboard({
         <AppWorkspaceHero
           eyebrow={labels.eyebrow}
           title={labels.title}
-          description={welcome}
+          description={
+            <LocalHomeWelcome
+              profileName={profileName}
+              organizationName={organizationName}
+              labels={labels}
+            />
+          }
           contextLabel={contextBits.join(" · ")}
           status={
             licenseStatusLabel

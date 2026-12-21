@@ -20,7 +20,7 @@ import {
 } from "@/lib/app-workspace-dashboard/ticket-summary";
 import { StatusGlyph } from "@/components/app/design/StatusGlyph";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
-import { formatPlatformDateTimeClock } from "@/lib/platform-presentation-quality";
+import { LocalLastUpdated } from "@/components/app/workspace-dashboard/LocalLastUpdated";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
 
 export type WorkspaceDashboardPanelProps = {
@@ -144,11 +144,6 @@ export function WorkspaceDashboardPanel({
     : bundle.personalSellerContext
       ? [bundle.organizationName, labels.approvedSellerContext].filter(Boolean)
       : [bundle.organizationName, bundle.planLabel].filter(Boolean);
-  const generatedLabel = formatPlatformDateTimeClock(bundle.generatedAt, {
-    locale,
-    emptyFallback: labels.notAvailable,
-    invalidFallback: labels.notAvailable,
-  });
   const modulesEmpty = workspaceModulesAreEmpty(bundle.modules);
   const showPartner =
     shouldShowPartnerSection(bundle.partner.availability) || bundle.personalSellerContext;
@@ -188,7 +183,12 @@ export function WorkspaceDashboardPanel({
         ) : null}
 
         <p className="text-sm text-[var(--app-text-muted)]">
-          {labels.lastUpdated}: {generatedLabel}
+          {labels.lastUpdated}:{" "}
+          <LocalLastUpdated
+            value={bundle.generatedAt}
+            locale={locale}
+            emptyFallback={labels.notAvailable}
+          />
         </p>
 
         <section className="space-y-3" aria-labelledby="workspace-summary-heading">
@@ -422,11 +422,11 @@ export function WorkspaceDashboardPanel({
                             </span>
                           </span>
                           <span className="shrink-0 text-xs text-[var(--app-text-muted)]">
-                            {formatPlatformDateTimeClock(ticket.updatedAt, {
-                              locale,
-                              emptyFallback: labels.notAvailable,
-                              invalidFallback: labels.notAvailable,
-                            })}
+                            <LocalLastUpdated
+                              value={ticket.updatedAt}
+                              locale={locale}
+                              emptyFallback={labels.notAvailable}
+                            />
                           </span>
                         </Link>
                       </li>

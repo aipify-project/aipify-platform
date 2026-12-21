@@ -3,10 +3,7 @@ import { AppErrorState, AppContentWidth } from "@/components/app/design";
 import { AppGrowthRecommendations } from "@/components/app/growth/AppGrowthRecommendations";
 import { AppFoundationDashboard } from "@/components/app/foundation/AppFoundationDashboard";
 import { buildFoundationDashboardLabels } from "@/lib/app/foundation-dashboard-labels";
-import {
-  buildWebsiteKompisConnectionAttention,
-  resolveWelcomeGreetingHour,
-} from "@/lib/app/foundation-home-attention";
+import { buildWebsiteKompisConnectionAttention } from "@/lib/app/foundation-home-attention";
 import { createClient } from "@/lib/supabase/server";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import {
@@ -57,7 +54,6 @@ export default async function AppPortalHomePage() {
   let attentionItems = buildWebsiteKompisConnectionAttention(null, null);
   let criticalFailure = false;
 
-  const greetingPeriod = resolveWelcomeGreetingHour(new Date().getUTCHours());
   let viewerRole: string | null = null;
   let showFreeWelcome = false;
   let showWebsiteNotConnected = false;
@@ -206,7 +202,6 @@ export default async function AppPortalHomePage() {
         labels={labels}
         organizationName={organizationName}
         profileName={profileName}
-        greetingPeriod={greetingPeriod}
         websiteKompisAvailable={websiteKompisAvailable}
         kompisBedriftAvailable={kompisBedriftAvailable}
         planLabel={customerFacingPlanLabel(planLabel)}

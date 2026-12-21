@@ -466,6 +466,7 @@ Recruiter shown on approved greeting from platform customer.
 Seller-only unowned Kompis Web / Kompis Bedrift show unavailable, not data-unavailable, unless a verified entitlement is true.
 Alt i orden only when no remaining seller action and product reads are verified.
 Billing quick actions hidden for seller-only without paid plan.
+Home greeting uses the browser local hour. Dashboard last-updated time uses the browser timezone.
 Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
 
 V7-DASHBOARD | APP /app/dashboard | Selgerpanel

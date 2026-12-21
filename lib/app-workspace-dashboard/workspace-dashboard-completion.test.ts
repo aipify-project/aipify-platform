@@ -142,6 +142,9 @@ assert.match(homePage, /AppErrorState/);
 assert.match(homePage, /criticalFailure/);
 assert.match(homePage, /sellerOnlyHomeEntitlement/);
 assert.match(homePage, /sellerWorkspaceName/);
+assert.doesNotMatch(homePage, /getUTCHours/);
+assert.match(home, /LocalHomeWelcome/);
+assert.match(panel, /LocalLastUpdated/);
 
 const dashPage = readFileSync(join(root, "app/app/dashboard/page.tsx"), "utf8");
 assert.match(dashPage, /AppErrorState/);
