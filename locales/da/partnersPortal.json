@@ -459,7 +459,7 @@
       "home": {
         "title": "Partneroversigt",
         "subtitle": "Din status, dine certificeringer og næste skridt som Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "Når sælgerområdet er aktivt, vises oversigtstal for produkter, salg og udbetalinger her."
       },
       "products": {
         "title": "Produkter til salg",
@@ -682,7 +682,7 @@
       "closeDetails": "Luk",
       "featuresHeading": "Godt at vide",
       "vatUnknown": "Moms følger den publicerede kundepris.",
-      "catalogLoadError": "Aipify kunne ikke hente variantprovision. Produktlisten viser stadig publicerede Core-produkter."
+      "catalogLoadError": "Aipify kunne ikke hente variantprovision. Produktlisten viser stadig publicerede produkter."
     },
     "overview": {
       "title": "Din partneroversigt",
@@ -761,7 +761,7 @@
       "emptyCta": "Gå til Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Sælgersignatur",
-      "signatureIntro": "Professionel signatur med profilfoto, Certified Aipify Sales Partner-badge, Aipify-branding og personligt salgslink, når certificering er aktiv.",
+      "signatureIntro": "Professionel signatur med profilfoto, Certified Aipify Sales Partner-mærke, Aipifys mærke og personligt salgslink, når certificeringen er aktiv.",
       "signatureLockedNote": "Mærke, logo og certificeringspåstand ejes af systemet. Profilfoto og salgslink kommer fra din godkendte konto.",
       "signatureBadgeActive": "Mærke aktivt for Kompis Web",
       "signatureBadgeInactive": "Mærket vises, når du har bestået, og partnerkontoen stadig er godkendt.",
@@ -769,7 +769,7 @@
       "signatureCopied": "Kopieret",
       "signatureCopyText": "Kopiér tekst",
       "signatureCopyLink": "Kopiér personligt salgslink",
-      "signatureMissing": "Bestå certificering, behold godkendt partnerstatus og opret et aktivt salgslink, før du bruger en live-signatur."
+      "signatureMissing": "Bestå certificeringen, behold godkendt partnerstatus og opret et aktivt salgslink, før du bruger en aktiv signatur."
     },
     "salesList": {
       "title": "Registrerede salg",
@@ -1090,7 +1090,7 @@
       "messagesCta": "Åbn beskeder",
       "homeCta": "Tilbage til start",
       "unreadTitle": "Ulæste beskeder fra Platform",
-      "unreadBody": "Åbn Beskeder for at læse og svare. Kun hændelser med reel Core-kilde vises her."
+      "unreadBody": "Åbn Beskeder for at læse og svare. Kun hændelser med reel kilde vises her."
     },
     "leads": {
       "title": "Dine attribuerede registreringer",
@@ -1307,7 +1307,7 @@
       "readOnlyHint": "Værdien kommer fra partnerprofilen og kan ikke ændres her.",
       "coreBlockedHint": "Oplysningen findes ikke på partnerprofilen. Feltet gemmer ingenting.",
       "formIntroPerson": "Navn, login-e-mail og land vises fra partnerprofilen. Her kan du kun ændre profilbilledet.",
-      "formIntroCompany": "Virksomhedsidentiteten holdes adskilt fra personnavnet. Felterne er skrivebeskyttede, indtil en partneropdatering findes i Core.",
+      "formIntroCompany": "Virksomhedsidentiteten holdes adskilt fra personnavnet. Felterne er skrivebeskyttede, indtil partneroplysningerne opdateres.",
       "companyContact": "Firmakontakt",
       "organizationNumber": "Organisationsnummer",
       "address": "Adresse",
@@ -1394,7 +1394,7 @@
       "previewSubject": "Emne",
       "sendCta": "Send",
       "sendLockedTitle": "Afsendelse er låst",
-      "sendLockedBody": "Forhåndsvisning er altid tilgængelig for godkendte skabeloner. Rigtig marketingudsendelse kræver verificeret Aipify-afsender, ejeropåsning, certificering, samtykkebekræftelse og Core-klarhed. Provideraccept er ikke leveringsbevis.",
+      "sendLockedBody": "Forhåndsvisning er altid tilgængelig for godkendte skabeloner. Rigtig marketingudsendelse kræver verificeret Aipify-afsender, ejeroplåsning, certificering, samtykkebekræftelse og at udsendelsen er klar. Godkendelse hos leverandøren er ikke leveringsbevis.",
       "consentLabel": "Jeg bekræfter et lovligt grundlag for at kontakte denne modtager om dette produkt (f.eks. eksisterende kundeforhold eller dokumenteret samtykke). Marketing antages ikke blot fordi e-mailadressen er kendt.",
       "certRequired": "Fuldfør produktcertificering og opret et aktivt personligt salgslink før afsendelse.",
       "noTemplates": "Ingen offentliggjorte skabeloner for dette produkt og denne type endnu.",

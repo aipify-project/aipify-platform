@@ -411,7 +411,7 @@
     },
     "backend": {
       "notReadyTitle": "Backend er ikke aktivert",
-      "notReadyBody": "Selgerledger og oppgjørs-API er ikke aktive i dette miljøet ennå. Plattformkontroller forblir stengt til Core-migrasjonen er godkjent og anvendt."
+      "notReadyBody": "Selgerregnskap og oppgjør er ikke aktive i dette miljøet ennå. Plattformkontroller forblir stengt til Aipify aktiverer dem."
     },
     "kompis": {
       "honestBlockedTitle": "Kompis-hjelp er utilgjengelig her",
@@ -459,7 +459,7 @@
       "home": {
         "title": "Partneroversikt",
         "subtitle": "Din status, dine sertifiseringer og neste steg som Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "Når selgerområdet er aktivt, vises oversiktstall for produkter, salg og utbetalinger her."
       },
       "products": {
         "title": "Produkter for salg",
@@ -682,7 +682,7 @@
       "closeDetails": "Lukk",
       "featuresHeading": "Dette bør du vite",
       "vatUnknown": "MVA følger den publiserte kundeeprisen.",
-      "catalogLoadError": "Aipify kunne ikke hente variantprovisjon. Produktlisten viser fortsatt publiserte Core-produkter."
+      "catalogLoadError": "Aipify kunne ikke hente variantprovisjon. Produktlisten viser fortsatt publiserte produkter."
     },
     "overview": {
       "title": "Din partneroversikt",
@@ -761,15 +761,15 @@
       "emptyCta": "Gå til Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Selgersignatur",
-      "signatureIntro": "Profesjonell signatur med profilfoto, Certified Aipify Sales Partner-merke, Aipify-branding og personlig salgslenke når sertifisering er aktiv.",
+      "signatureIntro": "Profesjonell signatur med profilfoto, merket Certified Aipify Sales Partner, Aipifys merkevare og personlig salgslenke når sertifiseringen er aktiv.",
       "signatureLockedNote": "Merke, logo og sertifiseringspåstand eies av systemet. Profilfoto og salgslenke kommer fra din godkjente konto.",
       "signatureBadgeActive": "Merke aktivt for Kompis Web",
-      "signatureBadgeInactive": "Badgen vises når du har bestått og partnerkontoen fortsatt er godkjent.",
+      "signatureBadgeInactive": "Merket vises når du har bestått og partnerkontoen fortsatt er godkjent.",
       "signatureCopyHtml": "Kopier HTML",
       "signatureCopied": "Kopiert",
       "signatureCopyText": "Kopier tekst",
       "signatureCopyLink": "Kopier personlig salgslenke",
-      "signatureMissing": "Bestå sertifisering, behold godkjent partnerstatus og opprett en aktiv salgslenke før du bruker en live signatur."
+      "signatureMissing": "Bestå sertifiseringen, behold godkjent partnerstatus og opprett en aktiv salgslenke før du bruker en aktiv signatur."
     },
     "salesList": {
       "title": "Registrerte salg",
@@ -1090,7 +1090,7 @@
       "messagesCta": "Åpne meldinger",
       "homeCta": "Tilbake til start",
       "unreadTitle": "Uleste meldinger fra Plattform",
-      "unreadBody": "Åpne Meldinger for å lese og svare. Bare hendelser med reell Core-kilde vises her."
+      "unreadBody": "Åpne Meldinger for å lese og svare. Bare hendelser med reell kilde vises her."
     },
     "leads": {
       "title": "Dine attribuerte registreringer",
@@ -1307,7 +1307,7 @@
       "readOnlyHint": "Verdien kommer fra partnerprofilen og kan ikke endres her.",
       "coreBlockedHint": "Denne opplysningen er ikke tilgjengelig på partnerprofilen. Feltet lagrer ingenting.",
       "formIntroPerson": "Navn, innloggings-e-post og land vises fra partnerprofilen. Her kan du bare endre profilbildet.",
-      "formIntroCompany": "Firmaidentitet holdes adskilt fra personnavnet. Feltene er skrivebeskyttet til en partneroppdatering finnes i Core.",
+      "formIntroCompany": "Firmaidentitet holdes adskilt fra personnavnet. Feltene er skrivebeskyttet til partneropplysningene oppdateres.",
       "companyContact": "Firmakontakt",
       "organizationNumber": "Organisasjonsnummer",
       "address": "Adresse",
@@ -1394,7 +1394,7 @@
       "previewSubject": "Emne",
       "sendCta": "Send",
       "sendLockedTitle": "Utsending er låst",
-      "sendLockedBody": "Forhåndsvisning er alltid tilgjengelig for godkjente maler. Ekte markedsføringsutsending krever verifisert Aipify-avsender, eieropplåsning, sertifisering, samtykkebekreftelse og Core-klarhet. Provider-aksept er ikke leveringsbevis.",
+      "sendLockedBody": "Forhåndsvisning er alltid tilgjengelig for godkjente maler. Ekte markedsføringsutsending krever verifisert Aipify-avsender, eieropplåsning, sertifisering, samtykkebekreftelse og at utsending er klar. Godkjenning hos leverandøren er ikke leveringsbevis.",
       "consentLabel": "Jeg bekrefter et lovlig grunnlag for å kontakte denne mottakeren om dette produktet (for eksempel eksisterende kundeforhold eller dokumentert samtykke). Markedsføring antas ikke bare fordi e-postadressen er kjent.",
       "certRequired": "Fullfør produktsertifisering og opprett en aktiv personlig salgslenke før sending.",
       "noTemplates": "Ingen publiserte maler for dette produktet og denne typen ennå.",

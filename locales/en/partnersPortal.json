@@ -459,7 +459,7 @@
       "home": {
         "title": "Partner overview",
         "subtitle": "Your status, certifications and next step as a Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "When the seller workspace is active, overview figures for products, sales and payouts appear here."
       },
       "products": {
         "title": "Products for sale",
@@ -682,7 +682,7 @@
       "closeDetails": "Close",
       "featuresHeading": "What to know",
       "vatUnknown": "VAT treatment follows the published customer price.",
-      "catalogLoadError": "Aipify could not load variant commission rates. Product listing still reflects published Core products."
+      "catalogLoadError": "Aipify could not load variant commission rates. The product list still shows published products."
     },
     "overview": {
       "title": "Your partner overview",
@@ -761,7 +761,7 @@
       "emptyCta": "Go to Aipify Academy",
       "unknownProduct": "Product",
       "signatureTitle": "Seller signature",
-      "signatureIntro": "Professional signature with your photo, Certified Aipify Sales Partner badge, Aipify branding and personal sales link when certification is active.",
+      "signatureIntro": "Professional signature with your photo, Certified Aipify Sales Partner badge, Aipify brand mark and personal sales link when certification is active.",
       "signatureLockedNote": "Badge, logo and certification claim are system-owned. Profile photo and sales link come from your approved account.",
       "signatureBadgeActive": "Badge active for Kompis Web",
       "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
@@ -769,7 +769,7 @@
       "signatureCopied": "Copied",
       "signatureCopyText": "Copy text",
       "signatureCopyLink": "Copy personal sales link",
-      "signatureMissing": "Pass certification, keep an approved partner status and create an active sales link before using a live signature."
+      "signatureMissing": "Pass certification, keep an approved partner status and create an active sales link before using an active signature."
     },
     "salesList": {
       "title": "Registered sales",
@@ -1090,7 +1090,7 @@
       "messagesCta": "Open messages",
       "homeCta": "Back to home",
       "unreadTitle": "Unread messages from Platform",
-      "unreadBody": "Open Messages to read and reply. Only events with a real Core source are listed here."
+      "unreadBody": "Open Messages to read and reply. Only events from a real source are listed here."
     },
     "leads": {
       "title": "Your attributed registrations",
@@ -1307,7 +1307,7 @@
       "readOnlyHint": "This value comes from your partner profile and cannot be changed here.",
       "coreBlockedHint": "This detail is not available from the partner profile. Nothing is saved from this field.",
       "formIntroPerson": "Name, sign-in email, and country are shown from your partner profile. Only the profile photo can be changed here.",
-      "formIntroCompany": "Company identity stays separate from your personal name. These fields stay read-only until a partner update exists in Core.",
+      "formIntroCompany": "Company identity stays separate from your personal name. These fields stay read-only until partner details are updated.",
       "companyContact": "Company contact",
       "organizationNumber": "Organization number",
       "address": "Address",
