@@ -49,3 +49,7 @@ Staging 21.12.2026: Studio publish/unpublish/archive and certificate control
 passed on existing identities and rolled back. Pending seller complete and
 exam submit remained denied. Merchant membership stayed independent of a
 temporary pending Aipify status. Agent 2 matrix files were not rewritten.
+
+A4/QR 21.12.2026: pending applicant certificate download remained Forbidden.
+Public Production verify returned revoked for the existing suspended-partner
+certificate. Agent 2 matrix files were not rewritten. OVERALL_COMPLETE=false.

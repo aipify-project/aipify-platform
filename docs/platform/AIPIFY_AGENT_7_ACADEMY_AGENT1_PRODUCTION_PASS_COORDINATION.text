@@ -75,3 +75,13 @@ client score rejected, pending/blocked complete denied.
 The pending owner application was not changed.
 Live A4/QR and approved seller Academy remain PARTIAL.
 OVERALL_COMPLETE=false
+
+================================================================================
+A4 AND PUBLIC QR 21.12.2026
+================================================================================
+A4 print layout and locale copy PASS on fixture PDFs.
+Public Production QR verified the existing passed certificate as revoked.
+Pending applicant certificate download remained Forbidden.
+No Production certificate was issued. Pending application unchanged.
+Approved seller live A4 download and a valid company QR remain PARTIAL.
+OVERALL_COMPLETE=false

@@ -219,3 +219,14 @@ Production readonly after those Staging probes:
 
 Live authenticated A4 download and issued QR remain PARTIAL.
 OVERALL_COMPLETE=false
+
+================================================================================
+8. A4 PDF AND PUBLIC QR 21.12.2026
+================================================================================
+A4 landscape print layout and locale copy were verified on fixture PDFs.
+Public Production QR for the existing passed certificate returned revoked
+because the partner is suspended. Pending applicant download and list were
+Forbidden. The pending application was not changed. No Production certificate
+was issued. Staging company issuer identity is incomplete because the
+organization number is missing. COMPANY_A4_CERTIFICATE_PASS and
+COMPANY_QR_SIGNATURE_PASS remain PARTIAL. OVERALL_COMPLETE=false.
