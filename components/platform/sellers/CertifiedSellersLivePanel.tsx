@@ -41,7 +41,9 @@ import {
 } from "@/lib/platform/public-seller-applications-view";
 import { classifyCspApiResponse } from "@/lib/certified-sales-partner/ui-support";
 import {
+  countApprovedPartners,
   countPendingApplications,
+  partnerMatchesStatusFilter,
   isFinalSettlementStatus,
   nextSettlementStep,
   parseSellersOverview,
@@ -108,6 +110,9 @@ const PARTNER_STATUS_ORDER = [
   "under_review",
   "needs_information",
   "approved",
+  "active",
+  "certified",
+  "in_academy",
   "rejected",
   "suspended",
 ] as const;
@@ -361,12 +366,13 @@ export function CertifiedSellersLivePanel({
   const approvedSellers = useMemo(() => {
     if (!overview) return null;
     const cspApproved =
-      overview.partnersByStatus.approved ??
-      (overview.partners
-        ? overview.partners.filter((row) =>
-            ["approved", "certified", "active", "in_academy"].includes((row.status ?? "").trim().toLowerCase()),
-          ).length
-        : null);
+      Object.keys(overview.partnersByStatus).length > 0
+        ? countApprovedPartners(overview.partnersByStatus)
+        : overview.partners
+          ? overview.partners.filter((row) =>
+              ["approved", "certified", "active", "in_academy"].includes((row.status ?? "").trim().toLowerCase()),
+            ).length
+          : null;
     return countDedupedApprovedSellers({
       publicApplications,
       cspPartners: overview.partners,
@@ -678,7 +684,7 @@ export function CertifiedSellersLivePanel({
                 </div>
                 {(() => {
                   const matched = overview.partners!.filter((p) => {
-                    if (statusFilter !== "all" && p.status !== statusFilter) {
+                    if (!partnerMatchesStatusFilter(p.status, statusFilter)) {
                       return false;
                     }
                     const q = partnerQuery.trim().toLowerCase();

@@ -143,7 +143,7 @@ const starterLiveBilling = {
       monthly: {
         offer_id: SALES_PARTNER_STARTER_LIVE_BINDING.offerId,
         price_status: "published",
-        amount: 49900,
+        amount: 499,
         currency: "NOK",
         interval: "month",
         market: "NO",
@@ -438,7 +438,7 @@ async function main() {
     },
   });
   assert.equal(liveKeyRequired.ok, false);
-  if (!liveKeyRequired.ok) assert.equal(liveKeyRequired.error, "offer_not_purchasable");
+  if (!liveKeyRequired.ok) assert.equal(liveKeyRequired.error, "stripe_live_required");
 
   assert.equal(
     resolveAipifyCustomerIdFromStripeObject({

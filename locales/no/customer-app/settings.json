@@ -2496,7 +2496,7 @@
     "reports": "Rapporter",
     "archives": "Arkiv",
     "search": "Søk",
-    "accessDenied": "Dokumentsenter krever documents.view-tillatelse.",
+    "accessDenied": "Du har ikke tilgang til dokumentsenteret. Be en administrator om tilgang hvis du trenger dette området.",
     "createDocument": "Opprett dokument",
     "docTitle": "Tittel",
     "docDescription": "Beskrivelse",

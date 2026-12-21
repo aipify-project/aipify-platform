@@ -2395,7 +2395,7 @@
     "reports": "Rapporter",
     "archives": "Arkiv",
     "search": "Søg",
-    "accessDenied": "Dokumentcenter kræver documents.view-tilladelse.",
+    "accessDenied": "Du har ikke adgang til dokumentcentret. Bed en administrator om adgang, hvis du har brug for dette område.",
     "createDocument": "Opret dokument",
     "docTitle": "Titel",
     "docDescription": "Beskrivelse",
