@@ -21,6 +21,12 @@ assert.doesNotMatch(form, /register-workspace/);
 const personal = readFileSync("components/app/bootstrap/AppPersonalWorkspaceSurface.tsx", "utf8");
 assert.match(personal, /href="\/register\/workspace"/);
 assert.match(personal, /href="\/app\/profile"/);
+assert.match(personal, /dispatchOpenKompis\(`\$\{labels\.askKompis\}: \$\{labels\.title\}`\)/);
+assert.doesNotMatch(personal, /dispatchOpenKompis\(\)/);
+
+const freeWelcome = readFileSync("components/app/bootstrap/AppFreeAccountWelcome.tsx", "utf8");
+assert.match(freeWelcome, /dispatchOpenKompis\(`\$\{labels\.askKompis\}: \$\{labels\.title\}`\)/);
+assert.doesNotMatch(freeWelcome, /dispatchOpenKompis\(\)/);
 
 const authEn = readFileSync("locales/en/auth.json", "utf8");
 assert.match(authEn, /"freeAccount"/);

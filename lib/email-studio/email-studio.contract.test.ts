@@ -64,6 +64,15 @@ assert.equal(missingLocaleDraft!.subject, "");
 assert.equal(missingLocaleDraft!.body, "");
 assert.equal(missingLocaleDraft!.ctaLabel, "");
 assert.notEqual(missingLocaleDraft!.subject, draft!.subject);
+const missingLocalePreview = previewEmailStudioDraft({
+  draft: missingLocaleDraft!,
+  companyFallback: "Your company",
+  programFallback: "Seller Program",
+});
+assert.equal(missingLocalePreview.ok, false);
+if (!missingLocalePreview.ok) {
+  assert.equal(missingLocalePreview.reason, "missing_locale_copy");
+}
 assert.equal(draft!.templateKey, templates[0]!.key);
 assert.equal(draft!.versionStatus, "original");
 assert.equal(draft!.senderDisplayName, "Your company");

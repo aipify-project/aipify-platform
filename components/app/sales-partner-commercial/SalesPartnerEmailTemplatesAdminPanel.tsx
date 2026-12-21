@@ -103,6 +103,10 @@ function updateSectionContent(
   );
 }
 
+function localizedTemplateField(map: Record<string, string>, locale: string): string {
+  return (map[locale] ?? "").trim();
+}
+
 export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) {
   const studio = labels.emailStudio;
   const merchantTemplates = useMemo(() => listMerchantProgramEmailTemplates(), []);
@@ -207,8 +211,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     return byLocale.filter((row) => {
       if (categoryFilter !== "all" && row.category !== categoryFilter) return false;
       if (!q) return true;
-      const subject =
-        row.defaultSubject[locale] ?? row.defaultSubject.en ?? row.key;
+      const subject = localizedTemplateField(row.defaultSubject, locale) || row.key;
       return (
         subject.toLowerCase().includes(q) ||
         row.category.toLowerCase().includes(q) ||
@@ -684,9 +687,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               <div className="min-w-0 space-y-1">
                 <h2 className="text-xl font-semibold tracking-tight">{studio.title}</h2>
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                  {template.defaultSubject[draft.locale] ??
-                    template.defaultSubject.en ??
-                    studio.title}
+                  {localizedTemplateField(template.defaultSubject, draft.locale) ||
+                    studio.missingTranslation}
                 </p>
               </div>
             </div>
@@ -1385,7 +1387,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 <dt className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
                   {studio.previewSubject}
                 </dt>
-                <dd className="font-medium">{preview && preview.ok ? preview.subject : draft.subject}</dd>
+                <dd className="font-medium">
+                  {preview && preview.ok
+                    ? preview.subject
+                    : draft.subject || studio.missingTranslation}
+                </dd>
               </div>
             </dl>
 
@@ -1404,7 +1410,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 />
               )
             ) : (
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {preview && !preview.ok && preview.reason === "missing_locale_copy"
+                  ? studio.missingTranslation
+                  : labels.retry}
+              </p>
             )}
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{studio.syntheticNote}</p>
           </section>
@@ -1664,9 +1674,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                     }`}
                   >
                     <span className="font-medium">
-                      {row.defaultSubject[locale] ??
-                        row.defaultSubject.en ??
-                        studio.title}
+                      {localizedTemplateField(row.defaultSubject, locale) ||
+                        studio.missingTranslation}
                     </span>
                     <span className="text-xs text-[color:var(--aipify-text-muted)]">
                       {row.required ? studio.required : studio.optional}
@@ -1701,10 +1710,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 </div>
               </dl>
               <p className="text-sm font-semibold">
-                {template.defaultSubject[locale] ?? template.defaultSubject.en}
+                {localizedTemplateField(template.defaultSubject, locale) ||
+                  studio.missingTranslation}
               </p>
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {template.defaultIntro[locale] ?? template.defaultIntro.en}
+                {localizedTemplateField(template.defaultIntro, locale) ||
+                  studio.missingTranslation}
               </p>
               <button
                 type="button"

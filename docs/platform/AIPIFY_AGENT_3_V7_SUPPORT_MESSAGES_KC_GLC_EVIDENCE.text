@@ -66,6 +66,9 @@ Recruitment preview keeps a well-formed content locale and does not coerce it ba
 Partner communications copy is localized in no/sv/da/pl/uk/es and no longer uses Growth Partner access wording.
 Seller application status opens Kompis with the visible application context.
 Email studio drafts keep missing locale copy empty instead of filling unmarked English.
+Seller system email rendering fails closed when the requested locale copy is missing.
+APP email studio library and preview show missing translation instead of unmarked English copy.
+Free APP welcome, personal workspace, and Kompis Bedrift help open Kompis with the visible page title.
 
 NOT DONE
 Authenticated E2E

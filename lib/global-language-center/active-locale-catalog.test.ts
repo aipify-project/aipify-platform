@@ -100,4 +100,14 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   );
   assert.match(academyLanguagesRoute, /dynamic_catalog: loaded\.dynamicCatalog/);
   assert.match(academyLanguagesRoute, /bootstrap_fallback/);
+  const emailStudioPanel = readFileSync(
+    join(
+      process.cwd(),
+      "components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx",
+    ),
+    "utf8",
+  );
+  assert.doesNotMatch(emailStudioPanel, /defaultSubject\.en/);
+  assert.doesNotMatch(emailStudioPanel, /defaultIntro\.en/);
+  assert.match(emailStudioPanel, /studio\.missingTranslation/);
 });

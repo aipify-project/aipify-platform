@@ -204,9 +204,8 @@ const SELLER_INVITE_GREETING: Record<
 };
 
 export function resolveSellerInviteGreeting(locale: string, firstName: string): string {
-  const copy =
-    SELLER_INVITE_GREETING[(locale as SalesPartnerEmailLocale) || "en"] ??
-    SELLER_INVITE_GREETING.en;
+  const copy = SELLER_INVITE_GREETING[locale as SalesPartnerEmailLocale];
+  if (!copy) return "";
   const name = firstName.trim();
   if (!name) return copy.empty;
   return copy.named.replace("{name}", name);

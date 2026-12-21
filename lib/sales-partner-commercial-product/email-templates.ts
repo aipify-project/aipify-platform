@@ -481,10 +481,10 @@ export type RenderSalesPartnerEmailResult =
       templateKey: string;
       sendActivated: false;
     }
-  | { ok: false; reason: "unknown_template" | "unsafe_cta" };
+  | { ok: false; reason: "unknown_template" | "unsafe_cta" | "missing_locale_copy" };
 
 function pickLocale(map: Record<string, string>, locale: string): string {
-  return map[locale] || map.en || Object.values(map)[0] || "";
+  return (map[locale] ?? "").trim();
 }
 
 function applyVars(text: string, vars: Record<string, string>, escape = true): string {
@@ -518,6 +518,9 @@ export function renderSalesPartnerSystemEmail(
     overrides?.intro?.trim() || pickLocale(template.defaultIntro, input.locale);
   const ctaLabelSource =
     overrides?.ctaLabel?.trim() || pickLocale(template.defaultCtaLabel, input.locale);
+  if (!subjectSource || !introSource || !ctaLabelSource) {
+    return { ok: false, reason: "missing_locale_copy" };
+  }
   const subject = applyVars(subjectSource, vars).replace(
     /&lt;|&gt;|&amp;|&quot;|&#39;/g,
     (m) =>
