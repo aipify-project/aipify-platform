@@ -705,7 +705,7 @@
     },
     "settlements": {
       "title": "Rozliczenia",
-      "periodCol": "Miesiąc",
+      "periodCol": "Okres",
       "statusCol": "Status",
       "linesCol": "Uwzględniona sprzedaż",
       "totalCol": "Razem",

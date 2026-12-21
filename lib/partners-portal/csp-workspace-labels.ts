@@ -1153,6 +1153,7 @@ export function buildCspSalesLabels(t: Translator): CspSalesLabels {
     noMatchTitle: k("noMatchTitle"),
     noMatchBody: k("noMatchBody"),
     clearFilters: k("clearFilters"),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
   };
 }
 
@@ -1249,6 +1250,7 @@ export function buildCspCustomersLabels(t: Translator): CspCustomersLabels {
     loadError: k("loadError"),
     retry: t(`${CSP_NS}.workspace.retry`),
     privacyNote: k("privacyNote"),
+    unavailable: t(`${CSP_NS}.overview.financialUnavailable`),
   };
 }
 

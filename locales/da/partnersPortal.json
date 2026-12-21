@@ -829,7 +829,7 @@
     },
     "settlements": {
       "title": "Afregninger",
-      "periodCol": "Måned",
+      "periodCol": "Periode",
       "statusCol": "Status",
       "linesCol": "Inkluderede salg",
       "totalCol": "I alt",

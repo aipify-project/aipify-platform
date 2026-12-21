@@ -584,7 +584,7 @@ export function CertifiedSellersLivePanel({
                         {l.followUpSettlements}
                       </span>
                       <span className="mt-0.5 block text-lg font-semibold tabular-nums text-emerald-800">
-                        {overview.openSettlementsCount === null ? "—" : nf.format(overview.openSettlementsCount)}
+                        {overview.openSettlementsCount === null ? l.notReported : nf.format(overview.openSettlementsCount)}
                       </span>
                     </span>
                     <span className="text-emerald-700 group-hover:translate-x-0.5" aria-hidden="true">
@@ -611,7 +611,7 @@ export function CertifiedSellersLivePanel({
                         {l.followUpMessages}
                       </span>
                       <span className="mt-0.5 block text-lg font-semibold tabular-nums text-violet-800">
-                        {unreadMessagesCount == null ? "—" : nf.format(unreadMessagesCount)}
+                        {unreadMessagesCount == null ? l.notReported : nf.format(unreadMessagesCount)}
                       </span>
                     </span>
                     <span className="text-[color:var(--aipify-companion-purple)] group-hover:translate-x-0.5" aria-hidden="true">
@@ -873,7 +873,7 @@ export function CertifiedSellersLivePanel({
                           />
                         </td>
                         <td className="px-3 py-2">{formatMoney(s.totalAmount, s.currency, locale, l.notReported)}</td>
-                        <td className="px-3 py-2">{s.lineCount === null ? l.dateEmpty : nf.format(s.lineCount)}</td>
+                        <td className="px-3 py-2">{s.lineCount === null ? l.notReported : nf.format(s.lineCount)}</td>
                         <td className="px-3 py-2 text-sm text-[color:var(--aipify-text-secondary)]">{statementLabels.notIssued}</td>
                         <td className="px-3 py-2">
                           <div className="flex flex-wrap gap-2">

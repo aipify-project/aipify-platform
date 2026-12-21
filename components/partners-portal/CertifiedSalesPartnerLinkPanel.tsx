@@ -392,7 +392,7 @@ export function CertifiedSalesPartnerLinkPanel({
                           </button>
                         </div>
                       ) : (
-                        <span className="text-xs text-[color:var(--aipify-text-secondary)]">—</span>
+                        <span className="text-xs text-[color:var(--aipify-text-secondary)]">{labels.unavailable}</span>
                       )}
                     </td>
                   </tr>
