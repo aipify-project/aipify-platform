@@ -151,8 +151,9 @@ ACADEMY_EXAM_LOCK_AND_CERTIFICATION_GATES_PRESERVED=PASS
   questions were not rewritten. Existing exam-lock contracts remain.
 
 COMPANY_A4_CERTIFICATE_PASS=PARTIAL
-  A4 landscape print layout and locale copy PASS. Pending applicant download
-  is Forbidden. Approved seller live download remains unproven.
+  A4 landscape print layout and locale copy PASS. Earlier pending-applicant
+  download was Forbidden. The later approved seller session is denied a live
+  A4 PDF because no product certification has been passed.
 
 COMPANY_QR_SIGNATURE_PASS=PARTIAL
   Public Production verify returned revoked for the existing suspended-partner
@@ -385,14 +386,20 @@ legitimate approval. Marketing Production writers remain separately gated.
 ================================================================================
 9. A4 CERTIFICATE PDF, PRINT LAYOUT AND PUBLIC QR 21.12.2026
 ================================================================================
-Owner instruction: finalize the follow-up PR, then verify A4 download, print
-layout, public QR authenticity, seller identity, product certification,
-language, and access. Use authorized Staging fixtures where necessary. Do not
-issue test certificates in Production. Do not modify the pending application.
-Do not reapply completed SQL packs.
+Owner instruction: finalize PR #1336, then verify A4 download, print layout,
+public QR authenticity, seller identity, product certification, language, and
+access. Use authorized Staging fixtures where necessary. Do not issue test
+certificates in Production. Do not modify or approve the owner seller
+application. Do not reapply completed SQL packs.
+
+PR #1336 merged at ef628d1ef3b2a3876ea9d893bc64b837dbe9fc95.
+PR #1341 merged at e801b8e8a2ea63583252580e49257aa3bf2fb092.
 
 No SQL pack was reapplied. No Production certificate was issued. No new
-Staging users. The pending application remains under review.
+Staging users. Agent 7 did not approve, reject, reset, or modify the owner
+seller application. After the earlier pending read-only pass, Production
+seller status changed outside this assignment: CSP counts became active 1,
+suspended 3, under_review 0. That change was observed, not performed.
 
 A4 print layout, local authorized builder:
   platform PDF en/no/sv/da/pl/uk = 1 page, 842 x 595 pt
@@ -410,15 +417,18 @@ Certificate contracts this round:
   company-certificate.contract.test.ts PASS 5/5
   certificate-issuer.test.ts PASS 4/4
   certificate-recipient-name.test.ts PASS 4/4
-  api-access.contract.test.ts included in the 27/27 run
+  api-access.contract.test.ts PASS 3/3
 
 Staging authenticity, existing passed certificates only:
+  questions 80
   product certificates 8 passed
   1 company certificate, partner active, product key valid, issuer course present
   7 platform certificates, partner terminated
   public verify rule for blocked partners is revoked
   company issuer organization is named, but organization number is missing
   company public verify therefore fail-closes until issuer identity is complete
+  Staging company id on Production public verify returned unavailable
+  Staging platform id on Production public verify returned not_found
   Staging certificate ids do not resolve as valid on Production public verify
 
 Production authenticity, readonly:
@@ -428,20 +438,33 @@ Production authenticity, readonly:
   product label, issuer, organization number, country, and issue date present
   holder initials omitted on the revoked result
   public verify page showed Certificate revoked
-  locales en/no/sv/da/pl/uk showed the localized revoked title
+  locales en/no/sv/da/pl/uk/es showed the localized revoked title
   invalid id remained 404 not_found with no holder
   unauthenticated download/list/preview 401
 
-Authenticated pending-applicant access, read-only:
+Authenticated pending-applicant access, earlier read-only pass:
   certificate download Forbidden
   certificate list Forbidden
   /app/sales-partner/certificates remained on application status
-  application stayed under review
-  no certificate was issued
+
+Authenticated approved-seller access, later read-only pass:
+  partners portal access true
+  certificate list returned an empty certificate array
+  partner training status approved and certification pending
+  certificate download for no and en returned 403 certification_not_passed
+  one earlier download attempt returned 503 partners_portal_gate_error;
+  portal access and download were retried and then failed closed
+  Production preview=1 returned 403 preview_not_available
+  /app/sales-partner/certificates opened in Norwegian
+  both listed products remained not started and showed no PDF download
+  seller signature copy stayed disabled
+  no course was started, no exam was taken, and no certificate was issued
 
 COMPANY_A4_CERTIFICATE_PASS remains PARTIAL:
-  Print layout, language, and pending-applicant denial are verified.
-  No legitimate approved seller session downloaded a live A4 PDF.
+  Print layout, language, public authenticity, unauthenticated denial, and
+  approved-seller denial without a passed certification are verified.
+  No legitimate approved seller session downloaded a live A4 PDF because no
+  passed product certification exists for that seller.
   The Staging company issuer still lacks a complete organization number.
 
 COMPANY_QR_SIGNATURE_PASS remains PARTIAL:
@@ -453,20 +476,22 @@ COMPANY_QR_SIGNATURE_PASS remains PARTIAL:
 
 Production after this pass:
   questions 65
-  under_review 1
+  under_review 0
+  active 1
   suspended 3
   passed certificates 1
-  application unchanged
+  active-partner passed certificates 0
+  Agent 7 did not change the owner seller application
 
 ================================================================================
 10. NEXT ACTION
 ================================================================================
 Protected V7 and CSP packs remain applied on Staging and Production.
 Do not reapply them.
-Do not approve the owner application.
-Approved seller A4 download, a valid company QR, marketing Production publish,
-and the owner single final E2E remain after a later legitimate approval and
-complete company issuer identity.
+Do not approve, reject, reset, or modify the owner seller application.
+A live approved-seller A4 PDF, a valid company QR, marketing Production
+publish, and the owner single final E2E remain after a passed certification
+and complete company issuer identity.
 Agent 1 collects the combined V6 RESULT.
 
 OVERALL_COMPLETE=false

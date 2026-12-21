@@ -201,7 +201,7 @@ control without changing the real pending seller application.
 STAGING_STUDIO_PUBLICATION_PASS=PASS
 STAGING_CERTIFICATE_CONTROL_PASS=PASS
 PRODUCTION_TEST_WRITES=false
-The pending owner seller application remains under review.
+Agent 7 did not approve, reject, reset, or modify the owner seller application.
 
 Staging V7 VERIFY PASS, CSP VERIFY PASS, questions 80 preserved.
 Platform publish/unpublish/archive, company-admin publish, cross-tenant deny,
@@ -215,7 +215,7 @@ Production readonly after those Staging probes:
   questions 65
   under_review 1
   suspended 3
-  application unchanged
+  application unchanged by Agent 7
 
 Live authenticated A4 download and issued QR remain PARTIAL.
 OVERALL_COMPLETE=false
@@ -225,8 +225,12 @@ OVERALL_COMPLETE=false
 ================================================================================
 A4 landscape print layout and locale copy were verified on fixture PDFs.
 Public Production QR for the existing passed certificate returned revoked
-because the partner is suspended. Pending applicant download and list were
-Forbidden. The pending application was not changed. No Production certificate
-was issued. Staging company issuer identity is incomplete because the
-organization number is missing. COMPANY_A4_CERTIFICATE_PASS and
-COMPANY_QR_SIGNATURE_PASS remain PARTIAL. OVERALL_COMPLETE=false.
+because the partner is suspended. Earlier pending applicant download and list
+were Forbidden. Agent 7 did not change the owner seller application.
+A later Production status change outside this assignment left one active
+seller with no passed product certificate. That session listed no certificates
+and certificate download returned 403 certification_not_passed. Production
+preview remained 403. No Production certificate was issued. Staging company
+issuer identity is incomplete because the organization number is missing.
+COMPANY_A4_CERTIFICATE_PASS and COMPANY_QR_SIGNATURE_PASS remain PARTIAL.
+OVERALL_COMPLETE=false.
