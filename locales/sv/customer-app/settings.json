@@ -2442,7 +2442,7 @@
     "categories": "Kategorier",
     "mostViewed": "Visningar",
     "outdated": "Föråldrat innehåll",
-    "accessDenied": "Kunskapscenter kräver knowledge.view-behörighet.",
+    "accessDenied": "Du har inte åtkomst till kunskapscentret. Be en administratör om åtkomst om du behöver det här området.",
     "documentsLink": "Öppna dokumentcenter",
     "search": "Sök",
     "searchPlaceholder": "Hur hanterar vi återbetalningar? Onboarding-procedur…",

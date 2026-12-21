@@ -60,6 +60,7 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     "app/api/platform-knowledge-evolution/actions/route.ts",
     "app/api/platform-knowledge-evolution/locales/route.ts",
     "components/partners-portal/CertifiedSalesPartnerEmailTemplatesPanel.tsx",
+    "components/partners-portal/CertifiedSalesPartnerMarketingCenter.tsx",
   ];
   for (const file of files) {
     const source = readFileSync(join(process.cwd(), file), "utf8");

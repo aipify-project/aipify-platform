@@ -1,0 +1,56 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_RESULT
+STATUS: APPROVAL_READY · NOT APPLIED
+OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false
+
+This RESULT records read-only preflight for remaining Agent 3 protected SQL.
+No protected SQL was applied in this task.
+German was not activated. Owner approval mail was not resent.
+
+SQL AND VERIFY COMMIT
+61dbdea509eef368a71045b825aa5eeb994e9402
+https://github.com/aipify-project/aipify-platform/commit/61dbdea509eef368a71045b825aa5eeb994e9402
+
+READ-ONLY PREFLIGHT
+docs/platform/sql-candidates/20261221043000_agent3_v7_remaining_protected_sql_preflight_readonly.sql
+SHA256 d261526c2d66d3790b12898a999958fd9c3c67d171c3be4aa2fbb671d9b66479
+
+Staging auedugihkduoaikfusqe
+  optional_gp_rpc=false
+  optional_merchant_rpc=false
+  kc_reader_list=false
+  kc_worker_start=false
+  kc_bounded_list=false
+  pending_inbox_helper=false
+  glc_list_rpc=false
+  glc_table=false
+  seller_company_helper=true
+  support_access=true
+  support paid gate already off on Staging
+
+Production qbcqoixhrvhnuwphefvw
+  optional_gp_rpc=false
+  optional_merchant_rpc=false
+  kc_reader_list=false
+  kc_worker_start=false
+  kc_bounded_list=false
+  pending_inbox_helper=false
+  glc_list_rpc=false
+  glc_table=true
+  published_customer_active_count=0
+  german_customer_active=false
+  seller_company_helper=false
+  support_access=true
+  support paid gate still on
+
+KC reader original V1 must not be reapplied. The CTE repair candidate recreates the reader functions with the repaired list scope and excludes marketing-public articles.
+
+Staging GLC table is absent. The language-list RPC returns an empty language array when that table is missing. Ordinary code already falls back to the bootstrap catalog until Global Language Center publishes customer-active rows.
+
+NOT DONE
+Protected apply
+Paid translation
+Production German activation
+Authenticated seller E2E
+Owner two-way message proof while inbox count remains 0
