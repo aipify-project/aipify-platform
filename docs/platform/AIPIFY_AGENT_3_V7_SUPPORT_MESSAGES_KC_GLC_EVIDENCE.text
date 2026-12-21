@@ -138,6 +138,7 @@ APP account preferences, notifications, and integrations, Learning Center, and a
 APP workspace dashboard, settings, security, two-factor, and Kompis Web operator surfaces open Kompis with the visible page or product title. Public Website Kompis visitor files stay frozen.
 Kompis Bedrift operator surfaces and APP security dashboards open Kompis with the visible product or security title. Published sales copy stays on the requested locale and omits missing translations.
 APP organization surfaces open Kompis with the Organization title. Public seller referral cards and certified seller badges stay on the requested locale and omit missing translations. Public seller referral pages keep the visitor locale and fail closed when localized copy is missing.
+APP integration center and Sales Partner store page open Kompis with the visible title. Personal sales pages keep a matching visitor locale and do not default to English.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

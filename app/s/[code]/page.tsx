@@ -46,6 +46,9 @@ export async function generateMetadata({
     cookieLocale: cookieStore.get(LOCALE_COOKIE)?.value,
     acceptLanguage: headerStore.get("accept-language"),
   });
+  if (!isPublicFooterEnabledLocale(locale)) {
+    return { robots: { index: false, follow: false } };
+  }
   const dict = await getDictionary(locale, ["marketing"]);
   const chrome = parseKompisWebSalesLabels(dict.marketing as Record<string, unknown>, locale);
   const shared = buildKompisWebSalesMetadata(chrome, "/", locale);
