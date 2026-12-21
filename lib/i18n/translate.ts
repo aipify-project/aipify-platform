@@ -1,3 +1,4 @@
+import { remapKompisFamilyProductNames } from "@/lib/brand/kompis-buddy-display";
 import { humanizeTranslationKey } from "./humanize-key";
 
 export type Dictionary = Record<string, unknown>;
@@ -34,15 +35,15 @@ export function createTranslator(dict: Dictionary, options: TranslatorOptions = 
       } else {
         const fallback = humanizeTranslationKey(key);
         warnMissing(key, fallback);
-        return fallback;
+        return remapKompisFamilyProductNames(fallback);
       }
     }
 
-    if (typeof current === "string") return current;
+    if (typeof current === "string") return remapKompisFamilyProductNames(current);
 
     const fallback = humanizeTranslationKey(key);
     warnMissing(key, fallback);
-    return fallback;
+    return remapKompisFamilyProductNames(fallback);
   };
 }
 

@@ -138,6 +138,7 @@ function shortPlanLabel(plan: CommercialPlanKnowledge): string {
   const fromDisplay = plan.displayProduct
     .replace(/^Sales Partner\s+/i, "")
     .replace(/^Buddy (Web|Business)\s+/i, "")
+    .replace(/^Kompis (Web|Bedrift)\s+/i, "")
     .replace(/^Aipify (Booking|Rental)\s+/i, "")
     .replace(/^Design Pack\s*/i, "Design Pack")
     .trim();

@@ -302,7 +302,7 @@
   "kompisOperator": {
     "title": "Tareas",
     "subtitle": "Obtén ayuda con tareas, controles y trabajo en tu organización.",
-    "boundaryNote": "Este espacio es para las tareas y los borradores del sitio de la organización. Está separado del asistente público del sitio y de Buddy Business.",
+    "boundaryNote": "Este espacio es para las tareas y los borradores del sitio de la organización. Está separado del asistente público del sitio y de Kompis Bedrift.",
     "sendTask": "Enviar tarea",
     "describeTask": "Describe la tarea",
     "understanding": "Entendiendo la tarea",
@@ -825,14 +825,14 @@
   "websiteKompisPlans": {
     "assignment": {
       "unauthenticatedTitle": "Inicie sesión para ver esta licencia",
-      "unauthenticatedBody": "Aipify muestra la licencia de Buddy Web y el uso de respuestas solo para el espacio de trabajo con sesión iniciada.",
-      "noModuleTitle": "Buddy Web no está activo",
-      "noModuleBody": "Este espacio de trabajo no tiene un módulo Buddy Web activo. Los paquetes de abajo son ofertas previstas, no un plan asignado.",
-      "unknownPlanTitle": "No hay un plan de Buddy Web asignado",
-      "unknownPlanBody": "Buddy Web está disponible en el espacio de trabajo, pero no hay un plan de respuestas asignado. Por eso no se muestra un cupo de respuestas activo.",
+      "unauthenticatedBody": "Aipify muestra la licencia de Kompis Web y el uso de respuestas solo para el espacio de trabajo con sesión iniciada.",
+      "noModuleTitle": "Kompis Web no está activo",
+      "noModuleBody": "Este espacio de trabajo no tiene un módulo Kompis Web activo. Los paquetes de abajo son ofertas previstas, no un plan asignado.",
+      "unknownPlanTitle": "No hay un plan de Kompis Web asignado",
+      "unknownPlanBody": "Kompis Web está disponible en el espacio de trabajo, pero no hay un plan de respuestas asignado. Por eso no se muestra un cupo de respuestas activo.",
       "unavailableTitle": "El estado de la cuota no está disponible",
       "unavailableBody": "Aipify no pudo leer la licencia y la cuota de respuestas de este espacio de trabajo. El uso no se muestra como cero.",
-      "knownTitle": "Plan de Buddy Web asignado",
+      "knownTitle": "Plan de Kompis Web asignado",
       "planLabel": "Paquete",
       "ceilingLabel": "Cupo de respuestas",
       "usedLabel": "Respuestas usadas",
@@ -847,7 +847,7 @@
       "unassignedCatalogNote": "Los paquetes de abajo son ofertas previstas. No están activados para este espacio de trabajo.",
       "notAPurchase": "Esta página no cambia el plan, la cuota ni un pago."
     },
-    "title": "Planes de Buddy Web",
+    "title": "Planes de Kompis Web",
     "subtitle": "Paquetes de respuesta planificados para cada licencia del sitio web. El registro de entrada y medición de uso en vivo no están activos todavía.",
     "plannedBadge": "Planificado",
     "notActiveCheckout": "Comprar y actualizar el checkout para estos paquetes no está disponible todavía.",
@@ -1153,7 +1153,7 @@
   },
   "websiteKompisConnection": {
     "title": "Estado de conexión",
-    "subtitle": "Vea si Buddy Web está autorizado, conectado a sus dominios, y listo para los visitantes, separados de la facturación de suscripción.",
+    "subtitle": "Vea si Kompis Web está autorizado, conectado a sus dominios, y listo para los visitantes, separados de la facturación de suscripción.",
     "subscriptionNote": "Los cambios y las facturas del plan pertenecen a la subscripción.",
     "openSubscription": "Subscripción abierta",
     "aggregate": {
@@ -1165,12 +1165,12 @@
       "unconfigured": "No configurado"
     },
     "aggregateExplain": {
-      "active": "Pase de verificación de productos, licencias, dominios e instalaciones. Buddy Web está autorizado para páginas públicas aprobadas en sus dominios verificados.",
+      "active": "Pase de verificación de productos, licencias, dominios e instalaciones. Kompis Web está autorizado para páginas públicas aprobadas en sus dominios verificados.",
       "pending": "La verificación o el aprovisionamiento todavía está en progreso. Terminar la verificación de dominio cuando se le solicite.",
-      "action_required": "Algo en su lado todavía necesita atención antes de Buddy Web puede funcionar completamente.",
+      "action_required": "Algo en su lado todavía necesita atención antes de Kompis Web puede funcionar completamente.",
       "error": "Un cheque requerido falló. Revisar los puntos de control y el diagnóstico a continuación.",
       "suspended": "El acceso se detiene por licencia o estado de suscripción. Resolver facturación o licencia antes de esperar ayuda del visitante.",
-      "unconfigured": "Buddy Web no está completamente establecido todavía. Agregue un dominio e instalación completa cuando esté listo."
+      "unconfigured": "Kompis Web no está completamente establecido todavía. Agregue un dominio e instalación completa cuando esté listo."
     },
     "checkpointsTitle": "Comprobaciones",
     "checkpoints": {
@@ -1197,7 +1197,7 @@
     "domainInstallDetected": "Instalación detectada",
     "domainInstallMissing": "Instalación no detectada",
     "noDomainsTitle": "Aún no hay dominios",
-    "noDomainsBody": "Añadir y verificar un dominio para conectar Buddy Web. Las herramientas de dominio existentes a continuación se mantienen disponibles para los propietarios y administradores.",
+    "noDomainsBody": "Añadir y verificar un dominio para conectar Kompis Web. Las herramientas de dominio existentes a continuación se mantienen disponibles para los propietarios y administradores.",
     "installTitle": "Instalación",
     "installBody": "Utilice el método script/embed de su configuración de dominio cuando esté disponible un identificador de instalación. Coloque el script en páginas públicas aprobadas del dominio verificado.",
     "installSnippetHint": "El script para el sitio web verificado seleccionado utiliza el cargador oficial. Colocar ese script en páginas públicas aprobadas.",
@@ -1217,7 +1217,7 @@
       "expired": "Expiredición",
       "unknown": "Aún no disponible"
     },
-    "licenseProduct": "Buddy Web producto innovador",
+    "licenseProduct": "Kompis Web producto innovador",
     "licenseProductOn": "Activado para esta cuenta",
     "licenseProductOff": "No activado",
     "licenseProductUnknown": "Estado desconocido",
@@ -1225,11 +1225,11 @@
     "diagnosisTitle": "Diagnóstico",
     "diagnosis": {
       "all_clear": "Todos los cheques de conexión requeridos parecen saludables.",
-      "product_not_enabled": "Buddy Web no está habilitado para esta cuenta.",
+      "product_not_enabled": "Kompis Web no está habilitado para esta cuenta.",
       "license_inactive": "El servicio de licencia es inactivo para esta cuenta.",
       "subscription_inactive": "Suscripción es inactiva para esta cuenta.",
       "domain_unverified": "Un dominio todavía necesita verificación o un sitio web activo vinculante.",
-      "no_domain": "No hay dominio registrado para Buddy Web aún.",
+      "no_domain": "No hay dominio registrado para Kompis Web aún.",
       "install_missing": "Existe un dominio verificado, pero no se detectó ninguna instalación.",
       "runtime_unknown": "El tiempo de ejecución público de última vista no está disponible en APP todavía. Usar dominio e instalar cheques.",
       "access_denied": "Usted no tiene permiso para gestionar los detalles de conexión.",
@@ -1240,12 +1240,12 @@
     "diagnosisAipify": "Lo que Aipify puede necesitar para hacer:",
     "diagnosisActions": {
       "all_clear": "No se requieren medidas. Revisar los dominios opcionalmente a continuación.",
-      "product_not_enabled": "Confirme su plan incluye Buddy Web bajo suscripción, o soporte de contacto.",
+      "product_not_enabled": "Confirme su plan incluye Kompis Web bajo suscripción, o soporte de contacto.",
       "license_inactive": "Restaurar el acceso de licencia bajo suscripción o soporte de contacto.",
       "subscription_inactive": "Actualizar facturación bajo suscripción, luego volver aquí.",
       "domain_unverified": "Verifique el dominio utilizando las herramientas de dominio a continuación.",
       "no_domain": "Agregue un dominio con las herramientas de dominio a continuación.",
-      "install_missing": "Abrir la configuración de dominio, activar Buddy Web, y colocar el script de instalación en su sitio.",
+      "install_missing": "Abrir la configuración de dominio, activar Kompis Web, y colocar el script de instalación en su sitio.",
       "runtime_unknown": "Confirme que el script de instalación está en el sitio en vivo. APP no puede mostrar el último visto sin un contrato de lectura futuro.",
       "access_denied": "Pregunte a un propietario o administrador para abrir esta página.",
       "unknown_conflict": "Comparte la referencia de soporte con soporte Aipify. No fuerza activación."
@@ -1278,7 +1278,7 @@
     "runtimeNotObserved": "No observado",
     "runtimeUnavailable": "APP no ha observado la vista pública. Esto no significa que la instalación está desaparecida.",
     "dashboardTitle": "Estado de conexión",
-    "dashboardDescription": "Si Buddy Web está autorizado y conectado, el mismo resumen que Tilkobling/lisens.",
+    "dashboardDescription": "Si Kompis Web está autorizado y conectado, el mismo resumen que Tilkobling/lisens.",
     "openConnection": "Conexión abierta",
     "provisionCodes": {
       "provision_unavailable": "Aún no está disponible la instalación del sitio web.",
@@ -1291,7 +1291,7 @@
       "domain_license_not_valid": "La licencia de dominio no es válida.",
       "domain_license_capacity_unrecorded": "La capacidad de dominio no se registra para esta organización.",
       "domain_license_capacity_exceeded": "Esta organización no tiene capacidad de dominio libre.",
-      "website_kompis_not_entitled": "Buddy Web no está habilitado para esta organización.",
+      "website_kompis_not_entitled": "Kompis Web no está habilitado para esta organización.",
       "hostname_not_available": "Ese nombre de host ya está en uso.",
       "company_not_recorded": "La organización no está vinculada a un registro de la empresa.",
       "installation_not_usable": "La instalación existente no puede ser reutilizada.",
@@ -1322,7 +1322,7 @@
       "annual": "Anual (12 meses)",
       "lifetime": "De por vida"
     },
-    "answerPlanOwnedPending": "Buddy Web está activo para este espacio de trabajo. Aún no está disponible un medidor de plan de respuesta detallado, lo que no significa que el producto esté perdido."
+    "answerPlanOwnedPending": "Kompis Web está activo para este espacio de trabajo. Aún no está disponible un medidor de plan de respuesta detallado, lo que no significa que el producto esté perdido."
   },
   "enterpriseInvoicing": {
     "actions": {
@@ -8143,7 +8143,7 @@
     "pagesUnavailableTitle": "El inventario de la página web no está disponible en APP todavía",
     "pagesUnavailableBody": "El sitio web Buddy todavía utiliza el contenido aprobado del sitio público en el momento de la respuesta. Listar el estado de los rastreos y las páginas para los propietarios requiere un contrato específico de lectura Core — no creado en este trabajo.",
     "documentsUnavailableTitle": "Los documentos públicos no están disponibles para el sitio web Buddy aún vigente",
-    "documentsUnavailableBody": "No hay un oleoducto de carga de documentos públicos para el sitio web Buddy. No utilice archivos Buddy Business como conocimiento web público.",
+    "documentsUnavailableBody": "No hay un oleoducto de carga de documentos públicos para el sitio web Buddy. No utilice archivos Kompis Bedrift como conocimiento web público.",
     "followUpEmptyTitle": "Nada necesita seguimiento ahora mismo",
     "followUpEmptyBody": "Cuando usted tiene borradores de FAQ o retroalimentación de visitantes no útiles, aparecen aquí como trabajo para revisar.",
     "followUpDrafts": "Preguntas frecuentes borradores esperando",
@@ -8154,7 +8154,7 @@
     "createFaq": "Crear FAQ",
     "reviewDrafts": "Proyectos de revisión",
     "neverAutoPublish": "Comentarios y sugerencias nunca publican automáticamente. Siempre confirmas borrador y publica.",
-    "bedriftNotMixed": "El conocimiento privado Buddy Business nunca se muestra ni se mezcla en este Centro de Conocimiento público.",
+    "bedriftNotMixed": "El conocimiento privado Kompis Bedrift nunca se muestra ni se mezcla en este Centro de Conocimiento público.",
     "dashboardTitle": "Situación del conocimiento",
     "dashboardDescription": "Contenido de preguntas frecuentes para su espacio de trabajo.",
     "overviewTitle": "Panorama general del conocimiento",

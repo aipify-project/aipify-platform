@@ -118,8 +118,8 @@
       "unknownProduct": "Невідомий продукт",
       "saleProducts": {
         "sales_partner": "Sales Partner",
-        "kompis_web": "Buddy Web",
-        "kompis_bedrift": "Buddy Business",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
         "design_pack": "Design Pack",
         "app_subscription": "Підписка APP"
       },
@@ -363,7 +363,7 @@
     "kompisAi": "Buddy",
     "websiteReleaseVerification": "Перевірка сайту",
     "providerOnboarding": "Онбординг провайдерів",
-    "websiteKompisPlans": "Плани Buddy Web",
+    "websiteKompisPlans": "Плани Kompis Web",
     "growthPartnerAttribution": "Посилання на продаж і атрибуція",
     "commissions": "Комісії продавців",
     "communications": "Комунікація",
@@ -948,8 +948,8 @@
         "sectionControlPlane": "Огляд доступу",
         "overallStatus": "Загальний стан",
         "products": "Продукти",
-        "web": "Buddy Web",
-        "bedrift": "Buddy Business",
+        "web": "Kompis Web",
+        "bedrift": "Kompis Bedrift",
         "websiteKompis": "Website Buddy",
         "modules": "Модулі",
         "provisioning": "Готовність налаштування",
@@ -993,7 +993,7 @@
       "notRegistered": "Не зареєстровано",
       "dataUnavailable": "Зараз не вдається отримати дані",
       "wkSetupSignalNote": "Сигнал налаштування з підготовки ліцензії — відкрийте картку клієнта для правди активації Website Buddy.",
-      "productTruthNote": "Ліцензія APP відокремлена від прав Website Buddy і Buddy Business.",
+      "productTruthNote": "Ліцензія APP відокремлена від прав Website Buddy і Kompis Bedrift.",
       "openSupportCases": "Відкриті звернення",
       "viewSupportInbox": "Відкрити скриньку підтримки",
       "tabs": {
@@ -1008,7 +1008,7 @@
         "openSupportCenter": "Відкрити центр підтримки",
         "supportEmpty": "Немає відкритих звернень для цього клієнта.",
         "notRegistered": "Не зареєстровано",
-        "productTruthNote": "Ліцензія APP, Website Buddy і Buddy Business є окремими. Зелена ліцензія APP не означає, що Website Buddy активний.",
+        "productTruthNote": "Ліцензія APP, Website Buddy і Kompis Bedrift є окремими. Зелена ліцензія APP не означає, що Website Buddy активний.",
         "modulesUnavailableHint": "Кількість модулів з’являється лише коли доступні рядки прав — ніколи як фальшиве 0/0."
       },
       "contactEdit": {
@@ -1122,7 +1122,7 @@
       "productTruthLayersNote": "Угода, ліцензія, право, сайт і runtime окремі. Один зелений шар не активує інші.",
       "truthProductApp": "Ліцензія APP",
       "truthProductWebsiteKompis": "Website Buddy",
-      "truthProductBedrift": "Buddy Business",
+      "truthProductBedrift": "Kompis Bedrift",
       "truthProductSalesPartner": "Sales Partner",
       "truthLayerAgreement": "Угода",
       "truthLayerEntitlement": "Право",
@@ -1379,7 +1379,7 @@
       "prepareDuplicateAdvisory": "Сканування реєстру знайшло можливий дублікат. Унікальність Core досі застосовується лише під час Production-створення.",
       "prepareCoreDeferred": "Авторитетне відхилення дубліката відбувається лише після пізнішої авторизації власника.",
       "prepareExecuteLocked": "Production-створення поза цією роботою D1. Execute на /customers/prepare залишається fail-closed.",
-      "prepareProductSeparation": "Підготовка ніколи не призначає адміна, не використовує e-mail для автоприв’язки tenant і не надає Buddy Business та не змінює іншого клієнта.",
+      "prepareProductSeparation": "Підготовка ніколи не призначає адміна, не використовує e-mail для автоприв’язки tenant і не надає Kompis Bedrift та не змінює іншого клієнта.",
       "agreementSectionTitle": "Угода та схвалення власника — підготовка (D2)",
       "agreementSectionBody": "Лише для читання — готовність для майбутнього тестового клієнта Bedrift. Юридичне прийняття не можна перевірити, доки немає джерела прийняття Platform. Клієнт, угода чи комерційний план не записуються.",
       "agreementPrepareAction": "Підготувати готовність угоди (D2)",
@@ -1694,16 +1694,16 @@
       }
     },
     "kompisBedrift": {
-      "title": "Buddy Business",
-      "serviceName": "Buddy Business",
-      "sectionTitle": "Ліцензія Buddy Business",
-      "statusLabel": "Статус Buddy Business",
+      "title": "Kompis Bedrift",
+      "serviceName": "Kompis Bedrift",
+      "sectionTitle": "Ліцензія Kompis Bedrift",
+      "statusLabel": "Статус Kompis Bedrift",
       "sourceCore": "Статус з Aipify Core (kompis_bedrift). Не членство. Не знання співробітників.",
       "active": "Активна",
       "eligible": "Готова до активації",
       "inactive": "Неактивна",
       "unknown": "Невідомо",
-      "noGrant": "Немає надання Buddy Business",
+      "noGrant": "Немає надання Kompis Bedrift",
       "moduleKey": "Ключ продукту",
       "agreement": "Угода клієнта",
       "subscriptionStatus": "Статус угоди",
@@ -1711,15 +1711,15 @@
       "prerequisites": "Передумови",
       "productDistinctionTitle": "Розділення продуктів",
       "productWebsiteKompis": "Website Buddy (website_kompis) — окремий продукт сайту",
-      "productKompisBedrift": "Buddy Business (kompis_bedrift) — цей статус ліцензії",
+      "productKompisBedrift": "Kompis Bedrift (kompis_bedrift) — цей статус ліцензії",
       "productEmployeeKnowledge": "Знання співробітників",
-      "productEmployeeKnowledgeNote": "не є ліцензією Buddy Business",
+      "productEmployeeKnowledgeNote": "не є ліцензією Kompis Bedrift",
       "activateLockedTitle": "Призначити ліцензію",
       "activateLockedBody": "Виробнича активація вимкнена, доки власник не авторизує названого клієнта. Platform не створює надань із членства.",
       "activateUnavailable": "Активувати (потрібна авторизація власника)",
-      "alreadyActive": "Buddy Business уже активний для цього клієнта",
-      "loading": "Завантаження статусу Buddy Business",
-      "error": "Не вдалося завантажити статус Buddy Business",
+      "alreadyActive": "Kompis Bedrift уже активний для цього клієнта",
+      "loading": "Завантаження статусу Kompis Bedrift",
+      "error": "Не вдалося завантажити статус Kompis Bedrift",
       "unauthorized": "Ви не ввійшли",
       "forbidden": "У вас немає платформного доступу до цього клієнта",
       "retry": "Спробувати знову",
@@ -1732,7 +1732,7 @@
     },
     "internalSandboxEnablement": {
       "title": "Увімкнення внутрішньої пісочниці",
-      "summary": "Контракт Platform для майбутньої внутрішньої пісочниці Buddy Business. Не активний. Клієнта, запрошення чи права не створено.",
+      "summary": "Контракт Platform для майбутньої внутрішньої пісочниці Kompis Bedrift. Не активний. Клієнта, запрошення чи права не створено.",
       "notLive": "Внутрішня пісочниця непридатна. Helper Core і прапорці Platform залишаються вимкненими.",
       "orgnrCollisionUnoNight": "Зазначений номер організації вже використовує інший клієнт. Не перетворюйте цього клієнта на пісочницю.",
       "entitlementExceptionPending": "Нерахункове демо-право Bedrift потребує окремого apply SQL у Core. Комерційні підписки залишаються заблокованими для внутрішніх клієнтів.",
@@ -2229,7 +2229,7 @@
       "executeLockedBody": "Уповноважений адміністратор платформи може створити запрошення. Доставка електронної пошти лишається відключеною до активації захищеного поштового шлюзу. Членство записується лише після прийняття запрошеною особою.",
       "executeUnavailable": "Створити запрошення",
       "deliveryNotConnected": "Електронний лист із запрошенням ще не підключено. Створення запрошення не надсилає пошту.",
-      "noBedriftFromMembership": "Членство або роль адміністратора ніколи не надає Buddy Business. Доступ до продукту лишається окремим кроком ліцензії.",
+      "noBedriftFromMembership": "Членство або роль адміністратора ніколи не надає Kompis Bedrift. Доступ до продукту лишається окремим кроком ліцензії.",
       "existingEmailAcceptNote": "Існуючий e-mail можна прив’язати лише через явне прийняття — ніколи через тихе автоприв’язування між tenant.",
       "loading": "Завантаження готовності підготовки адміністратора",
       "error": "Не вдалося завантажити або підготувати призначення адміністратора",
@@ -2245,7 +2245,7 @@
       "checklistNamedCustomer": "Підтвердження уповноваженого адміністратора платформи",
       "checklistInviteContract": "Підключений реальний контракт invite/accept Core (не заглушка)",
       "checklistExplicitAccept": "Шлях явного прийняття для наявних ідентичностей",
-      "checklistNoBedriftGrant": "Ця дія не надає Buddy Business",
+      "checklistNoBedriftGrant": "Ця дія не надає Kompis Bedrift",
       "checklistAuditIdempotency": "Аудит + ідемпотентність apk- + безпечна компенсація при помилці",
       "checks": {
         "customerPresentOk": "Ідентифікатор клієнта присутній",
@@ -8600,7 +8600,7 @@
     "circuitBreaker": "Технічний захист",
     "open": "Відкрито",
     "closed": "Закрито",
-    "scopeNote": "Ця сторінка показує лише здоров’я планувальника/провайдера. Це не означає, що Buddy Web, Buddy Business або спільне Buddy Core ліцензовано чи повністю інтегровано.",
+    "scopeNote": "Ця сторінка показує лише здоров’я планувальника/провайдера. Це не означає, що Kompis Web, Kompis Bedrift або спільне Buddy Core ліцензовано чи повністю інтегровано.",
     "unverified": "Не перевірено",
     "circuitBreakerHelp": "Технічний вимикач викликів провайдера — не загальна гарантія безпеки."
   },
@@ -8937,7 +8937,7 @@
     }
   },
   "websiteKompisPlans": {
-    "title": "Чернетки повідомлень планів Buddy Web",
+    "title": "Чернетки повідомлень планів Kompis Web",
     "subtitle": "Запланований каталог планів і чернетки повідомлень клієнтам. Доставка не активна.",
     "catalogSection": "Запланований каталог планів",
     "templatesSection": "Чернетки шаблонів ел. пошти",
@@ -8964,10 +8964,10 @@
     },
     "preview": {
       "welcome_free": {
-        "subject": "Вітаємо в Buddy Web Free",
+        "subject": "Вітаємо в Kompis Web Free",
         "title": "Безкоштовний план готовий до ознайомлення",
         "body": "Можна почати зі 150 довічних відповідей на ліцензію сайту. Картка не потрібна. Після використання підсумку потрібне оновлення.",
-        "cta": "Відкрити плани Buddy Web"
+        "cta": "Відкрити плани Kompis Web"
       },
       "quota_remaining_30": {
         "subject": "Залишилось 30 відповідей Free",
@@ -8988,7 +8988,7 @@
         "cta": "Переглянути заплановані плани"
       },
       "upgrade_confirmed": {
-        "subject": "Оновлення Buddy Web підтверджено",
+        "subject": "Оновлення Kompis Web підтверджено",
         "title": "Новий план готується",
         "body": "Перевірки оплати та активації пройдено. Квота ліцензії сайту відповідатиме перевіреному платному пакету після завершення provisioning.",
         "cta": "Відкрити статус підключення"
@@ -9012,7 +9012,7 @@
         "cta": "Відкрити Підписку"
       },
       "reactivated": {
-        "subject": "Buddy Web повторно активовано",
+        "subject": "Kompis Web повторно активовано",
         "title": "Доступ відновлено",
         "body": "Перевірки розрахунків і ліцензії знову виглядають здоровими. Відповіді відвідувачам можуть тривати в межах перевірених лімітів пакета.",
         "cta": "Відкрити статус підключення"
@@ -9056,7 +9056,7 @@
         "cta": "Відкрити центр оголошень"
       },
       "planMessages": {
-        "title": "Чернетки повідомлень планів Buddy Web",
+        "title": "Чернетки повідомлень планів Kompis Web",
         "description": "Перегляд запланованого каталогу планів і чернеток листів клієнтам. Лише попередній перегляд — повідомлення не надсилаються.",
         "cta": "Відкрити чернетки повідомлень планів"
       },
@@ -9649,7 +9649,7 @@
       "fieldPassedAt": "Складено",
       "fieldCertificateId": "ID сертифіката",
       "productLabels": {
-        "kompis_web": "Buddy Web",
+        "kompis_web": "Kompis Web",
         "unknown": "Продукт"
       },
       "certStatusLabels": {
@@ -10381,7 +10381,7 @@
       "web": "Сайт aipify.ai",
       "webNote": "Форму на публічному сайті підготовлено. Шлюзи прийому з сайту ще не ввімкнено для Production.",
       "webNoteLive": "Конфігурацію прийому з сайту ввімкнено. Стан runtime не підтверджується з Admin — підтвердіть успішним публічним надсиланням. Відповіді електронною поштою лишаються вимкненими.",
-      "app": "Застосунок / Buddy Business",
+      "app": "Застосунок / Kompis Bedrift",
       "appNote": "Вхідні звернення з робочого простору клієнта є в цій скриньці. Відповіді електронною поштою не надсилаються.",
       "partner": "Партнер з продажу",
       "partnerNote": "Шлюзи прийому Sales Partner ще не ввімкнено для Production. Електронна пошта продажів лишається окремо.",
@@ -10515,11 +10515,11 @@
       },
       "services": {
         "kompisWebStandard": {
-          "name": "Buddy Web — standard (one compatible site)",
+          "name": "Kompis Web — standard (one compatible site)",
           "description": "Bounded install and verification on one authorized domain."
         },
         "kompisWebExtended": {
-          "name": "Buddy Web — extended",
+          "name": "Kompis Web — extended",
           "description": "Extended scoped work after approved quote."
         },
         "consultingHourly": {
@@ -10541,7 +10541,7 @@
       }
     },
     "productLabels": {
-      "kompis_web": "Buddy Web",
+      "kompis_web": "Kompis Web",
       "kompis_bedrift": "Buddy Компанія",
       "kompis_bedrift_app": "Buddy Компанія",
       "sales_partner": "Sales Partner",
@@ -11013,8 +11013,8 @@
     "catalogUnavailable": "Реєстр продуктів недоступний. Спробуйте знову.",
     "selectPlan": "Виберіть план",
     "dependsOn": "Залежить від",
-    "productKompisWeb": "Buddy Web",
-    "productKompisBedrift": "Buddy Business",
+    "productKompisWeb": "Kompis Web",
+    "productKompisBedrift": "Kompis Bedrift",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack"
   },
@@ -11160,7 +11160,7 @@
       "welcomeBodyPublic": "Я допоможу знайти рішення, яке вам підходить. Чим можу допомогти?",
       "actionPublicAipifySeller": "Подати заявку, щоб стати продавцем",
       "actionPublicStart": "Почати безкоштовно",
-      "actionPublicKompisWeb": "Сторінка продукту Buddy Web",
+      "actionPublicKompisWeb": "Сторінка продукту Kompis Web",
       "actionPublicSalesPartner": "Сторінка Sales Partner",
       "actionPublicContact": "Зв’язатися з нами",
       "poweredByAipify": "Працює на Aipify",

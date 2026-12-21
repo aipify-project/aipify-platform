@@ -14,12 +14,12 @@ function labelsFor(map: Record<string, string>) {
 
 const baseMap: Record<string, string> = {
   "customerApp.customerCatalog.otherCategory": "Other products",
-  "customerApp.customerCatalog.kompisWebTitle": "Buddy Web",
+  "customerApp.customerCatalog.kompisWebTitle": "Kompis Web",
   "customerApp.customerCatalog.kompisWebDescription": "EN web desc",
   "customerApp.customerCatalog.kompisWebBenefit1": "W1",
   "customerApp.customerCatalog.kompisWebBenefit2": "W2",
   "customerApp.customerCatalog.kompisWebBenefit3": "W3",
-  "customerApp.customerCatalog.kompisBedriftTitle": "Buddy Business",
+  "customerApp.customerCatalog.kompisBedriftTitle": "Kompis Bedrift",
   "customerApp.customerCatalog.kompisBedriftDescription": "EN bedrift",
   "customerApp.customerCatalog.kompisBedriftBenefit1": "B1",
   "customerApp.customerCatalog.kompisBedriftBenefit2": "B2",

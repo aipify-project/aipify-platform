@@ -8,6 +8,7 @@ import {
   kompisWebSalesBrowserTitle,
   localizeKompisBuddyCopy,
   NORDIC_KOMPIS_LOCALES,
+  remapKompisFamilyProductNames,
 } from "./kompis-buddy-display";
 
 assert.deepEqual([...NORDIC_KOMPIS_LOCALES], ["no", "sv", "da"]);
@@ -21,15 +22,21 @@ assert.equal(kompisFamilyName("en"), "Buddy");
 assert.equal(kompisFamilyName("es"), "Buddy");
 
 assert.equal(kompisProductDisplayName("kompis_web", "no"), "Kompis Web");
-assert.equal(kompisProductDisplayName("kompis_web", "en"), "Buddy Web");
+assert.equal(kompisProductDisplayName("kompis_web", "en"), "Kompis Web");
 assert.equal(kompisProductDisplayName("kompis_bedrift", "sv"), "Kompis Bedrift");
-assert.equal(kompisProductDisplayName("kompis_bedrift", "pl"), "Buddy Business");
+assert.equal(kompisProductDisplayName("kompis_bedrift", "pl"), "Kompis Bedrift");
 assert.equal(kompisProductDisplayName("website_kompis", "da"), "Website Kompis");
 assert.equal(kompisProductDisplayName("website_kompis", "uk"), "Website Buddy");
+assert.equal(remapKompisFamilyProductNames("Buddy Web and Buddy Business"), "Kompis Web and Kompis Bedrift");
+assert.equal(remapKompisFamilyProductNames("Website Buddy"), "Website Buddy");
 
 assert.equal(
   localizeKompisBuddyCopy("Explore Kompis Web and Kompis Bedrift with Website Kompis", "en"),
-  "Explore Buddy Web and Buddy Business with Website Buddy",
+  "Explore Kompis Web and Kompis Bedrift with Website Buddy",
+);
+assert.equal(
+  localizeKompisBuddyCopy("Explore Buddy Web and Buddy Business", "en"),
+  "Explore Kompis Web and Kompis Bedrift",
 );
 assert.equal(
   localizeKompisBuddyCopy("Kompis Web and Kompis Bedrift", "no"),
@@ -91,6 +98,8 @@ function stripProtectedProductNames(text: string, nordic: boolean): string {
       .replaceAll("Aipify Kompis", "«AK»");
   }
   return text
+    .replaceAll("Kompis Web", "«PW»")
+    .replaceAll("Kompis Bedrift", "«PB»")
     .replaceAll("Buddy Web", "«PW»")
     .replaceAll("Buddy Business", "«PB»")
     .replaceAll("Website Buddy", "«WK»")

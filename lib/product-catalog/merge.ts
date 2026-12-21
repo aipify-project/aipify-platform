@@ -14,6 +14,9 @@ import type {
 } from "./types";
 import type { ProductVariantDefinition } from "./variants";
 
+const LEGACY_FAMILY_TITLE =
+  /^(Buddy Web|Buddy Business|Kompis Företag|Kompis Virksomhed|Buddy Веб-сайт|Buddy Бізнес-довідник|Buddy Firma|Buddy Empresa|Buddy Бізнес)$/i;
+
 /** Prefer commercial locale copy over technical keys / empty Core titles. */
 function resolveDisplayTitle(
   productKey: string,
@@ -24,6 +27,7 @@ function resolveDisplayTitle(
   if (!trimmed) return localeTitle;
   if (trimmed.toLowerCase() === productKey.toLowerCase()) return localeTitle;
   if (/^[a-z0-9]+(_[a-z0-9]+)+$/i.test(trimmed)) return localeTitle;
+  if (LEGACY_FAMILY_TITLE.test(trimmed)) return localeTitle;
   return trimmed;
 }
 
