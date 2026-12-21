@@ -2164,7 +2164,7 @@
       "workspaceLoading": "Laster selgerarbeidsområdet…",
       "workspaceApplyCta": "Søk som selger",
       "workspaceErrorTitle": "Noe uventet skjedde. Prøv igjen.",
-      "workspacePendingReviewTitle": "Selgersøknaden din er til vurdering",
+      "workspacePendingReviewTitle": "Søknaden din er under behandling",
       "workspaceNeedsInfoTitle": "Aipify trenger mer informasjon",
       "workspaceNeedsInfoBody": "Selgersøknaden kan ikke godkjennes ennå fordi noen opplysninger mangler eller er uklare.",
       "workspaceRejectedTitle": "Selgersøknaden din ble ikke godkjent",

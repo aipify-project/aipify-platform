@@ -2163,7 +2163,7 @@
       "workspaceLoading": "Loading seller workspace…",
       "workspaceApplyCta": "Apply as a seller",
       "workspaceErrorTitle": "Something unexpected happened. Please try again.",
-      "workspacePendingReviewTitle": "Your seller application is under review",
+      "workspacePendingReviewTitle": "Your application is under review",
       "workspaceNeedsInfoTitle": "Aipify needs more information",
       "workspaceNeedsInfoBody": "Your seller application cannot be approved yet because some details are missing or unclear.",
       "workspaceRejectedTitle": "Your seller application was not approved",
