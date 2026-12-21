@@ -2089,6 +2089,7 @@
       "leadsStageOpen": "Opfølgning åben",
       "leadsStageExpired": "Opfølgningsperioden er slut",
       "leadsExpiresCol": "Opfølgning slutter",
+      "leadsSellerCode": "Sælgerkode",
       "customersRegisteredCol": "Tilknyttet",
       "introApproved": "Din sælgeransøgning er godkendt. Fuldfør nødvendig oplæring og certificering, før salgslinks åbnes.",
       "statusLabelApproved": "Sælgerstatus",

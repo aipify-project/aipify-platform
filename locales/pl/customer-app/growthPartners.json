@@ -1683,6 +1683,7 @@
       "leadsStageOpen": "Dalszy kontakt otwarty",
       "leadsStageExpired": "Okres dalszego kontaktu zakończony",
       "leadsExpiresCol": "Dalszy kontakt kończy się",
+      "leadsSellerCode": "Kod sprzedawcy",
       "customersRegisteredCol": "Powiązany",
       "introApproved": "Twoje zgłoszenie sprzedawcy zostało zatwierdzone. Ukończ wymagane szkolenie i certyfikację, zanim otworzą się linki sprzedaży.",
       "statusLabelApproved": "Status sprzedawcy",

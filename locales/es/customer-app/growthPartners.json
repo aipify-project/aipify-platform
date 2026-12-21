@@ -1569,6 +1569,7 @@
       "leadsStageOpen": "Seguimiento abierto",
       "leadsStageExpired": "El periodo de seguimiento terminó",
       "leadsExpiresCol": "El seguimiento termina",
+      "leadsSellerCode": "Código de vendedor",
       "customersRegisteredCol": "Vinculado",
       "introApproved": "Tu solicitud de vendedor está aprobada. Completa la formación y la certificación necesarias antes de que se abran los enlaces de venta.",
       "statusLabelApproved": "Estado del vendedor",

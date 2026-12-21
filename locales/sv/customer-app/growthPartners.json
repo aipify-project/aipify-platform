@@ -2089,6 +2089,7 @@
       "leadsStageOpen": "Uppföljning öppen",
       "leadsStageExpired": "Uppföljningsperioden är slut",
       "leadsExpiresCol": "Uppföljning slutar",
+      "leadsSellerCode": "Säljarkod",
       "customersRegisteredCol": "Kopplad",
       "introApproved": "Din säljaransökan är godkänd. Slutför nödvändig utbildning och certifiering innan säljlänkar öppnas.",
       "statusLabelApproved": "Säljarstatus",

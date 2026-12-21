@@ -17,6 +17,10 @@ export default async function SalesPartnerLeadsPage() {
       labels.noMatchTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsNoMatchTitle");
       labels.loadError = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsLoadError");
       labels.expiresCol = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsExpiresCol");
+      labels.channels = {
+        ...labels.channels,
+        partner_code: tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsSellerCode"),
+      };
       labels.stage = {
         ...labels.stage,
         window_open: tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsStageOpen"),

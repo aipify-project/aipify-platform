@@ -23,9 +23,15 @@ export default async function SalesPartnerHelpCommissionPage() {
                   {t(`${p}.topics.${id}.title`)}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#667085]">
-                  {id === "renewals"
-                    ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody")
-                    : t(`${p}.topics.${id}.body`)}
+                  {id === "monthly"
+                    ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionMonthlyBody")
+                    : id === "yearly"
+                      ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionYearlyBody")
+                      : id === "oneTime"
+                        ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeBody")
+                        : id === "renewals"
+                          ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody")
+                          : t(`${p}.topics.${id}.body`)}
                 </p>
               </section>
             ))}
