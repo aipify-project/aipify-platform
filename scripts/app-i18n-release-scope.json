@@ -68,6 +68,7 @@
       "portalStructure.sellerApplication.homeAttentionBody",
       "portalStructure.sellerApplication.homeAttentionTitle",
       "portalStructure.sellerApplication.homeStatus",
+      "portalStructure.sellerApplication.profileBody",
       "portalStructure.accountProfile.applicationUnderReview"
     ],
     "customer-app/growthPartners.json": [

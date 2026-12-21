@@ -87,7 +87,7 @@ export async function GET() {
         ok: false,
         kind: "unavailable",
         reasonCode: "panel_access_error",
-        detail: err instanceof Error ? err.message : "access_status_failed",
+        detail: "access_status_failed",
       },
       { status: 500, headers: NO_STORE },
     );

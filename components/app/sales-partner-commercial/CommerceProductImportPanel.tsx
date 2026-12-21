@@ -78,7 +78,7 @@ export function CommerceProductImportPanel({
           error?: string;
         } | null;
         if (!res.ok || !data?.ok || !Array.isArray(data.items)) {
-          setImportNotice(data?.error ?? labels.cicImportBlocked);
+          setImportNotice(labels.cicImportBlocked);
           setItems(null);
           setEvidence(null);
           return;
@@ -132,7 +132,7 @@ export function CommerceProductImportPanel({
         );
         setSelected(new Set());
       } else {
-        setImportNotice(data?.error ?? labels.cicImportBlocked);
+        setImportNotice(labels.cicImportBlocked);
       }
     } finally {
       setImporting(false);
