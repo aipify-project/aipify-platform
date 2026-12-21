@@ -26,6 +26,8 @@ export function KnowledgeGapsPanel({ labels }: KnowledgeGapsPanelProps) {
   const [gaps, setGaps] = useState<KnowledgeGap[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [actingId, setActingId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -44,6 +46,19 @@ export function KnowledgeGapsPanel({ labels }: KnowledgeGapsPanelProps) {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  async function runAction(id: string, request: () => Promise<Response>) {
+    setActingId(id);
+    setActionError(null);
+    const res = await request();
+    if (!res.ok) {
+      setActionError(labels.loadError);
+      setActingId(null);
+      return;
+    }
+    await refresh();
+    setActingId(null);
+  }
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
 
@@ -83,6 +98,9 @@ export function KnowledgeGapsPanel({ labels }: KnowledgeGapsPanelProps) {
           query={`${labels.askKompis}: ${labels.title}`}
         />
       </div>
+      {actionError ? (
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{actionError}</p>
+      ) : null}
       {gaps.length === 0 ? (
         <p className="text-sm text-gray-500">{labels.empty}</p>
       ) : (
@@ -91,6 +109,24 @@ export function KnowledgeGapsPanel({ labels }: KnowledgeGapsPanelProps) {
             <div key={gap.id} className="rounded-xl border bg-white p-4 shadow-sm">
               <p className="font-medium">{gap.question}</p>
               <p className="mt-1 text-xs text-gray-500">{labels.frequency}: {gap.frequency_count}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={actingId === gap.id}
+                  onClick={() => void runAction(gap.id, () => fetch(`/api/aipify/knowledge/gaps/${gap.id}/create-article`, { method: "POST" }))}
+                  className="rounded-lg bg-[#7C3AED] px-3 py-1 text-sm text-white disabled:opacity-50"
+                >
+                  {labels.createFromGap}
+                </button>
+                <button
+                  type="button"
+                  disabled={actingId === gap.id}
+                  onClick={() => void runAction(gap.id, () => fetch(`/api/aipify/knowledge/gaps/${gap.id}/dismiss`, { method: "POST" }))}
+                  className="rounded-lg border px-3 py-1 text-sm disabled:opacity-50"
+                >
+                  {labels.dismiss}
+                </button>
+              </div>
             </div>
           ))}
         </div>

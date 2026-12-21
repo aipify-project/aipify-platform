@@ -18,6 +18,7 @@ type KnowledgeSettingsPanelProps = {
     saved: string;
     loadError: string;
     retry: string;
+    saveError: string;
     upgradeTitle: string;
     upgradeBody: string;
     upgradeCta: string;
@@ -33,6 +34,7 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -56,11 +58,17 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
 
   async function save() {
     if (!settings) return;
-    await fetch("/api/aipify/knowledge/settings", {
+    setSaveError(null);
+    const res = await fetch("/api/aipify/knowledge/settings", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),
     });
+    if (!res.ok) {
+      setSaved(false);
+      setSaveError(labels.saveError);
+      return;
+    }
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
     void load();
@@ -156,7 +164,10 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
           <input type="number" step="0.05" min="0" max="1" className="mt-1 w-full rounded-lg border px-3 py-2"
             value={settings.create_gap_below_confidence} onChange={(e) => patch("create_gap_below_confidence", Number(e.target.value))} />
         </label>
-        <button type="button" onClick={() => void save()} className="rounded-lg bg-indigo-600 px-4 py-2 text-sm text-white">
+        {saveError ? (
+          <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{saveError}</p>
+        ) : null}
+        <button type="button" onClick={() => void save()} className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm text-white hover:bg-[#6D28D9]">
           {saved ? labels.saved : labels.save}
         </button>
       </div>

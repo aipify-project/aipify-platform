@@ -21,6 +21,7 @@ export default async function KnowledgeSettingsPage() {
         saved: t("customerApp.settings.knowledge.saved"),
         loadError: t("customerApp.portalStructure.knowledge.loadErrorTitle"),
         retry: t("customerApp.portalStructure.knowledge.retry"),
+        saveError: t("customerApp.portalStructure.accountProfile.saveError"),
         upgradeTitle: t("customerApp.settings.knowledge.upgrade.title"),
         upgradeBody: t("customerApp.settings.knowledge.upgrade.body"),
         upgradeCta: t("customerApp.settings.knowledge.upgrade.cta"),

@@ -55,6 +55,9 @@ export default async function KnowledgeCenterPage() {
         retry: t("customerApp.portalStructure.knowledge.retry"),
         loadError: t("customerApp.portalStructure.knowledge.loadErrorTitle"),
         askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
+        originalMarked: t("customerApp.portalStructure.knowledge.originalMarked"),
+        frequency: t("customerApp.relationshipIntelligenceEngine.frequency"),
+        statusUnknown: t("customerApp.portalStructure.accountProfile.statusUnknown"),
       }}
     />
   );

@@ -1,6 +1,8 @@
 "use client";
 
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
+import { LOCALE_LABELS } from "@/lib/i18n/config";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { parseKnowledgeCenter, type KnowledgeCenter } from "@/lib/aipify/knowledge";
@@ -26,6 +28,9 @@ type KnowledgeCenterPanelProps = {
     retry: string;
     loadError: string;
     askKompis: string;
+    originalMarked: string;
+    frequency: string;
+    statusUnknown: string;
   };
 };
 
@@ -36,10 +41,19 @@ const STATUS_STYLES: Record<string, string> = {
   archived: "bg-rose-100 text-rose-800",
 };
 
+function articleLanguageLabel(language: string, originalMarked: string): string {
+  const mapped = matchCustomerActiveLocale(language);
+  if (mapped && mapped in LOCALE_LABELS) {
+    return LOCALE_LABELS[mapped as keyof typeof LOCALE_LABELS];
+  }
+  return originalMarked;
+}
+
 export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
   const [center, setCenter] = useState<KnowledgeCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [actingId, setActingId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
@@ -59,30 +73,39 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
     void refresh();
   }, [refresh]);
 
-  async function importSeed() {
-    await fetch("/api/aipify/knowledge/import-seed-content", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+  async function runAction(id: string | null, request: () => Promise<Response>) {
+    if (id) setActingId(id);
+    setActionError(null);
+    const res = await request();
+    if (!res.ok) {
+      setActionError(labels.loadError);
+      if (id) setActingId(null);
+      return;
+    }
     await refresh();
+    if (id) setActingId(null);
+  }
+
+  async function importSeed() {
+    await runAction(null, () =>
+      fetch("/api/aipify/knowledge/import-seed-content", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      }),
+    );
   }
 
   async function createFromGap(id: string) {
-    setActingId(id);
-    await fetch(`/api/aipify/knowledge/gaps/${id}/create-article`, { method: "POST" });
-    await refresh();
-    setActingId(null);
+    await runAction(id, () => fetch(`/api/aipify/knowledge/gaps/${id}/create-article`, { method: "POST" }));
   }
 
   async function dismissGap(id: string) {
-    setActingId(id);
-    await fetch(`/api/aipify/knowledge/gaps/${id}/dismiss`, { method: "POST" });
-    await refresh();
-    setActingId(null);
+    await runAction(id, () => fetch(`/api/aipify/knowledge/gaps/${id}/dismiss`, { method: "POST" }));
   }
 
   async function publishArticle(id: string) {
-    setActingId(id);
-    await fetch(`/api/aipify/knowledge/articles/${id}/publish`, { method: "POST" });
-    await refresh();
-    setActingId(null);
+    await runAction(id, () => fetch(`/api/aipify/knowledge/articles/${id}/publish`, { method: "POST" }));
   }
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
@@ -157,6 +180,10 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
         </div>
       </div>
 
+      {actionError ? (
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{actionError}</p>
+      ) : null}
+
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {Object.entries(center.metrics).map(([key, value]) => (
           <div key={key} className="rounded-2xl border bg-white p-4 shadow-sm">
@@ -177,15 +204,15 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-medium">{article.title}</p>
-                    <p className="text-xs text-gray-500">{article.slug} · {article.language} · {article.category_slug}</p>
+                    <p className="text-xs text-gray-500">{article.slug} · {articleLanguageLabel(article.language, labels.originalMarked)} · {article.category_slug}</p>
                   </div>
                   <span className={`rounded-full px-2 py-0.5 text-xs ${STATUS_STYLES[article.status] ?? "bg-gray-100"}`}>
-                    {labels.statuses[article.status] ?? article.status}
+                    {labels.statuses[article.status] ?? labels.statusUnknown}
                   </span>
                 </div>
                 {article.status !== "published" ? (
                   <button type="button" disabled={actingId === article.id} onClick={() => void publishArticle(article.id)}
-                    className="mt-2 rounded-lg bg-indigo-600 px-3 py-1 text-sm text-white disabled:opacity-50">
+                    className="mt-2 rounded-lg bg-[#7C3AED] px-3 py-1 text-sm text-white disabled:opacity-50">
                     {labels.actions.publish}
                   </button>
                 ) : null}
@@ -204,10 +231,10 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
             {center.open_gaps.map((gap) => (
               <div key={gap.id} className="rounded-xl border bg-white p-4 shadow-sm">
                 <p className="font-medium">{gap.question}</p>
-                <p className="mt-1 text-xs text-gray-500">{gap.source_type} · {gap.frequency_count}×</p>
+                <p className="mt-1 text-xs text-gray-500">{labels.frequency}: {gap.frequency_count}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button type="button" disabled={actingId === gap.id} onClick={() => void createFromGap(gap.id)}
-                    className="rounded-lg bg-indigo-600 px-3 py-1 text-sm text-white disabled:opacity-50">{labels.actions.createFromGap}</button>
+                    className="rounded-lg bg-[#7C3AED] px-3 py-1 text-sm text-white disabled:opacity-50">{labels.actions.createFromGap}</button>
                   <button type="button" disabled={actingId === gap.id} onClick={() => void dismissGap(gap.id)}
                     className="rounded-lg border px-3 py-1 text-sm disabled:opacity-50">{labels.actions.dismiss}</button>
                 </div>
