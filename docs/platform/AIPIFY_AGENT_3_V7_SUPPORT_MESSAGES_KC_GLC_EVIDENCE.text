@@ -37,5 +37,7 @@ Email template resolve accepts a well-formed marketing locale and still returns 
 Missing translations do not fall back silently to English.
 
 PROTECTED — NOT APPLIED
-See docs/platform/AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+docs/platform/AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_YES_PACK.text
+docs/platform/AIPIFY_AGENT_3_V7_REMAINING_PROTECTED_SQL_CONSOLIDATED_RESULT.text
+SQL commit 61dbdea509eef368a71045b825aa5eeb994e9402
 German is not activated in Production as a test.
