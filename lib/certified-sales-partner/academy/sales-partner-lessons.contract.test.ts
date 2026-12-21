@@ -56,4 +56,7 @@ test("Studio product-first copy exists in every active locale", () => {
       false,
     );
   }
+  const studio = readFileSync("components/academy-studio/AcademyStudioPanel.tsx", "utf8");
+  assert.match(studio, /AipifyAlert/);
+  assert.doesNotMatch(studio, /<select/);
 });

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AlertCircle, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
+import { AipifyAlert } from "@/components/partners-portal/design/AipifyAlert";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AcademyStudioSelect } from "@/components/academy-studio/AcademyStudioSelect";
 import {
@@ -22,6 +22,13 @@ import { academyProductDisplayName, isAcademyProductId } from "@/lib/certified-s
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { isAcademyStudioSeedTitle } from "@/lib/aipify/academy/legacy-seed";
 import { formatLedgerPercent, ledgerNumericText } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
+
+type StudioNoticeTone = "success" | "error" | "warning" | "info";
+
+function studioAlertTone(tone: StudioNoticeTone) {
+  if (tone === "error") return "danger" as const;
+  return tone;
+}
 
 type StudioTab =
   | "overview"
@@ -146,7 +153,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [newTitle, setNewTitle] = useState("");
   const [exportPreview, setExportPreview] = useState<string | null>(null);
   const [catalogNotice, setCatalogNotice] = useState<string | null>(null);
-  const [catalogNoticeTone, setCatalogNoticeTone] = useState<"success" | "error">("success");
+  const [catalogNoticeTone, setCatalogNoticeTone] = useState<StudioNoticeTone>("success");
   const [issuerReadiness, setIssuerReadiness] = useState<CompanyIssuerReadiness | null>(null);
   const [companyProducts, setCompanyProducts] = useState<CompanyCourseProductFamily[]>([]);
   const [productByCourse, setProductByCourse] = useState<Record<string, string>>({});
@@ -173,7 +180,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
     surface === "platform" || surface === "super" ? "80" : "75",
   );
   const [editLanguage, setEditLanguage] = useState("en");
-  const [categoryNoticeTone, setCategoryNoticeTone] = useState<"success" | "error">("success");
+  const [categoryNoticeTone, setCategoryNoticeTone] = useState<StudioNoticeTone>("success");
   const [platformProducts, setPlatformProducts] = useState<CompanyCourseProductFamily[]>([]);
   const [participants, setParticipants] = useState<StudioParticipant[]>([]);
   const [participantsUnavailable, setParticipantsUnavailable] = useState(false);
@@ -352,8 +359,10 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             );
             setCatalogNotice(`${labels.sellerCatalog.synced} ${keyLine}`);
           } else if (data.seller_catalog.rpc_unavailable) {
+            setCatalogNoticeTone("warning");
             setCatalogNotice(labels.sellerCatalog.syncPending);
           } else {
+            setCatalogNoticeTone("error");
             setCatalogNotice(labels.sellerCatalog.syncFailed);
           }
         }
@@ -442,38 +451,16 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             {labels.back}
           </Link>
         </div>
-        {labels.principle ? (
-          <p className="rounded-xl border border-indigo-100 bg-indigo-50/50 px-4 py-3 text-sm text-indigo-900">
-            {labels.principle}
-          </p>
-        ) : null}
+        {labels.principle ? <AipifyAlert tone="info">{labels.principle}</AipifyAlert> : null}
         {catalogNotice ? (
-          <div
-            role={catalogNoticeTone === "error" ? "alert" : "status"}
-            className={`flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${
-              catalogNoticeTone === "error"
-                ? "border border-red-200 bg-red-50 text-red-950"
-                : "border border-emerald-200 bg-emerald-50 text-emerald-950"
-            }`}
-          >
-            {catalogNoticeTone === "error" ? (
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            ) : (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            )}
-            <p>{catalogNotice}</p>
-          </div>
+          <AipifyAlert tone={studioAlertTone(catalogNoticeTone)}>{catalogNotice}</AipifyAlert>
         ) : null}
         {isCompanyPublisher &&
         labels.issuerReadiness &&
         issuerReadiness &&
         issuerReadiness.missing.length > 0 ? (
-          <div
-            role="status"
-            className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
-          >
-            <p className="font-medium">{labels.issuerReadiness.title}</p>
-            <p className="mt-1">{labels.issuerReadiness.body}</p>
+          <AipifyAlert tone="warning" title={labels.issuerReadiness.title}>
+            <p>{labels.issuerReadiness.body}</p>
             <ul className="mt-2 list-disc space-y-1 pl-5">
               {issuerReadiness.missing.includes("legalName") ? (
                 <li>{labels.issuerReadiness.missingLegalName}</li>
@@ -521,7 +508,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                 {labels.issuerReadiness.askKompis}
               </button>
             </div>
-          </div>
+          </AipifyAlert>
         ) : null}
       </header>
 
@@ -550,20 +537,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.categories ?? labels.sections.courses}</h2>
           <p className="mt-1 text-sm text-gray-600">{labels.categoriesHelp ?? labels.youDecide}</p>
           {categoryNotice ? (
-            <div
-              role={categoryNoticeTone === "error" ? "alert" : "status"}
-              className={`mt-3 flex items-start gap-2 rounded-xl px-4 py-3 text-sm ${
-                categoryNoticeTone === "error"
-                  ? "border border-red-200 bg-red-50 text-red-950"
-                  : "border border-emerald-200 bg-emerald-50 text-emerald-950"
-              }`}
-            >
-              {categoryNoticeTone === "error" ? (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              ) : (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              )}
-              <p>{categoryNotice}</p>
+            <div className="mt-3">
+              <AipifyAlert tone={studioAlertTone(categoryNoticeTone)}>{categoryNotice}</AipifyAlert>
             </div>
           ) : null}
           {canPublish ? (
@@ -787,20 +762,20 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           </ol>
           <p className="mt-3 text-sm text-gray-600">{labels.productFirstHelp}</p>
           {(isCompanyPublisher ? companyProducts : platformProducts).length === 0 ? (
-            <div
-              role="status"
-              className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950"
-            >
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              <div>
-                <p>{labels.noProductsForCourse}</p>
-                <Link
-                  href={isCompanyPublisher ? "/app/sales-partner/products" : "/platform/sellers/products"}
-                  className="mt-2 inline-flex font-medium text-indigo-800 hover:text-indigo-950"
-                >
-                  {labels.openOwnProducts ?? labels.issuerReadiness?.openProducts}
-                </Link>
-              </div>
+            <div className="mt-3">
+              <AipifyAlert
+                tone="warning"
+                actions={
+                  <Link
+                    href={isCompanyPublisher ? "/app/sales-partner/products" : "/platform/sellers/products"}
+                    className="font-medium underline"
+                  >
+                    {labels.openOwnProducts ?? labels.issuerReadiness?.openProducts}
+                  </Link>
+                }
+              >
+                {labels.noProductsForCourse}
+              </AipifyAlert>
             </div>
           ) : null}
           <div className="mt-4 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -870,9 +845,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
               <span aria-hidden>%</span>
             </label>
             {isCompanyPublisher ? (
-              <p className="flex min-h-10 items-center rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-950">
-                {labels.questionCountHelp}
-              </p>
+              <div className="md:col-span-2 xl:col-span-3">
+                <AipifyAlert tone="info">{labels.questionCountHelp}</AipifyAlert>
+              </div>
             ) : null}
             <button
               type="button"
@@ -929,9 +904,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           </h2>
           <div className="grid gap-2">
             {center.recommendations.map((r) => (
-              <div key={r.key} className="rounded-xl border border-amber-100 bg-amber-50/60 px-4 py-3 text-sm text-amber-950">
+              <AipifyAlert key={r.key} tone="warning">
                 {recommendationText(r.message_key, r.count)}
-              </div>
+              </AipifyAlert>
             ))}
           </div>
         </section>
@@ -951,7 +926,11 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             </dl>
           ) : null}
           {participantsUnavailable ? (
-            <p className="mt-4 text-sm text-amber-800">{labels.participantsUnavailable ?? labels.participantsEmpty ?? labels.emptyState}</p>
+            <div className="mt-4">
+              <AipifyAlert tone="warning">
+                {labels.participantsUnavailable ?? labels.participantsEmpty ?? labels.emptyState}
+              </AipifyAlert>
+            </div>
           ) : participants.length === 0 ? (
             <p className="mt-4 text-sm text-gray-600">{labels.participantsEmpty ?? labels.emptyState}</p>
           ) : (
@@ -1054,7 +1033,10 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                 languages={studioLanguages}
                 surface={surface}
                 onCenter={(next) => setCenter(parseAcademyStudioCenter(next))}
-                onNotice={setCatalogNotice}
+                onNotice={(notice, tone = "success") => {
+                  setCatalogNotice(notice);
+                  setCatalogNoticeTone(tone);
+                }}
                 editing={editingCourseId === course.id}
                 editTitle={editTitle}
                 editDescription={editDescription}
@@ -1109,7 +1091,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                   ))}
               </ol>
             ) : (
-              <p className="mt-4 text-sm text-amber-800">{labels.chaptersEmpty ?? labels.materialsHelp ?? labels.youDecide}</p>
+              <div className="mt-4">
+                <AipifyAlert tone="info">{labels.chaptersEmpty ?? labels.materialsHelp ?? labels.youDecide}</AipifyAlert>
+              </div>
             )}
           </div>
         ) : null}
@@ -1121,7 +1105,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.certificates ?? labels.sections.assessments}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.certificatesHelp ?? labels.principle}</p>
           {certificatesUnavailable ? (
-            <p className="mt-4 text-sm text-amber-800">{labels.certificatesUnavailable ?? labels.emptyState}</p>
+            <div className="mt-4">
+              <AipifyAlert tone="warning">{labels.certificatesUnavailable ?? labels.emptyState}</AipifyAlert>
+            </div>
           ) : certificates.length === 0 ? (
             <p className="mt-4 text-sm text-gray-600">{labels.certificatesEmpty ?? labels.emptyState}</p>
           ) : (
@@ -1367,7 +1353,7 @@ function CourseRow({
   languages: string[];
   surface: AcademySurface;
   onCenter: (center: unknown) => void;
-  onNotice: (notice: string) => void;
+  onNotice: (notice: string, tone?: StudioNoticeTone) => void;
   editing: boolean;
   editTitle: string;
   editDescription: string;
@@ -1646,7 +1632,7 @@ function CourseRow({
                             plan?: { unitCount?: number };
                           };
                           if (!res.ok || data.ok !== true) {
-                            onNotice(labels.translationPlanFailed ?? labels.saveFailed ?? labels.youDecide);
+                            onNotice(labels.translationPlanFailed ?? labels.saveFailed ?? labels.youDecide, "error");
                             return;
                           }
                           const ready = (labels.translationPlanReady ?? labels.saved ?? labels.youDecide).replace(
@@ -1655,6 +1641,7 @@ function CourseRow({
                           );
                           onNotice(
                             `${ready} ${labels.translationReviewRequired ?? ""}`.trim(),
+                            "info",
                           );
                         } finally {
                           setTranslationBusy(false);

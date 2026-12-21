@@ -145,6 +145,7 @@ Ordinary code on the Academy addendum branch, not yet Production LIVE:
   Merchant exam question count is not shown as saved because Core create does not store it
   Create-time pass mark is sent; later pass-mark changes still need protected SQL
   Product on draft create is validated; Core create still persists product at publish bind
+  Studio success, error, warning, and info notices use the shared Aipify alert
 
 CANONICAL_ACADEMY_CORE_REUSED=PASS
 PLATFORM_STUDIO_FULL_ADMIN=PARTIAL
@@ -167,7 +168,7 @@ COURSE_TRANSLATION_REVIEW_VERSION=PARTIAL
 CONTEXTUAL_KOMPIS_AND_KNOWLEDGE=PARTIAL with Agent 3
 KOMPIS_PRODUCT_SCOPE_MARKETING_TRUTH=PARTIAL
 SHARED_SELECT_COMBOBOX=PARTIAL pending Agent 2 shared Select
-BOOTSTRAP_ALERT_STANDARD=PARTIAL
+BOOTSTRAP_ALERT_STANDARD=PARTIAL until Production LIVE, Studio notices now use the shared Aipify alert
 FULL_APPROVED_LEGACY_NOTIFICATION_REQUIREMENTS=PARTIAL with Agent 3
 LOCALIZED_PRODUCT_NAMES_AND_COPY=PARTIAL until Production LIVE
 ALL_ACTIVE_UI_LOCALES=PASS for touched Studio and Platform Academy copy

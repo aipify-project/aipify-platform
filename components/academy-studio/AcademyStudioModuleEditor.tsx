@@ -12,7 +12,7 @@ type Props = {
   surface: string;
   busy: boolean;
   onCenter: (center: unknown) => void;
-  onNotice: (notice: string) => void;
+  onNotice: (notice: string, tone?: "success" | "error" | "warning" | "info") => void;
 };
 
 function emptyDraft() {
@@ -72,6 +72,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
           data.error === "chapters_unavailable"
             ? labels.chaptersUnavailable ?? labels.saveFailed ?? labels.youDecide
             : labels.saveFailed ?? labels.youDecide,
+          "error",
         );
         return false;
       }
@@ -137,7 +138,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
                     className="text-xs font-medium text-amber-800 disabled:opacity-50"
                     onClick={() => {
                       void post({ action: "delete", module_id: module.id }).then((ok) => {
-                        if (ok) onNotice(labels.chapterRemoved ?? labels.saved ?? labels.youDecide);
+                        if (ok) onNotice(labels.chapterRemoved ?? labels.saved ?? labels.youDecide, "success");
                       });
                     }}
                   >
@@ -197,6 +198,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
                   labels.chapterImageLibrary ??
                   labels.materialsHelp ??
                   labels.youDecide,
+                "warning",
               );
               setDraft((current) => ({
                 ...current,
@@ -285,7 +287,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
                   : [],
               }).then((ok) => {
                 if (ok) {
-                  onNotice(labels.chapterSaved ?? labels.saved ?? labels.youDecide);
+                  onNotice(labels.chapterSaved ?? labels.saved ?? labels.youDecide, "success");
                   setDraft(emptyDraft());
                 }
               });
