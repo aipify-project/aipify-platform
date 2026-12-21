@@ -308,7 +308,10 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
           primaryAction={{ label: labels.retry, onClick: () => void load() }}
         />
         <div className="flex justify-center">
-          <HomeKompisHelpButton label={labels.askKompis} />
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
       </div>
     );
@@ -329,6 +332,10 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
             <h1 className="mt-3 text-2xl font-semibold text-slate-900">{labels.form.title}</h1>
             <p className="mt-1 max-w-2xl text-sm text-slate-600">{labels.form.subtitle}</p>
           </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.form.title}`}
+          />
         </div>
 
         <section className={AppLayoutClasses.card}>
@@ -538,14 +545,20 @@ export function SupportRequestsCenterPanel({ labels, locale }: Props) {
           <h1 className="text-2xl font-semibold text-slate-900">{labels.title}</h1>
           <p className="mt-1 text-sm text-slate-600">{labels.subtitle}</p>
         </div>
-        <button
-          type="button"
-          onClick={() => setMode("create")}
-          className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-700"
-        >
-          <PlusIcon />
-          {labels.createRequest}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+          <button
+            type="button"
+            onClick={() => setMode("create")}
+            className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-violet-700"
+          >
+            <PlusIcon />
+            {labels.createRequest}
+          </button>
+        </div>
       </div>
 
       <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">

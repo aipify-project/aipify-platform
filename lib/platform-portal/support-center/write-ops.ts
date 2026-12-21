@@ -259,6 +259,7 @@ export async function sendPublicSupportReply(input: {
   recipientName?: string | null;
   ticketNumber?: string | null;
   includeGuestReplyToken?: boolean;
+  locale?: string | null;
   rpc?: RpcClient;
 }): Promise<SupportWriteResult> {
   const gated = ensureWriteGates();
@@ -318,6 +319,19 @@ export async function sendPublicSupportReply(input: {
     (typeof row.ticket_number === "string" ? row.ticket_number : null) ||
     `SUP-${input.ticketId.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
 
+  let recipientLocale = input.locale ?? recipient.locale ?? null;
+  if (!recipientLocale) {
+    try {
+      const { resolveSupportReplyRecipientFromCore } = await import(
+        "./reply-recipient-core"
+      );
+      recipientLocale =
+        (await resolveSupportReplyRecipientFromCore(input.ticketId)).locale ?? null;
+    } catch {
+      recipientLocale = null;
+    }
+  }
+
   const emailDispatch = await dispatchSupportReplyCustomerEmail({
     ticketId: input.ticketId,
     ticketNumber,
@@ -329,6 +343,7 @@ export async function sendPublicSupportReply(input: {
     includeGuestReplyToken:
       input.includeGuestReplyToken ?? Boolean(recipient.email),
     idempotencyKey: input.idempotencyKey ?? `support-public-reply:${input.ticketId}:${row.id}`,
+    locale: recipientLocale,
     rpc: input.rpc,
   });
 

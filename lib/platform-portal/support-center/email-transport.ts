@@ -30,6 +30,12 @@ import {
   prepareSharedSystemEmailEvent,
 } from "@/lib/communication/shared-system-email-events";
 import { enqueueSystemEmailOutbox } from "@/lib/communication/system-email-outbox";
+import {
+  buildSupportEmailSubject,
+  fillSupportEmailCopy,
+  getSupportEmailCopy,
+  resolveSupportEmailCopyLocale,
+} from "./email-copy";
 
 export type SupportEmailDeliveryStatus =
   | "not_sent"
@@ -55,8 +61,8 @@ export type SupportEmailSendRequest = {
   includeGuestReplyToken?: boolean;
   /** Expiry hours for guest token (default 72). */
   guestTokenTtlHours?: number;
-  /** Recipient locale for shared event envelope (default en). */
-  locale?: "en" | "no" | "sv" | "da" | "pl" | "uk" | "es";
+  /** Recipient locale for customer-facing copy. Missing copy fails closed. */
+  locale?: string | null;
 };
 
 export type SupportEmailSendResult = {
@@ -159,19 +165,11 @@ function resolveSharedResendApiKey(): string | null {
   return key || null;
 }
 
-function buildSupportEmailSubject(templateKey: SupportEmailTemplateKey, ticketNumber: string): string {
-  switch (templateKey) {
-    case "public-reply-to-customer":
-      return `Aipify Support — update on ${ticketNumber}`;
-    case "case-created-to-customer":
-      return `Aipify Support — we received ${ticketNumber}`;
-    case "case-closed":
-      return `Aipify Support — ${ticketNumber} closed`;
-    case "case-reopened":
-      return `Aipify Support — ${ticketNumber} reopened`;
-    default:
-      return `Aipify Support — ${ticketNumber}`;
-  }
+function escapeSupportEmailHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
 function buildSupportEmailHtml(input: {
@@ -179,20 +177,18 @@ function buildSupportEmailHtml(input: {
   bodyText: string;
   ticketNumber: string;
   guestReplyPath: string | null;
+  guestReplyLink: string;
+  ticketFooter: string;
 }): string {
-  const safeBody = input.bodyText
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/\n/g, "<br/>");
+  const safeBody = escapeSupportEmailHtml(input.bodyText).replace(/\n/g, "<br/>");
   const reply =
     input.guestReplyPath != null
-      ? `<p><a href="https://aipify.ai${input.guestReplyPath}">Secure reply link</a></p>`
+      ? `<p><a href="https://aipify.ai${input.guestReplyPath}">${escapeSupportEmailHtml(input.guestReplyLink)}</a></p>`
       : "";
   return `<!doctype html><html><body style="font-family:system-ui,sans-serif;color:#111">
 <p>${safeBody}</p>
 ${reply}
-<p style="color:#666;font-size:12px">Ticket ${input.ticketNumber} · ${SUPPORT_EMAIL_SENDER_IDENTITY.legalEntity}</p>
+<p style="color:#666;font-size:12px">${escapeSupportEmailHtml(input.ticketFooter)}</p>
 </body></html>`;
 }
 
@@ -294,7 +290,25 @@ export async function sendSupportTransactionalEmail(
     };
   }
 
-  const locale = request.locale ?? "en";
+  const locale = resolveSupportEmailCopyLocale(
+    request.locale && request.locale.trim() ? request.locale : "en",
+  );
+  const copy = locale ? getSupportEmailCopy(locale) : null;
+  const subject = locale
+    ? buildSupportEmailSubject(request.templateKey, request.ticketNumber, locale)
+    : null;
+  if (!locale || !copy || !subject) {
+    return {
+      ok: false,
+      deliveryStatus: "failed",
+      emailStatus: "failed",
+      providerMessageId: null,
+      guestReplyPath,
+      guestTokenRecord,
+      reason: "missing_locale_copy",
+      outboxState: null,
+    };
+  }
   const draft = prepareSharedSystemEmailEvent({
     event,
     locale,
@@ -322,15 +336,19 @@ export async function sendSupportTransactionalEmail(
     };
   }
 
-  const subject = buildSupportEmailSubject(request.templateKey, request.ticketNumber);
   const bodyText =
     (request.bodyText && request.bodyText.trim()) ||
-    `Your Aipify Support ticket ${request.ticketNumber} has a new update. Sign in to view the full conversation.`;
+    fillSupportEmailCopy(copy.defaultUpdateBody, { ticket: request.ticketNumber });
   const html = buildSupportEmailHtml({
     subject,
     bodyText,
     ticketNumber: request.ticketNumber,
     guestReplyPath,
+    guestReplyLink: copy.guestReplyLink,
+    ticketFooter: fillSupportEmailCopy(copy.ticketFooter, {
+      ticket: request.ticketNumber,
+      legalEntity: SUPPORT_EMAIL_SENDER_IDENTITY.legalEntity,
+    }),
   });
 
   try {

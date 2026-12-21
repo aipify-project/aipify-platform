@@ -10,7 +10,6 @@ import {
   getSalesPartnerEmailTemplate,
   renderSalesPartnerSystemEmail,
 } from "@/lib/sales-partner-commercial-product/email-templates";
-import { resolveSellerInviteGreeting } from "@/lib/sales-partner-commercial-product/email-i18n";
 import type { SalesPartnerWhiteLabelBranding } from "@/lib/sales-partner-commercial-product/white-label";
 
 /** Historical owner-approved Staging inbox (Email Studio / Support evidence). */
@@ -143,10 +142,6 @@ export async function sendSalesPartnerSellerInviteStagingEmail(input: {
       seller_name: input.branding.programName || company,
       personal_message: input.personalMessage?.trim() || "",
       first_name: input.recipientName?.trim().split(/\s+/)[0] || "",
-      greeting: resolveSellerInviteGreeting(
-        input.locale,
-        input.recipientName?.trim().split(/\s+/)[0] || "",
-      ),
     },
     ctaHref: acceptUrl,
   });

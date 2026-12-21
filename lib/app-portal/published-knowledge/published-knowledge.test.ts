@@ -41,6 +41,8 @@ assert.match(appFaq, /labels.loadMore/);
 assert.match(appFaq, /dispatchOpenKompis/);
 assert.match(appFaq, /labels.askCompanion/);
 assert.match(appFaq, /companionPromptForArticle/);
+assert.match(appFaq, /\$\{labels\.askCompanion\}: \$\{labels\.title\}/);
+assert.doesNotMatch(appFaq, /openCompanion\(labels\.askCompanion\)/);
 assert.doesNotMatch(appFaq, /useOptionalCompanionExperience/);
 assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
 

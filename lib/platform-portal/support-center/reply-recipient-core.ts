@@ -13,6 +13,7 @@ export type SupportReplyRecipientCoreResult = {
   email: string | null;
   displayName: string | null;
   ticketNumber: string | null;
+  locale: string | null;
   source:
     | "guest_contact"
     | "created_by_auth"
@@ -20,6 +21,24 @@ export type SupportReplyRecipientCoreResult = {
     | "lookup_failed";
   reason: string;
 };
+
+async function preferredLocaleForAuthUser(
+  admin: ReturnType<typeof createServiceRoleClient>,
+  authUserId: string,
+): Promise<string | null> {
+  try {
+    const { data, error } = await admin
+      .from("users")
+      .select("preferred_locale")
+      .eq("auth_user_id", authUserId)
+      .maybeSingle();
+    if (error || !data || typeof data.preferred_locale !== "string") return null;
+    const locale = data.preferred_locale.trim();
+    return locale || null;
+  } catch {
+    return null;
+  }
+}
 
 function ticketNumberFromId(id: string): string {
   return `SUP-${id.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
@@ -38,6 +57,7 @@ export async function resolveSupportReplyRecipientFromCore(
       email: null,
       displayName: null,
       ticketNumber: null,
+      locale: null,
       source: "unresolved",
       reason: "invalid_ticket_id",
     };
@@ -56,6 +76,7 @@ export async function resolveSupportReplyRecipientFromCore(
         email: null,
         displayName: null,
         ticketNumber: null,
+        locale: null,
         source: "lookup_failed",
         reason: ticketError?.message?.slice(0, 160) || "ticket_not_found",
       };
@@ -67,6 +88,8 @@ export async function resolveSupportReplyRecipientFromCore(
         : null;
     const ticketNumber = invoiceRef || ticketNumberFromId(id);
 
+    const createdBy =
+      typeof ticket.created_by === "string" ? ticket.created_by : null;
     const guestContactId =
       typeof ticket.guest_contact_id === "string" ? ticket.guest_contact_id : null;
     if (guestContactId) {
@@ -87,6 +110,7 @@ export async function resolveSupportReplyRecipientFromCore(
                 ? guest.display_name.trim().slice(0, 120)
                 : null,
             ticketNumber,
+            locale: createdBy ? await preferredLocaleForAuthUser(admin, createdBy) : null,
             source: "guest_contact",
             reason: "ok",
           };
@@ -94,8 +118,6 @@ export async function resolveSupportReplyRecipientFromCore(
       }
     }
 
-    const createdBy =
-      typeof ticket.created_by === "string" ? ticket.created_by : null;
     if (createdBy) {
       const { data: authUser, error: authError } = await admin.auth.admin.getUserById(
         createdBy,
@@ -114,6 +136,7 @@ export async function resolveSupportReplyRecipientFromCore(
             email,
             displayName: name?.trim().slice(0, 120) || null,
             ticketNumber,
+            locale: await preferredLocaleForAuthUser(admin, createdBy),
             source: "created_by_auth",
             reason: "ok",
           };
@@ -125,6 +148,7 @@ export async function resolveSupportReplyRecipientFromCore(
       email: null,
       displayName: null,
       ticketNumber,
+      locale: null,
       source: "unresolved",
       reason: "no_guest_contact_or_auth_email",
     };
@@ -133,6 +157,7 @@ export async function resolveSupportReplyRecipientFromCore(
       email: null,
       displayName: null,
       ticketNumber: null,
+      locale: null,
       source: "lookup_failed",
       reason:
         error instanceof Error

@@ -62,7 +62,7 @@ export function AppFreeAccountWelcome({
         </a>
         <button
           type="button"
-          onClick={() => dispatchOpenKompis()}
+          onClick={() => dispatchOpenKompis(`${labels.askKompis}: ${labels.title}`)}
           className="inline-flex min-h-10 items-center rounded-xl border border-[var(--aipify-border)] bg-white px-4 text-sm font-medium text-[var(--aipify-text-primary)]"
         >
           {labels.askKompis}

@@ -36,10 +36,9 @@ export function buildEmailStudioLibraryLocaleCounts(
     let catalogAvailable = 0;
     let missingTranslation = 0;
     for (const row of templates) {
-      const en = (row.defaultSubject.en ?? "").trim();
       const local = (row.defaultSubject[localeId] ?? "").trim();
       if (local) catalogAvailable += 1;
-      else if (en && localeId !== "en") missingTranslation += 1;
+      else missingTranslation += 1;
     }
     return { localeId, catalogAvailable, missingTranslation };
   });

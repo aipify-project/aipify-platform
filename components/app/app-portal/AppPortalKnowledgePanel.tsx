@@ -113,7 +113,7 @@ export function AppPortalKnowledgePanel({
   };
   const companionPromptForArticle = (article: AppPublishedKnowledgeItem | null) => {
     const title = article?.title?.trim();
-    return title ? `${labels.askCompanion}: ${title}` : labels.askCompanion;
+    return title ? `${labels.askCompanion}: ${title}` : `${labels.askCompanion}: ${labels.title}`;
   };
 
   return (
@@ -207,7 +207,7 @@ export function AppPortalKnowledgePanel({
               <button
                 type="button"
                 className="inline-flex h-10 items-center rounded-lg bg-aipify-companion px-4 text-sm font-medium text-white"
-                onClick={() => openCompanion(labels.askCompanion)}
+                onClick={() => openCompanion(companionPromptForArticle(null))}
               >
                 {labels.askCompanion}
               </button>
@@ -231,7 +231,7 @@ export function AppPortalKnowledgePanel({
               message={labels.emptyBody}
               primaryAction={{
                 label: labels.askCompanion,
-                onClick: () => openCompanion(labels.askCompanion),
+                onClick: () => openCompanion(companionPromptForArticle(null)),
               }}
             />
           ) : null}

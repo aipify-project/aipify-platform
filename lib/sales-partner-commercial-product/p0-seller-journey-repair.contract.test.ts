@@ -231,6 +231,9 @@ const welcome = read("components/app/sales-partner-commercial/SellerApplicationS
 assert.match(welcome, /sellerApplicantFirstName/);
 assert.match(welcome, /applicationReference/);
 assert.match(welcome, /SellerWelcomeKompisButton/);
+assert.match(welcome, /query=\{`\$\{labels\.askKompis\}:/);
+const welcomeButton = read("components/app/sales-partner-commercial/SellerWelcomeKompisButton.tsx");
+assert.match(welcomeButton, /dispatchOpenKompis\(query \?\? label\)/);
 assert.match(welcome, /submittedRegistration/);
 assert.match(welcome, /cancelledTitle/);
 assert.match(welcome, /registryCancelled/);

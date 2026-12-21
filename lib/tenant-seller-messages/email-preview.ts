@@ -41,6 +41,7 @@ const SUBJECTS: Record<TenantSellerEmailTemplateKey, Record<string, string>> = {
     da: "Ny besked fra {{company}}",
     pl: "Nowa wiadomość od {{company}}",
     uk: "Нове повідомлення від {{company}}",
+    es: "Nuevo mensaje de {{company}}",
   },
   announcement_published: {
     en: "Announcement from {{company}}",
@@ -49,6 +50,7 @@ const SUBJECTS: Record<TenantSellerEmailTemplateKey, Record<string, string>> = {
     da: "Meddelelse fra {{company}}",
     pl: "Ogłoszenie od {{company}}",
     uk: "Оголошення від {{company}}",
+    es: "Anuncio de {{company}}",
   },
 };
 
@@ -60,6 +62,7 @@ const BODIES: Record<TenantSellerEmailTemplateKey, Record<string, string>> = {
     da: "Du har en ny sælgerbesked. Åbn Sales Partner-indbakken for at svare.",
     pl: "Masz nową wiadomość sprzedawcy. Otwórz skrzynkę Sales Partner, aby odpowiedzieć.",
     uk: "У вас нове повідомлення продавця. Відкрийте скриньку Sales Partner, щоб відповісти.",
+    es: "Tienes un nuevo mensaje de vendedor. Abre la bandeja de Sales Partner para responder.",
   },
   announcement_published: {
     en: "A company announcement is available in your seller inbox.",
@@ -68,11 +71,13 @@ const BODIES: Record<TenantSellerEmailTemplateKey, Record<string, string>> = {
     da: "En virksomhedsmeddelelse er tilgængelig i din sælgerindbakke.",
     pl: "Ogłoszenie firmowe jest dostępne w skrzynce sprzedawcy.",
     uk: "Оголошення компанії доступне у вашій скриньці продавця.",
+    es: "Hay un anuncio de la empresa en tu bandeja de vendedor.",
   },
 };
 
 function normalizeLocale(raw: string): string {
-  const base = raw.trim().toLowerCase().split("-")[0] || "en";
+  const base = raw.trim().toLowerCase().split("-")[0] ?? "";
+  if (!base) return "";
   if (base === "nb" || base === "nn") return "no";
   return base;
 }
@@ -106,8 +111,11 @@ export function previewTenantSellerEmail(
   const locale = normalizeLocale(input.locale);
   const subjectMap = SUBJECTS[input.templateKey];
   const bodyMap = BODIES[input.templateKey];
-  const subjectTemplate = subjectMap[locale] ?? subjectMap.en;
-  const bodyTemplate = bodyMap[locale] ?? bodyMap.en;
+  const subjectTemplate = (subjectMap[locale] ?? "").trim();
+  const bodyTemplate = (bodyMap[locale] ?? "").trim();
+  if (!subjectTemplate || !bodyTemplate) {
+    return { ok: false, reason: "missing_locale_copy", send: false };
+  }
   const vars = {
     company: input.companyDisplayName.trim() || "Company",
     ...(input.subjectVars ?? {}),
@@ -117,7 +125,7 @@ export function previewTenantSellerEmail(
   return {
     ok: true,
     send: false,
-    locale: subjectMap[locale] ? locale : "en",
+    locale,
     from: input.verifiedFrom.trim(),
     replyTo: input.verifiedReplyTo.trim(),
     subject: applyVars(subjectTemplate, vars),
