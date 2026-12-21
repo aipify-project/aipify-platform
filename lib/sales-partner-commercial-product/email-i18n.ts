@@ -203,9 +203,12 @@ const SELLER_INVITE_GREETING: Record<
   es: { named: "Hola {name},", empty: "¡Hola!" },
 };
 
-export function resolveSellerInviteGreeting(locale: string, firstName: string): string {
+export function resolveSellerInviteGreeting(
+  locale: string,
+  firstName: string,
+): string | null {
   const copy = SELLER_INVITE_GREETING[locale as SalesPartnerEmailLocale];
-  if (!copy) return "";
+  if (!copy) return null;
   const name = firstName.trim();
   if (!name) return copy.empty;
   return copy.named.replace("{name}", name);

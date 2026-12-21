@@ -10,7 +10,7 @@ import {
   transactionalEmailFooterEligibility,
 } from "@/lib/aipify-product-attribution/email-system-footer";
 import type { SalesPartnerWhiteLabelBranding } from "./white-label";
-import { SALES_PARTNER_EMAIL_COPY } from "./email-i18n";
+import { resolveSellerInviteGreeting, SALES_PARTNER_EMAIL_COPY } from "./email-i18n";
 
 export type SalesPartnerEmailAudience = "seller" | "tenant_admin" | "buyer" | "employee";
 
@@ -510,7 +510,7 @@ export function renderSalesPartnerSystemEmail(
   const template = getSalesPartnerEmailTemplate(input.templateKey);
   if (!template) return { ok: false, reason: "unknown_template" };
 
-  const vars = input.variables ?? {};
+  let vars: Record<string, string> = { ...(input.variables ?? {}) };
   const overrides = input.contentOverrides;
   const subjectSource =
     overrides?.subject?.trim() || pickLocale(template.defaultSubject, input.locale);
@@ -520,6 +520,19 @@ export function renderSalesPartnerSystemEmail(
     overrides?.ctaLabel?.trim() || pickLocale(template.defaultCtaLabel, input.locale);
   if (!subjectSource || !introSource || !ctaLabelSource) {
     return { ok: false, reason: "missing_locale_copy" };
+  }
+  const greetingRequired = [subjectSource, introSource, ctaLabelSource].some((source) =>
+    /\{greeting\}|\{\{\s*greeting\s*\}\}/.test(source),
+  );
+  if (greetingRequired && !(vars.greeting ?? "").trim()) {
+    const resolvedGreeting = resolveSellerInviteGreeting(
+      input.locale,
+      (vars.first_name || vars.seller_name || "").trim(),
+    );
+    if (!resolvedGreeting) {
+      return { ok: false, reason: "missing_locale_copy" };
+    }
+    vars = { ...vars, greeting: resolvedGreeting };
   }
   const subject = applyVars(subjectSource, vars).replace(
     /&lt;|&gt;|&amp;|&quot;|&#39;/g,

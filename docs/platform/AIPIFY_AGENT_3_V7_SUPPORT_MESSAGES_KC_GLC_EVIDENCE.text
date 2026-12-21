@@ -76,6 +76,7 @@ Support customer mail, intake confirmation, and reply subjects follow the recipi
 Guest reply page titles follow ticket locale when Core returns a locale hint; otherwise the visitor language is kept.
 Recruitment settings keep a well-formed operator locale instead of coercing it to English.
 Email studio logo save keeps persisted program locales and does not rewrite missing branding to English-only.
+Seller invite rendering fails closed when greeting copy is missing and does not send a blank greeting.
 
 NOT DONE
 Authenticated E2E
