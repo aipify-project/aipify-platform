@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { parseAppPublishedKnowledgeList } from "@/lib/app-portal/published-knowledge";
 import { listPublishedAppKnowledgeFromCore } from "@/lib/app-portal/published-knowledge/load";
 import { isMissingPublishedKnowledgeContract } from "@/lib/app-portal/published-knowledge/rpc-error";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -15,7 +16,8 @@ export async function GET(request: Request) {
     }
 
     const { searchParams } = new URL(request.url);
-    const locale = (searchParams.get("locale") ?? "en").trim().toLowerCase() || "en";
+    const requestedLocale = (searchParams.get("locale") ?? "").trim().toLowerCase();
+    const locale = requestedLocale || (await getLocale());
     const { data, error } = await supabase.rpc("list_app_portal_published_knowledge", {
       p_locale: locale,
       p_category: searchParams.get("category") || null,
