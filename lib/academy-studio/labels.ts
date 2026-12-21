@@ -234,5 +234,9 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
     chapterImageUploadUnavailable: t(`${namespace}.chapterImageUploadUnavailable`),
     participantsHelp: t(`${namespace}.participantsHelp`),
     numericUnverified: t(`${namespace}.numericUnverified`),
+    prepareLanguageVersion: t(`${namespace}.prepareLanguageVersion`),
+    translationPlanReady: t(`${namespace}.translationPlanReady`),
+    translationPlanFailed: t(`${namespace}.translationPlanFailed`),
+    translationReviewRequired: t(`${namespace}.translationReviewRequired`),
   };
 }

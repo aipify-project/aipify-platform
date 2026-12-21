@@ -42,7 +42,7 @@ test("Studio product-first copy exists in every active locale", () => {
       academyStudio?: Record<string, string>;
       sellers?: { live?: Record<string, string> };
     };
-    for (const key of ["selectProduct", "productFirstHelp", "passMarkLabel", "openOwnProducts", "participantsHelp", "chapterImageUploadUnavailable", "numericUnverified"]) {
+    for (const key of ["selectProduct", "productFirstHelp", "passMarkLabel", "openOwnProducts", "participantsHelp", "chapterImageUploadUnavailable", "numericUnverified", "prepareLanguageVersion", "translationPlanReady", "translationReviewRequired"]) {
       assert.ok(academy.academyStudio?.[key]?.trim(), `${locale} academy ${key}`);
       assert.ok(platform.academyStudio?.[key]?.trim(), `${locale} platform studio ${key}`);
     }

@@ -308,7 +308,11 @@
     "chapterImageLibrary": "Velg fra mediebibliotek",
     "participantsHelp": "Deltakere viser hvem som tar hvert kurs, fremdriften og gjeldende leksjon. Ansatte og selgere holdes atskilt etter lisens og rolle.",
     "chapterImageUploadUnavailable": "Direkte bildeopplasting er ikke tilgjengelig ennå. Velg et bilde fra mediebiblioteket eller lim inn en bilde-URL.",
-    "numericUnverified": "Ikke verifisert"
+    "numericUnverified": "Ikke verifisert",
+    "prepareLanguageVersion": "Forbered språkversjon",
+    "translationPlanReady": "Språkversjon er klar til gjennomgang: {count} tekstenheter.",
+    "translationPlanFailed": "Språkversjonen kunne ikke forberedes. Prøv igjen.",
+    "translationReviewRequired": "Gjennomgå teksten før publisering. Ingenting publiseres automatisk."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

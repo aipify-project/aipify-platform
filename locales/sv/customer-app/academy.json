@@ -308,7 +308,11 @@
     "chapterImageLibrary": "Välj från mediabibliotek",
     "participantsHelp": "Deltagare visar vem som går varje kurs, framstegen och aktuell lektion. Anställda och säljare hålls åtskilda efter licens och roll.",
     "chapterImageUploadUnavailable": "Direkt bilduppladdning är inte tillgänglig ännu. Välj en bild från mediabiblioteket eller klistra in en bild-URL.",
-    "numericUnverified": "Inte verifierad"
+    "numericUnverified": "Inte verifierad",
+    "prepareLanguageVersion": "Förbered språkversion",
+    "translationPlanReady": "Språkversionen är klar för granskning: {count} textenheter.",
+    "translationPlanFailed": "Språkversionen kunde inte förberedas. Försök igen.",
+    "translationReviewRequired": "Granska texten innan publicering. Inget publiceras automatiskt."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

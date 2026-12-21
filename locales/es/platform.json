@@ -5439,6 +5439,10 @@
     "chapterImageLibrary": "Elegir de la biblioteca de medios",
     "participantsHelp": "Participantes muestra quién realiza cada curso, el progreso y la lección actual. Empleados y vendedores permanecen separados según licencia y rol.",
     "chapterImageUploadUnavailable": "La carga directa de imágenes aún no está disponible. Elija una imagen de la biblioteca multimedia o pegue una URL de imagen.",
-    "numericUnverified": "No verificado"
+    "numericUnverified": "No verificado",
+    "prepareLanguageVersion": "Preparar versión de idioma",
+    "translationPlanReady": "La versión de idioma está lista para revisión: {count} unidades de texto.",
+    "translationPlanFailed": "No se pudo preparar la versión de idioma. Inténtelo de nuevo.",
+    "translationReviewRequired": "Revise el texto antes de publicar. Nada se publica automáticamente."
   }
 }

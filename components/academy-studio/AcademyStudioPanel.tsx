@@ -1378,6 +1378,8 @@ function CourseRow({
   onEditLanguage: (value: string) => void;
   onPreview: () => void;
 }) {
+  const [translationTarget, setTranslationTarget] = useState("");
+  const [translationBusy, setTranslationBusy] = useState(false);
   const publishPayload = isCompanyPublisher
     ? {
         course_id: course.id,
@@ -1607,6 +1609,63 @@ function CourseRow({
                 >
                   {labels.archiveCourse ?? labels.archiveCategory ?? labels.unpublishCourse}
                 </button>
+              ) : null}
+              {languages.filter((language) => language !== course.language).length > 0 ? (
+                <div className="flex flex-wrap items-center gap-2">
+                  <AcademyStudioSelect
+                    value={translationTarget}
+                    onChange={setTranslationTarget}
+                    label={labels.prepareLanguageVersion ?? labels.table.language}
+                    placeholder={labels.prepareLanguageVersion ?? labels.table.language}
+                    options={languages
+                      .filter((language) => language !== course.language)
+                      .map((language) => ({
+                        value: language,
+                        label: studioLanguageLabel(language, labels, locale),
+                      }))}
+                  />
+                  <button
+                    type="button"
+                    disabled={!translationTarget || translationBusy || busyId === course.id}
+                    onClick={() => {
+                      void (async () => {
+                        setTranslationBusy(true);
+                        try {
+                          const res = await fetch("/api/academy-studio/translate", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                              surface,
+                              course_id: course.id,
+                              target_locales: [translationTarget],
+                              scope: "course",
+                            }),
+                          });
+                          const data = (await res.json().catch(() => ({}))) as {
+                            ok?: boolean;
+                            plan?: { unitCount?: number };
+                          };
+                          if (!res.ok || data.ok !== true) {
+                            onNotice(labels.translationPlanFailed ?? labels.saveFailed ?? labels.youDecide);
+                            return;
+                          }
+                          const ready = (labels.translationPlanReady ?? labels.saved ?? labels.youDecide).replace(
+                            "{count}",
+                            String(data.plan?.unitCount ?? 0),
+                          );
+                          onNotice(
+                            `${ready} ${labels.translationReviewRequired ?? ""}`.trim(),
+                          );
+                        } finally {
+                          setTranslationBusy(false);
+                        }
+                      })();
+                    }}
+                    className="text-xs font-medium text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
+                  >
+                    {labels.prepareLanguageVersion ?? labels.table.language}
+                  </button>
+                </div>
               ) : null}
               {isSuper ? (
                 <button

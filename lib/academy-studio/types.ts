@@ -249,4 +249,8 @@ export type AcademyStudioLabels = {
   chapterImageUploadUnavailable?: string;
   participantsHelp?: string;
   numericUnverified?: string;
+  prepareLanguageVersion?: string;
+  translationPlanReady?: string;
+  translationPlanFailed?: string;
+  translationReviewRequired?: string;
 };

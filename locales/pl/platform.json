@@ -11974,6 +11974,10 @@
     "chapterImageLibrary": "Wybierz z biblioteki multimediów",
     "participantsHelp": "Uczestnicy pokazują, kto przechodzi każdy kurs, postęp i bieżącą lekcję. Pracownicy i sprzedawcy pozostają rozdzieleni według licencji i roli.",
     "chapterImageUploadUnavailable": "Bezpośrednie przesyłanie obrazu nie jest jeszcze dostępne. Wybierz obraz z biblioteki multimediów albo wklej adres URL obrazu.",
-    "numericUnverified": "Niezweryfikowane"
+    "numericUnverified": "Niezweryfikowane",
+    "prepareLanguageVersion": "Przygotuj wersję językową",
+    "translationPlanReady": "Wersja językowa jest gotowa do przeglądu: {count} jednostek tekstu.",
+    "translationPlanFailed": "Nie udało się przygotować wersji językowej. Spróbuj ponownie.",
+    "translationReviewRequired": "Przejrzyj tekst przed publikacją. Nic nie jest publikowane automatycznie."
   }
 }

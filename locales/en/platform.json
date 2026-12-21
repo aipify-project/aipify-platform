@@ -11977,6 +11977,10 @@
     "chapterImageLibrary": "Choose from media library",
     "participantsHelp": "Participants shows who is taking each course, their progress, and the current lesson. Employees and sellers stay separate according to license and role.",
     "chapterImageUploadUnavailable": "Direct image upload is not available yet. Choose an image from the media library or paste an image URL.",
-    "numericUnverified": "Not verified"
+    "numericUnverified": "Not verified",
+    "prepareLanguageVersion": "Prepare language version",
+    "translationPlanReady": "Language version prepared for review: {count} text units.",
+    "translationPlanFailed": "The language version could not be prepared. Try again.",
+    "translationReviewRequired": "Review the text before publishing. Nothing is published automatically."
   }
 }
