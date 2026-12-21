@@ -9,29 +9,34 @@ export default async function SalesPartnerHelpGettingStartedPage() {
   return renderAppSellerSection({
     titleKey: "helpGettingStartedTitle",
     subtitleKey: "helpGettingStartedIntro",
-    children: ({ t }) => {
+    children: ({ t, tApp }) => {
       const p = "partnersPortal.certifiedSalesPartner.guides.gettingStarted";
+      const steps = Object.fromEntries(
+        STEP_IDS.map((id) => [
+          id,
+          {
+            title: t(`${p}.steps.${id}.title`),
+            body: t(`${p}.steps.${id}.body`),
+          },
+        ]),
+      ) as Record<(typeof STEP_IDS)[number], { title: string; body: string }>;
+      steps.share = {
+        title: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareTitle"),
+        body: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareBody"),
+      };
       return (
         <CertifiedSalesPartnerGettingStartedPanel
           hideHeader
           labels={{
             title: t(`${p}.title`),
-            intro: t(`${p}.intro`),
+            intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpGettingStartedIntro"),
             dailyGoalNote: t(`${p}.dailyGoalNote`),
             stepLabel: t(`${p}.stepLabel`),
             openStep: t(`${p}.openStep`),
             motivation: t(`${p}.motivation`),
             done: t(`${p}.done`),
             pending: t(`${p}.pending`),
-            steps: Object.fromEntries(
-              STEP_IDS.map((id) => [
-                id,
-                {
-                  title: t(`${p}.steps.${id}.title`),
-                  body: t(`${p}.steps.${id}.body`),
-                },
-              ]),
-            ) as Record<(typeof STEP_IDS)[number], { title: string; body: string }>,
+            steps,
           }}
         />
       );

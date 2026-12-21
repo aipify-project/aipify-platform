@@ -96,11 +96,21 @@ export default async function SalesPartnerLinksPage() {
       labels.howItWorks = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksHowItWorks");
       labels.existingTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksTitle");
       labels.existingEmpty = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksEmpty");
+      const guide = buildLinkGuide(t);
       return (
         <CertifiedSalesPartnerLinkPanel
           labels={labels}
           locale={locale}
-          attribution={buildLinkGuide(t)}
+          attribution={{
+            ...guide,
+            title: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksGuideTitle"),
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksGuideBody"),
+            recordedTitle: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksRecordedTitle"),
+            recordedBody: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksRecordedBody"),
+            visitsNote: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksVisitsNote"),
+            flowTitle: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksFlowTitle"),
+            flowBody: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksFlowBody"),
+          }}
         />
       );
     },

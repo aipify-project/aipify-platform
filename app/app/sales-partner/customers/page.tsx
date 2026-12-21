@@ -36,6 +36,9 @@ export default async function SalesPartnerCustomersPage() {
       labels.qualificationNote = tApp(
         "customerApp.salesPartnerCommercial.approvedSeller.customersQualificationNote",
       );
+      labels.registeredCol = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersRegisteredCol",
+      );
       return (
         <CertifiedSalesPartnerCustomersPanel
           labels={labels}

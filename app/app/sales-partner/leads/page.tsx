@@ -13,6 +13,15 @@ export default async function SalesPartnerLeadsPage() {
       const labels = buildCspLeadsLabels(t);
       labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsTitle");
       labels.intro = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsIntro");
+      labels.searchLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsSearchLabel");
+      labels.noMatchTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsNoMatchTitle");
+      labels.loadError = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsLoadError");
+      labels.expiresCol = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsExpiresCol");
+      labels.stage = {
+        ...labels.stage,
+        window_open: tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsStageOpen"),
+        window_expired: tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsStageExpired"),
+      };
       return (
         <CertifiedSalesPartnerLeadsPanel
           labels={labels}

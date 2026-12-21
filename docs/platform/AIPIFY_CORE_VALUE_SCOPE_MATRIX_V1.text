@@ -506,6 +506,8 @@ Personal referral asks to select a company only when more than one authorized pr
 Landing visits stay not measured until Core stores a verified visit count. Registrations and sales stay distinct.
 Sales Partner display names and public destination /sales-partner are ready for Core keys
 sales_partner and sales_partner_commercial. Agent 2 does not publish SALE catalog rows.
+APP link help, getting-started, commission renewals, and list search copy use seller terms rather than Leads/partner/attribution jargon.
+Link deactivate uses an in-page confirmation with confirm and cancel. English portalStructure nav still says Leads because changing that namespace would mark the full English portalStructure scope.
 
 V7-SALE | Production csp_sales_products read-only 2026-12-21
 kompis_web and kompis_bedrift: published true, publish_sale true.

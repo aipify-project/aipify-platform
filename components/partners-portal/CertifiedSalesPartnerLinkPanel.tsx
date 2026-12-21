@@ -69,6 +69,7 @@ export type CspLinkLabels = {
   productCol: string;
   allProducts: string;
   deactivateConfirm: string;
+  deactivateCancel: string;
   social: CspSocialPickerLabels;
 };
 
@@ -111,6 +112,7 @@ export function CertifiedSalesPartnerLinkPanel({
   const [copied, setCopied] = useState(false);
   const [pending, setPending] = useState(false);
   const [deactivatingCode, setDeactivatingCode] = useState<string | null>(null);
+  const [confirmDeactivateCode, setConfirmDeactivateCode] = useState<string | null>(null);
   const [social, setSocial] = useState<CspSocialPlatform[]>([]);
   const [otherChannel, setOtherChannel] = useState<string>("referral_link");
   const [productKey, setProductKey] = useState("");
@@ -292,6 +294,39 @@ export function CertifiedSalesPartnerLinkPanel({
         {linksState.phase === "ready" && linksState.links.length === 0 ? (
           <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">{labels.existingEmpty}</p>
         ) : null}
+        {confirmDeactivateCode ? (
+          <div
+            className="mt-4 rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface-muted,#F7F6F3)] p-4"
+            role="alertdialog"
+            aria-labelledby="csp-deactivate-confirm-title"
+          >
+            <p id="csp-deactivate-confirm-title" className="text-sm text-[color:var(--aipify-text-primary)]">
+              {labels.deactivateConfirm}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={Boolean(deactivatingCode) || pending}
+                onClick={() => {
+                  const code = confirmDeactivateCode;
+                  setConfirmDeactivateCode(null);
+                  void onDeactivate(code);
+                }}
+                className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-3 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                {labels.deactivate}
+              </button>
+              <button
+                type="button"
+                disabled={Boolean(deactivatingCode) || pending}
+                onClick={() => setConfirmDeactivateCode(null)}
+                className="inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] px-3 text-sm font-semibold disabled:opacity-50"
+              >
+                {labels.deactivateCancel}
+              </button>
+            </div>
+          </div>
+        ) : null}
         {linksState.phase === "ready" && linksState.links.length > 0 ? (
           <div className="mt-4 overflow-x-auto">
             <table className="min-w-full text-left text-sm">
@@ -347,11 +382,7 @@ export function CertifiedSalesPartnerLinkPanel({
                           <button
                             type="button"
                             disabled={deactivatingCode === link.code || pending}
-                            onClick={() => {
-                              if (window.confirm(labels.deactivateConfirm)) {
-                                void onDeactivate(link.code);
-                              }
-                            }}
+                            onClick={() => setConfirmDeactivateCode(link.code)}
                             className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
                             aria-label={labels.deactivate}
                           >

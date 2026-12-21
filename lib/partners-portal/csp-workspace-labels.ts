@@ -1286,6 +1286,7 @@ export function buildCspLinkLabels(t: Translator): CspLinkLabels {
     productCol: k("productCol"),
     allProducts: k("allProducts"),
     deactivateConfirm: k("deactivateConfirm"),
+    deactivateCancel: t(`${CSP_NS}.bank.cancel`),
     social: {
       legend: s("legend"),
       hint: s("hint"),

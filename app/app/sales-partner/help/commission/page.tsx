@@ -9,7 +9,7 @@ export default async function SalesPartnerHelpCommissionPage() {
   return renderAppSellerSection({
     titleKey: "helpCommissionTitle",
     subtitleKey: "helpCommissionIntro",
-    children: ({ t }) => {
+    children: ({ t, tApp }) => {
       const p = "partnersPortal.certifiedSalesPartner.guides.commission";
       return (
         <article className="space-y-6">
@@ -23,7 +23,9 @@ export default async function SalesPartnerHelpCommissionPage() {
                   {t(`${p}.topics.${id}.title`)}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#667085]">
-                  {t(`${p}.topics.${id}.body`)}
+                  {id === "renewals"
+                    ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody")
+                    : t(`${p}.topics.${id}.body`)}
                 </p>
               </section>
             ))}
