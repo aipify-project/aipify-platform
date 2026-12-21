@@ -208,7 +208,7 @@
       "pageLoadError": "Sidan kunde inte laddas. Försök igen om en stund."
     },
     "businessPackSettings": {
-      "eyebrow": "BUSINESS PACK-HANTERING",
+      "eyebrow": "PAKETHANTERING",
       "title": "Paket-inställningar",
       "description": "Hantera konfiguration, åtkomst och aktivering för dina installerade paket.",
       "breadcrumbBusinessPacks": "Paket",
@@ -241,7 +241,7 @@
         },
         "activationFailed": {
           "title": "Aktivering kräver uppmärksamhet",
-          "body": "Aipify kunde inte slutföra aktiveringen. Problemet har loggats och Platform Admin har meddelats."
+          "body": "Aipify kunde inte slutföra aktiveringen. Problemet har loggats och plattformsadministratören har meddelats."
         },
         "suspended": {
           "title": "Åtkomst suspenderad",
@@ -5903,7 +5903,7 @@
       }
     },
     "businessPackSuccess": {
-      "title": "Paket Framgång Center",
+      "title": "Framgångscenter för paket",
       "subtitle": "Maximera värdet av dina installerade paket genom antagandeinsikter, ombordstigningsvägledning och bästa praxis rekommendationer.",
       "loading": "Aipify granskar din framgångsresa för paket...",
       "principle": "Aipify ger rekommendationer och insikter – organisationer är fortfarande ansvariga för implementeringen.",
@@ -5922,7 +5922,7 @@
       },
       "dashboard": {
         "installedPacks": "Installerade paket",
-        "overallAdoptionScore": "Övergripande adoption Score",
+        "overallAdoptionScore": "Övergripande införandepoäng",
         "mostActivePacks": "De flesta aktiva paket",
         "underutilizedPacks": "Underutnyttjad paket",
         "recommendedNextActions": "Rekommenderas nästa åtgärder",
@@ -5976,7 +5976,7 @@
         "firstReportGenerated": "Första rapporten genererad",
         "recommendedSetupCompleted": "Rekommenderad setup färdigställd",
         "teamTrainingCompleted": "Teamträning slutförd",
-        "adoptionThresholdReached": "Adoption tröskeln nådde"
+        "adoptionThresholdReached": "Tröskeln för införande har nåtts"
       },
       "onboarding": {
         "initialSetup": "Fullständig första setup",
@@ -6139,9 +6139,9 @@
         "reviewStatus": "Granskningsstatus",
         "periodFrom": "Aktivitet sedan",
         "all": "Alla",
-        "lowAdoption": "Låg adoption",
-        "healthyAdoption": "Hälsosam adoption",
-        "highAdoption": "Hög adoption"
+        "lowAdoption": "Lågt införande",
+        "healthyAdoption": "Hälsosamt införande",
+        "highAdoption": "Högt införande"
       },
       "dashboard": {
         "totalInstalled": "Totalt installerat paket",
@@ -6153,7 +6153,7 @@
         "upcomingReviews": "Kommande recensioner",
         "installedPacks": "Installerade paket",
         "lifecycleTimeline": "Livscykel tidslinje",
-        "reviewCenter": "Recension Center",
+        "reviewCenter": "Granskningscenter",
         "governance": "Paket styrning"
       },
       "card": {
@@ -6169,7 +6169,7 @@
         "viewDetails": "Visa detaljer"
       },
       "review": {
-        "title": "Lifecycle Review",
+        "title": "Livscykelgranskning",
         "quarterly": "Kvartalsvis recension",
         "annual": "Årlig recension",
         "onDemand": "On-demand recension",
@@ -6221,7 +6221,7 @@
         "installationCompleted": "Installation färdigställd →",
         "reviewConducted": "Recensioner genomförda",
         "retirementInitiated": "Pensionering initierad",
-        "stageUpdated": "Lifecycle stage uppdaterad →"
+        "stageUpdated": "Livscykelsteg uppdaterat"
       },
       "recommendations": {
         "scheduleOptimizationReview": "Schema optimering översyn",
@@ -6259,9 +6259,9 @@
         "roiIndicator": "Avkastningsindikator",
         "adoptionStatus": "Användningsstatus",
         "all": "Alla",
-        "lowAdoption": "Låg adoption",
-        "healthyAdoption": "Hälsosam adoption",
-        "highAdoption": "Hög adoption"
+        "lowAdoption": "Lågt införande",
+        "healthyAdoption": "Hälsosamt införande",
+        "highAdoption": "Högt införande"
       },
       "dashboard": {
         "totalEstimatedValue": "Totalt uppskattat värde genererat",
@@ -6350,7 +6350,7 @@
       "loading": "Aipify förbereder kommandocentret för dina paket…",
       "principle": "Organisationer är fortfarande ansvariga för alla operativa beslut - Aipifys rekommendationer är rådgivande.",
       "emptyTitle": "Inga paket-insikter är tillgängliga än.",
-      "emptyBody": "Aipify Command Center samlar ditt ekosystem av paket i en enhetlig upplevelse.",
+      "emptyBody": "Aipify samlar ditt ekosystem av paket i en enhetlig upplevelse.",
       "emptyCta": "Utforska paket",
       "accessDenied": "Kommandocentret för paket är inte tillgängligt för din roll.",
       "filters": {
@@ -6363,9 +6363,9 @@
         "priorityLevel": "Prioriterad nivå |",
         "periodFrom": "Aktivitet sedan",
         "all": "Alla",
-        "lowAdoption": "Låg adoption",
-        "healthyAdoption": "Hälsosam adoption",
-        "highAdoption": "Hög adoption"
+        "lowAdoption": "Lågt införande",
+        "healthyAdoption": "Hälsosamt införande",
+        "highAdoption": "Högt införande"
       },
       "dashboard": {
         "totalInstalled": "Totalt installerat paket",
@@ -6378,7 +6378,7 @@
         "recommendedActions": "Rekommenderade åtgärder",
         "ecosystemStatus": "Ekosystemstatus",
         "healthOverview": "Paket hälsoöversikt",
-        "commandInsights": "Command Center insikter",
+        "commandInsights": "Insikter från kommandocentret",
         "timeline": "Paket tidslinje"
       },
       "card": {
@@ -6482,7 +6482,7 @@
       "dashboard": {
         "healthScore": "Ekosystem hälsa poäng",
         "relationshipMap": "Paket relation kart",
-        "coverageOverview": "Ekosystem täckning överview",
+        "coverageOverview": "Översikt över ekosystemets täckning",
         "crossUtilization": "Cross-pack utnyttjande poäng",
         "opportunities": "Ekosystem möjligheter |",
         "risks": "Ekosystem riskerar",
@@ -6535,7 +6535,7 @@
       },
       "opportunities": {
         "greaterValueTogether": "Befintliga paket kan ge större värde tillsammans",
-        "ecosystemTraining": "Ytterligare utbildning kan förbättra ekosystem adoption",
+        "ecosystemTraining": "Ytterligare utbildning kan förbättra införandet i ekosystemet",
         "expandCrossFunctional": "Korsfunktionella arbetsflöden kan utvidgas",
         "strengthenGovernance": "Styrningspraxis kan stärka ekosystemprestanda",
         "improveExecutiveVisibility": "Verkställande synlighet kan förbättra"
@@ -6544,11 +6544,11 @@
         "underutilizedPacks": "Underutnyttjad paket",
         "missingOwnership": "Saknade ägarskap",
         "duplicateCapabilities": "Duplicera kapaciteter",
-        "fragmentedAdoption": "Fragmenterad adoption",
+        "fragmentedAdoption": "Fragmenterat införande",
         "lowIntegration": "Låg integration mellan team"
       },
       "recommendations": {
-        "encourageCrossFunctional": "Uppmuntra tvärfunktionell adoption",
+        "encourageCrossFunctional": "Uppmuntra tvärfunktionellt införande",
         "reviewEcosystemOwnership": "Granska ekosystem ägande tilldelningar",
         "strengthenCollaboration": "Stärka paket samarbete",
         "expandEcosystemLearning": "Utöka initiativ för ekosysteminlärning",
@@ -6558,7 +6558,7 @@
       "timelineEvents": {
         "packAdded": "Nytt paket tillade",
         "relationshipStrengthened": "Förhållandet stärks",
-        "adoptionImproved": "Adoption förbättring",
+        "adoptionImproved": "Förbättrat införande",
         "optimizationCompleted": "Optimeringsinitiativet slutfört",
         "ecosystemReview": "Ekosystemrecension genomförd",
         "valueMilestone": "Värde milstolpe uppnådde"
@@ -6575,12 +6575,12 @@
     },
     "businessPackAutomation": {
       "title": "Automationscenter för paket",
-      "subtitle": "Upptäck, styra och optimera paket-automationer med mänskligt godkännande och transparent tillsyn.",
-      "loading": "Aipify granskar dina paket-automationer...",
+      "subtitle": "Upptäck, styr och optimera automationer för paket med mänskligt godkännande och transparent tillsyn.",
+      "loading": "Aipify granskar automationerna för dina paket…",
       "principle": "Organisationer är fortfarande ansvariga för att möjliggöra automationer – Aipifys rekommendationer är rådgivande och uttryckligt godkännande krävs alltid.",
       "emptyTitle": "Inga automatiseringsinsikter finns ännu.",
       "emptyBody": "Aipify hjälper organisationer att upptäcka automatiseringsmöjligheter samtidigt som man behåller mänsklig kontroll.",
-      "emptyCta": "Utforska Automation Opportunities",
+      "emptyCta": "Utforska möjligheter till automation",
       "accessDenied": "Automationscentret för paket är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök automationer...",
@@ -6620,7 +6620,7 @@
         "approve": "Godkänn automation"
       },
       "approval": {
-        "title": "Automation godkännande",
+        "title": "Godkännande av automation",
         "notes": "Styrning inte",
         "reviewSchedule": "Recensionsschema",
         "submit": "Inlämningsgodkännande",
@@ -6640,9 +6640,9 @@
         "support": "Stöd automationer",
         "governance": "Styrning automationer",
         "executive": "Ledningsautomationer",
-        "notification": "Anmälan automations",
-        "businessPack": "Paket automationer",
-        "customerSuccess": "Kundsucces automations",
+        "notification": "Aviseringsautomationer",
+        "businessPack": "Automationer för paket",
+        "customerSuccess": "Automationer för kundframgång",
         "custom": "Anpassade automationer"
       },
       "healthStatuses": {
@@ -6655,7 +6655,7 @@
         "automateNotifications": "Automatisera återkommande meddelanden",
         "introduceApprovals": "Introducera godkännande arbetsflöden",
         "expandSuccessful": "Utöka framgångsrika automationer",
-        "reviewFailing": "Granska misslyckande automations",
+        "reviewFailing": "Granska misslyckade automationer",
         "reduceManualEffort": "Minska manuell administrativ ansträngning",
         "explorePackAutomation": "Utforska paket automationsmöjligheter"
       },
@@ -6667,16 +6667,16 @@
         "expansionOpportunities": "Möjligheter för expansion"
       },
       "timelineEvents": {
-        "automationActivated": "Automation aktiverad →",
+        "automationActivated": "Automation aktiverad",
         "automationRecommended": "Automation rekommenderas",
         "reviewCompleted": "Recension färdigställd",
         "improvementImplemented": "Förbättring genomförd →",
         "recommendationAccepted": "Rekommendationen accepterade",
         "performanceMilestone": "Prestanda milstolpe uppnådda",
-        "automationRetired": "Automation pensionerad →"
+        "automationRetired": "Automation avvecklad"
       },
       "faq": {
-        "title": "Automatiseringscenter FAQ",
+        "title": "Vanliga frågor om automationscentret",
         "whatIs": "Vad är automationscentret?",
         "whatIsAnswer": "Automationscentret hjälper organisationer att upptäcka, styra och optimera automationer för paket.",
         "autoActivate": "Kan Aipify aktivera automationer automatiskt?",
@@ -6714,7 +6714,7 @@
         "executiveSummary": "Ledningssammanfattning",
         "governanceInsights": "Styrningsinsikter",
         "recommendedActions": "Styrelserekommendationer",
-        "timeline": "Governance Timeline",
+        "timeline": "Tidslinje för styrning",
         "healthOverview": "Styrningshälsa översikt"
       },
       "card": {
@@ -6732,7 +6732,7 @@
         "completeReview": "Fullständig styrning översyn"
       },
       "review": {
-        "title": "Governance Review",
+        "title": "Styrningsgranskning",
         "notes": "Styrning inte",
         "frequency": "Granskningsfrekvens",
         "submit": "Skicka recension",
@@ -6744,7 +6744,7 @@
         "healthy": "Hälsosam",
         "stable": "Stabil",
         "requiresReview": "Kräver granskning",
-        "governanceGapIdentified": "Governance gap identifierad"
+        "governanceGapIdentified": "Styrningslucka identifierad"
       },
       "healthStatuses": {
         "thriving": "Blomstrande",
@@ -6781,7 +6781,7 @@
         "governanceChange": "Styrning förändring rekord",
         "recommendationAccepted": "Styrelserekommendation accepterade",
         "governanceRiskIdentified": "Styrningsrisk identifierad",
-        "governanceMilestone": "Governance milstolpe uppnådde"
+        "governanceMilestone": "Styrningsmilstolpe uppnådd"
       },
       "faq": {
         "title": "Vanliga frågor om styrningscenter",
@@ -6907,7 +6907,7 @@
         "complianceImprovement": "Överensstämmelse förbättring genomförd"
       },
       "faq": {
-        "title": "Efterlevnadscenter FAQ",
+        "title": "Vanliga frågor om efterlevnadscentret",
         "whatIs": "Vad är efterlevnadscentret?",
         "whatIsAnswer": "Efterlevnadscentret hjälper organisationer att följa om paketen stämmer med policyer och att granska styrningen.",
         "legalAdvice": "Ger Aipify juridisk rådgivning?",
@@ -6923,8 +6923,8 @@
       "principle": "Aipify ger synlighet och rekommendationer - chefer är fortfarande ansvariga för alla investerings- och portföljbeslut.",
       "emptyTitle": "Inga paket-portföljinsikter finns tillgängliga än.",
       "emptyBody": "Aipify hjälper ledare att förstå det strategiska värdet av deras paket-ekosystem.",
-      "emptyCta": "Restauranger i närheten av paket Portfolio",
-      "accessDenied": "Exekutiv Portfolio Center-tillträde kräver ägaretillstånd eller ett uttryckligt bidrag.",
+      "emptyCta": "Granska portföljen av paket",
+      "accessDenied": "Åtkomst till det ledningsmässiga portföljcentret kräver ägargodkännande eller ett uttryckligt tillstånd.",
       "filters": {
         "search": "Sök paket...",
         "portfolioStatus": "Portföljstatus",
@@ -6936,19 +6936,19 @@
         "all": "Alla"
       },
       "dashboard": {
-        "portfolioHealthScore": "Portfolio hälsopoäng",
+        "portfolioHealthScore": "Portföljens hälsopoäng",
         "totalInstalled": "Total paket installerade",
         "totalActive": "Totalt aktivt paket",
         "totalValueRealized": "Totalt uppskattat värde realiserat",
         "packsRequiringAttention": "Paket kräver verkställande uppmärksamhet",
-        "portfolioGrowthTrend": "Portfolio tillväxt trend",
+        "portfolioGrowthTrend": "Portföljens tillväxttrend",
         "executiveSummary": "Ledningssammanfattning",
         "portfolioOverview": "Portföljöversikt",
-        "portfolioInsights": "Portfolio insikter",
+        "portfolioInsights": "Portföljinsikter",
         "recommendedActions": "Portföljrekommendationer",
-        "timeline": "Portfolio tidslinje",
+        "timeline": "Portföljens tidslinje",
         "healthOverview": "Ledningsöversikt över paket",
-        "maturityLevel": "Portfolio mognadsnivå"
+        "maturityLevel": "Portföljens mognadsnivå"
       },
       "overview": {
         "installedPacks": "Installerade paket",
@@ -6956,7 +6956,7 @@
         "governanceOverview": "Styrningsöversikt",
         "complianceOverview": "Överensstämmelse översikt",
         "valueOverview": "Värdeöversikt",
-        "lifecycleOverview": "Lifecycle överview",
+        "lifecycleOverview": "Översikt över livscykeln",
         "ecosystemOverview": "Ecosystem-översikt"
       },
       "card": {
@@ -6972,7 +6972,7 @@
         "completeReview": "Fullständig verkställande recension"
       },
       "review": {
-        "title": "Executive Portfölj Review",
+        "title": "Ledningsmässig portföljgranskning",
         "notes": "Styrning inte",
         "reviewType": "Granska typ |",
         "reviewOutcome": "Granska resultat →",
@@ -7032,11 +7032,11 @@
         "strongestRoi": "Paket med starkast ROI",
         "governanceAttention": "Paket som kräver styrning uppmärksamhet",
         "optimizationOpportunities": "Framväxande optimeringsmöjligheter",
-        "maturityObservations": "Portfolio mognad observationer"
+        "maturityObservations": "Observationer om portföljens mognad"
       },
       "timelineEvents": {
         "packIntroduced": "Nytt paket introducerades",
-        "portfolioReviewCompleted": "Portfolio Review slutförd",
+        "portfolioReviewCompleted": "Portföljgranskning slutförd",
         "governanceImprovement": "Styrningsförbättring genomförd →",
         "valueMilestone": "Värde milstolpe uppnådde",
         "strategicDecision": "Strategiskt beslut registrerat",
@@ -7044,12 +7044,12 @@
       },
       "faq": {
         "title": "Vanliga frågor om ledningsportfölj",
-        "whatIs": "Vad är Executive Portfolio Center?",
+        "whatIs": "Vad är det ledningsmässiga portföljcentret?",
         "whatIsAnswer": "Det ledningsmässiga portföljcentret ger ledare en strategisk översikt över prestanda, värde och styrning för paket i hela organisationen.",
         "investmentDecisions": "Gör Aipify investeringsbeslut?",
         "investmentDecisionsAnswer": "Nej. Aipify ger synlighet och rekommendationer medan chefer fortfarande ansvarar för alla investerings- och portföljbeslut.",
         "whyOversight": "Varför är portföljsyn viktigt?",
-        "whyOversightAnswer": "Portfolio tillsyn hjälper organisationer att maximera värdet, stärka styrningen och säkerställa att paket fortsätter att stödja strategiska mål."
+        "whyOversightAnswer": "Portföljtillsyn hjälper organisationer att maximera värdet, stärka styrningen och säkerställa att paketen fortsätter att stödja strategiska mål."
       }
     },
     "enterpriseBenchmarking": {
@@ -8490,7 +8490,7 @@
       "planAndAccess": "Plan och åtkomst",
       "relatedPacks": "Relaterade paket",
       "comingLaterTitle": "Kommer senare",
-      "comingLaterBody": "Detta paket är synligt för planering. Kontakta Aipify när organisationen är redo för enterprise-lansering.",
+      "comingLaterBody": "Detta paket är synligt för planering. Kontakta Aipify när organisationen är redo för lansering i hela verksamheten.",
       "contactAipify": "Kontakta Aipify",
       "unavailableTitle": "Paket otillgänglig",
       "unavailableBody": "Aipify kunde inte hitta detta paket i katalogen. Utforska tillgängliga paket eller kontakta Aipify för vägledning.",

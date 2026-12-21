@@ -4540,7 +4540,7 @@
         "recommendedNextActions": "Próximo recomendado Acciones específicas",
         "successMilestones": "Hitos de éxito",
         "learningOpportunities": "Aprender oportunidades",
-        "adoptionInsights": "Insights de adopción",
+        "adoptionInsights": "Perspectivas de adopción",
         "successTimeline": "Tiempo de éxito",
         "onboardingChecklist": "A bordo de checklist"
       },
@@ -4962,7 +4962,7 @@
       "loading": "Aipify está preparando su centro de mando paquete...",
       "principle": "Las organizaciones siguen siendo responsables de todas las decisiones operacionales: las recomendaciones de Aipify son consultivas.",
       "emptyTitle": "Aún no hay ninguna información de paquete.",
-      "emptyBody": "Aipify Command Center reúne el ecosistema de paquetes en una experiencia unificada.",
+      "emptyBody": "Aipify reúne el ecosistema de paquetes en una experiencia unificada.",
       "emptyCta": "Explorar paquetes",
       "accessDenied": "El centro de mando de paquetes no está disponible para su función.",
       "filters": {
@@ -5172,7 +5172,7 @@
         "relationshipStrengthened": "Relación fortalecida",
         "adoptionImproved": "Mejora de la adopción",
         "optimizationCompleted": "Iniciativa de optimización completada",
-        "ecosystemReview": "Ecosystem review conducted jug",
+        "ecosystemReview": "Revisión del ecosistema realizada",
         "valueMilestone": "Valor hito alcanzado"
       },
       "faq": {
@@ -5519,7 +5519,7 @@
         "complianceImprovement": "Mejora del cumplimiento implementado"
       },
       "faq": {
-        "title": "Centro de Cumplimiento FAQ",
+        "title": "Preguntas frecuentes del centro de cumplimiento",
         "whatIs": "¿Qué es el Centro de Cumplimiento?",
         "whatIsAnswer": "El centro de cumplimiento ayuda a las organizaciones a supervisar la alineación de los paquetes con las políticas y las revisiones de gobernanza.",
         "legalAdvice": "¿ Aipify proporciona asesoramiento legal?",
@@ -5536,10 +5536,10 @@
       "emptyTitle": "Aún no hay información de la cartera paquete.",
       "emptyBody": "Aipify ayuda a los líderes a comprender el valor estratégico de su ecosistema de paquetes.",
       "emptyCta": "Revisar la cartera de paquetes",
-      "accessDenied": "El acceso del Centro de Portfolio Ejecutivo requiere autorización del propietario o una subvención explícita.",
+      "accessDenied": "El acceso al centro de cartera ejecutiva requiere autorización del propietario o una concesión explícita.",
       "filters": {
         "search": "Búsqueda paquetes...",
-        "portfolioStatus": "Estado de Portfolio",
+        "portfolioStatus": "Estado de la cartera",
         "packKey": "Paquete de negocio",
         "maturityLevel": "Nivel de madurez",
         "executiveSponsor": "patrocinador ejecutivo",
@@ -5555,12 +5555,12 @@
         "packsRequiringAttention": "Paquetes que requieren atención ejecutiva",
         "portfolioGrowthTrend": "Tendencia de crecimiento de cartera",
         "executiveSummary": "Resumen ejecutivo",
-        "portfolioOverview": "Portfolio vista preliminar",
-        "portfolioInsights": "Perspicacias de Portfolio",
+        "portfolioOverview": "Resumen de la cartera",
+        "portfolioInsights": "Perspectivas de la cartera",
         "recommendedActions": "Recomendaciones de cartera",
-        "timeline": "Portfolio tiempoline",
+        "timeline": "Cronología de la cartera",
         "healthOverview": "Resumen ejecutivo de paquetes",
-        "maturityLevel": "Nivel de madurez de Portfolio"
+        "maturityLevel": "Nivel de madurez de la cartera"
       },
       "overview": {
         "installedPacks": "Paquetes instalados",
@@ -5572,7 +5572,7 @@
         "ecosystemOverview": "Ecosistema vista general"
       },
       "card": {
-        "portfolioStatus": "Estado de Portfolio",
+        "portfolioStatus": "Estado de la cartera",
         "adoptionScore": "Clasificación de la adopción",
         "valueScore": "Valor puntuación",
         "governanceScore": "Gobernanza puntuación",
@@ -5644,7 +5644,7 @@
         "strongestRoi": "Paquetes con ROI racional más fuerte",
         "governanceAttention": "Paquetes que requieren atención de gobernanza",
         "optimizationOpportunities": "Nuevas oportunidades de optimización",
-        "maturityObservations": "Portfolio madurez observaciones"
+        "maturityObservations": "Observaciones sobre la madurez de la cartera"
       },
       "timelineEvents": {
         "packIntroduced": "Nuevo paquete introducido",
@@ -5655,8 +5655,8 @@
         "executiveAction": "Acción ejecutiva completada"
       },
       "faq": {
-        "title": "Executive Portfolio Center Preguntas frecuentes",
-        "whatIs": "¿Qué es el Centro Ejecutivo de Portfolio?",
+        "title": "Preguntas frecuentes del centro de cartera ejecutiva",
+        "whatIs": "¿Qué es el centro de cartera ejecutiva?",
         "whatIsAnswer": "El centro de cartera ejecutiva ofrece a los líderes una visión estratégica del rendimiento, el valor y la gobernanza de los paquetes en toda la organización.",
         "investmentDecisions": "¿ Aipify toma decisiones de inversión?",
         "investmentDecisionsAnswer": "No. Aipify proporciona visibilidad y recomendaciones mientras que los ejecutivos siguen siendo responsables de todas las decisiones de inversión y cartera.",
@@ -8929,7 +8929,7 @@
         },
         "activationFailed": {
           "title": "Activación requiere atención",
-          "body": "Aipify no pudo completar la activación. El problema ha sido registrado y Platform Admin ha sido notificado."
+          "body": "Aipify no pudo completar la activación. El problema se ha registrado y se ha notificado al administrador de la plataforma."
         },
         "suspended": {
           "title": "Acceso suspendido",
