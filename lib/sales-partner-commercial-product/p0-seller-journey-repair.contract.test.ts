@@ -229,6 +229,11 @@ assert.match(
   /"productLabels": \{\s*"kompis_web": "Kompis Web",\s*"kompis_bedrift": "Kompis Bedrift",\s*"sales_partner": "Sales Partner",\s*"unknown": "Product"/,
 );
 assert.match(read("lib/partners-portal/csp-workspace-labels.ts"), /"kompis_bedrift", "sales_partner"/);
+assert.doesNotMatch(read("locales/en/platform.json"), /monthly settlement/i);
+assert.doesNotMatch(read("locales/no/platform.json"), /månedlig[e]? oppgjør/i);
+assert.doesNotMatch(read("locales/en/partnersPortal.json"), /"title": "Monthly settlements"/);
+assert.doesNotMatch(read("locales/no/partnersPortal.json"), /"title": "Månedlige oppgjør"/);
+assert.match(read("locales/no/platform.json"), /"publishMeaning": "Selger-publisering styrer bare selgersynlighet/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /@\/app\/partners\//);

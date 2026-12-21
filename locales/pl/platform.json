@@ -9244,7 +9244,7 @@
       "priceNotCommission": "Stała prowizja nie jest ceną dla klienta.",
       "languageNotStored": "Treść językowa jest zapisywana tylko po jawnym zapisaniu wersji roboczej lub zatwierdzeniu. Brakujące języki pozostają brakujące — nic nie jest wymyślane.",
       "percentUnavailable": "Prowizji procentowej nie można zapisać. Obowiązuje stała kwota jednorazowa.",
-      "publishMeaning": "Seller publish controls partner visibility only. It does not publish the product in APP.",
+      "publishMeaning": "Publikacja dla sprzedawców steruje tylko widocznością dla sprzedawców. Nie publikuje produktu w APP.",
       "productTabMedia": "Profil i media",
       "productTabAppPanel": "Panel APP",
       "productTabSalePanel": "Panel sprzedaży",

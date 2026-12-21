@@ -8725,7 +8725,7 @@
       "priceNotCommission": "Den faste provision er ikke kundeprisen.",
       "languageNotStored": "Sprogindhold gemmes kun, når du eksplicit gemmer kladde eller godkender. Manglende sprog forbliver manglende — intet opdigtes.",
       "percentUnavailable": "Procentprovision kan ikke gemmes. Gældende regel er stadig et fast engangsbeløb.",
-      "publishMeaning": "Seller publish controls partner visibility only. It does not publish the product in APP.",
+      "publishMeaning": "Sælgerpublicering styrer kun sælgersynlighed. Den publicerer ikke produktet i APP.",
       "productTabMedia": "Profil og medier",
       "productTabAppPanel": "APP-panel",
       "productTabSalePanel": "Salgspanel",

@@ -9244,7 +9244,7 @@
       "priceNotCommission": "Фіксована комісія не є ціною для клієнта.",
       "languageNotStored": "Мовний вміст зберігається лише після явного збереження чернетки або затвердження. Відсутні мови лишаються відсутніми — нічого не вигадується.",
       "percentUnavailable": "Відсоткову комісію не можна зберегти. Чинне правило — фіксована разова сума.",
-      "publishMeaning": "Seller publish controls partner visibility only. It does not publish the product in APP.",
+      "publishMeaning": "Публікація для продавців керує лише видимістю для продавців. Вона не публікує продукт у APP.",
       "productTabMedia": "Профіль і медіа",
       "productTabAppPanel": "Панель APP",
       "productTabSalePanel": "Панель продажу",
