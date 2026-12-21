@@ -764,9 +764,9 @@
       "signatureIntro": "Professionell signatur med profilfoto, Certified Aipify Sales Partner-märke, Aipify-varumärke och personlig säljlänk när certifieringen är aktiv.",
       "signatureLockedNote": "Märke, logotyp och certifieringspåstående ägs av systemet. Profilfoto och säljlänk kommer från ditt godkända konto.",
       "signatureBadgeActive": "Märke aktivt för Kompis Web",
-      "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
-      "signatureCopyHtml": "Copy HTML",
-      "signatureCopied": "Copied",
+      "signatureBadgeInactive": "Märket visas när du har klarat och partnerkontot fortfarande är godkänt.",
+      "signatureCopyHtml": "Kopiera HTML",
+      "signatureCopied": "Kopierat",
       "signatureCopyText": "Kopiera text",
       "signatureCopyLink": "Kopiera personlig säljlänk",
       "signatureMissing": "Klara certifieringen, behåll godkänd partnerstatus och skapa en aktiv säljlänk innan du använder en live-signatur."
