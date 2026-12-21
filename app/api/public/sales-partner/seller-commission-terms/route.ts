@@ -4,6 +4,7 @@ import { createPublicAnonSupabaseClient } from "@/lib/supabase/public-anon";
 import { normalizeRecruitmentSlug } from "@/lib/sales-partner-commercial-product/public-recruitment-page";
 import {
   parseSellerCommissionTermsDocument,
+  resolveSellerCommissionTermsLocale,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   toPublicSellerCommissionTerms,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
@@ -16,11 +17,19 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const slug = normalizeRecruitmentSlug(url.searchParams.get("slug") ?? "");
-    const language =
-      (url.searchParams.get("language") ?? "").trim().toLowerCase() || (await getLocale());
+    const language = resolveSellerCommissionTermsLocale(
+      url.searchParams.get("language"),
+      await getLocale(),
+    );
 
     if (!slug) {
       return NextResponse.json({ ok: false, error: "invalid_slug" }, { status: 400 });
+    }
+    if (!language) {
+      return NextResponse.json(
+        { ok: false, error: "missing_locale_copy", published: null },
+        { status: 400 },
+      );
     }
 
     const supabase = createPublicAnonSupabaseClient();

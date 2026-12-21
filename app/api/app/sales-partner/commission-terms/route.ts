@@ -11,6 +11,7 @@ import {
   evaluateRecruitmentTermsGate,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
+  normalizeTermsLocale,
   validateSellerCommissionTermsDraft,
   type SellerCommissionTermsVersionSnapshot,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
@@ -162,10 +163,15 @@ export async function PATCH(request: Request) {
         typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()
           ? body.idempotencyKey.trim()
           : crypto.randomUUID();
-      const locale =
-        typeof body.locale === "string" && body.locale.trim()
-          ? body.locale.trim().toLowerCase()
-          : null;
+      const requestedLocale =
+        typeof body.locale === "string" && body.locale.trim() ? body.locale.trim() : null;
+      const locale = requestedLocale ? normalizeTermsLocale(requestedLocale) : null;
+      if (requestedLocale && !locale) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: "missing_locale_copy" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
       const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.publish, {
         p_idempotency_key: idempotencyKey,
         p_confirmation: body.confirmation === true,

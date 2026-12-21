@@ -8,6 +8,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import {
   parseSellerCommissionTermsDocument,
+  resolveSellerCommissionTermsLocale,
   sellerRequiresTermsReacceptance,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   toPublicSellerCommissionTerms,
@@ -26,8 +27,22 @@ export async function GET(request: Request) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const url = new URL(request.url);
-    const language =
-      (url.searchParams.get("language") ?? "").trim().toLowerCase() || (await getLocale());
+    const language = resolveSellerCommissionTermsLocale(
+      url.searchParams.get("language"),
+      await getLocale(),
+    );
+    if (!language) {
+      return NextResponse.json(
+        {
+          current: null,
+          accepted: null,
+          reacceptanceRequired: false,
+          history: [],
+          notice: "missing_locale_copy",
+        },
+        { status: 400 },
+      );
+    }
     const companyId = url.searchParams.get("company")?.trim() || null;
 
     if (!companyId) {
