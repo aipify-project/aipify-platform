@@ -10,9 +10,12 @@ OVERALL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 SQL_REPLAYED=false
 CANDIDATE_COMMIT=6490d83d17e74a426b3e95d03af2a2b4dce4e644
+ORDINARY_MERGE_SHA=1564b838aaf1d79ae2faa03132f53a1590542137
+ORDINARY_PR=https://github.com/aipify-project/aipify-platform/pull/1419
 
 Baseline at work start:
   origin/main 3974bd73d, later merged through 7c3a1ac49e61ee80f192ab65ec8dafbf312e86df
+  then 96b6c56a208f76c75610f5a3885273aebc8f2a00 before PR #1419 merge
   Production PACK A / PACK B / PACK C V1.1 remain applied and were not reapplied
   PACK C V1 remains obsolete and was not applied
   three published platform seller courses remain Studio-linked
@@ -67,7 +70,7 @@ Protected cover pack prepared, not applied:
   ROLLBACK supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
   SHA256 d03cc420cba3b38d3f89eac1ffcf66ec575bc671fda1575e757dcf72b0e4e55f
 
-Readonly pre-apply VERIFY:
+Readonly pre-apply VERIFY, reconfirmed 21.12.2026 after ordinary LIVE:
   Production and Staging: cover columns false, setter false, row builder cover false
   published linked platform courses 3 / 3
   attempts 1 / 4
@@ -76,6 +79,18 @@ Readonly pre-apply VERIFY:
   GLC definition rows 0 / 0
   Production customer-active locale RPC missing
   Staging customer-active locale RPC present
+  Staging has one extra published platform catalog key studio_1b24632aab3b4a728c6113827c1b10d5
+  whose Studio row remains draft. That leftover was not changed.
+
+Ordinary LIVE 21.12.2026:
+  PR #1419 merged 1564b838aaf1d79ae2faa03132f53a1590542137
+  aipify-platform Ready dpl_LSQtautvRuREniBCT6bmc6Aqb5ZG alias https://app.aipify.ai
+  aipify-platform-iz5z Ready dpl_8n3ZhdixMf6acxwqKxkZVYPYW1Rw alias https://aipify.ai
+  unauthenticated /api/academy-studio/overview 401
+  unauthenticated /api/academy-studio/languages 401
+  unauthenticated POST /api/academy-studio/cover 401
+  GET /api/academy-studio/cover 405
+  Cover pack was not applied.
 
 Acceptance cases:
 L01 COMPACT_COURSE_OVERVIEW
@@ -117,11 +132,13 @@ L18 PUBLISHED_CONTENT_TRUTH
   PARTIAL. Prices and commissions were not activated.
 L19 PRODUCTION_AUTHENTICATED_READBACK
   BLOCKED. /platform/academy redirected to personal APP home.
+  /app/academy/studio redirected to personal APP home.
   /app/sales-partner/academy showed Sales Partner license required.
 L20 RELEASE_RUNTIME
-  NOT_RUN until this ordinary code is merged and both Production aliases are Ready.
+  PASS for ordinary merge and both Production aliases Ready on 1564b838a.
+  Cover SQL remains unapplied. Functional E2E remains unverified.
 
-SHARED_STUDIO_LAYOUT_PLATFORM_AND_MERCHANT=PARTIAL, ordinary code ready, authenticated visual unverified
+SHARED_STUDIO_LAYOUT_PLATFORM_AND_MERCHANT=PARTIAL, ordinary code LIVE, authenticated visual unverified
 DYNAMIC_GLC_ACTIVATION_TO_STUDIO_AND_LEARNER=BLOCKED, durable GLC catalog empty; Production locale RPC missing
 COURSE_COVER_SAVE_READBACK=BLOCKED, protected cover pack not applied
 COURSE_COVER_PLATFORM_TO_CORRECT_AIPIFY_SELLER_CARD=BLOCKED, artwork_url null and cover setter absent
@@ -139,7 +156,7 @@ AUTHENTICATED_STAGING_E2E=BLOCKED, no authorized Staging admin/seller fixture se
 AUTHENTICATED_PRODUCTION_READONLY=BLOCKED, current session is personal workspace
 OWNER_VISUAL_QA=pending
 PROTECTED_APPROVAL_PENDING=true for the course-cover pack
-ORDINARY_CODE_LIVE=false until merge and both Production aliases Ready
+ORDINARY_CODE_LIVE=true
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
 
