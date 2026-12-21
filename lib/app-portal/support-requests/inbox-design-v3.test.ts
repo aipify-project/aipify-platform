@@ -269,6 +269,10 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.match(panel, /labels\.askKompis/);
   assert.match(panel, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
   assert.match(detail, /query=\{`\$\{labels\.askKompis\}: \$\{req\.title\}`\}/);
+  assert.doesNotMatch(panel, /\/app\/license/);
+  assert.doesNotMatch(detail, /\/app\/license/);
+  assert.match(panel, /labels\.retry/);
+  assert.match(detail, /labels\.retry/);
   // V8: unread Core-field note must not appear in customer inbox chrome.
   assert.doesNotMatch(panel, /unreadUnavailableNote/);
 }

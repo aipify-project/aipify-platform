@@ -223,7 +223,7 @@ export async function POST(request: NextRequest) {
       request.cookies.get(LOCALE_COOKIE)?.value ||
       "";
     const mappedLocale = matchCustomerActiveLocale(requestedLocale);
-    const locale = mappedLocale || requestedLocale.trim().slice(0, 16) || (await getLocale());
+    const locale = mappedLocale || (await getLocale());
     const emailDelivery = await dispatchSupportIntakeEmails({
       ticketId: result.ticketId,
       ticketNumber: result.ticketNumber,
