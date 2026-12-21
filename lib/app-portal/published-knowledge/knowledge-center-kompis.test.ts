@@ -870,8 +870,12 @@ assert.match(appKnowledgeRoute, /read_failed/);
 assert.doesNotMatch(appKnowledgeRoute, /error\.message/);
 assert.doesNotMatch(appKnowledgeRoute, /Failed to load knowledge/);
 assert.doesNotMatch(appKnowledgeRoute, /err\.message/);
+assert.match(knowledgeSearchRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+assert.match(knowledgeSearchRoute, /getLocale/);
 assert.match(knowledgeSearchRoute, /read_failed/);
 assert.doesNotMatch(knowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeAnswerRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+assert.match(knowledgeAnswerRoute, /getLocale/);
 assert.match(knowledgeAnswerRoute, /read_failed/);
 assert.doesNotMatch(knowledgeAnswerRoute, /error\.message/);
 
