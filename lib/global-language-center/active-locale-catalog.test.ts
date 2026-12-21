@@ -79,6 +79,7 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     "components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx",
     "components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx",
     "components/app/sales-partner-commercial/SalesPartnerBrandingSettingsPanel.tsx",
+    "components/app/app-portal/AppPortalKnowledgePanel.tsx",
     "lib/global-language-center/fetch-active-locales-client.ts",
   ];
   for (const file of files) {

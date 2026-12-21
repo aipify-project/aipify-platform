@@ -1,0 +1,75 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_STAGING_YES_PACK
+STATUS: PREPARED ONLY · STAGING NOT APPLIED · PRODUCTION NOT APPLIED
+
+Environment: Staging first
+Project ref expected: auedugihkduoaikfusqe
+Do not apply without the exact YES token below.
+This pack does not authorize Production apply, mail, payments, Auth-policy,
+German activation, paid translation, or Production test writes.
+
+PURPOSE
+Guest reply session currently returns locale null on Staging and Production.
+Ordinary guest-reply page already honors a locale hint when Core returns one.
+This candidate stores a well-formed recipient locale on the token and returns it
+from the session RPC. When the token locale is empty, Production can fall back to
+users.preferred_locale. Staging users currently have no preferred_locale column,
+so Staging session locale remains empty until persist stores a token locale.
+
+ORDERED SQL
+0. Preflight
+   docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.preflight_readonly.sql
+   SHA256 88622b2400b12401817a3daa4a2e5160617919a164243390270666de31a9f29a
+1. Apply
+   docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.sql
+   SHA256 bc7afc046533b5a54bde380c90ac632de38d3621543dca50531da53fba592488
+2. Verify
+   docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.verify.sql
+   SHA256 d612c742da0cb90d6cadc76dd32ab75f752fa4bceaf6bdfc08f3077a9a4308e5
+3. Authz
+   docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.authz.sql
+   SHA256 031721c4ee7c5b2dbf00c0d60d606092eddc1eaa93525cb9aa69c39754022491
+
+ROLLBACK / RECOVERY
+docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.rollback.sql
+SHA256 45276557afc9d21904447b09a073e3e967a27f7f596e5a12e20619c3330599a0
+Rollback restores the previous persist and session functions and drops the locale column.
+Existing guest tokens and ticket messages stay in place.
+
+OBSERVED PREFLIGHT 21.12.2026
+Staging auedugihkduoaikfusqe:
+guest_reply_table=true
+guest_reply_session=true
+legacy_persist=true
+locale_persist=false
+locale_column=false
+session_hardcodes_null_locale=true
+users_preferred_locale=false
+ticket_table=true
+
+Production qbcqoixhrvhnuwphefvw remains out of scope for this Staging pack:
+guest_reply_table=true
+session_hardcodes_null_locale=true
+users_preferred_locale=true
+locale_column=false
+
+PRECONDITIONS
+- Guest reply token store already applied on Staging
+- Do not send live mail
+- Do not fabricate guest tokens or tickets
+- After Staging apply, ordinary persist may pass recipient locale
+- Production apply requires a later exact Production YES after Staging PASS
+
+COMMIT
+fb856a071a0dc2d4bbddce672c63bf9c4a60936c
+https://github.com/aipify-project/aipify-platform/commit/fb856a071a0dc2d4bbddce672c63bf9c4a60936c
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.preflight_readonly.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/fb856a071a0dc2d4bbddce672c63bf9c4a60936c/docs/platform/sql-candidates/20261221060000_support_guest_reply_session_locale_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/efc21b9fc6964f62202bc06c1e30457308c4dca7/docs/platform/AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_STAGING_YES_PACK.text
+https://github.com/aipify-project/aipify-platform/blob/efc21b9fc6964f62202bc06c1e30457308c4dca7/docs/platform/AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_RESULT.text
+
+EXACT YES TOKEN
+YES_SUPPORT_GUEST_REPLY_SESSION_LOCALE_V1_STAGING

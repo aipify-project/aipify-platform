@@ -303,7 +303,14 @@ export async function renderAppPortalSinceLastLoginPage() {
 }
 
 export async function renderAppPortalKnowledgePage(articleId?: string) {
-  const { locale, t } = await portalContext();
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForSplits(locale, [
+    "portalStructure",
+    "navigation",
+    "dashboard",
+    "core",
+  ]);
+  const t = createTranslator(dict);
   return (
     <>
       <AppPortalKnowledgePanel

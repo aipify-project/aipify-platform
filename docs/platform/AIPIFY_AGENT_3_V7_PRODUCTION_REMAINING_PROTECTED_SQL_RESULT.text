@@ -10,13 +10,23 @@ docs/platform/AIPIFY_AGENT_3_V7_GLC_Y1_STAGING_PERSISTENCE_APPLY_RESULT.text
 
 Production YES pack:
 docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
-Artifact commit 203fd2ced51b261634da28e29e7043457c5c4afd
+SQL artifact commit 203fd2ced51b261634da28e29e7043457c5c4afd
 https://github.com/aipify-project/aipify-platform/commit/203fd2ced51b261634da28e29e7043457c5c4afd
+Pack text reconfirmed fb856a071a0dc2d4bbddce672c63bf9c4a60936c
+https://github.com/aipify-project/aipify-platform/commit/fb856a071a0dc2d4bbddce672c63bf9c4a60936c
 
 Production SQL was not applied. German was not activated. Paid translation remains closed.
 Production Y1 schema remains present with 0 language rows. Production list RPC remains absent.
 Production support remains paid-gated. Production pending inbox helper remains absent.
 Production optional-field writers, KC worker, KC bounded list, and KC reader remain absent.
 
+Readonly Production preflight was reconfirmed on 21.12.2026:
+optional_gp_rpc=false, optional_merchant_rpc=false, kc_reader_list=false,
+kc_worker_start=false, kc_bounded_list=false, pending_inbox_helper=false,
+glc_list_rpc=false, glc_table=true, seller_company_helper=false, support paid gate=true.
+Published articles=668. Published APP customer articles=3. Published Norwegian APP customer articles=0.
+Guest reply token store remains present. Guest reply session still returns locale null.
+
 Empty Production/Staging language catalogs are not dynamic language-control proof.
 Published Norwegian APP FAQ count remains 0 on Staging and Production. No FAQ seed or publication was performed.
+Guest reply session locale remains a later Staging-first pack and was not applied.

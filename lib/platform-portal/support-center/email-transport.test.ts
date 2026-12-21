@@ -7,6 +7,7 @@ import {
   createSupportGuestReplyToken,
   hashSupportGuestReplyToken,
   inspectSupportGuestReplyToken,
+  normalizeSupportGuestReplyLocale,
   normalizeSupportRecipientEmail,
   supportGuestMustNotAutoLinkAccount,
 } from "./guest-reply-token";
@@ -70,6 +71,9 @@ async function main() {
   assert.equal(expired.ok, false);
 
   assert.equal(normalizeSupportRecipientEmail("  A@Example.COM "), "a@example.com");
+  assert.equal(normalizeSupportGuestReplyLocale(" NB-no "), "nb-no");
+  assert.equal(normalizeSupportGuestReplyLocale("de"), "de");
+  assert.equal(normalizeSupportGuestReplyLocale("not a locale"), null);
   assert.equal(supportGuestMustNotAutoLinkAccount(), true);
 
   console.log("email-transport.test.ts: ok");

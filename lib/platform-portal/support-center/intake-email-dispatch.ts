@@ -111,6 +111,7 @@ export async function dispatchSupportIntakeEmails(input: {
           ticketId: result.guestTokenRecord.ticketId,
           recipientEmailNormalized: result.guestTokenRecord.recipientEmailNormalized,
           expiresAtIso: result.guestTokenRecord.expiresAtIso,
+          locale,
           rpc: input.rpc,
         });
         guestTokenPersist = persisted.ok

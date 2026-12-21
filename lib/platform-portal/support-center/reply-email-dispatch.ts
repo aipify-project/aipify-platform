@@ -188,6 +188,7 @@ export async function dispatchSupportReplyCustomerEmail(
       recipientEmailNormalized: result.guestTokenRecord.recipientEmailNormalized,
       expiresAtIso: result.guestTokenRecord.expiresAtIso,
       messageId: input.messageId,
+      locale: input.locale ?? null,
       rpc: input.rpc,
     });
     guestTokenPersist = persisted.ok
