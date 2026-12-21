@@ -312,6 +312,44 @@ assert.match(
   read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
   /countDedupedSellerApplicationsToReview/,
 );
+assert.doesNotMatch(
+  read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
+  /openSettlementsCount === null \? "—" : nf\.format\(overview\.openSettlementsCount\)/,
+);
+assert.doesNotMatch(
+  read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
+  /unreadMessagesCount == null \? "—" : nf\.format\(unreadMessagesCount\)/,
+);
+assert.match(
+  read("locales/en/partnersPortal.json"),
+  /"periodCol": "Period"/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /emptyFallback: string/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"),
+  /formatDate\(row\.registeredAt, locale\)/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerLinkPanel.tsx"),
+  /text-\[color:var\(--aipify-text-secondary\)\]">—/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerNotificationsPanel.tsx"),
+  /emptyFallback: "—"/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerNotificationsPanel.tsx"),
+  /emptyFallback: labels\.unavailable/,
+);
+assert.doesNotMatch(read("locales/en/platform.json"), /"dateEmpty": "—"/);
+assert.doesNotMatch(read("locales/no/platform.json"), /"dateEmpty": "—"/);
+assert.match(
+  read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
+  /s\.lineCount === null \? l\.notReported : nf\.format\(s\.lineCount\)/,
+);
 assert.match(salesLayoutDenied, /SellerAppDeniedNotice/);
 assert.doesNotMatch(salesLayoutDenied, /AipifySystemNotice/);
 const sellerDeniedNotice = read("components/app/sales-partner-commercial/SellerAppDeniedNotice.tsx");

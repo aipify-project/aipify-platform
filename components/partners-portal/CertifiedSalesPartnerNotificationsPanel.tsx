@@ -39,7 +39,7 @@ export function CertifiedSalesPartnerNotificationsPanel({
 }) {
   const [phase, setPhase] = useState<Phase>("loading");
   const [unread, setUnread] = useState<UnreadRow[]>([]);
-  const dateOptions = { locale, emptyFallback: "—", invalidFallback: "—" };
+  const dateOptions = { locale, emptyFallback: labels.unavailable, invalidFallback: labels.unavailable };
 
   const messagesHref = mapPartnersHrefToAppHost("/partners/account/messages");
   const homeHref = mapPartnersHrefToAppHost("/partners");
