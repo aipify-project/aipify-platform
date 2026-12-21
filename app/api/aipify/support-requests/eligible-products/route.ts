@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { buildSupportEligibleProducts } from "@/lib/app-portal/support-requests/eligible-products";
 import { loadSubscriptionProductReads } from "@/lib/commercial-packages/load-kompis-product-access";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
@@ -25,7 +26,13 @@ export async function GET() {
       );
     }
 
-    const locale = await getLocale();
+    const locale = matchCustomerActiveLocale(await getLocale());
+    if (!locale) {
+      return NextResponse.json(
+        { error: "missing_locale_copy", error_code: "missing_locale_copy" },
+        { status: 400, headers: NO_STORE },
+      );
+    }
     const dict = await getCustomerAppDictionaryForSplits(locale, [
       "portalStructure",
       "customerCatalog",
