@@ -2564,7 +2564,7 @@
     "categories": "Categorías",
     "mostViewed": "Vistas",
     "outdated": "Contenido obsoleto",
-    "accessDenied": "El Centro de conocimiento requiere el permiso knowledge.view.",
+    "accessDenied": "No tienes acceso al Centro de conocimiento. Pide acceso a un administrador si necesitas esta área.",
     "documentsLink": "Abrir el Centro de Documentos",
     "search": "Buscar",
     "searchPlaceholder": "¿Cómo manejamos los reembolsos? Procedimiento de embarque...",
