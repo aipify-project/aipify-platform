@@ -108,11 +108,13 @@ test("customers reader stays available when Core has not stored billing_interval
 test("sale interval overlay uses Core values and does not invent a missing interval", async () => {
   const client = fakeClient({
     csp_qualified_sales: [
-      { id: "s1", billing_interval: "annual" },
-      { id: "s2", billing_interval: null },
+      { id: "s1", partner_id: "p1", billing_interval: "annual" },
+      { id: "s2", partner_id: "p1", billing_interval: null },
+      { id: "s9", partner_id: "p2", billing_interval: "monthly" },
     ],
   });
-  const intervals = await loadCspSaleBillingIntervalsById(client, ["s1", "s2", "s3"]);
+  const intervals = await loadCspSaleBillingIntervalsById(client, "p1", ["s1", "s2", "s3", "s9"]);
+  assert.equal(intervals.has("s9"), false);
   assert.equal(intervals.get("s1"), "annual");
   assert.equal(intervals.has("s2"), false);
 
@@ -134,10 +136,10 @@ test("sale interval overlay uses Core values and does not invent a missing inter
 
 test("missing interval column leaves the authorized sales list unchanged", async () => {
   const client = fakeClient(
-    { csp_qualified_sales: [{ id: "s1", billing_interval: "annual" }] },
+    { csp_qualified_sales: [{ id: "s1", partner_id: "p1", billing_interval: "annual" }] },
     { missingBillingInterval: true },
   );
-  const intervals = await loadCspSaleBillingIntervalsById(client, ["s1"]);
+  const intervals = await loadCspSaleBillingIntervalsById(client, "p1", ["s1"]);
   assert.equal(intervals.size, 0);
   const original = { found: true, sales: [{ id: "s1", status: "earned" }] };
   assert.deepEqual(overlayCspSaleBillingIntervals(original, intervals), original);

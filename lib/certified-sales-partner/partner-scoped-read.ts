@@ -144,23 +144,30 @@ async function loadOwnQualifiedSaleRows(
 
 /**
  * Read billing_interval for sale ids already authorized by the partner sales RPC.
+ * The service-role query is always limited to the caller's own partner id.
  * Returns an empty map when Core has not stored the interval yet.
  */
 export async function loadCspSaleBillingIntervalsById(
   client: CspListClient,
+  partnerId: string,
   saleIds: string[],
 ): Promise<Map<string, string>> {
+  requirePartnerId(partnerId);
   const map = new Map<string, string>();
   const ids = [...new Set(saleIds.map((id) => id.trim()).filter(Boolean))];
   if (ids.length === 0) return map;
 
   try {
-    const list = await rows(
-      client
-        .from("csp_qualified_sales")
-        .select("id, billing_interval")
-        .in("id", ids)
-        .limit(CSP_PARTNER_LIST_LIMIT),
+    const list = ownRows(
+      await rows(
+        client
+          .from("csp_qualified_sales")
+          .select("id, partner_id, billing_interval")
+          .eq("partner_id", partnerId)
+          .in("id", ids)
+          .limit(CSP_PARTNER_LIST_LIMIT),
+      ),
+      partnerId,
     );
     for (const row of list) {
       const id = str(row.id);

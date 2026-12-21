@@ -4,6 +4,7 @@ import {
   createCspListClient,
   loadCspSaleBillingIntervalsById,
   overlayCspSaleBillingIntervals,
+  resolveCspPartnerScope,
 } from "@/lib/certified-sales-partner/partner-scoped-read";
 import { createClient } from "@/lib/supabase/server";
 
@@ -40,11 +41,15 @@ export async function GET() {
     const payload = Array.isArray(result.data) ? { sales: result.data } : (result.data ?? { sales: [] });
     let withInterval = payload;
     try {
-      const intervals = await loadCspSaleBillingIntervalsById(
-        createCspListClient(),
-        saleIdsFromPayload(payload),
-      );
-      withInterval = overlayCspSaleBillingIntervals(payload, intervals) as typeof payload;
+      const scope = await resolveCspPartnerScope(user.id);
+      if (scope.ok) {
+        const intervals = await loadCspSaleBillingIntervalsById(
+          createCspListClient(),
+          scope.partnerId,
+          saleIdsFromPayload(payload),
+        );
+        withInterval = overlayCspSaleBillingIntervals(payload, intervals) as typeof payload;
+      }
     } catch {
       // Interval is additive. Keep the authorized RPC list when Core has not stored it yet.
     }
