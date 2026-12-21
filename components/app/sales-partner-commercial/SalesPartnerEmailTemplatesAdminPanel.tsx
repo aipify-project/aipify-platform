@@ -475,8 +475,19 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
           senderDisplayName: branding?.senderDisplayName ?? companyDisplayName,
           customFromAllowed: Boolean(branding?.customFromAllowed),
           domainVerified: Boolean(branding?.customFromAllowed),
-          programLocales: branding?.programLocales ?? ["en"],
-          defaultLocale: branding?.defaultLocale ?? "en",
+          programLocales:
+            branding?.programLocales?.length
+              ? branding.programLocales
+              : localeDefs.map((def) => def.locale),
+          defaultLocale:
+            branding?.defaultLocale &&
+            (branding.programLocales ?? localeDefs.map((def) => def.locale)).includes(
+              branding.defaultLocale,
+            )
+              ? branding.defaultLocale
+              : localeDefs.some((def) => def.locale === locale)
+                ? locale
+                : localeDefs[0]?.locale ?? locale,
           socialLinks: branding?.socialLinks ?? [],
           logoPath: intentJson.path,
           logoMime: intentJson.mime,

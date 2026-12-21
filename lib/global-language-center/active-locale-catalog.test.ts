@@ -110,6 +110,8 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   );
   assert.doesNotMatch(emailStudioPanel, /defaultSubject\.en/);
   assert.doesNotMatch(emailStudioPanel, /defaultIntro\.en/);
+  assert.doesNotMatch(emailStudioPanel, /programLocales: branding\?\.programLocales \?\? \["en"\]/);
+  assert.doesNotMatch(emailStudioPanel, /defaultLocale: branding\?\.defaultLocale \?\? "en"/);
   assert.match(emailStudioPanel, /studio\.missingTranslation/);
   const brandingPanel = readFileSync(
     join(

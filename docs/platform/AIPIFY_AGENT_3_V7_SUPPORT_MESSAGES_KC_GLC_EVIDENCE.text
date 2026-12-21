@@ -75,6 +75,7 @@ Seller branding save keeps persisted program locales and loads Global Language C
 Support customer mail, intake confirmation, and reply subjects follow the recipient locale and fail closed when localized copy is missing. Support send gates stay closed.
 Guest reply page titles follow ticket locale when Core returns a locale hint; otherwise the visitor language is kept.
 Recruitment settings keep a well-formed operator locale instead of coercing it to English.
+Email studio logo save keeps persisted program locales and does not rewrite missing branding to English-only.
 
 NOT DONE
 Authenticated E2E
