@@ -192,18 +192,51 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
             className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
             onChange={(event) => {
               const file = event.target.files?.[0];
+              event.target.value = "";
               if (!file) return;
-              onNotice(
-                labels.chapterImageUploadUnavailable ??
-                  labels.chapterImageLibrary ??
-                  labels.materialsHelp ??
-                  labels.youDecide,
-                "warning",
-              );
-              setDraft((current) => ({
-                ...current,
-                imageAlt: current.imageAlt || file.name,
-              }));
+              const form = new FormData();
+              form.set("surface", surface);
+              form.set("course_id", course.id);
+              form.set("file", file);
+              void fetch("/api/academy-studio/media/upload", {
+                method: "POST",
+                body: form,
+              })
+                .then(async (res) => {
+                  const data = (await res.json().catch(() => ({}))) as {
+                    ok?: boolean;
+                    image_url?: string;
+                    error?: string;
+                  };
+                  if (!res.ok || !data.image_url) {
+                    onNotice(
+                      labels.chapterImageUploadUnavailable ??
+                        labels.chapterImageLibrary ??
+                        labels.materialsHelp ??
+                        labels.youDecide,
+                      "warning",
+                    );
+                    setDraft((current) => ({
+                      ...current,
+                      imageAlt: current.imageAlt || file.name,
+                    }));
+                    return;
+                  }
+                  setDraft((current) => ({
+                    ...current,
+                    imageUrl: data.image_url ?? current.imageUrl,
+                    imageAlt: current.imageAlt || file.name,
+                  }));
+                  onNotice(labels.chapterSaved ?? labels.saved ?? labels.youDecide, "success");
+                })
+                .catch(() => {
+                  onNotice(
+                    labels.chapterImageUploadUnavailable ??
+                      labels.chapterImageLibrary ??
+                      labels.youDecide,
+                    "warning",
+                  );
+                });
             }}
           />
         </label>

@@ -143,7 +143,8 @@ Ordinary code on the Academy addendum branch, not yet Production LIVE:
   Sales Partner lessons rewritten as seller training, ids preserved
   Seller Academy lesson and exam copy uses Kompis Web and Kompis Bedrift
   in every active locale, matching the live Academy tabs
-  File upload is offered first; without a Studio storage path the image is not persisted
+  File upload is offered first and posts to the authorized Studio media route
+  Until the private Studio bucket exists, upload fail-closes and product-register/URL remain available
   The image alternative opens the issuer product register instead of a missing media library
   Platform and company Studio create/edit now collect question count and a 0-100 pass mark
   0 percent is accepted as an explicit configured value, not treated as missing
@@ -184,8 +185,8 @@ EXAM_SERVER_ANSWER_PROTECTION_AND_KOMPIS_PAUSE=PARTIAL
 PERSISTENCE_AND_READBACK=PARTIAL
 ALL_THREE_PRODUCT_COURSES_CONTENT_READY=PARTIAL until Production content publish YES
 A4_QR_CERT_AND_SIGNATURE=PARTIAL
-IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, Studio storage upload needs protected YES
-MEDIA_STORAGE_AND_ACCESS=PARTIAL
+IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, ordinary upload route ready, private bucket needs protected YES
+MEDIA_STORAGE_AND_ACCESS=PARTIAL, combined Core and media YES pack prepared and not applied
 GLC_DYNAMIC_NEW_LOCALE=PARTIAL with Agent 3
 COURSE_TRANSLATION_REVIEW_VERSION=PARTIAL
 CONTEXTUAL_KOMPIS_AND_KNOWLEDGE=PARTIAL with Agent 3
