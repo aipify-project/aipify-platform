@@ -60,4 +60,18 @@ assert.match(read("app/api/app/sales-partner/branding/route.ts"), /branding_save
 assert.match(read("app/api/app/sales-partner/materials/route.ts"), /materials_write_failed/);
 assert.match(read("app/api/app/sales-partner/commerce-integrations/import/route.ts"), /commerce_import_failed/);
 
+for (const rel of [
+  "app/api/app/sales-partner/commerce-integrations/catalog/route.ts",
+  "app/api/app/sales-partner/commerce-integrations/health/route.ts",
+  "app/api/app/sales-partner/commerce-integrations/import/route.ts",
+]) {
+  const source = read(rel);
+  assert.doesNotMatch(source, /detail:\s*(result|live)\.detail/);
+  assert.doesNotMatch(source, /detail:\s*result\.detail/);
+}
+assert.doesNotMatch(
+  read("lib/commerce-integration-center/run-live-catalog.ts"),
+  /detail:\s*err instanceof Error \? err\.message/,
+);
+
 console.log("sanitised-seller-ops-errors.contract.test.ts: ok");
