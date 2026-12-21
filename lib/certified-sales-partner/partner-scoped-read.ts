@@ -71,6 +71,118 @@ function str(v: unknown): string | null {
   return typeof v === "string" && v.trim() ? v : null;
 }
 
+const SALE_COLUMNS =
+  "id, partner_id, product_id, status, attributed_at, first_confirmed_at, paid_periods_count, snapshot_amount, snapshot_currency, created_at";
+const SALE_COLUMNS_WITH_INTERVAL = `${SALE_COLUMNS}, billing_interval`;
+
+/** Production Core still omits billing_interval until the protected interval SQL is applied. */
+export function isMissingSaleBillingIntervalColumn(message: string): boolean {
+  return (
+    /billing_interval/i.test(message) &&
+    /does not exist|schema cache|could not find/i.test(message)
+  );
+}
+
+function asSaleListPayload(payload: unknown): {
+  root: Record<string, unknown> | unknown[] | null;
+  sales: Array<Record<string, unknown>>;
+} {
+  if (Array.isArray(payload)) {
+    return { root: payload, sales: payload.map(rec) };
+  }
+  const root = rec(payload);
+  const sales = Array.isArray(root.sales) ? root.sales.map(rec) : [];
+  return { root: Object.keys(root).length > 0 ? root : null, sales };
+}
+
+/**
+ * Attach Core billing_interval to already-authorized sale rows.
+ * Does not invent an interval from product or price. Missing interval stays omitted.
+ */
+export function overlayCspSaleBillingIntervals(
+  payload: unknown,
+  intervals: Map<string, string>,
+): unknown {
+  if (intervals.size === 0) return payload;
+  const { root, sales } = asSaleListPayload(payload);
+  if (!root || sales.length === 0) return payload;
+
+  const nextSales = sales.map((row) => {
+    const existing = str(row.billing_interval) ?? str(row.billingInterval);
+    if (existing) return row;
+    const id = str(row.id);
+    const interval = id ? intervals.get(id) : undefined;
+    if (!interval) return row;
+    return { ...row, billing_interval: interval };
+  });
+
+  if (Array.isArray(root)) return nextSales;
+  return { ...root, sales: nextSales };
+}
+
+async function loadOwnQualifiedSaleRows(
+  client: CspListClient,
+  partnerId: string,
+): Promise<Array<Record<string, unknown>>> {
+  const query = (columns: string) =>
+    client
+      .from("csp_qualified_sales")
+      .select(columns)
+      .eq("partner_id", partnerId)
+      .order("created_at", { ascending: false })
+      .limit(CSP_PARTNER_LIST_LIMIT);
+
+  try {
+    return ownRows(await rows(query(SALE_COLUMNS_WITH_INTERVAL)), partnerId);
+  } catch (error) {
+    if (error instanceof CspScopedReadError && isMissingSaleBillingIntervalColumn(error.message)) {
+      return ownRows(await rows(query(SALE_COLUMNS)), partnerId);
+    }
+    throw error;
+  }
+}
+
+/**
+ * Read billing_interval for sale ids already authorized by the partner sales RPC.
+ * The service-role query is always limited to the caller's own partner id.
+ * Returns an empty map when Core has not stored the interval yet.
+ */
+export async function loadCspSaleBillingIntervalsById(
+  client: CspListClient,
+  partnerId: string,
+  saleIds: string[],
+): Promise<Map<string, string>> {
+  requirePartnerId(partnerId);
+  const map = new Map<string, string>();
+  const ids = [...new Set(saleIds.map((id) => id.trim()).filter(Boolean))];
+  if (ids.length === 0) return map;
+
+  try {
+    const list = ownRows(
+      await rows(
+        client
+          .from("csp_qualified_sales")
+          .select("id, partner_id, billing_interval")
+          .eq("partner_id", partnerId)
+          .in("id", ids)
+          .limit(CSP_PARTNER_LIST_LIMIT),
+      ),
+      partnerId,
+    );
+    for (const row of list) {
+      const id = str(row.id);
+      const interval = str(row.billing_interval);
+      if (id && interval) map.set(id, interval);
+    }
+    return map;
+  } catch (error) {
+    if (error instanceof CspScopedReadError && isMissingSaleBillingIntervalColumn(error.message)) {
+      return map;
+    }
+    throw error;
+  }
+}
+
 async function loadProductKeys(client: CspListClient, productIds: string[]): Promise<Map<string, string>> {
   const map = new Map<string, string>();
   if (productIds.length === 0) return map;
@@ -185,6 +297,7 @@ export type CspCustomerPayloadRow = {
   snapshot_currency: string | null;
   attributed_at: string | null;
   first_confirmed_at: string | null;
+  billing_interval: string | null;
 };
 
 function num(v: unknown): number | null {
@@ -229,19 +342,7 @@ export async function loadCspPartnerCustomers(
 ): Promise<CspCustomerPayloadRow[]> {
   requirePartnerId(partnerId);
 
-  const sales = ownRows(
-    await rows(
-      client
-        .from("csp_qualified_sales")
-        .select(
-          "id, partner_id, product_id, status, attributed_at, first_confirmed_at, paid_periods_count, snapshot_amount, snapshot_currency, created_at",
-        )
-        .eq("partner_id", partnerId)
-        .order("created_at", { ascending: false })
-        .limit(CSP_PARTNER_LIST_LIMIT),
-    ),
-    partnerId,
-  );
+  const sales = await loadOwnQualifiedSaleRows(client, partnerId);
   if (sales.length === 0) return [];
 
   const productKeys = await loadProductKeys(
@@ -258,6 +359,7 @@ export async function loadCspPartnerCustomers(
     snapshot_currency: str(s.snapshot_currency),
     attributed_at: str(s.attributed_at),
     first_confirmed_at: str(s.first_confirmed_at),
+    billing_interval: str(s.billing_interval),
   }));
 }
 
