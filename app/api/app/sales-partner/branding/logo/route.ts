@@ -107,7 +107,7 @@ export async function POST(request: Request) {
       });
       if (upsert.error) {
         return NextResponse.json(
-          { ok: false, reason: upsert.error.message },
+          { ok: false, reason: "branding_logo_remove_failed" },
           { status: 503, headers: NO_STORE },
         );
       }
@@ -213,7 +213,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { ok: false, error: message, access_state },
+      { ok: false, error: "branding_logo_failed", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }

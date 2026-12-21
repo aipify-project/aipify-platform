@@ -199,7 +199,7 @@ export async function GET(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { error: "authorize_rpc_unavailable", detail: error.message },
+          { error: "authorize_rpc_unavailable" },
           { status: 503, headers: NO_STORE },
         );
       }

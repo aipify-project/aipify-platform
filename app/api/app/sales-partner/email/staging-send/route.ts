@@ -65,7 +65,7 @@ export async function POST() {
       : classifyAppPortalError(message);
     console.error("[sales-partner/email/staging-send]", message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "email_staging_send_failed", access_state },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
