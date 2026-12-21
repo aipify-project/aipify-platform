@@ -829,7 +829,7 @@
     },
     "settlements": {
       "title": "Settlements",
-      "periodCol": "Month",
+      "periodCol": "Period",
       "statusCol": "Status",
       "linesCol": "Sales included",
       "totalCol": "Total",

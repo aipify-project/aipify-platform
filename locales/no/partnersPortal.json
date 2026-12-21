@@ -829,7 +829,7 @@
     },
     "settlements": {
       "title": "Oppgjør",
-      "periodCol": "Måned",
+      "periodCol": "Periode",
       "statusCol": "Status",
       "linesCol": "Salg inkludert",
       "totalCol": "Totalt",

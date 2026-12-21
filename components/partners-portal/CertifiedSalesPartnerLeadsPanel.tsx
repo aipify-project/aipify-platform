@@ -254,7 +254,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                       const rowStage = deriveCspLeadStage(row, now);
                       return (
                         <tr key={row.id ?? index}>
-                          <td className={TD}>{formatDate(row.registeredAt, locale)}</td>
+                          <td className={TD}>{formatDate(row.registeredAt, locale, false, labels.unavailable)}</td>
                           <td className={TD}>
                             <Pill kind={rowStage === "converted" ? "ok" : rowStage === "window_expired" ? "warn" : "info"}>
                               {lookup(labels.stage, rowStage)}
@@ -276,7 +276,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                           </td>
                           <td className={`${TD} font-mono`}>{row.linkCode ?? labels.unavailable}</td>
                           <td className={TD}>{row.channel ? lookup(labels.channels, row.channel) : labels.unavailable}</td>
-                          <td className={TD}>{formatDate(row.windowExpiresAt, locale)}</td>
+                          <td className={TD}>{formatDate(row.windowExpiresAt, locale, false, labels.unavailable)}</td>
                         </tr>
                       );
                     })}

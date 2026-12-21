@@ -74,6 +74,7 @@ export type CspCustomersLabels = {
   loadError: string;
   retry: string;
   privacyNote: string;
+  unavailable: string;
 };
 
 function fill(template: string, values: Record<string, string | number>): string {
@@ -303,8 +304,8 @@ export function CertifiedSalesPartnerCustomersPanel({
                               ? formatMoney(row.snapshotAmount as number, row.snapshotCurrency as string, locale)
                               : labels.commissionPending}
                           </td>
-                          <td className={TD}>{formatDate(row.attributedAt, locale)}</td>
-                          <td className={TD}>{formatDate(row.firstConfirmedAt, locale)}</td>
+                          <td className={TD}>{formatDate(row.attributedAt, locale, false, labels.unavailable)}</td>
+                          <td className={TD}>{formatDate(row.firstConfirmedAt, locale, false, labels.unavailable)}</td>
                         </tr>
                       );
                     })}

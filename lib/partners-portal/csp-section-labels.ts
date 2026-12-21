@@ -33,6 +33,7 @@ export type CspNotificationsLabels = {
   retry: string;
   errorTitle: string;
   errorBody: string;
+  unavailable: string;
 };
 
 /** Server-safe. Must not live in a client component module. */
@@ -93,6 +94,7 @@ export function buildCspNotificationsLabels(t: (key: string) => string): CspNoti
     retry: t(`${messages}.retry`),
     errorTitle: t(`${messages}.errorTitle`),
     errorBody: t(`${messages}.errorBody`),
+    unavailable: t("partnersPortal.certifiedSalesPartner.overview.financialUnavailable"),
   };
 }
 
