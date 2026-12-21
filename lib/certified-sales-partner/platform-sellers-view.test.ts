@@ -50,6 +50,14 @@ test("approved cohort includes Core active sellers without treating them as cert
   assert.equal(partnerMatchesStatusFilter("suspended", "approved"), false);
 });
 
+test("public signup certification_required stays pending review, not approved", () => {
+  assert.equal(countPendingApplications({ certification_required: 2, registered: 1 }), 3);
+  assert.equal(countApprovedPartners({ certification_required: 2, approved: 1 }), 1);
+  assert.equal(partnerStatusKind("certification_required"), "waiting");
+  assert.equal(partnerMatchesStatusFilter("certification_required", "approved"), false);
+  assert.equal(suggestedPartnerStatus("certification_required"), "under_review");
+});
+
 test("overview: optional lists distinguish absent from empty", () => {
   const o = parseSellersOverview({ partners: [], products: [{ id: "p1", product_key: "k", published: true }] });
   assert.deepEqual(o.partners, []);

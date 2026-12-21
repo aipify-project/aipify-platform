@@ -488,10 +488,12 @@ LIVE on PR 1372 / 5ec11a5e5. Authenticated Production retest NOT_RUN.
 V7-C360 | Platform Customer 360 | personal seller relation
 Source: growth_partner_app_profiles.organization_id = customer id.
 Does not use attribution fields. Merchant Sales Partner license remains a separate block.
+Public signup certification_required stays awaiting review. Approved sellers without completed certification show Approved – certification required.
 LIVE on PR 1372 / 5ec11a5e5. Authenticated Platform retest NOT_RUN.
 
 V7-KPI | Platform seller register | approved count
 Approved includes approved noncertified public applications and does not double-count CSP mirrors.
+Public signup certification_required is pending review, not an approved seller.
 Unknown stays notReported. Counts are not hardcoded.
 LIVE on PR 1372 / 5ec11a5e5. Authenticated Platform retest NOT_RUN.
 
@@ -507,6 +509,7 @@ Approved overview leaves application-status layout.
 Help, messages, templates, leads, customers, sales list, tools, materials, and certificates use native APP headings.
 Leads, customers, and sales lists use APP empty copy. Partner hero duplicates are removed.
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
+Public applications whose stored status is certification_required, applied, or pending stay on the review panel. They do not open the approved seller workspace.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
 APP commission explainer monthly, yearly, one-time, and renewal cards follow published terms rather than a universal rate.
 Seller product names follow Agent 1 family naming: Kompis Web and Kompis Bedrift in every locale.

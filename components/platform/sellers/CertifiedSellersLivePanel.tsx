@@ -108,6 +108,7 @@ const EMPTY_STATE: LoadState = { phase: "loading", overview: null, settlements: 
 
 const PARTNER_STATUS_ORDER = [
   "registered",
+  "certification_required",
   "under_review",
   "needs_information",
   "approved",
