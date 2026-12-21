@@ -6,6 +6,8 @@ import { CheckCircle2, Circle } from "lucide-react";
 import { useCspPortal } from "@/components/partners-portal/CspPortalSessionProvider";
 import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES } from "@/lib/certified-sales-partner/partner-overview";
 
+const PENDING_HELP_OPEN_STEPS = new Set(["identity", "payout"]);
+
 const STEPS = [
   { id: "identity", href: "/app/profile" },
   { id: "payout", href: "/app/profile?tab=payout" },
@@ -35,9 +37,11 @@ export type CspGettingStartedLabels = {
 export function CertifiedSalesPartnerGettingStartedPanel({
   labels,
   hideHeader = false,
+  pendingHelpLocked = false,
 }: {
   labels: CspGettingStartedLabels;
   hideHeader?: boolean;
+  pendingHelpLocked?: boolean;
 }) {
   const portal = useCspPortal();
 
@@ -112,12 +116,14 @@ export function CertifiedSalesPartnerGettingStartedPanel({
                   </p>
                 </div>
               </div>
-              <Link
-                href={step.href}
-                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
-              >
-                {labels.openStep}
-              </Link>
+              {pendingHelpLocked && !PENDING_HELP_OPEN_STEPS.has(step.id) ? null : (
+                <Link
+                  href={step.href}
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
+                >
+                  {labels.openStep}
+                </Link>
+              )}
             </li>
           );
         })}
