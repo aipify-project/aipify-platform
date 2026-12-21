@@ -108,7 +108,7 @@ export async function GET() {
       : classifyAppPortalError(message);
     console.error("[sales-partner/products GET]", message);
     return NextResponse.json(
-      { error: message, access_state, found: false },
+      { error: "products_failed", access_state, found: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
@@ -152,7 +152,7 @@ export async function PATCH() {
       : classifyAppPortalError(message);
     console.error("[sales-partner/products PATCH]", message);
     return NextResponse.json(
-      { error: message, access_state, persisted: false },
+      { error: "product_update_failed", access_state, persisted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
@@ -190,7 +190,7 @@ export async function POST() {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, persisted: false },
+      { error: "product_create_failed", access_state, persisted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

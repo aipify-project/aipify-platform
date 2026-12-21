@@ -80,7 +80,7 @@ export async function POST(request: Request) {
         ok: false,
         persisted: false,
         notice: "recruitment_core_writer_pending",
-        error: error.message,
+        error: "recruitment_publish_failed",
       });
     }
 
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false, persisted: false },
+      { error: "recruitment_publish_failed", access_state, ok: false, persisted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
