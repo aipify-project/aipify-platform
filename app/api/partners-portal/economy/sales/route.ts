@@ -11,9 +11,9 @@ export async function GET(request: Request) {
       p_status: searchParams.get("status") || null,
       p_search: searchParams.get("search") || null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "economy_sales_unavailable" }, { status: 503 });
     return NextResponse.json({ sales: parseEconomySales(data) });
   } catch {
-    return NextResponse.json({ error: "Failed to load sales history" }, { status: 500 });
+    return NextResponse.json({ error: "economy_sales_failed" }, { status: 500 });
   }
 }

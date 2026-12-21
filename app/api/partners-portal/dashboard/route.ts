@@ -8,11 +8,11 @@ export async function GET() {
     if (!gate.ok) return gate.response;
 
     const { data, error } = await gate.access.supabase.rpc("get_growth_portal_dashboard");
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) return NextResponse.json({ error: "dashboard_unavailable" }, { status: 503 });
     const parsed = parsePartnersPortalDashboard(data);
-    if (!parsed) return NextResponse.json({ error: "Invalid response" }, { status: 500 });
+    if (!parsed) return NextResponse.json({ error: "dashboard_invalid" }, { status: 500 });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load GROWTH dashboard" }, { status: 500 });
+    return NextResponse.json({ error: "dashboard_failed" }, { status: 500 });
   }
 }
