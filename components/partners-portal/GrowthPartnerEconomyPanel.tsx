@@ -46,8 +46,7 @@ export function GrowthPartnerEconomyPanel({ labels }: Props) {
     if (overviewRes.ok) {
       setData(parseEconomyOverview(await overviewRes.json()));
     } else {
-      const body = (await overviewRes.json()) as { error?: string };
-      setError(body.error ?? labels.accessDenied);
+      setError(labels.accessDenied);
       setData(null);
     }
     if (salesRes.ok) setSales(parseEconomySales(await salesRes.json()));
