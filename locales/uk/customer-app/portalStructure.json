@@ -110,13 +110,13 @@
       "pageLoadError": "Сторінку не вдалося завантажити. Спробуйте ще раз незабаром."
     },
     "executiveInsights": {
-      "title": "Виконавчий Інсайт",
+      "title": "Виконавчі висновки",
       "subtitle": "Огляд організаційного здоров’я, пріоритетів, ризиків, можливостей та рекомендованих кроків — підтримка рішень, не аналітика.",
-      "loading": "Aipify готує ваші Виконавчі Insights...",
+      "loading": "Aipify готує ваші виконавчі висновки…",
       "principle": "Виконавчі інсайти підтримують прийняття рішень. Остаточні рішення залишаються під контролем людини.",
       "accessDeniedTitle": "Виконавчий доступ до обов'язкового",
       "accessDeniedBody": "Виконавчі інсайти доступні для власників організацій, адміністраторів та менеджерів. Стандартні члени команди не можуть доступу до цієї області.",
-      "emptyTitle": "Будівельна компанія Insights",
+      "emptyTitle": "Ще немає виконавчих висновків",
       "emptyBody": "Виконавчі інсайти стануть більш цінними, як Aipify дізнаються, як ваша організація працює.",
       "exploreBusinessPacks": "Огляд Business Packs",
       "sections": {
@@ -159,7 +159,7 @@
       "severity": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "High"
+        "high": "Високий"
       },
       "faq": {
         "title": "Виконавчі інсайти Питання та відповіді",
@@ -170,7 +170,7 @@
         "updateFrequency": "Як часто є Виконавчі Інсайти оновлені?",
         "updateFrequencyAnswer": "Ознайомитися з новими подіями, які відбуваються протягом всієї організації."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Виконавчі висновки"
     },
     "nav": {
       "executiveInsights": "Керівна аналітика",
@@ -377,7 +377,7 @@
         "overdueCommitment": "Задоволений товарний знак"
       },
       "statuses": {
-        "open": "Open",
+        "open": "Відкрито",
         "inProgress": "У Прогрес",
         "waiting": "Офіціантка",
         "completed": "Завершений",
@@ -387,7 +387,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "form": {
@@ -439,7 +439,7 @@
         "owner": "Власник рішення",
         "date": "дата прийняття рішення",
         "status": "Статус",
-        "impact": "Impact",
+        "impact": "Вплив",
         "expectedOutcome": "Випробувано результати",
         "category": "Категорія"
       },
@@ -476,7 +476,7 @@
         "operational": "Операційне виробництво",
         "customerExperience": "Клієнтський досвід роботи",
         "humanResources": "Ресурси людини",
-        "security": "Security",
+        "security": "Безпека",
         "technology": "Технології",
         "compliance": "Комплаєнс",
         "marketing": "Маркетингові дослідження",
@@ -581,9 +581,9 @@
         "integrations": "Інтеграція",
         "businessPacks": "Бізнес-пакети",
         "billing": "Бизнес",
-        "security": "Security",
-        "support": "Support",
-        "system": "System"
+        "security": "Безпека",
+        "support": "Підтримка",
+        "system": "Система"
       },
       "faq": {
         "title": "Історія діяльності FAQ",
@@ -803,9 +803,9 @@
       "title": "Центр успіху",
       "subtitle": "Відстежуйте впровадження, залученість і стан організації — з чіткими наступними кроками, щоб отримати більше цінності від Aipify.",
       "loading": "Aipify переглядає показники успіху вашої організації…",
-      "emptyTitle": "Просування успіху - це",
+      "emptyTitle": "Висновки про успіх формуються",
       "emptyBody": "Aipify почне формувати висновки про успіх, коли організація стане активною. Почніть з онбордингу, щоб закласти основу.",
-      "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
+      "principle": "Aipify надає дорадчі висновки про успіх, які допомагають організації зростати — остаточні рішення завжди залишаються за людьми.",
       "sections": {
         "overview": "Огляд",
         "recommendations": "Рекомендації",
@@ -930,7 +930,7 @@
           "impact": "Системи, пов'язані з робочим простором Aipify."
         },
         "openSupport": "Open support requests",
-        "pendingApprovals": "Pending approvals",
+        "pendingApprovals": "Очікувані погодження",
         "openFollowUps": "Open follow-ups",
         "active_users": {
           "label": "Активні користувачі",
@@ -1031,15 +1031,15 @@
       "title": "Налаштуйте робочий простір Aipify",
       "subtitle": "Виконайте основні кроки налаштування, щоб команда могла впевнено користуватися Aipify.",
       "loading": "Aipify готує налаштування робочого простору…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Ласкаво просимо до Aipify.",
+      "emptyBody": "Ми проведемо організацію через налаштування, щоб ви швидко почали створювати цінність.",
+      "emptyCta": "Почати впровадження",
+      "principle": "Aipify супроводжує впровадження — команда визначає темп і пріоритети.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Огляд впровадження",
+        "checklist": "Контрольний список впровадження",
+        "recommendations": "Рекомендації Aipify",
+        "milestones": "Відзначення етапів",
         "adoption": "Використання функцій",
         "completed": "Завершені етапи",
         "progress": "Прогрес налаштування",
@@ -1048,15 +1048,15 @@
         "understanding": "Розуміння налаштування"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Завершене налаштування",
+        "status": "Загальний статус",
+        "nextSteps": "Рекомендовані наступні кроки",
+        "advisory": "Прогрес відображає обов’язкові завдання налаштування. Необов’язкові кроки допомагають відкрити додаткову цінність."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Не розпочато",
+        "inProgress": "В процесі",
+        "completed": "Завершено"
       },
       "taskStatuses": {
         "notStarted": "Не розпочато",
@@ -1223,7 +1223,7 @@
         "collaboration": "Колаборація",
         "knowledgeManagement": "Управління знаннями",
         "customerSuccess": "Клієнтський успіх",
-        "security": "Security",
+        "security": "Безпека",
         "integrations": "Інтеграція",
         "businessPackAdoption": "Business Pack Прийняти",
         "decisionProcesses": "Процеси прийняття рішень",
@@ -1403,7 +1403,7 @@
         "compliance": "Цілі відповідності"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Активний",
         "atRisk": "На Ризі",
         "onTrack": "На треку",
@@ -1413,7 +1413,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "progressTypes": {
@@ -1452,7 +1452,7 @@
       "notFound": "Відповідальність не знайдено.",
       "filters": {
         "search": "Пошук обов'язків...",
-        "area": "Area",
+        "area": "Область",
         "status": "Статус",
         "owner": "Власник",
         "hasBackup": "Чи є резервне копіювання власнику",
@@ -1470,9 +1470,9 @@
       },
       "form": {
         "createTitle": "Створюємо відповідальність",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
-        "area": "Area",
+        "area": "Область",
         "primaryOwner": "Первинний власник",
         "backupOwner": "Задній власник",
         "reviewFrequency": "Частота огляду",
@@ -1513,7 +1513,7 @@
         "integrations": "Інтеграція",
         "businessPacks": "Бізнес-пакети",
         "billing": "Бизнес",
-        "security": "Security",
+        "security": "Безпека",
         "operations": "Операції"
       },
       "statuses": {
@@ -1531,7 +1531,7 @@
       "workload": {
         "balanced": "Збалансований",
         "moderate": "Помірний",
-        "high": "High"
+        "high": "Високий"
       },
       "recommendations": {
         "assignOwner": "Призначте власника в цю область.",
@@ -1581,7 +1581,7 @@
       },
       "form": {
         "createTitle": "Створюйте ігрові книги",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Категорія",
         "owner": "Власник",
@@ -1631,7 +1631,7 @@
         "custom": "Спеціальний Playbooks"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Активний",
         "underReview": "Під огляд",
         "archived": "Архіви"
@@ -1691,12 +1691,12 @@
       },
       "form": {
         "createTitle": "Створити обліковий запис ризику",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Категорія",
         "owner": "Власник",
         "likelihood": "Смоктати",
-        "impact": "Impact",
+        "impact": "Вплив",
         "mitigationStrategy": "Метеоризм",
         "contingencyPlan": "Контингентний план",
         "reviewFrequency": "Частота огляду",
@@ -1708,7 +1708,7 @@
         "owner": "Власник",
         "level": "Загальний рівень",
         "likelihood": "Смоктати",
-        "impact": "Impact",
+        "impact": "Вплив",
         "nextReview": "Наступний огляд",
         "view": "Переглянути"
       },
@@ -1758,7 +1758,7 @@
         "veryLow": "Дуже Низький",
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "veryHigh": "Дуже високий"
       },
       "impacts": {
@@ -1771,7 +1771,7 @@
       "overallLevels": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "frequencies": {
@@ -1832,7 +1832,7 @@
       },
       "form": {
         "createTitle": "Створення політиків",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Категорія",
         "owner": "Власник",
@@ -1881,7 +1881,7 @@
         "custom": "Користувальницькі поліції"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Активний",
         "underReview": "Під огляд",
         "retired": "Ретишвили"
@@ -1931,7 +1931,7 @@
         "status": "Статус",
         "owner": "Власник",
         "criticality": "Критикальність",
-        "country": "Country",
+        "country": "Країна",
         "renewalBefore": "Заново вводять",
         "all": "Усе"
       },
@@ -1951,7 +1951,7 @@
         "secondaryContact": "Ім'я користувача",
         "email": "Ел. пошта",
         "phone": "Номер телефону",
-        "country": "Country",
+        "country": "Країна",
         "criticality": "Критикальність рівня",
         "serviceDescription": "Опис послуги",
         "contractStart": "Старт контракту дата виходу",
@@ -1964,7 +1964,7 @@
       "card": {
         "owner": "Власник",
         "contact": "Первинний контакт",
-        "country": "Country",
+        "country": "Країна",
         "contractEnd": "Контрактне обслуговування",
         "criticality": "Критикальність",
         "view": "Переглянути"
@@ -2007,7 +2007,7 @@
       "criticality": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "missionCritical": "Місія критика"
       },
       "recommendations": {
@@ -2042,7 +2042,7 @@
         "type": "Ассет тип",
         "status": "Статус",
         "owner": "Власник",
-        "vendor": "Vendor",
+        "vendor": "Постачальник",
         "criticality": "Критикальність",
         "renewalBefore": "Заново вводять",
         "all": "Усе"
@@ -2060,7 +2060,7 @@
         "assetName": "Ассет Ім'я",
         "type": "Ассет тип",
         "description": "Опис",
-        "vendor": "Vendor",
+        "vendor": "Постачальник",
         "purchaseDate": "дата придбання",
         "renewalDate": "Реноваційний дата",
         "renewalReminder": "Нагадка нагадати про те, що",
@@ -2073,7 +2073,7 @@
       "card": {
         "owner": "Власник",
         "backupOwner": "Задній власник",
-        "vendor": "Vendor",
+        "vendor": "Постачальник",
         "renewalDate": "Реноваційний дата",
         "criticality": "Критикальність",
         "view": "Переглянути"
@@ -2118,7 +2118,7 @@
       "criticality": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "missionCritical": "Місія критика"
       },
       "recommendations": {
@@ -2170,7 +2170,7 @@
       },
       "form": {
         "createTitle": "Створюємо зустріч",
-        "title": "Title",
+        "title": "Назва",
         "type": "Типи зустрічей",
         "description": "Опис",
         "objectives": "Мета",
@@ -2227,7 +2227,7 @@
         "cancelled": "Скасування"
       },
       "actionStatuses": {
-        "open": "Open",
+        "open": "Відкрито",
         "inProgress": "У Прогрес",
         "waiting": "Офіціантка",
         "completed": "Завершений",
@@ -2236,7 +2236,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "High"
+        "high": "Високий"
       },
       "recommendations": {
         "assignActionOwners": "Призначте власників для нерозчинених елементів дії.",
@@ -2285,7 +2285,7 @@
       },
       "form": {
         "createTitle": "Створіть безперервність плану",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Категорія",
         "criticality": "Критикальність рівня",
@@ -2339,7 +2339,7 @@
         "customContinuityArea": "Користувальницьке безперервне обслуговування"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Активний",
         "underReview": "Під огляд",
         "testing": "Тестування",
@@ -2348,7 +2348,7 @@
       "criticality": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "missionCritical": "Місія критика"
       },
       "frequencies": {
@@ -2420,7 +2420,7 @@
       },
       "form": {
         "createTitle": "Запис навчання",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Категорія",
         "impact": "Рівень впливу",
@@ -2431,7 +2431,7 @@
       "card": {
         "submittedBy": "Надісланенна пошта",
         "owner": "Власник",
-        "impact": "Impact",
+        "impact": "Вплив",
         "dateIdentified": "Дата ідентифікований",
         "dateImplemented": "Дата реалізованого",
         "view": "Переглянути"
@@ -2538,7 +2538,7 @@
       },
       "form": {
         "createTitle": "Створюйте продуктивність рецензії",
-        "title": "Title",
+        "title": "Назва",
         "team": "Команда",
         "category": "Категорія",
         "currentUtilization": "Поточне використання (%)",
@@ -2594,7 +2594,7 @@
         "veryLow": "Дуже Низький",
         "balanced": "Збалансований",
         "elevated": "Підвищений",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "trends": {
@@ -2650,7 +2650,7 @@
       },
       "form": {
         "createTitle": "Рекорд успіху",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Категорія",
         "valueLevel": "Рівень значення",
@@ -2765,7 +2765,7 @@
       },
       "form": {
         "createTitle": "Створення стратегічних ініціатив",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Стратегічна категорія",
         "importance": "Стратегічне значення",
@@ -2893,7 +2893,7 @@
       },
       "matrix": {
         "title": "Пріоритетизація матриць",
-        "impact": "Impact",
+        "impact": "Вплив",
         "effort": "Еффорт",
         "quickWins": "Швидкий Winss",
         "majorProjects": "Основні проекти",
@@ -2902,7 +2902,7 @@
       },
       "form": {
         "createTitle": "Створення пріоритетизації сайту",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "category": "Категорія",
         "dueDate": "Дата виходу",
@@ -2914,7 +2914,7 @@
         "owner": "Власник",
         "sponsor": "Виконавчий спонсор",
         "alignment": "Стратегічний вирівнювання",
-        "impact": "Impact",
+        "impact": "Вплив",
         "urgency": "Урциалный изводитель",
         "composite": "Композитний балон",
         "quadrant": "Матриця квадроцикла",
@@ -2924,7 +2924,7 @@
         "overview": "Огляд Ініціативи",
         "scoringBreakdown": "Вибропогружатель",
         "strategicAlignment": "Стратегічний вирівнювання",
-        "impact": "Impact",
+        "impact": "Вплив",
         "urgency": "Урциалный изводитель",
         "effort": "Effort коштовність",
         "capacity": "Вимоги до потужності",
@@ -3020,7 +3020,7 @@
       },
       "form": {
         "createTitle": "Створіть прихильність",
-        "title": "Title",
+        "title": "Назва",
         "description": "Опис",
         "type": "Товарний знак",
         "recipient": "Приват24",
@@ -3089,7 +3089,7 @@
       "priorities": {
         "low": "Низькі",
         "medium": "Середній",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "recommendations": {
@@ -3482,7 +3482,7 @@
       "title": "Робочий простір успіху клієнтів",
       "subtitle": "Плануйте ініціативи впровадження, відстежуйте вимірювані результати та зміцнюйте довгострокову цінність Aipify в усій організації.",
       "loading": "Aipify переглядає робочий простір успіху клієнтів вашої організації…",
-      "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
+      "principle": "Aipify надає рекомендації та висновки — організації залишаються відповідальними за впровадження.",
       "emptyTitle": "Дані про успіх клієнтів ще відсутні",
       "emptyBody": "Aipify покаже перевірені сигнали успіху клієнтів тут, коли дані стануть доступними.",
       "emptyAction": "Відкрити Початок роботи",
@@ -3555,7 +3555,7 @@
         "highEngagement": "Команди з високою залученістю",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
-        "securityRecommendations": "Security recommendations"
+        "securityRecommendations": "Рекомендації з безпеки"
       },
       "timeline": {
         "title": "Хронологія успіху"
@@ -3642,7 +3642,7 @@
         "organizationOverview": "Огляд успіху організації",
         "healthScore": "Оцінка успіху клієнтів",
         "adoptionScore": "Прийняття балу",
-        "utilizationScore": "Оцінка використання",
+        "utilizationScore": "Оцінка використання функцій",
         "engagementScore": "Оцінка залученості",
         "healthStatus": "Статус на сервери",
         "advisory": "Оцінка та показники є дорадчими. Використовуйте їх разом з людським судом при плануванні наступних кроків.",
@@ -3837,7 +3837,7 @@
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
         "adoptionProgress": "Прогрес впровадження",
-        "securityCompletion": "Security completion",
+        "securityCompletion": "Завершеність безпеки",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },
@@ -4599,7 +4599,7 @@
         "risk": "РџРμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμРNo",
         "strategic": "Стратегічний звіт",
         "success": "Поцілунки",
-        "capacity": "Capacity",
+        "capacity": "Потужність",
         "resilience": "Стійкість до"
       },
       "recommendations": {
@@ -4751,7 +4751,7 @@
         "savedRecommendations": "Збережено оголошення",
         "recentlyViewed": "Нещодавно переглянути оголошення",
         "operationalCategories": "Операційні категорії Covered",
-        "comparePacks": "Compare",
+        "comparePacks": "Порівняти",
         "compare": "Порівняти"
       },
       "card": {
@@ -5350,7 +5350,7 @@
       },
       "statuses": {
         "recommended": "Рекомендовані",
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Активний",
         "paused": "Паудаль",
         "requiresReview": "Потрібні огляди",
@@ -5479,7 +5479,7 @@
         "quarterly": "Кварталі",
         "semiAnnually": "Напіввнутрішня",
         "annually": "Щорічно",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "recommendations": {
         "assignPrimaryOwner": "Призначте первинний власник",
@@ -5596,12 +5596,12 @@
         "quarterly": "Кварталі",
         "semiAnnually": "Напіввнутрішня",
         "annually": "Щорічно",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "priorityLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "recommendations": {
@@ -5853,7 +5853,7 @@
       "priorityLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "recommendations": {
@@ -5971,7 +5971,7 @@
       "impactLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "reviewStatuses": {
@@ -6049,7 +6049,7 @@
       },
       "card": {
         "category": "Категорія",
-        "scenarioType": "Type",
+        "scenarioType": "Тип",
         "planningStatus": "Статус",
         "timeHorizon": "Часті запитання",
         "lastSimulated": "Останнє моделювання",
@@ -6076,8 +6076,8 @@
       "categories": {
         "strategic": "Стратегічний звіт",
         "operational": "Операційне виробництво",
-        "capacity": "Capacity",
-        "market": "Market",
+        "capacity": "Потужність",
+        "market": "Ринок",
         "governance": "Урядування",
         "risk": "РџРμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμРNo"
       },
@@ -6085,10 +6085,10 @@
         "bestCase": "Кращий випадок",
         "expected": "Вибачте,",
         "challenging": "Шаленг электронная пошта",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "planningStatuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Активний",
         "simulated": "Симулятор",
         "reviewed": "Огляд",
@@ -6211,7 +6211,7 @@
       "strategicPriorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "strategic": "Стратегічний звіт"
       },
       "timeHorizons": {
@@ -6354,31 +6354,31 @@
       "strategicPriorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "strategic": "Стратегічний звіт"
       },
       "estimatedImpacts": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "transformational": "Трансформація"
       },
       "estimatedComplexities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "veryHigh": "Дуже високий"
       },
       "orgReadiness": {
         "notReady": "Не прочитайте",
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High"
+        "high": "Високий"
       },
       "reviewPriorities": {
         "low": "Низькі",
         "normal": "Звичайний стан",
-        "high": "High",
+        "high": "Високий",
         "immediate": "Іммедіатета"
       },
       "timeHorizons": {
@@ -6511,7 +6511,7 @@
       "confidenceLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High"
+        "high": "Високий"
       },
       "trendDirections": {
         "improving": "Покращення",
@@ -6757,7 +6757,7 @@
         "from": "З",
         "to": "до",
         "type": "Тип залежностей",
-        "strength": "Strength",
+        "strength": "Сила",
         "riskLevel": "Рівень ризику",
         "owner": "Власник",
         "recommendedReview": "Рекомендований огляд"
@@ -6816,20 +6816,20 @@
       "dependencyStrengths": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "riskLevels": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "collaborationTypes": {
         "strong": "Сильний",
         "emerging": "ВЕЛИКИЙ ЕКСПЕРТ",
         "weak": "Микита",
-        "gap": "Gap"
+        "gap": "Прогалина"
       },
       "healthStatuses": {
         "healthy": "Здоровий та здоровий",
@@ -6848,13 +6848,13 @@
       "frictionSeverities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "priorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "critical": "Критика"
       },
       "reviewStatuses": {
@@ -6969,7 +6969,7 @@
       },
       "priorityLevels": {
         "critical": "Критика",
-        "high": "High",
+        "high": "Високий",
         "medium": "Середній",
         "low": "Низькі"
       },
@@ -7122,7 +7122,7 @@
         "enterpriseTransformation": "Трансформація підприємства"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Активний",
         "underReview": "Під оглядом",
         "onTrack": "На трасі",
@@ -7135,12 +7135,12 @@
         "threeYears": "3 роки",
         "fiveYears": "5 років",
         "tenYears": "10 років",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "priorities": {
         "low": "Низькі",
         "moderate": "Помірний",
-        "high": "High",
+        "high": "Високий",
         "strategic": "Стратегічний звіт"
       },
       "milestoneStatuses": {
@@ -7279,7 +7279,7 @@
         "connectedTitle": "Підключені інтеграції",
         "noConnections": "Ні інтеграцій, підключених до нас.",
         "providersTitle": "Доступні платформи",
-        "connectCta": "Connect",
+        "connectCta": "Підключити",
         "manageCta": "Керамічність",
         "lastTestSuccess": "Останній тест підключення пройшов успішно",
         "lastTestFailed": "Останній тест підключення не вдався",

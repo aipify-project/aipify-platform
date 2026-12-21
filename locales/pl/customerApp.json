@@ -1294,67 +1294,67 @@
   },
   "portalStructure": {
     "executiveInsights": {
-      "title": "Executive Insights",
-      "subtitle": "A concise overview of organizational health, priorities, risks, opportunities, and recommended next steps — decision support, not analytics.",
-      "loading": "Aipify is preparing your Executive Insights…",
-      "principle": "Executive Insights supports decision-making. Final decisions remain under human control.",
-      "accessDeniedTitle": "Executive access required",
-      "accessDeniedBody": "Executive Insights is available to organization owners, administrators, and managers. Standard team members cannot access this area.",
-      "emptyTitle": "Building your Executive Insights",
-      "emptyBody": "Executive Insights will become more valuable as Aipify learns how your organization operates.",
-      "exploreBusinessPacks": "Explore Business Packs",
+      "title": "Wnioski zarządcze",
+      "subtitle": "Zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecił dalsze kroki w zakresie wspierania decyzji, a nie analizy.",
+      "loading": "Aipify przygotowuje wnioski zarządcze…",
+      "principle": "Wnioski zarządcze wspiera podejmowanie decyzji. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+      "accessDeniedTitle": "Wymagany dostęp wykonawczy",
+      "accessDeniedBody": "Wnioski zarządcze jest dostępny dla właścicieli, administratorów i menedżerów.",
+      "emptyTitle": "Brak wniosków zarządczych",
+      "emptyBody": "Wnioski zarządcze stanie się bardziej cenne, gdy Aipify dowie się, jak działa Twoja organizacja.",
+      "exploreBusinessPacks": "Poznaj Business Packs",
       "sections": {
-        "health": "Organization health",
-        "priorities": "Top priorities",
-        "sinceLastLogin": "Since last login",
-        "opportunities": "Opportunities",
-        "risks": "Risks",
-        "recommendations": "Aipify recommendations"
+        "health": "Zdrowie organizacji",
+        "priorities": "Najważniejsze priorytety",
+        "sinceLastLogin": "Od ostatniego logowania",
+        "opportunities": "Możliwości",
+        "risks": "Ryzyko",
+        "recommendations": "Zalecenia Aipify"
       },
       "health": {
-        "score": "Health score",
+        "score": "Ocena stanu zdrowia",
         "trend": "Trend",
-        "status": "Status",
-        "factors": "Contributing factors",
+        "status": "Stan",
+        "factors": "Czynniki przyczyniające",
         "trends": {
-          "improving": "Improving",
-          "stable": "Stable",
-          "declining": "Needs attention"
+          "improving": "Poprawa",
+          "stable": "Stabilny",
+          "declining": "Wymaga uwagi."
         },
         "statuses": {
-          "healthy": "Healthy",
-          "warning": "Warning",
-          "critical": "Critical"
+          "healthy": "Zdrowe",
+          "warning": "Ostrzeżenie",
+          "critical": "Krytyczne"
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "New team members",
-        "integrationsConnected": "Integrations connected",
-        "businessPacksInstalled": "Business Packs installed",
-        "tasksCompleted": "Tasks completed",
-        "majorEvents": "Major operational events",
-        "billingEvents": "Billing events"
+        "newTeamMembers": "Nowi członkowie zespołu",
+        "integrationsConnected": "Związane interakcje",
+        "businessPacksInstalled": "Zainstalowany Business Packs",
+        "tasksCompleted": "Zadania zakończone",
+        "majorEvents": "Główne zdarzenia operacyjne",
+        "billingEvents": "Wypłata należności"
       },
       "recommendation": {
-        "why": "Why",
-        "expectedImpact": "Expected impact",
-        "suggestedAction": "Suggested action"
+        "why": "Dlaczego?",
+        "expectedImpact": "Oczekiwany wpływ",
+        "suggestedAction": "Proponowane działanie"
       },
       "severity": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+        "low": "Niski",
+        "medium": "Średni",
+        "high": "Wysoki"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
-        "whatIs": "What is Executive Insights?",
-        "whatIsAnswer": "Executive Insights provides leaders with a concise overview of organizational health, priorities, risks, opportunities, and recommended next steps generated from activity across the Aipify ecosystem.",
-        "autoDecisions": "Does Executive Insights make decisions automatically?",
-        "autoDecisionsAnswer": "No. Executive Insights supports decision-making by presenting information and recommendations. Final decisions remain under human control.",
-        "updateFrequency": "How often are Executive Insights updated?",
-        "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
+        "title": "FAQ",
+        "whatIs": "Co to jest Executive Invisions?",
+        "whatIsAnswer": "Wnioski zarządcze zapewnia liderów zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecane kolejne kroki generowane z działalności w całym ekosystemie Aipify.",
+        "autoDecisions": "Czy Wnioski zarządcze podejmuje decyzje automatycznie?",
+        "autoDecisionsAnswer": "Nie. Wnioski zarządcze wspiera podejmowanie decyzji poprzez przedstawianie informacji i zaleceń. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+        "updateFrequency": "Jak często są aktualizowane Wnioski zarządcze?",
+        "updateFrequencyAnswer": "Insights są odświeżone automatycznie, gdy nowe wydarzenia pojawiają się w trakcie organizacji."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Wnioski zarządcze"
     },
     "nav": {
       "executiveInsights": "Executive Insights",
@@ -1368,7 +1368,7 @@
       "capabilityCenter": "Capability Center",
       "goalsObjectives": "Goals & Objectives",
       "responsibilities": "Responsibilities",
-      "playbooks": "Playbooks",
+      "playbooks": "Przewodniki pracy",
       "risks": "Risks",
       "compliance": "Compliance",
       "externalRelationships": "External Relationships",
@@ -1849,7 +1849,7 @@
       "loading": "Aipify przegląda wskaźniki sukcesu Twojej organizacji…",
       "emptyTitle": "Success insights are building",
       "emptyBody": "Aipify zacznie generować wnioski o sukcesie, gdy organizacja stanie się aktywna. Zacznij od wdrożenia, aby zbudować fundament.",
-      "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
+      "principle": "Aipify dostarcza doradcze wnioski o sukcesie, które pomagają organizacji rosnąć — ostateczne decyzje zawsze należą do ludzi.",
       "sections": {
         "overview": "Przegląd",
         "recommendations": "Recommendations",
@@ -1907,7 +1907,7 @@
         "businessPacks": "Zainstalowane Business Packs",
         "integrations": "Integrations connected",
         "openSupport": "Open support requests",
-        "pendingApprovals": "Pending approvals",
+        "pendingApprovals": "Oczekujące zatwierdzenia",
         "openFollowUps": "Open follow-ups"
       },
       "faq": {
@@ -1924,28 +1924,28 @@
       "title": "Getting Started",
       "subtitle": "Guided onboarding to configure Aipify correctly and accelerate adoption across your organization.",
       "loading": "Aipify is preparing your onboarding experience…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Witamy w Aipify.",
+      "emptyBody": "Poprowadzimy organizację przez konfigurację, aby szybko zacząć tworzyć wartość.",
+      "emptyCta": "Rozpocznij wdrożenie",
+      "principle": "Aipify prowadzi wdrożenie — zespół ustala tempo i priorytety.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Przegląd wdrożenia",
+        "checklist": "Lista kontrolna wdrożenia",
+        "recommendations": "Zalecenia Aipify",
+        "milestones": "Świętowanie kamieni milowych",
         "adoption": "Adoption Insights",
         "completed": "Completed Milestones"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Ukończona konfiguracja",
+        "status": "Status ogólny",
+        "nextSteps": "Zalecane następne kroki",
+        "advisory": "Postęp odzwierciedla wymagane zadania konfiguracji. Opcjonalne kroki pomagają odkryć dodatkową wartość."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Nie rozpoczęto",
+        "inProgress": "W toku",
+        "completed": "Ukończono"
       },
       "taskStatuses": {
         "notStarted": "Not Started",
@@ -2390,113 +2390,113 @@
       }
     },
     "playbooks": {
-      "title": "Playbooks",
-      "subtitle": "Document, maintain and improve repeatable operational processes across your organization.",
-      "loading": "Aipify is preparing your organizational playbooks…",
-      "principle": "Standardized playbooks preserve institutional knowledge — human teams define and maintain procedures.",
-      "emptyTitle": "No playbooks have been created yet.",
-      "emptyBody": "Playbooks help organizations standardize recurring work and preserve operational knowledge.",
-      "emptyCta": "Create Playbook",
-      "back": "Playbooks",
-      "notFound": "Playbook not found.",
+      "title": "Podręczniki",
+      "subtitle": "Dokumentacja, utrzymanie i poprawa powtarzalnych procesów operacyjnych w całej organizacji.",
+      "loading": "Aipify przygotowuje Twoje organizacyjne książki",
+      "principle": "Standardowy podręcznik zachowania wiedzy instytucjonalnej Zespoły ludzkie definiują i utrzymują procedury.",
+      "emptyTitle": "Nie stworzono jeszcze żadnych podręczników.",
+      "emptyBody": "Podręczniki pomagają organizacjom standaryzować powtarzające się prace i zachować wiedzę operacyjną.",
+      "emptyCta": "Utwórz podręcznik",
+      "back": "Podręczniki",
+      "notFound": "Nie znaleziono podręcznika.",
       "filters": {
-        "search": "Search playbooks…",
-        "category": "Category",
-        "status": "Status",
-        "owner": "Owner",
-        "recentlyUpdated": "Recently updated",
-        "relatedModule": "Related module",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "search": "Wyszukiwarka książek",
+        "category": "Kategoria",
+        "status": "Stan",
+        "owner": "Właściciel",
+        "recentlyUpdated": "Ostatnio zaktualizowane",
+        "relatedModule": "Moduł powiązany",
+        "all": "Wszystkie",
+        "yes": "Tak.",
+        "no": "Nie"
       },
       "dashboard": {
-        "active": "Active playbooks",
-        "draft": "Draft playbooks",
-        "archived": "Archived playbooks",
-        "needsReview": "Requiring review",
-        "recent": "Recently updated",
-        "mostAccessed": "Most frequently accessed"
+        "active": "Aktywne podręczniki",
+        "draft": "Podręczniki",
+        "archived": "Archiwizacja podręczników",
+        "needsReview": "Wniosek o dokonanie przeglądu",
+        "recent": "Ostatnio zaktualizowane",
+        "mostAccessed": "Najczęściej dostępne"
       },
       "form": {
-        "createTitle": "Create playbook",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
-        "owner": "Owner",
-        "reviewFrequency": "Review frequency",
-        "notes": "Notes",
-        "stepTitle": "First step title",
-        "stepDescription": "Step description",
-        "responsibleRole": "Responsible role",
-        "requiresApproval": "Requires approval",
-        "addStep": "Add step",
-        "submit": "Create playbook",
-        "cancel": "Cancel"
+        "createTitle": "Tworzenie podręcznika",
+        "title": "Tytuł",
+        "description": "Opis",
+        "category": "Kategoria",
+        "owner": "Właściciel",
+        "reviewFrequency": "Częstotliwość przeglądu",
+        "notes": "Uwagi",
+        "stepTitle": "Tytuł pierwszego kroku",
+        "stepDescription": "Opis etapu",
+        "responsibleRole": "Rola odpowiedzialna",
+        "requiresApproval": "Wymaga zatwierdzenia",
+        "addStep": "Dodaj krok",
+        "submit": "Tworzenie podręcznika",
+        "cancel": "Anuluj"
       },
       "card": {
-        "owner": "Owner",
-        "version": "Version",
-        "lastReviewed": "Last reviewed",
-        "view": "View",
-        "steps": "Steps"
+        "owner": "Właściciel",
+        "version": "Wersja",
+        "lastReviewed": "Ostatni przegląd",
+        "view": "Zobacz",
+        "steps": "Kroki"
       },
       "detail": {
-        "overview": "Playbook overview",
-        "steps": "Step-by-step process",
-        "versionHistory": "Version history",
-        "contributors": "Contributors",
-        "relatedModules": "Related modules",
-        "relatedArticles": "Related Knowledge Center articles",
-        "activity": "Activity timeline",
-        "audit": "Audit history",
-        "save": "Save review",
-        "saved": "Playbook updated.",
-        "recommendations": "Aipify recommendations",
-        "changeSummary": "Change summary",
-        "checklist": "Checklist",
-        "resources": "Related resources"
+        "overview": "Przegląd podręcznika",
+        "steps": "Proces krok @-@ krok",
+        "versionHistory": "Historia wersji",
+        "contributors": "Uczestnicy",
+        "relatedModules": "Powiązane moduły",
+        "relatedArticles": "Artykuły związane z Centrum Wiedzy",
+        "activity": "Terminy działania",
+        "audit": "Historia audytu",
+        "save": "Zapisz",
+        "saved": "Podręcznikowy zaktualizowany.",
+        "recommendations": "Zalecenia Aipify",
+        "changeSummary": "Zmień streszczenie",
+        "checklist": "Lista kontrolna",
+        "resources": "Powiązane zasoby"
       },
       "categories": {
-        "customerSupport": "Customer Support",
-        "employeeOnboarding": "Employee Onboarding",
-        "incidentResponse": "Incident Response",
-        "securityProcedures": "Security Procedures",
-        "billingOperations": "Billing Operations",
-        "approvalProcesses": "Approval Processes",
-        "businessPackOperations": "Business Pack Operations",
-        "integrationManagement": "Integration Management",
-        "executiveProcesses": "Executive Processes",
-        "custom": "Custom Playbooks"
+        "customerSupport": "Obsługa klienta",
+        "employeeOnboarding": "Pracownik na pokładzie",
+        "incidentResponse": "Odpowiedź na leczenie",
+        "securityProcedures": "Procedury bezpieczeństwa",
+        "billingOperations": "Operacje rozliczania",
+        "approvalProcesses": "Procesy zatwierdzania",
+        "businessPackOperations": "Operacje pakietu biznesowego",
+        "integrationManagement": "Zarządzanie integracją",
+        "executiveProcesses": "Procesy wykonawcze",
+        "custom": "Podręczniki własne"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
-        "underReview": "Under Review",
-        "archived": "Archived"
+        "draft": "Projekt",
+        "active": "Aktywny",
+        "underReview": "W trakcie przeglądu",
+        "archived": "Archiwizacja"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnual": "Semi-annual",
-        "annual": "Annual"
+        "monthly": "Miesięcznie",
+        "quarterly": "Kwartalny",
+        "semiAnnual": "Półroczne",
+        "annual": "Rocznie"
       },
       "recommendations": {
-        "reviewOutdated": "Review outdated playbooks that have not been updated recently.",
-        "addOwnership": "Add ownership to unassigned playbooks.",
-        "archiveUnused": "Archive unused procedures that no longer reflect current operations.",
-        "createRecurring": "Create playbooks for recurring activities that lack documented procedures.",
-        "updateAfterChanges": "Update playbooks following major operational changes.",
-        "activateDraft": "Activate draft playbooks when procedures are ready for team use."
+        "reviewOutdated": "Przegląd przestarzałych playbooków, które nie zostały ostatnio zaktualizowane.",
+        "addOwnership": "Dodaj własność do nieprzypisanych playbook. color",
+        "archiveUnused": "Archiwizuj niewykorzystane procedury, które nie odzwierciedlają już obecnych operacji.",
+        "createRecurring": "Tworzenie podręczników do powtarzających się czynności, które nie są udokumentowane procedury.",
+        "updateAfterChanges": "Aktualizacja podręczników po głównych zmianach operacyjnych.",
+        "activateDraft": "Uruchomić projekt podręczników, gdy procedury są gotowe do użycia w zespole."
       },
       "faq": {
-        "title": "Playbooks FAQ",
-        "whatIs": "What is a Playbook?",
-        "whatIsAnswer": "A playbook is a documented process that helps organizations perform recurring activities consistently and efficiently.",
-        "versions": "Why are version histories important?",
-        "versionsAnswer": "Version histories help organizations understand how processes evolve over time and support accountability.",
-        "autoCreate": "Can Aipify create playbooks automatically?",
-        "autoCreateAnswer": "Aipify may suggest areas that could benefit from playbooks, but organizations remain responsible for defining and maintaining their procedures."
+        "title": "Podręczniki FAQ",
+        "whatIs": "Co to jest Playbook?",
+        "whatIsAnswer": "Podręcznikowy jest udokumentowanym procesem, który pomaga organizacjom w powtarzających się działaniach konsekwentnie i efektywnie.",
+        "versions": "Dlaczego historia wersji jest ważna?",
+        "versionsAnswer": "Historia wersji pomaga organizacjom zrozumieć, jak procesy ewoluują z czasem i wspierają rozliczalność.",
+        "autoCreate": "Czy Aipify może automatycznie tworzyć podręczniki?",
+        "autoCreateAnswer": "Aipify może sugerować obszary, które mogą korzystać z podręczników, ale organizacje pozostają odpowiedzialne za definiowanie i utrzymywanie swoich procedur."
       }
     },
     "risks": {
@@ -3149,7 +3149,7 @@
         "alternativeProcedures": "Alternative procedures",
         "escalationPaths": "Escalation paths",
         "minimumRequirements": "Minimum operational requirements",
-        "relatedPlaybooks": "Related playbooks",
+        "relatedPlaybooks": "Powiązane podręczniki",
         "relatedRisks": "Related risks",
         "relatedRelationships": "Related external relationships",
         "exercises": "Continuity exercises",
@@ -4246,7 +4246,7 @@
       "title": "Przestrzeń sukcesu klienta",
       "subtitle": "Planuj inicjatywy adopcji, śledź mierzalne wyniki i wzmacniaj długoterminową wartość Aipify w całej organizacji.",
       "loading": "Aipify przegląda przestrzeń sukcesu klienta Twojej organizacji…",
-      "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
+      "principle": "Aipify dostarcza zalecenia i wnioski — organizacje pozostają odpowiedzialne za wdrożenie.",
       "emptyTitle": "Your customer success journey has not started yet.",
       "emptyBody": "Aipify helps organizations continuously improve and maximize business value.",
       "emptyCta": "Rozpocznij ścieżkę sukcesu",
@@ -4301,7 +4301,7 @@
         "highEngagement": "Zespoły o wysokim zaangażowaniu",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
-        "securityRecommendations": "Security recommendations"
+        "securityRecommendations": "Zalecenia dotyczące bezpieczeństwa"
       },
       "timeline": {
         "title": "Oś czasu sukcesu"
@@ -4370,7 +4370,7 @@
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
         "adoptionProgress": "Postęp adopcji",
-        "securityCompletion": "Security completion",
+        "securityCompletion": "Ukończenie zabezpieczeń",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },

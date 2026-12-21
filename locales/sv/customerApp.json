@@ -24456,7 +24456,7 @@
       "capabilityCenter": "Capability Center",
       "goalsObjectives": "Goals & Objectives",
       "responsibilities": "Responsibilities",
-      "playbooks": "Playbooks",
+      "playbooks": "Arbetsguider",
       "risks": "Risks",
       "compliance": "Compliance",
       "externalRelationships": "External Relationships",
@@ -24775,67 +24775,67 @@
       }
     },
     "executiveInsights": {
-      "title": "Executive Insights",
-      "subtitle": "A concise overview of organizational health, priorities, risks, opportunities, and recommended next steps — decision support, not analytics.",
-      "loading": "Aipify is preparing your Executive Insights…",
-      "principle": "Executive Insights supports decision-making. Final decisions remain under human control.",
-      "accessDeniedTitle": "Executive access required",
-      "accessDeniedBody": "Executive Insights is available to organization owners, administrators, and managers. Standard team members cannot access this area.",
-      "emptyTitle": "Building your Executive Insights",
-      "emptyBody": "Executive Insights will become more valuable as Aipify learns how your organization operates.",
-      "exploreBusinessPacks": "Explore Business Packs",
+      "title": "Ledningsinsikter",
+      "subtitle": "En kortfattad översikt över organisatorisk hälsa, prioriteringar, risker, möjligheter och rekommenderade nästa steg - beslutsstöd, inte analyser.",
+      "loading": "Aipify förbereder dina ledningsinsikter…",
+      "principle": "Ledningsinsikter stöder beslutsfattande. Slutbesluten förblir under mänsklig kontroll.",
+      "accessDeniedTitle": "Ledningsåtkomst krävs",
+      "accessDeniedBody": "Ledningsinsikter är tillgänglig för organisationsägare, administratörer och chefer. Standard-teammedlemmar kan inte komma åt detta område.",
+      "emptyTitle": "Ingen ledningsinsikt ännu",
+      "emptyBody": "Ledningsinsikter kommer att bli mer värdefulla när Aipify lär sig hur din organisation fungerar.",
+      "exploreBusinessPacks": "Utforska Business Packs",
       "sections": {
-        "health": "Organization health",
-        "priorities": "Top priorities",
-        "sinceLastLogin": "Since last login",
-        "opportunities": "Opportunities",
-        "risks": "Risks",
-        "recommendations": "Aipify recommendations"
+        "health": "Organisationshälsa",
+        "priorities": "Toppprioriteringar",
+        "sinceLastLogin": "Sedan sista inloggningen",
+        "opportunities": "Möjligheter",
+        "risks": "Risker",
+        "recommendations": "Aipify Rekommendationer"
       },
       "health": {
-        "score": "Health score",
+        "score": "Hälsopoäng",
         "trend": "Trend",
         "status": "Status",
-        "factors": "Contributing factors",
+        "factors": "Bidragande faktorer:",
         "trends": {
-          "improving": "Improving",
-          "stable": "Stable",
-          "declining": "Needs attention"
+          "improving": "Förbättras",
+          "stable": "Stabil",
+          "declining": "Kräver uppmärksamhet"
         },
         "statuses": {
-          "healthy": "Healthy",
-          "warning": "Warning",
-          "critical": "Critical"
+          "healthy": "Hälsosam",
+          "warning": "Varning",
+          "critical": "Kritisk"
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "New team members",
-        "integrationsConnected": "Integrations connected",
-        "businessPacksInstalled": "Business Packs installed",
-        "tasksCompleted": "Tasks completed",
-        "majorEvents": "Major operational events",
-        "billingEvents": "Billing events"
+        "newTeamMembers": "Nya teammedlemmar →",
+        "integrationsConnected": "Integrationer",
+        "businessPacksInstalled": "Business Packs installerade",
+        "tasksCompleted": "Slutförda uppgifter",
+        "majorEvents": "Stora operationella händelser",
+        "billingEvents": "Billing Events"
       },
       "recommendation": {
-        "why": "Why",
-        "expectedImpact": "Expected impact",
-        "suggestedAction": "Suggested action"
+        "why": "Varför",
+        "expectedImpact": "Förväntad effekt",
+        "suggestedAction": "Föreslagen åtgärd"
       },
       "severity": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög"
       },
       "faq": {
         "title": "Vanliga frågor om ledningsinsikt",
-        "whatIs": "What is Executive Insights?",
-        "whatIsAnswer": "Executive Insights provides leaders with a concise overview of organizational health, priorities, risks, opportunities, and recommended next steps generated from activity across the Aipify ecosystem.",
-        "autoDecisions": "Does Executive Insights make decisions automatically?",
-        "autoDecisionsAnswer": "No. Executive Insights supports decision-making by presenting information and recommendations. Final decisions remain under human control.",
-        "updateFrequency": "How often are Executive Insights updated?",
-        "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
+        "whatIs": "Vad är Ledningsinsikter?",
+        "whatIsAnswer": "Ledningsinsikter ger ledare en kortfattad översikt över organisatorisk hälsa, prioriteringar, risker, möjligheter och rekommenderade nästa steg som genereras från aktivitet över Aipify-ekosystemet.",
+        "autoDecisions": "Gör Ledningsinsikter automatiskt beslut?",
+        "autoDecisionsAnswer": "Nej. Verkställande Insikter stöder beslutsfattande genom att presentera information och rekommendationer. Slutbesluten förblir under mänsklig kontroll.",
+        "updateFrequency": "Hur ofta uppdateras Ledningsinsikter?",
+        "updateFrequencyAnswer": "Insikter uppdateras automatiskt när nya händelser inträffar i hela organisationen."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Ledningsinsikter"
     },
     "followUps": {
       "title": "Organizational Memory & Follow-Up Center",
@@ -24848,26 +24848,26 @@
       "back": "Back to Follow-Ups",
       "notFound": "Follow-up not found.",
       "filters": {
-        "title": "Filters",
-        "category": "Category",
+        "title": "Filter",
+        "category": "Kategori",
         "status": "Status",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "overdueOnly": "Overdue only",
-        "all": "All"
+        "all": "Alla"
       },
       "card": {
         "owner": "Assigned owner",
-        "created": "Created",
+        "created": "Skapad",
         "due": "Due date",
         "status": "Status",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "module": "Related module",
         "nextAction": "Suggested next action",
-        "overdue": "Overdue"
+        "overdue": "Förfallen"
       },
       "detail": {
-        "timeline": "Timeline",
-        "notes": "Notes",
+        "timeline": "Tidslinje",
+        "notes": "Anteckningar",
         "recommendedActions": "Recommended actions",
         "statusHistory": "Status history",
         "auditHistory": "Audit history",
@@ -24896,25 +24896,25 @@
       "statuses": {
         "open": "Open",
         "inProgress": "In Progress",
-        "waiting": "Waiting",
+        "waiting": "Väntar",
         "completed": "Completed",
-        "cancelled": "Cancelled",
-        "escalated": "Escalated"
+        "cancelled": "Avbruten",
+        "escalated": "Eskalerad"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "form": {
         "title": "New follow-up",
         "titlePlaceholder": "What needs to be followed up?",
-        "category": "Category",
-        "priority": "Priority",
+        "category": "Kategori",
+        "priority": "Prioritet",
         "dueDate": "Due date",
         "nextAction": "Suggested next action",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create follow-up",
         "cancel": "Cancel"
       },
@@ -24941,7 +24941,7 @@
       "readOnly": "You have read-only access to the Decision Center.",
       "filters": {
         "title": "Search & filters",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
         "owner": "Decision owner",
         "impact": "Impact level",
@@ -24950,19 +24950,19 @@
         "outcomeRating": "Outcome rating",
         "search": "Search",
         "searchPlaceholder": "Search decisions…",
-        "all": "All"
+        "all": "Alla"
       },
       "card": {
         "owner": "Decision owner",
         "date": "Decision date",
         "status": "Status",
-        "impact": "Impact",
+        "impact": "Påverkan",
         "expectedOutcome": "Expected outcome",
-        "category": "Category"
+        "category": "Kategori"
       },
       "detail": {
-        "description": "Description",
-        "contributors": "Contributors",
+        "description": "Beskrivning",
+        "contributors": "Bidragsgivare",
         "supportingEvidence": "Supporting evidence",
         "relatedApprovals": "Related approvals",
         "linkedFollowUps": "Linked follow-ups",
@@ -24988,24 +24988,24 @@
         "requiresReview": "Recommendations require human review — Aipify never makes organizational decisions."
       },
       "categories": {
-        "strategic": "Strategic",
-        "financial": "Financial",
-        "operational": "Operational",
+        "strategic": "Strategisk",
+        "financial": "Finansiell",
+        "operational": "Operativ",
         "customerExperience": "Customer Experience",
         "humanResources": "Human Resources",
-        "security": "Security",
-        "technology": "Technology",
-        "compliance": "Compliance",
-        "marketing": "Marketing",
+        "security": "Säkerhet",
+        "technology": "Teknik",
+        "compliance": "Efterlevnad",
+        "marketing": "Marknadsföring",
         "growth": "Growth"
       },
       "statuses": {
-        "proposed": "Proposed",
+        "proposed": "Föreslagen",
         "underReview": "Under Review",
-        "approved": "Approved",
-        "rejected": "Rejected",
-        "implemented": "Implemented",
-        "evaluated": "Evaluated"
+        "approved": "Godkänd",
+        "rejected": "Avvisad",
+        "implemented": "Implementerad",
+        "evaluated": "Utvärderad"
       },
       "impactLevels": {
         "low": "Low Impact",
@@ -25014,15 +25014,15 @@
         "critical": "Critical Impact"
       },
       "wouldRepeat": {
-        "yes": "Yes",
-        "partially": "Partially",
-        "no": "No"
+        "yes": "Ja",
+        "partially": "Delvis",
+        "no": "Nej"
       },
       "form": {
         "title": "Record decision",
         "titlePlaceholder": "What decision was made?",
         "description": "Description and context",
-        "category": "Category",
+        "category": "Kategori",
         "impact": "Impact level",
         "expectedOutcome": "Expected outcome",
         "status": "Status",
@@ -25049,23 +25049,23 @@
       "filters": {
         "title": "Search & filters",
         "eventType": "Händelsetyp",
-        "module": "Module",
-        "user": "User",
-        "severity": "Severity",
+        "module": "Modul",
+        "user": "Användare",
+        "severity": "Allvarlighet",
         "dateFrom": "From date",
         "dateTo": "To date",
         "search": "Search",
         "searchPlaceholder": "Search activity…",
-        "all": "All"
+        "all": "Alla"
       },
       "timeline": {
-        "today": "Today",
-        "yesterday": "Yesterday",
+        "today": "I dag",
+        "yesterday": "I går",
         "thisWeek": "This Week",
-        "earlier": "Earlier"
+        "earlier": "Tidigare"
       },
       "card": {
-        "user": "User",
+        "user": "Användare",
         "module": "Source module",
         "viewRelated": "View related item"
       },
@@ -25086,19 +25086,19 @@
       },
       "severities": {
         "info": "Info",
-        "notice": "Notice",
-        "important": "Important",
-        "critical": "Critical"
+        "notice": "Avisering",
+        "important": "Viktig",
+        "critical": "Kritisk"
       },
       "modules": {
         "followUps": "Follow-Ups",
         "decisionCenter": "Decision Center",
-        "approvals": "Approvals",
-        "tasks": "Tasks",
-        "integrations": "Integrations",
+        "approvals": "Godkännanden",
+        "tasks": "Uppgifter",
+        "integrations": "Integrationer",
         "businessPacks": "Business Packs",
-        "billing": "Billing",
-        "security": "Security",
+        "billing": "Fakturering",
+        "security": "Säkerhet",
         "support": "Support",
         "system": "System"
       },
@@ -25349,28 +25349,28 @@
       "title": "Getting Started",
       "subtitle": "Guided onboarding to configure Aipify correctly and accelerate adoption across your organization.",
       "loading": "Aipify is preparing your onboarding experience…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Välkommen till Aipify.",
+      "emptyBody": "Vi vägleder organisationen genom uppsättningen så att ni snabbt kan börja skapa värde.",
+      "emptyCta": "Starta introduktionen",
+      "principle": "Aipify vägleder införandet — teamet bestämmer tempo och prioriteringar.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Översikt över introduktionen",
+        "checklist": "Checklista för introduktion",
+        "recommendations": "Rekommendationer från Aipify",
+        "milestones": "Uppmärksammande av milstolpar",
         "adoption": "Insikter om användning",
         "completed": "Completed Milestones"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Slutförd uppsättning",
+        "status": "Övergripande status",
+        "nextSteps": "Rekommenderade nästa steg",
+        "advisory": "Framstegen visar obligatoriska uppsättningsuppgifter. Valfria steg hjälper er att utforska mer värde."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Inte startad",
+        "inProgress": "Pågår",
+        "completed": "Slutförd"
       },
       "taskStatuses": {
         "notStarted": "Not Started",
@@ -25435,7 +25435,7 @@
       },
       "actions": {
         "markComplete": "Mark complete",
-        "dismissMilestone": "Dismiss"
+        "dismissMilestone": "Avfärda"
       }
     },
     "capabilityCenter": {
@@ -25463,16 +25463,16 @@
         "advisory": "Maturity assessments are advisory and designed to support your organization's own growth journey."
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
+        "improving": "Förbättras",
+        "stable": "Stabil",
         "declining": "Needs attention"
       },
       "levels": {
-        "emerging": "Emerging",
-        "developing": "Developing",
-        "established": "Established",
-        "optimized": "Optimized",
-        "exemplary": "Exemplary"
+        "emerging": "Framväxande",
+        "developing": "Under utveckling",
+        "established": "Etablerad",
+        "optimized": "Optimerad",
+        "exemplary": "Föredömlig"
       },
       "levelNumbers": {
         "1": "Level 1 – Emerging",
@@ -25482,13 +25482,13 @@
         "5": "Level 5 – Exemplary"
       },
       "categories": {
-        "governance": "Governance",
-        "operations": "Operations",
-        "collaboration": "Collaboration",
+        "governance": "Styrning",
+        "operations": "Drift",
+        "collaboration": "Samarbete",
         "knowledgeManagement": "Knowledge Management",
         "customerSuccess": "Customer Success",
-        "security": "Security",
-        "integrations": "Integrations",
+        "security": "Säkerhet",
+        "integrations": "Integrationer",
         "businessPackAdoption": "Användning av Business Pack",
         "decisionProcesses": "Decision Processes",
         "organizationalMemory": "Organizational Memory"
@@ -25568,7 +25568,7 @@
         "continuedFocus": "Areas requiring continued focus"
       },
       "selfAssessment": {
-        "category": "Category",
+        "category": "Kategori",
         "level": "Self-assessed maturity level",
         "notes": "Optional notes (organization-specific)",
         "submit": "Submit self-assessment",
@@ -25576,7 +25576,7 @@
         "selectCategory": "Select a category"
       },
       "detail": {
-        "strengths": "Strengths",
+        "strengths": "Styrkor",
         "improvements": "Improvement opportunities",
         "actions": "Recommended actions",
         "capabilities": "Supporting Aipify capabilities",
@@ -25606,9 +25606,9 @@
         "search": "Search goals…",
         "goalType": "Goal type",
         "status": "Status",
-        "priority": "Priority",
-        "owner": "Owner",
-        "all": "All"
+        "priority": "Prioritet",
+        "owner": "Ägare",
+        "all": "Alla"
       },
       "dashboard": {
         "active": "Active goals",
@@ -25619,9 +25619,9 @@
       "form": {
         "createTitle": "Create organizational goal",
         "title": "Goal title",
-        "description": "Description",
+        "description": "Beskrivning",
         "goalType": "Goal type",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "status": "Status",
         "startDate": "Start date",
         "targetDate": "Target date",
@@ -25630,15 +25630,15 @@
         "cancel": "Cancel"
       },
       "card": {
-        "progress": "Progress",
-        "owner": "Owner",
+        "progress": "Framsteg",
+        "owner": "Ägare",
         "targetDate": "Target date",
         "view": "View goal"
       },
       "detail": {
         "overview": "Goal overview",
         "successCriteria": "Success criteria",
-        "contributors": "Contributors",
+        "contributors": "Bidragsgivare",
         "progressTimeline": "Progress timeline",
         "relatedActions": "Related actions",
         "relatedDecisions": "Related decisions",
@@ -25652,7 +25652,7 @@
         "updateType": "Update type",
         "progressPercent": "Progress percentage",
         "milestoneTitle": "Milestone title",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "recordProgress": "Record progress"
       },
       "goalTypes": {
@@ -25667,18 +25667,18 @@
         "compliance": "Efterlevnadsmål"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Utkast",
+        "active": "Aktiv",
         "atRisk": "At Risk",
         "onTrack": "On Track",
-        "achieved": "Achieved",
-        "cancelled": "Cancelled"
+        "achieved": "Uppnådd",
+        "cancelled": "Avbruten"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "progressTypes": {
         "milestoneAchieved": "Milestone achieved",
@@ -25705,24 +25705,24 @@
       }
     },
     "responsibilities": {
-      "title": "Responsibilities",
+      "title": "Ansvar",
       "subtitle": "Clarify who owns what across goals, decisions, follow-ups, approvals and operational areas.",
       "loading": "Aipify is reviewing organizational ownership…",
       "principle": "Clear ownership reduces ambiguity — human administrators assign responsibility.",
       "emptyTitle": "No responsibilities have been assigned yet.",
       "emptyBody": "Aipify helps your organization clarify ownership so important work does not fall between roles.",
       "emptyCta": "Create Responsibility",
-      "back": "Responsibilities",
+      "back": "Ansvar",
       "notFound": "Responsibility not found.",
       "filters": {
         "search": "Search responsibilities…",
-        "area": "Area",
+        "area": "Område",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ägare",
         "hasBackup": "Has backup owner",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alla",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "assigned": "Assigned responsibilities",
@@ -25734,13 +25734,13 @@
       },
       "form": {
         "createTitle": "Create responsibility",
-        "title": "Title",
-        "description": "Description",
-        "area": "Area",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "area": "Område",
         "primaryOwner": "Primary owner",
         "backupOwner": "Backup owner",
         "reviewFrequency": "Review frequency",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create responsibility",
         "cancel": "Cancel"
       },
@@ -25748,7 +25748,7 @@
         "primaryOwner": "Primary owner",
         "backupOwner": "Backup owner",
         "lastReviewed": "Last reviewed",
-        "view": "View",
+        "view": "Visa",
         "viewOwner": "View owner profile"
       },
       "detail": {
@@ -25769,33 +25769,33 @@
         "workload": "Indikator för arbetsbelastning"
       },
       "areas": {
-        "goals": "Goals",
+        "goals": "Mål",
         "followUps": "Follow-Ups",
-        "decisions": "Decisions",
-        "approvals": "Approvals",
+        "decisions": "Beslut",
+        "approvals": "Godkännanden",
         "supportRequests": "Support Requests",
-        "integrations": "Integrations",
+        "integrations": "Integrationer",
         "businessPacks": "Business Packs",
-        "billing": "Billing",
-        "security": "Security",
-        "operations": "Operations"
+        "billing": "Fakturering",
+        "security": "Säkerhet",
+        "operations": "Drift"
       },
       "statuses": {
-        "active": "Active",
+        "active": "Aktiv",
         "needsReview": "Needs Review",
-        "unassigned": "Unassigned",
-        "inactive": "Inactive"
+        "unassigned": "Ej tilldelad",
+        "inactive": "Inaktiv"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnual": "Semi-annual",
-        "annual": "Annual"
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "semiAnnual": "Halvårlig",
+        "annual": "Årlig"
       },
       "workload": {
-        "balanced": "Balanced",
-        "moderate": "Moderate",
-        "high": "High"
+        "balanced": "Balanserad",
+        "moderate": "Måttlig",
+        "high": "Hög"
       },
       "recommendations": {
         "assignOwner": "Assign an owner to this area.",
@@ -25815,135 +25815,135 @@
       }
     },
     "playbooks": {
-      "title": "Playbooks",
-      "subtitle": "Document, maintain and improve repeatable operational processes across your organization.",
-      "loading": "Aipify is preparing your organizational playbooks…",
-      "principle": "Standardized playbooks preserve institutional knowledge — human teams define and maintain procedures.",
-      "emptyTitle": "No playbooks have been created yet.",
-      "emptyBody": "Playbooks help organizations standardize recurring work and preserve operational knowledge.",
-      "emptyCta": "Create Playbook",
-      "back": "Playbooks",
-      "notFound": "Playbook not found.",
+      "title": "Arbetsguider",
+      "subtitle": "Dokumentera, bibehålla och förbättra repeterbara operativa processer över hela organisationen.",
+      "loading": "Aipify förbereder dina organisatoriska arbetsguider...",
+      "principle": "Standardiserade arbetsguider bevarar institutionell kunskap - mänskliga lag definierar och underhåller förfaranden.",
+      "emptyTitle": "Inga arbetsguider har skapats ännu.",
+      "emptyBody": "Arbetsguider hjälper organisationer att standardisera återkommande arbete och bevara operativ kunskap.",
+      "emptyCta": "Skapa Arbetsguide",
+      "back": "Arbetsguider",
+      "notFound": "Arbetsguide hittade inte.",
       "filters": {
-        "search": "Search playbooks…",
-        "category": "Category",
+        "search": "Sök arbetsguider...",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
-        "recentlyUpdated": "Recently updated",
-        "relatedModule": "Related module",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "owner": "Ägare",
+        "recentlyUpdated": "Nyligen uppdaterad →",
+        "relatedModule": "Relaterad modul",
+        "all": "Alla",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
-        "active": "Active playbooks",
-        "draft": "Draft playbooks",
-        "archived": "Archived playbooks",
-        "needsReview": "Requiring review",
-        "recent": "Recently updated",
-        "mostAccessed": "Most frequently accessed"
+        "active": "Aktiva arbetsguider",
+        "draft": "Förslag till arbetsguider",
+        "archived": "Arkiverad arbetsguider",
+        "needsReview": "Kräver granskning",
+        "recent": "Nyligen uppdaterad →",
+        "mostAccessed": "Oftast nådde de flesta ofta"
       },
       "form": {
-        "createTitle": "Create playbook",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
-        "owner": "Owner",
-        "reviewFrequency": "Review frequency",
-        "notes": "Notes",
-        "stepTitle": "First step title",
-        "stepDescription": "Step description",
-        "responsibleRole": "Responsible role",
-        "requiresApproval": "Requires approval",
-        "addStep": "Add step",
-        "submit": "Create playbook",
-        "cancel": "Cancel"
+        "createTitle": "Skapa arbetsguide",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "category": "Kategori",
+        "owner": "Ägare",
+        "reviewFrequency": "Granskningsfrekvens",
+        "notes": "Anteckningar",
+        "stepTitle": "Första steget titel",
+        "stepDescription": "Stegbeskrivning",
+        "responsibleRole": "Ansvarsfulla roll",
+        "requiresApproval": "Kräver godkännande",
+        "addStep": "Lägg till steg |",
+        "submit": "Skapa arbetsguide",
+        "cancel": "Avbryt"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "version": "Version",
-        "lastReviewed": "Last reviewed",
-        "view": "View",
-        "steps": "Steps"
+        "lastReviewed": "Senaste recensionen",
+        "view": "Visa",
+        "steps": "Steg"
       },
       "detail": {
-        "overview": "Playbook overview",
-        "steps": "Step-by-step process",
-        "versionHistory": "Version history",
-        "contributors": "Contributors",
-        "relatedModules": "Related modules",
-        "relatedArticles": "Related Knowledge Center articles",
-        "activity": "Activity timeline",
-        "audit": "Audit history",
-        "save": "Save review",
-        "saved": "Playbook updated.",
-        "recommendations": "Aipify recommendations",
-        "changeSummary": "Change summary",
-        "checklist": "Checklist",
-        "resources": "Related resources"
+        "overview": "Arbetsguide översikt",
+        "steps": "Steg-för-steg-process",
+        "versionHistory": "Versionshistorik",
+        "contributors": "Bidragsgivare",
+        "relatedModules": "Relaterade moduler",
+        "relatedArticles": "Relaterad Kunskapscenter-artiklar",
+        "activity": "Aktivitetstidslinje",
+        "audit": "Revisionshistorik",
+        "save": "Spara recension",
+        "saved": "Arbetsguide uppdaterad.",
+        "recommendations": "Aipify Rekommendationer",
+        "changeSummary": "Ändra sammanfattning",
+        "checklist": "Checklista",
+        "resources": "Relaterade resurser"
       },
       "categories": {
-        "customerSupport": "Customer Support",
-        "employeeOnboarding": "Employee Onboarding",
-        "incidentResponse": "Incident Response",
-        "securityProcedures": "Security Procedures",
+        "customerSupport": "Kundsupport",
+        "employeeOnboarding": "Medarbetaronboarding",
+        "incidentResponse": "Incidenthantering",
+        "securityProcedures": "Säkerhetsprocedurer",
         "billingOperations": "Faktureringsdrift",
-        "approvalProcesses": "Approval Processes",
+        "approvalProcesses": "Godkännandeprocesser",
         "businessPackOperations": "Drift av Business Pack",
         "integrationManagement": "Integrationshantering",
-        "executiveProcesses": "Executive Processes",
-        "custom": "Custom Playbooks"
+        "executiveProcesses": "Verkställande processer",
+        "custom": "Anpassade Arbetsguider"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
-        "underReview": "Under Review",
-        "archived": "Archived"
+        "draft": "Utkast",
+        "active": "Aktiv",
+        "underReview": "Under översyn",
+        "archived": "Arkiverad"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnual": "Semi-annual",
-        "annual": "Annual"
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "semiAnnual": "Halvårlig",
+        "annual": "Årlig"
       },
       "recommendations": {
-        "reviewOutdated": "Review outdated playbooks that have not been updated recently.",
-        "addOwnership": "Add ownership to unassigned playbooks.",
-        "archiveUnused": "Archive unused procedures that no longer reflect current operations.",
-        "createRecurring": "Create playbooks for recurring activities that lack documented procedures.",
-        "updateAfterChanges": "Update playbooks following major operational changes.",
-        "activateDraft": "Activate draft playbooks when procedures are ready for team use."
+        "reviewOutdated": "Granska föråldrade arbetsguider som inte har uppdaterats nyligen.",
+        "addOwnership": "Lägg till äganderätt till otilldelade arbetsguider.",
+        "archiveUnused": "Arkivera oanvända förfaranden som inte längre återspeglar den aktuella verksamheten.",
+        "createRecurring": "Skapa arbetsguider för återkommande aktiviteter som saknar dokumenterade förfaranden.",
+        "updateAfterChanges": "Uppdatera arbetsguider efter stora operativa förändringar.",
+        "activateDraft": "Aktivera utkast till arbetsguider när procedurer är redo för laganvändning."
       },
       "faq": {
-        "title": "Vanliga frågor om spelböcker",
-        "whatIs": "What is a Playbook?",
-        "whatIsAnswer": "A playbook is a documented process that helps organizations perform recurring activities consistently and efficiently.",
-        "versions": "Why are version histories important?",
-        "versionsAnswer": "Version histories help organizations understand how processes evolve over time and support accountability.",
-        "autoCreate": "Can Aipify create playbooks automatically?",
-        "autoCreateAnswer": "Aipify may suggest areas that could benefit from playbooks, but organizations remain responsible for defining and maintaining their procedures."
+        "title": "Vanliga frågor om arbetsguider",
+        "whatIs": "Vad är en Arbetsguide?",
+        "whatIsAnswer": "En lekbok är en dokumenterad process som hjälper organisationer att utföra återkommande aktiviteter konsekvent och effektivt.",
+        "versions": "Varför är versionshistorier viktiga?",
+        "versionsAnswer": "Version historier hjälper organisationer att förstå hur processer utvecklas över tiden och stödja ansvarstagande.",
+        "autoCreate": "Kan Aipify skapa arbetsguider automatiskt?",
+        "autoCreateAnswer": "Aipify kan föreslå områden som kan dra nytta av arbetsguider, men organisationer är fortfarande ansvariga för att definiera och upprätthålla sina förfaranden."
       }
     },
     "risks": {
-      "title": "Risks",
+      "title": "Risker",
       "subtitle": "Identify, document, review and manage operational risks with clarity and accountability.",
       "loading": "Aipify is reviewing organizational risk information…",
       "principle": "Prepared organizations respond with clarity — human teams own risk decisions and mitigation.",
       "emptyTitle": "No organizational risks have been recorded yet.",
       "emptyBody": "Documenting risks helps organizations prepare for uncertainty and strengthen resilience.",
       "emptyCta": "Create Risk Record",
-      "back": "Risks",
+      "back": "Risker",
       "notFound": "Risk record not found.",
       "filters": {
         "search": "Search risks…",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ägare",
         "overallLevel": "Overall risk level",
         "recentlyUpdated": "Recently updated",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alla",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "active": "Total active risks",
@@ -25955,33 +25955,33 @@
       },
       "form": {
         "createTitle": "Create risk record",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
-        "owner": "Owner",
-        "likelihood": "Likelihood",
-        "impact": "Impact",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "category": "Kategori",
+        "owner": "Ägare",
+        "likelihood": "Sannolikhet",
+        "impact": "Påverkan",
         "mitigationStrategy": "Mitigation strategy",
         "contingencyPlan": "Contingency plan",
         "reviewFrequency": "Review frequency",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create risk record",
         "cancel": "Cancel"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "level": "Overall level",
-        "likelihood": "Likelihood",
-        "impact": "Impact",
+        "likelihood": "Sannolikhet",
+        "impact": "Påverkan",
         "nextReview": "Next review",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Risk overview",
         "mitigation": "Mitigation strategy",
         "contingency": "Contingency plan",
         "mitigations": "Mitigation activities",
-        "contributors": "Contributors",
+        "contributors": "Bidragsgivare",
         "relatedFollowUps": "Related follow-ups",
         "relatedDecisions": "Related decisions",
         "activity": "Activity timeline",
@@ -26010,39 +26010,39 @@
         "workforce": "Risk i arbetsstyrkan"
       },
       "statuses": {
-        "identified": "Identified",
+        "identified": "Identifierad",
         "underReview": "Under Review",
         "mitigationInProgress": "Mitigation In Progress",
-        "monitoring": "Monitoring",
-        "accepted": "Accepted",
-        "resolved": "Resolved",
-        "archived": "Archived"
+        "monitoring": "Övervakning",
+        "accepted": "Accepterad",
+        "resolved": "Löst",
+        "archived": "Arkiverad"
       },
       "likelihoods": {
         "veryLow": "Very Low",
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
         "veryHigh": "Very High"
       },
       "impacts": {
-        "negligible": "Negligible",
-        "minor": "Minor",
-        "moderate": "Moderate",
-        "major": "Major",
-        "critical": "Critical"
+        "negligible": "Försumbar",
+        "minor": "Mindre",
+        "moderate": "Måttlig",
+        "major": "Allvarlig",
+        "critical": "Kritisk"
       },
       "overallLevels": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnual": "Semi-annual",
-        "annual": "Annual"
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "semiAnnual": "Halvårlig",
+        "annual": "Årlig"
       },
       "recommendations": {
         "assignOwner": "Assign an owner to unmanaged risks.",
@@ -26062,25 +26062,25 @@
       }
     },
     "compliance": {
-      "title": "Compliance",
+      "title": "Efterlevnad",
       "subtitle": "Document policies, track acknowledgements, schedule reviews and maintain organizational compliance readiness.",
       "loading": "Aipify is reviewing your compliance information…",
       "principle": "Clear policies support readiness — Aipify does not provide legal advice.",
       "emptyTitle": "No policies have been created yet.",
       "emptyBody": "Compliance begins with clear expectations, documented policies and regular reviews.",
       "emptyCta": "Create Policy",
-      "back": "Compliance",
+      "back": "Efterlevnad",
       "notFound": "Policy not found.",
       "filters": {
         "search": "Search policies…",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
-        "audience": "Audience",
+        "owner": "Ägare",
+        "audience": "Målgrupp",
         "recentlyUpdated": "Recently updated",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alla",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "active": "Active policies",
@@ -26096,30 +26096,30 @@
       },
       "form": {
         "createTitle": "Create policy",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
-        "owner": "Owner",
-        "audience": "Audience",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "category": "Kategori",
+        "owner": "Ägare",
+        "audience": "Målgrupp",
         "effectiveDate": "Effective date",
         "reviewDate": "Review date",
         "reviewFrequency": "Review frequency",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create policy",
         "cancel": "Cancel"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "version": "Version",
         "effectiveDate": "Effective date",
         "reviewDate": "Review date",
         "acknowledgement": "Acknowledgement rate",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Policyöversikt",
         "versionHistory": "Version history",
-        "contributors": "Contributors",
+        "contributors": "Bidragsgivare",
         "acknowledgements": "Acknowledgement status",
         "acknowledge": "Acknowledge policy",
         "acknowledged": "You have acknowledged this policy.",
@@ -26130,7 +26130,7 @@
         "recommendations": "Aipify recommendations",
         "changeSummary": "Summary of changes",
         "completionRate": "Completion rate",
-        "outstanding": "Outstanding"
+        "outstanding": "Utestående"
       },
       "categories": {
         "informationSecurity": "Information Security",
@@ -26145,22 +26145,22 @@
         "custom": "Anpassade policyer"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Utkast",
+        "active": "Aktiv",
         "underReview": "Under Review",
-        "retired": "Retired"
+        "retired": "Avvecklad"
       },
       "audiences": {
         "allMembers": "All organization members",
-        "managers": "Managers",
+        "managers": "Chefer",
         "ownersAdmins": "Owners and administrators",
         "custom": "Custom audience"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnual": "Semi-annual",
-        "annual": "Annual"
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "semiAnnual": "Halvårlig",
+        "annual": "Årlig"
       },
       "recommendations": {
         "reviewOverdue": "Review overdue policies.",
@@ -26193,11 +26193,11 @@
         "search": "Search relationships…",
         "type": "Relationship type",
         "status": "Status",
-        "owner": "Owner",
-        "criticality": "Criticality",
-        "country": "Country",
+        "owner": "Ägare",
+        "criticality": "Kritikalitet",
+        "country": "Land",
         "renewalBefore": "Renewal before",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "active": "Active relationships",
@@ -26213,25 +26213,25 @@
         "type": "Relationship type",
         "primaryContact": "Primary contact",
         "secondaryContact": "Secondary contact",
-        "email": "Email",
+        "email": "E-post",
         "phone": "Phone number",
-        "country": "Country",
+        "country": "Land",
         "criticality": "Criticality level",
         "serviceDescription": "Service description",
         "contractStart": "Contract start date",
         "contractEnd": "Contract end date",
         "renewalReminder": "Renewal reminder date",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Add relationship",
         "cancel": "Cancel"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "contact": "Primary contact",
-        "country": "Country",
+        "country": "Land",
         "contractEnd": "Contract end",
-        "criticality": "Criticality",
-        "view": "View"
+        "criticality": "Kritikalitet",
+        "view": "Visa"
       },
       "detail": {
         "overview": "Relationship overview",
@@ -26250,10 +26250,10 @@
         "recordRenewal": "Record renewal decision"
       },
       "types": {
-        "supplier": "Supplier",
+        "supplier": "Leverantör",
         "strategicPartner": "Strategic Partner",
         "technologyVendor": "Technology Vendor",
-        "consultant": "Consultant",
+        "consultant": "Konsult",
         "outsourcingProvider": "Outsourcingpartner",
         "financialInstitution": "Financial Institution",
         "legalAdvisor": "Legal Advisor",
@@ -26262,16 +26262,16 @@
         "custom": "Custom Relationship"
       },
       "statuses": {
-        "active": "Active",
+        "active": "Aktiv",
         "underReview": "Under Review",
         "pendingRenewal": "Pending Renewal",
-        "suspended": "Suspended",
-        "ended": "Ended"
+        "suspended": "Avstängd",
+        "ended": "Avslutad"
       },
       "criticality": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
         "missionCritical": "Verksamhetskritisk"
       },
       "recommendations": {
@@ -26305,11 +26305,11 @@
         "search": "Search assets…",
         "type": "Asset type",
         "status": "Status",
-        "owner": "Owner",
-        "vendor": "Vendor",
-        "criticality": "Criticality",
+        "owner": "Ägare",
+        "vendor": "Leverantör",
+        "criticality": "Kritikalitet",
         "renewalBefore": "Renewal before",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "active": "Total active assets",
@@ -26323,8 +26323,8 @@
         "createTitle": "Add asset",
         "assetName": "Asset name",
         "type": "Asset type",
-        "description": "Description",
-        "vendor": "Vendor",
+        "description": "Beskrivning",
+        "vendor": "Leverantör",
         "purchaseDate": "Purchase date",
         "renewalDate": "Renewal date",
         "renewalReminder": "Renewal reminder date",
@@ -26335,12 +26335,12 @@
         "cancel": "Cancel"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "backupOwner": "Backup owner",
-        "vendor": "Vendor",
+        "vendor": "Leverantör",
         "renewalDate": "Renewal date",
-        "criticality": "Criticality",
-        "view": "View"
+        "criticality": "Kritikalitet",
+        "view": "Visa"
       },
       "detail": {
         "overview": "Asset overview",
@@ -26362,8 +26362,8 @@
       },
       "types": {
         "softwareLicense": "Programvarulicens",
-        "hardware": "Hardware",
-        "subscription": "Subscription",
+        "hardware": "Hårdvara",
+        "subscription": "Prenumeration",
         "domainName": "Domännamn",
         "apiKeyReference": "API-nyckelreferens",
         "sharedAccount": "Shared Account",
@@ -26373,16 +26373,16 @@
         "customAsset": "Custom Asset"
       },
       "statuses": {
-        "active": "Active",
+        "active": "Aktiv",
         "underReview": "Under Review",
         "pendingRenewal": "Pending Renewal",
-        "retired": "Retired",
-        "archived": "Archived"
+        "retired": "Avvecklad",
+        "archived": "Arkiverad"
       },
       "criticality": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
         "missionCritical": "Verksamhetskritisk"
       },
       "recommendations": {
@@ -26403,26 +26403,26 @@
       }
     },
     "meetings": {
-      "title": "Meetings",
+      "title": "Möten",
       "subtitle": "Document discussions, capture decisions and track follow-up actions from important meetings.",
       "loading": "Aipify is preparing your meeting information…",
       "principle": "Meeting effectiveness comes from documented outcomes — people execute agreed actions.",
       "emptyTitle": "No meetings have been recorded yet.",
       "emptyBody": "Aipify helps organizations turn conversations into outcomes.",
       "emptyCta": "Create Meeting",
-      "back": "Meetings",
+      "back": "Möten",
       "notFound": "Meeting not found.",
       "filters": {
         "search": "Search meetings…",
         "type": "Meeting type",
         "status": "Status",
-        "organizer": "Organizer",
+        "organizer": "Organisatör",
         "dateFrom": "From date",
         "dateTo": "To date",
         "outstandingActions": "Outstanding actions",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alla",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "upcoming": "Upcoming meetings",
@@ -26434,29 +26434,29 @@
       },
       "form": {
         "createTitle": "Create meeting",
-        "title": "Title",
+        "title": "Titel",
         "type": "Meeting type",
-        "description": "Description",
-        "objectives": "Objectives",
+        "description": "Beskrivning",
+        "objectives": "Mål",
         "meetingAt": "Date and time",
         "duration": "Duration (minutes)",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create meeting",
         "cancel": "Cancel"
       },
       "card": {
-        "organizer": "Organizer",
+        "organizer": "Organisatör",
         "meetingAt": "Date and time",
-        "duration": "Duration",
+        "duration": "Varaktighet",
         "openActions": "Open actions",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Meeting overview",
-        "participants": "Participants",
-        "notes": "Notes",
-        "objectives": "Objectives",
-        "decisions": "Decisions",
+        "participants": "Deltagare",
+        "notes": "Anteckningar",
+        "objectives": "Mål",
+        "decisions": "Beslut",
         "actionItems": "Action items",
         "relatedGoals": "Related goals",
         "relatedFollowUps": "Related follow-ups",
@@ -26469,7 +26469,7 @@
         "addDecision": "Record decision",
         "actionTitle": "Action title",
         "actionDue": "Due date",
-        "decisionTitle": "Decision",
+        "decisionTitle": "Beslut",
         "decisionRationale": "Decision rationale"
       },
       "types": {
@@ -26478,29 +26478,29 @@
         "projectMeeting": "Project Meeting",
         "customerMeeting": "Customer Meeting",
         "vendorMeeting": "Vendor Meeting",
-        "retrospective": "Retrospective",
+        "retrospective": "Eftergenomgång",
         "planningSession": "Planning Session",
         "incidentReview": "Incidentgranskning",
         "complianceReview": "Compliance Review",
         "customMeeting": "Custom Meeting"
       },
       "statuses": {
-        "scheduled": "Scheduled",
+        "scheduled": "Schemalagd",
         "inProgress": "In Progress",
         "completed": "Completed",
-        "cancelled": "Cancelled"
+        "cancelled": "Avbruten"
       },
       "actionStatuses": {
         "open": "Open",
         "inProgress": "In Progress",
-        "waiting": "Waiting",
+        "waiting": "Väntar",
         "completed": "Completed",
-        "cancelled": "Cancelled"
+        "cancelled": "Avbruten"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög"
       },
       "recommendations": {
         "assignActionOwners": "Assign owners to unresolved action items.",
@@ -26527,17 +26527,17 @@
       "emptyTitle": "No continuity plans have been created yet.",
       "emptyBody": "Prepared organizations recover faster and maintain confidence during disruptions.",
       "emptyCta": "Create Continuity Plan",
-      "back": "Continuity",
+      "back": "Kontinuitet",
       "notFound": "Continuity plan not found.",
       "filters": {
         "search": "Search continuity plans…",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
-        "criticality": "Criticality",
+        "owner": "Ägare",
+        "criticality": "Kritikalitet",
         "reviewBefore": "Review before",
         "exerciseBefore": "Exercise before",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "active": "Active continuity plans",
@@ -26549,22 +26549,22 @@
       },
       "form": {
         "createTitle": "Create continuity plan",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "category": "Kategori",
         "criticality": "Criticality level",
         "reviewFrequency": "Review frequency",
         "recoveryObjectives": "Recovery objectives",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create plan",
         "cancel": "Cancel"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "backupOwner": "Backup owner",
         "nextReview": "Next review",
-        "criticality": "Criticality",
-        "view": "View"
+        "criticality": "Kritikalitet",
+        "view": "Visa"
       },
       "detail": {
         "overview": "Continuity overview",
@@ -26574,7 +26574,7 @@
         "alternativeProcedures": "Alternative procedures",
         "escalationPaths": "Escalation paths",
         "minimumRequirements": "Minimum operational requirements",
-        "relatedPlaybooks": "Related playbooks",
+        "relatedPlaybooks": "Relaterade arbetsguider",
         "relatedRisks": "Related risks",
         "relatedRelationships": "Related external relationships",
         "exercises": "Continuity exercises",
@@ -26603,23 +26603,23 @@
         "customContinuityArea": "Anpassat kontinuitetsområde"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Utkast",
+        "active": "Aktiv",
         "underReview": "Under Review",
-        "testing": "Testing",
-        "archived": "Archived"
+        "testing": "Testning",
+        "archived": "Arkiverad"
       },
       "criticality": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
         "missionCritical": "Verksamhetskritisk"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnual": "Semi-annual",
-        "annual": "Annual"
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "semiAnnual": "Halvårlig",
+        "annual": "Årlig"
       },
       "exerciseTypes": {
         "tabletop": "Tabletop exercise",
@@ -26654,16 +26654,16 @@
       "notFound": "Learning record not found.",
       "filters": {
         "search": "Search learnings…",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ägare",
         "impact": "Impact level",
         "identifiedFrom": "Identified from",
         "identifiedTo": "Identified to",
         "recentlyImplemented": "Recently implemented",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alla",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "recentlyIdentified": "Recently identified learnings",
@@ -26684,21 +26684,21 @@
       },
       "form": {
         "createTitle": "Record learning",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "category": "Kategori",
         "impact": "Impact level",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Record learning",
         "cancel": "Cancel"
       },
       "card": {
         "submittedBy": "Submitted by",
-        "owner": "Owner",
-        "impact": "Impact",
+        "owner": "Ägare",
+        "impact": "Påverkan",
         "dateIdentified": "Date identified",
         "dateImplemented": "Date implemented",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Learning overview",
@@ -26732,12 +26732,12 @@
         "customLearning": "Anpassat lärande"
       },
       "statuses": {
-        "identified": "Identified",
+        "identified": "Identifierad",
         "underReview": "Under Review",
-        "approved": "Approved",
+        "approved": "Godkänd",
         "inProgress": "In Progress",
-        "implemented": "Implemented",
-        "archived": "Archived"
+        "implemented": "Implementerad",
+        "archived": "Arkiverad"
       },
       "impact": {
         "minorImprovement": "Minor Improvement",
@@ -26776,12 +26776,12 @@
       "filters": {
         "search": "Search capacity records…",
         "team": "Team",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ägare",
         "workload": "Workload level",
         "trend": "Trend direction",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "overview": "Organizational workload overview",
@@ -26802,25 +26802,25 @@
       },
       "form": {
         "createTitle": "Create capacity review",
-        "title": "Title",
+        "title": "Titel",
         "team": "Team",
-        "category": "Category",
+        "category": "Kategori",
         "currentUtilization": "Current utilization (%)",
         "recommendedUtilization": "Recommended utilization (%)",
         "trend": "Trend direction",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create review",
         "cancel": "Cancel"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "team": "Team",
-        "utilization": "Utilization",
-        "recommended": "Recommended",
+        "utilization": "Utnyttjande",
+        "recommended": "Rekommenderad",
         "trend": "Trend",
-        "workload": "Workload",
+        "workload": "Arbetsbelastning",
         "lastUpdated": "Last updated",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Capacity overview",
@@ -26848,23 +26848,23 @@
         "customCategory": "Anpassad kategori"
       },
       "statuses": {
-        "healthy": "Healthy",
+        "healthy": "Hälsosam",
         "approachingLimit": "Approaching Limit",
-        "overloaded": "Overloaded",
-        "underutilized": "Underutilized",
+        "overloaded": "Överbelastad",
+        "underutilized": "Underutnyttjad",
         "requiresReview": "Requires Review"
       },
       "workload": {
         "veryLow": "Very Low",
-        "balanced": "Balanced",
-        "elevated": "Elevated",
-        "high": "High",
-        "critical": "Critical"
+        "balanced": "Balanserad",
+        "elevated": "Förhöjd",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "trends": {
-        "increasing": "Increasing",
-        "stable": "Stable",
-        "decreasing": "Decreasing"
+        "increasing": "Ökande",
+        "stable": "Stabil",
+        "decreasing": "Minskande"
       },
       "recommendations": {
         "reviewOverload": "Review teams experiencing sustained overload.",
@@ -26895,14 +26895,14 @@
       "notFound": "Success initiative not found.",
       "filters": {
         "search": "Search initiatives…",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
         "owner": "Initiative owner",
         "sponsor": "Executive sponsor",
         "valueLevel": "Value level",
         "reviewFrom": "Review from",
         "reviewTo": "Review to",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "active": "Active initiatives",
@@ -26914,14 +26914,14 @@
       },
       "form": {
         "createTitle": "Record success initiative",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "category": "Kategori",
         "valueLevel": "Value level",
         "expectedOutcomes": "Expected outcomes",
         "valueHypothesis": "Value hypothesis",
         "measurementMethod": "Measurement method",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Record initiative",
         "cancel": "Cancel"
       },
@@ -26932,7 +26932,7 @@
         "expected": "Expected outcomes",
         "actual": "Actual outcomes",
         "reviewDate": "Review date",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Success overview",
@@ -26967,13 +26967,13 @@
         "customValueCategory": "Anpassad värdekategori"
       },
       "statuses": {
-        "planned": "Planned",
+        "planned": "Planerad",
         "inProgress": "In Progress",
-        "measuring": "Measuring",
-        "successful": "Successful",
+        "measuring": "Mäter",
+        "successful": "Lyckad",
         "partiallySuccessful": "Partially Successful",
         "didNotMeetExpectations": "Did Not Meet Expectations",
-        "archived": "Archived"
+        "archived": "Arkiverad"
       },
       "valueLevels": {
         "emergingValue": "Emerging Value",
@@ -26999,14 +26999,14 @@
       }
     },
     "strategyExecution": {
-      "title": "Strategy",
+      "title": "Strategi",
       "subtitle": "Transform strategic ambitions into measurable initiatives with clear ownership and disciplined execution.",
       "loading": "Aipify is reviewing your strategic initiatives…",
       "principle": "Organizations succeed when strategy is translated into disciplined execution.",
       "emptyTitle": "No strategic initiatives have been defined yet.",
       "emptyBody": "Organizations succeed when strategy is translated into disciplined execution.",
       "emptyCta": "Create Strategic Initiative",
-      "back": "Strategy",
+      "back": "Strategi",
       "notFound": "Strategic initiative not found.",
       "filters": {
         "search": "Search initiatives…",
@@ -27017,7 +27017,7 @@
         "importance": "Strategic importance",
         "targetFrom": "Target from",
         "targetTo": "Target to",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "active": "Active strategic initiatives",
@@ -27029,13 +27029,13 @@
       },
       "form": {
         "createTitle": "Create strategic initiative",
-        "title": "Title",
-        "description": "Description",
+        "title": "Titel",
+        "description": "Beskrivning",
         "category": "Strategic category",
         "importance": "Strategic importance",
         "successDefinition": "Success definition",
         "targetDate": "Target date",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create initiative",
         "cancel": "Cancel"
       },
@@ -27043,9 +27043,9 @@
         "owner": "Initiative owner",
         "sponsor": "Executive sponsor",
         "importance": "Strategic importance",
-        "progress": "Progress",
+        "progress": "Framsteg",
         "targetDate": "Target date",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Initiative overview",
@@ -27065,7 +27065,7 @@
         "addMilestone": "Add milestone",
         "milestoneTitle": "Milestone title",
         "milestoneTarget": "Target date",
-        "milestoneNotes": "Notes",
+        "milestoneNotes": "Anteckningar",
         "milestoneSubmit": "Add milestone"
       },
       "categories": {
@@ -27081,26 +27081,26 @@
         "customStrategicTheme": "Custom Strategic Theme"
       },
       "statuses": {
-        "planning": "Planning",
-        "active": "Active",
+        "planning": "Planering",
+        "active": "Aktiv",
         "onTrack": "On Track",
         "needsAttention": "Needs Attention",
-        "delayed": "Delayed",
+        "delayed": "Försenad",
         "completed": "Completed",
-        "archived": "Archived"
+        "archived": "Arkiverad"
       },
       "importanceLevels": {
-        "important": "Important",
+        "important": "Viktig",
         "highPriority": "High Priority",
         "criticalPriority": "Critical Priority",
-        "transformational": "Transformational"
+        "transformational": "Transformativ"
       },
       "milestoneStatuses": {
-        "pending": "Pending",
+        "pending": "Väntar",
         "inProgress": "In Progress",
         "completed": "Completed",
-        "missed": "Missed",
-        "cancelled": "Cancelled"
+        "missed": "Missad",
+        "cancelled": "Avbruten"
       },
       "insights": {
         "consistentlyDelayed": "Strategic initiatives consistently delayed.",
@@ -27127,25 +27127,25 @@
       }
     },
     "prioritizationEngine": {
-      "title": "Prioritization",
+      "title": "Prioritering",
       "subtitle": "Determine what deserves attention first by balancing urgency, impact, strategic importance and available capacity.",
       "loading": "Aipify is evaluating organizational priorities…",
       "principle": "Organizations perform better when they focus on what matters most.",
       "emptyTitle": "No prioritization items have been created yet.",
       "emptyBody": "Organizations perform better when they focus on what matters most.",
       "emptyCta": "Create Prioritization Item",
-      "back": "Prioritization",
+      "back": "Prioritering",
       "notFound": "Prioritization item not found.",
       "filters": {
         "search": "Search items…",
-        "category": "Category",
+        "category": "Kategori",
         "priorityStatus": "Priority status",
-        "owner": "Owner",
+        "owner": "Ägare",
         "sponsor": "Executive sponsor",
         "alignmentMin": "Min strategic alignment",
         "dueFrom": "Due from",
         "dueTo": "Due to",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "highestPriority": "Highest-priority initiatives",
@@ -27157,29 +27157,29 @@
       },
       "matrix": {
         "title": "Prioritization matrix",
-        "impact": "Impact",
-        "effort": "Effort",
+        "impact": "Påverkan",
+        "effort": "Insats",
         "quickWins": "Snabba vinster",
         "majorProjects": "Stora projekt",
-        "fillIns": "Fill-Ins",
-        "reconsider": "Reconsider"
+        "fillIns": "Vikarier",
+        "reconsider": "Ompröva"
       },
       "form": {
         "createTitle": "Create prioritization item",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivning",
+        "category": "Kategori",
         "dueDate": "Due date",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create item",
         "cancel": "Cancel"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ägare",
         "sponsor": "Executive sponsor",
         "alignment": "Strategic alignment",
-        "impact": "Impact",
-        "urgency": "Urgency",
+        "impact": "Påverkan",
+        "urgency": "Brådska",
         "composite": "Sammansatt poäng",
         "quadrant": "Matriskvadrant",
         "dueDate": "Due date"
@@ -27188,12 +27188,12 @@
         "overview": "Initiative overview",
         "scoringBreakdown": "Poängfördelning",
         "strategicAlignment": "Strategic alignment",
-        "impact": "Impact",
-        "urgency": "Urgency",
+        "impact": "Påverkan",
+        "urgency": "Brådska",
         "effort": "Effort estimate",
         "capacity": "Capacity requirement",
         "capacityConsiderations": "Capacity considerations",
-        "dependencies": "Dependencies",
+        "dependencies": "Beroenden",
         "relatedGoals": "Related goals",
         "relatedFollowUps": "Related follow-ups",
         "relatedRisks": "Related risks",
@@ -27207,7 +27207,7 @@
         "scored": "Poäng har registrerats.",
         "recommendations": "Aipify recommendations",
         "priorityStatus": "Priority status",
-        "notes": "Notes"
+        "notes": "Anteckningar"
       },
       "categories": {
         "strategicInitiative": "Strategic Initiative",
@@ -27223,18 +27223,18 @@
       },
       "priorityStatuses": {
         "underEvaluation": "Under Evaluation",
-        "recommended": "Recommended",
+        "recommended": "Rekommenderad",
         "highPriority": "High Priority",
         "mediumPriority": "Medelprioritet",
         "lowPriority": "Low Priority",
-        "deferred": "Deferred",
+        "deferred": "Uppskjuten",
         "completed": "Completed"
       },
       "quadrants": {
         "quickWins": "Snabba vinster",
         "majorProjects": "Stora projekt",
-        "fillIns": "Fill-Ins",
-        "reconsider": "Reconsider"
+        "fillIns": "Vikarier",
+        "reconsider": "Ompröva"
       },
       "recommendations": {
         "elevateStrategic": "Elevate strategically important initiatives.",
@@ -27254,25 +27254,25 @@
       }
     },
     "commitmentTracking": {
-      "title": "Commitments",
+      "title": "Åtaganden",
       "subtitle": "Track promises, obligations and commitments to improve accountability and follow-through.",
       "loading": "Aipify is reviewing organizational commitments…",
       "principle": "Trust grows when organizations consistently follow through on their commitments.",
       "emptyTitle": "No commitments have been recorded yet.",
       "emptyBody": "Trust grows when organizations consistently follow through on their commitments.",
       "emptyCta": "Create Commitment",
-      "back": "Commitments",
+      "back": "Åtaganden",
       "notFound": "Commitment not found.",
       "filters": {
         "search": "Search commitments…",
         "type": "Commitment type",
         "status": "Status",
-        "owner": "Owner",
-        "recipient": "Recipient",
-        "priority": "Priority",
+        "owner": "Ägare",
+        "recipient": "Mottagare",
+        "priority": "Prioritet",
         "dueFrom": "Due from",
         "dueTo": "Due to",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "active": "Active commitments",
@@ -27284,24 +27284,24 @@
       },
       "form": {
         "createTitle": "Create commitment",
-        "title": "Title",
-        "description": "Description",
+        "title": "Titel",
+        "description": "Beskrivning",
         "type": "Commitment type",
         "recipient": "Commitment recipient",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "dueDate": "Due date",
         "fulfillmentCriteria": "Fulfillment criteria",
-        "notes": "Notes",
+        "notes": "Anteckningar",
         "submit": "Create commitment",
         "cancel": "Cancel"
       },
       "card": {
         "owner": "Commitment owner",
-        "recipient": "Recipient",
-        "priority": "Priority",
-        "progress": "Progress",
+        "recipient": "Mottagare",
+        "priority": "Prioritet",
+        "progress": "Framsteg",
         "dueDate": "Due date",
-        "view": "View"
+        "view": "Visa"
       },
       "detail": {
         "overview": "Commitment overview",
@@ -27327,7 +27327,7 @@
         "progressRecorded": "Progress recorded.",
         "recommendations": "Aipify recommendations",
         "status": "Status",
-        "notes": "Notes"
+        "notes": "Anteckningar"
       },
       "types": {
         "customerCommitment": "Customer Commitment",
@@ -27342,19 +27342,19 @@
         "customCommitment": "Anpassat åtagande"
       },
       "statuses": {
-        "proposed": "Proposed",
-        "accepted": "Accepted",
+        "proposed": "Föreslagen",
+        "accepted": "Accepterad",
         "inProgress": "In Progress",
         "atRisk": "At Risk",
-        "fulfilled": "Fulfilled",
-        "cancelled": "Cancelled",
-        "archived": "Archived"
+        "fulfilled": "Uppfylld",
+        "cancelled": "Avbruten",
+        "archived": "Arkiverad"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "recommendations": {
         "reviewDeadlines": "Review commitments approaching deadlines.",
@@ -27391,7 +27391,7 @@
         "periodTo": "Period to",
         "department": "Department (aggregate)",
         "trend": "Trend direction",
-        "all": "All"
+        "all": "Alla"
       },
       "snapshot": {
         "cultureScore": "Overall Culture Score",
@@ -27415,7 +27415,7 @@
         "launchTitle": "Launch Culture Check-In",
         "title": "Check-in title",
         "description": "Description (optional)",
-        "frequency": "Frequency",
+        "frequency": "Frekvens",
         "submit": "Schedule check-in",
         "cancel": "Cancel",
         "voluntaryNote": "Participation in culture assessments is always voluntary. Responses remain anonymous.",
@@ -27432,27 +27432,27 @@
         "recommendations": "Aipify recommendations"
       },
       "dimensions": {
-        "trust": "Trust",
-        "collaboration": "Collaboration",
-        "communication": "Communication",
-        "recognition": "Recognition",
-        "accountability": "Accountability",
-        "inclusion": "Inclusion",
+        "trust": "Förtroende",
+        "collaboration": "Samarbete",
+        "communication": "Kommunikation",
+        "recognition": "Erkännande",
+        "accountability": "Ansvarighet",
+        "inclusion": "Inkludering",
         "psychologicalSafety": "Psychological Safety",
         "leadershipConfidence": "Leadership Confidence",
         "organizationalAlignment": "Organizational Alignment",
         "learningMindset": "Learning Mindset"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining",
+        "improving": "Förbättras",
+        "stable": "Stabil",
+        "declining": "Sjunkande",
         "insufficientData": "Insufficient Data"
       },
       "frequencies": {
-        "weekly": "Weekly",
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "weekly": "Veckovis",
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
         "onDemand": "On Demand"
       },
       "recommendations": {
@@ -27489,9 +27489,9 @@
         "priority": "Priority level",
         "periodFrom": "Period from",
         "periodTo": "Period to",
-        "audience": "Audience",
+        "audience": "Målgrupp",
         "orgStatus": "Organizational status",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "latest": "Latest briefing summary",
@@ -27504,7 +27504,7 @@
       "generate": {
         "title": "Generate Briefing",
         "type": "Briefingtyp",
-        "audience": "Audience",
+        "audience": "Målgrupp",
         "periodFrom": "Reporting period start",
         "periodTo": "Reporting period end",
         "notes": "Notes (optional)",
@@ -27513,10 +27513,10 @@
       },
       "card": {
         "type": "Briefingtyp",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "orgStatus": "Organizational status",
-        "generatedAt": "Generated",
-        "audience": "Audience",
+        "generatedAt": "Genererad",
+        "audience": "Målgrupp",
         "view": "View briefing"
       },
       "detail": {
@@ -27544,14 +27544,14 @@
         "customBriefing": "Custom Briefing"
       },
       "priorities": {
-        "informational": "Informational",
-        "important": "Important",
+        "informational": "Informativ",
+        "important": "Viktig",
         "highPriority": "High Priority",
         "criticalAttentionRequired": "Critical Attention Required"
       },
       "orgStatuses": {
-        "stable": "Stable",
-        "improving": "Improving",
+        "stable": "Stabil",
+        "improving": "Förbättras",
         "requiresAttention": "Requires Attention",
         "elevatedRisk": "Elevated Risk"
       },
@@ -27777,7 +27777,7 @@
         "trend": "Utveckling",
         "periodFrom": "Period from",
         "department": "Department",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "overallHealth": "Overall Health Score",
@@ -27876,9 +27876,9 @@
         "team": "Team",
         "owner": "Initiative owner",
         "trend": "Trend direction",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "periodFrom": "Period from",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "momentumScore": "Organizational Momentum Score",
@@ -27905,10 +27905,10 @@
       "initiatives": {
         "title": "Fartregistreringar",
         "owner": "Initiative owner",
-        "progress": "Progress",
+        "progress": "Framsteg",
         "status": "Fartstatus",
         "trend": "Trend",
-        "blockers": "Blockers",
+        "blockers": "Hinder",
         "nextMilestone": "Next milestone",
         "activity": "Recent activity"
       },
@@ -27922,21 +27922,21 @@
         "title": "Fart i teamgenomförande"
       },
       "statuses": {
-        "accelerating": "Accelerating",
-        "healthy": "Healthy",
-        "stable": "Stable",
-        "slowing": "Slowing",
-        "stalled": "Stalled"
+        "accelerating": "Accelererar",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
+        "slowing": "Bromsar",
+        "stalled": "Stoppad"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining"
+        "improving": "Förbättras",
+        "stable": "Stabil",
+        "declining": "Sjunkande"
       },
       "priorities": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Möjlighet",
+        "recommended": "Rekommenderad",
+        "important": "Viktig",
         "immediateAttention": "Immediate Attention"
       },
       "recommendations": {
@@ -27966,7 +27966,7 @@
       }
     },
     "resilience": {
-      "title": "Resilience",
+      "title": "Motståndskraft",
       "subtitle": "Understand your ability to adapt, recover and continue operating during change, disruption and uncertainty.",
       "loading": "Aipify is reviewing organizational resilience indicators…",
       "principle": "Resilience indicators remain informational. Recommendations are advisory — organizations remain responsible for preparedness and recovery.",
@@ -27978,11 +27978,11 @@
         "search": "Search resilience insights…",
         "category": "Resilience category",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ägare",
         "trend": "Trend direction",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "periodFrom": "Review period from",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "resilienceScore": "Organizational Resilience Score",
@@ -28027,20 +28027,20 @@
       },
       "statuses": {
         "highlyResilient": "Highly Resilient",
-        "resilient": "Resilient",
-        "stable": "Stable",
-        "vulnerable": "Vulnerable",
+        "resilient": "Motståndskraftig",
+        "stable": "Stabil",
+        "vulnerable": "Sårbar",
         "requiresAttention": "Requires Attention"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining"
+        "improving": "Förbättras",
+        "stable": "Stabil",
+        "declining": "Sjunkande"
       },
       "priorities": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Möjlighet",
+        "recommended": "Rekommenderad",
+        "important": "Viktig",
         "immediateAttention": "Immediate Attention"
       },
       "categories": {
@@ -28092,12 +28092,12 @@
       "accessDenied": "Executive Companion requires leadership authorization.",
       "filters": {
         "search": "Search executive insights…",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "strategicArea": "Strategic area",
         "organizationalArea": "Organizational area",
         "focusCategory": "Executive focus category",
         "periodFrom": "Period from",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "executiveBriefing": "Executive Briefing",
@@ -28147,16 +28147,16 @@
       },
       "memory": {
         "title": "Ledningsminne",
-        "decision": "Decision",
-        "commitment": "Commitment"
+        "decision": "Beslut",
+        "commitment": "Åtagande"
       },
       "timeline": {
         "title": "Ledningstidslinje"
       },
       "priorityLevels": {
-        "informational": "Informational",
-        "recommended": "Recommended",
-        "important": "Important",
+        "informational": "Informativ",
+        "recommended": "Rekommenderad",
+        "important": "Viktig",
         "immediateAttention": "Immediate Attention"
       },
       "recommendations": {
@@ -28188,12 +28188,12 @@
       "accessDenied": "Command Center requires leadership authorization.",
       "filters": {
         "search": "Search command center insights…",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "organizationalArea": "Organizational area",
         "recommendationType": "Recommendation type",
         "focusCategory": "Executive focus category",
         "periodFrom": "Period from",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "executiveBriefing": "Executive Briefing",
@@ -28206,7 +28206,7 @@
         "riskOverview": "Risk Overview",
         "successOverview": "Success Overview",
         "customerHealthOverview": "Customer Health Overview",
-        "recommendations": "Recommendations",
+        "recommendations": "Rekommendationer",
         "executiveTimeline": "Ledningstidslinje"
       },
       "briefing": {
@@ -28218,9 +28218,9 @@
         "focusPrioritiesToday": "I recommend focusing on the following priorities today."
       },
       "orgStatus": {
-        "thriving": "thriving",
-        "healthy": "healthy",
-        "stable": "stable",
+        "thriving": "blomstrande",
+        "healthy": "hälsosam",
+        "stable": "stabil",
         "requiresAttention": "requires attention",
         "criticalAttentionRequired": "critical attention required"
       },
@@ -28254,17 +28254,17 @@
         "importantReview": "Important review due"
       },
       "priorityLevels": {
-        "informational": "Informational",
-        "opportunity": "Opportunity",
-        "important": "Important",
+        "informational": "Informativ",
+        "opportunity": "Möjlighet",
+        "important": "Viktig",
         "immediateAttention": "Immediate Attention"
       },
       "recommendationTypes": {
         "risk": "Risk",
-        "strategic": "Strategic",
-        "success": "Success",
-        "capacity": "Capacity",
-        "resilience": "Resilience"
+        "strategic": "Strategisk",
+        "success": "Framgång",
+        "capacity": "Kapacitet",
+        "resilience": "Motståndskraft"
       },
       "recommendations": {
         "reviewCriticalRisks": "Review critical organizational risks.",
@@ -28300,10 +28300,10 @@
         "search": "Search Business Pack success insights…",
         "pack": "Business Pack",
         "adoptionStatus": "Användningsstatus",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "successStatus": "Success status",
         "periodFrom": "Period from",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "installedPacks": "Installed Business Packs",
@@ -28329,20 +28329,20 @@
       },
       "packStatus": {
         "gettingStarted": "Getting Started",
-        "active": "Active",
-        "healthy": "Healthy",
-        "optimized": "Optimized",
+        "active": "Aktiv",
+        "healthy": "Hälsosam",
+        "optimized": "Optimerad",
         "requiresAttention": "Requires Attention"
       },
       "usageTrends": {
-        "growing": "Growing",
-        "stable": "Stable",
-        "declining": "Declining"
+        "growing": "Växande",
+        "stable": "Stabil",
+        "declining": "Sjunkande"
       },
       "priorityLevels": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Möjlighet",
+        "recommended": "Rekommenderad",
+        "important": "Viktig",
         "highImpact": "High Impact"
       },
       "recommendations": {
@@ -28399,14 +28399,14 @@
       "accessDenied": "Business Pack recommendations are not available for your role.",
       "filters": {
         "search": "Search recommendations…",
-        "industry": "Industry",
+        "industry": "Bransch",
         "category": "Recommendation category",
-        "complexity": "Complexity",
+        "complexity": "Komplexitet",
         "businessImpact": "Business impact",
         "confidenceLevel": "Confidence level",
         "installedStatus": "Installed status",
-        "all": "All",
-        "installed": "Installed",
+        "all": "Alla",
+        "installed": "Installerad",
         "notInstalled": "Not installed"
       },
       "dashboard": {
@@ -28415,7 +28415,7 @@
         "savedRecommendations": "Saved Recommendations",
         "recentlyViewed": "Recently Viewed Recommendations",
         "operationalCategories": "Operational Categories Covered",
-        "comparePacks": "Compare"
+        "comparePacks": "Jämför"
       },
       "card": {
         "confidenceScore": "Confidence score",
@@ -28426,14 +28426,14 @@
         "relatedPacks": "Related Business Packs",
         "learnMore": "Learn more",
         "saveRecommendation": "Save recommendation",
-        "dismiss": "Dismiss",
-        "saved": "Saved"
+        "dismiss": "Avfärda",
+        "saved": "Sparad"
       },
       "compare": {
         "title": "Compare Business Packs",
-        "features": "Features",
-        "benefits": "Benefits",
-        "complexity": "Complexity",
+        "features": "Funktioner",
+        "benefits": "Fördelar",
+        "complexity": "Komplexitet",
         "impact": "Estimated impact",
         "audience": "Recommended audience",
         "related": "Related Business Packs",
@@ -28451,15 +28451,15 @@
         "maturityBased": "Maturity-based recommendations"
       },
       "confidenceLevels": {
-        "exploratory": "Exploratory",
-        "suggested": "Suggested",
+        "exploratory": "Utforskande",
+        "suggested": "Föreslagen",
         "strongMatch": "Strong Match",
         "highlyRelevant": "Highly Relevant"
       },
       "complexityLevels": {
-        "simple": "Simple",
-        "moderate": "Moderate",
-        "advanced": "Advanced"
+        "simple": "Enkel",
+        "moderate": "Måttlig",
+        "advanced": "Avancerad"
       },
       "impactLevels": {
         "incrementalImprovement": "Incremental Improvement",
@@ -28514,11 +28514,11 @@
         "search": "Search Business Packs…",
         "lifecycleStage": "Livscykelstadium",
         "reviewOwner": "Review owner",
-        "department": "Department",
+        "department": "Avdelning",
         "adoptionStatus": "Användningsstatus",
         "reviewStatus": "Review status",
         "periodFrom": "Activity since",
-        "all": "All",
+        "all": "Alla",
         "lowAdoption": "Low adoption",
         "healthyAdoption": "Healthy adoption",
         "highAdoption": "High adoption"
@@ -28573,25 +28573,25 @@
         "saveNotes": "Save governance notes"
       },
       "stages": {
-        "planned": "Planned",
-        "evaluating": "Evaluating",
-        "implementing": "Implementing",
-        "active": "Active",
-        "optimizing": "Optimizing",
-        "mature": "Mature",
+        "planned": "Planerad",
+        "evaluating": "Utvärderar",
+        "implementing": "Implementerar",
+        "active": "Aktiv",
+        "optimizing": "Optimerar",
+        "mature": "Mogen",
         "underReview": "Under review",
-        "retiring": "Retiring",
-        "retired": "Retired"
+        "retiring": "Avvecklas",
+        "retired": "Avvecklad"
       },
       "reviewStatuses": {
-        "scheduled": "Scheduled",
+        "scheduled": "Schemalagd",
         "inProgress": "In progress",
         "completed": "Completed",
-        "overdue": "Overdue"
+        "overdue": "Förfallen"
       },
       "reviewFrequencies": {
-        "quarterly": "Quarterly",
-        "annual": "Annual",
+        "quarterly": "Kvartalsvis",
+        "annual": "Årlig",
         "onDemand": "On demand"
       },
       "timelineEvents": {
@@ -28634,11 +28634,11 @@
         "search": "Search Business Packs…",
         "packKey": "Business Pack",
         "valueCategory": "Value category",
-        "department": "Department",
+        "department": "Avdelning",
         "periodFrom": "Activity since",
         "roiIndicator": "Avkastningsindikator",
         "adoptionStatus": "Användningsstatus",
-        "all": "All",
+        "all": "Alla",
         "lowAdoption": "Low adoption",
         "healthyAdoption": "Healthy adoption",
         "highAdoption": "High adoption"
@@ -28649,7 +28649,7 @@
         "highestValuePacks": "Business Packs delivering highest value",
         "valueTrends": "Value trends",
         "realizedVsPotential": "Realized vs potential value",
-        "recommendedActions": "Recommendations",
+        "recommendedActions": "Rekommendationer",
         "executiveSummary": "Executive summary",
         "installedPacks": "Business Pack value overview",
         "valueTimeline": "Value timeline",
@@ -28739,10 +28739,10 @@
         "healthStatus": "Health status",
         "adoptionLevel": "Adoption level",
         "valueCategory": "Value category",
-        "owner": "Owner",
+        "owner": "Ägare",
         "priorityLevel": "Priority level",
         "periodFrom": "Activity since",
-        "all": "All",
+        "all": "Alla",
         "lowAdoption": "Low adoption",
         "healthyAdoption": "Healthy adoption",
         "highAdoption": "High adoption"
@@ -28772,29 +28772,29 @@
         "viewDetails": "View details"
       },
       "ecosystemStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrande",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "requiresAttention": "Requires attention",
         "criticalReviewNeeded": "Critical review needed"
       },
       "healthStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrande",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "requiresAttention": "Requires attention",
         "atRisk": "At risk"
       },
       "priorityLevels": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Möjlighet",
+        "recommended": "Rekommenderad",
+        "important": "Viktig",
         "immediateAttention": "Immediate attention"
       },
       "usageTrends": {
-        "growing": "Growing",
-        "stable": "Stable",
-        "declining": "Declining"
+        "growing": "Växande",
+        "stable": "Stabil",
+        "declining": "Sjunkande"
       },
       "valueCategories": {
         "productivityValue": "Productivity value",
@@ -28857,7 +28857,7 @@
         "relationshipStrength": "Relationship strength",
         "priorityLevel": "Priority level",
         "periodFrom": "Activity since",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "healthScore": "Ecosystem health score",
@@ -28880,11 +28880,11 @@
         "coverageStatus": "Coverage status"
       },
       "ecosystemStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrande",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "requiresOptimization": "Requires optimization",
-        "fragmented": "Fragmented"
+        "fragmented": "Fragmenterad"
       },
       "relationshipStrengths": {
         "strong": "Strong relationship",
@@ -28901,16 +28901,16 @@
         "growth": "Growth coverage"
       },
       "coverageStatuses": {
-        "comprehensive": "Comprehensive",
+        "comprehensive": "Omfattande",
         "wellCovered": "Well covered",
         "moderateCoverage": "Moderate coverage",
         "limitedCoverage": "Limited coverage",
         "coverageGapIdentified": "Coverage gap identified"
       },
       "priorityLevels": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Möjlighet",
+        "recommended": "Rekommenderad",
+        "important": "Viktig",
         "immediateAttention": "Immediate attention"
       },
       "opportunities": {
@@ -28964,13 +28964,13 @@
       "accessDenied": "Automation Center is not available for your role.",
       "filters": {
         "search": "Search automations…",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ägare",
         "packKey": "Business Pack",
         "healthStatus": "Health status",
         "periodFrom": "Activity since",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "totalAutomations": "Total automations",
@@ -28986,13 +28986,13 @@
         "approvalHistory": "Approval history"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "healthStatus": "Health",
-        "trigger": "Trigger",
-        "action": "Action",
+        "healthStatus": "Hälsa",
+        "trigger": "Utlösare",
+        "action": "Åtgärd",
         "estimatedValue": "Estimated value",
-        "owner": "Owner",
+        "owner": "Ägare",
         "lastExecution": "Last execution",
         "successRate": "Success rate",
         "improvements": "Recommended improvements",
@@ -29008,12 +29008,12 @@
         "governanceNote": "Explicit approval is required before automations are enabled."
       },
       "statuses": {
-        "recommended": "Recommended",
-        "draft": "Draft",
-        "active": "Active",
-        "paused": "Paused",
+        "recommended": "Rekommenderad",
+        "draft": "Utkast",
+        "active": "Aktiv",
+        "paused": "Pausad",
         "requiresReview": "Requires review",
-        "retired": "Retired"
+        "retired": "Avvecklad"
       },
       "categories": {
         "operational": "Operational automations",
@@ -29026,8 +29026,8 @@
         "custom": "Custom automations"
       },
       "healthStatuses": {
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "requiresAttention": "Requires attention",
         "atRisk": "At risk"
       },
@@ -29077,12 +29077,12 @@
       "filters": {
         "search": "Search Business Packs…",
         "governanceStatus": "Governance status",
-        "department": "Department",
+        "department": "Avdelning",
         "primaryOwner": "Primary owner",
         "backupOwner": "Backup owner",
         "reviewFrequency": "Review frequency",
         "periodFrom": "Activity since",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "totalPacks": "Totalt antal Business Packs",
@@ -29100,9 +29100,9 @@
       "card": {
         "primaryOwner": "Primary owner",
         "backupOwner": "Backup owner",
-        "department": "Department",
+        "department": "Avdelning",
         "governanceStatus": "Governance status",
-        "healthStatus": "Health",
+        "healthStatus": "Hälsa",
         "lastReview": "Last review",
         "nextReview": "Next review",
         "relatedRisks": "Related risks",
@@ -29121,24 +29121,24 @@
       },
       "governanceStatuses": {
         "wellGoverned": "Well governed",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "requiresReview": "Requires review",
         "governanceGapIdentified": "Governance gap identified"
       },
       "healthStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrande",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "requiresAttention": "Requires attention",
         "criticalGovernanceGap": "Critical governance gap"
       },
       "reviewFrequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnually": "Semi-annually",
-        "annually": "Annually",
-        "custom": "Custom"
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "semiAnnually": "Halvårsvis",
+        "annually": "Årligen",
+        "custom": "Anpassad"
       },
       "recommendations": {
         "assignPrimaryOwner": "Assign a primary owner",
@@ -29187,10 +29187,10 @@
         "complianceStatus": "Compliance status",
         "packKey": "Business Pack",
         "policyCategory": "Policy category",
-        "reviewer": "Reviewer",
+        "reviewer": "Granskare",
         "reviewPeriod": "Review period",
         "priorityLevel": "Priority level",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "complianceHealthScore": "Compliance health score",
@@ -29233,8 +29233,8 @@
         "governanceNote": "Organizations remain responsible for compliance outcomes — this records review completion only."
       },
       "complianceStatuses": {
-        "aligned": "Aligned",
-        "healthy": "Healthy",
+        "aligned": "Avstämd",
+        "healthy": "Hälsosam",
         "requiresReview": "Requires review",
         "reviewOverdue": "Review overdue",
         "immediateAttention": "Immediate attention"
@@ -29251,17 +29251,17 @@
         "custom": "Anpassade policyer"
       },
       "reviewFrequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
-        "semiAnnually": "Semi-annually",
-        "annually": "Annually",
-        "custom": "Custom"
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "semiAnnually": "Halvårsvis",
+        "annually": "Årligen",
+        "custom": "Anpassad"
       },
       "priorityLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "recommendations": {
         "scheduleOverdueReviews": "Schedule overdue reviews",
@@ -29313,7 +29313,7 @@
         "executiveSponsor": "Executive sponsor",
         "priorityLevel": "Priority level",
         "reviewPeriod": "Review period",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "portfolioHealthScore": "Portfolio health score",
@@ -29362,8 +29362,8 @@
       },
       "portfolioStatuses": {
         "highPerforming": "High performing",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "requiresOptimization": "Requires optimization",
         "executiveAttentionRequired": "Executive attention required"
       },
@@ -29375,9 +29375,9 @@
         "transformationalPortfolio": "Transformational portfolio"
       },
       "priorityLevels": {
-        "informational": "Informational",
-        "opportunity": "Opportunity",
-        "important": "Important",
+        "informational": "Informativ",
+        "opportunity": "Möjlighet",
+        "important": "Viktig",
         "executiveAttentionRequired": "Executive attention required"
       },
       "reviewTypes": {
@@ -29394,9 +29394,9 @@
         "furtherInvestigationRequired": "Further investigation required"
       },
       "growthTrends": {
-        "growing": "Growing",
-        "stable": "Stable",
-        "emerging": "Emerging"
+        "growing": "Växande",
+        "stable": "Stabil",
+        "emerging": "Framväxande"
       },
       "recommendations": {
         "expandSuccessfulPacks": "Expand successful Business Packs",
@@ -29449,7 +29449,7 @@
         "organizationalArea": "Organizational area",
         "priorityLevel": "Priority level",
         "timePeriod": "Time period",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "overallMaturity": "Overall Organizational Maturity",
@@ -29486,16 +29486,16 @@
         "governanceNote": "Recommendations remain advisory — leadership defines strategic objectives."
       },
       "maturityLevels": {
-        "level1": "Emerging",
-        "level2": "Developing",
-        "level3": "Established",
-        "level4": "Advanced",
-        "level5": "Transformational",
-        "emerging": "Emerging",
-        "developing": "Developing",
-        "established": "Established",
-        "advanced": "Advanced",
-        "transformational": "Transformational"
+        "level1": "Framväxande",
+        "level2": "Under utveckling",
+        "level3": "Etablerad",
+        "level4": "Avancerad",
+        "level5": "Transformativ",
+        "emerging": "Framväxande",
+        "developing": "Under utveckling",
+        "established": "Etablerad",
+        "advanced": "Avancerad",
+        "transformational": "Transformativ"
       },
       "dimensions": {
         "leadershipDecisionMaking": "Leadership & Decision Making",
@@ -29510,10 +29510,10 @@
         "organizationalIntelligence": "Organizational Intelligence"
       },
       "priorityLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "recommendations": {
         "expandLearningInitiatives": "Expand learning initiatives",
@@ -29567,7 +29567,7 @@
         "potentialImpact": "Potential impact",
         "reviewStatus": "Review status",
         "timePeriod": "Time period",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "forecastSummary": "Organizational Forecast Summary",
@@ -29577,14 +29577,14 @@
         "areasRequiringAttention": "Areas Requiring Attention",
         "confidenceLevels": "Predictive Confidence Levels",
         "preventiveActions": "Recommended Preventive Actions",
-        "predictions": "Predictions",
+        "predictions": "Prognoser",
         "earlyWarnings": "Early Warning Indicators",
         "recommendations": "Aipify Recommendations",
         "timeline": "Prediction Timeline",
         "viewPrediction": "View prediction details"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "confidence": "Confidence level",
         "timeHorizon": "Estimated time horizon",
         "impact": "Potential impact",
@@ -29616,7 +29616,7 @@
         "businessPack": "Prognoser för Business Pack"
       },
       "confidenceLevels": {
-        "exploratory": "Exploratory",
+        "exploratory": "Utforskande",
         "emergingPattern": "Emerging Pattern",
         "moderateConfidence": "Moderate Confidence",
         "highConfidence": "High Confidence"
@@ -29628,14 +29628,14 @@
         "next12Months": "Next 12 Months"
       },
       "impactLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "reviewStatuses": {
         "pending": "Pending review",
-        "reviewed": "Reviewed",
+        "reviewed": "Granskad",
         "needsFollowUp": "Needs follow-up"
       },
       "outcomes": {
@@ -29690,14 +29690,14 @@
         "timeHorizon": "Time horizon",
         "organizationalArea": "Organizational area",
         "timePeriod": "Time period",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "planningSummary": "Scenario Planning Summary",
         "executiveSummary": "Executive Summary",
         "strategicPriorities": "Strategic Scenario Priorities",
         "riskScenarios": "Risk- och motståndskraftsscenarier",
-        "scenarios": "Scenarios",
+        "scenarios": "Scenarier",
         "comparisons": "Scenario Comparisons",
         "recommendations": "Aipify Recommendations",
         "timeline": "Planning Timeline",
@@ -29707,8 +29707,8 @@
         "markReviewed": "Mark scenario reviewed"
       },
       "card": {
-        "category": "Category",
-        "scenarioType": "Type",
+        "category": "Kategori",
+        "scenarioType": "Typ",
         "planningStatus": "Status",
         "timeHorizon": "Time horizon",
         "lastSimulated": "Last simulated",
@@ -29733,25 +29733,25 @@
         "governanceNote": "Recommendations remain advisory — leadership defines strategic objectives."
       },
       "categories": {
-        "strategic": "Strategic",
-        "operational": "Operational",
-        "capacity": "Capacity",
-        "market": "Market",
-        "governance": "Governance",
+        "strategic": "Strategisk",
+        "operational": "Operativ",
+        "capacity": "Kapacitet",
+        "market": "Marknad",
+        "governance": "Styrning",
         "risk": "Risk"
       },
       "scenarioTypes": {
         "bestCase": "Best case",
-        "expected": "Expected",
-        "challenging": "Challenging",
-        "custom": "Custom"
+        "expected": "Förväntad",
+        "challenging": "Utmanande",
+        "custom": "Anpassad"
       },
       "planningStatuses": {
-        "draft": "Draft",
-        "active": "Active",
-        "simulated": "Simulated",
-        "reviewed": "Reviewed",
-        "archived": "Archived"
+        "draft": "Utkast",
+        "active": "Aktiv",
+        "simulated": "Simulerad",
+        "reviewed": "Granskad",
+        "archived": "Arkiverad"
       },
       "timeHorizons": {
         "next30Days": "Next 30 days",
@@ -29802,7 +29802,7 @@
         "executiveOwner": "Executive owner",
         "reviewStatus": "Review status",
         "timePeriod": "Time period",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "executiveOutlookScore": "Poäng för ledningsutsikter",
@@ -29823,7 +29823,7 @@
         "viewObservation": "View observation details"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "insightType": "Insight type",
         "strategicPriority": "Strategic priority",
         "timeHorizon": "Time horizon",
@@ -29863,15 +29863,15 @@
         "momentumGain": "Momentum gain",
         "momentumLoss": "Momentum loss",
         "dependency": "Critical dependency",
-        "opportunity": "Opportunity",
+        "opportunity": "Möjlighet",
         "blindSpot": "Potential blind spot",
         "leadershipObservation": "Leadership observation"
       },
       "strategicPriorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "strategic": "Strategic"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "strategic": "Strategisk"
       },
       "timeHorizons": {
         "30Days": "30 Days",
@@ -29882,14 +29882,14 @@
         "36Months": "36 Months"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Väntar",
         "inReview": "In review",
-        "reviewed": "Reviewed",
+        "reviewed": "Granskad",
         "needsFollowUp": "Needs follow-up"
       },
       "momentumDirections": {
         "gaining": "Gaining momentum",
-        "stable": "Stable",
+        "stable": "Stabil",
         "losing": "Losing momentum"
       },
       "recommendations": {
@@ -29933,23 +29933,23 @@
       "accessDenied": "Strategic Opportunities access requires owner authorization or explicit grant.",
       "filters": {
         "search": "Search opportunities, descriptions...",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "department": "Department",
+        "department": "Avdelning",
         "strategicPriority": "Strategic priority",
         "executiveOwner": "Executive owner",
         "timeHorizon": "Time horizon",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "healthScore": "Opportunity Health Score",
         "executiveSummary": "Executive Summary",
-        "highPotential": "High-Potential",
+        "highPotential": "Hög potential",
         "requiresExploration": "Requires Exploration",
         "underReview": "Under Review",
         "inProgress": "In Progress",
-        "realized": "Realized",
-        "opportunities": "Opportunities",
+        "realized": "Realiserad",
+        "opportunities": "Möjligheter",
         "recommendations": "Recommended Actions",
         "timeline": "Möjlighetstidslinje",
         "reviewQuestions": "Frågor för möjlighetsgranskning",
@@ -29958,7 +29958,7 @@
         "updateStatus": "Update status"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
         "strategicPriority": "Strategic priority",
         "estimatedImpact": "Estimated impact",
@@ -30002,43 +30002,43 @@
         "sustainabilityInitiatives": "Sustainability Initiatives"
       },
       "statuses": {
-        "identified": "Identified",
+        "identified": "Identifierad",
         "underReview": "Under Review",
-        "approved": "Approved",
-        "planning": "Planning",
+        "approved": "Godkänd",
+        "planning": "Planering",
         "inProgress": "In Progress",
         "completed": "Completed",
-        "archived": "Archived"
+        "archived": "Arkiverad"
       },
       "strategicPriorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "strategic": "Strategic"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "strategic": "Strategisk"
       },
       "estimatedImpacts": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "transformational": "Transformational"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "transformational": "Transformativ"
       },
       "estimatedComplexities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
         "veryHigh": "Very High"
       },
       "orgReadiness": {
         "notReady": "Not Ready",
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög"
       },
       "reviewPriorities": {
-        "low": "Low",
+        "low": "Låg",
         "normal": "Normal",
-        "high": "High",
-        "immediate": "Immediate"
+        "high": "Hög",
+        "immediate": "Omedelbar"
       },
       "timeHorizons": {
         "30Days": "30 Days",
@@ -30097,12 +30097,12 @@
       "filters": {
         "search": "Search forecasts, descriptions...",
         "category": "Forecast category",
-        "department": "Department",
+        "department": "Avdelning",
         "timeHorizon": "Time horizon",
         "confidenceLevel": "Confidence level",
         "executiveOwner": "Executive owner",
         "reviewStatus": "Review status",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "forecastScore": "Organizational Forecast Score",
@@ -30113,10 +30113,10 @@
         "customerForecast": "Customer Forecast",
         "revenueForecast": "Revenue Forecast",
         "supportForecast": "Support Forecast",
-        "improvingTrends": "Improving",
-        "stableTrends": "Stable",
-        "decliningTrends": "Declining",
-        "emergingTrends": "Emerging",
+        "improvingTrends": "Förbättras",
+        "stableTrends": "Stabil",
+        "decliningTrends": "Sjunkande",
+        "emergingTrends": "Framväxande",
         "capacityView": "Organizational Capacity View",
         "forecasts": "All Forecasts",
         "timeline": "Forecast Timeline",
@@ -30126,10 +30126,10 @@
       },
       "forecastCard": {
         "currentState": "Current state",
-        "conservative": "Conservative",
-        "expected": "Expected",
-        "optimistic": "Optimistic",
-        "confidence": "Confidence",
+        "conservative": "Försiktig",
+        "expected": "Förväntad",
+        "optimistic": "Optimistisk",
+        "confidence": "Förtroende",
         "timeHorizon": "Time horizon",
         "trend": "Trend",
         "owner": "Executive owner",
@@ -30139,7 +30139,7 @@
         "currentCapacity": "Current capacity",
         "estimatedFuture": "Estimated future",
         "bottlenecks": "Potential bottlenecks",
-        "constraints": "Constraints",
+        "constraints": "Begränsningar",
         "requiresAttention": "Requires attention"
       },
       "detail": {
@@ -30168,20 +30168,20 @@
         "organizationalComplexity": "Organizational Complexity"
       },
       "confidenceLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög"
       },
       "trendDirections": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining",
-        "emerging": "Emerging"
+        "improving": "Förbättras",
+        "stable": "Stabil",
+        "declining": "Sjunkande",
+        "emerging": "Framväxande"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Väntar",
         "inReview": "In review",
-        "reviewed": "Reviewed",
+        "reviewed": "Granskad",
         "needsFollowUp": "Needs follow-up"
       },
       "timeHorizons": {
@@ -30387,13 +30387,13 @@
       "accessDenied": "Cross-Functional Intelligence access requires owner authorization or explicit grant.",
       "filters": {
         "search": "Search departments, teams, dependencies...",
-        "department": "Department",
+        "department": "Avdelning",
         "team": "Team",
         "dependencyType": "Dependency type",
         "riskLevel": "Risk level",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "reviewStatus": "Review status",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "healthScore": "Tvärfunktionell hälsopoäng",
@@ -30408,7 +30408,7 @@
         "frictionView": "Organizational Friction",
         "heatmap": "Collaboration Heatmap",
         "recommendations": "Recommended Actions",
-        "timeline": "Timeline",
+        "timeline": "Tidslinje",
         "reviewQuestions": "Cross-Functional Questions",
         "beginReview": "Begin collaboration review"
       },
@@ -30416,29 +30416,29 @@
         "from": "From",
         "to": "To",
         "type": "Dependency type",
-        "strength": "Strength",
+        "strength": "Styrka",
         "riskLevel": "Risk level",
-        "owner": "Owner",
+        "owner": "Ägare",
         "recommendedReview": "Recommended review"
       },
       "collaboration": {
-        "departments": "Departments",
-        "category": "Category",
+        "departments": "Avdelningar",
+        "category": "Kategori",
         "type": "Collaboration type",
-        "healthStatus": "Health",
+        "healthStatus": "Hälsa",
         "opportunity": "Improvement opportunity",
-        "priority": "Priority"
+        "priority": "Prioritet"
       },
       "friction": {
         "type": "Friction type",
-        "severity": "Severity",
+        "severity": "Allvarlighet",
         "affectedDepartments": "Affected departments",
         "recommendedAction": "Recommended action",
         "status": "Status"
       },
       "heatmapLegend": {
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "needsAttention": "Needs attention",
         "highPriority": "High priority"
       },
@@ -30464,40 +30464,40 @@
         "organizationalDependencies": "Organizational Dependencies"
       },
       "dependencyTypes": {
-        "operational": "Operational",
-        "informational": "Informational",
-        "approval": "Approval",
-        "resource": "Resource",
+        "operational": "Operativ",
+        "informational": "Informativ",
+        "approval": "Godkännande",
+        "resource": "Resurs",
         "knowledge": "Knowledge",
         "process": "Process",
-        "communication": "Communication"
+        "communication": "Kommunikation"
       },
       "dependencyStrengths": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "riskLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "collaborationTypes": {
-        "strong": "Strong",
-        "emerging": "Emerging",
-        "weak": "Weak",
-        "gap": "Gap"
+        "strong": "Stark",
+        "emerging": "Framväxande",
+        "weak": "Svag",
+        "gap": "Lucka"
       },
       "healthStatuses": {
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Hälsosam",
+        "stable": "Stabil",
         "needsAttention": "Needs attention",
         "highPriority": "High priority"
       },
       "frictionTypes": {
-        "bottleneck": "Bottleneck",
+        "bottleneck": "Flaskhals",
         "delayedWorkflow": "Delayed workflow",
         "repeatedEscalation": "Repeated escalation",
         "duplicateEffort": "Duplicate effort",
@@ -30505,21 +30505,21 @@
         "coordinationChallenge": "Coordination challenge"
       },
       "frictionSeverities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "priorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "critical": "Kritisk"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Väntar",
         "inReview": "In review",
-        "reviewed": "Reviewed",
+        "reviewed": "Granskad",
         "needsFollowUp": "Needs follow-up"
       },
       "recommendations": {
@@ -30569,12 +30569,12 @@
       "filters": {
         "search": "Search priorities, actions, observations...",
         "category": "Intelligence category",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "timeHorizon": "Time horizon",
-        "department": "Department",
+        "department": "Avdelning",
         "executiveOwner": "Executive owner",
         "reviewStatus": "Review status",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "intelligenceScore": "Verksamhetsinsiktspoäng",
@@ -30594,14 +30594,14 @@
         "executiveActions": "Ledningsåtgärder",
         "intelligenceSources": "Intelligence Sources",
         "briefingMode": "Executive Briefing",
-        "priorities": "Priorities",
+        "priorities": "Prioriteringar",
         "timeline": "Insiktstidslinje",
         "viewModule": "Open module",
         "refreshIntelligence": "Refresh intelligence",
         "markReviewed": "Mark reviewed"
       },
       "briefing": {
-        "today": "Today",
+        "today": "I dag",
         "thisWeek": "This Week",
         "thisMonth": "This Month",
         "thisQuarter": "This Quarter",
@@ -30612,9 +30612,9 @@
         "generate": "Generate briefing"
       },
       "priority": {
-        "sourceModule": "Source",
-        "priorityLevel": "Priority",
-        "category": "Category",
+        "sourceModule": "Källa",
+        "priorityLevel": "Prioritet",
+        "category": "Kategori",
         "timeHorizon": "Time horizon",
         "recommendedAction": "Recommended action",
         "reviewStatus": "Status"
@@ -30627,16 +30627,16 @@
         "24Months": "24 Months"
       },
       "priorityLevels": {
-        "critical": "Critical",
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low"
+        "critical": "Kritisk",
+        "high": "Hög",
+        "medium": "Medel",
+        "low": "Låg"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Väntar",
         "inReview": "In review",
-        "reviewed": "Reviewed",
-        "actioned": "Actioned"
+        "reviewed": "Granskad",
+        "actioned": "Utförd"
       },
       "sourceModules": {
         "enterpriseBenchmarking": "Enterprise Benchmarking",
@@ -30681,13 +30681,13 @@
       "accessDenied": "Future-State Planning access requires owner authorization or explicit grant.",
       "filters": {
         "search": "Search plans, vision, objectives...",
-        "category": "Category",
-        "department": "Department",
+        "category": "Kategori",
+        "department": "Avdelning",
         "strategicPriority": "Strategic priority",
         "timeHorizon": "Time horizon",
         "executiveOwner": "Executive owner",
         "status": "Status",
-        "all": "All"
+        "all": "Alla"
       },
       "dashboard": {
         "readinessScore": "Future-State Readiness Score",
@@ -30716,30 +30716,30 @@
         "departmentsInvolved": "Departments Involved",
         "estimatedTimeline": "Estimated Timeline",
         "keyDependencies": "Key Dependencies",
-        "risks": "Risks",
-        "opportunities": "Opportunities",
+        "risks": "Risker",
+        "opportunities": "Möjligheter",
         "currentState": "Current State",
         "desiredFutureState": "Desired Future State",
         "strategicObjectives": "Strategic Objectives",
-        "initiatives": "Initiatives",
+        "initiatives": "Initiativ",
         "successIndicators": "Success Indicators",
         "reviewSchedule": "Review Schedule"
       },
       "alignment": {
-        "department": "Department",
+        "department": "Avdelning",
         "currentAlignment": "Current Alignment",
         "targetAlignment": "Target Alignment",
-        "progress": "Progress",
-        "owner": "Owner",
+        "progress": "Framsteg",
+        "owner": "Ägare",
         "reviewDate": "Review Date"
       },
       "milestone": {
-        "planned": "Planned",
+        "planned": "Planerad",
         "completed": "Completed",
-        "delayed": "Delayed",
-        "upcoming": "Upcoming",
+        "delayed": "Försenad",
+        "upcoming": "Kommande",
         "successIndicator": "Success indicator",
-        "owner": "Owner",
+        "owner": "Ägare",
         "targetDate": "Target date"
       },
       "briefing": {
@@ -30755,14 +30755,14 @@
         "back": "Back to Future-State Planning",
         "blueprint": "Future-State Blueprint",
         "alignment": "Strategic Alignment",
-        "milestones": "Milestones",
+        "milestones": "Milstolpar",
         "reviewHistory": "Granskningshistorik",
         "advisoryNote": "Leadership remains responsible for strategy and future direction."
       },
       "create": {
         "title": "Plan title",
         "description": "Description (optional)",
-        "category": "Category",
+        "category": "Kategori",
         "horizon": "Planning horizon",
         "vision": "Vision statement (optional)",
         "submit": "Create plan",
@@ -30781,32 +30781,32 @@
         "enterpriseTransformation": "Verksamhetstransformation"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Utkast",
+        "active": "Aktiv",
         "underReview": "Under review",
         "onTrack": "On track",
         "atRisk": "At risk",
         "completed": "Completed",
-        "archived": "Archived"
+        "archived": "Arkiverad"
       },
       "horizons": {
         "oneYear": "1 Year",
         "threeYears": "3 Years",
         "fiveYears": "5 Years",
         "tenYears": "10 Years",
-        "custom": "Custom"
+        "custom": "Anpassad"
       },
       "priorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "strategic": "Strategic"
+        "low": "Låg",
+        "moderate": "Måttlig",
+        "high": "Hög",
+        "strategic": "Strategisk"
       },
       "milestoneStatuses": {
-        "planned": "Planned",
+        "planned": "Planerad",
         "completed": "Completed",
-        "delayed": "Delayed",
-        "upcoming": "Upcoming"
+        "delayed": "Försenad",
+        "upcoming": "Kommande"
       },
       "recommendations": {
         "defineExecutiveOwnership": "Define executive ownership",

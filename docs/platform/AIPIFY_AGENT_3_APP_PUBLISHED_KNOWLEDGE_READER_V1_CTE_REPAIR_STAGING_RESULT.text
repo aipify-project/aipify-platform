@@ -1,0 +1,24 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING_RESULT
+
+OVERALL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+
+YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING was executed on Staging.
+FORWARD applied. Static verify all true. Static authz all true.
+Authenticated list failed: relation "filtered" does not exist.
+Rollback applied. Reader functions absent. Articles unchanged.
+Production reader remains absent.
+
+Repair candidate SHA256:
+FORWARD b8a295184f53c9d4483a87126d74e3268865a1da3bb3d34a00b6b36a738985cf
+VERIFY fb7ed627d57f2fe2e591ca1fb47c95bb6688164ae34643e1a1d22dabf02650e3
+ROLLBACK 4a64d02cee1bfcd08fef3bed61329a2004e4d473583468f658561bffd93565c2
+AUTHZ 0df79b7e1b5bd29ab255bcc9fc83b46f972d14f8a244dd8bfac18f3b30524022
+SQL commit 6d02dc895a22e9e63f8acd5e6538cfdb42658bf7
+
+YES token required:
+YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING
+
+Ordinary matcher now treats relation/column errors as read failures,
+not as a missing reader contract.

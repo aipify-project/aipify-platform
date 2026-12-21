@@ -59,25 +59,37 @@ The new support and knowledge keys themselves are present in all active locales.
 
 PROTECTED
 Owner YES received: YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_STAGING
-Knowledge reader YES was not given. YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING remains closed.
+Owner YES received: YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_STAGING
 SQL artifact commit: 77310a4d186e61883b6e8273572ff2fedc3246a0
 Support FORWARD SHA256 9d7d043823395f104ba006e6e6545944187269e10e4224460cc7373593d551e3
 Support verify SHA256 cebf163a3e400835bf9282c6b84f1c43c1dc33ea74a3552a37aff1902e68ba7e
 Support rollback SHA256 3c63a5a56f3a28e8bc53e46d593730c1d00f7e70aa1f09a209e57b1454f14e62
 Support authz SHA256 1c9e74a2afec6d79372c2df879dbb31bec0efc7cc14ee4128cd3f69debb570ff
+Knowledge FORWARD SHA256 30d770609fe57f755c084ec81bfabcdf1b8aa484a54e67dbbd7f26e5d4b18ca5
 
-Staging apply on auedugihkduoaikfusqe:
+Staging support apply on auedugihkduoaikfusqe:
 FORWARD applied. Verify flags all true. Static authz flags all true.
 _apsr271_access_context no longer calls _apsf260_require_app_access.
 list/create/get/reply still use _apsr271_access_context.
 Paid APP access still requires the license gate.
 Seller-profile company helper is present.
-APP knowledge reader remains absent on Staging.
+
+Staging knowledge reader apply:
+FORWARD applied. Static verify flags all true. Static authz flags all true.
+Authenticated list failed for all 8 existing Staging users:
+relation "filtered" does not exist.
+The V1 list function used WITH only for the count statement.
+Get article remained callable. Matching rollback was applied.
+Reader functions are absent again on Staging. Articles were not changed.
+A CTE-scope repair candidate is prepared and stays unapplied until a new exact YES.
 
 Production qbcqoixhrvhnuwphefvw remains unapplied:
 support context still calls the paid gate; seller helper absent; knowledge reader absent.
 Production history RPC is present. Production reopen RPC is absent.
 Staging history and reopen RPCs are both absent.
+Production published APP FAQ remains 3 classified app_customer articles: EN 2 + SV 1.
+Production has 638 published Norwegian faq_display articles, all audience public_aipify.
+Those marketing-public rows are not an APP Knowledge Center source. No FAQ was seeded.
 
 STAGING AUTHENTICATED TEST
 JWT subject switch succeeded for the 8 existing Staging public users.
@@ -94,18 +106,22 @@ non-platform customer tenant. The unpaid/pending list proof required by YES pack
 step 3 is therefore blocked on an authorized Staging fixture. No fixture was created.
 STAGING_SUPPORT_UNPAID_LIST_PASS=false
 STAGING_SUPPORT_APPLY_VERIFY_AUTHZ_PASS=true
+STAGING_KNOWLEDGE_READER_LIST_PASS=false
 
 Existing seller optional-field, KC worker, bounded-list, and paid packs remain closed.
+Optional-field writer remains absent on Staging and Production.
+Decision mail for approve, reject, and needs_information is wired after Core decide.
+Production decide RPC is present. No decision mail was sent. Owner seller was not approved.
 
 REMAINING
 Unpaid/pending Staging list proof needs an authorized existing fixture with a ready
 customer or seller relation and a paused license. Do not fabricate accounts.
 Production support-access SQL still needs a separate YES after Staging PASS.
-APP Knowledge LIVE content requires the reader SQL YES and published APP-audience articles.
-Only 3 Production published app_customer articles exist. Marketing-public FAQ is not
-an APP Knowledge Center source. No FAQ was seeded.
+The knowledge reader CTE repair needs a new exact Staging YES before apply.
+APP Knowledge LIVE content also needs published Norwegian APP-audience FAQ.
+Marketing-public Norwegian FAQ stays excluded.
 Authenticated Production owner test remains with the owner. Do not approve the pending seller.
-V6 optional-field persistence, decision mail, merchant apply, KC worker, bounded list,
-and paid translation remain unproven.
+V6 optional-field persistence still needs YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_STAGING.
+KC worker, bounded list, and paid translation remain closed.
 OWNER_PRE_APPROVAL_READY=false
 OVERALL_COMPLETE remains false.
