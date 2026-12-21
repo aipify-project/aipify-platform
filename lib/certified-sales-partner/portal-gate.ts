@@ -27,9 +27,12 @@ function rec(v: unknown): Record<string, unknown> {
 
 /** Maps a Core partner status to the pending panel, or `null` when the partner may use the workspace. */
 export function resolveCspPendingStatus(status: string | null | undefined): CspPendingStatus | null {
-  switch (status) {
+  switch ((status ?? "").trim().toLowerCase()) {
     case "registered":
     case "under_review":
+    case "pending":
+    case "applied":
+    case "certification_required":
       return "under_review";
     case "needs_information":
       return "needs_information";
@@ -70,5 +73,9 @@ export function classifyCspPortalResponse(httpStatus: number, body: unknown): Cs
   const rawStatus = typeof partner.status === "string" ? partner.status : "";
   const pending = resolveCspPendingStatus(rawStatus);
   if (pending) return { kind: "pending", status: pending, rawStatus };
-  return { kind: "ready" };
+  const approved = rawStatus.trim().toLowerCase();
+  if (approved === "approved" || approved === "active" || approved === "certified" || approved === "in_academy") {
+    return { kind: "ready" };
+  }
+  return { kind: "pending", status: "under_review", rawStatus };
 }
