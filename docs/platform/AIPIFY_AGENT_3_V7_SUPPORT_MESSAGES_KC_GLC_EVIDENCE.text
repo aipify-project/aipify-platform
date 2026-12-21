@@ -81,6 +81,7 @@ APP Knowledge Center lists Global Language Center active locales and loads artic
 White-label validation keeps the bootstrap program locale list when branding locales are missing, instead of collapsing to English-only.
 Branding logo remove keeps the bootstrap program locale list when stored program locales are missing, instead of rewriting branding to English-only.
 Platform Email Studio loads Global Language Center active locales and keeps a requested well-formed locale instead of rewriting it to English.
+APP support history opens Kompis with the history page title or the selected case title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

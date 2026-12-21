@@ -95,6 +95,7 @@ export type SupportHistoryLabels = {
   errorBody: string;
   retry: string;
   backToOverview: string;
+  askKompis: string;
   sections: {
     overview: string;
     filters: string;
