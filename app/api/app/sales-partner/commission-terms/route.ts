@@ -11,6 +11,7 @@ import {
   evaluateRecruitmentTermsGate,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
+  normalizeTermsLocale,
   validateSellerCommissionTermsDraft,
   type SellerCommissionTermsVersionSnapshot,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
@@ -66,7 +67,7 @@ export async function GET() {
         {
           ok: false,
           writesActivated: SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
-          error: error.message,
+          error: "seller_commission_terms_unavailable",
           notice: "seller_commission_terms_core_pending",
         },
         { status: 500, headers: NO_STORE },
@@ -109,7 +110,7 @@ export async function GET() {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "commission_terms_failed", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
@@ -162,10 +163,15 @@ export async function PATCH(request: Request) {
         typeof body.idempotencyKey === "string" && body.idempotencyKey.trim()
           ? body.idempotencyKey.trim()
           : crypto.randomUUID();
-      const locale =
-        typeof body.locale === "string" && body.locale.trim()
-          ? body.locale.trim().toLowerCase()
-          : null;
+      const requestedLocale =
+        typeof body.locale === "string" && body.locale.trim() ? body.locale.trim() : null;
+      const locale = requestedLocale ? normalizeTermsLocale(requestedLocale) : null;
+      if (requestedLocale && !locale) {
+        return NextResponse.json(
+          { ok: false, persisted: false, error: "missing_locale_copy" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
       const { data, error } = await supabase.rpc(SELLER_COMMISSION_TERMS_CORE_RPCS.publish, {
         p_idempotency_key: idempotencyKey,
         p_confirmation: body.confirmation === true,
@@ -174,7 +180,7 @@ export async function PATCH(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { ok: false, persisted: false, error: error.message },
+          { ok: false, persisted: false, error: "seller_commission_terms_unavailable" },
           { status: 500, headers: NO_STORE },
         );
       }
@@ -223,7 +229,7 @@ export async function PATCH(request: Request) {
     });
     if (error) {
       return NextResponse.json(
-        { ok: false, persisted: false, error: error.message },
+        { ok: false, persisted: false, error: "seller_commission_terms_unavailable" },
         { status: 500, headers: NO_STORE },
       );
     }
@@ -255,7 +261,7 @@ export async function PATCH(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "commission_terms_failed", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }

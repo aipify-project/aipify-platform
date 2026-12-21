@@ -90,7 +90,7 @@ async function persistProductVariantsJson(
     p_idempotency_key: idempotencyKey,
   });
   if (error) {
-    return { variantsPersisted: false, variantsNotice: error.message };
+    return { variantsPersisted: false, variantsNotice: "variants_persist_failed" };
   }
   const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; reason?: string };
   if (payload.ok === true && payload.persisted === true) {
@@ -147,7 +147,7 @@ export async function GET(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { error: error.message, writesActivated: true, coreReady: true },
+          { error: "product_commissions_unavailable", writesActivated: true, coreReady: true },
           { status: 500, headers: NO_STORE },
         );
       }
@@ -207,7 +207,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "product_commissions_unavailable", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
@@ -322,7 +322,7 @@ export async function POST(request: Request) {
         });
         if (error) {
           return NextResponse.json(
-            { persisted: false, error: error.message, writesActivated: true },
+            { persisted: false, error: "product_commissions_write_failed", writesActivated: true },
             { status: 500, headers: NO_STORE },
           );
         }
@@ -358,7 +358,7 @@ export async function POST(request: Request) {
         });
         if (error) {
           return NextResponse.json(
-            { persisted: false, error: error.message, writesActivated: true },
+            { persisted: false, error: "product_commissions_write_failed", writesActivated: true },
             { status: 500, headers: NO_STORE },
           );
         }
@@ -431,7 +431,7 @@ export async function POST(request: Request) {
         const upsert = await supabase.rpc("upsert_sales_partner_merchant_product", upsertArgs);
         if (upsert.error) {
           return NextResponse.json(
-            { persisted: false, error: upsert.error.message, writesActivated: true },
+            { persisted: false, error: "product_commissions_write_failed", writesActivated: true },
             { status: 500, headers: NO_STORE },
           );
         }
@@ -458,7 +458,7 @@ export async function POST(request: Request) {
         });
         if (publish.error) {
           return NextResponse.json(
-            { persisted: false, error: publish.error.message, writesActivated: true },
+            { persisted: false, error: "product_commissions_write_failed", writesActivated: true },
             { status: 500, headers: NO_STORE },
           );
         }
@@ -641,7 +641,7 @@ export async function POST(request: Request) {
       );
       if (error) {
         return NextResponse.json(
-          { persisted: false, error: error.message, writesActivated: true },
+          { persisted: false, error: "product_commissions_write_failed", writesActivated: true },
           { status: 500, headers: NO_STORE },
         );
       }
@@ -740,7 +740,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, persisted: false },
+      { error: "product_commissions_write_failed", access_state, persisted: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }

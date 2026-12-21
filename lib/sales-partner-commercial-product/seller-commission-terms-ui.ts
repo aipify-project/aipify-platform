@@ -3,6 +3,7 @@
  * Never import the Core module that pulls node:crypto into the browser graph.
  */
 
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { resolveMerchantStagingGate } from "./staging-activation-gates";
 import {
   sanitizeSellerCommissionTermsHtml,
@@ -46,10 +47,7 @@ export type SellerCommissionTermsReadiness = {
 };
 
 function normalizeTermsLocale(raw: string | null | undefined): string | null {
-  if (!raw || typeof raw !== "string") return null;
-  const trimmed = raw.trim().toLowerCase();
-  if (!trimmed) return null;
-  return trimmed.split("-")[0] || null;
+  return matchCustomerActiveLocale(raw);
 }
 
 export function emptySellerCommissionTermsDocument(

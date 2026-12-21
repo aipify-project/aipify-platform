@@ -13,6 +13,7 @@ import {
   evaluateSellerCommissionTermsReadiness,
   mapCoreVersionToUiDocument,
   normalizeSellerCommissionTermsDraft,
+  resolveSellerCommissionTermsLocale,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
   SELLER_COMMISSION_TERMS_WRITES_ACTIVATED,
   toPublicSellerCommissionTerms,
@@ -121,8 +122,16 @@ export async function GET(request: Request) {
     if (!permission.ok) return permission.response;
 
     const url = new URL(request.url);
-    const language =
-      (url.searchParams.get("language") ?? "").trim().toLowerCase() || (await getLocale());
+    const language = resolveSellerCommissionTermsLocale(
+      url.searchParams.get("language"),
+      await getLocale(),
+    );
+    if (!language) {
+      return NextResponse.json(
+        { error: "missing_locale_copy" },
+        { status: 400, headers: NO_STORE },
+      );
+    }
 
     const { data, error } = await supabase.rpc(
       SELLER_COMMISSION_TERMS_CORE_RPCS.getWorkspace,
@@ -181,7 +190,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "seller_commission_terms_failed", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
@@ -264,7 +273,7 @@ export async function PATCH(request: Request) {
             persisted: false,
             writesActivated: true,
             notice: "seller_commission_terms_core_pending",
-            error: error.message,
+            error: "seller_commission_terms_unavailable",
           },
           { headers: NO_STORE },
         );
@@ -301,7 +310,7 @@ export async function PATCH(request: Request) {
           persisted: false,
           writesActivated: true,
           notice: "seller_commission_terms_core_pending",
-          error: error.message,
+          error: "seller_commission_terms_unavailable",
         },
         { headers: NO_STORE },
       );
@@ -339,7 +348,7 @@ export async function PATCH(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, persisted: false },
+      { error: "seller_commission_terms_failed", access_state, persisted: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
