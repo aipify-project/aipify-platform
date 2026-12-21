@@ -26,6 +26,8 @@ Seller tools and email marketing load active locale metadata when durable GLC ro
 Missing translations stay unavailable and do not fall back silently to English.
 APP seller contact at /app/sales-partner/help/contact reuses the existing partner support form.
 Company sellers remain redirected off that Aipify seller host.
+Pending applicants can reply in the recruiter inbox. Platform can message pending applicants.
+Sales rights remain closed for pending statuses. No messages were created for QA.
 
 SUPPORT OBJECTS READ ONLY
 Staging and Production both have partner intake, merchant intake, APP support list, and partner ticket list.
