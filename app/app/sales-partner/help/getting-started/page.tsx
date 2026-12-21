@@ -26,6 +26,10 @@ export default async function SalesPartnerHelpGettingStartedPage() {
         title: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareTitle"),
         body: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareBody"),
       };
+      steps.link = {
+        ...steps.link,
+        body: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedLinkBody"),
+      };
       return (
         <CertifiedSalesPartnerGettingStartedPanel
           hideHeader

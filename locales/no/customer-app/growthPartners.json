@@ -2219,7 +2219,28 @@
       "salesResultCount": "Viser {shown} av {total}",
       "salesNoMatchTitle": "Ingen salg matcher søket",
       "salesNoMatchBody": "Tøm søket eller filtrene for å se registrerte salg.",
-      "salesClearFilters": "Tøm filtre"
+      "salesClearFilters": "Tøm filtre",
+      "materialsProductUnknown": "Produkt",
+      "materialsUnavailable": "Ikke tilgjengelig",
+      "toolsAssetsEmptyTitle": "Ingen publiserte bannere ennå",
+      "toolsAssetsEmptyBody": "Godkjente produktbannere vises her per produkt og språk når Aipify publiserer dem. Bruk inntil videre din personlige salgslenke med godkjent tekst.",
+      "toolsLocaleNote": "Markedsspråk er atskilt fra språket i appen. Bytt språk her for å forhåndsvise materiell for det markedet.",
+      "templatesLocaleNote": "Markedsspråk er atskilt fra språket i appen. Ufullstendige språk forblir utilgjengelige og erstattes aldri av engelsk.",
+      "templatesSendLockedBody": "Forhåndsvisning er tilgjengelig for godkjente maler. Utsending forblir låst til sikker transport, samtykke og godkjenning er på plass.",
+      "commissionHeroTitle": "Se hva som er registrert, opptjent og klart for oppgjør.",
+      "commissionHeroSupport": "Tidslinjen forklarer statusene. Den regner ikke ut en ny provisjon.",
+      "commissionTimelineTitle": "Salgsflyten",
+      "commissionRegistrationTitle": "Registrering av salg",
+      "commissionRegistrationBody": "Et salg registreres ved første bekreftede vellykkede betaling.",
+      "commissionTrialTitle": "Prøveperioder",
+      "commissionTrialBody": "Gratis prøveperioder teller aldri som betalte perioder.",
+      "commissionBasisTitle": "Fast eller prosent",
+      "commissionBasisBody": "Et fast beløp er en engangsprovisjon. Prosent, når aktivert, bruker betalt nettobeløp uten merverdiavgift etter rabatt.",
+      "commissionIllustrationNote": "Beløp som nevnes andre steder er illustrasjoner, ikke dine gjeldende tilbudspriser.",
+      "commissionToSettlement": "Åpne provisjonsoversikt",
+      "commissionToPayout": "Endre utbetalingsopplysninger",
+      "commissionToSales": "Åpne mine salg",
+      "gettingStartedLinkBody": "Bruk din personlige salgslenke når salgsrettighetene er åpne."
     }
   }
 }
