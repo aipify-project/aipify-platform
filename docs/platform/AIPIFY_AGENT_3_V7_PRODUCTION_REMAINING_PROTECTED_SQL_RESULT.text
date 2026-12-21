@@ -12,15 +12,15 @@ Production YES pack:
 docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
 SQL artifact commit 203fd2ced51b261634da28e29e7043457c5c4afd
 https://github.com/aipify-project/aipify-platform/commit/203fd2ced51b261634da28e29e7043457c5c4afd
-Pack text reconfirmed fb856a071a0dc2d4bbddce672c63bf9c4a60936c
-https://github.com/aipify-project/aipify-platform/commit/fb856a071a0dc2d4bbddce672c63bf9c4a60936c
+Pack text reconfirmed 1ecf85d21c57208acf2b4687076f1f3c8c73fa19
+https://github.com/aipify-project/aipify-platform/commit/1ecf85d21c57208acf2b4687076f1f3c8c73fa19
 
 Production SQL was not applied. German was not activated. Paid translation remains closed.
 Production Y1 schema remains present with 0 language rows. Production list RPC remains absent.
 Production support remains paid-gated. Production pending inbox helper remains absent.
 Production optional-field writers, KC worker, KC bounded list, and KC reader remain absent.
 
-Readonly Production preflight was reconfirmed on 21.12.2026:
+Readonly Production preflight was reconfirmed again on 21.12.2026:
 optional_gp_rpc=false, optional_merchant_rpc=false, kc_reader_list=false,
 kc_worker_start=false, kc_bounded_list=false, pending_inbox_helper=false,
 glc_list_rpc=false, glc_table=true, seller_company_helper=false, support paid gate=true.
