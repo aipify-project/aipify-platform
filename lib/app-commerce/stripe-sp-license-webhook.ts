@@ -4,12 +4,10 @@
  * Fail-closed / best-effort — never throws; never invents prices or manual grants.
  */
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
+import { resolveSalesPartnerCommercialLicenseLevel } from "./sales-partner-license-level";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-
-const OFFER_LEVEL_RE =
-  /^sales_partner_commercial_(starter|business|professional|enterprise)_month_nok$/i;
 
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
@@ -23,17 +21,6 @@ function metaString(meta: Record<string, unknown> | null | undefined, keys: stri
     if (typeof value === "string" && value.trim()) return value.trim();
   }
   return "";
-}
-
-function resolveLicenseLevelKey(meta: Record<string, unknown> | null): string | null {
-  const offer = metaString(meta, ["commerce_offer_id", "offer_id"]);
-  const m = offer.match(OFFER_LEVEL_RE);
-  if (m) return m[1].toLowerCase();
-  const explicit = metaString(meta, ["license_level_key", "variant_key"]).toLowerCase();
-  if (["starter", "business", "professional", "enterprise", "custom"].includes(explicit)) {
-    return explicit;
-  }
-  return null;
 }
 
 /**
@@ -62,7 +49,7 @@ export async function maybeActivateSalesPartnerCommercialLicenseFromAuthorizedSt
     return { attempted: false, applied: false, reason: "not_sales_partner_commercial" };
   }
 
-  const levelKey = resolveLicenseLevelKey(meta);
+  const levelKey = resolveSalesPartnerCommercialLicenseLevel(meta);
   if (!levelKey) {
     return { attempted: true, applied: false, reason: "license_level_unresolved" };
   }
