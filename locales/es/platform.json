@@ -771,7 +771,7 @@
         "personalSellerCertification": "Certificación",
         "personalSellerOpen": "Abrir solicitud de vendedor",
         "personalSellerStatuses": {
-          "certification_required": "Pendiente de revisión",
+          "certification_required": "Aprobado – se requiere certificación",
           "pending": "Pendiente de revisión",
           "approved": "Aprobada",
           "certified": "Certificada",

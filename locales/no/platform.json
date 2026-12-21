@@ -1113,7 +1113,7 @@
         "personalSellerCertification": "Sertifisering",
         "personalSellerOpen": "Åpne selgersøknad",
         "personalSellerStatuses": {
-          "certification_required": "Til behandling",
+          "certification_required": "Godkjent – sertifisering kreves",
           "pending": "Til behandling",
           "approved": "Godkjent",
           "certified": "Sertifisert",

@@ -1264,7 +1264,7 @@
         "personalSellerCertification": "Certification",
         "personalSellerOpen": "Open seller application",
         "personalSellerStatuses": {
-          "certification_required": "Awaiting review",
+          "certification_required": "Approved – certification required",
           "pending": "Awaiting review",
           "approved": "Approved",
           "certified": "Certified",

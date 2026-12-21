@@ -71,6 +71,8 @@ assert.match(
   /state === "ready" \|\| state === "error" \|\| state === "closed"/,
 );
 assert.match(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /countCspPartnerUniqueCustomers/);
+assert.match(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /paidCommissionFromEconomyPayload/);
+assert.doesNotMatch(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /paidCommission = partner\.kpis\.payableCommission/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /hasApprovedPersonalSellerHost/);
 assert.match(read("app/app/sales-partner/products/page.tsx"), /hasApprovedPersonalSellerHost/);
 assert.match(read("app/app/sales-partner/links/page.tsx"), /hasApprovedPersonalSellerHost/);

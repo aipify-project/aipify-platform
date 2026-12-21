@@ -1264,7 +1264,7 @@
         "personalSellerCertification": "Certifiering",
         "personalSellerOpen": "Öppna säljaransökan",
         "personalSellerStatuses": {
-          "certification_required": "Väntar på granskning",
+          "certification_required": "Godkänd – certifiering krävs",
           "pending": "Väntar på granskning",
           "approved": "Godkänd",
           "certified": "Certifierad",

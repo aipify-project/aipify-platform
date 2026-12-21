@@ -1075,7 +1075,7 @@
         "personalSellerCertification": "Certificering",
         "personalSellerOpen": "Åbn sælgeransøgning",
         "personalSellerStatuses": {
-          "certification_required": "Afventer gennemgang",
+          "certification_required": "Godkendt – certificering kræves",
           "pending": "Afventer gennemgang",
           "approved": "Godkendt",
           "certified": "Certificeret",

@@ -1264,7 +1264,7 @@
         "personalSellerCertification": "Сертифікація",
         "personalSellerOpen": "Відкрити заявку продавця",
         "personalSellerStatuses": {
-          "certification_required": "Очікує розгляду",
+          "certification_required": "Схвалено – потрібна сертифікація",
           "pending": "Очікує розгляду",
           "approved": "Схвалено",
           "certified": "Сертифіковано",

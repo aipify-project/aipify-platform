@@ -9,6 +9,7 @@ import {
   resolveCspPartnerScope,
 } from "@/lib/certified-sales-partner/partner-scoped-read";
 import { buildWorkspacePartnerSummary } from "@/lib/app-workspace-dashboard/partner-summary";
+import { paidCommissionFromEconomyPayload } from "@/lib/sales-partner-commercial-product/paid-commission-from-sales";
 import { createClient } from "@/lib/supabase/server";
 import type { PublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 
@@ -68,7 +69,7 @@ export async function loadApprovedSellerOverview(input: {
       kpis.registeredSales = partner.kpis.registeredSales;
       kpis.pendingCommission = partner.kpis.pendingCommission;
       kpis.earnedCommission = partner.kpis.earnedCommission;
-      kpis.paidCommission = partner.kpis.payableCommission;
+      kpis.paidCommission = paidCommissionFromEconomyPayload(economy.data);
       kpis.currency = partner.kpis.currency;
     }
     const parsed = parsePartnerOverview(overview);

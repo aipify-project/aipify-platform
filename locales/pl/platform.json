@@ -1264,7 +1264,7 @@
         "personalSellerCertification": "Certyfikacja",
         "personalSellerOpen": "Otwórz zgłoszenie sprzedawcy",
         "personalSellerStatuses": {
-          "certification_required": "Oczekuje na przegląd",
+          "certification_required": "Zatwierdzony – wymagana certyfikacja",
           "pending": "Oczekuje na przegląd",
           "approved": "Zatwierdzone",
           "certified": "Certyfikowane",
