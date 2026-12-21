@@ -476,6 +476,7 @@ Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
 
 V7-PROFILE | APP /app/profile | status, recruiter, package
 SEL/AIP refs, recruiter, localized seller status and certification.
+AIP is labeled as the customer number. SEL remains the application reference.
 Package/license stay separate from seller approval. Pending is not used as package text after approval.
 Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
 

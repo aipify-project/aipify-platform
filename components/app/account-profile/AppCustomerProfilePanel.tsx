@@ -387,7 +387,7 @@ export function AppCustomerProfilePanel({
                 </AccountProfileFormField>
               </div>
               <AccountProfileFormField
-                label={view.sellerApplicant ? labels.registryReference : labels.officialCustomerNumber}
+                label={labels.officialCustomerNumber}
                 lockReason={labels.readOnlyReason}
               >
                 <OfficialCustomerNumberValue

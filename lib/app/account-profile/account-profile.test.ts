@@ -323,6 +323,7 @@ assert.match(formStyles, /ACCOUNT_PROFILE_FIELD_GRID_CLASS/);
 assert.match(formStyles, /border-\[rgba\(96,82,176,\.15\)\]/);
 assert.match(panel, /companyOrganizationNumber/);
 assert.match(panel, /officialCustomerNumber/);
+assert.doesNotMatch(panel, /sellerApplicant \? labels\.registryReference/);
 assert.match(panel, /companyInvoiceAddress/);
 assert.doesNotMatch(panel, /max-w-\[50rem\]/);
 assert.doesNotMatch(panel, /referenceHidden/);
