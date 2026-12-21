@@ -317,7 +317,8 @@
     "requiredCorrectLabel": "Respuestas correctas requeridas: {count}",
     "examRulesInvalid": "Indique un número positivo de preguntas y una nota de aprobado de 0 a 100 por ciento.",
     "examRulesBankTooSmall": "Añada suficientes preguntas al banco del curso antes de publicar o iniciar el examen.",
-    "examRulesStoragePending": "Las reglas del examen aún no se pudieron guardar. Inténtelo de nuevo cuando el almacenamiento del curso esté actualizado."
+    "examRulesStoragePending": "Las reglas del examen aún no se pudieron guardar. Inténtelo de nuevo cuando el almacenamiento del curso esté actualizado.",
+    "productStoragePending": "El producto seleccionado aún no se pudo guardar. Inténtelo de nuevo cuando el almacenamiento del curso esté actualizado."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

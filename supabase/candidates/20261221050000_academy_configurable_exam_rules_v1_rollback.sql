@@ -6,6 +6,7 @@
 drop trigger if exists csp_academy_lock_exam_rules on public.csp_academy_active_exam_sessions;
 drop function if exists public._csp_academy_lock_exam_rules();
 drop function if exists public.set_academy_studio_exam_rules(uuid, integer, integer);
+drop function if exists public.set_academy_studio_course_product(uuid, text);
 drop function if exists public._academy_exam_required_correct(integer, integer);
 
 alter table public.csp_academy_active_exam_sessions drop column if exists locked_pass_score;

@@ -18,25 +18,25 @@ Target order after an exact owner YES:
 
 FORWARD
   supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
-  SHA256 efea1bc37384ac198463f1e93b5770abb84adc412279b883bfa1bf6318a4b2b1
+  SHA256 e71e2afb38a818c5c817b045c7afd7b4cde7a4acd5809e0a55704378ae4f0594
 
 VERIFY
   supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
-  SHA256 37ffdf311a8e2a1bebd59a756140c21d7ebd50124cac62c1276996898bb0e943
+  SHA256 20e437921c19375d698aa46106ab581391e62632e01dc3304e7fc618fe3b9157
 
 ROLLBACK
   supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
-  SHA256 f4aa8203a48eeb83da8e01320649c3f74676f8ec781e89282c2319c3ce445f82
+  SHA256 2c9a593defa3459424afbb336f8ce76efb88ba37273e3c24bd78a449a207bdc4
 
 GitHub SQL candidate commit SHA
-  ed33fa7225a921ef1d3b1da748915a594cb9132b
-  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/ed33fa7225a921ef1d3b1da748915a594cb9132b/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
+  edf0d9ad60980ad191ac7dba486d63305f5f5ecb
+  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
 GitHub documentation follow-up commit SHA
-  ef301fe9b585052b14d9370df07a213cc8b6629f
-  https://github.com/aipify-project/aipify-platform/blob/ef301fe9b585052b14d9370df07a213cc8b6629f/docs/platform/AIPIFY_AGENT_7_ACADEMY_CONFIGURABLE_EXAM_RULES_V1_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/ef301fe9b585052b14d9370df07a213cc8b6629f/docs/platform/AIPIFY_AGENT_7_ACADEMY_CONFIGURABLE_EXAM_RULES_V1_YES_PACK.text
+  e73cee9a13b3bfbf6599d18d3d2b3dd4767ad5b1
+  https://github.com/aipify-project/aipify-platform/blob/e73cee9a13b3bfbf6599d18d3d2b3dd4767ad5b1/docs/platform/AIPIFY_AGENT_7_ACADEMY_CONFIGURABLE_EXAM_RULES_V1_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/e73cee9a13b3bfbf6599d18d3d2b3dd4767ad5b1/docs/platform/AIPIFY_AGENT_7_ACADEMY_CONFIGURABLE_EXAM_RULES_V1_YES_PACK.text
 
 Proposed tokens, unused until the owner quotes them exactly:
   YES_STAGING_ACADEMY_CONFIGURABLE_EXAM_RULES_V1
@@ -46,6 +46,8 @@ The pack:
   allows pass mark 0-100 on Studio and seller courses
   stores exam_question_count on Studio courses
   adds authorized setter set_academy_studio_exam_rules
+  adds authorized setter set_academy_studio_course_product
+  returns the stored product key on the Studio course row
   scores by required correct count, including 0
   locks in-progress exam rules on the active session
   does not seed questions or change live 15-of-25 while stored count is 0

@@ -243,15 +243,21 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
         : [];
       if (surface === "app") setCompanyProducts(products);
       else setPlatformProducts(products);
-      if (products.length === 1) {
-        setProductByCourse((current) => {
-          const next = { ...current };
-          for (const course of parsed?.courses ?? []) {
-            if (!next[course.id]) next[course.id] = products[0]!.productId;
+      setProductByCourse((current) => {
+        const next = { ...current };
+        const company = surface === "app";
+        for (const course of parsed?.courses ?? []) {
+          const stored = course.product_key?.trim();
+          const match = stored
+            ? products.find((product) => product.academyKey === stored || product.productId === stored)
+            : undefined;
+          if (match) next[course.id] = company ? match.productId : match.academyKey;
+          else if (!next[course.id] && products.length === 1) {
+            next[course.id] = company ? products[0]!.productId : products[0]!.academyKey;
           }
-          return next;
-        });
-      }
+        }
+        return next;
+      });
     } else if (surface === "app") {
       setCompanyProducts([]);
     } else {
@@ -330,6 +336,7 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             setCatalogNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
           } else if (
             data.error === "exam_rules_storage_pending" ||
+            data.error === "product_storage_pending" ||
             data.error === "bank_too_small" ||
             data.error === "exam_rules_invalid" ||
             data.error === "question_count_required" ||
@@ -342,7 +349,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                 ? labels.examRulesBankTooSmall ?? labels.examRulesInvalid ?? labels.youDecide
                 : data.error === "exam_rules_storage_pending"
                   ? labels.examRulesStoragePending ?? labels.examRulesInvalid ?? labels.youDecide
-                  : labels.examRulesInvalid ?? labels.youDecide,
+                  : data.error === "product_storage_pending"
+                    ? labels.productStoragePending ?? labels.examRulesStoragePending ?? labels.youDecide
+                    : labels.examRulesInvalid ?? labels.youDecide,
             );
           } else if (action === "archive_course" || action === "unpublish_course") {
             setCatalogNotice(labels.unpublishUnavailable ?? labels.sellerCatalog.syncFailed);
@@ -931,7 +940,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                   ...(isCompanyPublisher
                     ? {
                         issuer_kind: "company",
-                        ...(selected ? { product_id: selected.productId } : {}),
+                        ...(selected
+                          ? { product_id: selected.productId, product_key: selected.academyKey }
+                          : {}),
                       }
                     : {
                         issuer_kind: "platform",
@@ -1626,6 +1637,11 @@ function CourseRow({
                       passing_threshold: rules.rules.passMark,
                       exam_question_count: rules.rules.questionCount,
                       ...(selectedCategoryId ? { category_id: selectedCategoryId } : {}),
+                      ...(course.certification_required && selectedProductId
+                        ? isCompanyPublisher
+                          ? { product_id: selectedProductId, issuer_kind: "company" }
+                          : { product_key: selectedProductId, issuer_kind: "platform" }
+                        : {}),
                     });
                   }}
                   className="text-xs font-medium text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
@@ -1667,7 +1683,7 @@ function CourseRow({
                   />
                 </label>
               ) : null}
-              {canPublish && course.status !== "published" && course.certification_required ? (
+              {canPublish && course.certification_required && (editing || course.status !== "published") ? (
                 <label className="flex flex-col gap-1 text-xs text-gray-700">
                   <span>{labels.selectProduct ?? labels.issuerReadiness?.selectProductFamily}</span>
                   {companyProducts.length === 0 ? (
