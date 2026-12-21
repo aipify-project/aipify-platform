@@ -87,13 +87,19 @@ export default async function SalesPartnerMaterialsPage() {
   return renderAppSellerSection({
     titleKey: "materialsTitle",
     subtitleKey: "materialsIntro",
-    children: () => (
-      <SellerMarketingMaterialsCenter
-        labels={buildMarketingMaterialsLabels(t)}
-        locale={locale}
-        materialsEndpoint="/api/app/sales-partner/materials"
-        hideHeader
-      />
-    ),
+    children: ({ tApp }) => {
+      const labels = buildMarketingMaterialsLabels(t);
+      labels.unavailable = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.materialsUnavailable",
+      );
+      return (
+        <SellerMarketingMaterialsCenter
+          labels={labels}
+          locale={locale}
+          materialsEndpoint="/api/app/sales-partner/materials"
+          hideHeader
+        />
+      );
+    },
   });
 }

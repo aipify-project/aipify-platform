@@ -51,25 +51,27 @@ export default async function SalesPartnerEmailTemplatesPage() {
   return renderAppSellerSection({
     titleKey: "templatesTitle",
     subtitleKey: "templatesIntro",
-    children: ({ locale, t }) => {
+    children: ({ locale, t, tApp }) => {
       const p = "partnersPortal.certifiedSalesPartner.emailTemplates";
       return (
         <CertifiedSalesPartnerEmailTemplatesPanel
           hideHeader
           labels={{
             title: t(`${p}.title`),
-            intro: t(`${p}.intro`),
+            intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.templatesIntro"),
             productLabel: t(`${p}.productLabel`),
             templateTypeLabel: t(`${p}.templateTypeLabel`),
             localeLabel: t(`${p}.localeLabel`),
-            localeNote: t(`${p}.localeNote`),
+            localeNote: tApp("customerApp.salesPartnerCommercial.approvedSeller.templatesLocaleNote"),
             localeUnavailable: t(`${p}.localeUnavailable`),
             recipientLabel: t(`${p}.recipientLabel`),
             recipientHint: t(`${p}.recipientHint`),
             previewTitle: t(`${p}.previewTitle`),
             sendCta: t(`${p}.sendCta`),
             sendLockedTitle: t(`${p}.sendLockedTitle`),
-            sendLockedBody: t(`${p}.sendLockedBody`),
+            sendLockedBody: tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.templatesSendLockedBody",
+            ),
             consentLabel: t(`${p}.consentLabel`),
             certRequired: t(`${p}.certRequired`),
             noTemplates: t(`${p}.noTemplates`),
