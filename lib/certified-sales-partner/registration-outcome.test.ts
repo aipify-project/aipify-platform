@@ -187,6 +187,9 @@ test("portal gate: pending statuses get their own panel, approved partners proce
   for (const [raw, expected] of [
     ["under_review", "under_review"],
     ["registered", "under_review"],
+    ["pending", "under_review"],
+    ["applied", "under_review"],
+    ["certification_required", "under_review"],
     ["needs_information", "needs_information"],
     ["rejected", "rejected"],
     ["suspended", "suspended"],
@@ -198,5 +201,7 @@ test("portal gate: pending statuses get their own panel, approved partners proce
   for (const approved of ["approved", "active", "certified", "in_academy"]) {
     assert.equal(classifyCspPortalResponse(200, { partner: { status: approved } }).kind, "ready");
   }
+  assert.equal(classifyCspPortalResponse(200, { partner: { status: "unknown_status" } }).kind, "pending");
   assert.equal(resolveCspPendingStatus(null), null);
+  assert.equal(resolveCspPendingStatus("certification_required"), "under_review");
 });
