@@ -10,7 +10,9 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data: center, error } = await supabase.rpc("get_customer_support_operations_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) {
+      return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 400 });
+    }
 
     const bundle = center as { readiness?: unknown; performance?: unknown };
     return NextResponse.json({
@@ -18,6 +20,6 @@ export async function GET() {
       performance: bundle.performance ?? null,
     });
   } catch {
-    return NextResponse.json({ error: "Readiness request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

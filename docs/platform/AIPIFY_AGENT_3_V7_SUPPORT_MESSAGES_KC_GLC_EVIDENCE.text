@@ -198,9 +198,16 @@ The #1455 merge deploy was superseded by that later successor. Both Vercel proje
 Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; support assistant greeting 401; store and support request context 401; eligible products 401; Language Center 401; seller help, support requests, knowledge, and Knowledge Center 307 to login. Support email draft, triage, and website preview 401.
 Language Center bilingual support preview and customer-service eligible products map regional tags and fail closed when a requested locale has no copy. Later Agent 1 omitted-locale support customer mail English delivery, unmatched intake locale ticket create, and unmatched support/preview locale session fallback stay intact.
 
-ORDINARY CONTINUATION AFTER #1455
-Knowledge Center load, save, publish, gap, and import failures stay localized. Knowledge APIs return stable codes instead of raw database or seed-import text. Article language uses the mapped locale name. Knowledge settings save does not report success when the write fails. Knowledge gap create and dismiss stay available on the gaps page.
-#1455 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
+#1460 LIVE
+Merge b5749cebdfcdc62676b0739482d456b530b19394 is contained in later Production-ready main SHA 9fa9754d7ccda4d2c6aaeb7f33d8ed1c2878dd87.
+The #1460 merge deploy completed on both Vercel projects. A later successor SHA is currently aliased: aipify-platform Ready dpl_BpBQNaPdJJtGKVHEUANrqLQ7dDFL aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_Hvx5tZZb6JqiShsxrtWmYRzThYK8 aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; organization knowledge 401; support operations 401; Knowledge Center and support knowledge 307 to login.
+Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Original language: en.
+Knowledge Center load, save, publish, gap, and import failures stay localized. Knowledge APIs return stable codes instead of raw database or seed-import text.
+
+ORDINARY CONTINUATION AFTER #1460
+Support operations, readiness, support AI approve/send, approved email send, and suggested-response APIs return stable codes instead of raw database text. Support operations and Support AI panels show localized load, save, and action failures and do not report success when a write fails.
+#1460 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
@@ -210,7 +217,7 @@ Guest reply token store remains present. Guest reply session still returns local
 Guest reply locale SQL remains unapplied on Staging and Production.
 
 NOT DONE
-Authenticated E2E
+Authenticated E2E for remaining support messaging while owner inbox count remains 0
 Production apply of Staging-first SQL
 Production support without paid license
 Owner two-way messaging while inbox count remains 0

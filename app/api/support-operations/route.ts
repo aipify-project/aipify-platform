@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
+function supportOperationsError(code: string, status: number) {
+  return NextResponse.json({ error: code, error_code: code }, { status });
+}
+
 export async function GET() {
   try {
     const supabase = await createClient();
@@ -10,11 +14,11 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_customer_support_operations_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return supportOperationsError("read_failed", 400);
 
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Support operations request failed" }, { status: 500 });
+    return supportOperationsError("read_failed", 500);
   }
 }
 
@@ -40,16 +44,16 @@ export async function PATCH(request: Request) {
       p_privacy_settings: body.privacy_settings ?? null,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return supportOperationsError("save_failed", 400);
 
     const { data: center, error: centerError } = await supabase.rpc(
       "get_customer_support_operations_center"
     );
-    if (centerError) return NextResponse.json({ error: centerError.message }, { status: 400 });
+    if (centerError) return supportOperationsError("read_failed", 400);
 
     return NextResponse.json(center);
   } catch {
-    return NextResponse.json({ error: "Support operations update failed" }, { status: 500 });
+    return supportOperationsError("save_failed", 500);
   }
 }
 
@@ -65,12 +69,12 @@ export async function POST(request: Request) {
 
     if (body.action === "proactive_check") {
       const { data, error } = await supabase.rpc("run_proactive_support_check");
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return supportOperationsError("action_failed", 400);
       return NextResponse.json(data);
     }
 
-    return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+    return supportOperationsError("invalid_action", 400);
   } catch {
-    return NextResponse.json({ error: "Support operations action failed" }, { status: 500 });
+    return supportOperationsError("action_failed", 500);
   }
 }

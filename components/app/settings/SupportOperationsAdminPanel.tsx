@@ -52,6 +52,9 @@ type SupportOperationsAdminPanelProps = {
     autonomyLevels: Record<string, string>;
     empty: string;
     youControl: string;
+    loadError: string;
+    retry: string;
+    saveError: string;
   };
 };
 
@@ -67,19 +70,27 @@ export function SupportOperationsAdminPanel({ labels }: SupportOperationsAdminPa
   const [settings, setSettings] = useState<AsoSettings | null>(null);
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [triageSubject, setTriageSubject] = useState("Where is my order?");
   const [triageBody, setTriageBody] = useState("");
   const [triageResult, setTriageResult] = useState<Record<string, unknown> | null>(null);
 
   const refresh = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
     const res = await fetch("/api/support-operations");
     if (res.ok) {
       const data = parseSupportOperationsCenter(await res.json());
       setCenter(data);
       if (data.settings) setSettings(data.settings);
+    } else {
+      setCenter(null);
+      setSettings(null);
+      setLoadError(labels.loadError);
     }
     setLoading(false);
-  }, []);
+  }, [labels.loadError]);
 
   useEffect(() => {
     void refresh();
@@ -87,26 +98,38 @@ export function SupportOperationsAdminPanel({ labels }: SupportOperationsAdminPa
 
   async function saveSettings() {
     if (!settings) return;
-    await fetch("/api/support-operations", {
+    setActionError(null);
+    const res = await fetch("/api/support-operations", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),
     });
+    if (!res.ok) {
+      setSaved(false);
+      setActionError(labels.saveError);
+      return;
+    }
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
     await refresh();
   }
 
   async function runProactive() {
-    await fetch("/api/support-operations", {
+    setActionError(null);
+    const res = await fetch("/api/support-operations", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "proactive_check" }),
     });
+    if (!res.ok) {
+      setActionError(labels.saveError);
+      return;
+    }
     await refresh();
   }
 
   async function runTriage() {
+    setActionError(null);
     const res = await fetch("/api/support-operations/triage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -117,11 +140,35 @@ export function SupportOperationsAdminPanel({ labels }: SupportOperationsAdminPa
         customer_name: "Customer",
       }),
     });
+    if (!res.ok) {
+      setTriageResult(null);
+      setActionError(labels.saveError);
+      return;
+    }
     setTriageResult(await res.json());
     await refresh();
   }
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
+
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4 p-6">
+        <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">
+          ← {labels.back}
+        </Link>
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => void refresh()}
+          className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white hover:bg-[#6D28D9]"
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
+  }
 
   const readiness = center?.readiness;
   const performance = center?.performance as Record<string, unknown> | undefined;
@@ -140,6 +187,9 @@ export function SupportOperationsAdminPanel({ labels }: SupportOperationsAdminPa
             {center.privacy_note}
           </p>
         )}
+        {actionError ? (
+          <p className="mt-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800">{actionError}</p>
+        ) : null}
         <div className="mt-3 flex flex-wrap gap-3">
           <Link href="/app/settings/business-dna" className="text-sm text-indigo-600 hover:underline">
             {labels.viewBusinessDna}

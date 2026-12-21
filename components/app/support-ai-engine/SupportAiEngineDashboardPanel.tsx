@@ -35,13 +35,21 @@ export function SupportAiEngineDashboardPanel({ labels }: SupportAiEngineDashboa
   const [dashboard, setDashboard] = useState<SupportAiEngineDashboard | null>(null);
   const [loading, setLoading] = useState(true);
   const [actionId, setActionId] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     const res = await fetch("/api/aipify/support-ai-engine/dashboard");
-    if (res.ok) setDashboard(parseSupportAiEngineDashboard(await res.json()));
+    if (res.ok) {
+      setDashboard(parseSupportAiEngineDashboard(await res.json()));
+    } else {
+      setDashboard(null);
+      setLoadError(labels.loadError);
+    }
     setLoading(false);
-  }, []);
+  }, [labels.loadError]);
 
   useEffect(() => {
     void load();
@@ -49,16 +57,32 @@ export function SupportAiEngineDashboardPanel({ labels }: SupportAiEngineDashboa
 
   async function handleApproval(id: string, action: "approve" | "send") {
     setActionId(id);
-    if (action === "approve") {
-      await fetch(`/api/support/responses/${id}/approve`, { method: "POST" });
-    } else {
-      await fetch(`/api/support/responses/${id}/send`, { method: "POST" });
+    setActionError(null);
+    const res = await fetch(`/api/support/responses/${id}/${action}`, { method: "POST" });
+    if (!res.ok) {
+      setActionError(labels.saveError);
+      setActionId(null);
+      return;
     }
     await load();
     setActionId(null);
   }
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
+  if (loadError) {
+    return (
+      <div className="space-y-4">
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => void load()}
+          className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white hover:bg-[#6D28D9]"
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
+  }
   if (!dashboard?.has_organization) return null;
 
   const metrics = dashboard.metrics ?? {};
@@ -255,6 +279,10 @@ export function SupportAiEngineDashboardPanel({ labels }: SupportAiEngineDashboa
           </ul>
         )}
       </section>
+
+      {actionError ? (
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{actionError}</p>
+      ) : null}
 
       <section>
         <h2 className="text-sm font-semibold text-gray-900">{labels.pendingApprovalsList}</h2>

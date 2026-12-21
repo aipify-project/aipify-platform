@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
+function sendApprovedError(code: string, status: number) {
+  return NextResponse.json({ error: code, error_code: code }, { status });
+}
+
 export async function POST(request: Request) {
   try {
     const supabase = await createClient();
@@ -12,23 +16,23 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { draft_id?: string; approve_first?: boolean };
 
     if (!body.draft_id) {
-      return NextResponse.json({ error: "draft_id required" }, { status: 400 });
+      return sendApprovedError("draft_required", 400);
     }
 
     if (body.approve_first) {
       const { error: approveError } = await supabase.rpc("approve_support_email_draft", {
         p_draft_id: body.draft_id,
       });
-      if (approveError) return NextResponse.json({ error: approveError.message }, { status: 400 });
+      if (approveError) return sendApprovedError("approve_failed", 400);
     }
 
     const { data, error } = await supabase.rpc("send_approved_support_email", {
       p_draft_id: body.draft_id,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return sendApprovedError("send_failed", 400);
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Send approved email failed" }, { status: 500 });
+    return sendApprovedError("send_failed", 500);
   }
 }

@@ -893,4 +893,54 @@ assert.match(knowledgeSeedImportRoute, /import_unavailable/);
 assert.doesNotMatch(knowledgeSeedImportRoute, /temporarily unavailable/);
 assert.doesNotMatch(knowledgeSeedImportRoute, /from "@\/lib\/aipify\/knowledge\/import-seed"/);
 
+const supportOperationsRoute = readFileSync(
+  join(process.cwd(), "app/api/support-operations/route.ts"),
+  "utf8",
+);
+const supportOperationsReadinessRoute = readFileSync(
+  join(process.cwd(), "app/api/support-operations/readiness/route.ts"),
+  "utf8",
+);
+const supportResponseActionRoute = readFileSync(
+  join(process.cwd(), "app/api/support/responses/[id]/[action]/route.ts"),
+  "utf8",
+);
+const supportSendApprovedRoute = readFileSync(
+  join(process.cwd(), "app/api/support/email/send-approved/route.ts"),
+  "utf8",
+);
+const supportSuggestRoute = readFileSync(
+  join(process.cwd(), "app/api/support/cases/[caseId]/suggest/route.ts"),
+  "utf8",
+);
+const supportOperationsPanel = readFileSync(
+  join(process.cwd(), "components/app/settings/SupportOperationsAdminPanel.tsx"),
+  "utf8",
+);
+const supportAiEnginePanel = readFileSync(
+  join(process.cwd(), "components/app/support-ai-engine/SupportAiEngineDashboardPanel.tsx"),
+  "utf8",
+);
+assert.match(supportOperationsRoute, /read_failed/);
+assert.match(supportOperationsRoute, /save_failed/);
+assert.match(supportOperationsRoute, /action_failed/);
+assert.doesNotMatch(supportOperationsRoute, /error\.message/);
+assert.match(supportOperationsReadinessRoute, /read_failed/);
+assert.doesNotMatch(supportOperationsReadinessRoute, /error\.message/);
+assert.match(supportResponseActionRoute, /action_failed/);
+assert.doesNotMatch(supportResponseActionRoute, /error\.message/);
+assert.match(supportSendApprovedRoute, /send_failed/);
+assert.doesNotMatch(supportSendApprovedRoute, /error\.message/);
+assert.doesNotMatch(supportSendApprovedRoute, /approveError\.message/);
+assert.match(supportSuggestRoute, /suggest_failed/);
+assert.doesNotMatch(supportSuggestRoute, /error\.message/);
+assert.match(supportOperationsPanel, /labels\.loadError/);
+assert.match(supportOperationsPanel, /labels\.saveError/);
+assert.match(supportOperationsPanel, /labels\.retry/);
+assert.match(supportOperationsPanel, /if \(!res\.ok\)/);
+assert.match(supportAiEnginePanel, /labels\.loadError/);
+assert.match(supportAiEnginePanel, /labels\.saveError/);
+assert.match(supportAiEnginePanel, /labels\.retry/);
+assert.match(supportAiEnginePanel, /if \(!res\.ok\)/);
+
 console.log("knowledge-center-kompis.test.ts: ok");

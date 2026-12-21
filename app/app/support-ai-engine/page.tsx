@@ -67,6 +67,9 @@ export default async function SupportAiEnginePage() {
           successCriteria: t(`${p}.successCriteria`),
           trustConnection: t(`${p}.trustConnection`),
           dogfooding: t(`${p}.dogfooding`),
+          loadError: t("customerApp.portalStructure.supportRequests.loadErrorTitle"),
+          retry: t("customerApp.portalStructure.supportRequests.retry"),
+          saveError: t("customerApp.portalStructure.accountProfile.saveError"),
         }}
       />
     </div>

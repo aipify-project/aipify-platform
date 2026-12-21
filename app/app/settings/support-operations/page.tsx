@@ -39,6 +39,9 @@ export default async function SupportOperationsSettingsPage() {
         runProactive: t("customerApp.supportOperations.runProactive"),
         youControl: t("customerApp.supportOperations.youControl"),
         empty: t("customerApp.supportOperations.empty"),
+        loadError: t("customerApp.portalStructure.supportRequests.loadErrorTitle"),
+        retry: t("customerApp.portalStructure.supportRequests.retry"),
+        saveError: t("customerApp.portalStructure.accountProfile.saveError"),
         sections: {
           health: t("customerApp.supportOperations.sections.health"),
           autonomy: t("customerApp.supportOperations.sections.autonomy"),
