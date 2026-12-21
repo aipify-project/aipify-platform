@@ -32,6 +32,7 @@ import { ensureCspSalesLink, useCspSalesLinks, writeClipboard } from "./csp-sale
 import { SalesExperienceHero } from "./sales-experience";
 import type { SalesHeroModel } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 
 export type CspProductExperience = {
   hero: SalesHeroModel;
@@ -427,7 +428,7 @@ export function CertifiedSalesPartnerProductCatalogPanel({
     [commissionIndex, labels, locale],
   );
 
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   async function copyLink(productKey: string) {
     setPendingKey(productKey);

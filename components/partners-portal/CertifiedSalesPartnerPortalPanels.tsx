@@ -63,6 +63,7 @@ import { CertifiedSalesPartnerSignaturePreview } from "./CertifiedSalesPartnerSi
 import { CspSocialPlatformPicker } from "./CspSocialPlatformPicker";
 import { writeClipboard } from "./csp-sales-links-client";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 import { CommissionStatementPreview } from "@/components/certified-sales-partner/CommissionStatementPreview";
 import type { SettlementStatementLabels } from "@/lib/certified-sales-partner/settlement-statement-labels";
 
@@ -407,7 +408,7 @@ export function CertifiedSalesPartnerOverviewPanel({
     parseCspCustomerRows,
     portal !== null,
   );
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   const next = deriveCspNextAction(portal);
   const status = portal.overview.partnerStatus;
@@ -1067,7 +1068,7 @@ export function CertifiedSalesPartnerSalesPanel({
   const portal = useCspPortal();
   const names = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const { state, reload } = useCspList<CspSaleRow>("/api/certified-sales-partner/sales", parseCspSaleRows, portal !== null);
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   return (
     <section className="space-y-5" aria-labelledby={hideHeader ? undefined : "csp-sales-title"}>
@@ -1165,7 +1166,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
     portal !== null,
   );
   const [previewId, setPreviewId] = useState<string | null>(null);
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
   const preview = state.phase === "ready" ? state.rows.find((row) => row.id === previewId) ?? null : null;
 
   return (

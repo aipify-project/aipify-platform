@@ -24,6 +24,7 @@ import {
 import { SalesExperienceHero } from "./sales-experience";
 import type { SalesHeroModel } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 
 export type CspLinkLabels = {
   title: string;
@@ -134,7 +135,7 @@ export function CertifiedSalesPartnerLinkPanel({
       });
   }, [portal, locale]);
 
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

@@ -28,6 +28,7 @@ import {
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 
 export type CspLeadsLabels = {
   title: string;
@@ -106,7 +107,7 @@ export function CertifiedSalesPartnerLeadsPanel({
       }),
     [rows, query, stage, now, productNames, labels.channels, labels.stage],
   );
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   const filtering = query.trim() !== "" || stage !== "all";
 

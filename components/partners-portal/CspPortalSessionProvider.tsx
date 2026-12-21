@@ -26,6 +26,7 @@ import { classifyCspPortalResponse, type CspPendingStatus } from "@/lib/certifie
 import { parseCspPortalView, type CspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { CSP_PORTAL_CLIENT_FETCH_TIMEOUT_MS } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
 import { getBrowserSupabaseClient } from "@/lib/supabase/browser-client";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 
 export type CspPortalSessionState =
   | "loading"
@@ -67,6 +68,15 @@ export function useCspPortalSession(): SessionValue {
 /** Optional — WorkspacePanel can fall back when rendered outside the layout provider (tests). */
 export function useOptionalCspPortalSession(): SessionValue | null {
   return useContext(CspPortalSessionContext);
+}
+
+/** Keep list pages from collapsing to an empty card while the portal session is still loading. */
+export function CspPortalUnavailableFallback() {
+  const session = useOptionalCspPortalSession();
+  if (!session || session.state === "loading") {
+    return <AipifyLoader centered />;
+  }
+  return null;
 }
 
 type Props = { children: ReactNode };

@@ -161,7 +161,7 @@ function WorkspaceBody({ labels, children }: Props) {
         </section>
       ) : null}
 
-      {children && state !== "pending" && state !== "unauthorized" && state !== "not_registered" ? (
+      {children && (state === "ready" || state === "error" || state === "closed") ? (
         <div className={state === "ready" ? undefined : "opacity-90"}>{children}</div>
       ) : null}
     </div>

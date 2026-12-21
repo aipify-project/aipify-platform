@@ -30,6 +30,7 @@ import {
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 
 export type CspCustomersLabels = {
   title: string;
@@ -110,7 +111,7 @@ export function CertifiedSalesPartnerCustomersPanel({
       }),
     [rows, query, qualification, productNames, labels.qualification, labels.saleStatus],
   );
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   const filtering = query.trim() !== "" || qualification !== "all";
 
