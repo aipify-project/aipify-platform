@@ -2052,6 +2052,8 @@
       "commissionYearlyBody": "Årlig kvalificering følger de offentliggjorte produktvilkår. Oversigten opfinder ikke en årlig sats.",
       "commissionOneTimeBody": "Kvalificering for engangskøb følger de offentliggjorte produktvilkår. Oversigten opfinder ikke en engangssats.",
       "commissionLedgerNote": "Beløb på hvert salg kommer fra det registrerede sælgerregnskab. Denne forklaring opretter ikke en udbetaling.",
+      "commissionIntervalGap": "Denne liste viser endnu ikke faktureringsintervallet for hvert salg. Kvalificering følger de offentliggjorte produktvilkår for provision, indtil hver række har intervallet.",
+      "commissionUnavailableNote": "Hvis et tal mangler, vises det som ikke tilgængeligt — ikke som nul.",
       "landingVisits": "Besøg",
       "landingPublicationOpen": "Offentlig side er åben",
       "landingPublicationClosed": "Offentlig side er lukket",

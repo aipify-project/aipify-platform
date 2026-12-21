@@ -149,11 +149,12 @@ export default async function SalesPartnerCommissionsPage() {
                 <CommissionExplainerCard key={card.id} card={card} />
               ))}
             </div>
-            {commission.notes.map((note) => (
-              <p key={note} className="text-sm text-[#64748B]">
-                {note}
-              </p>
-            ))}
+            <p className="text-sm text-[#64748B]">
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionIntervalGap")}
+            </p>
+            <p className="text-sm text-[#64748B]">
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionUnavailableNote")}
+            </p>
           </div>
         </details>
       </div>

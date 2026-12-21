@@ -1532,6 +1532,8 @@
       "commissionYearlyBody": "La calificación anual sigue las condiciones publicadas del producto. Esta vista no inventa una tarifa anual.",
       "commissionOneTimeBody": "La calificación de compra única sigue las condiciones publicadas del producto. Esta vista no inventa una tarifa de pago único.",
       "commissionLedgerNote": "Los importes de cada venta proceden del libro registrado del vendedor. Esta explicación no crea un pago.",
+      "commissionIntervalGap": "Esta lista aún no incluye el intervalo de facturación de cada venta. La cualificación sigue los términos publicados de comisión del producto hasta que cada fila tenga ese intervalo.",
+      "commissionUnavailableNote": "Si falta una cifra, se muestra como no disponible, no como cero.",
       "landingVisits": "Visitas",
       "landingPublicationOpen": "Página pública abierta",
       "landingPublicationClosed": "Página pública cerrada",

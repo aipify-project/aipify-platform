@@ -1646,6 +1646,8 @@
       "commissionYearlyBody": "Kwalifikacja roczna wynika z opublikowanych warunków produktu. Ten przegląd nie wymyśla stawki rocznej.",
       "commissionOneTimeBody": "Kwalifikacja zakupu jednorazowego wynika z opublikowanych warunków produktu. Ten przegląd nie wymyśla stawki jednorazowej.",
       "commissionLedgerNote": "Kwoty każdej sprzedaży pochodzą z zapisanego rejestru sprzedawcy. To wyjaśnienie nie tworzy wypłaty.",
+      "commissionIntervalGap": "Ta lista nie zawiera jeszcze okresu rozliczeniowego każdej sprzedaży. Kwalifikacja odbywa się według opublikowanych warunków prowizji produktu, dopóki każdy wiersz nie ma tego okresu.",
+      "commissionUnavailableNote": "Jeśli brakuje liczby, jest ona pokazywana jako niedostępna — nie jako zero.",
       "landingVisits": "Wizyty",
       "landingPublicationOpen": "Strona publiczna jest otwarta",
       "landingPublicationClosed": "Strona publiczna jest zamknięta",

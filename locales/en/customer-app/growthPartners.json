@@ -2053,6 +2053,8 @@
       "commissionYearlyBody": "Annual qualification follows the published product terms. This overview does not invent a yearly rate.",
       "commissionOneTimeBody": "One-time qualification follows the published product terms. This overview does not invent a one-time rate.",
       "commissionLedgerNote": "Amounts on each sale come from the recorded seller ledger. This explanation does not create a payout.",
+      "commissionIntervalGap": "This list does not yet include the billing interval for each sale. Qualification follows the published product commission terms until each row carries that interval.",
+      "commissionUnavailableNote": "If a figure is missing, it is shown as not available — not as zero.",
       "landingVisits": "Visits",
       "landingPublicationOpen": "Public page open",
       "landingPublicationClosed": "Public page closed",
