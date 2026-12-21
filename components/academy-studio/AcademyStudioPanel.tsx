@@ -22,6 +22,10 @@ import { academyProductDisplayName, isAcademyProductId } from "@/lib/certified-s
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { isAcademyStudioSeedTitle } from "@/lib/aipify/academy/legacy-seed";
 import { formatLedgerPercent, ledgerNumericText } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
+import {
+  academyRequiredCorrectCount,
+  validateAcademyExamRules,
+} from "@/lib/academy-studio/exam-rules";
 
 type StudioNoticeTone = "success" | "error" | "warning" | "info";
 
@@ -176,9 +180,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [studioLanguages, setStudioLanguages] = useState<string[]>([]);
   const [createLanguage, setCreateLanguage] = useState(locale || "en");
   const [createProductId, setCreateProductId] = useState("");
-  const [createPassMark, setCreatePassMark] = useState(
-    surface === "platform" || surface === "super" ? "80" : "75",
-  );
+  const [createPassMark, setCreatePassMark] = useState("");
+  const [createQuestionCount, setCreateQuestionCount] = useState("");
   const [editLanguage, setEditLanguage] = useState("en");
   const [categoryNoticeTone, setCategoryNoticeTone] = useState<StudioNoticeTone>("success");
   const [platformProducts, setPlatformProducts] = useState<CompanyCourseProductFamily[]>([]);
@@ -325,6 +328,22 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
             setCatalogNotice(labels.unpublishUnavailable ?? labels.sellerCatalog.syncFailed);
           } else if (data.error === "categories_unavailable" || data.error === "category_unavailable") {
             setCatalogNotice(labels.categoriesUnavailable ?? labels.sellerCatalog.syncPending);
+          } else if (
+            data.error === "exam_rules_storage_pending" ||
+            data.error === "bank_too_small" ||
+            data.error === "exam_rules_invalid" ||
+            data.error === "question_count_required" ||
+            data.error === "question_count_invalid" ||
+            data.error === "pass_mark_required" ||
+            data.error === "pass_mark_invalid"
+          ) {
+            setCatalogNotice(
+              data.error === "bank_too_small"
+                ? labels.examRulesBankTooSmall ?? labels.examRulesInvalid ?? labels.youDecide
+                : data.error === "exam_rules_storage_pending"
+                  ? labels.examRulesStoragePending ?? labels.examRulesInvalid ?? labels.youDecide
+                  : labels.examRulesInvalid ?? labels.youDecide,
+            );
           } else if (action === "archive_course" || action === "unpublish_course") {
             setCatalogNotice(labels.unpublishUnavailable ?? labels.sellerCatalog.syncFailed);
           } else if (data.seller_catalog && data.seller_catalog.ok === false) {
@@ -834,6 +853,16 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
               }))}
             />
             <label className="flex min-h-10 items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
+              <span className="shrink-0 text-gray-600">{labels.questionCountLabel ?? labels.table.threshold}</span>
+              <input
+                value={createQuestionCount}
+                onChange={(event) => setCreateQuestionCount(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
+                inputMode="numeric"
+                aria-label={labels.questionCountLabel ?? labels.table.threshold}
+                className="w-16 bg-transparent text-right outline-none"
+              />
+            </label>
+            <label className="flex min-h-10 items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
               <span className="shrink-0 text-gray-600">{labels.passMarkLabel ?? labels.table.threshold}</span>
               <input
                 value={createPassMark}
@@ -844,24 +873,47 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
               />
               <span aria-hidden>%</span>
             </label>
-            {isCompanyPublisher ? (
-              <div className="md:col-span-2 xl:col-span-3">
-                <AipifyAlert tone="info">{labels.questionCountHelp}</AipifyAlert>
-              </div>
-            ) : null}
+            <div className="md:col-span-2 xl:col-span-3">
+              <AipifyAlert tone="info">
+                {labels.questionCountHelp} {labels.bankSizeLabel ?? labels.table.modules}: 0
+                {(() => {
+                  const rules = validateAcademyExamRules({
+                    questionCount: createQuestionCount,
+                    passMark: createPassMark,
+                  });
+                  if (!rules.ok) return null;
+                  return ` ${(labels.requiredCorrectLabel ?? "").replace(
+                    "{count}",
+                    String(academyRequiredCorrectCount(rules.rules.questionCount, rules.rules.passMark)),
+                  )}`;
+                })()}
+              </AipifyAlert>
+            </div>
             <button
               type="button"
               disabled={
                 !newTitle.trim() ||
                 busyId === "create_course" ||
                 ((isPlatformPublisher || createKind === "certification" || createAudience !== "employees") &&
-                  !createProductId)
+                  !createProductId) ||
+                !validateAcademyExamRules({
+                  questionCount: createQuestionCount,
+                  passMark: createPassMark,
+                }).ok
               }
               onClick={() => {
                 const selected = (isCompanyPublisher ? companyProducts : platformProducts).find((product) =>
                   isCompanyPublisher ? product.productId === createProductId : product.academyKey === createProductId,
                 );
-                const passMark = Math.max(1, Math.min(100, Number(createPassMark) || (isPlatformPublisher ? 80 : 75)));
+                const rules = validateAcademyExamRules({
+                  questionCount: createQuestionCount,
+                  passMark: createPassMark,
+                });
+                if (!rules.ok) {
+                  setCatalogNotice(labels.examRulesInvalid ?? labels.questionCountHelp ?? labels.youDecide);
+                  setCatalogNoticeTone("error");
+                  return;
+                }
                 void handleAction("create_course", {
                   title: newTitle.trim(),
                   certification_required: createKind === "certification",
@@ -873,7 +925,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                         ? "both"
                         : "customers",
                   language: createLanguage,
-                  passing_threshold: passMark,
+                  passing_threshold: rules.rules.passMark,
+                  exam_question_count: rules.rules.questionCount,
                   ...(createCategoryId ? { category_id: createCategoryId } : {}),
                   ...(isCompanyPublisher
                     ? {
@@ -886,6 +939,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
                       }),
                 }).then(() => {
                   setNewTitle("");
+                  setCreateQuestionCount("");
+                  setCreatePassMark("");
                 });
               }}
               className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
@@ -1365,6 +1420,23 @@ function CourseRow({
   onPreview: () => void;
 }) {
   const [translationTarget, setTranslationTarget] = useState("");
+  const [editPassMark, setEditPassMark] = useState(
+    Number.isFinite(course.passing_threshold) ? String(course.passing_threshold) : "",
+  );
+  const [editQuestionCount, setEditQuestionCount] = useState(
+    typeof course.exam_question_count === "number" && Number.isFinite(course.exam_question_count)
+      ? String(course.exam_question_count)
+      : "",
+  );
+  useEffect(() => {
+    if (!editing) return;
+    setEditPassMark(Number.isFinite(course.passing_threshold) ? String(course.passing_threshold) : "");
+    setEditQuestionCount(
+      typeof course.exam_question_count === "number" && Number.isFinite(course.exam_question_count)
+        ? String(course.exam_question_count)
+        : "",
+    );
+  }, [course.exam_question_count, course.passing_threshold, editing]);
   const [translationBusy, setTranslationBusy] = useState(false);
   const publishPayload = isCompanyPublisher
     ? {
@@ -1431,6 +1503,41 @@ function CourseRow({
                   label: studioLanguageLabel(language, labels, locale),
                 }))}
               />
+              <label className="flex min-h-10 items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
+                <span className="shrink-0 text-gray-600">{labels.questionCountLabel ?? labels.table.threshold}</span>
+                <input
+                  value={editQuestionCount}
+                  onChange={(event) => setEditQuestionCount(event.target.value.replace(/[^\d]/g, "").slice(0, 4))}
+                  inputMode="numeric"
+                  aria-label={labels.questionCountLabel ?? labels.table.threshold}
+                  className="w-16 bg-transparent text-right outline-none"
+                />
+              </label>
+              <label className="flex min-h-10 items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm">
+                <span className="shrink-0 text-gray-600">{labels.passMarkLabel ?? labels.table.threshold}</span>
+                <input
+                  value={editPassMark}
+                  onChange={(event) => setEditPassMark(event.target.value.replace(/[^\d]/g, "").slice(0, 3))}
+                  inputMode="numeric"
+                  aria-label={labels.passMarkLabel ?? labels.table.threshold}
+                  className="w-16 bg-transparent text-right outline-none"
+                />
+                <span aria-hidden>%</span>
+              </label>
+              <p className="text-xs text-gray-500">
+                {labels.bankSizeLabel ?? labels.table.modules}: {course.questions.length}
+                {(() => {
+                  const rules = validateAcademyExamRules({
+                    questionCount: editQuestionCount,
+                    passMark: editPassMark,
+                  });
+                  if (!rules.ok) return "";
+                  return ` · ${(labels.requiredCorrectLabel ?? "").replace(
+                    "{count}",
+                    String(academyRequiredCorrectCount(rules.rules.questionCount, rules.rules.passMark)),
+                  )}`;
+                })()}
+              </p>
             </div>
           ) : course.description ? (
             <p className="mt-2 text-gray-600">{course.description}</p>
@@ -1441,6 +1548,15 @@ function CourseRow({
             <span>{labels.table.language}: {studioLanguageLabel(course.language, labels, locale)}</span>
             <span>{labels.table.duration}: {course.estimated_duration_minutes} min</span>
             <span>{labels.table.threshold}: {formatStudioPercent(course.passing_threshold, locale, labels.numericUnverified ?? labels.youDecide)}</span>
+            <span>
+              {labels.questionCountLabel ?? labels.table.threshold}:{" "}
+              {typeof course.exam_question_count === "number" && Number.isFinite(course.exam_question_count)
+                ? course.exam_question_count
+                : labels.numericUnverified ?? labels.youDecide}
+            </span>
+            <span>
+              {labels.bankSizeLabel ?? labels.table.modules}: {course.questions.length}
+            </span>
             <span>{labels.table.modules}: {course.modules.length}</span>
           </div>
           {canPublish && course.status !== "archived" ? (
@@ -1485,16 +1601,33 @@ function CourseRow({
               {editing ? (
                 <button
                   type="button"
-                  disabled={busyId === course.id || !editTitle.trim()}
-                  onClick={() =>
+                  disabled={
+                    busyId === course.id ||
+                    !editTitle.trim() ||
+                    !validateAcademyExamRules({
+                      questionCount: editQuestionCount,
+                      passMark: editPassMark,
+                    }).ok
+                  }
+                  onClick={() => {
+                    const rules = validateAcademyExamRules({
+                      questionCount: editQuestionCount,
+                      passMark: editPassMark,
+                    });
+                    if (!rules.ok) {
+                      onNotice(labels.examRulesInvalid ?? labels.youDecide, "error");
+                      return;
+                    }
                     void onAction("update_course", {
                       course_id: course.id,
                       title: editTitle.trim(),
                       description: editDescription,
                       language: editLanguage,
+                      passing_threshold: rules.rules.passMark,
+                      exam_question_count: rules.rules.questionCount,
                       ...(selectedCategoryId ? { category_id: selectedCategoryId } : {}),
-                    })
-                  }
+                    });
+                  }}
                   className="text-xs font-medium text-indigo-700 hover:text-indigo-900 disabled:opacity-50"
                 >
                   {labels.saveCourse ?? labels.quickActions.createCourse}
@@ -1559,7 +1692,9 @@ function CourseRow({
                   disabled={
                     busyId === course.id ||
                     (course.certification_required && !selectedProductId) ||
-                    (categories.length > 0 && !selectedCategoryId)
+                    (categories.length > 0 && !selectedCategoryId) ||
+                    (typeof course.exam_question_count === "number" &&
+                      course.questions.length < course.exam_question_count)
                   }
                   onClick={() => void onAction("publish_course", publishPayload)}
                   className="text-xs font-medium text-green-700 hover:text-green-900 disabled:opacity-50"

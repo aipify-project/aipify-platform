@@ -101,7 +101,7 @@ export async function loadPublishedCoreCourse(input: {
           typeof byProduct.issuer_organization_id === "string"
             ? byProduct.issuer_organization_id
             : null,
-        passScore: typeof byProduct.pass_score === "number" ? byProduct.pass_score : 80,
+        passScore: typeof byProduct.pass_score === "number" ? byProduct.pass_score : Number.NaN,
         title: courseTitleFromBlocks(
           byProduct.title_blocks,
           String(product.product_key),
@@ -128,7 +128,7 @@ export async function loadPublishedCoreCourse(input: {
       issuerKind: String(course.issuer_kind ?? "platform"),
       issuerOrganizationId:
         typeof course.issuer_organization_id === "string" ? course.issuer_organization_id : null,
-      passScore: typeof course.pass_score === "number" ? course.pass_score : 80,
+      passScore: typeof course.pass_score === "number" ? course.pass_score : Number.NaN,
       title: courseTitleFromBlocks(course.title_blocks, productKey, String(course.course_key)),
     };
   } catch {

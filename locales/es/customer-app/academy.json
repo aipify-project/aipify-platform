@@ -301,7 +301,7 @@
     "productFirstHelp": "Elija primero el producto. El producto debe pertenecer al emisor de este curso.",
     "passMarkLabel": "Nota de aprobado",
     "questionCountLabel": "Preguntas del examen",
-    "questionCountHelp": "El examen usa las preguntas añadidas a este curso. Los cursos propios de Aipify mantienen la regla de examen aprobada de Aipify.",
+    "questionCountHelp": "Indique cuántas preguntas debe tomar el examen del banco del curso. El tamaño del banco se muestra por separado. Un borrador puede guardarse antes de completar el banco.",
     "openOwnProducts": "Abrir el registro de productos",
     "noProductsForCourse": "Añada y publique un producto en el registro de productos antes de crear un curso para él.",
     "chapterImageUpload": "Subir imagen",
@@ -312,7 +312,12 @@
     "prepareLanguageVersion": "Preparar versión de idioma",
     "translationPlanReady": "La versión de idioma está lista para revisión: {count} unidades de texto.",
     "translationPlanFailed": "No se pudo preparar la versión de idioma. Inténtelo de nuevo.",
-    "translationReviewRequired": "Revise el texto antes de publicar. Nada se publica automáticamente."
+    "translationReviewRequired": "Revise el texto antes de publicar. Nada se publica automáticamente.",
+    "bankSizeLabel": "Preguntas en el banco",
+    "requiredCorrectLabel": "Respuestas correctas requeridas: {count}",
+    "examRulesInvalid": "Indique un número positivo de preguntas y una nota de aprobado de 0 a 100 por ciento.",
+    "examRulesBankTooSmall": "Añada suficientes preguntas al banco del curso antes de publicar o iniciar el examen.",
+    "examRulesStoragePending": "Las reglas del examen aún no se pudieron guardar. Inténtelo de nuevo cuando el almacenamiento del curso esté actualizado."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

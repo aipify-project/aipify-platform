@@ -11985,7 +11985,7 @@
     "productFirstHelp": "Välj produkten först. Produkten måste tillhöra utfärdaren av den här kursen.",
     "passMarkLabel": "Godkändgräns",
     "questionCountLabel": "Examensfrågor",
-    "questionCountHelp": "Examen använder frågorna som lagts till i den här kursen. Aipifys egna kurser behåller den godkända Aipify-examensregeln.",
+    "questionCountHelp": "Ange hur många frågor provet ska dra från kursbanken. Bankstorleken visas separat. Ett utkast kan sparas innan banken är klar.",
     "openOwnProducts": "Öppna produktregister",
     "noProductsForCourse": "Lägg till och publicera en produkt i produktregistret innan du skapar en kurs för den.",
     "chapterImageUpload": "Ladda upp bild",
@@ -11996,6 +11996,11 @@
     "prepareLanguageVersion": "Förbered språkversion",
     "translationPlanReady": "Språkversionen är klar för granskning: {count} textenheter.",
     "translationPlanFailed": "Språkversionen kunde inte förberedas. Försök igen.",
-    "translationReviewRequired": "Granska texten innan publicering. Inget publiceras automatiskt."
+    "translationReviewRequired": "Granska texten innan publicering. Inget publiceras automatiskt.",
+    "bankSizeLabel": "Frågor i banken",
+    "requiredCorrectLabel": "Nödvändiga rätta svar: {count}",
+    "examRulesInvalid": "Ange ett positivt antal frågor och en godkändgräns från 0 till 100 procent.",
+    "examRulesBankTooSmall": "Lägg till tillräckligt många frågor i kursbanken innan publicering eller provstart.",
+    "examRulesStoragePending": "Provreglerna kunde inte sparas ännu. Försök igen när kurslagringen är uppdaterad."
   }
 }

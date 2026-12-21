@@ -47,6 +47,7 @@ export type AcademyCourse = {
   certification_required: boolean;
   renewal_period_days: number | null;
   passing_threshold: number;
+  exam_question_count?: number | null;
   status: CourseStatus;
   workflow_step: WorkflowStep;
   objective: string;
@@ -242,6 +243,11 @@ export type AcademyStudioLabels = {
   passMarkLabel?: string;
   questionCountLabel?: string;
   questionCountHelp?: string;
+  bankSizeLabel?: string;
+  requiredCorrectLabel?: string;
+  examRulesInvalid?: string;
+  examRulesBankTooSmall?: string;
+  examRulesStoragePending?: string;
   openOwnProducts?: string;
   noProductsForCourse?: string;
   chapterImageUpload?: string;

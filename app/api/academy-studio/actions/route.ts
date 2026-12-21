@@ -14,6 +14,7 @@ import {
 import { loadAuthoritativeActiveLocales } from "@/lib/global-language-center/load-active-locales";
 import { assertLocaleAllowedForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
+import { validateAcademyExamRules } from "@/lib/academy-studio/exam-rules";
 
 function asString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
@@ -37,6 +38,32 @@ async function assignStudioCourseCategory(
   const row = (assigned.data ?? {}) as { ok?: boolean; error?: string };
   if (row.ok === false) {
     return NextResponse.json({ error: row.error ?? "category_unavailable" }, { status: 400 });
+  }
+  return null;
+}
+
+async function persistStudioExamRules(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  courseId: string,
+  questionCount: number,
+  passMark: number,
+  options?: { allowMissingOnCreate?: boolean },
+) {
+  const saved = await supabase.rpc("set_academy_studio_exam_rules", {
+    p_course_id: courseId,
+    p_exam_question_count: questionCount,
+    p_passing_threshold: passMark,
+  });
+  if (saved.error) {
+    if (isMissingAcademyRpcError(saved.error.message)) {
+      if (options?.allowMissingOnCreate && passMark >= 1) return null;
+      return NextResponse.json({ error: "exam_rules_storage_pending" }, { status: 503 });
+    }
+    return NextResponse.json({ error: saved.error.message }, { status: 400 });
+  }
+  const row = (saved.data ?? {}) as { ok?: boolean; error?: string };
+  if (row.ok === false) {
+    return NextResponse.json({ error: row.error ?? "exam_rules_invalid" }, { status: 400 });
   }
   return null;
 }
@@ -73,6 +100,19 @@ export async function POST(request: Request) {
     }
     let boundCompanyProductKey: string | undefined;
     const certificationRequired = payload.certification_required === true;
+    if (body.action === "create_course" || body.action === "update_course") {
+      const hasExamRules =
+        payload.exam_question_count != null || payload.passing_threshold != null;
+      if (hasExamRules || body.action === "create_course") {
+        const rules = validateAcademyExamRules({
+          questionCount: payload.exam_question_count,
+          passMark: payload.passing_threshold,
+        });
+        if (!rules.ok) {
+          return NextResponse.json({ error: rules.error }, { status: 400 });
+        }
+      }
+    }
     const generalLearning = payload.certification_required === false || payload.learning_kind === "general";
     if (body.action === "create_course") {
       const companyCreate =
@@ -182,6 +222,24 @@ export async function POST(request: Request) {
         center: refreshUnpublish.error ? undefined : parseAcademyStudioCenter(refreshUnpublish.data),
       });
     }
+    if (body.action === "publish_course") {
+      const studioCourseId = asString(payload.course_id);
+      if (studioCourseId) {
+        const refreshPublish = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
+        if (!refreshPublish.error) {
+          const center = parseAcademyStudioCenter(refreshPublish.data);
+          const course = (center.courses ?? []).find((row) => row.id === studioCourseId);
+          if (
+            course &&
+            typeof course.exam_question_count === "number" &&
+            course.exam_question_count > 0 &&
+            course.questions.length < course.exam_question_count
+          ) {
+            return NextResponse.json({ error: "bank_too_small" }, { status: 400 });
+          }
+        }
+      }
+    }
     const { data, error } = await supabase.rpc("record_academy_studio_action", {
       p_action: body.action,
       p_payload: payload,
@@ -196,6 +254,20 @@ export async function POST(request: Request) {
         const assigned = await assignStudioCourseCategory(supabase, createdId, categoryId);
         if (assigned) return assigned;
       }
+      const rules = validateAcademyExamRules({
+        questionCount: payload.exam_question_count,
+        passMark: payload.passing_threshold,
+      });
+      if (createdId && rules.ok) {
+        const persisted = await persistStudioExamRules(
+          supabase,
+          createdId,
+          rules.rules.questionCount,
+          rules.rules.passMark,
+          { allowMissingOnCreate: true },
+        );
+        if (persisted) return persisted;
+      }
     }
 
     if (body.action === "update_course") {
@@ -204,6 +276,25 @@ export async function POST(request: Request) {
       if (studioCourseId && categoryId) {
         const assigned = await assignStudioCourseCategory(supabase, studioCourseId, categoryId);
         if (assigned) return assigned;
+      }
+      if (
+        studioCourseId &&
+        (payload.exam_question_count != null || payload.passing_threshold != null)
+      ) {
+        const rules = validateAcademyExamRules({
+          questionCount: payload.exam_question_count,
+          passMark: payload.passing_threshold,
+        });
+        if (!rules.ok) {
+          return NextResponse.json({ error: rules.error }, { status: 400 });
+        }
+        const persisted = await persistStudioExamRules(
+          supabase,
+          studioCourseId,
+          rules.rules.questionCount,
+          rules.rules.passMark,
+        );
+        if (persisted) return persisted;
       }
     }
 

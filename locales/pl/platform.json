@@ -11985,7 +11985,7 @@
     "productFirstHelp": "Najpierw wybierz produkt. Produkt musi należeć do wystawcy tego kursu.",
     "passMarkLabel": "Próg zaliczenia",
     "questionCountLabel": "Pytania egzaminacyjne",
-    "questionCountHelp": "Egzamin korzysta z pytań dodanych do tego kursu. Własne kursy Aipify zachowują zatwierdzoną regułę egzaminu Aipify.",
+    "questionCountHelp": "Ustaw, ile pytań egzamin ma wylosować z banku kursu. Wielkość banku jest pokazana osobno. Szkic można zapisać, zanim bank będzie kompletny.",
     "openOwnProducts": "Otwórz rejestr produktów",
     "noProductsForCourse": "Dodaj i opublikuj produkt w rejestrze produktów, zanim utworzysz dla niego kurs.",
     "chapterImageUpload": "Prześlij obraz",
@@ -11996,6 +11996,11 @@
     "prepareLanguageVersion": "Przygotuj wersję językową",
     "translationPlanReady": "Wersja językowa jest gotowa do przeglądu: {count} jednostek tekstu.",
     "translationPlanFailed": "Nie udało się przygotować wersji językowej. Spróbuj ponownie.",
-    "translationReviewRequired": "Przejrzyj tekst przed publikacją. Nic nie jest publikowane automatycznie."
+    "translationReviewRequired": "Przejrzyj tekst przed publikacją. Nic nie jest publikowane automatycznie.",
+    "bankSizeLabel": "Pytania w banku",
+    "requiredCorrectLabel": "Wymagane poprawne odpowiedzi: {count}",
+    "examRulesInvalid": "Podaj dodatnią liczbę pytań oraz próg zaliczenia od 0 do 100 procent.",
+    "examRulesBankTooSmall": "Dodaj wystarczającą liczbę pytań do banku kursu przed publikacją lub rozpoczęciem egzaminu.",
+    "examRulesStoragePending": "Reguł egzaminu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany."
   }
 }

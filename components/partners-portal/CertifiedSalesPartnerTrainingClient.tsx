@@ -227,20 +227,33 @@ export function CertifiedSalesPartnerTrainingClient({
   }, [locale]);
 
   const presentation = useMemo(() => {
-    if (isAcademyProductTab(product)) {
-      return buildAcademyProductPresentation(product, locale);
+    const base = isAcademyProductTab(product)
+      ? buildAcademyProductPresentation(product, locale)
+      : {
+          productId: "kompis_web" as CspAcademyProductId,
+          productName: product,
+          questionsPerAttempt: 0,
+          passScorePct: Number.NaN,
+          passCorrect: 0,
+          certificationLive: true,
+          practiceAllowed: true,
+          lessons: [],
+        };
+    const catalogCourse = hubCourses.find((course) => course.productKey === product);
+    if (
+      catalogCourse &&
+      catalogCourse.examQuestionCount > 0 &&
+      Number.isFinite(catalogCourse.passScorePct)
+    ) {
+      return {
+        ...base,
+        questionsPerAttempt: catalogCourse.examQuestionCount,
+        passScorePct: catalogCourse.passScorePct,
+        passCorrect: catalogCourse.passCorrect,
+      };
     }
-    return {
-      productId: "kompis_web" as CspAcademyProductId,
-      productName: product,
-      questionsPerAttempt: 0,
-      passScorePct: 80,
-      passCorrect: 0,
-      certificationLive: true,
-      practiceAllowed: true,
-      lessons: [],
-    };
-  }, [locale, product]);
+    return base;
+  }, [hubCourses, locale, product]);
 
   const activeCourse = useMemo(
     () => hubCourses.find((c) => c.productKey === product) ?? null,

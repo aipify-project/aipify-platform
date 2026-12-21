@@ -1,7 +1,6 @@
 /**
  * CSP Academy exam scoring and sales-link gating — pure, fail-closed.
  */
-import { CSP_CERTIFICATION_PASS_SCORE } from "./constants";
 
 export type CspExamAnswer = { questionId: string; selectedOptionId: string };
 
@@ -17,16 +16,22 @@ export type CspExamResult = {
  * unanswered questions count as wrong, unknown question ids are ignored, and the
  * last answer per question wins. An empty key never passes.
  *
- * @param passScorePct optional product threshold (default CSP_CERTIFICATION_PASS_SCORE = 80).
+ * Scoring requires the course's configured pass mark, including 0.
+ * A missing pass mark never falls back to 80.
+ *
+ * @param passScorePct configured course threshold from 0 to 100.
  */
 export function scoreExam(
   answers: readonly CspExamAnswer[],
   answerKey: Record<string, string>,
-  passScorePct: number = CSP_CERTIFICATION_PASS_SCORE,
+  passScorePct: number,
 ): CspExamResult {
   const keyed = Object.keys(answerKey);
   const total = keyed.length;
   if (total === 0) return { scorePct: 0, correct: 0, total: 0, passed: false };
+  if (typeof passScorePct !== "number" || !Number.isFinite(passScorePct) || passScorePct < 0 || passScorePct > 100) {
+    return { scorePct: 0, correct: 0, total, passed: false };
+  }
 
   const latest = new Map<string, string>();
   for (const a of answers ?? []) {
@@ -40,10 +45,12 @@ export function scoreExam(
     if (latest.get(questionId) === answerKey[questionId]) correct += 1;
   }
 
-  const threshold =
-    typeof passScorePct === "number" && Number.isFinite(passScorePct) ? passScorePct : CSP_CERTIFICATION_PASS_SCORE;
+  const threshold = passScorePct;
   const scorePct = Math.round((correct / total) * 10000) / 100;
-  return { scorePct, correct, total, passed: scorePct >= threshold };
+  const answeredCount = keyed.filter((questionId) => latest.has(questionId)).length;
+  const requiredCorrect = Math.ceil((total * threshold) / 100);
+  const completed = answeredCount >= total;
+  return { scorePct, correct, total, passed: completed && correct >= requiredCorrect };
 }
 
 export const CSP_KOMPIS_DISABLED_DURING_EXAM = "kompis_disabled_during_exam" as const;

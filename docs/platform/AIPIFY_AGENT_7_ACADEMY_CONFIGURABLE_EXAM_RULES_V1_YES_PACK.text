@@ -1,0 +1,42 @@
+AIPIFY — PROTECTED SQL YES PACK
+Agent 7 Academy configurable exam rules V1
+21 December 2026 | CANDIDATE ONLY — NOT APPLIED
+
+This document is not a SQL YES.
+AIPIFY_V7_ACADEMY_CONFIGURABLE_EXAM_RULES_ADDENDUM_V1 does not authorize apply.
+
+Do not reuse earlier Academy YES tokens.
+Do not reapply completed V7 Studio publication or CSP approval-gate packs.
+
+Target order after an exact owner YES:
+  1. Staging apply FORWARD
+  2. Staging VERIFY
+  3. Staging authorized isolation checks
+  4. Separate Production YES
+  5. Production apply FORWARD
+  6. Production VERIFY
+
+FORWARD
+  supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
+  SHA256 efea1bc37384ac198463f1e93b5770abb84adc412279b883bfa1bf6318a4b2b1
+
+VERIFY
+  supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
+  SHA256 37ffdf311a8e2a1bebd59a756140c21d7ebd50124cac62c1276996898bb0e943
+
+ROLLBACK
+  supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
+  SHA256 f4aa8203a48eeb83da8e01320649c3f74676f8ec781e89282c2319c3ce445f82
+
+Proposed tokens, unused until the owner quotes them exactly:
+  YES_STAGING_ACADEMY_CONFIGURABLE_EXAM_RULES_V1
+  YES_PRODUCTION_ACADEMY_CONFIGURABLE_EXAM_RULES_V1
+
+The pack:
+  allows pass mark 0-100 on Studio and seller courses
+  stores exam_question_count on Studio courses
+  adds authorized setter set_academy_studio_exam_rules
+  scores by required correct count, including 0
+  locks in-progress exam rules on the active session
+  does not seed questions or change live 15-of-25 while stored count is 0
+  does not issue certificates or write Production test data

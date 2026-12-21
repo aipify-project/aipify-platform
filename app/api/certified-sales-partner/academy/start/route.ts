@@ -16,6 +16,10 @@ import { getCoreExamSessionForAuth } from "@/lib/certified-sales-partner/academy
 import { corePositionToLocalQuestionIdForProduct } from "@/lib/certified-sales-partner/academy/core-mapping";
 import { parseCompanyQuestionRef } from "@/lib/certified-sales-partner/academy/core-question-parse";
 import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
+import {
+  loadLiveAcademyExamRules,
+  resolvePublishedPassScore,
+} from "@/lib/certified-sales-partner/academy/live-exam-rules";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
 
@@ -184,6 +188,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "invalid_locale" }, { status: 400 });
     }
 
+    const liveExamRules = await loadLiveAcademyExamRules(product.config.courseKey);
+    const publishedPassScore = resolvePublishedPassScore({
+      livePassScore: liveExamRules.passScorePct,
+      fallbackPassScore: product.config.passScorePct,
+    });
+    if (!Number.isFinite(publishedPassScore)) {
+      return NextResponse.json({ error: "exam_rules_unavailable" }, { status: 503 });
+    }
+
     const variant = selectExamVariantForProduct(attemptIndex, product.questionIds, {
       mode: product.config.selectionMode,
       variantIdPrefix: product.config.variantIdPrefix,
@@ -260,7 +273,7 @@ export async function POST(request: Request) {
       locale,
       questions,
       total: questions.length,
-      pass_score_pct: product.config.passScorePct,
+      pass_score_pct: publishedPassScore,
       certification_live: product.config.certificationLive,
       issues_certificate: examMode === "certification" && product.config.certificationLive,
       policy_note: product.config.policyNote,

@@ -693,9 +693,10 @@ export function CertifiedSalesPartnerCertificationsPanel({
             typeof course.examQuestionCount === "number" &&
             course.examQuestionCount > 0 &&
             typeof course.passCorrect === "number" &&
-            course.passCorrect > 0 &&
+            course.passCorrect >= 0 &&
             typeof course.passScorePct === "number" &&
-            course.passScorePct > 0
+            Number.isFinite(course.passScorePct) &&
+            course.passScorePct >= 0
           ) {
             requirements[course.productKey] = {
               passCorrect: course.passCorrect,

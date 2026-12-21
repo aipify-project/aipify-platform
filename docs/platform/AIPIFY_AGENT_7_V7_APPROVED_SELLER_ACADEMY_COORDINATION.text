@@ -145,10 +145,18 @@ Ordinary code on the Academy addendum branch, not yet Production LIVE:
   in every active locale, matching the live Academy tabs
   File upload is offered first; without a Studio storage path the image is not persisted
   The image alternative opens the issuer product register instead of a missing media library
-  Merchant exam question count is not shown as saved because Core create does not store it
-  Create-time pass mark is sent; later pass-mark changes still need protected SQL
+  Platform and company Studio create/edit now collect question count and a 0-100 pass mark
+  0 percent is accepted as an explicit configured value, not treated as missing
+  Required correct answers are shown from ceil(question count × pass mark / 100)
+  Core persistence of 0 percent and question count still needs the protected exam-rules pack
   Product on draft create is validated; Core create still persists product at publish bind
   Studio success, error, warning, and info notices use the shared Aipify alert
+
+AIPIFY_V7_ACADEMY_CONFIGURABLE_EXAM_RULES_ADDENDUM_V1
+  no issuer has a hardcoded 20/80 system rule
+  ordinary Studio form, validation, and scoring overlay are in this addendum
+  protected SQL candidate is prepared and not applied
+  this addendum alone does not close V7
 
 AIPIFY_ACADEMY_CERTIFICATES_HERO_V1
   visual-only addendum on the existing seller certificates page
@@ -158,7 +166,7 @@ AIPIFY_ACADEMY_CERTIFICATES_HERO_V1
   merchant company Academy pages do not receive the Aipify seller hero
   this addendum alone does not close V7
   OWNER_VISUAL_QA remains pending until the seller certificates page can be opened
-  APP i18n against origin/main f468ca233c4653d9c75c024e8f96f5f18e3733d4: PASS
+  APP i18n against origin/main 931b3715374d08df892eeb92c286a78a92db5c73: PASS
   Academy tests reconfirmed after the main merge: Kompis Web / Kompis Bedrift copy
   and canonical 25/20/20 exam banks remain in ordinary code
 
@@ -170,8 +178,8 @@ OWN_PRODUCT_REGISTER_LINK=PASS in ordinary code
 ENTITLEMENT_AUDIENCE_MATRIX=PARTIAL with Agent 1
 TENANT_AND_ROLE_ISOLATION=PARTIAL
 CANONICAL_QUESTION_BANK_AND_COUNTERS=PARTIAL until Production LIVE catalog recheck
-CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, question-count persistence needs protected SQL
-AIPIFY_OWN_EXAM_POLICY_PRESERVED=PASS in ordinary catalog/exam overlay
+CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, ordinary form ready, Core persistence needs protected SQL
+AIPIFY_OWN_EXAM_POLICY_PRESERVED=configured values only; live 15-of-25 not auto-changed
 EXAM_SERVER_ANSWER_PROTECTION_AND_KOMPIS_PAUSE=PARTIAL
 PERSISTENCE_AND_READBACK=PARTIAL
 ALL_THREE_PRODUCT_COURSES_CONTENT_READY=PARTIAL until Production content publish YES

@@ -11765,7 +11765,7 @@
     "productFirstHelp": "Velg produktet først. Produktet må tilhøre utstederen av dette kurset.",
     "passMarkLabel": "Beståttgrense",
     "questionCountLabel": "Eksamensspørsmål",
-    "questionCountHelp": "Eksamen bruker spørsmålene som er lagt til i dette kurset. Aipifys egne kurs beholder den godkjente Aipify-eksamensregelen.",
+    "questionCountHelp": "Angi hvor mange spørsmål eksamen skal trekke fra kursbanken. Bankstørrelsen vises separat. Et utkast kan lagres før banken er ferdig.",
     "openOwnProducts": "Åpne produktregister",
     "noProductsForCourse": "Legg til og publiser et produkt i produktregisteret før du lager et kurs for det.",
     "chapterImageUpload": "Last opp bilde",
@@ -11776,6 +11776,11 @@
     "prepareLanguageVersion": "Forbered språkversjon",
     "translationPlanReady": "Språkversjon er klar til gjennomgang: {count} tekstenheter.",
     "translationPlanFailed": "Språkversjonen kunne ikke forberedes. Prøv igjen.",
-    "translationReviewRequired": "Gjennomgå teksten før publisering. Ingenting publiseres automatisk."
+    "translationReviewRequired": "Gjennomgå teksten før publisering. Ingenting publiseres automatisk.",
+    "bankSizeLabel": "Spørsmål i banken",
+    "requiredCorrectLabel": "Påkrevde riktige svar: {count}",
+    "examRulesInvalid": "Oppgi et positivt antall spørsmål og en beståttgrense fra 0 til 100 prosent.",
+    "examRulesBankTooSmall": "Legg til nok spørsmål i kursbanken før publisering eller eksamensstart.",
+    "examRulesStoragePending": "Eksamensreglene kunne ikke lagres ennå. Prøv igjen når kurslagringen er oppdatert."
   }
 }

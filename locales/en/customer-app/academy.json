@@ -301,7 +301,7 @@
     "productFirstHelp": "Choose the product first. The product must belong to the issuer of this course.",
     "passMarkLabel": "Pass mark",
     "questionCountLabel": "Exam questions",
-    "questionCountHelp": "The exam uses the questions added to this course. Aipify’s own courses keep the approved Aipify exam rule.",
+    "questionCountHelp": "Set how many questions this exam draws from the course bank. The bank size is shown separately. A draft may be saved before the bank is complete.",
     "openOwnProducts": "Open product register",
     "noProductsForCourse": "Add and publish a product in the product register before creating a course for it.",
     "chapterImageUpload": "Upload image",
@@ -312,7 +312,12 @@
     "prepareLanguageVersion": "Prepare language version",
     "translationPlanReady": "Language version prepared for review: {count} text units.",
     "translationPlanFailed": "The language version could not be prepared. Try again.",
-    "translationReviewRequired": "Review the text before publishing. Nothing is published automatically."
+    "translationReviewRequired": "Review the text before publishing. Nothing is published automatically.",
+    "bankSizeLabel": "Questions in the bank",
+    "requiredCorrectLabel": "Required correct answers: {count}",
+    "examRulesInvalid": "Enter a positive question count and a pass mark from 0 to 100 percent.",
+    "examRulesBankTooSmall": "Add enough questions to the course bank before publishing or starting the exam.",
+    "examRulesStoragePending": "The exam rules could not be saved yet. Try again after the course storage update is available."
   },
   "academyMarketing": {
     "tabAcademy": "Academy",

@@ -28,6 +28,10 @@ import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academ
 import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
 import { submitCompanyAcademyExam } from "@/lib/certified-sales-partner/academy/company-exam";
 import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
+import {
+  loadLiveAcademyExamRules,
+  resolvePublishedPassScore,
+} from "@/lib/certified-sales-partner/academy/live-exam-rules";
 import { loadCallerPassedCertificate } from "@/lib/certified-sales-partner/academy/caller-certificate";
 import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
@@ -311,7 +315,14 @@ export async function POST(request: Request) {
     }
 
     // 2) Always server-score against the full exam (unanswered counts wrong).
-    const scored = scoreExam(answers, answerKey, product.config.passScorePct);
+    const publishedPassScore = resolvePublishedPassScore({
+      livePassScore: (await loadLiveAcademyExamRules(product.config.courseKey)).passScorePct,
+      fallbackPassScore: product.config.passScorePct,
+    });
+    if (!Number.isFinite(publishedPassScore)) {
+      return NextResponse.json({ error: "exam_rules_unavailable", kompis_help: kompis }, { status: 503 });
+    }
+    const scored = scoreExam(answers, answerKey, publishedPassScore);
 
     // Pedagogical hint: lessons to revisit — never per-question correct answers.
     const lessonsToReview = Array.from(
@@ -439,7 +450,7 @@ export async function POST(request: Request) {
       scorePct: scored.scorePct,
       correct: scored.correct,
       total: scored.total,
-      pass_score_pct: product.config.passScorePct,
+      pass_score_pct: publishedPassScore,
       certification_live: product.config.certificationLive,
       issues_certificate: certificationPersisted,
       policy_note: product.config.policyNote,

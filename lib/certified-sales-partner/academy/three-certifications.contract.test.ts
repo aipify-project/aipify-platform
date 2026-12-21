@@ -95,7 +95,7 @@ test("pass boundary 16/20 for draft products (80%)", () => {
       questionId: id,
       selectedOptionId: i < 16 ? key[id] : "z",
     }));
-    const pass = scoreExam(answers, key);
+    const pass = scoreExam(answers, key, bundle.config.passScorePct);
     assert.equal(pass.correct, 16);
     assert.equal(pass.total, 20);
     assert.equal(pass.passed, true);
@@ -104,7 +104,7 @@ test("pass boundary 16/20 for draft products (80%)", () => {
       questionId: id,
       selectedOptionId: i < 15 ? key[id] : "z",
     }));
-    const fail = scoreExam(failAnswers, key);
+    const fail = scoreExam(failAnswers, key, bundle.config.passScorePct);
     assert.equal(fail.correct, 15);
     assert.equal(fail.passed, false);
   }
