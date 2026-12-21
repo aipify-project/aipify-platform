@@ -63,6 +63,17 @@ test("unknown marketing locale stays unavailable — never silent English fallba
   assert.equal(resolved.reason, "locale_unavailable");
 });
 
+test("newly activated GLC locale stays unavailable until a published translation exists", () => {
+  const resolved = resolveCspEmailTemplate({
+    templateId: "kompis-web-product-introduction-v1",
+    locale: "de",
+    values: baseValues,
+  });
+  assert.equal(resolved.ok, false);
+  if (resolved.ok) return;
+  assert.equal(resolved.reason, "locale_unavailable");
+});
+
 test("HTML placeholders are escaped", () => {
   const resolved = resolveCspEmailTemplate({
     templateId: "kompis-web-product-introduction-v1",
