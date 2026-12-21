@@ -211,7 +211,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false },
+      { error: "sellers_list_failed", access_state, ok: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

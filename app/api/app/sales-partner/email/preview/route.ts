@@ -119,7 +119,7 @@ export async function POST(request: Request) {
       : classifyAppPortalError(message);
     console.error("[sales-partner/email/preview]", message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "email_preview_failed", access_state },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

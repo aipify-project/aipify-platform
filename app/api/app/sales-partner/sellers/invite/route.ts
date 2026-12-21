@@ -361,7 +361,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, persisted: false, delivered: false },
+      { error: "seller_invite_failed", access_state, persisted: false, delivered: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

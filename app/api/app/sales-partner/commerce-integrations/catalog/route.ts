@@ -126,7 +126,6 @@ export async function POST(request: Request) {
         {
           ok: false,
           error: result.error,
-          detail: result.detail ?? null,
           liveOAuth: true,
         },
         { status: 503, headers: NO_STORE },
