@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
-import { parseAppPublishedKnowledgeList } from "@/lib/app-portal/published-knowledge";
+import {
+  markPublishedKnowledgeListLocale,
+  parseAppPublishedKnowledgeList,
+} from "@/lib/app-portal/published-knowledge";
 import { listPublishedAppKnowledgeFromCore } from "@/lib/app-portal/published-knowledge/load";
 import { isMissingPublishedKnowledgeContract } from "@/lib/app-portal/published-knowledge/rpc-error";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -16,8 +20,10 @@ export async function GET(request: Request) {
     }
 
     const { searchParams } = new URL(request.url);
-    const requestedLocale = (searchParams.get("locale") ?? "").trim().toLowerCase();
-    const locale = requestedLocale || (await getLocale());
+    const requestedRaw = (searchParams.get("locale") ?? "").trim();
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
     if (!locale) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
     }
@@ -29,7 +35,10 @@ export async function GET(request: Request) {
       p_offset: Number(searchParams.get("offset") ?? 0),
     });
     if (!error) {
-      return NextResponse.json(parseAppPublishedKnowledgeList(data), { headers: NO_STORE });
+      return NextResponse.json(
+        markPublishedKnowledgeListLocale(parseAppPublishedKnowledgeList(data), locale),
+        { headers: NO_STORE },
+      );
     }
 
     const message = error.message ?? "";
@@ -59,7 +68,7 @@ export async function GET(request: Request) {
           limit: Number(searchParams.get("limit") ?? 20),
           offset: Number(searchParams.get("offset") ?? 0),
         });
-        return NextResponse.json(list, { headers: NO_STORE });
+        return NextResponse.json(markPublishedKnowledgeListLocale(list, locale), { headers: NO_STORE });
       } catch {
         return NextResponse.json(
           { error: "read_failed", error_code: "read_failed" },

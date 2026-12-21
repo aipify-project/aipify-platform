@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
-import { parseAppPublishedKnowledgeArticle } from "@/lib/app-portal/published-knowledge";
+import {
+  markPublishedKnowledgeItemLocale,
+  parseAppPublishedKnowledgeArticle,
+} from "@/lib/app-portal/published-knowledge";
 import { getPublishedAppKnowledgeArticleFromCore } from "@/lib/app-portal/published-knowledge/load";
 import { isMissingPublishedKnowledgeContract } from "@/lib/app-portal/published-knowledge/rpc-error";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -19,8 +23,10 @@ export async function GET(
       return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
     }
 
-    const requestedLocale = (new URL(request.url).searchParams.get("locale") ?? "").trim().toLowerCase();
-    const locale = requestedLocale || (await getLocale());
+    const requestedRaw = (new URL(request.url).searchParams.get("locale") ?? "").trim();
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
     if (!locale) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
     }
@@ -33,7 +39,10 @@ export async function GET(
       if (!parsed) {
         return NextResponse.json({ error: "not_found" }, { status: 404, headers: NO_STORE });
       }
-      return NextResponse.json({ found: true, article: parsed }, { headers: NO_STORE });
+      return NextResponse.json(
+        { found: true, article: markPublishedKnowledgeItemLocale(parsed, locale) },
+        { headers: NO_STORE },
+      );
     }
 
     const message = error.message ?? "";
@@ -63,7 +72,10 @@ export async function GET(
         if (!article) {
           return NextResponse.json({ error: "not_found" }, { status: 404, headers: NO_STORE });
         }
-        return NextResponse.json({ found: true, article }, { headers: NO_STORE });
+        return NextResponse.json(
+          { found: true, article: markPublishedKnowledgeItemLocale(article, locale) },
+          { headers: NO_STORE },
+        );
       } catch {
         return NextResponse.json(
           { error: "read_failed", error_code: "read_failed" },
