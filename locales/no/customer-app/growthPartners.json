@@ -2060,7 +2060,9 @@
       "introApproved": "Søknaden din som selger er godkjent. Fullfør nødvendig opplæring og sertifisering før salgslenker åpnes.",
       "statusLabelApproved": "Selgerstatus",
       "profileBodyApproved": "Se gjennom personlige opplysninger, firmaopplysninger og selgerforholdet ditt.",
-      "salesClosedAfterApproval": "Salgslenker forblir stengt til sertifisering og produktrettigheter er fullført."
+      "salesClosedAfterApproval": "Salgslenker forblir stengt til sertifisering og produktrettigheter er fullført.",
+      "commissionsTitle": "Mine provisjoner",
+      "commissionsIntro": "Følg avventende, opptjent og utbetalt provisjon fra registrerte salg. Utbetalingsdetaljer ligger i profilen din."
     }
   }
 }

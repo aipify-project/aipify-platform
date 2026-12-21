@@ -2060,7 +2060,9 @@
       "introApproved": "Din sælgeransøgning er godkendt. Fuldfør nødvendig oplæring og certificering, før salgslinks åbnes.",
       "statusLabelApproved": "Sælgerstatus",
       "profileBodyApproved": "Gennemgå dine personlige oplysninger, virksomhedsoplysninger og sælgerforhold.",
-      "salesClosedAfterApproval": "Salgslinks forbliver lukket, indtil certificering og produktrettigheder er fuldført."
+      "salesClosedAfterApproval": "Salgslinks forbliver lukket, indtil certificering og produktrettigheder er fuldført.",
+      "commissionsTitle": "Mine provisioner",
+      "commissionsIntro": "Følg afventende, optjent og udbetalt provision fra registrerede salg. Udbetalingsoplysninger ligger i din profil."
     }
   }
 }

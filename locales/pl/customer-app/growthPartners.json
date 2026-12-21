@@ -1654,7 +1654,9 @@
       "introApproved": "Twoje zgłoszenie sprzedawcy zostało zatwierdzone. Ukończ wymagane szkolenie i certyfikację, zanim otworzą się linki sprzedaży.",
       "statusLabelApproved": "Status sprzedawcy",
       "profileBodyApproved": "Sprawdź dane osobowe, dane firmy i relację sprzedawcy.",
-      "salesClosedAfterApproval": "Linki sprzedażowe pozostają zamknięte do ukończenia certyfikacji i praw produktowych."
+      "salesClosedAfterApproval": "Linki sprzedażowe pozostają zamknięte do ukończenia certyfikacji i praw produktowych.",
+      "commissionsTitle": "Moje prowizje",
+      "commissionsIntro": "Śledź oczekującą, naliczoną i wypłaconą prowizję z zarejestrowanych sprzedaży. Dane wypłaty pozostają w profilu."
     }
   },
   "partnerCertification": {

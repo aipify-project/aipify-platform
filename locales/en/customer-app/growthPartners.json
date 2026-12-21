@@ -2059,7 +2059,9 @@
       "linksHowItWorks": "Share the correct personal link. Attribution and commission follow the published terms for the selected program and product.",
       "linksEmpty": "No sales links have been created yet.",
       "statusLabelApproved": "Seller status",
-      "salesClosedAfterApproval": "Sales links stay closed until certification and product rights are complete."
+      "salesClosedAfterApproval": "Sales links stay closed until certification and product rights are complete.",
+      "commissionsTitle": "My commissions",
+      "commissionsIntro": "Follow pending, earned, and paid commission from registered sales. Payout details stay in your profile."
     }
   }
 }

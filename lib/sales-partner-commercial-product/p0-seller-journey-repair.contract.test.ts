@@ -44,6 +44,8 @@ assert.doesNotMatch(linksPage, /@\/app\/partners\/referrals\/links\/page/);
 assert.match(read("app/app/sales-partner/leads/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /renderAppSellerSection/);
+assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\/partners\/settlement\/page/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingTitle/);
 
 const competingApply = read("app/(kompis-sales)/certified-sales-partner/page.tsx");
@@ -147,7 +149,8 @@ assert.doesNotMatch(partnersLayout, /next=\/partners"/);
 assert.match(partnersLayout, /SellerAppDeniedNotice/);
 assert.doesNotMatch(partnersLayout, /AipifySystemNotice/);
 assert.match(read("lib/growth-partner-signup/canonical-seller-destination.ts"), /mapPartnersHrefToAppHost/);
-assert.match(read("app/app/sales-partner/commissions/page.tsx"), /partners\/settlement\/page/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /CertifiedSalesPartnerSettlementsPanel/);
+assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\/partners\/settlement\/page/);
 
 const bank = read("components/partners-portal/CertifiedSalesPartnerBankPanel.tsx");
 assert.doesNotMatch(bank, /#F7F6F3/);

@@ -2060,7 +2060,9 @@
       "introApproved": "Din säljaransökan är godkänd. Slutför nödvändig utbildning och certifiering innan säljlänkar öppnas.",
       "statusLabelApproved": "Säljarstatus",
       "profileBodyApproved": "Granska dina personuppgifter, företagsuppgifter och säljarrelationen.",
-      "salesClosedAfterApproval": "Säljlänkar förblir stängda tills certifiering och produkträttigheter är klara."
+      "salesClosedAfterApproval": "Säljlänkar förblir stängda tills certifiering och produkträttigheter är klara.",
+      "commissionsTitle": "Mina provisioner",
+      "commissionsIntro": "Följ väntande, intjänad och utbetald provision från registrerade försäljningar. Utbetalningsuppgifter finns i din profil."
     }
   }
 }

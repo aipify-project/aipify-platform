@@ -1540,7 +1540,9 @@
       "introApproved": "Tu solicitud de vendedor está aprobada. Completa la formación y la certificación necesarias antes de que se abran los enlaces de venta.",
       "statusLabelApproved": "Estado del vendedor",
       "profileBodyApproved": "Revisa tus datos personales, de empresa y de la relación de vendedor.",
-      "salesClosedAfterApproval": "Los enlaces de venta permanecen cerrados hasta completar la certificación y los derechos de producto."
+      "salesClosedAfterApproval": "Los enlaces de venta permanecen cerrados hasta completar la certificación y los derechos de producto.",
+      "commissionsTitle": "Mis comisiones",
+      "commissionsIntro": "Siga la comisión pendiente, obtenida y pagada de las ventas registradas. Los datos de pago permanecen en su perfil."
     }
   },
   "partnerCertification": {
