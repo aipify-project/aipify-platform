@@ -32,6 +32,7 @@ import {
   resolveAcademyCatalogTitle,
 } from "@/lib/certified-sales-partner/academy/product-labels";
 import { isCspShareLocale } from "@/lib/certified-sales-partner/share-locale";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import {
   CSP_SALES_MATERIAL_CATEGORIES,
   getPublishedProductImage,
@@ -1313,7 +1314,9 @@ export function CertifiedSalesPartnerMarketingPanel({
   const router = useRouter();
   const pathname = usePathname();
   const [product, setProduct] = useState<"kompis_web" | "kompis_bedrift" | "sales_partner">("kompis_web");
-  const [marketingLocale, setMarketingLocale] = useState<Locale>(isCspShareLocale(locale) ? locale : "en");
+  const [marketingLocale, setMarketingLocale] = useState<Locale>(
+    matchCustomerActiveLocale(locale) ?? "en",
+  );
   const [section, setSection] = useState<"tools" | "library">("tools");
   const [platforms, setPlatforms] = useState<CspSocialPlatform[]>([]);
   const [copyId, setCopyId] = useState<string | null>(null);

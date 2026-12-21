@@ -36,6 +36,7 @@ test("appLocaleOptions exposes all seven active customer locales", () => {
 test("coerceToAppLocale maps nb/nn to no", () => {
   assert.equal(coerceToAppLocale("nb-NO"), "no");
   assert.equal(coerceToAppLocale("nn"), "no");
+  assert.equal(coerceToAppLocale("en-US"), "en");
 });
 
 test("coerceToAppLocale maps ua to uk", () => {

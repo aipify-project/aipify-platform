@@ -10,7 +10,8 @@
  * catalog-based set. Platform-side publish/withdraw persistence does not exist yet, so the partner
  * UI must say the set is the approved bundle — not a live, admin-published library.
  */
-import { localeBlock as L, pickLocale, type CspLocaleBlock } from "./academy/types";
+import { localeBlock as L, pickLocaleDetails, type CspLocaleBlock } from "./academy/types";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 
 export const CSP_SALES_MATERIAL_CATEGORIES = [
   "product_images",
@@ -296,19 +297,24 @@ export type CspLocalizedSalesCopy = {
   tone: CspSalesCopyTone;
   text: string;
   version: number;
+  sourceLocale: string;
+  usedFallback: boolean;
 };
 
 /**
  * Published approved copy for one marketing language.
+ * Language variants such as `en-US` map to the supported locale.
  * Returns nothing when that language has no approved text. Does not fall back to English.
  */
 export function listPublishedSalesCopyForLocale(
   opts: { productKey: string; locale: string },
   registry: readonly CspSalesCopyItem[] = CSP_SALES_COPY_REGISTRY,
 ): CspLocalizedSalesCopy[] {
+  const locale = matchCustomerActiveLocale(opts.locale);
+  if (!locale) return [];
   return registry.flatMap((item) => {
     if (!item.published || item.productKey !== opts.productKey) return [];
-    const text = item.text[opts.locale as keyof CspLocaleBlock];
+    const text = item.text[locale];
     if (typeof text !== "string" || text.trim().length === 0) return [];
     return [
       {
@@ -317,25 +323,36 @@ export function listPublishedSalesCopyForLocale(
         tone: item.tone,
         text,
         version: item.version,
+        sourceLocale: locale,
+        usedFallback: false,
       },
     ];
   });
 }
 
-/** Published approved copy for a product, localized (English fallback). Never returns invented copy. */
+/**
+ * Published approved copy for a product.
+ * Keeps approved English fallback when a translation is missing, and marks that fallback
+ * so the text is not presented as a translation of the requested language.
+ */
 export function listPublishedSalesCopy(
   opts: { productKey: string; locale?: string },
   registry: readonly CspSalesCopyItem[] = CSP_SALES_COPY_REGISTRY,
 ): CspLocalizedSalesCopy[] {
   return registry
     .filter((item) => item.published && item.productKey === opts.productKey)
-    .map((item) => ({
-      id: item.id,
-      productKey: item.productKey,
-      tone: item.tone,
-      text: pickLocale(item.text, opts.locale ?? "en"),
-      version: item.version,
-    }));
+    .map((item) => {
+      const picked = pickLocaleDetails(item.text, opts.locale ?? "en");
+      return {
+        id: item.id,
+        productKey: item.productKey,
+        tone: item.tone,
+        text: picked.text,
+        version: item.version,
+        sourceLocale: picked.resolvedLocale,
+        usedFallback: picked.usedFallback,
+      };
+    });
 }
 
 /** The registered product visual for a product (png), or `null` when none is published. */
