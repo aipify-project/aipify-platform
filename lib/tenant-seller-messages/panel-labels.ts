@@ -6,6 +6,8 @@ export type TenantSellerMessagesPanelLabels = {
   subtitle: string;
   emptyTitle: string;
   emptyBody: string;
+  sellerEmptyBody: string;
+  askKompis: string;
   loadError: string;
   retry: string;
   unreadBadge: string;
@@ -57,12 +59,13 @@ function asRecord(v: unknown): Record<string, unknown> {
 export async function getTenantSellerMessagesPanelLabels(
   locale: Locale,
 ): Promise<TenantSellerMessagesPanelLabels> {
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["core"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure"]);
   const customerApp = asRecord((dict as { customerApp?: unknown }).customerApp);
   const root = asRecord(
     customerApp.tenantSellerMessages ??
       (dict as { tenantSellerMessages?: unknown }).tenantSellerMessages,
   );
+  const knowledge = asRecord(asRecord(customerApp.portalStructure).knowledge);
   const errors = asRecord(root.errors);
   const folders = asRecord(root.folders);
   const actions = asRecord(root.actions);
@@ -74,6 +77,11 @@ export async function getTenantSellerMessagesPanelLabels(
     subtitle: str(panel.subtitle, "Stay in touch with your seller team."),
     emptyTitle: str(panel.emptyTitle, "No messages yet"),
     emptyBody: str(panel.emptyBody, "Start a conversation with an authorised seller."),
+    sellerEmptyBody: str(
+      panel.sellerEmptyBody,
+      "When the recruiting company sends you a message, it appears here. You can reply when a conversation exists.",
+    ),
+    askKompis: str(knowledge.askCompanion, "Get help from Buddy"),
     loadError: str(panel.loadError, "Messages could not be loaded. Try again."),
     retry: str(panel.retry, "Try again"),
     unreadBadge: str(panel.unreadBadge, "Unread"),

@@ -1,0 +1,47 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_3_V7_PENDING_SELLER_MESSAGES_INBOX_STAGING_YES_PACK
+21 December 2026
+Environment: Staging first
+Project ref expected: auedugihkduoaikfusqe
+Do not apply to Production from this pack.
+Do not apply without the exact YES token below.
+
+PURPOSE
+Pending seller statuses cannot list or reply in the existing recruiter inbox
+because message RPCs use _csp_messages_portal_status_ok, which allows only
+approved, active, certified, and in_academy.
+This candidate adds an inbox-only status helper so pending applicants can read
+decision/info messages and reply on an existing own thread.
+Sales materials and avatar stay on the current operative status gate.
+Pending sellers cannot start a new thread.
+
+ORDERED SQL
+1. Apply
+   docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.sql
+   SHA256 7f25925339789fd705168b2fa96b10f47b86b440d938ee3a4448321ffc0c84db
+2. Verify
+   docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.verify.sql
+   SHA256 4d75ce600cefdaa1645f80de62423e8213877aa221e3c1077cf45836f6e4835e
+3. Authz
+   docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.authz.sql
+   SHA256 91a546c5c74379222cef68066fbb7c7d1b1694a3ea2dba89c4679c2b20c9b90e
+
+ROLLBACK / RECOVERY
+docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.rollback.sql
+SHA256 4301840aa2463be214da1422a4aca6d666bc6f964f4e6cae19896d182e9d54d1
+Rollback restores the live message functions and drops the inbox helper.
+
+COMMIT
+c107222c68774b8b5e4aca96f0f153aca6ff0228
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221024500_csp_pending_seller_messages_inbox_v1.rollback.sql
+
+PRECONDITIONS
+- Staging currently has zero growth_partner_app_profiles; do not fabricate fixtures
+- No Production apply
+- No fake inbound messages or bulk send
+
+EXACT YES TOKEN
+YES_CSP_PENDING_SELLER_MESSAGES_INBOX_V1_STAGING

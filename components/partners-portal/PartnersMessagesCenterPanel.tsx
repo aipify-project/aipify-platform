@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Archive, ArrowLeft, Inbox, MessageSquare, PauseCircle, Send, Trash2 } from "lucide-react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { AipifyShellClasses } from "@/lib/design/light-enterprise-theme";
 import type { PartnersPortalMessagesLabels } from "@/lib/partners-portal/shell-labels";
 import {
@@ -300,19 +301,17 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
 
   async function sendReply() {
     const text = reply.trim();
-    if (!text || sending) return;
+    const threadId = selected?.threadId?.trim() ?? "";
+    if (!text || sending || !threadId) return;
     setSending(true);
     setSendNotice(null);
     try {
-      const latestAdmin =
-        threadMessages.find((m) => m.direction === "admin_to_partner") ??
-        messages.find((m) => m.direction === "admin_to_partner");
       const res = await fetch("/api/certified-sales-partner/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           body: text,
-          thread_id: selected?.threadId ?? latestAdmin?.thread_id ?? null,
+          thread_id: threadId,
           idempotency_key: `partner-reply-${Date.now()}`,
         }),
       });
@@ -334,8 +333,8 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
     }
   }
 
-  // Always expose send when inbox is usable — do not hide composer behind thread selection.
-  const showComposer = phase === "ready" || phase === "empty";
+  const showComposer =
+    phase === "ready" && Boolean(selected) && folder !== "archive" && folder !== "trash";
   const notificationsHref = mapPartnersHrefToAppHost("/partners/account/notifications");
 
   return (
@@ -389,7 +388,14 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
 
       {phase === "empty" ? (
         <AipifyAlert tone="info" title={labels.emptyTitle}>
-          {labels.emptyBody}
+          <p>{labels.emptyBody}</p>
+          <button
+            type="button"
+            className="mt-3 inline-flex min-h-[44px] items-center rounded-xl border border-aipify-border bg-white px-4 py-2 text-sm font-semibold text-aipify-text hover:border-aipify-companion/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-aipify-focus"
+            onClick={() => dispatchOpenKompis(labels.askKompis)}
+          >
+            {labels.askKompis}
+          </button>
         </AipifyAlert>
       ) : null}
 
@@ -598,7 +604,7 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
                     })}
                   </ul>
 
-                  {showComposer && folder !== "archive" && folder !== "trash" ? (
+                  {showComposer ? (
                     <div className="space-y-3 border-t border-[#E8E4F2] pt-4">
                       <h3 className="text-sm font-semibold text-aipify-text">{labels.replyTitle}</h3>
                       <label className="block text-sm">
@@ -640,34 +646,6 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
         </div>
       ) : null}
 
-      {showComposer && folder !== "archive" && folder !== "trash" && (phase === "empty" || !selected) ? (
-        <section className={`${AipifyShellClasses.surfaceCard} space-y-3 p-5`}>
-          <h2 className="text-base font-semibold text-aipify-text">{labels.replyTitle}</h2>
-          <label className="block text-sm">
-            <span className="sr-only">{labels.replyPlaceholder}</span>
-            <textarea
-              value={reply}
-              onChange={(e) => setReply(e.target.value)}
-              rows={4}
-              maxLength={20000}
-              placeholder={labels.replyPlaceholder}
-              className="w-full rounded-xl border border-aipify-border bg-white px-3 py-2 text-aipify-text"
-            />
-          </label>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              disabled={sending || !reply.trim()}
-              onClick={() => void sendReply()}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#7C3AED] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] disabled:opacity-50"
-            >
-              <Send className="h-4 w-4" aria-hidden />
-              {sending ? labels.sending : labels.sendReply}
-            </button>
-            {sendNotice ? <p className="text-sm text-aipify-text-secondary">{sendNotice}</p> : null}
-          </div>
-        </section>
-      ) : null}
     </div>
   );
 }

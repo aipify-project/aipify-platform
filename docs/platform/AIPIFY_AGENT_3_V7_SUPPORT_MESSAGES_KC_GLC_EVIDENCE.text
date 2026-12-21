@@ -1,0 +1,44 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE
+Parent: AIPIFY_V7_APPROVED_SELLER_COMPLETE_PRODUCTION_FUNCTIONAL_CLOSURE
+Agent 1 collects the shared V7 RESULT. This file is Agent 3 evidence only.
+
+OVERALL_COMPLETE=false
+CODE_LIVE=false until this ordinary branch is merged and Production Ready.
+FUNCTIONAL_COMPLETE=false
+
+READ-ONLY PRODUCTION SNAPSHOT
+Support paid gate remains true. Seller support helper remains false.
+Published APP knowledge reader RPC remains false.
+Optional application field writer remains false.
+Approved seller locale: application preferred locale missing, user preferred locale no, organization default en.
+Approved seller CSP status active. Recruiter message count 0.
+Last decision metadata is a single approved event. Owner approval mail was not resent.
+Published APP FAQ eligible count 3. Norwegian published APP FAQ 0.
+KC reader CTE repair remains unapplied.
+
+ORDINARY CODE IN THIS BRANCH
+Decision mail loads recipient locale from application preference, then APP user locale, then organization default. Admin browser language is not used.
+Norwegian approval copy uses the owner-approved congratulations, Academy next step, Kompis help, SEL/reference, and Aipify works for you.
+English approval copy uses Buddy.
+Seller messages empty copy is no longer certification-only. Reply requires a selected conversation. API reply requires an existing own thread.
+Uncertified sellers can preview published marketing templates without a personal sales link. Send still requires the link and certification.
+Email template preview uses Kompis Bedrift and Sales Partner labels. Unpublished Bedrift drafts no longer say Buddy Business.
+Messages empty states open contextual Kompis/Buddy help in place.
+
+PROTECTED — NOT APPLIED
+Production support: YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION
+Pending seller inbox Staging: YES_CSP_PENDING_SELLER_MESSAGES_INBOX_V1_STAGING
+KC reader CTE repair Staging YES remains outstanding.
+Optional application field writer Staging YES remains outstanding.
+Norwegian APP FAQ publish remains a content YES.
+
+I18N
+New seller message empty copy and Kompis help labels are present in no/sv/da/en/es/pl/uk.
+validate:app-i18n strict completeness passed.
+validate:app-i18n:release --base 3c4d1c266c1531b0cb6ba80e89c93f216744ba9d failed because touching English customer-app/core.json marks the whole core namespace and reports pre-existing English-identical Norwegian strings.
+
+COORDINATION
+Agent 1: decision event remains single approved; do not resend owner mail.
+Agent 2: support denial is still the Production paid gate until the Production YES.
+Agent 7: Bedrift and Sales Partner marketing templates remain unpublished; Agent 3 preview/send gates do not publish content.

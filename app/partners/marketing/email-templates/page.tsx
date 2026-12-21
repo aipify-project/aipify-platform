@@ -67,6 +67,7 @@ export default async function PartnersMarketingEmailTemplatesPage() {
     products: {
       kompis_web: t("partnersPortal.certifiedSalesPartner.marketing.filterKompisWeb"),
       kompis_bedrift: t("partnersPortal.certifiedSalesPartner.marketing.filterKompisBedrift"),
+      sales_partner: t("partnersPortal.certifiedSalesPartner.academyHub.salesPartner"),
     },
   };
 

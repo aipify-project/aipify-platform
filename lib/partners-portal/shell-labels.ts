@@ -201,6 +201,7 @@ export type PartnersPortalMessagesLabels = {
   noSelectionBody: string;
   unread: string;
   openRelated: string;
+  askKompis: string;
 };
 
 export function buildPartnersPortalMessagesLabels(t: Translator): PartnersPortalMessagesLabels {
@@ -247,5 +248,6 @@ export function buildPartnersPortalMessagesLabels(t: Translator): PartnersPortal
     noSelectionBody: t(`${m}.noSelectionBody`),
     unread: t(`${m}.unread`),
     openRelated: t(`${m}.openRelated`),
+    askKompis: t(`${m}.askKompis`),
   };
 }

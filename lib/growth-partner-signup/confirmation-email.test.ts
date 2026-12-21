@@ -48,6 +48,61 @@ test("decision emails stay localized in active seller locales", () => {
   }
 });
 
+test("Norwegian approval copy uses recipient greeting, company and Academy next step", () => {
+  const rendered = renderGpSellerConfirmationEmail("application_approved", "no", {
+    name: "Kari Nordmann",
+    recruitingCompany: "Aipify Group AS",
+    applicationReference: "AIP-000099",
+    status: "approved",
+  });
+  assert.match(rendered.text, /Gratulerer, Kari Nordmann! Din selgersøknad er godkjent/);
+  assert.match(rendered.text, /Velkommen som selger hos Aipify Group AS/);
+  assert.match(rendered.text, /Aipify Academy/);
+  assert.match(rendered.text, /Kompis/);
+  assert.match(rendered.text, /AIP-000099/);
+  assert.match(rendered.text, /Godkjent/);
+  assert.match(rendered.text, /sales-partner\/academy/);
+  assert.doesNotMatch(rendered.text, /Your Aipify seller application was approved/);
+  assert.doesNotMatch(rendered.text, /provisjon garantert|earnings guaranteed/i);
+  assert.match(rendered.text, /Aipify works for you/);
+});
+
+test("English approval copy uses Buddy, not Kompis", () => {
+  const rendered = renderGpSellerConfirmationEmail("application_approved", "en", {
+    name: "Alex Example",
+    recruitingCompany: "Aipify Group AS",
+    applicationReference: "AIP-000099",
+    status: "approved",
+  });
+  assert.match(rendered.text, /Ask Buddy if you have questions/);
+  assert.doesNotMatch(rendered.text, /Ask Kompis/);
+});
+
+test("lifecycle seller emails stay localized beyond the decision kinds", () => {
+  const english = {
+    welcome_seller: "Welcome to the Aipify seller program",
+    academy_onboarding: "Start your Aipify Academy onboarding",
+    certification_completed: "Certification completed",
+    seller_access_activated: "Seller access activated",
+  } as const;
+  for (const locale of ["no", "sv", "da", "pl", "uk", "es"] as const) {
+    for (const kind of [
+      "welcome_seller",
+      "academy_onboarding",
+      "certification_completed",
+      "seller_access_activated",
+    ] as const) {
+      const rendered = renderGpSellerConfirmationEmail(kind, locale, {
+        name: "Alex Example",
+        recruitingCompany: "Aipify Group AS",
+        applicationReference: "AIP-000099",
+        status: "approved",
+      });
+      assert.notEqual(rendered.subject, english[kind], `${locale} ${kind}`);
+    }
+  }
+});
+
 test("admin notify copy points to Platform sellers admin", () => {
   const rendered = renderGpSellerConfirmationEmail("admin_new_application", "en", {
     applicationReference: "AIP-000099",

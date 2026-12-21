@@ -1,0 +1,48 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_3_V7_SUPPORT_PRODUCTION_YES_PACK
+21 December 2026
+Environment: Production only after Staging PASS
+Project ref expected: qbcqoixhrvhnuwphefvw
+Do not apply without the exact YES token below.
+This pack does not authorize mail, payments, Auth-policy, or seller application mutation.
+
+PURPOSE
+Production /app/support/requests still calls _apsr271_access_context, which still
+calls the paid APP license gate. Staging already runs the support-specific helper.
+This Production candidate matches the Staging-applied support helper:
+- skip the paid license gate for support only
+- resolve tenant, then seller profile company fallback
+- deny suspended customers
+- own tickets unless org manager
+
+ORDERED SQL
+1. Apply
+   docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.sql
+   SHA256 8785f16ed58eb45bfbd1b1ab2bf9fd2faf0c9c67fd9ad3063a5cecfe65f2ede2
+2. Verify
+   docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.verify.sql
+   SHA256 2ade8ee622f147d0aeac856efb4f58e5f1101d43e9b8edca40ee4a0b7fb725e8
+3. Authz
+   docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.authz.sql
+   SHA256 55c724d3a072ed641f24f0e173ff020a9cb2fb1b78096e5d51d37ac493df9aac
+
+ROLLBACK / RECOVERY
+docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.rollback.sql
+SHA256 8394726a4010be3897821010ba31ca9ffd24050143e1815d71c967ba8f8bcd33
+Rollback restores the paid APP license gate on support access and drops the seller company helper.
+
+COMMIT
+c107222c68774b8b5e4aca96f0f153aca6ff0228
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.sql
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.verify.sql
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.authz.sql
+https://github.com/aipify-project/aipify-platform/blob/c107222c68774b8b5e4aca96f0f153aca6ff0228/docs/platform/sql-candidates/20261221023000_app_support_access_without_paid_license_v1_production.rollback.sql
+
+PRECONDITIONS
+- Staging ref auedugihkduoaikfusqe already has seller helper true and paid gate false
+- Production currently has seller helper false and paid gate true
+- No Production apply from this pack without exact YES
+- No seller account creation, approval resend, or cleanup
+
+EXACT YES TOKEN
+YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION

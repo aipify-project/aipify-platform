@@ -1,5 +1,7 @@
 /** Marketing email template contract for Aipify’s own Certified Sales Partners. */
 
+import { CUSTOMER_ACTIVE_LOCALE_ORDER } from "@/lib/i18n/customer-active-locale-registry";
+
 export const CSP_EMAIL_TEMPLATE_TYPES = [
   "product_introduction",
   "follow_up",
@@ -8,11 +10,11 @@ export const CSP_EMAIL_TEMPLATE_TYPES = [
 ] as const;
 export type CspEmailTemplateType = (typeof CSP_EMAIL_TEMPLATE_TYPES)[number];
 
-export const CSP_EMAIL_TEMPLATE_PRODUCTS = ["kompis_web", "kompis_bedrift"] as const;
+export const CSP_EMAIL_TEMPLATE_PRODUCTS = ["kompis_web", "kompis_bedrift", "sales_partner"] as const;
 export type CspEmailTemplateProduct = (typeof CSP_EMAIL_TEMPLATE_PRODUCTS)[number];
 
 /** Marketing language — never silent-fallback to English when missing. */
-export const CSP_EMAIL_TEMPLATE_LOCALES = ["en", "no", "sv", "da", "pl", "uk", "es"] as const;
+export const CSP_EMAIL_TEMPLATE_LOCALES = CUSTOMER_ACTIVE_LOCALE_ORDER;
 export type CspEmailTemplateLocale = (typeof CSP_EMAIL_TEMPLATE_LOCALES)[number];
 
 export const CSP_EMAIL_PLACEHOLDERS = [

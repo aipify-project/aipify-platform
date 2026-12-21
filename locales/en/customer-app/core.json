@@ -8159,7 +8159,8 @@
       "folderDrafts": "Drafts",
       "folderScheduled": "Scheduled",
       "sellersUnavailable": "Seller count opens with the authoritative directory.",
-      "announcementsCountUnavailable": "Announcement counts appear when company announcements are available for this organisation."
+      "announcementsCountUnavailable": "Announcement counts appear when company announcements are available for this organisation.",
+      "sellerEmptyBody": "When the recruiting company sends you a message, it appears here. You can reply when a conversation exists."
     }
   }
 }

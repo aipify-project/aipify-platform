@@ -1147,7 +1147,8 @@
       "folderDrafts": "Borradores",
       "folderScheduled": "Programado",
       "sellersUnavailable": "El recuento de vendedores se abre con el directorio autoritativo.",
-      "announcementsCountUnavailable": "El recuento de anuncios aparece cuando los anuncios de la empresa están disponibles para la organización."
+      "announcementsCountUnavailable": "El recuento de anuncios aparece cuando los anuncios de la empresa están disponibles para la organización.",
+      "sellerEmptyBody": "Cuando la empresa reclutadora te envíe un mensaje, aparecerá aquí. Puedes responder cuando exista una conversación."
     }
   },
   "websiteKompisConnection": {
