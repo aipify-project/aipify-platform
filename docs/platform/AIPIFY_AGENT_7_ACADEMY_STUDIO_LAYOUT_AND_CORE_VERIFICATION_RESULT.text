@@ -215,7 +215,8 @@ Design changes:
   Overview keeps compact rows and live KPI counts from the current Studio scope.
   Filters now have visible labels. Status uses AipifyStatusBadge. Page range is shown.
   Details use two desktop columns. Course image save stays separate from course-detail save.
-  Cover upload shows preview, progress, and fail-closed storage-pending errors.
+  Cover upload shows preview, byte progress, and concrete rejection errors.
+  Prepare remains a dry-run plan. Translate with Kompis reports that paid translation is closed.
   Learner illustrations remain fallback until a published Core cover exists.
   Chapters auto-select the first chapter. Empty lists offer create first chapter.
   Move/remove use compact icon actions with aria labels and remove confirmation.
@@ -230,7 +231,8 @@ Design changes:
   Kompis help opens in place.
 
 Verification:
-  origin/main 942dbee9592c2de775002c6f62354b5543d5fc4d
+  origin/main d4858027d82b71bddc53da64ab8d7030078cfe8e
+  Pull request https://github.com/aipify-project/aipify-platform/pull/1461
   tsc --noEmit PASS
   owner-qa-design-v2, exam-rules, studio-media, v6-functional-closure contract tests PASS
   npm run validate:app-i18n:release -- --base 942dbee9592c2de775002c6f62354b5543d5fc4d PASS

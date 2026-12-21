@@ -23,6 +23,9 @@ test("Studio details keep dedicated course-image save and two-column desktop lay
   assert.match(workspace, /saveExamRules/);
   assert.match(cover, /courseCoverSave/);
   assert.match(cover, /coverStoragePending/);
+  assert.match(cover, /coverUploadingProgress/);
+  assert.match(cover, /coverUploadTooLarge/);
+  assert.match(cover, /XMLHttpRequest/);
   assert.match(cover, /aspect-video/);
 });
 
@@ -59,4 +62,6 @@ test("Studio language workspace uses GLC metadata and honest translation status"
   assert.match(workspace, /languageCatalogFallback/);
   assert.match(workspace, /flagSrc/);
   assert.match(workspace, /paid_translation_allowed|\/api\/academy-studio\/translate/);
+  assert.match(workspace, /translationPaidClosed/);
+  assert.match(workspace, /"translate"/);
 });

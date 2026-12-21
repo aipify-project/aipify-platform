@@ -290,7 +290,7 @@ export function AcademyStudioCourseWorkspace({
     });
   };
 
-  const prepareLanguage = async (targetLocale: string) => {
+  const prepareLanguage = async (targetLocale: string, action: "prepare" | "translate") => {
     setTranslationBusy(true);
     try {
       const res = await fetch("/api/academy-studio/translate", {
@@ -316,7 +316,11 @@ export function AcademyStudioCourseWorkspace({
         "{count}",
         String(data.plan?.unitCount ?? 0),
       );
-      onNotice(`${ready} ${labels.translationReviewRequired ?? ""}`.trim(), "info");
+      const paidClosed =
+        action === "translate" && data.paid_translation_allowed !== true
+          ? labels.translationPaidClosed ?? labels.translationReviewRequired ?? ""
+          : labels.translationReviewRequired ?? "";
+      onNotice(`${ready} ${paidClosed}`.trim(), action === "translate" ? "warning" : "info");
     } finally {
       setTranslationBusy(false);
     }
@@ -537,6 +541,7 @@ export function AcademyStudioCourseWorkspace({
             <AcademyStudioCoverEditor
               course={course}
               labels={labels}
+              locale={locale}
               surface={surface}
               busy={busyId === course.id}
               onCenter={onCenter}
@@ -727,7 +732,7 @@ export function AcademyStudioCourseWorkspace({
                               type="button"
                               disabled={translationBusy || busyId === course.id}
                               className="text-xs font-medium text-indigo-700 disabled:opacity-50"
-                              onClick={() => void prepareLanguage(row.id)}
+                              onClick={() => void prepareLanguage(row.id, "prepare")}
                             >
                               {labels.languagePrepareAction ?? labels.prepareLanguageVersion ?? labels.table.language}
                             </button>
@@ -735,7 +740,7 @@ export function AcademyStudioCourseWorkspace({
                               type="button"
                               disabled={translationBusy || busyId === course.id}
                               className="text-xs font-medium text-indigo-700 disabled:opacity-50"
-                              onClick={() => void prepareLanguage(row.id)}
+                              onClick={() => void prepareLanguage(row.id, "translate")}
                             >
                               {labels.languageTranslateAction ?? labels.prepareLanguageVersion ?? labels.table.language}
                             </button>
@@ -774,7 +779,7 @@ export function AcademyStudioCourseWorkspace({
                       <td className="px-2 py-2 text-gray-900">{row.preview}</td>
                       <td className="px-2 py-2">
                         <a href={row.href} className="font-medium text-[#7C3AED]" rel="noreferrer" target="_blank">
-                          {labels.previewCourse ?? labels.table.actions}
+                          {labels.materialsOpen ?? labels.previewCourse ?? labels.table.actions}
                         </a>
                       </td>
                     </tr>

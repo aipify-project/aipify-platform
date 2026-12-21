@@ -307,6 +307,13 @@ export type AcademyStudioLabels = {
   coverStoragePending?: string;
   coverUploaded?: string;
   coverUploading?: string;
+  coverUploadingProgress?: string;
+  coverUploadTooLarge?: string;
+  coverUploadUnsupported?: string;
+  coverUploadEmpty?: string;
+  coverUploadUnavailable?: string;
+  coverUploadForbidden?: string;
+  coverUploadFailed?: string;
   examCountNotConfigured?: string;
   examCountNotConfiguredHelp?: string;
   examLegacyDrawHelp?: string;
@@ -356,11 +363,13 @@ export type AcademyStudioLabels = {
   languageStatusNotTranslated?: string;
   languagePrepareAction?: string;
   languageTranslateAction?: string;
+  translationPaidClosed?: string;
   materialsType?: string;
   materialsPreview?: string;
   materialsFile?: string;
   materialsImage?: string;
   materialsLink?: string;
+  materialsOpen?: string;
   publishStatus?: string;
   publishAudience?: string;
   publishLanguageStatus?: string;

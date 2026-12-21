@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { AipifyAlert } from "@/components/partners-portal/design/AipifyAlert";
 import type { AcademyCourse, AcademyStudioLabels } from "@/lib/academy-studio";
+import { formatLedgerPercent, ledgerNumericText } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 
 type Props = {
   course: AcademyCourse;
   labels: AcademyStudioLabels;
+  locale: string;
   surface: string;
   busy: boolean;
   onCenter: (center: unknown) => void;
@@ -14,9 +16,51 @@ type Props = {
   onDirtyChange?: (dirty: boolean) => void;
 };
 
+function coverUploadErrorMessage(code: string | undefined, labels: AcademyStudioLabels): string {
+  if (code === "too_large") return labels.coverUploadTooLarge ?? labels.coverUploadFailed ?? labels.saveFailed ?? labels.youDecide;
+  if (code === "unsupported_type" || code === "svg_rejected") {
+    return labels.coverUploadUnsupported ?? labels.coverUploadFailed ?? labels.saveFailed ?? labels.youDecide;
+  }
+  if (code === "empty") return labels.coverUploadEmpty ?? labels.coverUploadFailed ?? labels.saveFailed ?? labels.youDecide;
+  if (code === "upload_unavailable") {
+    return labels.coverUploadUnavailable ?? labels.coverUploadFailed ?? labels.saveFailed ?? labels.youDecide;
+  }
+  if (code === "Forbidden") return labels.coverUploadForbidden ?? labels.coverUploadFailed ?? labels.saveFailed ?? labels.youDecide;
+  return labels.coverUploadFailed ?? labels.saveFailed ?? labels.youDecide;
+}
+
+function uploadCourseImage(form: FormData, onProgress: (percent: number | null) => void) {
+  return new Promise<{ ok: boolean; imageUrl?: string; error?: string }>((resolve) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", "/api/academy-studio/media/upload");
+    xhr.upload.onprogress = (event) => {
+      if (!event.lengthComputable || event.total <= 0) {
+        onProgress(null);
+        return;
+      }
+      onProgress(Math.max(0, Math.min(100, Math.round((event.loaded / event.total) * 100))));
+    };
+    xhr.onload = () => {
+      try {
+        const data = JSON.parse(xhr.responseText || "{}") as { image_url?: string; error?: string };
+        if (xhr.status >= 200 && xhr.status < 300 && data.image_url) {
+          resolve({ ok: true, imageUrl: data.image_url });
+          return;
+        }
+        resolve({ ok: false, error: data.error });
+      } catch {
+        resolve({ ok: false, error: "upload_failed" });
+      }
+    };
+    xhr.onerror = () => resolve({ ok: false, error: "upload_unavailable" });
+    xhr.send(form);
+  });
+}
+
 export function AcademyStudioCoverEditor({
   course,
   labels,
+  locale,
   surface,
   busy,
   onCenter,
@@ -27,8 +71,10 @@ export function AcademyStudioCoverEditor({
   const [coverAlt, setCoverAlt] = useState(course.cover_alt ?? "");
   const [coverCaption, setCoverCaption] = useState(course.cover_caption ?? "");
   const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
   const [storagePending, setStoragePending] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   const dirty =
     coverUrl !== (course.cover_url ?? "") ||
@@ -39,6 +85,7 @@ export function AcademyStudioCoverEditor({
     setCoverUrl(course.cover_url ?? "");
     setCoverAlt(course.cover_alt ?? "");
     setCoverCaption(course.cover_caption ?? "");
+    setUploadError(null);
   }, [course.cover_alt, course.cover_caption, course.cover_url, course.id]);
 
   useEffect(() => {
@@ -121,26 +168,28 @@ export function AcademyStudioCoverEditor({
             form.set("course_id", course.id);
             form.set("file", file);
             setUploading(true);
-            void fetch("/api/academy-studio/media/upload", { method: "POST", body: form })
-              .then(async (res) => {
-                const data = (await res.json().catch(() => ({}))) as {
-                  image_url?: string;
-                  error?: string;
-                };
-                if (!res.ok || !data.image_url) {
-                  onNotice(
-                    labels.chapterImageUploadUnavailable ?? labels.saveFailed ?? labels.youDecide,
-                    "error",
-                  );
+            setUploadProgress(0);
+            setUploadError(null);
+            void uploadCourseImage(form, setUploadProgress)
+              .then((result) => {
+                if (!result.ok || !result.imageUrl) {
+                  const message = coverUploadErrorMessage(result.error, labels);
+                  setUploadError(message);
+                  onNotice(message, "error");
                   return;
                 }
-                setCoverUrl(data.image_url);
+                setCoverUrl(result.imageUrl);
                 onNotice(labels.coverUploaded ?? labels.saved ?? labels.youDecide, "info");
               })
               .catch(() => {
-                onNotice(labels.chapterImageUploadUnavailable ?? labels.saveFailed ?? labels.youDecide, "error");
+                const message = coverUploadErrorMessage("upload_unavailable", labels);
+                setUploadError(message);
+                onNotice(message, "error");
               })
-              .finally(() => setUploading(false));
+              .finally(() => {
+                setUploading(false);
+                setUploadProgress(null);
+              });
           }}
         />
       </label>
@@ -191,7 +240,17 @@ export function AcademyStudioCoverEditor({
           {labels.courseCoverRemove ?? labels.removeChapter}
         </button>
       </div>
-      {uploading ? <AipifyAlert tone="info">{labels.coverUploading ?? labels.loading}</AipifyAlert> : null}
+      {uploading ? (
+        <AipifyAlert tone="info">
+          {uploadProgress == null
+            ? labels.coverUploading ?? labels.loading
+            : (labels.coverUploadingProgress ?? labels.coverUploading ?? "{percent}").replace(
+                "{percent}",
+                ledgerNumericText(formatLedgerPercent(uploadProgress, locale), labels.numericUnverified ?? ""),
+              )}
+        </AipifyAlert>
+      ) : null}
+      {uploadError ? <AipifyAlert tone="danger">{uploadError}</AipifyAlert> : null}
     </div>
   );
 }
