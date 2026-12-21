@@ -62,11 +62,11 @@ Rollback is nondestructive. The restored column stays.
 History is not deleted.
 
 GitHub commit SHA
-  9995df67beb89f293004181966e19e52fb0b8e79
+  94c6079073fb88cc648cf32e17e8a4772aeb1119
   Original candidate commit 7d753a0a3a51e678a2b40ad98190e0d9f8ce6388
-  https://github.com/aipify-project/aipify-platform/blob/9995df67beb89f293004181966e19e52fb0b8e79/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/9995df67beb89f293004181966e19e52fb0b8e79/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/9995df67beb89f293004181966e19e52fb0b8e79/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/9995df67beb89f293004181966e19e52fb0b8e79/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/9995df67beb89f293004181966e19e52fb0b8e79/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_YES_PACK.text
-  https://github.com/aipify-project/aipify-platform/blob/9995df67beb89f293004181966e19e52fb0b8e79/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/94c6079073fb88cc648cf32e17e8a4772aeb1119/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c6079073fb88cc648cf32e17e8a4772aeb1119/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c6079073fb88cc648cf32e17e8a4772aeb1119/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/94c6079073fb88cc648cf32e17e8a4772aeb1119/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/94c6079073fb88cc648cf32e17e8a4772aeb1119/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/94c6079073fb88cc648cf32e17e8a4772aeb1119/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
