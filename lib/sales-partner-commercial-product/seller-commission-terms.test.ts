@@ -5,7 +5,9 @@ import {
   assertTermsAreNotCommissionEngine,
   evaluateRecruitmentTermsGate,
   hashSellerCommissionTermsBody,
+  normalizeTermsLocale,
   parseSellerCommissionTermsDocument,
+  resolveSellerCommissionTermsLocale,
   sellerRequiresTermsReacceptance,
   SELLER_COMMISSION_TERMS_CONTRACT_ID,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
@@ -21,6 +23,14 @@ import {
   sellerCommissionTermsBodyIsEmpty,
 } from "./seller-commission-terms-sanitize";
 
+assert.equal(normalizeTermsLocale("en-US"), "en");
+assert.equal(normalizeTermsLocale("nb-NO"), "no");
+assert.equal(normalizeTermsLocale("nn"), "no");
+assert.equal(normalizeTermsLocale("pl"), "pl");
+assert.equal(normalizeTermsLocale("fr-FR"), null);
+assert.equal(resolveSellerCommissionTermsLocale("en-US", "no"), "en");
+assert.equal(resolveSellerCommissionTermsLocale("", "nb-NO"), "no");
+assert.equal(resolveSellerCommissionTermsLocale("fr-FR", "en"), null);
 assert.equal(SELLER_COMMISSION_TERMS_CONTRACT_ID, "sales_partner_seller_commission_terms_v1");
 assert.equal(SELLER_COMMISSION_TERMS_WRITES_ACTIVATED, false);
 assert.equal(
@@ -65,6 +75,21 @@ assert.equal(finance.ratesSource, "product_variant_billing_interval_core");
     idempotencyKey: "k1",
   });
   assert.equal(good.ok, true);
+  const regional = validateSellerCommissionTermsDraft({
+    title: "Acme seller terms",
+    locale: "nb-NO",
+    bodyHtml: "<h2>Commission</h2><p>Product rates apply.</p>",
+    idempotencyKey: "k1",
+  });
+  assert.equal(regional.ok, true);
+  if (regional.ok) assert.equal(regional.value.locale, "no");
+  const unsupported = validateSellerCommissionTermsDraft({
+    title: "Acme seller terms",
+    locale: "fr-FR",
+    bodyHtml: "<h2>Commission</h2><p>Product rates apply.</p>",
+    idempotencyKey: "k1",
+  });
+  assert.equal(unsupported.ok, false);
   if (good.ok) {
     assert.equal(good.value.contentHash.length, 64);
     assert.equal(
@@ -273,6 +298,23 @@ const publicView: SellerCommissionTermsPublicView = {
   );
   assert.match(termsRoute, /withCompanyDisplayName/);
   assert.match(termsRoute, /workspace_name/);
+  assert.match(termsRoute, /resolveSellerCommissionTermsLocale/);
+  assert.match(termsRoute, /missing_locale_copy/);
+
+  const publicTermsRoute = readFileSync(
+    join(root, "app/api/public/sales-partner/seller-commission-terms/route.ts"),
+    "utf8",
+  );
+  assert.match(publicTermsRoute, /resolveSellerCommissionTermsLocale/);
+  assert.match(publicTermsRoute, /missing_locale_copy/);
+  assert.doesNotMatch(publicTermsRoute, /toLowerCase\(\)/);
+
+  const sellerViewRoute = readFileSync(
+    join(root, "app/api/app/sales-partner/seller-commission-terms/seller-view/route.ts"),
+    "utf8",
+  );
+  assert.match(sellerViewRoute, /resolveSellerCommissionTermsLocale/);
+  assert.match(sellerViewRoute, /missing_locale_copy/);
 
   const reacceptRoute = readFileSync(
     join(root, "app/api/app/sales-partner/seller-commission-terms/reaccept/route.ts"),
