@@ -143,6 +143,7 @@ for (const file of [
   "app/app/settings/sales-partner/branding/page.tsx",
   "lib/growth-partner-operations-center/section-page.tsx",
   "lib/reliability-operations-engine/customer-section-page.tsx",
+  "app/app/sales-partner/products/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
@@ -199,5 +200,23 @@ const supportContextRoute = readFileSync(
 assert.match(supportContextRoute, /LOCALE_COOKIE/);
 assert.doesNotMatch(supportContextRoute, /aipify_locale=/);
 assert.doesNotMatch(supportContextRoute, /return "en"/);
+
+const cspOnboardingEmail = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/onboarding-email.ts"),
+  "utf8",
+);
+const cspOnboardingCopy = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/onboarding-email-copy.ts"),
+  "utf8",
+);
+assert.match(cspOnboardingEmail, /locale_unavailable/);
+assert.doesNotMatch(cspOnboardingEmail, /input\.locale \?\? "en"/);
+assert.doesNotMatch(cspOnboardingCopy, /return "en"/);
+
+const sellerConfirmation = readFileSync(
+  join(process.cwd(), "lib/growth-partner-signup/confirmation-email.ts"),
+  "utf8",
+);
+assert.match(sellerConfirmation, /Missing or malformed tags stay empty/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

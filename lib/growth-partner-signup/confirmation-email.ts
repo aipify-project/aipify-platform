@@ -58,16 +58,16 @@ function mapSellerEmailLocaleAlias(base: string): string {
   return base;
 }
 
-/** Stored recipient locale. Missing or malformed tags stay English; well-formed tags are preserved. */
+/** Stored recipient locale. Missing or malformed tags stay empty; well-formed tags are preserved. */
 export function resolveGpSellerEmailLocale(raw: string | null | undefined): string {
   const first = (raw ?? "").trim().toLowerCase().split(",")[0]?.trim() ?? "";
   const token = first.split(";")[0]?.trim() ?? "";
-  if (!token) return "en";
+  if (!token) return "";
   const base = token.split("-")[0] ?? "";
   const mapped = mapSellerEmailLocaleAlias(base);
   if (isCustomerActiveLocale(mapped)) return mapped;
   if (isBcp47LocaleTagFormat(mapped)) return mapped;
-  return "en";
+  return "";
 }
 
 export function hasGpSellerEmailCopy(locale: string): locale is GpSellerEmailLocale {

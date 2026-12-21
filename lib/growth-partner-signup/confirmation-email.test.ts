@@ -11,8 +11,21 @@ test("resolveGpSellerEmailLocale keeps stored well-formed locales", () => {
   assert.equal(resolveGpSellerEmailLocale("de"), "de");
   assert.equal(resolveGpSellerEmailLocale("de-DE"), "de");
   assert.equal(resolveGpSellerEmailLocale("xx"), "xx");
-  assert.equal(resolveGpSellerEmailLocale("not a locale"), "en");
-  assert.equal(resolveGpSellerEmailLocale(null), "en");
+  assert.equal(resolveGpSellerEmailLocale("not a locale"), "");
+  assert.equal(resolveGpSellerEmailLocale(null), "");
+});
+
+test("missing seller email locale fails closed instead of sending unmarked English", () => {
+  assert.throws(
+    () =>
+      renderGpSellerConfirmationEmail("application_approved", null, {
+        name: "Alex Example",
+        recruitingCompany: "Aipify Group AS",
+        applicationReference: "AIP-000099",
+        status: "approved",
+      }),
+    /locale_unavailable/,
+  );
 });
 
 test("missing seller email copy fails closed instead of sending unmarked English", () => {

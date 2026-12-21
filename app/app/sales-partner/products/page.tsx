@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { shouldUseTenantCommercialOwnerSurface } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
@@ -40,8 +41,10 @@ export default async function SalesPartnerProductsAdminPage() {
   }
 
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
-  const labels = buildSalesPartnerCommercialLabels(createTranslator(dict));
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners", "portalStructure"]);
+  const t = createTranslator(dict);
+  const labels = buildSalesPartnerCommercialLabels(t);
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
   const supabase = await createClient();
   const [catalog, authorizedCompanies] = await Promise.all([
     loadSellerAipifyCatalogForPanel({ supabase, locale }),
@@ -60,6 +63,13 @@ export default async function SalesPartnerProductsAdminPage() {
     authorizedCompanies.length > 0 || (!aipifySuspended && catalog.sellerActive);
 
   return (
+    <div className="space-y-4">
+      <div className="flex justify-end px-6 pt-6">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${labels.sellerProductsTitle}`}
+        />
+      </div>
     <Suspense
       fallback={
         <div className="flex min-h-[320px] items-center justify-center">
@@ -93,5 +103,6 @@ export default async function SalesPartnerProductsAdminPage() {
         }
       />
     </Suspense>
+    </div>
   );
 }
