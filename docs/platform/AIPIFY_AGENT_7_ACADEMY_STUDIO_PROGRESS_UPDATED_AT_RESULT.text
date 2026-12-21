@@ -33,7 +33,7 @@ Ordinary code in this delivery:
   Studio already treats a failed participants fetch as unavailable,
   not as a verified zero.
   PR #1431 merged 13876fe03c3a1549ff0e4e9305779e2404024b72.
-  Current main e45150e26a352222cf9221e795882e720f5ee234 is still deploying.
+  Current main 06fc056ae2479d79a780dc16151208e178f7330d is still deploying.
   Production LIVE SHA d3630e5eabb2d58499720d7e83bc3a409493cd3e until both projects are Ready on current main.
   Current Production aliases Ready:
     aipify-platform Ready dpl_HmFUhRAtpmAMSDpkYZRzkzJ2kKN1 alias https://app.aipify.ai
