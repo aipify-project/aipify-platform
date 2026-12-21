@@ -479,7 +479,7 @@
       },
       "settlement": {
         "title": "Provisjon og utbetalinger",
-        "subtitle": "Skrivebeskyttet oversikt over månedlige oppgjør. Aipify Group AS betaler manuelt i bank.",
+        "subtitle": "Skrivebeskyttet oversikt over oppgjør. Aipify Group AS betaler manuelt i bank.",
         "readOnlyHint": "Du kan se kommende og tidligere utbetalinger. Du kan ikke endre beløp i hovedboken."
       },
       "academy": {
@@ -828,7 +828,7 @@
       "clearFilters": "Tøm filtre"
     },
     "settlements": {
-      "title": "Månedlige oppgjør",
+      "title": "Oppgjør",
       "periodCol": "Måned",
       "statusCol": "Status",
       "linesCol": "Salg inkludert",
@@ -844,7 +844,7 @@
       "balanceTitle": "Provisjonssaldo",
       "balanceNone": "Ingen provisjon registrert ennå",
       "emptyTitle": "Ingen oppgjør ennå",
-      "emptyBody": "Ditt første månedlige oppgjør vises her når du har opptjent provisjon. Ingenting vises før Aipify har registrert det.",
+      "emptyBody": "Ditt første oppgjør vises her når provisjon er registrert som opptjent. Ingenting vises før Aipify har registrert det.",
       "loadError": "Oppgjørene dine kunne ikke lastes akkurat nå. Prøv igjen."
     },
     "marketing": {

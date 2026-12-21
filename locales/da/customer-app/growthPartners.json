@@ -2193,6 +2193,8 @@
       "linksLoadError": "Salgslinks kunne ikke indlæses lige nu. Prøv igen.",
       "commissionsSettlementsTitle": "Afregninger",
       "commissionsSettlementsIntro": "Du kan se kommende og tidligere udbetalinger. Du kan ikke ændre registrerede beløb.",
+      "commissionsSettlementsEmptyTitle": "Ingen afregninger endnu",
+      "commissionsSettlementsEmptyBody": "Din første afregning vises her, når provision er registreret som optjent. Intet vises, før Aipify har registreret det.",
       "commissionsPayoutTitle": "Bankoplysninger til provisionsudbetaling",
       "commissionsPayoutBannerBody": "Registrer den konto, du vil modtage optjent provision på. Denne side beholder salgs- og provisionshistorik.",
       "commissionsEditPayoutCta": "Rediger bankoplysninger til provision",
@@ -2284,7 +2286,8 @@
       "commissionTimelinePaidLabel": "Udbetalt",
       "commissionTimelinePaidBody": "Udbetaling sker manuelt efter gennemgang.",
       "commissionsStatementIssueBlocked": "Et nummereret dokument forbliver utilgængeligt, indtil dokumentnummeret er tildelt og skattegrundlaget er verificeret.",
-      "commissionsStatementRecipientPending": "Sælgerens registrerede juridiske oplysninger ligger ikke på denne afregningspost."
+      "commissionsStatementRecipientPending": "Sælgerens registrerede juridiske oplysninger ligger ikke på denne afregningspost.",
+      "commissionsStatementCoreActivation": "Dokumentudstedelse forbliver lukket, indtil Aipify kan tildele et dokumentnummer."
     }
   }
 }

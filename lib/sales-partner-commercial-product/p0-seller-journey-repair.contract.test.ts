@@ -206,7 +206,13 @@ assert.doesNotMatch(read("app/app/sales-partner/email-templates/page.tsx"), /fil
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionTimelinePaidBody/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsStatementRecipientPending/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsSettlementsTitle/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsSettlementsEmptyBody/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsStatementCoreActivation/);
+assert.doesNotMatch(read("locales/en/partnerSettlements.json"), /Requires Core activation/);
 assert.doesNotMatch(read("locales/en/customer-app/growthPartners.json"), /"commissionsSettlementsTitle": "Monthly settlements"/);
+assert.doesNotMatch(read("locales/en/partnersPortal.json"), /"title": "Monthly settlements"/);
+assert.doesNotMatch(read("locales/en/platform.json"), /monthly settlement/);
+assert.doesNotMatch(read("locales/no/platform.json"), /månedlig oppgjør|månedlige oppgjør/);
 assert.match(read("locales/en/platform.json"), /"title": "Aipify seller register"/);
 assert.match(read("locales/en/platform.json"), /"kpiApprovedPartners": "Approved sellers"/);
 assert.match(read("locales/no/platform.json"), /"title": "Aipifys selgerregister"/);
