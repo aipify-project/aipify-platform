@@ -16,7 +16,8 @@ import {
   getPublishedProductImage,
   listPublishedSalesCopyForLocale,
 } from "@/lib/certified-sales-partner/sales-materials-catalog";
-import { isCspShareLocale, isCspShareLocaleTag } from "@/lib/certified-sales-partner/share-locale";
+import { isCspShareLocale } from "@/lib/certified-sales-partner/share-locale";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import {
   buildCspSocialShareUrl,
   composeCspShareText,
@@ -82,7 +83,7 @@ export function CertifiedSalesPartnerMarketingCenter({
     })),
   );
   const [marketingLocale, setMarketingLocale] = useState<string>(
-    isCspShareLocaleTag(locale) ? locale.trim().toLowerCase() : "en",
+    matchCustomerActiveLocale(locale) ?? "en",
   );
   const [tab, setTab] = useState<CenterTab>("texts");
   const [section, setSection] = useState<"center" | "library">(initialSection);

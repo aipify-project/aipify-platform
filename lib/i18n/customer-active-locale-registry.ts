@@ -47,15 +47,25 @@ export function isCustomerActiveLocale(value: string): value is CustomerActiveLo
   return CUSTOMER_ACTIVE_LOCALE_ORDER.includes(value as CustomerActiveLocale);
 }
 
+/** Maps a language tag such as `en-US` or `nb-NO` to a supported customer locale. */
+export function matchCustomerActiveLocale(
+  value: string | null | undefined,
+): CustomerActiveLocale | null {
+  if (!value) return null;
+  const tag = value.trim().toLowerCase().replace(/_/g, "-");
+  if (!tag) return null;
+  if (isCustomerActiveLocale(tag)) return tag;
+  const base = tag.split("-")[0] ?? "";
+  if (isCustomerActiveLocale(base)) return base;
+  if (base === "nb" || base === "nn") return "no";
+  if (base === "ua") return "uk";
+  return null;
+}
+
 export function coerceToCustomerActiveLocale(
   value: string | null | undefined,
 ): CustomerActiveLocale {
-  if (!value) return DEFAULT_LOCALE as CustomerActiveLocale;
-  const normalized = value.toLowerCase().split("-")[0];
-  if (isCustomerActiveLocale(normalized)) return normalized;
-  if (normalized === "nb" || normalized === "nn") return "no";
-  if (normalized === "ua") return "uk";
-  return DEFAULT_LOCALE as CustomerActiveLocale;
+  return matchCustomerActiveLocale(value) ?? (DEFAULT_LOCALE as CustomerActiveLocale);
 }
 
 export function resolveCustomerActiveLocale(

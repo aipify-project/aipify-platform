@@ -33,6 +33,30 @@ assert.equal(classifyPublicReferralToken("../evil"), "invalid");
   assert.ok(cards.length >= 1);
   assert.ok(cards.every((c) => c.href.startsWith("/p/csp-e31836d28c3b/")));
   assert.ok(cards.every((c) => !("commission" in c)));
+  const regionalCards = buildCspPublicReferralProductCards({
+    code: "csp-e31836d28c3b",
+    channel: "referral_link",
+    locale: "nb-NO",
+    allowedProductKeys: ["kompis_web"],
+  });
+  assert.ok(regionalCards.length >= 1);
+  assert.equal(regionalCards[0]?.descriptionUsedFallback, false);
+  assert.match(regionalCards[0]?.description ?? "", /nettsted/);
+  const englishVariantCards = buildCspPublicReferralProductCards({
+    code: "csp-e31836d28c3b",
+    locale: "en-US",
+    allowedProductKeys: ["kompis_web"],
+  });
+  assert.ok(englishVariantCards.length >= 1);
+  assert.equal(englishVariantCards[0]?.title, "Kompis Web");
+  const unknownLocaleCards = buildCspPublicReferralProductCards({
+    code: "csp-e31836d28c3b",
+    locale: "fr-FR",
+    allowedProductKeys: ["kompis_web"],
+  });
+  assert.ok(unknownLocaleCards.length >= 1);
+  assert.equal(unknownLocaleCards[0]?.descriptionUsedFallback, true);
+  assert.equal(unknownLocaleCards[0]?.descriptionSourceLocale, "en");
   assert.equal(
     buildCspPublicReferralProductCards({ code: "bad-token", allowedProductKeys: ["kompis_web"] }).length,
     0,
