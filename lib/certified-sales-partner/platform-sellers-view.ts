@@ -234,19 +234,26 @@ export function parseSellersOverview(payload: unknown): SellersOverview {
 
 /** Applications that still need an admin decision. */
 export function countPendingApplications(byStatus: Record<string, number>): number {
-  return (byStatus.registered ?? 0) + (byStatus.under_review ?? 0) + (byStatus.needs_information ?? 0);
+  return (
+    (byStatus.registered ?? 0) +
+    (byStatus.under_review ?? 0) +
+    (byStatus.needs_information ?? 0) +
+    (byStatus.certification_required ?? 0) +
+    (byStatus.pending ?? 0) +
+    (byStatus.applied ?? 0)
+  );
 }
 
 /**
  * Approved seller cohort for Platform KPIs.
  * Core may report `active` after CSP promote; that remains an approved seller, not a certified one.
+ * Public signup `certification_required` stays in the pending-review cohort.
  */
 const APPROVED_PARTNER_STATUSES = [
   "approved",
   "active",
   "certified",
   "in_academy",
-  "certification_required",
 ] as const;
 
 export function countApprovedPartners(byStatus: Record<string, number>): number {
@@ -290,7 +297,7 @@ const PARTNER_STATUS_KIND: Record<string, AipifyStatusKind> = {
   active: "verified",
   certified: "verified",
   in_academy: "verified",
-  certification_required: "verified",
+  certification_required: "waiting",
   rejected: "not_allowed",
   suspended: "restricted",
 };
@@ -317,6 +324,7 @@ export function suggestedPartnerStatus(status: string): CspPartnerStatus {
     case "registered":
     case "needs_information":
     case "rejected":
+    case "certification_required":
       return "under_review";
     case "under_review":
     case "suspended":
@@ -325,7 +333,6 @@ export function suggestedPartnerStatus(status: string): CspPartnerStatus {
     case "active":
     case "certified":
     case "in_academy":
-    case "certification_required":
       return "suspended";
     default:
       return "under_review";

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import {
+  customer360PersonalSellerStatusKey,
   mapScopeStatusLabel,
   type CustomerMembershipSummary,
   type CustomerPersonalSellerScope,
@@ -157,6 +158,7 @@ export function Customer360PersonalSellerPanel({
   if (scope.readState === "none") {
     return <p className="text-sm text-slate-600 dark:text-slate-300">{labels.personalSellerNone}</p>;
   }
+  const statusKey = customer360PersonalSellerStatusKey(scope.partnerStatus, scope.certificationStatus);
   return (
     <div className="space-y-2">
       <p className="text-sm text-slate-600 dark:text-slate-300">{labels.personalSellerIntro}</p>
@@ -172,11 +174,15 @@ export function Customer360PersonalSellerPanel({
           <dd>
             <AipifyStatusBadge
               label={mapScopeStatusLabel(
-                scope.partnerStatus,
+                statusKey,
                 labels.personalSellerStatuses,
                 labels.notAvailable,
               )}
-              kind={scope.partnerStatus === "approved" || scope.partnerStatus === "certified" || scope.partnerStatus === "active" ? "verified" : "waiting"}
+              kind={
+                statusKey === "certified" || statusKey === "active" || statusKey === "approved"
+                  ? "verified"
+                  : "waiting"
+              }
             />
           </dd>
         </div>

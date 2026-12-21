@@ -224,8 +224,8 @@ export async function loadPlatformSellerCountsEvidence(
   const total = overview.partnersTotal;
 
   const facts = [
-    `seller_status_definition: pending_approval = registered + under_review + needs_information`,
-    `seller_status_definition: approved = approved + active + certified + in_academy + certification_required`,
+    `seller_status_definition: pending_approval = registered + under_review + needs_information + certification_required + pending + applied`,
+    `seller_status_definition: approved = approved + active + certified + in_academy`,
     `sellers_pending_approval_count: ${pending}`,
     `sellers_approved_count: ${approved}`,
     `sellers_certified_count: ${certified}`,
