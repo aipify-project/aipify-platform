@@ -52,7 +52,7 @@
         "noMatch": "Ingen matchende person eller virksomhet ble funnet i godkjente katalogkilder.",
         "permissionDenied": "Rollen din kan ikke utføre dette katalogsøket.",
         "providerMissing": "Ingen aktiv katalogleverandør er koblet for denne relasjonstypen ennå.",
-        "unsupportedSearchField": "Det søkefeltet støttes ikke av de tilkoblede katalogleverandørne.",
+        "unsupportedSearchField": "Det søkefeltet støttes ikke av de tilkoblede katalogleverandørene.",
         "activationPending": "Katalogsøk er utilgjengelig mens organisasjonsaktivering eller abonnement venter.",
         "partialResult": "Aipify returnerte delvis katalogmetadata — noen felt er utilgjengelige fra provideren.",
         "ambiguousQuery": "Aipify trenger et tydeligere søk før en person eller virksomhet kan identifiseres trygt.",
@@ -233,11 +233,11 @@
       "sourceLabel": "Godkjent skjemaoppdagelse"
     },
     "tools": {
-      "missingTool": "Ingen godkjent read-tool er tilgjengelig for den capability-en i organisasjonen din akkurat nå.",
+      "missingTool": "Ingen godkjent leseverktøy er tilgjengelig for den funksjonen i organisasjonen din akkurat nå.",
       "capabilityDenied": "Den capability-en er ikke aktivert for din rolle eller organisasjon.",
       "invalidInput": "Aipify kunne ikke validere tool-forespørselen trygt.",
       "invalidOutput": "Aipify mottok tool-output som ikke kunne valideres trygt.",
-      "unavailable": "Den forespurte read-toolen er midlertidig utilgjengelig.",
+      "unavailable": "Det forespurte leseverktøyet er midlertidig utilgjengelig.",
       "unknownCapability": "Den capability-en er ikke registrert for dine godkjente integrasjoner.",
       "sourceLabel": "Kompis tool register"
     },
