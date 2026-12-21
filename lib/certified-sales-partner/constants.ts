@@ -15,7 +15,12 @@ export const CSP_CERTIFICATION_PASS_SCORE = 80;
 /** Time zone used for monthly settlement cut-off boundaries. */
 export const CSP_CUTOFF_TIME_ZONE = "Europe/Oslo";
 
-/** A commission is earned once this many successful paid subscription periods exist. */
+/**
+ * Monthly Aipify subscriptions earn after this many successful paid periods.
+ * Annual and one-time sales earn on the first confirmed paid period.
+ * Missing interval stays on this monthly path. This is the Aipify program rule,
+ * not a merchant default.
+ */
 export const CSP_REQUIRED_PAID_PERIODS = 2;
 
 export const CSP_SALE_STATUSES = [
