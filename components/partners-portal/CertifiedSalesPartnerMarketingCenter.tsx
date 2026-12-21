@@ -62,12 +62,14 @@ export function CertifiedSalesPartnerMarketingCenter({
   locale,
   experience,
   initialSection = "center",
+  hideHeader = false,
 }: {
   labels: CspMarketingLabels;
   locale: string;
   experience?: ToolsExperience;
   /** APP thin hosts set library without depending on nav ?section= alone. */
   initialSection?: "center" | "library";
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const router = useRouter();
@@ -392,7 +394,9 @@ export function CertifiedSalesPartnerMarketingCenter({
       <>
       {experience ? (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-lg font-semibold text-[#1E293B]">{labels.centerTitle}</h2>
+          {hideHeader ? null : (
+            <h2 className="text-lg font-semibold text-[#1E293B]">{labels.centerTitle}</h2>
+          )}
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
@@ -413,6 +417,27 @@ export function CertifiedSalesPartnerMarketingCenter({
               {labels.libraryTab}
             </button>
           </div>
+        </div>
+      ) : hideHeader ? (
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => chooseSection("center")}
+            className={`inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold ${
+              section === "center" ? "bg-[#7C3AED] text-white" : "border border-[#E8E4F2] text-[#475569]"
+            }`}
+          >
+            {labels.toolsTab}
+          </button>
+          <button
+            type="button"
+            onClick={() => chooseSection("library")}
+            className={`inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold ${
+              section === "library" ? "bg-[#7C3AED] text-white" : "border border-[#E8E4F2] text-[#475569]"
+            }`}
+          >
+            {labels.libraryTab}
+          </button>
         </div>
       ) : (
       <AipifyPageHeader

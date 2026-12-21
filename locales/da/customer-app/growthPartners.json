@@ -2112,7 +2112,13 @@
       "templatesTitle": "E-mailskabeloner",
       "templatesIntro": "Vælg produkt, godkendt skabelon og markedssprog. Afsendelse forbliver låst, indtil sikker transport og samtykkekontrol er tilgængelig.",
       "helpContactTitle": "Kontakt Aipify",
-      "helpContactIntro": "Beskriv, hvad du har brug for hjælp til. Når sagsindtag er aktivt, registreres anmodningen. Indtil da kan du bruge e-mail eller beskeder."
+      "helpContactIntro": "Beskriv, hvad du har brug for hjælp til. Når sagsindtag er aktivt, registreres anmodningen. Indtil da kan du bruge e-mail eller beskeder.",
+      "toolsTitle": "Salgsværktøjer",
+      "toolsIntro": "Godkendt salgstekst, bannere og deling for produkter, du er certificeret til at præsentere.",
+      "materialsTitle": "Salgsmateriale",
+      "materialsIntro": "Udgivet salgsmateriale for dit sælgerforhold. Kun udgivne elementer vises her.",
+      "certificatesTitle": "Certifikater",
+      "certificatesIntro": "Certificeringsstatus for hvert salgsprodukt. Et certifikat vises først, når kursusreglerne siger det."
     }
   }
 }

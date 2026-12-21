@@ -2112,7 +2112,13 @@
       "templatesTitle": "E-postmaler",
       "templatesIntro": "Velg produkt, godkjent mal og markedsspråk. Sending forblir låst til sikker transport og samtykkekontroll er tilgjengelig.",
       "helpContactTitle": "Kontakt Aipify",
-      "helpContactIntro": "Beskriv hva du trenger hjelp til. Når saksinntak er aktivt, registreres forespørselen. Inntil da kan du bruke e-post eller meldinger."
+      "helpContactIntro": "Beskriv hva du trenger hjelp til. Når saksinntak er aktivt, registreres forespørselen. Inntil da kan du bruke e-post eller meldinger.",
+      "toolsTitle": "Salgsverktøy",
+      "toolsIntro": "Godkjent salgstekst, bannere og deling for produkter du er sertifisert til å presentere.",
+      "materialsTitle": "Salgsmateriell",
+      "materialsIntro": "Publisert salgsmateriell for selgerforholdet ditt. Bare publiserte elementer vises her.",
+      "certificatesTitle": "Sertifikater",
+      "certificatesIntro": "Sertifiseringsstatus for hvert salgsprodukt. Et sertifikat vises først når kursreglene sier det."
     }
   }
 }

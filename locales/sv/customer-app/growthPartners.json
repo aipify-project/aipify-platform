@@ -2112,7 +2112,13 @@
       "templatesTitle": "E-postmallar",
       "templatesIntro": "Välj produkt, godkänd mall och marknadsspråk. Utskick förblir låst tills säker transport och samtyckeskontroll finns.",
       "helpContactTitle": "Kontakta Aipify",
-      "helpContactIntro": "Beskriv vad du behöver hjälp med. När ärendeintag är aktivt registreras förfrågan. Tills dess kan du använda e-post eller meddelanden."
+      "helpContactIntro": "Beskriv vad du behöver hjälp med. När ärendeintag är aktivt registreras förfrågan. Tills dess kan du använda e-post eller meddelanden.",
+      "toolsTitle": "Säljverktyg",
+      "toolsIntro": "Godkänd säljtext, banners och delning för produkter du är certifierad att presentera.",
+      "materialsTitle": "Säljmaterial",
+      "materialsIntro": "Publicerat säljmaterial för din säljarrelation. Endast publicerade objekt visas här.",
+      "certificatesTitle": "Certifikat",
+      "certificatesIntro": "Certifieringsstatus för varje säljprodukt. Ett certifikat visas först när kursreglerna säger det."
     }
   }
 }

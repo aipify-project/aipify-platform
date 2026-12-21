@@ -499,7 +499,7 @@ Agent 2 does not create prices or open checkout.
 
 V7-FRONTEND | APP /app/sales-partner/* | native APP hosts
 Approved overview leaves application-status layout.
-Help, messages, templates, leads, customers, sales list use native APP headings.
+Help, messages, templates, leads, customers, sales list, tools, materials, and certificates use native APP headings.
 Leads, customers, and sales lists use APP empty copy. Partner hero duplicates are removed.
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.

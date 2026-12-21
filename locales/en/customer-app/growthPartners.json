@@ -2111,7 +2111,13 @@
       "templatesTitle": "Email templates",
       "templatesIntro": "Choose a product, an approved template, and a marketing language. Sending stays locked until secure transport and consent checks are available.",
       "helpContactTitle": "Contact Aipify",
-      "helpContactIntro": "Describe what you need help with. When ticket intake is active, your request is registered. Until then, use email or messages."
+      "helpContactIntro": "Describe what you need help with. When ticket intake is active, your request is registered. Until then, use email or messages.",
+      "toolsTitle": "Sales tools",
+      "toolsIntro": "Approved sales copy, banners, and sharing for products you are certified to present.",
+      "materialsTitle": "Sales materials",
+      "materialsIntro": "Published sales materials for your seller relationship. Only published items appear here.",
+      "certificatesTitle": "Certificates",
+      "certificatesIntro": "Certification status for each sales product. A certificate appears only after the course rules say so."
     }
   }
 }

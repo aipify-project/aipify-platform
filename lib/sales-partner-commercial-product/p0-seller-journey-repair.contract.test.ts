@@ -182,6 +182,11 @@ assert.match(sellerDeniedNotice, /fullPage=\{false\}/);
 assert.doesNotMatch(sellerDeniedNotice, /bg-aipify-canvas/);
 assert.match(read("app/app/sales-partner/academy/page.tsx"), /SellerAppDeniedNotice/);
 assert.match(read("app/app/sales-partner/certificates/page.tsx"), /SellerAppDeniedNotice/);
+assert.match(read("app/app/sales-partner/certificates/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/certificates/page.tsx"), /hideHeader/);
+assert.match(read("app/app/sales-partner/materials/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/tools/page.tsx"), /renderSalesPartnerMarketingHost/);
+assert.match(read("lib/sales-partner-app-migration/render-marketing-host.tsx"), /renderAppSellerSection/);
 
 const profilePage = read("app/app/profile/page.tsx");
 assert.match(profilePage, /preparePublicSellerSalesJourney/);

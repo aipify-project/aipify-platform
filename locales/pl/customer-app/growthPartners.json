@@ -1706,7 +1706,13 @@
       "templatesTitle": "Szablony e-mail",
       "templatesIntro": "Wybierz produkt, zatwierdzony szablon i język rynku. Wysyłka pozostaje zablokowana, dopóki nie będzie bezpiecznego transportu i kontroli zgody.",
       "helpContactTitle": "Kontakt z Aipify",
-      "helpContactIntro": "Opisz, z czym potrzebujesz pomocy. Gdy przyjmowanie zgłoszeń jest aktywne, prośba zostaje zarejestrowana. Do tego czasu użyj e-maila lub wiadomości."
+      "helpContactIntro": "Opisz, z czym potrzebujesz pomocy. Gdy przyjmowanie zgłoszeń jest aktywne, prośba zostaje zarejestrowana. Do tego czasu użyj e-maila lub wiadomości.",
+      "toolsTitle": "Narzędzia sprzedaży",
+      "toolsIntro": "Zatwierdzone teksty sprzedażowe, banery i udostępnianie produktów, do których prezentowania masz certyfikat.",
+      "materialsTitle": "Materiały sprzedażowe",
+      "materialsIntro": "Opublikowane materiały sprzedażowe dla Twojej relacji sprzedawcy. Tutaj pojawiają się tylko opublikowane elementy.",
+      "certificatesTitle": "Certyfikaty",
+      "certificatesIntro": "Status certyfikacji każdego produktu sprzedażowego. Certyfikat pojawia się dopiero wtedy, gdy pozwalają na to zasady kursu."
     }
   },
   "partnerCertification": {

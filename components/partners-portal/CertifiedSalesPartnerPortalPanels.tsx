@@ -617,9 +617,11 @@ export function CertifiedSalesPartnerOverviewPanel({
 export function CertifiedSalesPartnerCertificationsPanel({
   labels,
   locale,
+  hideHeader = false,
 }: {
   labels: CspCertificationsLabels;
   locale: string;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const names = useMemo(() => {
@@ -902,11 +904,15 @@ export function CertifiedSalesPartnerCertificationsPanel({
 
   return (
     <div className="space-y-6">
-      <section className={CARD} aria-labelledby="csp-certs-title">
-        <h2 id="csp-certs-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-          {labels.title}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+      <section className={CARD} aria-labelledby={hideHeader ? undefined : "csp-certs-title"}>
+        {hideHeader ? null : (
+          <>
+            <h2 id="csp-certs-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+              {labels.title}
+            </h2>
+            <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+          </>
+        )}
         {rows.length === 0 ? (
           <div className="mt-4">
             <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href={SELLER_ACADEMY_HUB_ROUTE} />

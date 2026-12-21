@@ -1592,7 +1592,13 @@
       "templatesTitle": "Plantillas de correo",
       "templatesIntro": "Elija un producto, una plantilla aprobada y un idioma de mercado. El envío permanece bloqueado hasta que existan transporte seguro y control de consentimiento.",
       "helpContactTitle": "Contactar a Aipify",
-      "helpContactIntro": "Describa en qué necesita ayuda. Cuando la recepción de tickets esté activa, su solicitud se registra. Mientras tanto, use el correo o los mensajes."
+      "helpContactIntro": "Describa en qué necesita ayuda. Cuando la recepción de tickets esté activa, su solicitud se registra. Mientras tanto, use el correo o los mensajes.",
+      "toolsTitle": "Herramientas de venta",
+      "toolsIntro": "Textos de venta, banners y uso compartido aprobados para los productos que está certificado para presentar.",
+      "materialsTitle": "Materiales de venta",
+      "materialsIntro": "Materiales de venta publicados para su relación de vendedor. Aquí solo aparecen los elementos publicados.",
+      "certificatesTitle": "Certificados",
+      "certificatesIntro": "Estado de certificación de cada producto de venta. Un certificado aparece solo cuando las reglas del curso lo indican."
     }
   },
   "partnerCertification": {
