@@ -440,6 +440,7 @@ Candidate branch: agent2/v7-approved-seller-app-status
 PR 1372 merged 2026-12-21 06:37 UTC as d6f2cd6c9. Both Production Vercel projects completed.
 PR 1402 merged 2026-12-21 06:50 UTC as 5ec11a5e5. Both Production Vercel projects completed.
 Aliases aipify.ai dpl_B1zam4WDjQ1VjKuR6Hc4Us1MjmWg and app.aipify.ai dpl_8wwjizbiQUBkJqaG9KdVLsekyNRD served that SHA.
+Agent 1 PR 1404 merged 2026-12-21 07:02 UTC as b2b078490 and set family product names to Kompis Web / Kompis Bedrift in every locale.
 Authenticated Production retest remains NOT_RUN.
 OVERALL_COMPLETE remains NO.
 ================================================================================
@@ -508,9 +509,10 @@ Leads, customers, and sales lists use APP empty copy. Partner hero duplicates ar
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
 APP commission explainer monthly, yearly, one-time, and renewal cards follow published terms rather than a universal rate.
-Seller product names follow locale companion naming: Kompis in no/sv/da, Buddy in en/es/pl/uk.
-PR 1372 first landed with Kompis titles in every locale. PR 1402 restored the locale companion names and is LIVE on 5ec11a5e5.
-Certificate product names use the same locale companion names. Academy course mapping remains Agent 7.
+Seller product names follow Agent 1 family naming: Kompis Web and Kompis Bedrift in every locale.
+PR 1402 restored Buddy family titles in en/es/pl/uk. Agent 1 PR 1404 then set Kompis family names in every locale and is LIVE on b2b078490.
+English APP store titles and seller grow cards now use those same family names. Companion helper names stay Kompis in no/sv/da and Buddy elsewhere.
+Certificate product names use the same family product names. Academy course mapping remains Agent 7.
 List loading uses AipifyLoader rather than an empty card.
 Portal-dependent list panels keep the loader while the seller session is still loading.
 Approved seller customers KPI uses the distinct customer count, not sale-row length.
