@@ -8958,7 +8958,7 @@
       "payoutTitle": "Dane bankowe do wypłaty prowizji",
       "payoutBody": "Zarejestruj konto, na które chcesz otrzymywać zarobioną prowizję. To nie jest konfiguracja faktur i nie otwiera praw sprzedaży.",
       "payoutCta": "Dodaj dane bankowe do prowizji",
-      "academyTitle": "Akademia",
+      "academyTitle": "Academy",
       "academyBody": "Ukończ wymagane kursy sprzedażowe i certyfikację, aby otworzyć sprzedaż produktów.",
       "academyBodyPending": "Kursy dla sprzedawców otwierają się po zatwierdzeniu wniosku przez firmę rekrutującą.",
       "academyProgress": "Postęp w Academy: {progress}",

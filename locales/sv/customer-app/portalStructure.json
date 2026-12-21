@@ -9256,7 +9256,7 @@
       "payoutTitle": "Bankuppgifter för utbetalning av provision",
       "payoutBody": "Registrera kontot du vill ta emot intjänad provision på. Detta är inte fakturauppgifter och öppnar inte försäljningsrättigheter.",
       "payoutCta": "Lägg in bankuppgifter för provision",
-      "academyTitle": "Akademi",
+      "academyTitle": "Academy",
       "academyBody": "Slutför nödvändiga säljkurser och certifiering för att öppna produktförsäljning.",
       "academyBodyPending": "Säljkurser öppnas efter att det rekryterande företaget har godkänt ansökan.",
       "academyProgress": "Academy-framsteg: {progress}",

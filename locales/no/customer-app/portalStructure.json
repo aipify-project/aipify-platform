@@ -9252,7 +9252,7 @@
       "payoutTitle": "Bankopplysninger for utbetaling av provisjon",
       "payoutBody": "Registrer kontoen du ønsker å motta opptjent provisjon på. Dette er ikke fakturaoppsett, og det åpner ikke salgsrettigheter.",
       "payoutCta": "Legg inn bankopplysninger for provisjon",
-      "academyTitle": "Akademi",
+      "academyTitle": "Academy",
       "academyBody": "Fullfør nødvendige selgerkurs og sertifisering for å åpne produktsalg.",
       "academyBodyPending": "Selgerkurs åpnes etter at det rekrutterende selskapet har godkjent søknaden.",
       "academyProgress": "Fremdrift i Academy: {progress}",
