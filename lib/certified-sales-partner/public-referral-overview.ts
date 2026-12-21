@@ -9,7 +9,7 @@ import {
   resolveCspProductDestination,
 } from "./attribution-policy";
 import { resolveConfiguredProductDisplayName } from "./academy/product-labels";
-import { CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
+import { CSP_CATALOG_PRODUCTS, cspSalesPartnerPublicDescription } from "./product-catalog-display";
 import { pickLocaleDetails } from "./academy/types";
 
 export type PublicReferralTokenKind = "csp" | "growth_partner" | "merchant_referral" | "invalid";
@@ -120,6 +120,18 @@ export function buildCspPublicReferralProductCards(input: {
     }
     const title = resolveConfiguredProductDisplayName(productKey, locale);
     if (!title) continue;
+    if (productKey === "sales_partner" || productKey === "sales_partner_commercial") {
+      const description = cspSalesPartnerPublicDescription(locale);
+      pushCard(
+        productKey,
+        title,
+        description.text || title,
+        null,
+        description.usedFallback,
+        description.resolvedLocale,
+      );
+      continue;
+    }
     pushCard(productKey, title, title, null, false, locale);
   }
   return cards;

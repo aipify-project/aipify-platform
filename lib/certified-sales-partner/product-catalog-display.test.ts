@@ -5,6 +5,7 @@ import {
   CSP_CATALOG_PRODUCTS,
   cspProductDisplayName,
   cspProductDisplayNameForLocale,
+  cspSalesPartnerPublicDescription,
   filterCspCatalogProducts,
   getLocalizedCspCatalogProducts,
   localizeCspCatalogProduct,
@@ -45,6 +46,20 @@ test("catalog: every product has text for every locale and no commission data", 
   assert.equal(cspProductDisplayNameForLocale("sales_partner", "fr-FR"), null);
   assert.equal(cspProductDisplayNameForLocale("kompis_web", ""), null);
   assert.equal(cspProductDisplayNameForLocale("kompis_web", "fr-FR"), null);
+  assert.match(cspSalesPartnerPublicDescription("en").text, /seller network/);
+  assert.equal(cspSalesPartnerPublicDescription("nb-NO").usedFallback, false);
+  assert.match(cspSalesPartnerPublicDescription("nb-NO").text, /selgernettverk/);
+  assert.equal(cspSalesPartnerPublicDescription("fr-FR").usedFallback, true);
+  assert.equal(cspSalesPartnerPublicDescription("fr-FR").resolvedLocale, "en");
+  for (const locale of LOCALES) {
+    const description = cspSalesPartnerPublicDescription(locale);
+    assert.ok(description.text.length > 0, locale);
+    assert.equal(description.usedFallback, false, locale);
+    if (locale !== "en") {
+      assert.doesNotMatch(description.text, /follow-up/i, locale);
+      assert.doesNotMatch(description.text, /seller network/i, locale);
+    }
+  }
 });
 
 test("catalog: planned price is marked planned_not_stripe_live", () => {
