@@ -53,7 +53,8 @@ Ordinary code in this delivery:
   Upload success is informational until the chapter or cover is saved.
   Course image is a separate Kursdetaljer control.
   Cover save calls /api/academy-studio/cover and fail-closes until the setter exists.
-  Seller cards now render persisted artworkUrl only. Product-art fallback removed.
+  Seller cards prefer persisted artworkUrl, then the existing product illustration,
+  then the company logo. Empty wells stay only when none of those is available.
   Certification hero is unchanged.
   NULL / 0 Studio exam count is shown as Ikke konfigurert.
   Bank size stays separate. Legacy 15 / 20 / 25 draw is documented, not written back.

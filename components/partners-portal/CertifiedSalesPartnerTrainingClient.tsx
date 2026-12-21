@@ -107,6 +107,12 @@ export type CspAcademyHubLabels = {
   catalogEmptyAuthorized: string;
 };
 
+const COURSE_ART: Record<CspAcademyProductId, string> = {
+  kompis_web: "/brand/academy/kompis_web.svg",
+  kompis_bedrift: "/brand/academy/kompis_bedrift.svg",
+  sales_partner: "/brand/academy/sales_partner.svg",
+};
+
 export function CertifiedSalesPartnerTrainingClient({
   locale,
   lessonsLabels,
@@ -502,7 +508,11 @@ export function CertifiedSalesPartnerTrainingClient({
                     : inProgress
                       ? hubLabels.continueWhereLeft
                       : hubLabels.startCourse;
-                  const art = course.artworkUrl || null;
+                  const art =
+                    course.artworkUrl ||
+                    (isAcademyProductTab(course.productKey)
+                      ? COURSE_ART[course.productKey]
+                      : course.issuer.logoUrl);
                   return (
                     <article
                       key={course.courseKey}
