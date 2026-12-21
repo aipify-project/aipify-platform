@@ -14,6 +14,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ACCOUNT_PROFILE_ROUTE } from "@/lib/app/account-profile";
 import type { AccountProfileLabels } from "@/lib/app/account-profile/labels";
+import {
+  profileSellerApprovedTraining,
+  profileSellerCertificationLabel,
+  profileSellerStatusLabel,
+} from "@/lib/app/account-profile/seller-status-display";
 import { ACCOUNT_PROFILE_TABS, type AccountProfileTab } from "@/lib/app/account-profile/tabs";
 import type {
   AccountProfileField,
@@ -131,13 +136,19 @@ export function AppCustomerProfilePanel({
         : labels.notRegistered;
   const license = view.sellerPendingReview
     ? { label: labels.applicationUnderReview, tone: "attention" as const, icon: <Hourglass aria-hidden className="h-3.5 w-3.5" /> }
-    : view.sellerApplicant && !view.customerBillingLinksVisible
+    : profileSellerApprovedTraining(view)
       ? {
-          label: labels.unavailable,
-          tone: "neutral" as const,
-          icon: <CircleAlert aria-hidden className="h-3.5 w-3.5" />,
+          label: labels.approvedCertificationRequired,
+          tone: "attention" as const,
+          icon: <Hourglass aria-hidden className="h-3.5 w-3.5" />,
         }
-      : licenseStatus(view.relationship.license, labels);
+      : view.sellerApplicant && !view.customerBillingLinksVisible
+        ? {
+            label: labels.unavailable,
+            tone: "neutral" as const,
+            icon: <CircleAlert aria-hidden className="h-3.5 w-3.5" />,
+          }
+        : licenseStatus(view.relationship.license, labels);
 
   const companyValue = (field: AccountProfileField) => {
     if (view.companyReadUnavailable) return labels.unavailable;
@@ -409,16 +420,12 @@ export function AppCustomerProfilePanel({
                   </AccountProfileFormField>
                   <AccountProfileFormField label={labels.sellerStatus} lockReason={labels.readOnlyReason}>
                     <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
-                      {view.relationship.sellerStatus.value
-                        ? view.relationship.sellerStatus.value
-                        : labels.unavailable}
+                      {profileSellerStatusLabel(view, labels)}
                     </div>
                   </AccountProfileFormField>
                   <AccountProfileFormField label={labels.certification} lockReason={labels.readOnlyReason}>
                     <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
-                      {view.relationship.sellerCertification.value
-                        ? view.relationship.sellerCertification.value
-                        : labels.unavailable}
+                      {profileSellerCertificationLabel(view, labels)}
                     </div>
                   </AccountProfileFormField>
                 </>
