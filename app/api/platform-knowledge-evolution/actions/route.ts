@@ -3,16 +3,22 @@ import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolutio
 import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
 import { recordKnowledgeAdminAction } from "@/lib/platform-knowledge-evolution/admin/record-action";
 import { DEFAULT_PUBLISH_VISIBILITY_PURPOSES } from "@/lib/platform-knowledge-evolution/publish-readiness";
+import { loadAuthoritativeActiveLocales } from "@/lib/global-language-center/load-active-locales";
 import { listAuthoritativeEnabledLocalesForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Inject authoritative locales on create_article.
  * V3 SQL rejects create without locales; clients must never invent the registry.
  */
-function withServerSuppliedLocales(payload: Record<string, unknown>): Record<string, unknown> {
+async function withServerSuppliedLocales(
+  supabase: SupabaseClient,
+  payload: Record<string, unknown>,
+): Promise<Record<string, unknown>> {
   if (payload.action !== "create_article") return payload;
-  const locales = listAuthoritativeEnabledLocalesForFaq();
+  const loaded = await loadAuthoritativeActiveLocales(supabase);
+  const locales = listAuthoritativeEnabledLocalesForFaq(loaded.options);
   return {
     ...payload,
     locales: [...locales],
@@ -70,7 +76,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const payload = withServerSuppliedLocales(
+    const payload = await withServerSuppliedLocales(
+      supabase,
       raw.action === "publish_article"
         ? {
             action: "publish_article",

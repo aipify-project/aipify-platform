@@ -41,10 +41,13 @@ export function listAuthoritativeEnabledLocalesForFaq(
   return CUSTOMER_ACTIVE_LOCALE_ORDER;
 }
 
-export function assertLocaleAllowedForFaq(locale: string): boolean {
+export function assertLocaleAllowedForFaq(
+  locale: string,
+  options?: LocaleRegistryOptions,
+): boolean {
   const normalized = locale.trim().toLowerCase();
   if (!normalized) return false;
-  if (listAuthoritativeEnabledLocalesForFaq().includes(normalized)) return true;
+  if (listAuthoritativeEnabledLocalesForFaq(options).includes(normalized)) return true;
   return (CUSTOMER_ACTIVE_LOCALE_ORDER as readonly string[]).includes(normalized);
 }
 
