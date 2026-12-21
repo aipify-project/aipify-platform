@@ -144,6 +144,15 @@ for (const file of [
   "lib/growth-partner-operations-center/section-page.tsx",
   "lib/reliability-operations-engine/customer-section-page.tsx",
   "app/app/sales-partner/products/page.tsx",
+  "app/app/sales-partner/academy/page.tsx",
+  "app/app/sales-partner/settings/page.tsx",
+  "app/app/sales-partner/marketing/page.tsx",
+  "app/app/sales-partner/sellers/page.tsx",
+  "app/app/sales-partner/sales/page.tsx",
+  "app/app/sales-partner/page.tsx",
+  "app/app/sales-partner/recruitment/preview/page.tsx",
+  "app/app/sales-partner/invite/accept/page.tsx",
+  "app/app/sales-partner/messages/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
@@ -173,6 +182,7 @@ for (const file of [
   "app/api/support/triage/route.ts",
   "app/api/support-operations/triage/route.ts",
   "app/api/aipify/assistant-identity/greeting/route.ts",
+  "app/api/platform-kompis/ask/route.ts",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /getLocale/);
@@ -218,5 +228,26 @@ const sellerConfirmation = readFileSync(
   "utf8",
 );
 assert.match(sellerConfirmation, /Missing or malformed tags stay empty/);
+
+const recruitmentPreview = readFileSync(
+  join(process.cwd(), "app/app/sales-partner/recruitment/preview/page.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(recruitmentPreview, /\?\s*"en"/);
+assert.doesNotMatch(recruitmentPreview, /:\s*"en"/);
+
+const inviteAcceptPage = readFileSync(
+  join(process.cwd(), "app/app/sales-partner/invite/accept/page.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(inviteAcceptPage, /"Seller invitation"/);
+assert.doesNotMatch(inviteAcceptPage, /Something unexpected happened/);
+
+const kompisAskRoute = readFileSync(
+  join(process.cwd(), "app/api/platform-kompis/ask/route.ts"),
+  "utf8",
+);
+assert.match(kompisAskRoute, /getLocale/);
+assert.doesNotMatch(kompisAskRoute, /return "en"/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

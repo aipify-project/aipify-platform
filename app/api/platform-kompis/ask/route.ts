@@ -8,6 +8,7 @@ import {
   parseKompisKnowledgeVideoList,
 } from "@/lib/platform-kompis-knowledge-video";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -27,11 +28,11 @@ function asWorkspace(value: unknown): PlatformKompisWorkspace {
   }
 }
 
-function asLocale(value: unknown): Locale {
-  if (typeof value === "string" && (LOCALES as readonly string[]).includes(value)) {
-    return value as Locale;
+function asRequestedLocale(value: unknown): Locale | null {
+  if (typeof value === "string" && (LOCALES as readonly string[]).includes(value.trim())) {
+    return value.trim() as Locale;
   }
-  return "en";
+  return null;
 }
 
 export async function POST(request: NextRequest) {
@@ -39,7 +40,7 @@ export async function POST(request: NextRequest) {
     const supabase = await createClient();
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     const requestedWorkspace = asWorkspace(body.workspace);
-    const locale = asLocale(body.locale);
+    const locale = asRequestedLocale(body.locale) ?? (await getLocale());
     const pathname = typeof body.pathname === "string" ? body.pathname : "/";
     const message = typeof body.message === "string" ? body.message : "";
 

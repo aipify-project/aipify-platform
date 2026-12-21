@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { CertifiedSalesPartnerTrainingClient } from "@/components/partners-portal/CertifiedSalesPartnerTrainingClient";
 import { SellerAppDeniedNotice } from "@/components/app/sales-partner-commercial/SellerAppDeniedNotice";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
@@ -19,7 +20,10 @@ import {
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
+import {
+  getCustomerAppDictionaryForSplits,
+  getDictionary,
+} from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
@@ -95,6 +99,10 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["partnersPortal"]);
   const t = createTranslator(dict);
+  const appDict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const tApp = createTranslator(appDict);
+  const hubLabels = buildCspAcademyHubLabels(t);
+  const askKompis = tApp("customerApp.portalStructure.knowledge.askCompanion");
   const initialProduct =
     rawProduct && (isAcademyProductTab(rawProduct) || /^[a-z0-9_]{2,32}$/.test(rawProduct))
       ? rawProduct
@@ -102,11 +110,17 @@ export default async function SalesPartnerAcademyPage({ searchParams }: PageProp
 
   return (
     <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8`}>
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${hubLabels.heroTitle}`}
+        />
+      </div>
       <CertifiedSalesPartnerTrainingClient
         locale={locale}
         lessonsLabels={buildCspLessonsLabels(t)}
         examLabels={buildCspExamLabels(t)}
-        hubLabels={buildCspAcademyHubLabels(t)}
+        hubLabels={hubLabels}
         initialProduct={initialProduct}
         returnTo={sanitizeSellerAcademyReturnTo(rawReturnTo)}
       />

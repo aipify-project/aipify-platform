@@ -1,13 +1,32 @@
 import { redirect } from "next/navigation";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { TenantCommercialMessagesPanel } from "@/components/app/tenant-seller-messages/TenantCommercialMessagesPanel";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { getTenantSellerMessagesPanelLabels } from "@/lib/tenant-seller-messages/panel-labels";
 import { resolveTenantSellerMessagesContext } from "@/lib/tenant-seller-messages/resolve-context";
+
+async function messagesKompisHeader(title: string) {
+  const locale = await getLocale();
+  const t = createTranslator(
+    await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]),
+  );
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
+  return (
+    <div className="flex justify-end px-6 pt-6">
+      <HomeKompisHelpButton
+        label={askKompis}
+        query={`${askKompis}: ${title}`}
+      />
+    </div>
+  );
+}
 
 /**
  * Feature owner: CUSTOMER APP (thin host)
@@ -47,13 +66,16 @@ export default async function SalesPartnerMessagesPage() {
       companies.map((company) => company.programId?.trim() || "").find((id) => id.length > 0) ??
       null;
     return (
-      <div className={AppLayoutClasses.sectionGap}>
-        <TenantCommercialMessagesPanel
-          labels={panelLabels}
-          programId={programId}
-          contextReason={programId ? "ok" : "no_program"}
-          viewerRole="seller"
-        />
+      <div className="space-y-4">
+        {await messagesKompisHeader(panelLabels.title)}
+        <div className={AppLayoutClasses.sectionGap}>
+          <TenantCommercialMessagesPanel
+            labels={panelLabels}
+            programId={programId}
+            contextReason={programId ? "ok" : "no_program"}
+            viewerRole="seller"
+          />
+        </div>
       </div>
     );
   }
@@ -108,13 +130,16 @@ export default async function SalesPartnerMessagesPage() {
   }
 
   return (
-    <div className={AppLayoutClasses.sectionGap}>
-      <TenantCommercialMessagesPanel
-        labels={panelLabels}
-        programId={programId}
-        contextReason={contextReason}
-        viewerRole="admin"
-      />
+    <div className="space-y-4">
+      {await messagesKompisHeader(panelLabels.title)}
+      <div className={AppLayoutClasses.sectionGap}>
+        <TenantCommercialMessagesPanel
+          labels={panelLabels}
+          programId={programId}
+          contextReason={contextReason}
+          viewerRole="admin"
+        />
+      </div>
     </div>
   );
 }

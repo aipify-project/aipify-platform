@@ -126,6 +126,10 @@ Support request context, Platform Email Studio, commercial entitlement catalog, 
 Assistant Knowledge Center answers, support email draft and analysis, support triage, and assistant greeting keep the requested or session locale instead of inventing English. Support email draft no longer fills a missing customer name with unmarked English.
 APP seller products open Kompis with the visible products title.
 Seller confirmation, decision, and Certified Sales Partner onboarding mail keep a stored well-formed locale and fail closed when localized copy is missing, instead of sending unmarked English.
+APP seller Academy, merchant Sales Partner home, sellers, sales, marketing, settings, and recruitment preview open Kompis with the visible page title.
+Recruitment preview keeps a well-formed content locale and the operator session locale instead of inventing English.
+Seller invitation accept, merchant messages, and tenant seller messages open Kompis with the visible page title.
+Invite accept labels use the session locale translations. Kompis ask keeps a requested bootstrap locale or the session locale instead of inventing English.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
