@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import {
   buildUnifiedCatalog,
   filterSalesCatalogProducts,
-  type ProductCatalogLocaleCode,
 } from "@/lib/product-catalog";
+import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { enrichCatalogProductsWithApprovedMedia } from "@/lib/product-catalog/content-media-enrich";
 import { overviewProductsToCoreRows } from "@/lib/product-catalog/partner-storefront-view-model";
 import { parsePartnerOverview } from "@/lib/certified-sales-partner/partner-overview";
@@ -19,7 +19,6 @@ import { createClient } from "@/lib/supabase/server";
  */
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
-const LOCALES = new Set<ProductCatalogLocaleCode>(["en", "no", "sv", "da", "pl", "uk", "es"]);
 
 export async function GET(request: Request) {
   try {
@@ -28,14 +27,13 @@ export async function GET(request: Request) {
 
     const supabase = await createClient();
     const url = new URL(request.url);
-    const requested = (url.searchParams.get("locale") ?? "").trim().toLowerCase();
-    const sessionLocale = (await getLocale()).trim().toLowerCase();
-    const candidate = requested || sessionLocale;
-    const locale: ProductCatalogLocaleCode = LOCALES.has(candidate as ProductCatalogLocaleCode)
-      ? (candidate as ProductCatalogLocaleCode)
-      : LOCALES.has(sessionLocale as ProductCatalogLocaleCode)
-        ? (sessionLocale as ProductCatalogLocaleCode)
-        : "en";
+    const requestedRaw = (url.searchParams.get("locale") ?? "").trim();
+    const locale = requestedRaw
+      ? resolveProductCatalogLocale(requestedRaw)
+      : resolveProductCatalogLocale(await getLocale());
+    if (!locale) {
+      return NextResponse.json({ ok: false, error: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
+    }
 
     const overviewResult = await callCspRpc(supabase, "csp_get_partner_overview");
     if (!overviewResult.ready) {

@@ -89,4 +89,16 @@ assert.equal(
 
 assert.equal(parseApprovedProductContent({ found: false, error: "forbidden" }), null);
 
+const missingRequestedLocale = parseApprovedProductContent({
+  found: true,
+  channel: "app",
+  product_key: "kompis_web",
+  content_missing: true,
+  logo_path: null,
+  hero_path: null,
+  fallback: "registry",
+});
+assert.ok(missingRequestedLocale);
+assert.equal(missingRequestedLocale.requestedLocale, "");
+
 console.log("locale-media-core.test.ts: ok");

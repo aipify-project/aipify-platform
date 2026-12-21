@@ -64,6 +64,12 @@ export async function GET(request: NextRequest) {
 
     const locale =
       request.nextUrl.searchParams.get("locale")?.trim() || (await getLocale());
+    if (!locale) {
+      return NextResponse.json(
+        { ok: false, error: "missing_locale_copy", recommendations: [] },
+        { status: 400 },
+      );
+    }
     // Client product/panel query params are ignored for authorization.
     // Server-derived allowlists only (empty = fail closed on targeted videos).
     const serverProductRefs: string[] = [];

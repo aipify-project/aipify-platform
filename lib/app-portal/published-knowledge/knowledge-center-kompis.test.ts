@@ -635,4 +635,50 @@ const pageStudioGenerateRoute = readFileSync(
 assert.doesNotMatch(pageStudioGenerateRoute, /: "en"/);
 assert.match(pageStudioGenerateRoute, /getLocale/);
 
+const partnerProductMediaSignedUrl = readFileSync(
+  join(process.cwd(), "app/api/certified-sales-partner/products/media/signed-url/route.ts"),
+  "utf8",
+);
+const platformProductMediaSignedUrl = readFileSync(
+  join(process.cwd(), "app/api/platform/sellers/products/media/signed-url/route.ts"),
+  "utf8",
+);
+const partnerProductPresentation = readFileSync(
+  join(process.cwd(), "app/api/certified-sales-partner/products/presentation/route.ts"),
+  "utf8",
+);
+const platformCatalogRoute = readFileSync(
+  join(process.cwd(), "app/api/platform-portal/commercial-entitlement/catalog/route.ts"),
+  "utf8",
+);
+const knowledgeVideoPlayback = readFileSync(
+  join(process.cwd(), "app/api/platform-kompis-knowledge-video/signed-playback/route.ts"),
+  "utf8",
+);
+const knowledgeVideoAuthorized = readFileSync(
+  join(process.cwd(), "app/api/platform-kompis-knowledge-video/authorized/route.ts"),
+  "utf8",
+);
+const approvedProductContentParse = readFileSync(
+  join(process.cwd(), "lib/product-catalog/locale-media-core.ts"),
+  "utf8",
+);
+assert.doesNotMatch(partnerProductMediaSignedUrl, /: "en"/);
+assert.match(partnerProductMediaSignedUrl, /getLocale/);
+assert.match(partnerProductMediaSignedUrl, /missing_locale_copy/);
+assert.doesNotMatch(platformProductMediaSignedUrl, /: "en"/);
+assert.match(platformProductMediaSignedUrl, /getLocale/);
+assert.match(platformProductMediaSignedUrl, /missing_locale_copy/);
+assert.doesNotMatch(partnerProductPresentation, /: "en"/);
+assert.match(partnerProductPresentation, /resolveProductCatalogLocale/);
+assert.match(partnerProductPresentation, /missing_locale_copy/);
+assert.doesNotMatch(platformCatalogRoute, /: "en"/);
+assert.match(platformCatalogRoute, /resolveProductCatalogLocale/);
+assert.match(platformCatalogRoute, /missing_locale_copy/);
+assert.doesNotMatch(knowledgeVideoPlayback, /: "en"/);
+assert.match(knowledgeVideoPlayback, /getLocale/);
+assert.match(knowledgeVideoPlayback, /missing_locale_copy/);
+assert.match(knowledgeVideoAuthorized, /missing_locale_copy/);
+assert.doesNotMatch(approvedProductContentParse, /requestedLocale: asString\(root\.requested_locale \?\? root\.requestedLocale\) \?\? "en"/);
+
 console.log("knowledge-center-kompis.test.ts: ok");
