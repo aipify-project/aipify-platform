@@ -90,8 +90,11 @@ Catalog PR #1360 merged before this Kompis brand repair landed.
 This follow-up keeps seller Academy titles, certificates, and signatures
 on the same Kompis brands as the live Academy tabs.
 
-APP i18n against origin/main 364bc2988650b3386bdcbfe76cb900dfc92296e4:
-  npm run validate:app-i18n:release -- --base 364bc2988650b3386bdcbfe76cb900dfc92296e4
+This follow-up is updated onto current main
+4e80adea6101df777e30c8bb5728e557940aadab by merge, without rebase.
+
+APP i18n against origin/main 4e80adea6101df777e30c8bb5728e557940aadab:
+  npm run validate:app-i18n:release -- --base 4e80adea6101df777e30c8bb5728e557940aadab
     PASS · 0 known missing keys · 0 new · 0 resolved
     Global APP completion: PASS
   npm run validate:app-i18n
