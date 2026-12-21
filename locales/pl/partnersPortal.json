@@ -842,7 +842,7 @@
       "notificationsCta": "Otwórz powiadomienia",
       "homeCta": "Wróć do strony głównej",
       "emptyTitle": "Brak wiadomości",
-      "emptyBody": "Gdy program sprzedaży wyśle Ci wiadomość o onboardingu, szkoleniu lub statusie, pojawi się ona tutaj. Możesz odpowiedzieć, gdy istnieje rozmowa.",
+      "emptyBody": "Gdy program sprzedaży wyśle Ci wiadomość o wdrożeniu, szkoleniu lub statusie, pojawi się ona tutaj. Możesz odpowiedzieć, gdy istnieje rozmowa.",
       "errorTitle": "Nie udało się wczytać wiadomości",
       "errorBody": "Wystąpił nieoczekiwany błąd podczas wczytywania skrzynki. Spróbuj ponownie.",
       "retry": "Spróbuj ponownie",

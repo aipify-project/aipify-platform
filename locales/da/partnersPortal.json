@@ -965,7 +965,7 @@
       "notificationsCta": "Åbn notifikationer",
       "homeCta": "Tilbage til start",
       "emptyTitle": "Ingen beskeder endnu",
-      "emptyBody": "Når salgsprogrammet sender dig en besked om onboarding, oplæring eller status, vises den her. Du kan svare, når der findes en samtale.",
+      "emptyBody": "Når salgsprogrammet sender dig en besked om opstart, oplæring eller status, vises den her. Du kan svare, når der findes en samtale.",
       "errorTitle": "Beskeder kunne ikke indlæses",
       "errorBody": "Noget uventet skete under indlæsning af indbakken. Prøv igen.",
       "retry": "Prøv igen",

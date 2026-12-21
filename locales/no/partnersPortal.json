@@ -965,7 +965,7 @@
       "notificationsCta": "Åpne varsler",
       "homeCta": "Tilbake til hjem",
       "emptyTitle": "Ingen meldinger ennå",
-      "emptyBody": "Når salgsprogrammet sender deg en melding om onboarding, opplæring eller status, vises den her. Du kan svare når det finnes en samtale.",
+      "emptyBody": "Når salgsprogrammet sender deg en melding om oppstart, opplæring eller status, vises den her. Du kan svare når det finnes en samtale.",
       "errorTitle": "Meldinger kunne ikke lastes",
       "errorBody": "Noe uventet skjedde under lasting av innboksen. Prøv igjen.",
       "retry": "Prøv igjen",
