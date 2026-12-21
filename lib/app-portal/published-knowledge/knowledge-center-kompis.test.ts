@@ -372,6 +372,13 @@ for (const file of [
 const knowledgeRetrieve = readFileSync(join(process.cwd(), "lib/aipify/knowledge/retrieve.ts"), "utf8");
 assert.doesNotMatch(knowledgeRetrieve, /\?\? "en"/);
 
+const knowledgeSeedImport = readFileSync(join(process.cwd(), "lib/aipify/knowledge/import-seed.ts"), "utf8");
+assert.doesNotMatch(knowledgeSeedImport, /language: "en"/);
+assert.doesNotMatch(knowledgeSeedImport, /fm\.language \?\? "en"/);
+
+const tenantSeedImport = readFileSync(join(process.cwd(), "lib/aipify/pilot/import-knowledge.ts"), "utf8");
+assert.doesNotMatch(tenantSeedImport, /fm\.language \?\? "en"/);
+
 const supportEmailDraft = readFileSync(
   join(process.cwd(), "app/api/support/email/draft/route.ts"),
   "utf8",
