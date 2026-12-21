@@ -6088,7 +6088,7 @@
         "strategicTransformation": "Strategisk transformation"
       },
       "reasons": {
-        "similarOrganizationsInstall": "Lignende organisationer ofte installere denne pakkeage.",
+        "similarOrganizationsInstall": "Lignende organisationer installerer ofte denne pakke.",
         "complementsExisting": "Denne pakke supplerer eksisterende capabilities. kgm",
         "maturityReadiness": "Den operationelle modenhed tyder på, at der er behov for at læse.",
         "securityPostureBenefit": "Sikkerhedsposition kan drage fordel af denne kapacitet.",
@@ -6105,7 +6105,7 @@
         "workflowsBenefits": "Automatisere processer og forbedre den operationelle sammenhæng."
       },
       "aipifySuggestions": {
-        "considerAipifyHosts": "Overvej at installere Aipify Hosts. Name",
+        "considerAipifyHosts": "Overvej at installere Aipify Hosts.",
         "exploreGovernance": "Udforsk yderligere ledelseskapacitet.",
         "reviewCommerceIntelligence": "Gennemgang af Commerce Intelligence muligheder.",
         "strengthenSupport": "Styrkelse af støtteforanstaltningerne.",
@@ -6116,7 +6116,7 @@
         "whatIs": "Hvad er pakke Recommendation Engineering?",
         "whatIsAnswer": "Anbefalingen Engine hjælper organisationer opdage pakker, der kan give værdi baseret på deres nuværende kapaciteter og behov.",
         "autoInstall": "Er Aipify automatisk installere pakker?",
-        "autoInstallAnswer": "No Organisations altid beslutte, om du skal installere yderligere pakker.",
+        "autoInstallAnswer": "Nej. Organisationer beslutter altid, om de skal installere yderligere pakker.",
         "whyChange": "Hvorfor ændrer anbefalinger sig over tid?",
         "whyChangeAnswer": "Anbefalinger udvikler sig, efterhånden som organisationer modnes, vedtager nye kapaciteter og udvider operationelle behov. behov."
       }

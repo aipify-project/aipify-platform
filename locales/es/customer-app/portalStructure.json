@@ -8949,7 +8949,7 @@
         },
         "subscriptionInactive": {
           "title": "Suscripción en activo",
-          "body": "Paquete Settings requiere una suscripción activa. Revisar la facturación para restaurar el acceso."
+          "body": "La configuración de paquetes requiere una suscripción activa. Revisa la facturación para restaurar el acceso."
         },
         "licenseInactive": {
           "title": "Licencia inactiva",
