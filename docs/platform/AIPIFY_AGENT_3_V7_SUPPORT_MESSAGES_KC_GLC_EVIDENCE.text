@@ -112,6 +112,8 @@ Pack Knowledge Center starts on the current session locale and uses Global Langu
 Native APP seller sections and the seller sales page open Kompis with the visible page title.
 Installation wizard keeps the bootstrap language list until Global Language Center returns active locales.
 APP store, knowledge search, knowledge answers, and seller email studio keep the requested or session locale instead of inventing English.
+APP explore and pack detail open Kompis with the visible page title.
+Marketplace home, Kompis chat enqueue, seller commission terms, assistant phrases, and Kompis knowledge videos keep the requested or session locale instead of inventing English.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

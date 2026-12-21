@@ -6,6 +6,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import {
   emptySellerCommissionTermsDocument,
@@ -120,7 +121,8 @@ export async function GET(request: Request) {
     if (!permission.ok) return permission.response;
 
     const url = new URL(request.url);
-    const language = (url.searchParams.get("language") ?? "en").trim().toLowerCase() || "en";
+    const language =
+      (url.searchParams.get("language") ?? "").trim().toLowerCase() || (await getLocale());
 
     const { data, error } = await supabase.rpc(
       SELLER_COMMISSION_TERMS_CORE_RPCS.getWorkspace,
