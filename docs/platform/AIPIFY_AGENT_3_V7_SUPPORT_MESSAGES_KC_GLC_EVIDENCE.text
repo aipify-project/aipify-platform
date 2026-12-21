@@ -4,27 +4,35 @@ Parent: AIPIFY_V7_APPROVED_SELLER_COMPLETE_PRODUCTION_FUNCTIONAL_CLOSURE
 Agent 1 collects the shared V7 RESULT. This file is Agent 3 evidence only.
 
 OVERALL_COMPLETE=false
-CODE_LIVE=false until this ordinary branch is merged and Production Ready.
+CODE_LIVE=true for PR #1354 ordinary seller decision mail, messages, and template preview.
 FUNCTIONAL_COMPLETE=false
 
-READ-ONLY PRODUCTION SNAPSHOT
+READ-ONLY PRODUCTION SNAPSHOT AFTER PR #1354
 Support paid gate remains true. Seller support helper remains false.
 Published APP knowledge reader RPC remains false.
-Optional application field writer remains false.
 Approved seller locale: application preferred locale missing, user preferred locale no, organization default en.
 Approved seller CSP status active. Recruiter message count 0.
 Last decision metadata is a single approved event. Owner approval mail was not resent.
 Published APP FAQ eligible count 3. Norwegian published APP FAQ 0.
 KC reader CTE repair remains unapplied.
+Unauthenticated Production routes /app/support/requests, /app/sales-partner/messages, /app/sales-partner/tools and /app/sales-partner/email-templates redirect to login.
+Authenticated Production E2E was not run.
 
-ORDINARY CODE IN THIS BRANCH
+ORDINARY CODE LIVE FROM PR #1354
+https://github.com/aipify-project/aipify-platform/pull/1354
+Merge commit 2a9eaf5af115093601e09c3703fa4883640659e1
+Both Production Vercel projects reported Deployment has completed for that commit.
 Decision mail loads recipient locale from application preference, then APP user locale, then organization default. Admin browser language is not used.
 Norwegian approval copy uses the owner-approved congratulations, Academy next step, Kompis help, SEL/reference, and Aipify works for you.
 English approval copy uses Buddy.
 Seller messages empty copy is no longer certification-only. Reply requires a selected conversation. API reply requires an existing own thread.
 Uncertified sellers can preview published marketing templates without a personal sales link. Send still requires the link and certification.
-Email template preview uses Kompis Bedrift and Sales Partner labels. Unpublished Bedrift drafts no longer say Buddy Business.
-Messages empty states open contextual Kompis/Buddy help in place.
+
+FOLLOW-UP ORDINARY CODE IN THIS BRANCH
+Seller tools keep the approved six-step layout and open contextual Kompis in place.
+Tools and marketing product tabs show Kompis Web, Kompis Bedrift and Sales Partner.
+Seller sales copy and published Kompis Web email templates use the Kompis product brands in all active locales.
+Sales Partner copy no longer uses Growth Partners jargon.
 
 PROTECTED — NOT APPLIED
 Production support: YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION
@@ -33,12 +41,7 @@ KC reader CTE repair Staging YES remains outstanding.
 Optional application field writer Staging YES remains outstanding.
 Norwegian APP FAQ publish remains a content YES.
 
-I18N
-New seller message empty copy and Kompis help labels are present in no/sv/da/en/es/pl/uk.
-validate:app-i18n strict completeness passed.
-validate:app-i18n:release --base 3c4d1c266c1531b0cb6ba80e89c93f216744ba9d failed because touching English customer-app/core.json marks the whole core namespace and reports pre-existing English-identical Norwegian strings.
-
 COORDINATION
-Agent 1: decision event remains single approved; do not resend owner mail.
-Agent 2: support denial is still the Production paid gate until the Production YES.
-Agent 7: Bedrift and Sales Partner marketing templates remain unpublished; Agent 3 preview/send gates do not publish content.
+Agent 1: decision event remains single approved; do not resend owner mail. Sales Partner public sales-link destination remains fail-closed until Agent 1 gating.
+Agent 2: support denial is still the Production paid gate until the Production YES. Seller product catalog cards still use Buddy Business in non-Nordic locales.
+Agent 7: Bedrift and Sales Partner marketing templates remain unpublished. Academy certificate labels remain Agent 7.

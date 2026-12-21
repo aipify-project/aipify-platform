@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Download, ImageIcon, Link2, Share2, Type } from "lucide-react";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
 import {
   buildCspBannerHtml,
@@ -34,7 +35,7 @@ import type { buildToolsExperience } from "@/lib/partners-portal/sales-experienc
 type ToolsExperience = ReturnType<typeof buildToolsExperience>;
 import type { CspMarketingLabels } from "./CertifiedSalesPartnerPortalPanels";
 
-type ProductKey = "kompis_web" | "kompis_bedrift" | "aipify_voice";
+type ProductKey = "kompis_web" | "kompis_bedrift" | "sales_partner";
 type CenterTab = "banners" | "texts" | "share";
 
 type MaterialRow = {
@@ -48,7 +49,7 @@ type MaterialRow = {
 };
 
 function productSellable(portal: ReturnType<typeof useCspPortal>, product: ProductKey): boolean {
-  if (!portal || product === "aipify_voice") return false;
+  if (!portal) return false;
   return evaluateSalesLinkGates(portal.overview, product).allowed;
 }
 
@@ -118,10 +119,6 @@ export function CertifiedSalesPartnerMarketingCenter({
 
   useEffect(() => {
     let cancelled = false;
-    if (product === "aipify_voice") {
-      setCoreMaterials([]);
-      return;
-    }
     void (async () => {
       try {
         const res = await fetch(
@@ -175,13 +172,11 @@ export function CertifiedSalesPartnerMarketingCenter({
   const materials = coreMaterials ?? [];
   const copyItems = useMemo(
     () =>
-      product === "aipify_voice"
-        ? []
-        : listPublishedSalesCopyForLocale({ productKey: product, locale: marketingLocale }),
+      listPublishedSalesCopyForLocale({ productKey: product, locale: marketingLocale }),
     [product, marketingLocale],
   );
   const selectedCopy = copyItems.find((c) => c.id === copyId) ?? copyItems[0] ?? null;
-  const productImage = product === "aipify_voice" ? null : getPublishedProductImage(product);
+  const productImage = getPublishedProductImage(product);
 
   async function copyText(withLink: boolean) {
     if (!selectedCopy) {
@@ -247,7 +242,7 @@ export function CertifiedSalesPartnerMarketingCenter({
   const productTabs = [
     { id: "kompis_web", label: labels.filterKompisWeb },
     { id: "kompis_bedrift", label: labels.filterKompisBedrift },
-    { id: "aipify_voice", label: labels.filterVoice },
+    { id: "sales_partner", label: labels.filterSalesPartner },
   ] as const;
   const approvedTone: Record<string, "personal" | "informative" | "short" | undefined> = {
     start: "personal",
@@ -261,6 +256,13 @@ export function CertifiedSalesPartnerMarketingCenter({
       {experience ? (
         <>
           <SalesExperienceHero hero={experience.hero} />
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center self-start rounded-xl border border-[#E8E4F2] bg-white px-4 py-2 text-sm font-semibold text-[#1E293B] hover:border-[#D3C7FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DDD6FE]"
+            onClick={() => dispatchOpenKompis(labels.askKompis)}
+          >
+            {labels.askKompis}
+          </button>
           <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label={experience.tabsLabel}>
             {(
               [
@@ -427,9 +429,7 @@ export function CertifiedSalesPartnerMarketingCenter({
             </button>
           ))}
         </div>
-        {product === "aipify_voice" ? (
-          <p className="mt-3 text-sm text-[#64748B]">{labels.voiceNote}</p>
-        ) : !sellable ? (
+        {!sellable ? (
           <p className="mt-3 text-sm text-[#64748B]">{labels.certRequired}</p>
         ) : null}
       </AipifyCard>
@@ -594,9 +594,7 @@ export function CertifiedSalesPartnerMarketingCenter({
                 </div>
               </AipifyCard>
 
-              {product === "aipify_voice" ? (
-                <AipifyAlert tone="neutral">{labels.voiceNote}</AipifyAlert>
-              ) : copyItems.length === 0 ? (
+              {copyItems.length === 0 ? (
                 <AipifyAlert tone="warning" title={labels.missingLocale}>
                   {labels.missingLocale}
                 </AipifyAlert>
