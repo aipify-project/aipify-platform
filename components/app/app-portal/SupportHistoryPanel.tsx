@@ -25,6 +25,7 @@ import {
 import { ExecutiveMetricCard } from "@/components/app/design/ExecutiveMetricCard";
 import { SemanticBadge } from "@/components/ui/semantic-badge";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { formatDateTime } from "@/lib/i18n/format-date";
 import type { SupportRequestCategory, SupportRequestPriority } from "@/lib/app-portal/support-requests";
 import {
@@ -218,13 +219,19 @@ function SupportHistoryPanelInner({ labels, locale }: Props) {
             <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
             <p className="mt-2 max-w-3xl text-slate-600">{labels.subtitle}</p>
           </div>
-          <Link
-            href={SUPPORT_CREATE_HREF}
-            className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-700"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            {labels.createRequest}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <HomeKompisHelpButton
+              label={labels.askKompis}
+              query={`${labels.askKompis}: ${labels.title}`}
+            />
+            <Link
+              href={SUPPORT_CREATE_HREF}
+              className="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-700"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              {labels.createRequest}
+            </Link>
+          </div>
         </div>
         {data?.principle ? (
           <p className="rounded-2xl border border-violet-100 bg-violet-50/50 px-5 py-4 text-sm text-slate-800">
@@ -388,12 +395,18 @@ function SupportHistoryPanelInner({ labels, locale }: Props) {
       <section className="mt-8 space-y-4">
         <SectionHeading id="cases" title={labels.sections.cases} />
         {items.length === 0 ? (
-          <AppEmptyState
-            title={labels.emptyTitle}
-            description={labels.emptyBody}
-            actionLabel={labels.emptyAction}
-            actionHref={SUPPORT_CREATE_HREF}
-          />
+          <div className="space-y-3">
+            <AppEmptyState
+              title={labels.emptyTitle}
+              description={labels.emptyBody}
+              actionLabel={labels.emptyAction}
+              actionHref={SUPPORT_CREATE_HREF}
+            />
+            <HomeKompisHelpButton
+              label={labels.askKompis}
+              query={`${labels.askKompis}: ${labels.title}`}
+            />
+          </div>
         ) : (
           <div className="space-y-3">
             {items.map((item) => (
@@ -551,12 +564,18 @@ function HistoryCaseCard({
           </div>
         ) : null}
       </dl>
-      <Link
-        href={resolveCaseDetailHref(item.id)}
-        className="mt-4 inline-flex text-sm font-medium text-violet-700 hover:underline"
-      >
-        {labels.card.viewCase} →
-      </Link>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${item.title}`}
+        />
+        <Link
+          href={resolveCaseDetailHref(item.id)}
+          className="inline-flex text-sm font-medium text-violet-700 hover:underline"
+        >
+          {labels.card.viewCase} →
+        </Link>
+      </div>
     </article>
   );
 }

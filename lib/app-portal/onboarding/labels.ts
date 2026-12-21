@@ -11,6 +11,7 @@ export function buildOnboardingLabels(t: Translator): OnboardingLabels {
     breadcrumbSupport: t(`${p}.breadcrumbSupport`),
     breadcrumbGettingStarted: t(`${p}.breadcrumbGettingStarted`),
     backToSupport: t(`${p}.backToSupport`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     sections: {
       progress: t(`${p}.sections.progress`),
       nextAction: t(`${p}.sections.nextAction`),

@@ -19,6 +19,7 @@ import {
   validateEmailStudioLogoUploadProbe,
 } from "@/lib/email-studio/branding-logo";
 import { isSalesPartnerBrandingWritesActivated } from "@/lib/sales-partner-commercial-product/branding-core";
+import { defaultSalesPartnerWhiteLabel } from "@/lib/sales-partner-commercial-product/white-label";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -89,7 +90,10 @@ export async function POST(request: Request) {
         p_terms_url: branding.terms_url ?? null,
         p_privacy_url: branding.privacy_url ?? null,
         p_social_links: branding.social_links ?? [],
-        p_program_locales: branding.program_locales ?? ["en"],
+        p_program_locales:
+          Array.isArray(branding.program_locales) && branding.program_locales.length
+            ? branding.program_locales
+            : defaultSalesPartnerWhiteLabel().programLocales,
         p_default_locale: branding.default_locale ?? "en",
         p_idempotency_key: `logo-remove-${Date.now()}`,
       });

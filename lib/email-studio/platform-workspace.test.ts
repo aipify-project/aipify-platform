@@ -29,4 +29,11 @@ assert.equal(reviewed.ok, true);
 session = resetPlatformEmailStudioToOriginal(session);
 assert.equal(session.approvalState, "original");
 
+const german = openPlatformEmailStudioSession({
+  templateKey: library[0]!.templateKey,
+  locale: "de",
+});
+assert.ok(!("ok" in german && (german as { ok: false }).ok === false));
+assert.equal((german as Exclude<typeof german, { ok: false }>).locale, "de");
+
 console.log("email-studio/platform-workspace.test.ts: ok");

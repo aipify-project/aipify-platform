@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseSupportHistory } from "./parse";
 import {
   buildHistoryQueryParams,
@@ -219,4 +221,13 @@ assert.equal(parsed.overview?.archived, 1);
 // 40. GET route contract — parser never invents synthetic demo cases (items require ids from API).
 assert.ok(parsed.items.every((item) => item.id.length > 0));
 
-console.log("support-history.test.ts: 40 scenarios passed");
+// 41. History page opens Kompis with the visible history or case context.
+const historyPanel = readFileSync(
+  join(process.cwd(), "components/app/app-portal/SupportHistoryPanel.tsx"),
+  "utf8",
+);
+assert.match(historyPanel, /HomeKompisHelpButton/);
+assert.match(historyPanel, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
+assert.match(historyPanel, /query=\{`\$\{labels\.askKompis\}: \$\{item\.title\}`\}/);
+
+console.log("support-history.test.ts: 41 scenarios passed");

@@ -12,6 +12,7 @@ https://github.com/aipify-project/aipify-platform/commit/fb856a071a0dc2d4bbddce6
 Staging and Production guest reply session RPCs currently return locale null.
 Guest contact rows have no locale column.
 Production users.preferred_locale exists. Staging users.preferred_locale is absent.
+Readonly guest-reply locale preflight was reconfirmed on 21.12.2026 and stayed unchanged.
 No SQL was applied. No mail was sent. No guest tokens or tickets were created.
 
 Ordinary guest-reply page already uses a Core locale hint when present.
