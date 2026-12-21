@@ -119,7 +119,7 @@ Studio/materials:
 ================================================================================
 FLAGS FOR AGENT 1
 ================================================================================
-APPROVED_SELLER_ACADEMY_CATALOG_PASS=PARTIAL until Production LIVE recheck
+APPROVED_SELLER_ACADEMY_CATALOG_PASS=PARTIAL until the approved seller catalog page can be opened
 ACADEMY_PENDING_GATE_PASS=PASS from prior applied packs
 PRODUCT_SPECIFIC_EXAM_CERT_UNLOCK_PASS=PARTIAL until owner exam E2E
 A4_QR_VERIFY_PASS=PARTIAL
@@ -132,7 +132,15 @@ OVERALL_COMPLETE=false
 ADDENDUM PARTIAL MATRIX FOR AGENT 1
 AIPIFY_V7_ACADEMY_STUDIO_PRODUCT_LANGUAGE_DESIGN_KOMPIS_COMPLETE_ADDENDUM_V1
 ================================================================================
-Ordinary code on the Academy addendum branch, not yet Production LIVE:
+Ordinary code merged in PR #1366 and Production LIVE on 9c26bdc07771c3bb7cca05b5355e53c7029a3230:
+  aipify-platform Ready, alias https://app.aipify.ai
+  aipify-platform-iz5z Ready, aliases https://aipify.ai and https://www.aipify.ai
+  certificates hero asset live and hash-matched
+  unauthenticated Studio upload POST returns 401
+  seller certificates page requires a Sales Partner license on the current APP session
+  company Studio and Platform Academy are not reachable from that same personal session
+
+Shipped ordinary Academy behavior:
   Studio create now asks for the issuer product first
   Platform and merchant Studio use the same Academy engine
   Native Studio selects replaced with an accessible listbox pending Agent 2 shared Select
@@ -171,14 +179,27 @@ AIPIFY_ACADEMY_CERTIFICATES_HERO_V1
   Academy tests reconfirmed after the main merge: Kompis Web / Kompis Bedrift copy
   and canonical 25/20/20 exam banks remain in ordinary code
 
+Readonly Production recheck after #1366 LIVE:
+  published platform seller courses remain 3
+  stored exam_question_count remains 0
+  stored pass_score remains 80
+  title_blocks remain empty in Core
+  live banks remain Kompis Web 25, Kompis Bedrift 20, Sales Partner 20
+  live Kompis Web 15-of-25 is not auto-changed while stored count remains 0
+  exam-rules setter RPC is not present
+  Studio exam_question_count column is not present
+  private academy-studio-media bucket is not present
+  combined YES pack remains unapplied
+  no Production course, exam, certificate, or upload write was performed
+
 CANONICAL_ACADEMY_CORE_REUSED=PASS
 PLATFORM_STUDIO_FULL_ADMIN=PARTIAL
 MERCHANT_STUDIO_FULL_ADMIN=PARTIAL
-PRODUCT_FIRST_PLATFORM_AND_MERCHANT=PARTIAL until Production LIVE
+PRODUCT_FIRST_PLATFORM_AND_MERCHANT=PASS in ordinary Production LIVE code, owner visual QA pending
 OWN_PRODUCT_REGISTER_LINK=PASS in ordinary code
 ENTITLEMENT_AUDIENCE_MATRIX=PARTIAL with Agent 1
 TENANT_AND_ROLE_ISOLATION=PARTIAL
-CANONICAL_QUESTION_BANK_AND_COUNTERS=PARTIAL until Production LIVE catalog recheck
+CANONICAL_QUESTION_BANK_AND_COUNTERS=PARTIAL, Production banks 25/20/20 remain, stored Core count still 0
 CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, ordinary form ready, Core persistence needs protected SQL
 AIPIFY_OWN_EXAM_POLICY_PRESERVED=configured values only; live 15-of-25 not auto-changed
 EXAM_SERVER_ANSWER_PROTECTION_AND_KOMPIS_PAUSE=PARTIAL
@@ -192,15 +213,15 @@ COURSE_TRANSLATION_REVIEW_VERSION=PARTIAL
 CONTEXTUAL_KOMPIS_AND_KNOWLEDGE=PARTIAL with Agent 3
 KOMPIS_PRODUCT_SCOPE_MARKETING_TRUTH=PARTIAL
 SHARED_SELECT_COMBOBOX=PARTIAL pending Agent 2 shared Select
-BOOTSTRAP_ALERT_STANDARD=PARTIAL until Production LIVE, Studio notices now use the shared Aipify alert
+BOOTSTRAP_ALERT_STANDARD=PASS in ordinary Production LIVE code, owner visual QA pending
 FULL_APPROVED_LEGACY_NOTIFICATION_REQUIREMENTS=PARTIAL with Agent 3
-LOCALIZED_PRODUCT_NAMES_AND_COPY=PARTIAL until Production LIVE
+LOCALIZED_PRODUCT_NAMES_AND_COPY=PASS in ordinary Production LIVE code, owner visual QA pending
 ALL_ACTIVE_UI_LOCALES=PASS for touched Studio and Platform Academy copy
 COMMERCIAL_THREE_PRODUCTS_ACTIVATION=Agent 1 commercial lead
 V7_MASTER_REGRESSION=PARTIAL
 OWNER_CERT_E2E=pending
 OWNER_VISUAL_QA=pending
 PROTECTED_APPROVAL_PENDING=true
-ORDINARY_CODE_LIVE=false
-PRODUCTION_RUNTIME_VERIFIED=false
+ORDINARY_CODE_LIVE=true
+PRODUCTION_RUNTIME_VERIFIED=PARTIAL, aliases and hero asset live, seller/company/platform Academy surfaces blocked on the current session
 OVERALL_COMPLETE=false
