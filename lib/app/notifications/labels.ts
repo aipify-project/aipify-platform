@@ -76,6 +76,7 @@ export type NotificationInboxPageLabels = {
   levels: Record<PresenceNotificationLevel, string>;
   eventTypes: UnifiedNotificationCenterLabels["eventTypes"];
   manageSettingsLink: string;
+  askKompis: string;
 };
 
 export function buildNotificationSettingsPageLabels(t: Translator): NotificationSettingsPageLabels {
@@ -183,6 +184,7 @@ export function buildNotificationInboxPageLabels(t: Translator): NotificationInb
     levels: feedLabels.levels,
     eventTypes: feedLabels.eventTypes,
     manageSettingsLink: t(`${INBOX}.manageSettingsLink`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
   };
 }
 

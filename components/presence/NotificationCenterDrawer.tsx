@@ -58,9 +58,7 @@ export function NotificationCenterList({
       {notifications.map((notification) => {
         const unread = isNotificationUnread(notification);
         const locale =
-          typeof document !== "undefined"
-            ? document.documentElement.lang || "en"
-            : "en";
+          typeof document !== "undefined" ? document.documentElement.lang.trim() : "";
         const eventKey =
           notification.metadata && typeof notification.metadata.event_key === "string"
             ? notification.metadata.event_key

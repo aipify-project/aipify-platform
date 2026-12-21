@@ -7,6 +7,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
@@ -255,11 +256,12 @@ export async function POST(request: Request) {
       }
 
       const invitationId = payload.invitation_id ?? null;
-      if ((stagingArmed || productionArmed) && invitationId && brandingReady) {
+      const inviteLocale = branding.defaultLocale?.trim() || (await getLocale());
+      if ((stagingArmed || productionArmed) && invitationId && brandingReady && inviteLocale) {
         const send = stagingArmed
           ? await sendSalesPartnerSellerInviteStagingEmail({
               to: recipient.email,
-              locale: branding.defaultLocale || "en",
+              locale: inviteLocale,
               branding,
               rawToken,
               invitationId,
@@ -269,7 +271,7 @@ export async function POST(request: Request) {
             })
           : await sendSalesPartnerSellerInviteProductionEmail({
               to: recipient.email,
-              locale: branding.defaultLocale || "en",
+              locale: inviteLocale,
               branding,
               rawToken,
               invitationId,

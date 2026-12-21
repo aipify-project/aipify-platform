@@ -12,6 +12,7 @@ import {
   MessageCircle,
   Sparkles,
 } from "lucide-react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import type { NotificationInboxPageLabels } from "@/lib/app/notifications/labels";
 import {
@@ -260,12 +261,18 @@ export function NotificationInboxPanel({ labels, locale }: NotificationInboxPane
             </p>
           ) : null}
         </div>
-        <Link
-          href="/app/account/notification-settings"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-aipify-border bg-white px-4 py-2 text-sm font-semibold text-aipify-text transition hover:bg-aipify-surface-muted"
-        >
-          {labels.manageSettingsLink}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+          <Link
+            href="/app/account/notification-settings"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-aipify-border bg-white px-4 py-2 text-sm font-semibold text-aipify-text transition hover:bg-aipify-surface-muted"
+          >
+            {labels.manageSettingsLink}
+          </Link>
+        </div>
       </header>
 
       <NotificationOrganizationGate

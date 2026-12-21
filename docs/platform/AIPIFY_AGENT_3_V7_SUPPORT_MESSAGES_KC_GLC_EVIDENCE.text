@@ -116,6 +116,9 @@ APP explore and pack detail open Kompis with the visible page title.
 Marketplace home, Kompis chat enqueue, seller commission terms, assistant phrases, and Kompis knowledge videos keep the requested or session locale instead of inventing English.
 APP install opens Kompis with the visible install title.
 Seller product presentation keeps the requested or session catalog locale instead of inventing English when the locale is missing.
+APP notification inbox opens Kompis with the visible page title.
+Support notification copy keeps the stored title when the requested locale has no localized copy, instead of filling unmarked English.
+Seller invite mail keeps the branding or session locale and does not invent English when the locale is missing.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

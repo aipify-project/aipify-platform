@@ -131,6 +131,7 @@ for (const file of [
   "app/app/explore/page.tsx",
   "app/app/store/[pack]/page.tsx",
   "app/app/install/page.tsx",
+  "components/app/notifications/NotificationInboxPanel.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
@@ -144,6 +145,7 @@ for (const file of [
   "app/api/aipify/assistant-identity/phrases/render/route.ts",
   "app/api/platform-kompis-knowledge-video/authorized/route.ts",
   "app/api/certified-sales-partner/products/presentation/route.ts",
+  "app/api/app/sales-partner/sellers/invite/route.ts",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /getLocale/);
