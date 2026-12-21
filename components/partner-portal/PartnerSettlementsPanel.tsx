@@ -109,8 +109,6 @@ export function PartnerSettlementsPanel({ labels }: Props) {
         setMessage(labels.prepared);
       }
       await load();
-    } else if (json?.message) {
-      setMessage(json.message as string);
     } else {
       setMessage(labels.actionFailed);
     }
@@ -134,8 +132,7 @@ export function PartnerSettlementsPanel({ labels }: Props) {
       setMessage(labels.approved);
       await load();
     } else {
-      const err = await res.json().catch(() => ({}));
-      setMessage(typeof err.error === "string" ? err.error : labels.actionFailed);
+      setMessage(labels.actionFailed);
     }
     setBusy(false);
   };

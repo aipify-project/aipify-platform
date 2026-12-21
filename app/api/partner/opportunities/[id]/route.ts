@@ -19,7 +19,7 @@ export async function GET(_request: Request, { params }: Params) {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load opportunity" }, { status: 500 });
+    return NextResponse.json({ error: "partner_opportunities_detail_failed" }, { status: 500 });
   }
 }
 
@@ -37,8 +37,7 @@ export async function PATCH(request: Request, { params }: Params) {
     const parsed = parsePartnerOpportunityDetail(data);
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to update opportunity";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_opportunities_detail_failed" }, { status: 500 });
   }
 }

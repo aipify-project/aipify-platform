@@ -22,7 +22,7 @@ export async function GET(request: Request) {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load messages" }, { status: 500 });
+    return NextResponse.json({ error: "partner_advisor_messages_failed" }, { status: 500 });
   }
 }
 
@@ -45,6 +45,6 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(result);
   } catch {
-    return NextResponse.json({ error: "Failed to send message" }, { status: 500 });
+    return NextResponse.json({ error: "partner_advisor_messages_failed" }, { status: 500 });
   }
 }

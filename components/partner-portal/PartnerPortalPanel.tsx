@@ -125,8 +125,7 @@ export function PartnerPortalPanel({ section, labels }: Props) {
       setMessage(labels.profileSaved);
       await load();
     } else {
-      const err = (await res.json()) as { error?: string };
-      setMessage(err.error ?? labels.actionFailed);
+      setMessage(labels.actionFailed);
     }
     setBusy(false);
   };

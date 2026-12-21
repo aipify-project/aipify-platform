@@ -26,6 +26,6 @@ export async function GET(request: Request) {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load compliance center" }, { status: 500 });
+    return NextResponse.json({ error: "partner_compliance_failed" }, { status: 500 });
   }
 }

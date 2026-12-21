@@ -141,7 +141,7 @@ export async function GET(request: Request) {
   } catch (e) {
     const message = e instanceof Error ? e.message : "";
     if (message.startsWith("csp_certificate_blocked")) {
-      return NextResponse.json({ error: message }, { status: 503 });
+      return NextResponse.json({ error: "certificate_blocked" }, { status: 503 });
     }
     return NextResponse.json({ error: "certificate_failed" }, { status: 500 });
   }
