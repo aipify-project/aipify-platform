@@ -5,7 +5,7 @@
  */
 
 import { qualifyFixedCommission } from "@/lib/product-catalog/commission-rules";
-import { decodeCommissionAdminTermsNotes } from "@/lib/product-catalog/commission-admin-terms";
+import { resolveAipifySellerEarningTrigger } from "@/lib/sales-partner-commercial-product/seller-earning-trigger";
 import type { PartnerVariantCommissionSlot } from "@/lib/product-catalog/partner-variant-commission-read";
 import type { ProductBillingInterval } from "@/lib/product-catalog/variants";
 import type { MerchantProductVariantsState } from "@/lib/sales-partner-commercial-product/merchant-product-variants";
@@ -199,11 +199,10 @@ export function formatVariantSlotSummary(
 ): string | null {
   if (slot.status === "not_configured" || slot.status === "free_variant") return null;
   const interval = slot.billingInterval;
-  const terms = decodeCommissionAdminTermsNotes(slot.notes, interval as ProductBillingInterval);
-  const trigger =
-    terms.qualification === "second_confirmed_paid_period"
-      ? "second_distinct_paid_period"
-      : "first_confirmed_payment";
+  const trigger = resolveAipifySellerEarningTrigger({
+    notes: slot.notes,
+    interval: interval as ProductBillingInterval,
+  }).trigger;
   const label = `${slot.productKey}/${slot.variantKey}/${interval}`;
   if (slot.status === "percent" && slot.ratePct != null) {
     return formatRateLine({
