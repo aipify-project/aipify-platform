@@ -89,6 +89,10 @@ export async function POST(request: Request) {
       };
     };
 
+    const locale = await getLocale();
+    const dictionary = await getCustomerAppDictionaryForSplits(locale, ["companion", "core", "dashboard"]);
+    const t = createTranslator(dictionary.customerApp as Dictionary);
+
     if (body.confirmFocus && body.focusProposal?.title) {
       const endsAt = body.focusProposal.ends_at_hint === "noon"
         ? new Date(new Date().setHours(12, 0, 0, 0)).toISOString()
@@ -106,8 +110,7 @@ export async function POST(request: Request) {
       if (error) return NextResponse.json({ error: error.message }, { status: 400 });
 
       return NextResponse.json({
-        reply:
-          "Focus mode is on. Non-essential interruptions are reduced — your time is protected.",
+        reply: `${t("attentionGuardian.saved")}. ${t("assistant.viewAttention")}`,
         focusSessionId: data,
         saved: true,
       });
@@ -129,8 +132,7 @@ export async function POST(request: Request) {
       if (error) return NextResponse.json({ error: error.message }, { status: 400 });
 
       return NextResponse.json({
-        reply:
-          "Your goal is set with milestones to guide you. Open your Goals dashboard anytime — no pressure, your pace.",
+        reply: `${t("goalsDreams.saved")}. ${t("assistant.viewGoals")}`,
         goalId: data,
         saved: true,
       });
@@ -151,7 +153,7 @@ export async function POST(request: Request) {
       if (error) return NextResponse.json({ error: error.message }, { status: 400 });
 
       return NextResponse.json({
-        reply: "Added to your calendar. I'll keep it in sync with your context.",
+        reply: `${t("contextEngine.saved")}. ${t("assistant.viewCalendars")}`,
         eventId: data,
         saved: true,
       });
@@ -181,7 +183,7 @@ export async function POST(request: Request) {
       if (error) return NextResponse.json({ error: error.message }, { status: 400 });
 
       return NextResponse.json({
-        reply: "Saved. I'll help you remember what matters.",
+        reply: `${t("assistantMemory.saved")}. ${t("assistant.viewMemories")}`,
         memoryId: data,
         saved: true,
       });
@@ -197,10 +199,6 @@ export async function POST(request: Request) {
     if (!message) {
       return NextResponse.json({ error: "Message required" }, { status: 400 });
     }
-
-    const locale = await getLocale();
-    const dictionary = await getCustomerAppDictionaryForSplits(locale, ["companion", "core", "dashboard"]);
-    const t = createTranslator(dictionary.customerApp as Dictionary);
 
     const useDeveloperKnowledge = isDeveloperKnowledgeQuestion(message);
     const useKnowledgeCenter = useDeveloperKnowledge || isAipifyKnowledgeQuestion(message);

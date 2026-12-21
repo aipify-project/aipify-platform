@@ -1,4 +1,5 @@
 import { DecisionDashboardPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import {
   BUSINESS_DOMAIN_KEYS,
   CONFIDENCE_LEVELS,
@@ -20,7 +21,8 @@ export default async function AppAssistantDecisionsPage() {
       string
     >;
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.decisionSupport.title"),
     <DecisionDashboardPanel
       locale={locale}
       labels={{
@@ -83,6 +85,6 @@ export default async function AppAssistantDecisionsPage() {
           notMet: t("customerApp.decisionSupport.blueprint.notMet"),
         },
       }}
-    />
+    />,
   );
 }

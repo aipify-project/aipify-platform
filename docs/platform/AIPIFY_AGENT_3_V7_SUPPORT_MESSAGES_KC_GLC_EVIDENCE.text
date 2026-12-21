@@ -130,6 +130,9 @@ APP seller Academy, merchant Sales Partner home, sellers, sales, marketing, sett
 Recruitment preview keeps a well-formed content locale and the operator session locale instead of inventing English.
 Seller invitation accept, merchant messages, and tenant seller messages open Kompis with the visible page title.
 Invite accept labels use the session locale translations. Kompis ask keeps a requested bootstrap locale or the session locale instead of inventing English.
+APP assistant, memory, life, goals, identity, relationships, context, calendars, attention, and decisions open Kompis with the visible page title.
+Assistant confirmation replies use the session locale. Platform Email Studio and Account Center keep the requested or session locale instead of inventing English.
+Production YES pack hashes were reconfirmed: 27 candidate files matched, none missing. Production SQL remains unapplied.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

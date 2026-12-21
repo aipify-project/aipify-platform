@@ -153,6 +153,7 @@ for (const file of [
   "app/app/sales-partner/recruitment/preview/page.tsx",
   "app/app/sales-partner/invite/accept/page.tsx",
   "app/app/sales-partner/messages/page.tsx",
+  "lib/app/assistant-page-kompis.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
@@ -193,6 +194,26 @@ for (const file of [
 const assistantRoute = readFileSync(join(process.cwd(), "app/api/assistant/route.ts"), "utf8");
 assert.match(assistantRoute, /p_language: locale/);
 assert.doesNotMatch(assistantRoute, /p_language: "en"/);
+assert.doesNotMatch(assistantRoute, /Saved\. I'll help you remember/);
+assert.doesNotMatch(assistantRoute, /Added to your calendar/);
+assert.doesNotMatch(assistantRoute, /Your goal is set/);
+assert.doesNotMatch(assistantRoute, /Focus mode is on/);
+
+for (const file of [
+  "app/app/assistant/page.tsx",
+  "app/app/assistant/memory/page.tsx",
+  "app/app/assistant/life/page.tsx",
+  "app/app/assistant/goals/page.tsx",
+  "app/app/assistant/identity/page.tsx",
+  "app/app/assistant/relationships/page.tsx",
+  "app/app/assistant/context/page.tsx",
+  "app/app/assistant/calendars/page.tsx",
+  "app/app/assistant/attention/page.tsx",
+  "app/app/assistant/decisions/page.tsx",
+]) {
+  const source = readFileSync(join(process.cwd(), file), "utf8");
+  assert.match(source, /wrapAssistantPageWithKompis/);
+}
 
 const knowledgeRetrieve = readFileSync(join(process.cwd(), "lib/aipify/knowledge/retrieve.ts"), "utf8");
 assert.doesNotMatch(knowledgeRetrieve, /\?\? "en"/);

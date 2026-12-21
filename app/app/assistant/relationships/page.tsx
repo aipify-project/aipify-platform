@@ -1,4 +1,5 @@
 import { RelationshipDashboardPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { PERSON_TYPES } from "@/lib/relationship-intelligence";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -13,7 +14,8 @@ export default async function AppAssistantRelationshipsPage() {
     PERSON_TYPES.map((pt) => [pt, t(`customerApp.relationships.personTypes.${pt}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.relationships.title"),
     <RelationshipDashboardPanel
       locale={locale}
       labels={{
@@ -52,6 +54,6 @@ export default async function AppAssistantRelationshipsPage() {
         },
         personTypes: personTypeLabels,
       }}
-    />
+    />,
   );
 }
