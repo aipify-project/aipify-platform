@@ -98,6 +98,7 @@ export default async function SalesPartnerMessagesPage() {
         labels.notReadyBody = tApp(
           "customerApp.salesPartnerCommercial.approvedSeller.messagesNotReadyBody",
         );
+        labels.askKompis = tApp("customerApp.portalStructure.knowledge.askCompanion");
         return (
           <PartnersMessagesCenterPanel
             locale={locale}
