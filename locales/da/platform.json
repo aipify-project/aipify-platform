@@ -11506,6 +11506,7 @@
     "requiredCorrectLabel": "Påkrævede rigtige svar: {count}",
     "examRulesInvalid": "Angiv et positivt antal spørgsmål og en beståelsesgrænse fra 0 til 100 procent.",
     "examRulesBankTooSmall": "Tilføj nok spørgsmål til kursbanken før publicering eller eksamensstart.",
-    "examRulesStoragePending": "Eksamensreglerne kunne ikke gemmes endnu. Prøv igen, når kurslageret er opdateret."
+    "examRulesStoragePending": "Eksamensreglerne kunne ikke gemmes endnu. Prøv igen, når kurslageret er opdateret.",
+    "productStoragePending": "Det valgte produkt kunne ikke gemmes endnu. Prøv igen, når kurslageret er opdateret."
   }
 }

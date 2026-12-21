@@ -2,6 +2,7 @@
 -- Missing post-apply objects return false instead of writing.
 select
   (to_regprocedure('public.set_academy_studio_exam_rules(uuid,integer,integer)') is not null) as setter_rpc,
+  (to_regprocedure('public.set_academy_studio_course_product(uuid,text)') is not null) as product_setter_rpc,
   (to_regprocedure('public._academy_exam_required_correct(integer,integer)') is not null) as required_correct_helper,
   (exists (
     select 1 from pg_attribute
@@ -42,4 +43,8 @@ select
   (coalesce((
      select pg_get_functiondef('public._ast284_build_course_row(public.academy_studio_courses)'::regprocedure)
             like '%exam_question_count%'
-   ), false)) as studio_row_returns_question_count;
+   ), false)) as studio_row_returns_question_count,
+  (coalesce((
+     select pg_get_functiondef('public._ast284_build_course_row(public.academy_studio_courses)'::regprocedure)
+            like '%csp_product_key%'
+   ), false)) as studio_row_returns_product_key;

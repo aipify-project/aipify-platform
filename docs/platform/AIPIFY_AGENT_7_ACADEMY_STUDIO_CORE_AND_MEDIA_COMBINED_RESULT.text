@@ -7,23 +7,30 @@ It is not the combined V7 RESULT.
 OVERALL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 PROTECTED_SQL_APPLIED=false
-CANDIDATE_COMMIT=d55e93af2e57c913c21c6899366c76edfe36b235
-MERGED_MAIN=9c26bdc07771c3bb7cca05b5355e53c7029a3230
-ORDINARY_CODE_LIVE=true
+CANDIDATE_COMMIT=PENDING_RESTAMP
+MERGED_MAIN=ca9742e0d0e073d18be800f8332296bdb73eb76e
+ORDINARY_CODE_LIVE=false
 
 Ordinary code:
   Platform and company Studio create/edit collect question count and 0-100 pass mark
   0 percent is explicit and valid after a completed test
+  Platform and company Studio create/edit send the selected product
+  Studio reloads the stored product key when Core returns it
   Chapter image upload is offered first and posts to the authorized Studio media route
   Until the private bucket exists, upload fail-closes and product-register/URL remain available
+  Until the product setter exists, draft product persistence fail-closes on edit
 
 Protected packs prepared and not applied:
-  exam rules FORWARD/VERIFY/ROLLBACK
-  Studio media storage FORWARD/VERIFY/ROLLBACK
+  exam rules FORWARD SHA256 e71e2afb38a818c5c817b045c7afd7b4cde7a4acd5809e0a55704378ae4f0594
+  exam rules VERIFY SHA256 20e437921c19375d698aa46106ab581391e62632e01dc3304e7fc618fe3b9157
+  exam rules ROLLBACK SHA256 2c9a593defa3459424afbb336f8ce76efb88ba37273e3c24bd78a449a207bdc4
+  Studio media storage FORWARD/VERIFY/ROLLBACK unchanged
   combined YES pack AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
 
-Readonly Production after LIVE:
-  setter RPC absent
+Readonly Production baseline still unapplied:
+  exam-rules setter RPC absent
+  product setter RPC absent
+  Studio course row does not return csp_product_key
   Studio exam_question_count column absent
   private academy-studio-media bucket absent
   published banks 25/20/20
