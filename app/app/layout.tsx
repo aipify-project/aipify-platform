@@ -97,7 +97,7 @@ export default async function AppLayout({
   // Parallel dictionary loads — splits-only avoids a second common.json parse (#1014 kept).
   const [layoutDict, customerAppSplits, pwaDict, platformDict, consentDict] = await Promise.all([
     getAppLayoutDictionary(locale),
-    getCustomerAppSplitsOnly(locale, ["portalStructure", "companion"]),
+    getCustomerAppSplitsOnly(locale, ["portalStructure", "companion", "growthPartners"]),
     getDictionary(locale, ["pwa"]),
     getDictionary(locale, ["platform"]),
     getDictionary(locale, ["analyticsConsent"]),

@@ -204,11 +204,18 @@ export function presentAppNavFromCapabilities(
     forceAllowIds: growthForce,
   })
     .filter((item) => !pendingSellerApplication || item.id === "growthPartnersHome")
-    .map((item) =>
-      pendingSellerApplication && item.id === "growthPartnersHome"
-        ? { ...item, label: t("customerApp.portalStructure.sellerApplication.navPending") }
-        : item,
-    );
+    .map((item) => {
+      if (pendingSellerApplication && item.id === "growthPartnersHome") {
+        return { ...item, label: t("customerApp.portalStructure.sellerApplication.navPending") };
+      }
+      if (item.id === "growthPartnersLeads") {
+        return {
+          ...item,
+          label: t("customerApp.salesPartnerCommercial.approvedSeller.leadsTitle"),
+        };
+      }
+      return item;
+    });
   const merchantSellerItems: AppPortalNavItem[] = MERCHANT_SELLER_NAV.map((item) => ({
     id: item.id as AppPortalNavId,
     href: item.href,

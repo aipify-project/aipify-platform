@@ -68,6 +68,10 @@ assert.ok(seller);
 assert.ok(seller!.items.length >= 10);
 assert.ok(seller!.items.every((i) => i.href.startsWith("/app/sales-partner")));
 assert.equal(
+  seller!.items.find((i) => i.id === "growthPartnersLeads")?.label,
+  "customerApp.salesPartnerCommercial.approvedSeller.leadsTitle",
+);
+assert.equal(
   presented.navGroups.some((g) => g.id === "salesPartner"),
   false,
 );
