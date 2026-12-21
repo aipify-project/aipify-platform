@@ -148,10 +148,10 @@ Readonly Production reconfirm after the UI pass:
   V7 VERIFY PASS, learner catalog and access helpers present
   CSP helper: applied=false, under_review=false, approved=true
   V7 helper: applied=false, approved=true
-  CSP status counts unchanged: suspended 3, under_review 1
+  CSP status counts at that earlier pass: suspended 3, under_review 1
   pending Aipify status does not disable merchant-seller membership
 
-Authenticated pending owner session, read-only:
+Authenticated pending owner session, earlier read-only pass:
   Home showed the seller application under review and no Academy CTA
   Sidebar account type remained seller applicant; status remained under review
   Seller panel listed application status only; Academy was not a seller-panel item
@@ -162,7 +162,7 @@ Authenticated pending owner session, read-only:
   overview counts were verified 0 / 0 / 0
   /app/dashboard showed the application under review, modules 0, and no Academy CTA
   /platform/academy did not open Platform Academy and returned to the pending seller surface
-  after the pass, application status remained under review
+  after that earlier pass, application status remained under review
 
 Visual QA:
   Pending owner desktop home, dashboard, application status, ordinary Academy
@@ -175,8 +175,10 @@ Visual QA:
 ACADEMY_PENDING_GATE_PASS=PASS
 AUTHENTICATED_PRODUCTION_PENDING_READONLY=PASS
 AUTHENTICATED_PRODUCTION_E2E=PARTIAL
-  Pending read-only journey is verified. Approved seller Academy, exam,
-  certificate, and sales unlock remain closed until a later legitimate approval.
+  Pending read-only journey is verified as an earlier pass. A later
+  read-only reconfirm shows partner_status=approved and
+  certification_status=pending. Sales unlock remains closed until
+  certification is complete.
 VISUAL_QA=PARTIAL
 OWNER_PRE_APPROVAL_READY=false
 OVERALL_COMPLETE=false
@@ -186,9 +188,11 @@ OVERALL_COMPLETE=false
 ================================================================================
 Protected V7 and CSP packs remain applied on Staging and Production.
 Do not reapply them.
-Do not approve the owner application.
-Approved seller Academy and the owner single final E2E remain after a later
-legitimate approval. Agent 1 collects the combined V6 RESULT.
+Do not reverse the owner application.
+The owner application is now approved with certification pending.
+Approved seller Academy follow-up, certificate download, sales unlock, and
+the owner single final E2E remain after a passed certification.
+Agent 1 collects the combined V6 RESULT.
 
 OVERALL_COMPLETE=false
 
