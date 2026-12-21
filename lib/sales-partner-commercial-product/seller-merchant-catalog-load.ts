@@ -18,6 +18,7 @@ import {
   type ProductCommissionRegisterDraft,
 } from "./product-commission-register";
 import type { SellerAuthorizedCompany } from "./seller-company-nav";
+import { resolveMerchantSellerEarningTrigger } from "./seller-earning-trigger";
 import type { SellerSalesProductInput } from "./seller-sales-products";
 
 export type SellerMerchantCatalogLoadResult = {
@@ -251,6 +252,7 @@ export async function loadSellerMerchantCatalogForPanel(input: {
           ];
 
     for (const variant of rows) {
+      const merchantTrigger = resolveMerchantSellerEarningTrigger(row.earning_trigger);
       const draft: ProductCommissionRegisterDraft = {
         ...defaultProductCommissionDraft(),
         productName: variant.name,
@@ -260,11 +262,7 @@ export async function loadSellerMerchantCatalogForPanel(input: {
         mode: variant.commissionMode,
         fixedAmountMajor: variant.fixedAmountMajor,
         percentRate: variant.percentRate,
-        earningTrigger:
-          row.earning_trigger === "second_distinct_paid_period" ||
-          row.earning_trigger === "every_qualifying_payment"
-            ? row.earning_trigger
-            : "first_confirmed_payment",
+        earningTrigger: merchantTrigger.trigger,
         imageUrl: asString(row.image_url),
         shortDescription: asString(row.short_description),
         salesPageUrl: asString(row.sales_page_url),
@@ -276,7 +274,8 @@ export async function loadSellerMerchantCatalogForPanel(input: {
         companyId,
         sortOrder: variant.sortOrder,
         commissionAuthoritative: variant.commissionAuthoritative,
-        earningTriggerAuthoritative: variant.commissionAuthoritative,
+        earningTriggerAuthoritative:
+          variant.commissionAuthoritative && merchantTrigger.authoritative,
         availabilityStatus: certified ? "active_for_seller_sales" : "certification_required",
         referralToken: company.referralToken,
         referralChannel: company.referralChannel ?? "merchant_referral",

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildCommissionRatesOverviewStats,
+  commissionAdminTermsNotesAreEncoded,
   decodeCommissionAdminTermsNotes,
   defaultCommissionAdminTerms,
   encodeCommissionAdminTermsNotes,
@@ -34,6 +35,9 @@ test("encode/decode round-trips commission admin terms via notes", () => {
   assert.match(notes, /^aipify\.commission_terms\.v1:/);
   const decoded = decodeCommissionAdminTermsNotes(notes, "month");
   assert.deepEqual(decoded, terms);
+  assert.equal(commissionAdminTermsNotesAreEncoded(notes), true);
+  assert.equal(commissionAdminTermsNotesAreEncoded(null), false);
+  assert.equal(commissionAdminTermsNotesAreEncoded("plain notes"), false);
 });
 
 test("seller summary distinguishes not configured, none, fixed, and percent", () => {
