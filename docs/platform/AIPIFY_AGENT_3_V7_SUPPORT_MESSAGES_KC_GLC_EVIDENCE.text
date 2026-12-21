@@ -98,6 +98,7 @@ Communication translation administration accepts a well-formed Global Language C
 APP Knowledge Center and Knowledge Gaps open Kompis with the visible page title and keep retry and gap-frequency copy localized.
 Corporate memory, playbooks, organizational memory, organizational learning, knowledge evolution, and Knowledge Center Engine open Kompis with the visible page title.
 Employee knowledge, Knowledge Center settings, organization communications, communication detail, and service communications open Kompis with the visible page title.
+Learning dashboard, review, rules, settings, feedback, and audit open Kompis with the visible page title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

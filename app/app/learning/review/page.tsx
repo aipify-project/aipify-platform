@@ -7,7 +7,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 export default async function LearningReviewPage() {
   const locale = await getLocale();
   const dict = {
-    ...(await getCustomerAppDictionaryForSplits(locale, ["dashboard"])),
+    ...(await getCustomerAppDictionaryForSplits(locale, ["dashboard", "portalStructure"])),
     ...(await getDictionary(locale, ["branding"])),
   };
   const t = createTranslator(dict);
@@ -17,6 +17,7 @@ export default async function LearningReviewPage() {
       locale={locale}
       labels={{
         title: t("customerApp.learning.title"),
+        askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
         subtitle: t("customerApp.learning.subtitle"),
         principle: t("customerApp.learning.principle"),
         loading: t("customerApp.learning.loading"),

@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -45,7 +46,17 @@ export function LearningEngineDashboardPanel({ locale, labels }: LearningEngineD
   }
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
-  if (!dashboard?.has_customer) return <div className="p-6 text-sm text-gray-600">{labels.empty}</div>;
+  if (!dashboard?.has_customer) {
+    return (
+      <div className="space-y-4 p-6">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+        <p className="text-sm text-gray-600">{labels.empty}</p>
+      </div>
+    );
+  }
 
   const m = dashboard.metrics;
   const engagement = dashboard.engagement_summary;
@@ -73,6 +84,10 @@ export function LearningEngineDashboardPanel({ locale, labels }: LearningEngineD
           <Link href="/app/learning/settings" className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm">{labels.settings}</Link>
           <Link href="/app/learning/audit" className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm">{labels.audit}</Link>
           <button type="button" disabled={collecting} onClick={() => void collect()} className="rounded-lg bg-gray-900 px-3 py-1.5 text-sm text-white disabled:opacity-50">{labels.collect}</button>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
       </div>
 

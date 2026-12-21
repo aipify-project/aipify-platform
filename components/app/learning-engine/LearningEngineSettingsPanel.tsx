@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -8,6 +9,7 @@ import { parseLearningEngineSettings, type LearningEngineSettings } from "@/lib/
 type LearningEngineSettingsPanelProps = {
   labels: {
     title: string;
+    askKompis: string;
     subtitle: string;
     loading: string;
     back: string;
@@ -68,9 +70,15 @@ export function LearningEngineSettingsPanel({ labels }: LearningEngineSettingsPa
 
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">{labels.title}</h1>
-        <Link href="/app/learning" className="text-sm text-teal-700">{labels.back}</Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+          <Link href="/app/learning" className="text-sm text-teal-700">{labels.back}</Link>
+        </div>
       </div>
       <p className="text-sm text-gray-600">{labels.subtitle}</p>
 

@@ -31,6 +31,12 @@ for (const file of [
   "components/app/app-portal/CommunicationsPanel.tsx",
   "components/app/app-portal/CommunicationDetailPanel.tsx",
   "components/app/service-experience/ServiceCommunicationsPanel.tsx",
+  "components/app/learning-engine/LearningEngineDashboardPanel.tsx",
+  "components/app/learning/LearningReviewCenterPanel.tsx",
+  "components/app/learning-engine/LearningEngineSettingsPanel.tsx",
+  "components/app/learning-engine/LearningEngineRulesPanel.tsx",
+  "components/app/learning-engine/LearningEngineEventsPanel.tsx",
+  "components/app/learning-engine/LearningEngineAuditPanel.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
