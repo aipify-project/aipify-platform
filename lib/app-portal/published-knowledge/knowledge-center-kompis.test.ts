@@ -141,10 +141,18 @@ assert.match(storeRoute, /missing_locale_copy/);
 assert.doesNotMatch(storeRoute, /\?\? "en"/);
 assert.match(knowledgeSearchRoute, /getLocale/);
 assert.match(knowledgeSearchRoute, /matchCustomerActiveLocale/);
+assert.match(
+  knowledgeSearchRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
 assert.match(knowledgeSearchRoute, /missing_locale_copy/);
 assert.doesNotMatch(knowledgeSearchRoute, /\?\? "en"/);
 assert.match(knowledgeAnswerRoute, /getLocale/);
 assert.match(knowledgeAnswerRoute, /matchCustomerActiveLocale/);
+assert.match(
+  knowledgeAnswerRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
 assert.match(knowledgeAnswerRoute, /missing_locale_copy/);
 assert.doesNotMatch(knowledgeAnswerRoute, /\?\? "en"/);
 assert.match(sellerEmailStudioRoute, /getLocale/);
@@ -819,10 +827,18 @@ const knowledgeArticleRoute = readFileSync(
 assert.match(knowledgeListRoute, /getLocale/);
 assert.match(knowledgeListRoute, /missing_locale_copy/);
 assert.match(knowledgeListRoute, /matchCustomerActiveLocale/);
+assert.match(
+  knowledgeListRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
 assert.match(knowledgeListRoute, /markPublishedKnowledgeListLocale/);
 assert.match(knowledgeArticleRoute, /getLocale/);
 assert.match(knowledgeArticleRoute, /missing_locale_copy/);
 assert.match(knowledgeArticleRoute, /matchCustomerActiveLocale/);
+assert.match(
+  knowledgeArticleRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
 assert.match(knowledgeArticleRoute, /markPublishedKnowledgeItemLocale/);
 
 const supportAssistantSearchRoute = readFileSync(

@@ -205,6 +205,7 @@ Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Kn
 Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Original language: en.
 Knowledge Center load, save, publish, gap, and import failures stay localized. Knowledge APIs return stable codes instead of raw database or seed-import text.
 Unmatched or omitted organization knowledge search still delivers. An unmatched requested locale falls back to the session locale, and search continues without a language filter when no active locale remains.
+Knowledge Center list, article, search, and retrieve-answer reads also fall an unmatched explicit locale back to the session locale instead of fail-closing that request.
 
 ORDINARY CONTINUATION AFTER #1460
 Support operations, readiness, support AI approve/send, approved email send, suggested-response, and app knowledge APIs return stable codes instead of raw database text. Support operations and Support AI panels show localized load, save, proactive, case-assessment, approve, and send failures that match those actions, and they do not report success when a write fails.

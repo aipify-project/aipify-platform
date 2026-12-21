@@ -15,9 +15,9 @@ export async function POST(request: Request) {
     if (!query) return NextResponse.json({ error: "Query required" }, { status: 400 });
 
     const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
-    const language = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const language =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!language) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
