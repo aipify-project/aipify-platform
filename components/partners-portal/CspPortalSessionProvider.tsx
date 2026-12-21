@@ -73,7 +73,7 @@ export function useOptionalCspPortalSession(): SessionValue | null {
 /** Keep list pages from collapsing to an empty card while the portal session is still loading. */
 export function CspPortalUnavailableFallback() {
   const session = useOptionalCspPortalSession();
-  if (!session || session.state === "loading") {
+  if (!session || session.state === "loading" || (session.state === "ready" && !session.portal)) {
     return <AipifyLoader centered />;
   }
   return null;

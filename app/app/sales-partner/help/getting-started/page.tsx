@@ -3,7 +3,7 @@ import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { loadAppPendingSellerHelpLocked } from "@/lib/sales-partner-commercial-product/load-app-pending-seller-help-gate";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
 
-const STEP_IDS = ["identity", "payout", "academy", "link", "materials", "share", "follow"] as const;
+const APP_NS = "customerApp.salesPartnerCommercial.approvedSeller";
 
 export default async function SalesPartnerHelpGettingStartedPage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/help/getting-started");
@@ -11,39 +11,50 @@ export default async function SalesPartnerHelpGettingStartedPage() {
   return renderAppSellerSection({
     titleKey: "helpGettingStartedTitle",
     subtitleKey: "helpGettingStartedIntro",
-    children: ({ t, tApp }) => {
-      const p = "partnersPortal.certifiedSalesPartner.guides.gettingStarted";
-      const steps = Object.fromEntries(
-        STEP_IDS.map((id) => [
-          id,
-          {
-            title: t(`${p}.steps.${id}.title`),
-            body: t(`${p}.steps.${id}.body`),
-          },
-        ]),
-      ) as Record<(typeof STEP_IDS)[number], { title: string; body: string }>;
-      steps.share = {
-        title: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareTitle"),
-        body: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareBody"),
-      };
-      steps.link = {
-        ...steps.link,
-        body: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedLinkBody"),
-      };
+    children: ({ tApp }) => {
       return (
         <CertifiedSalesPartnerGettingStartedPanel
           hideHeader
           pendingHelpLocked={pendingHelpLocked}
           labels={{
-            title: t(`${p}.title`),
-            intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpGettingStartedIntro"),
-            dailyGoalNote: t(`${p}.dailyGoalNote`),
-            stepLabel: t(`${p}.stepLabel`),
-            openStep: t(`${p}.openStep`),
-            motivation: t(`${p}.motivation`),
-            done: t(`${p}.done`),
-            pending: t(`${p}.pending`),
-            steps,
+            title: tApp(`${APP_NS}.helpGettingStartedTitle`),
+            intro: tApp(`${APP_NS}.helpGettingStartedIntro`),
+            dailyGoalNote: tApp(`${APP_NS}.gettingStartedDailyGoal`),
+            stepLabel: tApp(`${APP_NS}.gettingStartedStepLabel`),
+            openStep: tApp(`${APP_NS}.gettingStartedOpenStep`),
+            motivation: tApp(`${APP_NS}.gettingStartedMotivation`),
+            done: tApp(`${APP_NS}.gettingStartedDone`),
+            pending: tApp(`${APP_NS}.gettingStartedPending`),
+            steps: {
+              identity: {
+                title: tApp(`${APP_NS}.gettingStartedIdentityTitle`),
+                body: tApp(`${APP_NS}.gettingStartedIdentityBody`),
+              },
+              payout: {
+                title: tApp(`${APP_NS}.gettingStartedPayoutTitle`),
+                body: tApp(`${APP_NS}.gettingStartedPayoutBody`),
+              },
+              academy: {
+                title: tApp(`${APP_NS}.gettingStartedAcademyTitle`),
+                body: tApp(`${APP_NS}.gettingStartedAcademyBody`),
+              },
+              link: {
+                title: tApp(`${APP_NS}.gettingStartedLinkTitle`),
+                body: tApp(`${APP_NS}.gettingStartedLinkBody`),
+              },
+              materials: {
+                title: tApp(`${APP_NS}.gettingStartedMaterialsTitle`),
+                body: tApp(`${APP_NS}.gettingStartedMaterialsBody`),
+              },
+              share: {
+                title: tApp(`${APP_NS}.gettingStartedShareTitle`),
+                body: tApp(`${APP_NS}.gettingStartedShareBody`),
+              },
+              follow: {
+                title: tApp(`${APP_NS}.gettingStartedFollowTitle`),
+                body: tApp(`${APP_NS}.gettingStartedFollowBody`),
+              },
+            },
           }}
         />
       );
