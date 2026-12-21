@@ -14,6 +14,6 @@ export async function POST(
     const result = await processSupportCasePrioritizeRequest(supabase, caseId, parsedBody);
     return NextResponse.json(result.body, { status: result.status });
   } catch {
-    return NextResponse.json({ error: "Failed to prioritize support case" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

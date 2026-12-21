@@ -81,7 +81,7 @@ async function main() {
 
     const result = await processSupportCaseUnderstandRequest(supabase, "bad-id");
     assert.equal(result.status, 400);
-    assert.equal(result.body.error, "Invalid case id");
+    assert.equal(result.body.error, "invalid_case_id");
   });
 
   await test("processSupportCaseUnderstandRequest returns 401 when unauthenticated", async () => {
@@ -147,7 +147,7 @@ async function main() {
 
     const result = await processSupportCaseUnderstandRequest(supabase, VALID_CASE_ID);
     assert.equal(result.status, 404);
-    assert.equal(result.body.error, "Case not found");
+    assert.equal(result.body.error, "case_not_found");
   });
 
   await test("mapSupportCaseUnderstandRpcError maps permission errors to 403", async () => {
