@@ -20,6 +20,7 @@ export function buildKnowledgeNetworkLabels(t: Translator): KnowledgeNetworkLabe
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     loading: t(`${p}.loading`),
     back: t(`${p}.back`),
     principle: t(`${p}.principle`),

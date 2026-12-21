@@ -6,6 +6,8 @@ import {
 } from "./communication-translation-admin";
 
 assert.ok(communicationLocales().length >= 7);
+assert.ok(communicationLocales(["de", "not a locale"]).includes("de"));
+assert.equal(communicationLocales(["de"]).includes("not a locale"), false);
 
 const rows = buildCommunicationTranslationMatrix({
   namespace: "platform.emailStudio",

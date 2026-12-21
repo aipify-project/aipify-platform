@@ -11,7 +11,9 @@ export async function CommunityNetworkSectionPage({
   activeSection: CommunityNetworkSection;
 }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "communityNetworkCenter");
+  const dict = await getCustomerAppDictionaryForModule(locale, "communityNetworkCenter", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   const labels = buildCommunityNetworkCenterLabels(t);
 

@@ -17,6 +17,7 @@ export function buildCustomerHealthLabels(t: Translator): CustomerHealthLabels {
     breadcrumbSupport: t(`${p}.breadcrumbSupport`),
     breadcrumbCustomerHealth: t(`${p}.breadcrumbCustomerHealth`),
     backToSupport: t(`${p}.backToSupport`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     purposeSummary: {
       healthy: t(`${p}.purposeSummary.healthy`),
       moderate: t(`${p}.purposeSummary.moderate`),

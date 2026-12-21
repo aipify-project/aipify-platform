@@ -50,8 +50,7 @@ export function knowledgeGroupKey(row: Pick<PublishedKnowledgeArticleRow, "id" |
 
 function localeRank(locale: string | null | undefined, preferred: string): number {
   const value = (locale ?? "").trim().toLowerCase();
-  if (value === preferred) return 2;
-  if (value === "no") return 1;
+  if (preferred && value === preferred) return 1;
   return 0;
 }
 
@@ -60,7 +59,7 @@ export function pickPublishedKnowledgeLocale(
   locale: string,
 ): PublishedKnowledgeArticleRow | null {
   if (rows.length === 0) return null;
-  const preferred = locale.trim().toLowerCase() || "en";
+  const preferred = locale.trim().toLowerCase();
   return [...rows].sort((left, right) => {
     const localeDelta = localeRank(right.locale, preferred) - localeRank(left.locale, preferred);
     if (localeDelta !== 0) return localeDelta;

@@ -3,7 +3,7 @@
  * Coordinates FAQ/article locale metadata with Agent 5 without owning knowledge publish.
  */
 
-import { CORE_LOCALES, EXTENDED_LOCALES, type Locale } from "@/lib/i18n/config";
+import { CORE_LOCALES, EXTENDED_LOCALES } from "@/lib/i18n/config";
 import {
   AGENT5_SHARED_LOCALE_CONTRACT,
   buildSourceFingerprint,
@@ -11,6 +11,9 @@ import {
   hashSourceText,
 } from "./translation-status";
 import type { TranslationUnitRecord, TranslationUnitStatus } from "./types";
+
+const COMMUNICATION_LOCALE_TAG_FORMAT =
+  /^[a-z]{2,3}(-[a-z]{4})?(-([a-z]{2}|[0-9]{3}))?(-([a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*$/i;
 
 export const COMMUNICATION_TRANSLATION_ADMIN_VERSION = "1.0.0" as const;
 
@@ -26,24 +29,39 @@ export const COMMUNICATION_TRANSLATION_NAMESPACES = [
 export type CommunicationTranslationAdminRow = {
   namespace: string;
   key: string;
-  sourceLocale: Locale;
-  targetLocale: Locale;
+  sourceLocale: string;
+  targetLocale: string;
   status: TranslationUnitStatus;
   sourceHash: string;
   approvalState: "draft" | "reviewed" | "approved" | "published";
   knowledgePublishOwnedByA5: true;
 };
 
-export function communicationLocales(): readonly Locale[] {
-  return [...CORE_LOCALES, ...EXTENDED_LOCALES] as Locale[];
+export function communicationLocales(requested?: readonly string[]): readonly string[] {
+  const bootstrap = [...CORE_LOCALES, ...EXTENDED_LOCALES];
+  if (!requested?.length) return bootstrap;
+  const seen = new Set<string>();
+  const locales: string[] = [];
+  for (const raw of ["en", ...requested]) {
+    const tag = raw.trim().toLowerCase();
+    if (!tag || seen.has(tag)) continue;
+    if (!(bootstrap as readonly string[]).includes(tag) && !COMMUNICATION_LOCALE_TAG_FORMAT.test(tag)) {
+      continue;
+    }
+    seen.add(tag);
+    locales.push(tag);
+  }
+  return locales.length > 0 ? locales : bootstrap;
 }
 
 export function buildCommunicationTranslationMatrix(input: {
   namespace: (typeof COMMUNICATION_TRANSLATION_NAMESPACES)[number];
   keys: readonly { key: string; sourceText: string }[];
   units?: readonly TranslationUnitRecord[];
+  locales?: readonly string[];
 }): readonly CommunicationTranslationAdminRow[] {
   const rows: CommunicationTranslationAdminRow[] = [];
+  const locales = communicationLocales(input.locales);
   for (const item of input.keys) {
     const fingerprint = buildSourceFingerprint({
       namespace: input.namespace,
@@ -52,7 +70,7 @@ export function buildCommunicationTranslationMatrix(input: {
       sourceVersion: "1",
       sourceText: item.sourceText,
     });
-    for (const locale of communicationLocales()) {
+    for (const locale of locales) {
       if (locale === "en") {
         rows.push({
           namespace: input.namespace,
@@ -97,13 +115,14 @@ export function buildCommunicationTranslationMatrix(input: {
 
 export function communicationTranslationCompleteness(
   rows: readonly CommunicationTranslationAdminRow[],
+  locales: readonly string[] = communicationLocales(),
 ): {
   total: number;
   missing: number;
   stale: number;
   approved: number;
   completenessPercent: number;
-  locales: readonly Locale[];
+  locales: readonly string[];
   agent5Contract: typeof AGENT5_SHARED_LOCALE_CONTRACT;
 } {
   const missing = rows.filter((r) => r.status === "missing").length;
@@ -118,7 +137,7 @@ export function communicationTranslationCompleteness(
     stale,
     approved,
     completenessPercent: total === 0 ? 0 : Math.round((approved / total) * 10000) / 100,
-    locales: communicationLocales(),
+    locales,
     agent5Contract: AGENT5_SHARED_LOCALE_CONTRACT,
   };
 }

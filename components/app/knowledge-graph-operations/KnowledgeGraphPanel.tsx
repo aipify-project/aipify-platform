@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
@@ -134,7 +135,15 @@ export function KnowledgeGraphPanel({ labels, initialTab = "overview", titleOver
   }
 
   if (!center?.found) {
-    return <AipifyModuleAccessDenied message={labels.accessDenied} />;
+    return (
+      <div className="space-y-4 p-6">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+        <AipifyModuleAccessDenied message={labels.accessDenied} />
+      </div>
+    );
   }
 
   const overview = center.overview ?? {};
@@ -161,8 +170,16 @@ export function KnowledgeGraphPanel({ labels, initialTab = "overview", titleOver
   return (
     <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">
       <header>
-        <h1 className="text-2xl font-semibold text-aipify-text">{titleOverride ?? labels.title}</h1>
-        <p className="mt-1 text-sm text-aipify-text-secondary">{subtitleOverride ?? labels.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold text-aipify-text">{titleOverride ?? labels.title}</h1>
+            <p className="mt-1 text-sm text-aipify-text-secondary">{subtitleOverride ?? labels.subtitle}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${titleOverride ?? labels.title}`}
+          />
+        </div>
         {center.principle ? <p className="mt-2 text-xs text-aipify-text-muted">{center.principle}</p> : null}
       </header>
 

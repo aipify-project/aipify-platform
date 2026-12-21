@@ -6,7 +6,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function KnowledgePage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings", "portalStructure"]);
   const t = createTranslator(dict);
   const labels = buildCorporateMemoryLabels(t);
 

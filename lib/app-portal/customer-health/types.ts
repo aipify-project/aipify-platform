@@ -165,6 +165,7 @@ export type CustomerHealthLabels = {
   breadcrumbSupport: string;
   breadcrumbCustomerHealth: string;
   backToSupport: string;
+  askKompis: string;
   purposeSummary: Record<"healthy" | "moderate" | "poor" | "critical" | "unknown", string>;
   emptyTitle: string;
   emptyBody: string;

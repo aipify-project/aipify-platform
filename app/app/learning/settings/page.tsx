@@ -4,13 +4,14 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function LearningSettingsPage() {
-  const dict = await getCustomerAppDictionaryForSplits(await getLocale(), ["dashboard"]);
+  const dict = await getCustomerAppDictionaryForSplits(await getLocale(), ["dashboard", "portalStructure"]);
   const t = createTranslator(dict);
 
   return (
     <LearningEngineSettingsPanel
       labels={{
         title: t("customerApp.learningEngine.settingsTitle"),
+        askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
         subtitle: t("customerApp.learningEngine.settingsSubtitle"),
         loading: t("customerApp.learningEngine.loading"),
         back: t("customerApp.learningEngine.back"),

@@ -62,6 +62,7 @@ export type KnowledgeNetworkCenter = {
 export type KnowledgeNetworkLabels = {
   title: string;
   subtitle: string;
+  askKompis: string;
   loading: string;
   back: string;
   principle: string;

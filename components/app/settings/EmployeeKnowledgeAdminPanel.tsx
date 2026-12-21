@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
 import {
@@ -306,6 +307,10 @@ export function EmployeeKnowledgeAdminPanel({
   if (loadError) {
     return (
       <div className="space-y-4">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
         <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
           {labels.workspace.loadError}
         </p>
@@ -330,17 +335,30 @@ export function EmployeeKnowledgeAdminPanel({
   return (
     <div className={embedded ? "w-full space-y-6" : "mx-auto max-w-6xl space-y-6 p-6"}>
       {!embedded ? (
-        <div>
-          <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">
-            ← {labels.back}
-          </Link>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--app-text,#202336)]">
-            {labels.title}
-          </h1>
-          <p className="mt-2 text-base text-[var(--app-text-muted,#5C6275)]">{labels.subtitle}</p>
-          <p className="mt-1 text-sm font-medium text-[var(--app-primary,#7357E8)]">{labels.youControl}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">
+              ← {labels.back}
+            </Link>
+            <h1 className="mt-2 text-3xl font-bold tracking-tight text-[var(--app-text,#202336)]">
+              {labels.title}
+            </h1>
+            <p className="mt-2 text-base text-[var(--app-text-muted,#5C6275)]">{labels.subtitle}</p>
+            <p className="mt-1 text-sm font-medium text-[var(--app-primary,#7357E8)]">{labels.youControl}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
-      ) : null}
+      ) : (
+        <div className="flex justify-end">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
+      )}
 
       {center?.privacy_note ? (
         <p className={`${AppVisualClasses.card} text-sm text-[var(--app-text,#202336)]`}>

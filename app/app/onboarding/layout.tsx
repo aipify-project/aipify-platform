@@ -7,7 +7,9 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function ImplementationOnboardingLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "implementationOnboardingCenter");
+  const dict = await getCustomerAppDictionaryForModule(locale, "implementationOnboardingCenter", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   const labels = buildImplementationOnboardingCenterLabels(t);
 

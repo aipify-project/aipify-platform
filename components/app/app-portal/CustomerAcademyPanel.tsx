@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppEmptyState, AppErrorState, AppLoadingState } from "@/components/app/design";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { SemanticBadge } from "@/components/ui/semantic-badge";
 import { AppPremiumShell } from "@/lib/design/app-premium-shell";
 import {
@@ -201,6 +202,10 @@ export function CustomerAcademyPanel({ labels }: Props) {
   if (error && !data?.found) {
     return (
       <div className={`${AppPremiumShell.page} ${AppPremiumShell.sectionGap}`}>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
         <AppErrorState
           title={labels.error.title}
           description={error || labels.error.body}
@@ -232,10 +237,16 @@ export function CustomerAcademyPanel({ labels }: Props) {
         >
           ← {labels.backToSupport}
         </Link>
-        <div className="space-y-2">
-          <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
-          <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
-          <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-2">
+            <p className={AppPremiumShell.eyebrow}>{labels.eyebrow}</p>
+            <h1 className={AppPremiumShell.pageTitle}>{labels.title}</h1>
+            <p className={AppPremiumShell.pageDescription}>{labels.subtitle}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
       </header>
 

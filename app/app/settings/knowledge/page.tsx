@@ -5,13 +5,14 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function KnowledgeSettingsPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings", "portalStructure"]);
   const t = createTranslator(dict);
 
   return (
     <KnowledgeSettingsPanel
       labels={{
         title: t("customerApp.settings.knowledge.title"),
+        askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
         description: t("customerApp.settings.knowledge.description"),
         privacy: t("customerApp.settings.knowledge.privacy"),
         loading: t("customerApp.settings.knowledge.loading"),

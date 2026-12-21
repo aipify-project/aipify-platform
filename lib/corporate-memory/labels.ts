@@ -5,6 +5,7 @@ export function buildCorporateMemoryLabels(t: Translator) {
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     principle: t(`${p}.principle`),
     philosophy: t(`${p}.philosophy`),
     accessDenied: t(`${p}.accessDenied`),

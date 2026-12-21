@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { parseAppPublishedKnowledgeArticle } from "@/lib/app-portal/published-knowledge";
 import { getPublishedAppKnowledgeArticleFromCore } from "@/lib/app-portal/published-knowledge/load";
 import { isMissingPublishedKnowledgeContract } from "@/lib/app-portal/published-knowledge/rpc-error";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
@@ -18,7 +19,8 @@ export async function GET(
       return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
     }
 
-    const locale = new URL(request.url).searchParams.get("locale") ?? "en";
+    const requestedLocale = (new URL(request.url).searchParams.get("locale") ?? "").trim().toLowerCase();
+    const locale = requestedLocale || (await getLocale());
     const { data, error } = await supabase.rpc("get_app_portal_published_knowledge_article", {
       p_article_ref: id,
       p_locale: locale,

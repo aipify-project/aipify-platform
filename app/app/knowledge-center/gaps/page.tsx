@@ -5,7 +5,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function KnowledgeGapsPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard", "portalStructure"]);
   const t = createTranslator(dict);
 
   return (
@@ -18,6 +18,8 @@ export default async function KnowledgeGapsPage() {
         empty: t("customerApp.knowledge.gaps.empty"),
         createFromGap: t("customerApp.knowledge.createFromGap"),
         dismiss: t("customerApp.knowledge.dismiss"),
+        frequency: t("customerApp.relationshipIntelligenceEngine.frequency"),
+        askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
       }}
     />
   );

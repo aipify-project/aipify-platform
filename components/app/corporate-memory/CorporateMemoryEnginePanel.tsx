@@ -7,6 +7,7 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AipifyModuleAccessDenied } from "@/components/ui/aipify-module-access-denied";
 import { AipifyShellClasses } from "@/lib/design/light-enterprise-theme";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import {
   parseCorporateMemoryCenter,
   type ContributionItem,
@@ -144,8 +145,16 @@ export function CorporateMemoryEnginePanel({ labels, initialTab = "overview" }: 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-6">
       <header>
-        <h1 className="text-2xl font-semibold text-aipify-text">{labels.title}</h1>
-        <p className="mt-1 text-sm text-aipify-text-secondary">{labels.subtitle}</p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-semibold text-aipify-text">{labels.title}</h1>
+            <p className="mt-1 text-sm text-aipify-text-secondary">{labels.subtitle}</p>
+          </div>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
         <p className="mt-2 text-xs text-aipify-text-muted">{center.principle ?? labels.principle}</p>
         {center.philosophy ? <p className="mt-1 text-xs text-aipify-text-muted">{center.philosophy}</p> : null}
         <p className="mt-1 text-xs text-aipify-text-muted">{labels.mobileReady}</p>

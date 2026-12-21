@@ -5,6 +5,7 @@ export function buildCommunityNetworkCenterLabels(t: Translator) {
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     corePrinciple: t(`${p}.corePrinciple`),
     governanceNote: t(`${p}.governanceNote`),
     privacyNote: t(`${p}.privacyNote`),

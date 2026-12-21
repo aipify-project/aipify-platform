@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -126,7 +127,11 @@ export function CommunicationsPanel({ labels, embedded = false }: Props) {
   if (loadError && !data) {
     return (
       <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-card)] p-6 text-sm text-[var(--app-text-muted)]">
-        <p>{labels.notFound}</p>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+        <p className="mt-4">{labels.notFound}</p>
         <button
           type="button"
           onClick={() => void load()}
@@ -146,12 +151,28 @@ export function CommunicationsPanel({ labels, embedded = false }: Props) {
       {!embedded ? (
         <div>
           <Link href="/app" className="text-sm font-medium text-indigo-700 hover:underline">← APP Dashboard</Link>
-          <h1 className="mt-4 text-2xl font-semibold text-slate-900">{labels.title}</h1>
-          <p className="mt-2 text-slate-600">{labels.subtitle}</p>
+          <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 className="text-2xl font-semibold text-slate-900">{labels.title}</h1>
+              <p className="mt-2 text-slate-600">{labels.subtitle}</p>
+            </div>
+            <HomeKompisHelpButton
+              label={labels.askKompis}
+              query={`${labels.askKompis}: ${labels.title}`}
+            />
+          </div>
           <p className="mt-4 rounded-2xl border border-indigo-100 bg-indigo-50/60 px-5 py-4 text-sm text-slate-800">{labels.principle}</p>
         </div>
       ) : (
-        <p className="rounded-2xl border border-indigo-100 bg-indigo-50/60 px-5 py-4 text-sm text-slate-800">{labels.principle}</p>
+        <div className="space-y-4">
+          <div className="flex justify-end">
+            <HomeKompisHelpButton
+              label={labels.askKompis}
+              query={`${labels.askKompis}: ${labels.title}`}
+            />
+          </div>
+          <p className="rounded-2xl border border-indigo-100 bg-indigo-50/60 px-5 py-4 text-sm text-slate-800">{labels.principle}</p>
+        </div>
       )}
 
       {dash ? (

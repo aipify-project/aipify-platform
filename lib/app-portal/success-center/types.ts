@@ -91,6 +91,7 @@ export type SuccessCenterLabels = {
   breadcrumbSupport: string;
   breadcrumbSuccessCenter: string;
   backToSupport: string;
+  askKompis: string;
   purposeSummary: Record<"healthy" | "moderate" | "poor" | "critical", string>;
   emptyTitle: string;
   emptyBody: string;

@@ -62,6 +62,10 @@ Merge 9e2ce0f85a930d53f97a456e7b0724c9c920937e and merge e11c99a0dc5e0ac670c3f12
 Both Vercel projects completed on that successor SHA.
 Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact, support requests, support history, support knowledge, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
 
+#1396 LIVE
+Merge 4243bc4e8c425eeb8e46c84c3fe5b8a2db64c92d is Production-ready on both Vercel projects.
+Unauthenticated Production: active-locales, academy-studio languages, and Knowledge Center locales 401; seller contact, support requests, support history, support knowledge, getting started, success center, customer success, customer health, Knowledge Center, Knowledge Gaps, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
+
 ORDINARY CONTINUATION WHILE PRODUCTION BUILT
 Seller decision and confirmation mail keep a stored well-formed recipient locale and fail closed when localized copy is missing.
 Swedish, Danish, Polish, Ukrainian, and Spanish seller mail status labels are localized.
@@ -88,6 +92,18 @@ Branding logo remove keeps the bootstrap program locale list when stored program
 Platform Email Studio loads Global Language Center active locales and keeps a requested well-formed locale instead of rewriting it to English.
 APP support history opens Kompis with the history page title or the selected case title.
 Getting started and Knowledge Center article pages open Kompis with the visible page or article title.
+Success Center, Customer Success, and Customer Health open Kompis with the visible page title.
+Platform Email Studio generates locale drafts for the active language list and keeps the current session locale.
+Communication translation administration accepts a well-formed Global Language Center locale list instead of only the bootstrap seven.
+APP Knowledge Center and Knowledge Gaps open Kompis with the visible page title and keep retry and gap-frequency copy localized.
+Corporate memory, playbooks, organizational memory, organizational learning, knowledge evolution, and Knowledge Center Engine open Kompis with the visible page title.
+Employee knowledge, Knowledge Center settings, organization communications, communication detail, and service communications open Kompis with the visible page title.
+Learning dashboard, review, rules, settings, feedback, and audit open Kompis with the visible page title.
+Knowledge Network and Knowledge Graph open Kompis with the visible page title.
+Customer Academy, pack knowledge, Knowledge Fabric, Hosts knowledge, desktop knowledge, and onboarding knowledge open Kompis with the visible page title.
+Desktop knowledge uses the localized Knowledge Center name instead of English-only link text.
+APP Knowledge Center keeps the requested or session locale and marks a missing article translation instead of preferring Norwegian or inventing English.
+Remaining APP knowledge engines and community knowledge open Kompis with the visible page title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

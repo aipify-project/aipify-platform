@@ -7,6 +7,7 @@ export function buildCustomerAcademyLabels(t: Translator): CustomerAcademyLabels
     eyebrow: t(`${p}.eyebrow`),
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     loading: t(`${p}.loading`),
     breadcrumbSupport: t(`${p}.breadcrumbSupport`),
     breadcrumbAcademy: t(`${p}.breadcrumbAcademy`),

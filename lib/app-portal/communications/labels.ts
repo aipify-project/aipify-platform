@@ -6,6 +6,7 @@ export function buildCommunicationsLabels(t: Translator): CommunicationsLabels {
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     loading: t(`${p}.loading`),
     principle: t(`${p}.principle`),
     emptyTitle: t(`${p}.emptyTitle`),

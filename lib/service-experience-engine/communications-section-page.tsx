@@ -11,7 +11,9 @@ export async function ServiceCommunicationsSectionPage({
   activeSection: ServiceCommunicationsSection;
 }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "serviceCommunications");
+  const dict = await getCustomerAppDictionaryForModule(locale, "serviceCommunications", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   return (
     <ServiceCommunicationsPanel

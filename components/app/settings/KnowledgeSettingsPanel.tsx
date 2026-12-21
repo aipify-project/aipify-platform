@@ -1,5 +1,6 @@
 "use client";
 
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -8,6 +9,7 @@ import { parseKnowledgeSettings, type KnowledgeSettings } from "@/lib/aipify/kno
 type KnowledgeSettingsPanelProps = {
   labels: {
     title: string;
+    askKompis: string;
     description: string;
     privacy: string;
     loading: string;
@@ -67,7 +69,13 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
     return (
       <div className="mx-auto max-w-2xl space-y-4 p-6">
         <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">{labels.back}</Link>
-        <h1 className="text-2xl font-semibold">{labels.title}</h1>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <h1 className="text-2xl font-semibold">{labels.title}</h1>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
         <div className="rounded-2xl border bg-white p-6 shadow-sm">
           <h2 className="text-lg font-medium">{labels.upgradeTitle}</h2>
           <p className="mt-2 text-sm text-gray-600">{labels.upgradeBody}</p>
@@ -82,7 +90,13 @@ export function KnowledgeSettingsPanel({ labels }: KnowledgeSettingsPanelProps) 
   return (
     <div className="mx-auto max-w-2xl space-y-6 p-6">
       <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">{labels.back}</Link>
-      <h1 className="text-2xl font-semibold">{labels.title}</h1>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <h1 className="text-2xl font-semibold">{labels.title}</h1>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+      </div>
       <p className="text-sm text-gray-600">{labels.description}</p>
       <p className="text-xs text-gray-500">{labels.privacy}</p>
       <Link href="/app/knowledge-center" className="block text-sm text-indigo-600 hover:underline">{labels.centerLink}</Link>
