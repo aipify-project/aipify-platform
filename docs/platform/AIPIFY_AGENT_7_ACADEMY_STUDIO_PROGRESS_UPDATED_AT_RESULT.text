@@ -1,0 +1,52 @@
+AIPIFY — AGENT 7 RESULT
+Academy Studio progress updated_at V1
+21 December 2026
+
+This is an Academy partial result for Agent 1.
+It is not the combined V7 RESULT.
+FUNCTIONAL_COMPLETE=false
+OVERALL_COMPLETE=false
+PRODUCTION_TEST_WRITES=false
+SQL_APPLIED=false
+
+Root cause:
+  Staging academy_studio_course_progress is missing updated_at.
+  list_academy_studio_participants reads p.updated_at.
+  Staging JWT list fails with column p.updated_at does not exist.
+  Production already has updated_at.
+
+Readonly inventory 21.12.2026:
+  Staging progress columns:
+    id, course_id, user_id, status, progress_pct, started_at,
+    completed_at, last_module_id, last_module_order
+  Production progress columns include updated_at.
+  Staging JWT certificates list PASS, certificate_count 8.
+  Staging JWT participants list FAIL.
+  Staging attempts 4, certificates 8, live three courses 3.
+  Production attempts 1, certificates 1, live three courses 3.
+
+Ordinary code in this delivery:
+  /api/academy-studio/participants and /api/academy-studio/certificates
+  return participants_unavailable / certificates_unavailable on RPC error.
+  Raw SQL text is no longer sent to the client.
+  Studio already treats a failed participants fetch as unavailable,
+  not as a verified zero.
+
+Protected pack prepared, not applied:
+  FORWARD supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1.sql
+  SHA256 dc4b5a3d825fbcb6487a648864bac4cf9de2b10fa0acafac4814eb10cfc6052d
+  VERIFY supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_verify.sql
+  SHA256 81858aeacaa41b9044d3899a43f298571877c83cec7689ba5b919fec7ed3b674
+  ROLLBACK supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_rollback.sql
+  SHA256 7933cd39fb5e316f691c2461c7e04a68fefebd9bd5e449600bd761c7de24c49e
+
+Proposed Staging token:
+  YES_STAGING_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_V1
+
+Do not apply this pack until that exact token is quoted.
+No Production apply is requested.
+
+PER_COURSE_ATTEMPT_AND_PARTICIPANT_STATS=PARTIAL
+AUTHENTICATED_STAGING_E2E=BLOCKED
+FUNCTIONAL_COMPLETE=false
+OVERALL_COMPLETE=false
