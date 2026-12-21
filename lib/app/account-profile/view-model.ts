@@ -94,6 +94,9 @@ export function buildAccountProfileView(input: {
   sellerPendingReview?: boolean;
   sellerApplicationReference?: string | null;
   sellerStatus?: string | null;
+  sellerCertification?: string | null;
+  recruiterName?: string | null;
+  workspaceFallback?: string | null;
   companySubmittedNotVerified?: boolean;
   locale?: string;
 }): AccountProfileView {
@@ -102,7 +105,9 @@ export function buildAccountProfileView(input: {
   const ready = context?.state === "ready";
   const fullName = input.user?.full_name?.trim() || null;
   const workspace =
-    (ready ? context?.workspace_name ?? context?.licensed_to : null)?.trim() || null;
+    (ready ? context?.workspace_name ?? context?.licensed_to : null)?.trim() ||
+    input.workspaceFallback?.trim() ||
+    null;
   const companyReadUnavailable = input.company?.readState === "unavailable";
   const regSource = companyReadUnavailable
     ? "unavailable"
@@ -241,6 +246,14 @@ export function buildAccountProfileView(input: {
       sellerStatus: locked(
         input.sellerStatus ?? null,
         input.sellerStatus ? "growth_partner_app_profiles" : "unavailable",
+      ),
+      sellerCertification: locked(
+        input.sellerCertification ?? null,
+        input.sellerCertification ? "growth_partner_app_profiles" : "unavailable",
+      ),
+      recruiterName: locked(
+        input.recruiterName ?? null,
+        input.recruiterName ? "customers.company_name" : "unavailable",
       ),
       registeredAt: locked(input.user?.created_at ?? null, "users.created_at"),
       updatedAt: locked(input.updatedAt ?? null, "auth.users.updated_at"),

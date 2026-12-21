@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import {
+  cspProductDisplayName,
+  cspProductDisplayNameMap,
+} from "@/lib/certified-sales-partner/product-catalog-display";
 import {
   CSP_LEAD_STAGES,
   deriveCspLeadStage,
@@ -76,11 +79,7 @@ export function CertifiedSalesPartnerLeadsPanel({
   emptyModel?: import("./sales-experience").EmptyStateModel;
 }) {
   const portal = useCspPortal();
-  const productNames = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
-    return map;
-  }, [locale]);
+  const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState<CspLeadStage | "all">("all");
   const { state, reload } = useCspList<CspLeadRow>(
@@ -205,7 +204,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                           <td className={TD}>
                             {row.productKey ? (
                               <>
-                                {productNames[row.productKey] ?? row.productKey}
+                                {productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale) ?? "—"}
                                 {row.saleStatus ? (
                                   <span className="block text-xs text-[color:var(--aipify-text-muted)]">
                                     {lookup(labels.saleStatus, row.saleStatus)}

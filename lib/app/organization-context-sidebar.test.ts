@@ -29,6 +29,13 @@ const LABELS = {
   sellerApplicationPendingProgram: "Seller application",
   sellerApplicationPendingStatus: "Under review",
   sellerApplicantAccountType: "Seller applicant",
+  sellerAccountType: "Seller",
+  sellerStatusApproved: "Approved",
+  sellerStatus: "Seller status",
+  sellerCertification: "Certification",
+  sellerCertificationRemaining: "Remaining",
+  sellerCertificationComplete: "Complete",
+  sellerStatusBlocked: "Blocked",
 };
 
 function readyContext(overrides: Partial<AppOrganizationContext> = {}): AppOrganizationContext {
@@ -199,6 +206,22 @@ const pendingSellerDisplay = resolveSidebarOrganizationDisplay({
 });
 assert.equal(pendingSellerDisplay.planName, LABELS.sellerApplicantAccountType);
 assert.equal(pendingSellerDisplay.statusLabel, LABELS.sellerApplicationPendingStatus);
+
+const approvedSellerDisplay = resolveSidebarOrganizationDisplay({
+  phase: "ready",
+  context: readyContext({
+    plan_name: null,
+    license_status: null,
+    has_app_access: false,
+  }),
+  profileFallback: null,
+  labels: LABELS,
+  personalSellerJourney: { stage: "approved_training", certificationStatus: "pending" },
+});
+assert.equal(approvedSellerDisplay.planName, LABELS.sellerAccountType);
+assert.equal(approvedSellerDisplay.statusLabel, LABELS.sellerStatusApproved);
+assert.equal(approvedSellerDisplay.certificationLabel, LABELS.sellerCertificationRemaining);
+assert.equal(approvedSellerDisplay.sellerJourneyActive, true);
 
 const activeSellerSeat = readyContext({
   organization_role: "growth_partner",

@@ -25,6 +25,7 @@ const overview = read("app/app/sales-partner/page.tsx");
 assert.doesNotMatch(overview, /PartnersHome/);
 assert.doesNotMatch(overview, /@\/app\/partners\/page/);
 assert.match(overview, /SellerApplicationStatusPanel/);
+assert.match(overview, /ApprovedSellerOverviewPanel/);
 assert.match(overview, /SalesPartnerGrowWithAipifyPanel/);
 assert.match(overview, /sellerApplicationVisibleStatusKey/);
 assert.match(overview, /sellerApplicationDisplayStatusLabel/);
@@ -37,7 +38,13 @@ assert.match(pendingTemplate, /shouldPreserveMerchantSalesPartnerSurface/);
 assert.match(pendingTemplate, /resolveSalesPartnerAccessPrefer/);
 
 const linksPage = read("app/app/sales-partner/links/page.tsx");
-assert.match(linksPage, /PartnersLinks/);
+assert.match(linksPage, /CertifiedSalesPartnerLinkPanel/);
+assert.match(linksPage, /renderAppSellerSection/);
+assert.doesNotMatch(linksPage, /@\/app\/partners\/referrals\/links\/page/);
+assert.match(read("app/app/sales-partner/leads/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/customers/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingTitle/);
 
 const competingApply = read("app/(kompis-sales)/certified-sales-partner/page.tsx");
 assert.match(competingApply, /growth-partners/);

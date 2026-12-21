@@ -113,6 +113,13 @@ type DashboardShellProps = {
     sellerApplicationPendingProgram: string;
     sellerApplicationPendingStatus: string;
     sellerApplicantAccountType: string;
+    sellerAccountType: string;
+    sellerStatusApproved: string;
+    sellerStatus: string;
+    sellerCertification: string;
+    sellerCertificationRemaining: string;
+    sellerCertificationComplete: string;
+    sellerStatusBlocked: string;
     organizationMissing: string;
     contextLoading: string;
     contextUnavailable: string;
@@ -120,6 +127,10 @@ type DashboardShellProps = {
     privacySettingsOpen: string;
   };
   sellerApplicationPending?: boolean;
+  personalSellerJourney?: {
+    stage: "pending" | "approved_training" | "certified" | "blocked";
+    certificationStatus?: string | null;
+  } | null;
   roleDisplayOverride?: string | null;
   presenceLabels?: PresenceLabels;
   companionPresenceLabels?: CompanionPresenceLabels;
@@ -206,6 +217,7 @@ export default function DashboardShell({
   platformBrandMark,
   licensePanelLabels,
   sellerApplicationPending,
+  personalSellerJourney,
   roleDisplayOverride,
   presenceLabels,
   companionPresenceLabels,
@@ -257,6 +269,7 @@ export default function DashboardShell({
           platformBrandMark={platformBrandMark}
           licensePanelLabels={licensePanelLabels}
           sellerApplicationPending={sellerApplicationPending}
+          personalSellerJourney={personalSellerJourney}
           roleDisplayOverride={roleDisplayOverride}
           presenceLabels={presenceLabels}
           companionPresenceLabels={companionPresenceLabels}
@@ -309,6 +322,7 @@ export default function DashboardShell({
       platformBrandMark={platformBrandMark}
       licensePanelLabels={licensePanelLabels}
       sellerApplicationPending={sellerApplicationPending}
+      personalSellerJourney={personalSellerJourney}
       roleDisplayOverride={roleDisplayOverride}
       presenceLabels={presenceLabels}
       companionPresenceLabels={companionPresenceLabels}
@@ -360,6 +374,7 @@ function DashboardShellFrame({
   platformBrandMark,
   licensePanelLabels,
   sellerApplicationPending = false,
+  personalSellerJourney = null,
   roleDisplayOverride = null,
   presenceLabels,
   locale = "en",
@@ -601,6 +616,7 @@ function DashboardShellFrame({
             <LicenseSidebarPanel
               labels={licensePanelLabels}
               sellerApplicationPending={sellerApplicationPending}
+              personalSellerJourney={personalSellerJourney}
             />
             <PoweredByAipifyFooter
               label={
@@ -724,6 +740,7 @@ function DashboardShellFrame({
                 <LicenseSidebarPanel
               labels={licensePanelLabels}
               sellerApplicationPending={sellerApplicationPending}
+              personalSellerJourney={personalSellerJourney}
             />
                 <PoweredByAipifyFooter
                   label={

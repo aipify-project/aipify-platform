@@ -26,7 +26,11 @@ export default async function CustomerProfilePage({
   searchParams: Promise<{ tab?: string }>;
 }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const [customerDict, shellDict] = await Promise.all([
+    getCustomerAppDictionaryForSplits(locale, ["portalStructure"]),
+    getDictionary(locale, ["shell"]),
+  ]);
+  const dict = { ...customerDict, ...shellDict };
   const t = createTranslator(dict);
   const common = hubCommon(t);
   const labels = buildAccountProfileLabels(t);
@@ -50,13 +54,18 @@ export default async function CustomerProfilePage({
     const statusKey = view.relationship.sellerStatus.value;
     view.relationship.sellerStatus.value = sellerApplicationDisplayStatusLabel(statusKey, t);
   }
+  if (view.relationship.sellerCertification.value) {
+    const certKey = view.relationship.sellerCertification.value.trim().toLowerCase();
+    const remaining = ["pending", "not_started", "in_progress", ""].includes(certKey) ||
+      !["passed", "certified", "verified"].includes(certKey);
+    view.relationship.sellerCertification.value = remaining
+      ? t("shell.appGrowth.certificationRemaining")
+      : t("shell.appGrowth.certificationComplete");
+  }
 
-  const [partnersDict, shellDict] = await Promise.all([
-    getDictionary(locale, ["partnersPortal"]),
-    getDictionary(locale, ["shell"]),
-  ]);
+  const partnersDict = await getDictionary(locale, ["partnersPortal"]);
   const bankLabels = buildCspBankPanelLabels(createTranslator(partnersDict));
-  const shellT = createTranslator(shellDict);
+  const shellT = t;
   const countryChoiceLabels = {
     chooseCountry: shellT("shell.appGrowth.chooseCountry"),
     countryLabel: shellT("shell.appGrowth.countryLabel"),

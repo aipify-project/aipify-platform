@@ -48,6 +48,10 @@ import {
   tryLoadPublicSellerCanonicalProfile,
 } from "@/lib/platform/public-seller-canonical-csp";
 import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
+import {
+  resolvePersonalSellerJourney,
+  type PersonalSellerJourney,
+} from "@/lib/app/personal-seller-journey";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import { bindRegistrationAttribution } from "@/lib/registration/bind-registration-attribution";
 import {
@@ -186,6 +190,7 @@ export default async function AppLayout({
   let cancelledSellerStatusVisible = false;
   let existingSellerApplicationVisible = false;
   let pendingSellerApplication = false;
+  let personalSellerJourney: PersonalSellerJourney = resolvePersonalSellerJourney(null);
   if (sessionUser) {
     const sellerAccess = await resolveCommercialPanelAccess({
       prefer: "auto",
@@ -194,6 +199,7 @@ export default async function AppLayout({
     const sellerProfileRead = await tryLoadPublicSellerCanonicalProfile(sessionUser.id);
     const sellerProfile = sellerProfileRead.profile;
     pendingSellerApplication = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
+    personalSellerJourney = resolvePersonalSellerJourney(sellerProfile);
     sellerPanelAllowed = sellerAccess.kind === "allowed" && !pendingSellerApplication;
     existingSellerApplicationVisible = Boolean(sellerProfile);
     if (!sellerPanelAllowed) {
@@ -263,6 +269,9 @@ export default async function AppLayout({
       sellerPendingTitle: t("shell.appGrowth.sellerPendingTitle"),
       sellerPendingBody: t("shell.appGrowth.sellerPendingBody"),
       sellerPendingCta: t("shell.appGrowth.sellerPendingCta"),
+      sellerApprovedTitle: t("shell.appGrowth.sellerApprovedTitle"),
+      sellerApprovedBody: t("shell.appGrowth.sellerApprovedBody"),
+      sellerApprovedCta: t("shell.appGrowth.sellerApprovedCta"),
       sellerCertifiedTitle: t("shell.appGrowth.sellerCertifiedTitle"),
       sellerCertifiedBody: t("shell.appGrowth.sellerCertifiedBody"),
       sellerCertifiedCta: t("shell.appGrowth.sellerCertifiedCta"),
@@ -521,6 +530,14 @@ export default async function AppLayout({
           companyNameOverride={serverWorkspaceName ?? undefined}
           signOutLabel={t("shell.signOut")}
           sellerApplicationPending={pendingSellerApplication}
+          personalSellerJourney={
+            personalSellerJourney.stage === "none"
+              ? null
+              : {
+                  stage: personalSellerJourney.stage,
+                  certificationStatus: personalSellerJourney.certificationStatus,
+                }
+          }
           roleDisplayOverride={
             pendingSellerApplication
               ? t("customerApp.portalStructure.accountProfile.roleSellerApplicant")

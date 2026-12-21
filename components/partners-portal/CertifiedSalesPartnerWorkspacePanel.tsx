@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { CspPendingStatus } from "@/lib/certified-sales-partner/portal-gate";
 import { buildCspLoginUrl } from "@/lib/certified-sales-partner/registration-outcome";
@@ -68,6 +69,8 @@ export function CertifiedSalesPartnerWorkspacePanel({ labels, children }: Props)
 
 function WorkspaceBody({ labels, children }: Props) {
   const session = useOptionalCspPortalSession();
+  const pathname = usePathname();
+  const loginNext = pathname?.startsWith("/app/") ? pathname : "/partners";
   if (!session) return null;
 
   const { state, pendingStatus, reload } = session;
@@ -97,7 +100,7 @@ function WorkspaceBody({ labels, children }: Props) {
         <section className={PANEL} role="status">
           <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.unauthorizedTitle}</h2>
           <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.unauthorizedBody}</p>
-          <Link href={buildCspLoginUrl("/partners")} className={`mt-4 ${PRIMARY_LINK}`}>
+          <Link href={buildCspLoginUrl(loginNext)} className={`mt-4 ${PRIMARY_LINK}`}>
             {labels.signIn}
           </Link>
         </section>

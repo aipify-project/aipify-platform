@@ -52,7 +52,7 @@
     "licensedTo": "Licenseret til:",
     "plan": "Pakke:",
     "subscription": "Abonnement:",
-    "status": "Status:",
+    "status": "Tilstand:",
     "version": "Udgave:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktiv",
@@ -75,7 +75,14 @@
     "sellerApplicationPendingProgram": "Sælgeransøgning",
     "sellerApplicationPendingStatus": "Under behandling",
     "accountType": "Kontotype:",
-    "sellerApplicantAccountType": "Sælgersøger"
+    "sellerApplicantAccountType": "Sælgersøger",
+    "sellerAccountType": "Sælger",
+    "sellerStatusApproved": "Godkendt",
+    "sellerStatus": "Sælgerstatus:",
+    "sellerCertification": "Certificering:",
+    "sellerCertificationRemaining": "Mangler",
+    "sellerCertificationComplete": "Fuldført",
+    "sellerStatusBlocked": "Blokeret"
   },
   "branding": {
     "pulseLabel": "Aipify-platformsymbol"
@@ -328,6 +335,21 @@
     "saveFailed": "Landet kunne ikke gemmes. Prøv igen.",
     "legalCountryNote": "Landvalget bruges til at give dig relevant vejledning. Aipify registrerer ikke virksomheden på dine vegne.",
     "disclaimer": "Dette er generel information. Du træffer egne valg og kan søge kvalificeret hjælp. Aipify registrerer ikke virksomheder og sender ikke ansøgninger til myndigheder.",
-    "norwayHint": "I Norge kan du undersøge enkeltmandsvirksomhed og andre relevante virksomhedsformer via officielle tjenester som Altinn og Brønnøysundregistrene."
+    "norwayHint": "I Norge kan du undersøge enkeltmandsvirksomhed og andre relevante virksomhedsformer via officielle tjenester som Altinn og Brønnøysundregistrene.",
+    "sellerApprovedTitle": "Du er godkendt som sælger",
+    "sellerApprovedBody": "Fuldfør nødvendig Academy-oplæring og certificering for at åbne salgsrettigheder.",
+    "sellerApprovedCta": "Åbn Academy",
+    "homeApprovedTitle": "Tillykke, {name}!",
+    "homeApprovedTitleFallback": "Tillykke!",
+    "homeApprovedBody": "Du er nu godkendt som sælger hos {company}. Fuldfør nødvendig salgsoplæring og certificering, så du kan komme i gang med salget.",
+    "homeApprovedCta": "Åbn Academy",
+    "homeApprovedContext": "Godkendt sælger",
+    "sellerPanelTitle": "Sælgerpanel",
+    "sellerPanelDescription": "Registreret salg og provision fra sælgerpanelet.",
+    "openSellerPanel": "Åbn sælgerpanel",
+    "recruiter": "Rekrutterende virksomhed",
+    "certification": "Certificering",
+    "certificationComplete": "Fuldført",
+    "certificationRemaining": "Mangler"
   }
 }

@@ -29,6 +29,12 @@ import {
 import { readDirectFreeKompisWebStatus } from "@/lib/registration/ensure-direct-free-customer";
 import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
+import {
+  personalSellerJourneyActive,
+  resolvePersonalSellerJourney,
+} from "@/lib/app/personal-seller-journey";
+import { loadSellerRecruiterName } from "@/lib/app/load-seller-recruiter-name";
+import { sellerApplicantFirstName } from "@/lib/growth-partner-signup/submit-auth";
 
 /** Authenticated APP Home — personal workspace overview (not Kompis Web). */
 export default async function AppPortalHomePage() {
@@ -57,6 +63,11 @@ export default async function AppPortalHomePage() {
   let showWebsiteNotConnected = false;
   let pendingSellerApplication = false;
   let sellerApplicationRef: string | null = null;
+  let approvedSellerTraining = false;
+  let sellerHomeName: string | null = null;
+  let sellerRecruiterName: string | null = null;
+  let sellerOnlyWithoutPaidPlan = false;
+  let sellerJourneyStage: ReturnType<typeof resolvePersonalSellerJourney>["stage"] = "none";
 
   try {
     const supabase = await createClient();
@@ -75,17 +86,27 @@ export default async function AppPortalHomePage() {
       const sellerProfile = sellerProfileRead.profile;
       pendingSellerApplication = Boolean(sellerProfile && publicSellerPendingReview(sellerProfile));
       sellerApplicationRef = sellerProfile?.applicationReference ?? null;
+      const recruiterName = await loadSellerRecruiterName(sellerProfile?.organizationId);
+      const journey = resolvePersonalSellerJourney(sellerProfile, recruiterName);
+      sellerJourneyStage = journey.stage;
+      approvedSellerTraining = journey.stage === "approved_training";
+      sellerHomeName = sellerApplicantFirstName(journey.fullName ?? "") || journey.fullName;
+      sellerRecruiterName = journey.recruiterName;
     }
 
     if (context.state === "database_execution_error") {
       criticalFailure = true;
     } else if (context.state === "ready") {
-      organizationName = context.workspace_name ?? context.licensed_to ?? null;
-      planLabel = context.plan_name ?? null;
+      organizationName = context.workspace_name ?? context.licensed_to ?? sellerRecruiterName ?? null;
+      sellerOnlyWithoutPaidPlan =
+        personalSellerJourneyActive(sellerJourneyStage) && context.has_app_access !== true;
+      planLabel = sellerOnlyWithoutPaidPlan ? null : context.plan_name ?? null;
       licenseStatusLabel = pendingSellerApplication
         ? t("customerApp.portalStructure.sellerApplication.homeStatus")
-        : presentWorkspaceLicenseStatusLabel(context.license_status, t);
-      licenseStatusTone = pendingSellerApplication
+        : approvedSellerTraining
+          ? t("customerApp.portalStructure.accountProfile.approvedCertificationRequired")
+          : presentWorkspaceLicenseStatusLabel(context.license_status, t);
+      licenseStatusTone = pendingSellerApplication || approvedSellerTraining
         ? "amber"
         : workspaceLicenseStatusTone(context.license_status);
       kompisBedriftAvailable = isModuleUsableInSnapshot(accessSnapshot, "kompis_bedrift");
@@ -125,7 +146,10 @@ export default async function AppPortalHomePage() {
     }
     viewerRole = profile?.user.role ?? null;
     const freeLicenseStatus = await readDirectFreeKompisWebStatus(supabase);
-    showFreeWelcome = isActiveFreeKompisWebLicense(freeLicenseStatus);
+    showFreeWelcome =
+      isActiveFreeKompisWebLicense(freeLicenseStatus) &&
+      !pendingSellerApplication &&
+      !approvedSellerTraining;
     showWebsiteNotConnected = showFreeWelcome && (freeLicenseStatus.domainCount ?? 0) === 0;
   } catch {
     criticalFailure = true;
@@ -164,12 +188,14 @@ export default async function AppPortalHomePage() {
         licenseStatusLabel={
           pendingSellerApplication
             ? t("customerApp.portalStructure.sellerApplication.homeStatus")
-            : licenseStatusLabel
+            : approvedSellerTraining
+              ? t("customerApp.portalStructure.accountProfile.approvedCertificationRequired")
+              : licenseStatusLabel
         }
-        licenseStatusTone={pendingSellerApplication ? "amber" : licenseStatusTone}
+        licenseStatusTone={pendingSellerApplication || approvedSellerTraining ? "amber" : licenseStatusTone}
         attentionItems={attentionItems}
         helpHref="/app/support/knowledge"
-        hideCustomerBillingActions={pendingSellerApplication}
+        hideCustomerBillingActions={pendingSellerApplication || sellerOnlyWithoutPaidPlan}
         pendingSellerApplication={
           pendingSellerApplication
             ? {
@@ -183,6 +209,28 @@ export default async function AppPortalHomePage() {
                 cta: t("customerApp.portalStructure.sellerApplication.homeAttentionCta"),
                 href: "/app/sales-partner",
                 contextLabel: t("customerApp.portalStructure.foundationDashboard.pendingOrgLabel"),
+              }
+            : null
+        }
+        approvedSellerHome={
+          approvedSellerTraining
+            ? {
+                title: sellerHomeName
+                  ? t("shell.appGrowth.homeApprovedTitle").replace(
+                      "{name}",
+                      sellerHomeName,
+                    )
+                  : t("shell.appGrowth.homeApprovedTitleFallback"),
+                body: t("shell.appGrowth.homeApprovedBody")
+                  .replace("{name}", sellerHomeName || "")
+                  .replace(
+                    "{company}",
+                    sellerRecruiterName ||
+                      t("customerApp.portalStructure.sellerApplication.companyUnavailable"),
+                  ),
+                cta: t("shell.appGrowth.homeApprovedCta"),
+                href: "/app/sales-partner/academy",
+                contextLabel: t("shell.appGrowth.homeApprovedContext"),
               }
             : null
         }
@@ -208,7 +256,7 @@ export default async function AppPortalHomePage() {
           ) : null}
           <AppGrowthRecommendations
             locale={locale}
-            showSellerCard={!pendingSellerApplication}
+            showSellerCard={!pendingSellerApplication && !approvedSellerTraining}
             showAcademyCta={false}
             labels={{
               sellerTitle: t("shell.appGrowth.sellerTitle"),
@@ -217,6 +265,9 @@ export default async function AppPortalHomePage() {
               sellerPendingTitle: t("shell.appGrowth.sellerPendingTitle"),
               sellerPendingBody: t("shell.appGrowth.sellerPendingBody"),
               sellerPendingCta: t("shell.appGrowth.sellerPendingCta"),
+              sellerApprovedTitle: t("shell.appGrowth.sellerApprovedTitle"),
+              sellerApprovedBody: t("shell.appGrowth.sellerApprovedBody"),
+              sellerApprovedCta: t("shell.appGrowth.sellerApprovedCta"),
               sellerCertifiedTitle: t("shell.appGrowth.sellerCertifiedTitle"),
               sellerCertifiedBody: t("shell.appGrowth.sellerCertifiedBody"),
               sellerCertifiedCta: t("shell.appGrowth.sellerCertifiedCta"),

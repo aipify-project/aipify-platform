@@ -115,12 +115,22 @@ export function CspPortalSessionProvider({ children }: Props) {
         });
         const raw = await res.text();
         let data: unknown = {};
+        let parsedJson = true;
         try {
           data = raw ? JSON.parse(raw) : {};
         } catch {
-          data = { error: "upstream_unavailable" };
+          parsedJson = false;
+          data = { error: "upstream_unavailable", detail: raw };
         }
         if (seq !== loadSeq.current) return;
+        if (!parsedJson) {
+          setPortal(null);
+          setPendingStatus(null);
+          setDetail(null);
+          setState("error");
+          hasLoadedOnce.current = true;
+          return;
+        }
         const gate = classifyCspPortalResponse(res.status, data);
         switch (gate.kind) {
           case "unauthorized":

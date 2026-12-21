@@ -37,10 +37,21 @@ type LicenseSidebarPanelProps = {
     poweredBy: string;
     copyright: string;
     pulseLabel: string;
+    sellerAccountType: string;
+    sellerStatusApproved: string;
+    sellerStatus: string;
+    sellerCertification: string;
+    sellerCertificationRemaining: string;
+    sellerCertificationComplete: string;
+    sellerStatusBlocked: string;
     /** Same copy as analyticsConsent.privacySettings.open — footer owns APP placement. */
     privacySettingsOpen: string;
   };
   sellerApplicationPending?: boolean;
+  personalSellerJourney?: {
+    stage: "pending" | "approved_training" | "certified" | "blocked";
+    certificationStatus?: string | null;
+  } | null;
 };
 
 type LicenseCache = {
@@ -53,6 +64,7 @@ const LICENSE_CACHE_KEY = LICENSE_SIDEBAR_CACHE_KEY;
 export default function LicenseSidebarPanel({
   labels,
   sellerApplicationPending = false,
+  personalSellerJourney = null,
 }: LicenseSidebarPanelProps) {
   const profileContext = useOptionalDashboardProfile();
   const { openPrivacySettings, consent } = useAnalyticsConsent();
@@ -97,6 +109,13 @@ export default function LicenseSidebarPanel({
       sellerApplicationPendingProgram: labels.sellerApplicationPendingProgram,
       sellerApplicationPendingStatus: labels.sellerApplicationPendingStatus,
       sellerApplicantAccountType: labels.sellerApplicantAccountType,
+      sellerAccountType: labels.sellerAccountType,
+      sellerStatusApproved: labels.sellerStatusApproved,
+      sellerStatus: labels.sellerStatus,
+      sellerCertification: labels.sellerCertification,
+      sellerCertificationRemaining: labels.sellerCertificationRemaining,
+      sellerCertificationComplete: labels.sellerCertificationComplete,
+      sellerStatusBlocked: labels.sellerStatusBlocked,
     }),
     [labels],
   );
@@ -116,8 +135,9 @@ export default function LicenseSidebarPanel({
         profileFallback,
         labels: sidebarLabels,
         sellerApplicationPending,
+        personalSellerJourney,
       }),
-    [effectivePhase, phase, context, profileFallback, sidebarLabels, sellerApplicationPending],
+    [effectivePhase, phase, context, profileFallback, sidebarLabels, sellerApplicationPending, personalSellerJourney],
   );
 
   const load = useCallback(async () => {
@@ -205,16 +225,28 @@ export default function LicenseSidebarPanel({
                 </span>
               </div>
             ) : null}
-            <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${display.planName === labels.sellerApplicantAccountType ? labels.accountType : labels.plan} ${display.planName}`}>
+            <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${display.sellerJourneyActive || display.planName === labels.sellerApplicantAccountType ? labels.accountType : labels.plan} ${display.planName}`}>
               <span className={AipifySidebarTypography.workspaceSummaryLabel}>
-                {display.planName === labels.sellerApplicantAccountType ? labels.accountType : labels.plan}
+                {display.sellerJourneyActive || display.planName === labels.sellerApplicantAccountType
+                  ? labels.accountType
+                  : labels.plan}
               </span>
               <span className={`${AipifySidebarTypography.workspaceSummaryValue} min-w-0 truncate`}>{display.planName}</span>
             </div>
-            <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${labels.status} ${display.statusLabel}`}>
-              <span className={AipifySidebarTypography.workspaceSummaryLabel}>{labels.status}</span>
+            <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${display.sellerJourneyActive ? labels.sellerStatus : labels.status} ${display.statusLabel}`}>
+              <span className={AipifySidebarTypography.workspaceSummaryLabel}>
+                {display.sellerJourneyActive ? labels.sellerStatus : labels.status}
+              </span>
               <span className={`${AipifySidebarTypography.workspaceSummaryValue} min-w-0 truncate`}>{display.statusLabel}</span>
             </div>
+            {display.sellerJourneyActive && display.certificationLabel ? (
+              <div className={AipifySidebarTypography.workspaceSummaryRowTight} title={`${labels.sellerCertification} ${display.certificationLabel}`}>
+                <span className={AipifySidebarTypography.workspaceSummaryLabel}>{labels.sellerCertification}</span>
+                <span className={`${AipifySidebarTypography.workspaceSummaryValue} min-w-0 truncate`}>
+                  {display.certificationLabel}
+                </span>
+              </div>
+            ) : null}
             <div className="space-y-0.5 border-t border-[var(--app-border)] pt-2">
               <p className={AipifySidebarTypography.workspaceSummaryFooter}>
                 {labels.poweredBy} Aipify™

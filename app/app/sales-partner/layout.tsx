@@ -53,7 +53,7 @@ async function SalesPartnerSurfaceSwitchSlot({
     return null;
   }
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
   const t = createTranslator(dict);
   return (
     <SalesPartnerSurfaceSwitch
@@ -75,7 +75,7 @@ async function SellerApplicationStatusLayout({
   prefer: "auto" | "sales_partner_commercial";
 }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
   const t = createTranslator(dict);
   const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
   const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
@@ -214,8 +214,15 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         }
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
-        if (profile && !publicSellerBlockedStatus(profile)) {
+        if (profile && publicSellerAwaitingProgramDecision(profile) && !publicSellerBlockedStatus(profile)) {
           return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
+        }
+        if (profile && !publicSellerBlockedStatus(profile) && !publicSellerAwaitingProgramDecision(profile)) {
+          return (
+            <CspPortalSessionProvider>
+              <CspSalesPartnerAppShell source="growth">{children}</CspSalesPartnerAppShell>
+            </CspPortalSessionProvider>
+          );
         }
       }
     }
@@ -229,8 +236,15 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
       if (user) {
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
-        if (profile) {
+        if (profile && (publicSellerBlockedStatus(profile) || publicSellerAwaitingProgramDecision(profile))) {
           return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
+        }
+        if (profile) {
+          return (
+            <CspPortalSessionProvider>
+              <CspSalesPartnerAppShell source="growth">{children}</CspSalesPartnerAppShell>
+            </CspPortalSessionProvider>
+          );
         }
       }
       return (

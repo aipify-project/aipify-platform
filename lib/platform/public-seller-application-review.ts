@@ -109,6 +109,45 @@ const CSP_PENDING = new Set(["registered", "under_review", "needs_information"])
  * One pending review per application. Public applications and CSP rows for the
  * same person are not added together.
  */
+const PROGRAM_APPROVED_COUNT = new Set(["approved", "certified", "active", "in_academy"]);
+
+export function publicSellerCountsAsApproved(status: string | null | undefined): boolean {
+  return PROGRAM_APPROVED_COUNT.has((status ?? "").trim().toLowerCase());
+}
+
+/**
+ * Approved sellers include approved, in-academy, certified, and active.
+ * Public applications and CSP rows for the same person are not added together.
+ * `null` means the count cannot be proven yet.
+ */
+export function countDedupedApprovedSellers(input: {
+  publicApplications: Array<{ partnerStatus: string | null; email?: string | null }> | null;
+  cspPartners: Array<{ status: string | null; email?: string | null }> | null;
+  cspApprovedCount: number | null;
+}): number | null {
+  if (!input.publicApplications) {
+    return input.cspApprovedCount;
+  }
+  const publicApproved = input.publicApplications.filter((row) =>
+    publicSellerCountsAsApproved(row.partnerStatus),
+  );
+  const publicEmails = new Set(
+    publicApproved
+      .map((row) => row.email?.trim().toLowerCase() ?? "")
+      .filter(Boolean),
+  );
+  if (!input.cspPartners) {
+    if (input.cspApprovedCount == null) return publicApproved.length;
+    return Math.max(publicApproved.length, input.cspApprovedCount);
+  }
+  const cspOnlyApproved = input.cspPartners.filter((row) => {
+    if (!publicSellerCountsAsApproved(row.status)) return false;
+    const email = row.email?.trim().toLowerCase() ?? "";
+    return !email || !publicEmails.has(email);
+  }).length;
+  return publicApproved.length + cspOnlyApproved;
+}
+
 export function countDedupedSellerApplicationsToReview(input: {
   publicApplications: Array<{ partnerStatus: string | null; email?: string | null }>;
   cspPartners: Array<{ status: string | null; email?: string | null }> | null;

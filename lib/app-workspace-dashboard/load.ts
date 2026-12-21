@@ -5,6 +5,8 @@ import { userHasCspPartnerAccess } from "@/lib/certified-sales-partner/partner-a
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import type { AppMenuCapabilityBundle } from "@/lib/core/app-menu-capability";
 import { resolveSalesPartnerNavAccess } from "@/lib/sales-partner-commercial-product/license-nav-access";
+import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
+import { resolvePersonalSellerJourney } from "@/lib/app/personal-seller-journey";
 import { buildWorkspacePartnerSummary } from "./partner-summary";
 import { buildWorkspaceTicketSummary } from "./ticket-summary";
 import type { WorkspaceDashboardBundle } from "./types";
@@ -34,6 +36,13 @@ export async function loadWorkspaceDashboardBundle(input: {
     source: "none" as const,
   }));
   const pendingSellerApplication = navAccess.pendingSellerApplication === true;
+  const sellerProfile = (await tryLoadPublicSellerCanonicalProfile(input.userId)).profile;
+  const sellerJourney = resolvePersonalSellerJourney(sellerProfile);
+  const approvedSellerTraining =
+    !pendingSellerApplication && sellerJourney.stage === "approved_training";
+  const personalSellerContext =
+    !pendingSellerApplication &&
+    (sellerJourney.stage === "approved_training" || sellerJourney.stage === "certified");
   const partnerAuthorized = navAccess.authorized === true && !pendingSellerApplication;
   const growthAuthorized = navAccess.growthAuthorized === true && !pendingSellerApplication;
   const commercialAuthorized = navAccess.commercialAuthorized === true;
@@ -139,5 +148,7 @@ export async function loadWorkspaceDashboardBundle(input: {
     partner,
     attention,
     pendingSellerApplication,
+    approvedSellerTraining,
+    personalSellerContext,
   };
 }

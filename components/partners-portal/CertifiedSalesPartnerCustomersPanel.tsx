@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import {
+  cspProductDisplayName,
+  cspProductDisplayNameMap,
+} from "@/lib/certified-sales-partner/product-catalog-display";
 import {
   CSP_COMMISSION_QUALIFICATIONS,
   cspPaidPeriodProgress,
@@ -82,11 +85,7 @@ export function CertifiedSalesPartnerCustomersPanel({
   emptyModel?: import("./sales-experience").EmptyStateModel;
 }) {
   const portal = useCspPortal();
-  const productNames = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
-    return map;
-  }, [locale]);
+  const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [qualification, setQualification] = useState<CspCommissionQualification | "all">("all");
   const { state, reload } = useCspList<CspCustomerRow>(
@@ -205,7 +204,7 @@ export function CertifiedSalesPartnerCustomersPanel({
                         qual === "qualified" && row.snapshotAmount !== null && row.snapshotCurrency !== null;
                       return (
                         <tr key={row.id ?? index}>
-                          <td className={TD}>{(row.productKey && productNames[row.productKey]) || row.productKey || "—"}</td>
+                          <td className={TD}>{(row.productKey && (productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) || "—"}</td>
                           <td className={TD}>{lookup(labels.saleStatus, row.status)}</td>
                           <td className={TD}>
                             <Pill kind={qual === "qualified" ? "ok" : qual === "not_qualified" ? "warn" : "info"}>

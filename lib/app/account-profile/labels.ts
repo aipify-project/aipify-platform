@@ -86,6 +86,8 @@ export type AccountProfileLabels = {
   registryReference: string;
   applicationReference: string;
   sellerStatus: string;
+  recruiter: string;
+  certification: string;
   sellerRelationshipTitle: string;
   sellerTitle: string;
   sellerDescription: string;
@@ -210,6 +212,8 @@ export function buildAccountProfileLabels(t: Translator): AccountProfileLabels {
     registryReference: t(`${NS}.registryReference`),
     applicationReference: t(`${NS}.applicationReference`),
     sellerStatus: t(`${NS}.sellerStatus`),
+    recruiter: t("shell.appGrowth.recruiter"),
+    certification: t("shell.appGrowth.certification"),
     sellerRelationshipTitle: t(`${NS}.sellerRelationshipTitle`),
     sellerTitle: t(`${NS}.sellerTitle`),
     sellerDescription: t(`${NS}.sellerDescription`),

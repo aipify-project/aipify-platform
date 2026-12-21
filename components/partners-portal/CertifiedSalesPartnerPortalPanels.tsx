@@ -19,7 +19,11 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-partner/certified-seller-badge-gate";
 import { SELLER_ACADEMY_HUB_ROUTE } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import {
+  cspProductDisplayName,
+  cspProductDisplayNameMap,
+  getLocalizedCspCatalogProducts,
+} from "@/lib/certified-sales-partner/product-catalog-display";
 import { ACADEMY_VISIBLE_PRODUCT_TABS } from "@/lib/certified-sales-partner/academy/product-presentation";
 import { fillAcademyTemplate } from "@/lib/certified-sales-partner/academy/fill-template";
 import {
@@ -1058,11 +1062,7 @@ export function CertifiedSalesPartnerSalesPanel({
   emptyModel?: EmptyStateModel;
 }) {
   const portal = useCspPortal();
-  const names = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
-    return map;
-  }, [locale]);
+  const names = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const { state, reload } = useCspList<CspSaleRow>("/api/certified-sales-partner/sales", parseCspSaleRows, portal !== null);
   if (!portal) return null;
 
@@ -1112,7 +1112,7 @@ export function CertifiedSalesPartnerSalesPanel({
                           : labels.intervalUnknown;
                   return (
                     <tr key={row.id ?? index}>
-                      <td className={TD}>{(row.productKey && names[row.productKey]) || row.productKey || "—"}</td>
+                      <td className={TD}>{(row.productKey && (names[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) || "—"}</td>
                       <td className={TD}>
                         <Pill kind={earned ? "ok" : bad ? "warn" : "info"}>{lookup(labels.status, presented.status)}</Pill>
                       </td>

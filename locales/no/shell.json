@@ -52,7 +52,7 @@
     "licensedTo": "Lisensiert til:",
     "plan": "Pakke:",
     "subscription": "Abonnement:",
-    "status": "Status:",
+    "status": "Tilstand:",
     "version": "Versjon:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktiv",
@@ -75,7 +75,14 @@
     "sellerApplicationPendingProgram": "Selgersøknad",
     "sellerApplicationPendingStatus": "Under behandling",
     "accountType": "Kontotype:",
-    "sellerApplicantAccountType": "Selgersøker"
+    "sellerApplicantAccountType": "Selgersøker",
+    "sellerAccountType": "Selger",
+    "sellerStatusApproved": "Godkjent",
+    "sellerStatus": "Selgerstatus:",
+    "sellerCertification": "Sertifisering:",
+    "sellerCertificationRemaining": "Gjenstår",
+    "sellerCertificationComplete": "Fullført",
+    "sellerStatusBlocked": "Blokkert"
   },
   "branding": {
     "pulseLabel": "Aipify-plattformsymbol"
@@ -328,6 +335,21 @@
     "saveFailed": "Landet kunne ikke lagres. Prøv igjen.",
     "legalCountryNote": "Landvalget brukes til å gi deg relevant veiledning. Aipify registrerer ikke bedriften på dine vegne.",
     "disclaimer": "Dette er generell informasjon. Du tar egne valg og kan søke kvalifisert hjelp. Aipify registrerer ikke selskaper og sender ikke søknader til myndigheter.",
-    "norwayHint": "I Norge kan du undersøke enkeltpersonforetak eller andre relevante virksomhetsformer gjennom offisielle tjenester, for eksempel Altinn og Brønnøysundregistrene."
+    "norwayHint": "I Norge kan du undersøke enkeltpersonforetak eller andre relevante virksomhetsformer gjennom offisielle tjenester, for eksempel Altinn og Brønnøysundregistrene.",
+    "sellerApprovedTitle": "Du er godkjent som selger",
+    "sellerApprovedBody": "Fullfør nødvendig Academy-opplæring og sertifisering for å åpne salgsrettigheter.",
+    "sellerApprovedCta": "Åpne Academy",
+    "homeApprovedTitle": "Gratulerer, {name}!",
+    "homeApprovedTitleFallback": "Gratulerer!",
+    "homeApprovedBody": "Du er nå godkjent som selger hos {company}. Fullfør nødvendig salgsopplæring og sertifisering, slik at du kan komme i gang med salget.",
+    "homeApprovedCta": "Åpne Academy",
+    "homeApprovedContext": "Godkjent selger",
+    "sellerPanelTitle": "Selgerpanel",
+    "sellerPanelDescription": "Registrerte salg og provisjon fra selgerpanelet.",
+    "openSellerPanel": "Åpne selgerpanel",
+    "recruiter": "Rekrutterende selskap",
+    "certification": "Sertifisering",
+    "certificationComplete": "Fullført",
+    "certificationRemaining": "Gjenstår"
   }
 }

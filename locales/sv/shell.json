@@ -52,7 +52,7 @@
     "licensedTo": "Licensierad till:",
     "plan": "Paket:",
     "subscription": "Prenumeration:",
-    "status": "Status:",
+    "status": "Läge:",
     "version": "Utgåva:",
     "copyright": "© Aipify Group AS",
     "statusActive": "Aktiv",
@@ -75,7 +75,14 @@
     "sellerApplicationPendingProgram": "Säljaransökan",
     "sellerApplicationPendingStatus": "Under behandling",
     "accountType": "Kontotyp:",
-    "sellerApplicantAccountType": "Säljarsökande"
+    "sellerApplicantAccountType": "Säljarsökande",
+    "sellerAccountType": "Säljare",
+    "sellerStatusApproved": "Godkänd",
+    "sellerStatus": "Säljarstatus:",
+    "sellerCertification": "Certifiering:",
+    "sellerCertificationRemaining": "Återstår",
+    "sellerCertificationComplete": "Slutförd",
+    "sellerStatusBlocked": "Blockerad"
   },
   "branding": {
     "pulseLabel": "Aipify-plattformssymbol"
@@ -328,6 +335,21 @@
     "saveFailed": "Landet kunde inte sparas. Försök igen.",
     "legalCountryNote": "Landvalet används för att ge dig relevant vägledning. Aipify registrerar inte företaget åt dig.",
     "disclaimer": "Detta är allmän information. Du fattar egna beslut och kan söka kvalificerad hjälp. Aipify registrerar inte företag och skickar inte ansökningar till myndigheter.",
-    "norwayHint": "I Norge kan du undersöka enskild firma och andra relevanta företagsformer via officiella tjänster som Altinn och Brønnøysundregistrene."
+    "norwayHint": "I Norge kan du undersöka enskild firma och andra relevanta företagsformer via officiella tjänster som Altinn och Brønnøysundregistrene.",
+    "sellerApprovedTitle": "Du är godkänd som säljare",
+    "sellerApprovedBody": "Slutför nödvändig Academy-utbildning och certifiering för att öppna säljrättigheter.",
+    "sellerApprovedCta": "Öppna Academy",
+    "homeApprovedTitle": "Grattis, {name}!",
+    "homeApprovedTitleFallback": "Grattis!",
+    "homeApprovedBody": "Du är nu godkänd som säljare hos {company}. Slutför nödvändig säljutbildning och certifiering så att du kan börja sälja.",
+    "homeApprovedCta": "Öppna Academy",
+    "homeApprovedContext": "Godkänd säljare",
+    "sellerPanelTitle": "Säljarpanel",
+    "sellerPanelDescription": "Registrerad försäljning och provision från säljarpanelen.",
+    "openSellerPanel": "Öppna säljarpanel",
+    "recruiter": "Rekryterande företag",
+    "certification": "Certifiering",
+    "certificationComplete": "Slutförd",
+    "certificationRemaining": "Återstår"
   }
 }

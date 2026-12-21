@@ -14,6 +14,7 @@ import {
 } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { resolveCustomerAvatarPointer } from "./avatar";
 import { loadAccountCompanyProfile } from "./load-company-profile";
+import { loadSellerRecruiterName } from "@/lib/app/load-seller-recruiter-name";
 import { mergeSellerCompanyProjection } from "./seller-projection";
 import {
   formatPersonalAddressLines,
@@ -49,6 +50,7 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     (context.state === "ready" ? context.customer_id : null) || sellerProfile?.organizationId || null;
   let officialCustomerNumber: string | null = null;
   let customerPhone: string | null = null;
+  let recruiterName: string | null = null;
   let company = null;
   if (customerId) {
     try {
@@ -56,13 +58,16 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
       const [{ data }, companyProfile] = await Promise.all([
         admin
           .from("customers")
-          .select("customer_number, phone")
+          .select("customer_number, phone, company_name")
           .eq("id", customerId)
           .maybeSingle(),
         loadAccountCompanyProfile(admin, customerId),
       ]);
       officialCustomerNumber = readOfficialCustomerNumber(data?.customer_number);
       customerPhone = typeof data?.phone === "string" ? data.phone.trim() || null : null;
+      recruiterName =
+        (await loadSellerRecruiterName(sellerProfile?.organizationId)) ||
+        (typeof data?.company_name === "string" ? data.company_name.trim() || null : null);
       company = companyProfile;
     } catch {
       officialCustomerNumber = null;
@@ -131,6 +136,9 @@ export async function loadAccountProfileView(): Promise<AccountProfileView | nul
     sellerPendingReview,
     sellerApplicationReference: sellerProfile?.applicationReference ?? null,
     sellerStatus: sellerProfile ? sellerApplicationStatusKey(sellerProfile) : null,
+    sellerCertification: sellerProfile?.certificationStatus ?? null,
+    recruiterName,
+    workspaceFallback: recruiterName,
     companySubmittedNotVerified: sellerCompany.submittedNotVerified,
   });
 }

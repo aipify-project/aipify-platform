@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { CertifiedSalesPartnerLinkPanel } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { SalesPartnerSellerMerchantLinksPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSellerMerchantLinksPanel";
 import {
   isMerchantSellerAccess,
@@ -10,8 +12,9 @@ import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-comme
 import { loadSellerMerchantCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-merchant-catalog-load";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
+import { buildCspLinkLabels } from "@/lib/partners-portal/csp-workspace-labels";
+import { buildLinkGuide, buildSectionHero } from "@/lib/partners-portal/sales-experience-content";
 
-/** Personal attribution links — CSP thin-host; commercial uses marketing hub. */
 export default async function SalesPartnerLinksPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
@@ -84,6 +87,23 @@ export default async function SalesPartnerLinksPage() {
     );
   }
 
-  const PartnersLinks = (await import("@/app/partners/referrals/links/page")).default;
-  return <PartnersLinks />;
+  return renderAppSellerSection({
+    titleKey: "linksTitle",
+    subtitleKey: "linksIntro",
+    children: ({ locale, t, tApp }) => {
+      const labels = buildCspLinkLabels(t);
+      labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksCreateTitle");
+      labels.howItWorks = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksHowItWorks");
+      labels.existingTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksTitle");
+      labels.existingEmpty = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksEmpty");
+      return (
+        <CertifiedSalesPartnerLinkPanel
+          labels={labels}
+          locale={locale}
+          guide={buildSectionHero(t, "links")}
+          attribution={buildLinkGuide(t)}
+        />
+      );
+    },
+  });
 }

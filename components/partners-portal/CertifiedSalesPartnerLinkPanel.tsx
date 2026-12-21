@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { CSP_CHANNEL_ORIGINS } from "@/lib/certified-sales-partner/constants";
 import { evaluateCspCopyLinkEligibility } from "@/lib/certified-sales-partner/copy-link-eligibility";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import { cspProductDisplayName } from "@/lib/certified-sales-partner/product-catalog-display";
 import { resolveCspProductDestination } from "@/lib/certified-sales-partner/attribution-policy";
 import {
   CSP_OTHER_SELF_SERVICE_CHANNELS,
@@ -117,8 +117,6 @@ export function CertifiedSalesPartnerLinkPanel({
 
   const options = useMemo(() => {
     if (!portal) return [];
-    const names: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) names[p.key] = p.title;
     return portal.overview.products
       .filter((p) => p.productKey !== null && resolveCspProductDestination(p.productKey) !== null)
       .map((p) => {
@@ -126,7 +124,7 @@ export function CertifiedSalesPartnerLinkPanel({
         const eligibility = evaluateCspCopyLinkEligibility(portal.overview, key);
         return {
           key,
-          title: names[key] ?? key,
+          title: cspProductDisplayName(key, locale) ?? labels.productNotYet,
           certified: eligibility.allowed,
           reason: eligibility.reason,
         };
@@ -389,7 +387,7 @@ export function CertifiedSalesPartnerLinkPanel({
                 required
                 value={productKey}
                 onChange={(e) => setProductKey(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border-strong)] bg-[color:var(--aipify-surface)] px-3 py-2"
+                className="mt-1 w-full rounded-xl border border-[color:var(--aipify-border-strong)] bg-[color:var(--aipify-surface)] px-3 py-2 text-[color:var(--aipify-text-primary)] [color-scheme:light]"
               >
                 <option value="" disabled>
                   {labels.productPlaceholder}

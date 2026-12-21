@@ -141,7 +141,9 @@ export function WorkspaceDashboardPanel({
 }: WorkspaceDashboardPanelProps) {
   const contextBits = bundle.pendingSellerApplication
     ? [labels.pendingOrgLabel]
-    : [bundle.organizationName, bundle.planLabel].filter(Boolean);
+    : bundle.approvedSellerTraining
+      ? [bundle.organizationName, labels.approvedSellerContext].filter(Boolean)
+      : [bundle.organizationName, bundle.planLabel].filter(Boolean);
   const generatedLabel = formatPlatformDateTimeClock(bundle.generatedAt, {
     locale,
     emptyFallback: labels.notAvailable,
@@ -162,6 +164,8 @@ export function WorkspaceDashboardPanel({
           status={
             bundle.pendingSellerApplication
               ? { label: labels.pendingSellerTitle, tone: "amber" }
+              : bundle.approvedSellerTraining
+                ? { label: labels.approvedSellerStatus, tone: "amber" }
               : bundle.licenseStatusLabel
                 ? { label: bundle.licenseStatusLabel, tone: bundle.licenseStatusTone }
                 : undefined
@@ -251,7 +255,7 @@ export function WorkspaceDashboardPanel({
                 );
               })}
             </ul>
-          ) : bundle.pendingSellerApplication ? null : (
+          ) : bundle.pendingSellerApplication || bundle.approvedSellerTraining ? null : (
             <AppEmptyState
               variant="compact"
               title={labels.attentionEmptyTitle}
@@ -434,10 +438,10 @@ export function WorkspaceDashboardPanel({
           <section className="space-y-3" aria-labelledby="workspace-partner-heading">
             <div>
               <h2 id="workspace-partner-heading" className="text-lg font-semibold text-[var(--app-text)]">
-                {labels.partnerTitle}
+                {bundle.personalSellerContext ? labels.sellerPanelTitle : labels.partnerTitle}
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-[var(--app-text-muted)]">
-                {labels.partnerDescription}
+                {bundle.personalSellerContext ? labels.sellerPanelDescription : labels.partnerDescription}
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -468,7 +472,7 @@ export function WorkspaceDashboardPanel({
             </div>
             {bundle.partner.partnerHref ? (
               <Link href={bundle.partner.partnerHref} className={BTN_PRIMARY}>
-                {labels.openPartner}
+                {bundle.personalSellerContext ? labels.openSellerPanel : labels.openPartner}
               </Link>
             ) : null}
           </section>

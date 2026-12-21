@@ -59,6 +59,8 @@ function emptyForbiddenBundle(): WorkspaceDashboardBundle {
     },
     attention: [],
     pendingSellerApplication: false,
+    approvedSellerTraining: false,
+    personalSellerContext: false,
   };
 }
 
@@ -67,7 +69,7 @@ export default async function AppWorkspaceDashboardPage() {
   const locale = await getLocale();
   const [customerDict, licenseDict] = await Promise.all([
     getCustomerAppDictionaryForSplits(locale, ["portalStructure", "core"]),
-    getDictionary(locale, ["license"]),
+    getDictionary(locale, ["license", "shell"]),
   ]);
   const dict = { ...customerDict, ...licenseDict };
   const t = createTranslator(dict);
@@ -144,6 +146,12 @@ export default async function AppWorkspaceDashboardPage() {
             ...bundle,
             licenseStatusLabel: t("customerApp.portalStructure.sellerApplication.homeStatus"),
             licenseStatusTone: "amber",
+          };
+        } else if (bundle.approvedSellerTraining && !bundle.planLabel) {
+          bundle = {
+            ...bundle,
+            licenseStatusLabel: t("customerApp.portalStructure.workspaceDashboard.notAvailable"),
+            licenseStatusTone: "slate",
           };
         }
       }

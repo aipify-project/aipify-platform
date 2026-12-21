@@ -22,10 +22,14 @@ export function buildSellerApplicationLabels(
     intro: t(`${ns}.intro`),
     introApproved: translatedOrEnglish(
       t,
-      `${ns}.introApproved`,
+      "customerApp.salesPartnerCommercial.approvedSeller.introApproved",
       "Your seller application is approved. Complete Academy certification before sales links open. Buddy helps you continue.",
     ),
-    statusLabelApproved: translatedOrEnglish(t, `${ns}.statusLabelApproved`, "Seller status"),
+    statusLabelApproved: translatedOrEnglish(
+      t,
+      "customerApp.salesPartnerCommercial.approvedSeller.statusLabelApproved",
+      "Seller status",
+    ),
     greeting: t(`${ns}.greeting`),
     greetingFallback: t(`${ns}.greetingFallback`),
     statusLabel: t(`${ns}.statusLabel`),
@@ -54,7 +58,7 @@ export function buildSellerApplicationLabels(
     profileBody: t(`${ns}.profileBody`),
     profileBodyApproved: translatedOrEnglish(
       t,
-      `${ns}.profileBodyApproved`,
+      "customerApp.salesPartnerCommercial.approvedSeller.profileBodyApproved",
       "Review and keep personal, company, and seller relationship details up to date.",
     ),
     profileCta: t(`${ns}.profileCta`),
@@ -67,7 +71,7 @@ export function buildSellerApplicationLabels(
     salesClosed: t(`${ns}.salesClosed`),
     salesClosedAfterApproval: translatedOrEnglish(
       t,
-      `${ns}.salesClosedAfterApproval`,
+      "customerApp.salesPartnerCommercial.approvedSeller.salesClosedAfterApproval",
       "Sales links stay closed until certification and product rights are complete.",
     ),
     nextTitle: t(`${ns}.nextTitle`),

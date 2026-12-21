@@ -62,7 +62,14 @@
     "sellerApplicationPendingProgram": "Заявка продавця",
     "sellerApplicationPendingStatus": "На розгляді",
     "accountType": "Тип облікового запису:",
-    "sellerApplicantAccountType": "Кандидат у продавці"
+    "sellerApplicantAccountType": "Кандидат у продавці",
+    "sellerAccountType": "Продавець",
+    "sellerStatusApproved": "Схвалено",
+    "sellerStatus": "Статус продавця:",
+    "sellerCertification": "Сертифікація:",
+    "sellerCertificationRemaining": "Залишилося",
+    "sellerCertificationComplete": "Завершено",
+    "sellerStatusBlocked": "Заблоковано"
   },
   "branding": {
     "pulseLabel": "Символ платформи Aipify"
@@ -328,6 +335,21 @@
     "saveFailed": "Не вдалося зберегти країну. Спробуйте ще раз.",
     "legalCountryNote": "Вибір країни використовується, щоб надати вам відповідні поради. Aipify не реєструє компанію від вашого імені.",
     "disclaimer": "Це загальна інформація. Ви ухвалюєте власні рішення і можете звернутися по кваліфіковану допомогу. Aipify не реєструє компанії і не подає заяви до органів влади.",
-    "norwayHint": "У Норвегії ви можете ознайомитися з одноосібним підприємництвом та іншими відповідними формами бізнесу через офіційні сервіси, як-от Altinn і Brønnøysund Register Centre."
+    "norwayHint": "У Норвегії ви можете ознайомитися з одноосібним підприємництвом та іншими відповідними формами бізнесу через офіційні сервіси, як-от Altinn і Brønnøysund Register Centre.",
+    "sellerApprovedTitle": "Вас схвалено як продавця",
+    "sellerApprovedBody": "Пройдіть необхідне навчання Academy і сертифікацію, щоб відкрити права на продаж.",
+    "sellerApprovedCta": "Відкрити Academy",
+    "homeApprovedTitle": "Вітаємо, {name}!",
+    "homeApprovedTitleFallback": "Вітаємо!",
+    "homeApprovedBody": "Вас схвалено як продавця в {company}. Пройдіть необхідне навчання з продажів і сертифікацію, щоб розпочати продаж.",
+    "homeApprovedCta": "Відкрити Academy",
+    "homeApprovedContext": "Схвалений продавець",
+    "sellerPanelTitle": "Панель продавця",
+    "sellerPanelDescription": "Підсумок зареєстрованих продажів і комісії з панелі продавця.",
+    "openSellerPanel": "Відкрити панель продавця",
+    "recruiter": "Компанія, що залучила",
+    "certification": "Сертифікація",
+    "certificationComplete": "Завершено",
+    "certificationRemaining": "Залишилося"
   }
 }
