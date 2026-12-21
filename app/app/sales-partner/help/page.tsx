@@ -8,8 +8,39 @@ export default async function SalesPartnerHelpPage() {
   return renderAppSellerSection({
     titleKey: "helpTitle",
     subtitleKey: "helpIntro",
-    children: ({ t }) => (
-      <CertifiedSalesPartnerHelpPanel labels={buildCspHelpLabels(t)} hideHeader />
-    ),
+    children: ({ t, tApp }) => {
+      const labels = buildCspHelpLabels(t);
+      labels.sections = labels.sections.map((section) => {
+        if (section.id === "salesLinks") {
+          return {
+            ...section,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpSalesLinksBody"),
+          };
+        }
+        if (section.id === "commission") {
+          return {
+            ...section,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpCommissionIntro"),
+          };
+        }
+        return section;
+      });
+      labels.sharedApp = labels.sharedApp.map((section) => {
+        if (section.id === "profile") {
+          return {
+            ...section,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpSharedProfileBody"),
+          };
+        }
+        if (section.id === "support") {
+          return {
+            ...section,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpSharedSupportBody"),
+          };
+        }
+        return section;
+      });
+      return <CertifiedSalesPartnerHelpPanel labels={labels} hideHeader />;
+    },
   });
 }

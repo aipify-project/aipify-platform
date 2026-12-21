@@ -86,6 +86,8 @@ assert.match(
   /labels\.purchaseClosed/,
 );
 assert.match(read("app/app/sales-partner/help/page.tsx"), /renderAppSellerSection/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSalesLinksBody/);
+assert.match(read("app/app/sales-partner/help/page.tsx"), /helpSharedProfileBody/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /@\/app\/partners\//);

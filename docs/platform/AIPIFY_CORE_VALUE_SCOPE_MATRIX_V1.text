@@ -512,6 +512,7 @@ sales_partner and sales_partner_commercial. Agent 2 does not publish SALE catalo
 APP link help, getting-started, commission renewals, and list search copy use seller terms rather than Leads/partner/attribution jargon.
 Link deactivate uses an in-page confirmation with confirm and cancel.
 Seller nav for potential customers uses approvedSeller.leadsTitle so English APP nav is not left as Leads. English portalStructure is not changed.
+APP help cards use seller profile and published-terms copy rather than partner profile or attribution jargon.
 
 V7-SALE | Production csp_sales_products read-only 2026-12-21
 kompis_web and kompis_bedrift: published true, publish_sale true.
