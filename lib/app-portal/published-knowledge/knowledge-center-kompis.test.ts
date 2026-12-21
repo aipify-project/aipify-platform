@@ -852,6 +852,15 @@ const organizationKnowledgeSearchRoute = readFileSync(
 );
 assert.match(knowledgeCenterRoute, /read_failed/);
 assert.doesNotMatch(knowledgeCenterRoute, /error: message/);
+const appKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/app/knowledge/route.ts"),
+  "utf8",
+);
+assert.match(appKnowledgeRoute, /read_failed/);
+assert.match(appKnowledgeRoute, /unauthorized/);
+assert.doesNotMatch(appKnowledgeRoute, /err\.message/);
+assert.doesNotMatch(appKnowledgeRoute, /Failed to load knowledge/);
+assert.doesNotMatch(appKnowledgeRoute, /error: message/);
 assert.match(organizationKnowledgeSearchRoute, /matchCustomerActiveLocale/);
 assert.match(organizationKnowledgeSearchRoute, /getLocale/);
 assert.match(

@@ -207,7 +207,7 @@ Knowledge Center load, save, publish, gap, and import failures stay localized. K
 Unmatched or omitted organization knowledge search still delivers. An unmatched requested locale falls back to the session locale, and search continues without a language filter when no active locale remains.
 
 ORDINARY CONTINUATION AFTER #1460
-Support operations, readiness, support AI approve/send, approved email send, and suggested-response APIs return stable codes instead of raw database text. Support operations and Support AI panels show localized load, save, proactive, case-assessment, approve, and send failures that match those actions, and they do not report success when a write fails.
+Support operations, readiness, support AI approve/send, approved email send, suggested-response, and app knowledge APIs return stable codes instead of raw database text. Support operations and Support AI panels show localized load, save, proactive, case-assessment, approve, and send failures that match those actions, and they do not report success when a write fails.
 #1460 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
