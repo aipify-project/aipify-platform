@@ -49,10 +49,15 @@ export function classifyCspPortalResponse(httpStatus: number, body: unknown): Cs
 
   if (httpStatus === 401 || error === "unauthorized") return { kind: "unauthorized" };
   if (NOT_REGISTERED_CODES.has(error) && b.backend_ready !== false) return { kind: "not_registered" };
-  if (httpStatus === 503 || b.backend_ready === false || b.found === false) {
-    return { kind: "backend_closed", detail: typeof b.detail === "string" && b.detail ? b.detail : null };
+  if (httpStatus === 503 || b.backend_ready === false) {
+    return { kind: "backend_closed", detail: null };
   }
-  if (httpStatus < 200 || httpStatus >= 300) return { kind: "error", detail: detail ?? String(httpStatus) };
+  if (httpStatus === 200 && b.found === false && b.backend_ready !== true) {
+    return { kind: "backend_closed", detail: null };
+  }
+  if (httpStatus < 200 || httpStatus >= 300) {
+    return { kind: "error", detail: null };
+  }
 
   const partner = rec(b.partner);
   const rawStatus = typeof partner.status === "string" ? partner.status : "";

@@ -36,6 +36,18 @@ function isMissingRpc(code?: string, message?: string): boolean {
   return code === "PGRST202" || m.includes("does not exist") || m.includes("could not find the function");
 }
 
+/** Never send upstream HTML, gateway pages, secrets, or oversized RPC text to the browser. */
+export function sanitizeCspPublicDetail(detail: string | null | undefined): string | null {
+  if (!detail) return null;
+  const trimmed = detail.trim();
+  if (!trimmed) return null;
+  if (/<\/?[a-z][\s\S]*>/i.test(trimmed)) return null;
+  if (/cloudflare|web server is down|error code 52\d|supabase\.co/i.test(trimmed)) return null;
+  if (/\b(?:sk|rk|pk|whsec)_[A-Za-z0-9_]+/.test(trimmed)) return null;
+  if (trimmed.length > 180) return null;
+  return trimmed;
+}
+
 export async function callCspRpc<T = unknown>(
   supabase: CspRpcClient,
   rpcName: string,
@@ -114,11 +126,6 @@ export function failClosedJson(
   };
 } {
   // Core answered (backend applied) for auth/partner denials; missing RPCs stay fail-closed (503).
-  const coreAnswered =
-    result.error === "unauthorized" ||
-    result.error === "partner_not_found" ||
-    result.error === "partner_not_active" ||
-    result.error === "forbidden";
   const defaultStatus =
     result.error === "unauthorized"
       ? 401
@@ -126,14 +133,19 @@ export function failClosedJson(
         ? 404
         : result.error === "partner_not_active" || result.error === "forbidden"
           ? 403
-          : 503;
+          : result.error === "rpc_error"
+            ? 502
+            : 503;
+  const genuinelyClosed =
+    result.error === "csp_backend_not_applied" || result.error === "rpc_missing";
   return {
     status: status ?? defaultStatus,
     body: {
       found: false,
-      backend_ready: coreAnswered,
+      // Transport/RPC failures are temporary. Only missing/unapplied Core is "not ready".
+      backend_ready: genuinelyClosed ? false : true,
       error: result.error,
-      detail: result.detail ?? null,
+      detail: genuinelyClosed ? null : sanitizeCspPublicDetail(result.detail),
     },
   };
 }

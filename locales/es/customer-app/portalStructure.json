@@ -8785,7 +8785,11 @@
       "surfaceSwitchCommercial": "Administración de Sales Partner",
       "profileBody": "Revise y complete los datos personales, de empresa y de la relación de vendedor mientras se revisa la solicitud.",
       "profileCta": "Abrir perfil",
-      "profileTitle": "Complete su perfil"
+      "profileTitle": "Complete su perfil",
+      "introApproved": "Su solicitud de vendedor está aprobada. Complete la certificación de Academy antes de que se abran los enlaces de venta. Buddy le ayuda a continuar.",
+      "statusLabelApproved": "Estado del vendedor",
+      "profileBodyApproved": "Revise y mantenga actualizados los datos personales, de empresa y de la relación de vendedor.",
+      "salesClosedAfterApproval": "Los enlaces de venta permanecen cerrados hasta completar la certificación y los derechos de producto."
     },
     "knowledge": {
       "title": "Centro de conocimiento de Aipify",

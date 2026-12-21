@@ -895,8 +895,8 @@ export async function loadSellerPartnerEvidence(
     } else {
       const total = amount * 5;
       naturalDraft = isNoFamily(locale)
-        ? `Fra din autoriserte Core-katalog: provisjon ${amount} ${proish?.currency ?? "NOK"} (engangs per kvalifisert salg for den produktvarianten). Fem årsabonnement: 5 × ${amount} = ${total} ${proish?.currency ?? "NOK"}. Månedlige planer følger andre opptjeningsregler (etter andre betalte periode). Dette er opptjening — ikke utbetalingsdato.`
-        : `From your authorized Core catalog: commission ${amount} ${proish?.currency ?? "NOK"} (one-time per qualifying sale for that product variant). Five annual subscriptions: 5 × ${amount} = ${total} ${proish?.currency ?? "NOK"}. Monthly plans follow different earning rules (after the second paid period). This is earning — not a payout date.`;
+        ? `Fra din autoriserte Core-katalog: provisjon ${amount} ${proish?.currency ?? "NOK"} (engangs per kvalifisert salg for den produktvarianten). Fem årsabonnement: 5 × ${amount} = ${total} ${proish?.currency ?? "NOK"}. Når provisjonen opptjenes følger de publiserte vilkårene for produktet og faktureringsintervallet. Dette er opptjening — ikke utbetalingsdato.`
+        : `From your authorized Core catalog: commission ${amount} ${proish?.currency ?? "NOK"} (one-time per qualifying sale for that product variant). Five annual subscriptions: 5 × ${amount} = ${total} ${proish?.currency ?? "NOK"}. When commission is earned follows the published terms for that product and billing interval. This is earning — not a payout date.`;
       facts.push(`commission_calc: unit=${amount}; quantity=5; total=${total}`);
     }
   } else if (isSellerEligibleProductsQuery(message)) {

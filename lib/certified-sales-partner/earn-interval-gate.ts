@@ -1,7 +1,8 @@
 /**
- * Core still earns commission after two paid periods for every interval
- * (CSP_REQUIRED_PAID_PERIODS). Yearly and one-time sales must not be presented
- * as earned until Core distinguishes them. This module does not change that rule.
+ * Presentation only. Live Core earns annual sales on the first confirmed payment
+ * when the event carries that interval. One-time sales are still coerced to the
+ * monthly path until the protected Core writer stores interval on each sale.
+ * When the sales list omits billing interval, unknown stays flagged.
  */
 
 export type BillingInterval = "monthly" | "annual" | "one_time" | "unknown";
@@ -35,7 +36,7 @@ export function presentEarnInterval(interval: BillingInterval): EarnIntervalPres
     };
   }
   if (interval === "annual") {
-    return { interval, corePending: true, uiMayCountAsEarned: false, note: "annual_not_counted" };
+    return { interval, corePending: false, uiMayCountAsEarned: true, note: "monthly_authoritative" };
   }
   if (interval === "one_time") {
     return { interval, corePending: true, uiMayCountAsEarned: false, note: "one_time_not_counted" };

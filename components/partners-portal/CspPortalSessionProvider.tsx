@@ -113,7 +113,13 @@ export function CspPortalSessionProvider({ children }: Props) {
           cache: "no-store",
           signal: controller.signal,
         });
-        const data: unknown = await res.json().catch(() => ({}));
+        const raw = await res.text();
+        let data: unknown = {};
+        try {
+          data = raw ? JSON.parse(raw) : {};
+        } catch {
+          data = { error: "upstream_unavailable" };
+        }
         if (seq !== loadSeq.current) return;
         const gate = classifyCspPortalResponse(res.status, data);
         switch (gate.kind) {

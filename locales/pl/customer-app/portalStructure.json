@@ -9019,7 +9019,11 @@
       "surfaceSwitchCommercial": "Administracja Sales Partner",
       "profileBody": "Sprawdź i uzupełnij dane osobowe, firmę oraz relację sprzedawcy, gdy wniosek jest weryfikowany.",
       "profileCta": "Otwórz profil",
-      "profileTitle": "Uzupełnij profil"
+      "profileTitle": "Uzupełnij profil",
+      "introApproved": "Wniosek sprzedawcy został zatwierdzony. Ukończ certyfikację Academy, zanim otworzą się linki sprzedażowe. Buddy pomoże Ci kontynuować.",
+      "statusLabelApproved": "Status sprzedawcy",
+      "profileBodyApproved": "Sprawdź i aktualizuj dane osobowe, firmy oraz relacji sprzedawcy.",
+      "salesClosedAfterApproval": "Linki sprzedażowe pozostają zamknięte do ukończenia certyfikacji i praw produktowych."
     },
     "knowledge": {
       "title": "Centrum wiedzy Aipify",

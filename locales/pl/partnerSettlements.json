@@ -75,7 +75,7 @@
     "paidConfirmRequired": "Potwierdź wykonaną wypłatę bankową, zanim status zostanie oznaczony jako zapłacony.",
     "filterAll": "Wszystkie statusy",
     "currencyNote": "Kwoty pozostają w swojej walucie.",
-    "earnIntervalNote": "Sprzedaż roczna i jednorazowa nie jest pokazywana jako naliczona, gdy interwał rozliczenia jest znany. Ta lista nie zawiera interwału, a Core nadal stosuje dwa opłacone okresy dla każdego interwału.",
+    "earnIntervalNote": "Kwalifikacja wynika z opublikowanych warunków prowizji produktu. Interwał rozliczenia jest widoczny przy każdej sprzedaży, gdy został zapisany. Gdy interwału brakuje, sprzedaż roczna i jednorazowa nie jest pokazywana jako naliczona z tej listy.",
     "downloadPreview": "Pobierz podgląd",
     "generateDisabled": "Utwórz dokument",
     "recipientPending": "Zarejestrowane dane prawne partnera nie znajdują się na tym rozliczeniu.",
