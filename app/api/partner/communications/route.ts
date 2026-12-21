@@ -20,9 +20,8 @@ export async function GET() {
     const parsed = parsePartnerCommunications(data);
     if (!parsed?.has_access) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to load communications";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_communications_failed" }, { status: 500 });
   }
 }
 
@@ -39,8 +38,7 @@ export async function PATCH(request: Request) {
     const parsed = parsePartnerCommunications(data);
     if (!parsed?.has_access) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to update preferences";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_communications_failed" }, { status: 500 });
   }
 }

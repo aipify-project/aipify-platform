@@ -10,9 +10,9 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_aipify_companion_vacation_advisor_bundle");
-    if (error) return NextResponse.json({ found: false, error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ found: false, error: "partners_absence_advisor_read_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to load Vacation advisor bundle" }, { status: 500 });
+    return NextResponse.json({ error: "partners_absence_advisor_failed" }, { status: 500 });
   }
 }

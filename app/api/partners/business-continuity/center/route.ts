@@ -14,9 +14,9 @@ export async function GET(request: Request) {
     const { data, error } = await supabase.rpc("get_partner_business_continuity_center", {
       p_section: section,
     });
-    if (error) return NextResponse.json({ found: false, error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ found: false, error: "partners_business-continuity_center_read_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to load Partner Business Continuity Center" }, { status: 500 });
+    return NextResponse.json({ error: "partners_business-continuity_center_failed" }, { status: 500 });
   }
 }

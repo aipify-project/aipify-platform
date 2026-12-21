@@ -20,8 +20,7 @@ export async function POST(request: Request) {
     const parsed = parsePartnerMaterialsFavorites(data);
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to update favorite";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_materials_favorite_failed" }, { status: 500 });
   }
 }

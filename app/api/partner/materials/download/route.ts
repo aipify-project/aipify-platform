@@ -21,8 +21,7 @@ export async function POST(request: Request) {
       body.action_type ?? "download",
     );
     return NextResponse.json(data);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to record download";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_materials_download_failed" }, { status: 500 });
   }
 }

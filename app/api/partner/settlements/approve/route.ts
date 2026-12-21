@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       approval_statement?: string;
     };
     if (!body.settlement_id || !body.approval_statement?.trim()) {
-      return NextResponse.json({ error: "Settlement ID and approval statement required" }, { status: 400 });
+      return NextResponse.json({ error: "settlement_approval_required" }, { status: 400 });
     }
 
     const data = await approvePartnerSettlement(
@@ -29,8 +29,7 @@ export async function POST(request: Request) {
     const parsed = parsePartnerSettlementDetail(data);
     if (!parsed?.has_access) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to approve settlement";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_settlements_approve_failed" }, { status: 500 });
   }
 }
