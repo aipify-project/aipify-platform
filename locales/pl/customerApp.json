@@ -8541,9 +8541,9 @@
       "communicationPatterns": "Communication patterns"
     },
     "faq": {
-      "title": "Proactive Insights FAQ",
-      "whatAre": "What are Proactive Insights?",
-      "whatAreAnswer": "Proactive Insights help Aipify identify important observations and patterns before users explicitly ask.",
+      "title": "Proaktywne wnioski",
+      "whatAre": "Czym są proaktywne wnioski?",
+      "whatAreAnswer": "Proaktywne wnioski pomagają Aipify wskazać ważne obserwacje i wzorce, zanim użytkownicy wyraźnie o nie zapytają.",
       "autoAction": "Does Aipify take action automatically?",
       "autoActionAnswer": "No. Insights are informational and advisory. Users remain responsible for decisions and actions.",
       "howGenerated": "How are insights generated?",

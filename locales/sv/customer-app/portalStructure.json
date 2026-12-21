@@ -5740,7 +5740,7 @@
         "relatedCommitments": "Relaterade åtaganden",
         "relatedDecisions": "Relaterade beslut",
         "relatedFollowUps": "Relevanta uppföljningar",
-        "previousSummary": "Föregående möte summerry",
+        "previousSummary": "Föregående mötessammanfattning",
         "preparationTopics": "Föreslagen förberedelse för ämnesområden"
       },
       "health": {
@@ -8693,7 +8693,7 @@
           "description": "För organisationer med medarbetare och interna processer — medarbetarkunskap och väglett arbete."
         },
         "insights": {
-          "name": "Aipify Insights",
+          "name": "Aipify Insikter",
           "description": "Valfri operativ intelligens — trender, flaskhalsar och ledningsinsikter."
         },
         "enterprise": {

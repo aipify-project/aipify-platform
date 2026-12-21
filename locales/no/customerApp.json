@@ -6823,7 +6823,7 @@
     "abosImpactEngine": "Impact Engine",
     "socialImpactPurposeEngine": "Sosial impact og formål",
     "legacyEngine": "Legacy Engine",
-    "curiosityDiscoveryEngine": "Curiosity & Discovery",
+    "curiosityDiscoveryEngine": "Nysgjerrighet og oppdagelse",
     "wonderEngine": "Wonder Engine",
     "gratitudeRecognitionEngine": "Gratitude & Recognition",
     "presenceComfortProtocol": "Presence & Comfort",
@@ -7009,7 +7009,7 @@
     "companionContextEngine": "Companion Context Engine",
     "companionMemoryExpansionEngine": "Companion Memory Engine",
     "companionRecommendationEngine": "Companion Recommendations",
-    "companionProactiveInsightsEngine": "Proactive Insights",
+    "companionProactiveInsightsEngine": "Proaktive innsikter",
     "companionPersonalizationEngine": "Personalization",
     "companionDailyBriefingCenter": "Daily Briefing",
     "companionWorkPrioritizationEngine": "Work Prioritization",
@@ -31983,7 +31983,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Companion Proactive Insights Engine",
+    "title": "Kompis motor for proaktive innsikter",
     "subtitle": "Meaningful observations and patterns surfaced before you ask — Aipify observes, humans decide.",
     "loading": "Aipify is analyzing activity patterns...",
     "principle": "Surface meaningful observations. Explain reasoning. High signal, low noise.",
@@ -32106,9 +32106,9 @@
       "communicationPatterns": "Communication patterns"
     },
     "faq": {
-      "title": "Proactive Insights FAQ",
-      "whatAre": "What are Proactive Insights?",
-      "whatAreAnswer": "Proactive Insights help Aipify identify important observations and patterns before users explicitly ask.",
+      "title": "Vanlige spørsmål om proaktive innsikter",
+      "whatAre": "Hva er proaktive innsikter?",
+      "whatAreAnswer": "Proaktive innsikter hjelper Aipify å identifisere viktige observasjoner og mønstre før brukerne spør eksplisitt.",
       "autoAction": "Does Aipify take action automatically?",
       "autoActionAnswer": "No. Insights are informational and advisory. Users remain responsible for decisions and actions.",
       "howGenerated": "How are insights generated?",

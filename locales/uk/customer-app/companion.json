@@ -446,9 +446,9 @@
       "communicationPatterns": "Комунікаційні візерунки"
     },
     "faq": {
-      "title": "Proactive Insights _ Проактивні Інсайти",
-      "whatAre": "Що таке Proactive Insights?",
-      "whatAreAnswer": "Proactive Insights допоможе Aipify визначити важливі спостереження і візерунки перед користувачам явно запитати.",
+      "title": "Поширені запитання про проактивні висновки",
+      "whatAre": "Що таке проактивні висновки?",
+      "whatAreAnswer": "Проактивні висновки допомагають Aipify визначити важливі спостереження й закономірності до того, як користувачі прямо про це запитають.",
       "autoAction": "Чи приймаємо дію Aipify автоматично?",
       "autoActionAnswer": "Немає. Інсайти є інформаційно-консультантними. Користувачі залишаються відповідальними за рішення та дії.",
       "howGenerated": "Як генеруються інсайти?",
@@ -765,7 +765,7 @@
       "approvals": "Затвердження",
       "projects": "Проекти",
       "recommendations": "Рекомендації",
-      "proactiveInsights": "Проактивний Insights",
+      "proactiveInsights": "Проактивні висновки",
       "notifications": "Помічники",
       "businessPacks": "Бізнес-пакети",
       "organizationalGoals": "Організаційні цілі",

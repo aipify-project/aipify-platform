@@ -5918,7 +5918,7 @@
         "areasRequiringAttention": "Райони Реквізити Принт",
         "confidenceLevels": "Пріоритетний рівень конфіденційності",
         "preventiveActions": "Рекомендовані профілактичні заходи",
-        "predictions": "Футбол прогноз / прогноз",
+        "predictions": "Прогнози",
         "earlyWarnings": "Ранній індикатор попередження",
         "recommendations": "Aipify Рекомендувати себе",
         "timeline": "Прогнозування Timeline",
@@ -5947,7 +5947,7 @@
         "governanceNote": "Всі виходи залишаються незмінними — лідерство зберігає повноправні повноваження прийняття рішень."
       },
       "categories": {
-        "operational": "Операційна Футбол прогнози",
+        "operational": "Операційні прогнози",
         "capacity": "Прогнозування ємності",
         "strategic": "Стратегічні прогнози",
         "customerSuccess": "Прогнозування Успіхів клієнтів",
@@ -5994,7 +5994,7 @@
         "monitorIdentifiedTrends": "Моніторинг ідентифікованих трендів"
       },
       "timelineEvents": {
-        "predictionsGenerated": "Футбол прогноз / прогнози",
+        "predictionsGenerated": "Прогнози сформовано",
         "predictionReviewed": "Прогнозування reviewedо",
         "actionImplemented": "Дія реалізованої",
         "outcomeEvaluated": "Прогнозування результат оцінюється в рамках",
@@ -7391,7 +7391,7 @@
           "validate_connection": "Дійсний з'єднання",
           "access_summary": "Підсумок доступу",
           "save_securely": "Зберегти безпечно",
-          "log_action": "Повний & nbsp"
+          "log_action": "Записати дію"
         },
         "manualSteps": {
           "login": "Увійти до {adminName}.",
@@ -8395,7 +8395,7 @@
           "description": "Для організацій із співробітниками та внутрішніми процесами — знання співробітників і керована робота."
         },
         "insights": {
-          "name": "Aipify Insights: новости",
+          "name": "Аналітика Aipify",
           "description": "Додаткова операційна аналітика — тренди, вузькі місця та висновки для керівництва."
         },
         "enterprise": {

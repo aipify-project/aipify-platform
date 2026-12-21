@@ -7749,7 +7749,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Companion Proactive Insights Engine",
+    "title": "Motor de Buddy para perspectivas proactivas",
     "subtitle": "Meaningful observations and patterns surfaced before you ask — Aipify observes, humans decide.",
     "loading": "Aipify is analyzing activity patterns...",
     "principle": "Surface meaningful observations. Explain reasoning. High signal, low noise.",
@@ -7872,9 +7872,9 @@
       "communicationPatterns": "Communication patterns"
     },
     "faq": {
-      "title": "Proactive Insights FAQ",
+      "title": "Preguntas frecuentes sobre perspectivas proactivas",
       "whatAre": "What are Proactive Insights?",
-      "whatAreAnswer": "Proactive Insights help Aipify identify important observations and patterns before users explicitly ask.",
+      "whatAreAnswer": "Las perspectivas proactivas ayudan a Aipify a identificar observaciones y patrones importantes antes de que los usuarios pregunten explícitamente.",
       "autoAction": "Does Aipify take action automatically?",
       "autoActionAnswer": "No. Insights are informational and advisory. Users remain responsible for decisions and actions.",
       "howGenerated": "How are insights generated?",

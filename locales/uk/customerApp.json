@@ -6155,7 +6155,7 @@
         "areasRequiringAttention": "Areas Requiring Attention",
         "confidenceLevels": "Predictive Confidence Levels",
         "preventiveActions": "Recommended Preventive Actions",
-        "predictions": "Predictions",
+        "predictions": "Прогнози",
         "earlyWarnings": "Early Warning Indicators",
         "recommendations": "Aipify Recommendations",
         "timeline": "Prediction Timeline",
@@ -6184,7 +6184,7 @@
         "governanceNote": "All outputs remain probability-based — leadership retains full decision authority."
       },
       "categories": {
-        "operational": "Operational Predictions",
+        "operational": "Операційні прогнози",
         "capacity": "Capacity Predictions",
         "strategic": "Strategic Predictions",
         "customerSuccess": "Customer Success Predictions",
@@ -6231,7 +6231,7 @@
         "monitorIdentifiedTrends": "Monitor identified trends"
       },
       "timelineEvents": {
-        "predictionsGenerated": "Predictions generated",
+        "predictionsGenerated": "Прогнози сформовано",
         "predictionReviewed": "Prediction reviewed",
         "actionImplemented": "Action implemented",
         "outcomeEvaluated": "Prediction outcome evaluated",
@@ -7434,7 +7434,7 @@
     "companionContextEngine": "Companion Context Engine",
     "companionMemoryExpansionEngine": "Companion Memory Engine",
     "companionRecommendationEngine": "Companion Recommendations",
-    "companionProactiveInsightsEngine": "Proactive Insights",
+    "companionProactiveInsightsEngine": "Проактивні висновки",
     "companionPersonalizationEngine": "Personalization",
     "companionDailyBriefingCenter": "Daily Briefing",
     "companionWorkPrioritizationEngine": "Work Prioritization",
@@ -8541,9 +8541,9 @@
       "communicationPatterns": "Communication patterns"
     },
     "faq": {
-      "title": "Proactive Insights FAQ",
-      "whatAre": "What are Proactive Insights?",
-      "whatAreAnswer": "Proactive Insights help Aipify identify important observations and patterns before users explicitly ask.",
+      "title": "Поширені запитання про проактивні висновки",
+      "whatAre": "Що таке проактивні висновки?",
+      "whatAreAnswer": "Проактивні висновки допомагають Aipify визначити важливі спостереження й закономірності до того, як користувачі прямо про це запитають.",
       "autoAction": "Does Aipify take action automatically?",
       "autoActionAnswer": "No. Insights are informational and advisory. Users remain responsible for decisions and actions.",
       "howGenerated": "How are insights generated?",
@@ -8860,7 +8860,7 @@
       "approvals": "Approvals",
       "projects": "Projects",
       "recommendations": "Recommendations",
-      "proactiveInsights": "Proactive Insights",
+      "proactiveInsights": "Проактивні висновки",
       "notifications": "Notifications",
       "businessPacks": "Business Packs",
       "organizationalGoals": "Organizational Goals",

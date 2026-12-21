@@ -1045,7 +1045,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Kompis Proactive Insights Motor",
+    "title": "Kompis motor for proaktive innsikter",
     "subtitle": "Betydningsfulle observasjoner og mønstre som er overfylt før du spør — Aipify observasjoner, bestemmer mennesker.",
     "loading": "Aipify analyserer aktivitetsmønstre...",
     "principle": "Overflate meningsfull observasjoner. Forklar resonnement. Høyt signal, lav støy.",
@@ -1168,9 +1168,9 @@
       "communicationPatterns": "Kommunikasjonsmønstre"
     },
     "faq": {
-      "title": "Proactive Insights FAQ",
-      "whatAre": "Hva er Proactive Insights?",
-      "whatAreAnswer": "Proactive Insights hjelper Aipify å identifisere viktige observasjoner og mønstre før brukerne eksplisitt spør.",
+      "title": "Vanlige spørsmål om proaktive innsikter",
+      "whatAre": "Hva er proaktive innsikter?",
+      "whatAreAnswer": "Proaktive innsikter hjelper Aipify å identifisere viktige observasjoner og mønstre før brukerne spør eksplisitt.",
       "autoAction": "Gjør Aipify handling automatisk?",
       "autoActionAnswer": "Nei. Innsikter er informasjons- og rådgivningsansvarlige. Brukere er fortsatt ansvarlige for beslutninger og handlinger.",
       "howGenerated": "Hvordan genereres innsikt?",

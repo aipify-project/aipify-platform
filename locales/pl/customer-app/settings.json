@@ -300,8 +300,8 @@
         }
       },
       "knowledgeLearning": {
-        "title": "Uczenie się wiedzy",
-        "description": "Knowledge Center, dyskoteka i Business DNA.",
+        "title": "Wiedza i uczenie się",
+        "description": "Centrum wiedzy, odkrywanie wiedzy i Business DNA.",
         "links": {
           "1": {
             "href": "/app/settings/knowledge",
@@ -317,7 +317,7 @@
           },
           "4": {
             "href": "/app/website-kompis/faq",
-            "label": "Strona internetowa Buddy FAQ"
+            "label": "FAQ Website Buddy"
           }
         }
       },
@@ -562,9 +562,9 @@
         "gapConfidence": "Tworzenie luki poniżej poziomu zaufania"
       },
       "upgrade": {
-        "title": "Centrum Wiedzy wymaga wzrostu lub wyższego",
-        "body": "Knowledge Center jest dostępny w Aipify wzrost i powyżej, ponieważ pozwala Aipify wspierać się z zaufanych, edytowalnych dokumentów.",
-        "cta": "Wyświetlanie pakietów"
+        "title": "Centrum wiedzy wymaga planu Growth lub wyższego",
+        "body": "Centrum wiedzy jest dostępne w Aipify Growth i wyższych planach, ponieważ pozwala Aipify korzystać z zaufanej, edytowalnej dokumentacji.",
+        "cta": "Zobacz pakiety"
       }
     }
   },
@@ -3409,7 +3409,7 @@
     "categories": "Kategorie",
     "mostViewed": "Widoki",
     "outdated": "Zaległe",
-    "accessDenied": "Knowledge Center wymaga wiedzy.",
+    "accessDenied": "Centrum wiedzy wymaga uprawnienia knowledge.view.",
     "documentsLink": "Otwórz centrum dokumentów",
     "search": "Szukaj",
     "searchPlaceholder": "Jak radzimy sobie z refundacjami?",
