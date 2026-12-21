@@ -802,7 +802,11 @@ export function CertifiedSellersLivePanel({
                         </Link>
                       </td>
                       <td className="px-3 py-2">
-                        <p>{l.notReported}</p>
+                        <p>
+                          {line.productKey
+                            ? (labels.productLabels[line.productKey] ?? labels.productLabels.unknown)
+                            : l.notReported}
+                        </p>
                         {line.productKey ? (
                           <details className="text-xs text-[color:var(--aipify-text-secondary)]">
                             <summary>{l.colProduct}</summary>
@@ -811,7 +815,11 @@ export function CertifiedSellersLivePanel({
                         ) : null}
                       </td>
                       <td className="px-3 py-2">
-                        <p>{l.qualifiedSaleLabel}</p>
+                        <p>
+                          {line.status
+                            ? (labels.saleStatusLabels[line.status] ?? labels.saleStatusLabels.unknown)
+                            : l.qualifiedSaleLabel}
+                        </p>
                         {line.status ? (
                           <details className="text-xs text-[color:var(--aipify-text-secondary)]">
                             <summary>{l.colStatus}</summary>

@@ -579,3 +579,4 @@ V7 remaining open gates:
   Platform seller register missing dates use Not reported rather than a dash.
   Platform seller message-desk folder counts use Not reported rather than a dash when the count is missing.
   Platform seller profile product names use Kompis Web, Kompis Bedrift, and Sales Partner.
+  Platform seller register commission and sales rows use family product names and localized sale status rather than Not reported or a raw product key.

@@ -98,6 +98,8 @@ export type SellersOpsLabels = {
   sendMessageBlocked: string;
   conversationTitle: string;
   partnerStatusLabels: Record<string, string>;
+  productLabels: Record<string, string>;
+  saleStatusLabels: Record<string, string>;
   registerMaterialTitle: string;
   materialKey: string;
   materialTitle: string;
@@ -700,8 +702,20 @@ export function CertifiedSellersOpsPanel({
                           {str(r.kind) === "qualified_sale" ? l.kindSale : l.kindRegistration}
                         </td>
                         <td className="px-3 py-2">{str(r.partnerName) || l.notReported}</td>
-                        <td className="px-3 py-2">{str(r.productKey) || l.notReported}</td>
-                        <td className="px-3 py-2">{str(r.status) || l.notReported}</td>
+                        <td className="px-3 py-2">
+                          {str(r.productKey)
+                            ? (l.productLabels[str(r.productKey)] ?? l.productLabels.unknown)
+                            : l.notReported}
+                        </td>
+                        <td className="px-3 py-2">
+                          {str(r.kind) === "qualified_sale"
+                            ? str(r.status)
+                              ? (l.saleStatusLabels[str(r.status)] ?? l.saleStatusLabels.unknown)
+                              : l.notReported
+                            : str(r.status)
+                              ? l.kindRegistration
+                              : l.notReported}
+                        </td>
                         <td className="px-3 py-2">
                           {r.amount == null
                             ? l.notReported
