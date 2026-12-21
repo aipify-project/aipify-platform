@@ -1850,11 +1850,11 @@
         "storageBenefit": "Add shared document capacity when your workspace needs more than the included allocation.",
         "storagePriceHint": "From 49 kr/month — 25 GB is the featured tier.",
         "sellerProductsTitle": "Your sales products",
-        "sellerProductsBenefit": "Share approved product links with attribution intact.",
+        "sellerProductsBenefit": "Share approved product links when sales rights are open.",
         "sellerMaterialsTitle": "Sales materials",
         "sellerMaterialsBenefit": "Use company-approved copy and assets — never invent claims.",
         "sellerAcademyTitle": "Academy and certification",
-        "sellerAcademyBenefit": "Complete certifications so your seller signature stays valid."
+        "sellerAcademyBenefit": "Complete certification before sales links and your seller signature open."
       }
     },
     "productActions": {
