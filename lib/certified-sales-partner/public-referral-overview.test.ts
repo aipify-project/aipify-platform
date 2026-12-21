@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { resolveCspProductDestination } from "./attribution-policy";
 import {
   buildCspPublicReferralProductCards,
   classifyPublicReferralToken,
@@ -34,6 +35,25 @@ assert.equal(classifyPublicReferralToken("../evil"), "invalid");
   assert.ok(cards.every((c) => !("commission" in c)));
   assert.equal(
     buildCspPublicReferralProductCards({ code: "bad-token", allowedProductKeys: ["kompis_web"] }).length,
+    0,
+  );
+  const salesPartnerCards = buildCspPublicReferralProductCards({
+    code: "csp-e31836d28c3b",
+    locale: "en",
+    allowedProductKeys: ["sales_partner"],
+  });
+  if (resolveCspProductDestination("sales_partner") === null) {
+    assert.equal(salesPartnerCards.length, 0);
+  } else {
+    assert.equal(salesPartnerCards.length, 1);
+    assert.equal(salesPartnerCards[0]?.title, "Sales Partner");
+    assert.equal(salesPartnerCards[0]?.productKey, "sales_partner");
+  }
+  assert.equal(
+    buildCspPublicReferralProductCards({
+      code: "csp-e31836d28c3b",
+      allowedProductKeys: ["unknown_product"],
+    }).length,
     0,
   );
 }
