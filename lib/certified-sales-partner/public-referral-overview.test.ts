@@ -78,6 +78,24 @@ assert.equal(classifyPublicReferralToken("../evil"), "invalid");
     assert.equal(salesPartnerCards.length, 1);
     assert.equal(salesPartnerCards[0]?.title, "Sales Partner");
     assert.equal(salesPartnerCards[0]?.productKey, "sales_partner");
+    assert.match(salesPartnerCards[0]?.description ?? "", /seller network/);
+    assert.notEqual(salesPartnerCards[0]?.description, salesPartnerCards[0]?.title);
+    const salesPartnerNo = buildCspPublicReferralProductCards({
+      code: "csp-e31836d28c3b",
+      locale: "nb-NO",
+      allowedProductKeys: ["sales_partner_commercial"],
+    });
+    assert.equal(salesPartnerNo.length, 1);
+    assert.equal(salesPartnerNo[0]?.descriptionUsedFallback, false);
+    assert.match(salesPartnerNo[0]?.description ?? "", /selgernettverk/);
+    const salesPartnerFr = buildCspPublicReferralProductCards({
+      code: "csp-e31836d28c3b",
+      locale: "fr-FR",
+      allowedProductKeys: ["sales_partner"],
+    });
+    assert.equal(salesPartnerFr.length, 1);
+    assert.equal(salesPartnerFr[0]?.descriptionUsedFallback, true);
+    assert.equal(salesPartnerFr[0]?.descriptionSourceLocale, "en");
   }
   assert.equal(
     buildCspPublicReferralProductCards({
