@@ -154,6 +154,7 @@ for (const file of [
   "app/app/sales-partner/invite/accept/page.tsx",
   "app/app/sales-partner/messages/page.tsx",
   "lib/app/assistant-page-kompis.tsx",
+  "app/app/profile/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
