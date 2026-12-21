@@ -4,6 +4,7 @@ import { join } from "node:path";
 import {
   isAppPublishedKnowledgeArticleEligible,
   pickPublishedKnowledgeLocale,
+  resolvePublishedKnowledgeLocale,
 } from "./eligibility";
 import {
   markPublishedKnowledgeItemLocale,
@@ -101,8 +102,13 @@ assert.match(listRoute, /listPublishedAppKnowledgeFromCore/);
 assert.match(articleRoute, /getPublishedAppKnowledgeArticleFromCore/);
 assert.match(listRoute, /getLocale/);
 assert.match(articleRoute, /getLocale/);
+assert.match(listRoute, /matchCustomerActiveLocale/);
+assert.match(articleRoute, /matchCustomerActiveLocale/);
 assert.doesNotMatch(listRoute, /\?\? "en"/);
 assert.doesNotMatch(articleRoute, /\?\? "en"/);
+assert.equal(resolvePublishedKnowledgeLocale("nb-NO"), "no");
+assert.equal(resolvePublishedKnowledgeLocale("en-US"), "en");
+assert.equal(resolvePublishedKnowledgeLocale("fr-FR"), null);
 assert.doesNotMatch(listRoute, /public_aipify/);
 assert.doesNotMatch(articleRoute, /public_aipify/);
 assert.equal(
@@ -245,6 +251,48 @@ assert.equal(
     "sv",
   )?.locale,
   "en",
+);
+assert.equal(
+  pickPublishedKnowledgeLocale(
+    [
+      {
+        id: "no",
+        title: "NO",
+        slug: "no",
+        summary: "",
+        locale: "no",
+        category_key: "support",
+        subcategory_key: null,
+        external_id: "faq-1",
+        published_at: null,
+        updated_at: "2026-01-01",
+        audiences: ["app_customer"],
+        audience_classification_status: "classified",
+        visibility_purposes: ["faq_display"],
+        program_scope: null,
+        workflow_status: "published",
+      },
+      {
+        id: "en",
+        title: "EN",
+        slug: "en",
+        summary: "",
+        locale: "en",
+        category_key: "support",
+        subcategory_key: null,
+        external_id: "faq-1",
+        published_at: null,
+        updated_at: "2026-01-03",
+        audiences: ["app_customer"],
+        audience_classification_status: "classified",
+        visibility_purposes: ["faq_display"],
+        program_scope: null,
+        workflow_status: "published",
+      },
+    ],
+    "nb-NO",
+  )?.locale,
+  "no",
 );
 assert.equal(parseAppPublishedKnowledgeList({ found: true, items: [] }).locale, "");
 
