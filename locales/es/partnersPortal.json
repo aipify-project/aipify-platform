@@ -311,7 +311,7 @@
         "contactCta": "Contactar con Aipify",
         "under_review": {
           "title": "Tu solicitud está en revisión",
-          "body": "Aipify ha recibido tu solicitud y está pendiente de aprobación por parte de Platform. La formación, los enlaces de venta y las comisiones se abren cuando seas aprobado.",
+          "body": "Aipify ha recibido tu solicitud y está pendiente de aprobación. Tras la aprobación, puede abrirse la formación de Academy. Los enlaces de venta personales, los derechos de venta y las comisiones permanecen cerrados hasta completar la certificación requerida.",
           "next": "Ahora mismo no tienes que hacer nada. Se te avisará cuando haya una decisión y puedes volver a esta página en cualquier momento."
         },
         "needs_information": {
@@ -586,7 +586,7 @@
       "balanceNone": "Aún no hay comisión registrada",
       "nextTitle": "Siguiente paso recomendado",
       "nextBody": {
-        "awaiting_approval": "Aipify está revisando tu solicitud. Podrás formarte y crear enlaces de venta cuando te aprueben.",
+        "awaiting_approval": "Aipify está revisando tu solicitud. Tras la aprobación puedes comenzar la formación de Academy. Los enlaces de venta personales permanecen cerrados hasta completar la certificación.",
         "provide_information": "Aipify necesita algo más de información antes de aprobar tu solicitud. Revisa tu correo para ver los detalles.",
         "not_active": "Tu cuenta de socio no está activa por ahora. Contacta con Aipify si tienes preguntas.",
         "train": "Empieza la Aipify Academy. Cuando apruebes el test del producto, podrás crear tus propios enlaces de venta.",
