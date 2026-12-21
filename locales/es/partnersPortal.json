@@ -685,7 +685,17 @@
       "intervalAnnual": "Anual",
       "intervalOneTime": "Pago único",
       "intervalUnknown": "Intervalo no registrado",
-      "periodsUnknown": "No informado"
+      "periodsUnknown": "No informado",
+      "searchLabel": "Buscar ventas",
+      "searchPlaceholder": "Buscar por producto, estado o fecha",
+      "filterStatusLabel": "Estado",
+      "filterAllStatuses": "Todos los estados",
+      "productFilterLabel": "Producto",
+      "productFilterAll": "Todos los productos",
+      "resultCount": "Mostrando {shown} de {total}",
+      "noMatchTitle": "Ninguna venta coincide con la búsqueda",
+      "noMatchBody": "Borre la búsqueda o los filtros para ver las ventas registradas.",
+      "clearFilters": "Borrar filtros"
     },
     "settlements": {
       "title": "Liquidaciones mensuales",

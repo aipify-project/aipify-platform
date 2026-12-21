@@ -32,6 +32,7 @@ import {
   resolveAcademyCatalogTitle,
 } from "@/lib/certified-sales-partner/academy/product-labels";
 import { isCspShareLocale } from "@/lib/certified-sales-partner/share-locale";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import {
   CSP_SALES_MATERIAL_CATEGORIES,
   getPublishedProductImage,
@@ -47,10 +48,12 @@ import {
 } from "@/lib/certified-sales-partner/social-share";
 import {
   parseCspCustomerRows,
+  uniqueCspProductKeys,
   type CspCustomerRow,
 } from "@/lib/certified-sales-partner/partner-leads-customers";
 import {
   deriveCspNextAction,
+  filterCspSaleRows,
   parseCspSaleRows,
   parseCspSettlementRows,
   type CspSaleRow,
@@ -163,6 +166,16 @@ export type CspSalesLabels = {
   emptyCta: string;
   loadError: string;
   retry: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  filterStatusLabel: string;
+  filterAllStatuses: string;
+  productFilterLabel: string;
+  productFilterAll: string;
+  resultCount: string;
+  noMatchTitle: string;
+  noMatchBody: string;
+  clearFilters: string;
 };
 
 export type CspSettlementsLabels = {
@@ -1097,7 +1110,34 @@ export function CertifiedSalesPartnerSalesPanel({
   const portal = useCspPortal();
   const names = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const { state, reload } = useCspList<CspSaleRow>("/api/certified-sales-partner/sales", parseCspSaleRows, portal !== null);
+  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<string>("all");
+  const [productKey, setProductKey] = useState<string>("all");
+  const rows = state.phase === "ready" ? state.rows : [];
+  const visible = useMemo(
+    () =>
+      filterCspSaleRows(rows, {
+        query,
+        status,
+        productKey,
+        productNames: names,
+        statusLabels: labels.status,
+      }),
+    [rows, query, status, productKey, names, labels.status],
+  );
+  const productKeys = useMemo(() => uniqueCspProductKeys(rows), [rows]);
+  const statusKeys = useMemo(() => {
+    const keys = new Set<string>();
+    for (const row of rows) {
+      keys.add(presentSaleEarn({ status: row.status, billingInterval: row.billingInterval }).status ?? "unknown");
+    }
+    return [...keys].sort();
+  }, [rows]);
   if (!portal) return <CspPortalUnavailableFallback />;
+
+  const filtering = query.trim() !== "" || status !== "all" || productKey !== "all";
+  const inputClass =
+    "mt-1 w-full rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] px-3 py-2 text-sm text-[color:var(--aipify-text-primary)] [color-scheme:light]";
 
   return (
     <section className="space-y-5" aria-labelledby={hideHeader ? undefined : "csp-sales-title"}>
@@ -1114,14 +1154,79 @@ export function CertifiedSalesPartnerSalesPanel({
       <div className="mt-4">
         {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
-        {state.phase === "ready" && state.rows.length === 0 ? (
+        {state.phase === "ready" && rows.length === 0 ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
             <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/products" />
           )
         ) : null}
-        {state.phase === "ready" && state.rows.length > 0 ? (
+        {state.phase === "ready" && rows.length > 0 ? (
+          <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.searchLabel}
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder={labels.searchPlaceholder}
+                  className={inputClass}
+                />
+              </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.filterStatusLabel}
+                <select
+                  value={status}
+                  onChange={(event) => setStatus(event.target.value)}
+                  className={inputClass}
+                >
+                  <option value="all">{labels.filterAllStatuses}</option>
+                  {statusKeys.map((key) => (
+                    <option key={key} value={key}>
+                      {lookup(labels.status, key)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.productFilterLabel}
+                <select
+                  value={productKey}
+                  onChange={(event) => setProductKey(event.target.value)}
+                  className={inputClass}
+                >
+                  <option value="all">{labels.productFilterAll}</option>
+                  {productKeys.map((key) => (
+                    <option key={key} value={key}>
+                      {names[key] ?? cspProductDisplayName(key, locale) ?? labels.unknownProduct}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
+              {fill(labels.resultCount, { shown: visible.length, total: rows.length })}
+            </p>
+            {visible.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-[color:var(--aipify-border-strong)] p-6 text-center">
+                <h3 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">{labels.noMatchTitle}</h3>
+                <p className="mx-auto mt-2 max-w-xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.noMatchBody}</p>
+                {filtering ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery("");
+                      setStatus("all");
+                      setProductKey("all");
+                    }}
+                    className="mt-4 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
+                  >
+                    {labels.clearFilters}
+                  </button>
+                ) : null}
+              </div>
+            ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-[color:var(--aipify-border)]">
               <thead>
@@ -1135,7 +1240,7 @@ export function CertifiedSalesPartnerSalesPanel({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[color:var(--aipify-border)]">
-                {state.rows.map((row, index) => {
+                {visible.map((row, index) => {
                   const presented = presentSaleEarn({ status: row.status, billingInterval: row.billingInterval });
                   const earned = presented.status !== null && EARNED_STATUSES.has(presented.status);
                   const bad = presented.status === "reversed" || presented.status === "rejected";
@@ -1170,6 +1275,8 @@ export function CertifiedSalesPartnerSalesPanel({
                 })}
               </tbody>
             </table>
+          </div>
+            )}
           </div>
         ) : null}
       </div>
@@ -1313,7 +1420,9 @@ export function CertifiedSalesPartnerMarketingPanel({
   const router = useRouter();
   const pathname = usePathname();
   const [product, setProduct] = useState<"kompis_web" | "kompis_bedrift" | "sales_partner">("kompis_web");
-  const [marketingLocale, setMarketingLocale] = useState<Locale>(isCspShareLocale(locale) ? locale : "en");
+  const [marketingLocale, setMarketingLocale] = useState<Locale>(
+    matchCustomerActiveLocale(locale) ?? "en",
+  );
   const [section, setSection] = useState<"tools" | "library">("tools");
   const [platforms, setPlatforms] = useState<CspSocialPlatform[]>([]);
   const [copyId, setCopyId] = useState<string | null>(null);

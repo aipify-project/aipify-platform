@@ -13,6 +13,16 @@ export default async function SalesPartnerPipelinePage() {
       const labels = buildCspSalesLabels(t);
       labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesListTitle");
       labels.intro = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesListIntro");
+      labels.searchLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesSearchLabel");
+      labels.searchPlaceholder = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesSearchPlaceholder");
+      labels.filterStatusLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesFilterStatus");
+      labels.filterAllStatuses = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesFilterAll");
+      labels.productFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilter");
+      labels.productFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilterAll");
+      labels.resultCount = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesResultCount");
+      labels.noMatchTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesNoMatchTitle");
+      labels.noMatchBody = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesNoMatchBody");
+      labels.clearFilters = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesClearFilters");
       return (
         <CertifiedSalesPartnerSalesPanel
           labels={labels}

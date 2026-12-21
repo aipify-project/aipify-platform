@@ -4,6 +4,7 @@ import {
   deriveCspNextAction,
   listSellableProductKeys,
   parseCspPortalView,
+  filterCspSaleRows,
   parseCspSaleRows,
   parseCspSettlementRows,
 } from "./portal-view";
@@ -65,4 +66,17 @@ test("rows: sales and settlements parse partner-safe columns; empty/garbage → 
   assert.deepEqual(parseCspSettlementRows({ settlements: "x" }), []);
   const settlements = parseCspSettlementRows({ settlements: [{ id: "m1", period_month: "2026-01-01", status: "open", total_amount: 0, currency: "NOK", line_count: 0 }] });
   assert.equal(settlements[0].totalAmount, 0);
+});
+
+test("sales filter: product and presented status stay distinct from a true empty list", () => {
+  const rows = parseCspSaleRows({
+    sales: [
+      { id: "s1", product_key: "kompis_web", status: "earned", billing_interval: "one_time" },
+      { id: "s2", product_key: "kompis_bedrift", status: "earned", billing_interval: "month" },
+    ],
+  });
+  assert.equal(filterCspSaleRows(rows, { productKey: "kompis_web" }).length, 1);
+  assert.equal(filterCspSaleRows(rows, { status: "core_pending" }).length, 1);
+  assert.equal(filterCspSaleRows(rows, { query: "kompis_bedrift" }).length, 1);
+  assert.equal(filterCspSaleRows(rows, { productKey: "sales_partner" }).length, 0);
 });

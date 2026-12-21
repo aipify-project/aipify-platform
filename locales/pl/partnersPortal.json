@@ -685,7 +685,17 @@
       "intervalAnnual": "Roczny",
       "intervalOneTime": "Jednorazowy",
       "intervalUnknown": "Interwał nie jest zapisany",
-      "periodsUnknown": "Nie zgłoszono"
+      "periodsUnknown": "Nie zgłoszono",
+      "searchLabel": "Szukaj sprzedaży",
+      "searchPlaceholder": "Szukaj według produktu, statusu lub daty",
+      "filterStatusLabel": "Status sprzedaży",
+      "filterAllStatuses": "Wszystkie statusy",
+      "productFilterLabel": "Produkt",
+      "productFilterAll": "Wszystkie produkty",
+      "resultCount": "Wyświetlono {shown} z {total}",
+      "noMatchTitle": "Żadna sprzedaż nie pasuje do wyszukiwania",
+      "noMatchBody": "Wyczyść wyszukiwanie lub filtry, aby zobaczyć zarejestrowane sprzedaże.",
+      "clearFilters": "Wyczyść filtry"
     },
     "settlements": {
       "title": "Rozliczenia miesięczne",

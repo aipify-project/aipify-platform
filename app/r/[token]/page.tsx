@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { isValidLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { resolvePersonalSalesLocale } from "@/lib/personal-sales-page/locale";
 import { createClient } from "@/lib/supabase/server";
 import {
   CSP_SESSION_COOKIE,
@@ -34,20 +35,19 @@ type PublicReferralCopy = {
   merchantTitle: string;
   merchantSubtitle: string;
   openProduct: string;
+  originalLanguage: string;
 };
 
-function isWellFormedLocaleTag(value: string): boolean {
-  return /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/i.test(value);
-}
-
-function resolveLocale(cookieLocale: string | undefined, acceptLanguage: string | null): string {
-  const fromCookie = cookieLocale?.trim();
-  if (fromCookie && isWellFormedLocaleTag(fromCookie)) return fromCookie;
-  const primary = String(acceptLanguage ?? "")
-    .split(",")[0]
-    ?.trim();
-  if (primary && isWellFormedLocaleTag(primary)) return primary;
-  return "";
+function resolveLocale(
+  queryLang: string | undefined,
+  cookieLocale: string | undefined,
+  acceptLanguage: string | null,
+): string {
+  return resolvePersonalSalesLocale({
+    queryLang,
+    cookieLocale,
+    acceptLanguage,
+  });
 }
 
 function fallbackCopy(locale: string): PublicReferralCopy | null {
@@ -62,6 +62,7 @@ function fallbackCopy(locale: string): PublicReferralCopy | null {
       merchantTitle: "Produkter fra dette selskapet",
       merchantSubtitle: "Velg et publisert produkt. Provisjonsdetaljer vises ikke her.",
       openProduct: "Se produkt",
+      originalLanguage: "Originalspråk",
     };
   }
   if (locale === "en") {
@@ -75,6 +76,7 @@ function fallbackCopy(locale: string): PublicReferralCopy | null {
       merchantTitle: "Products from this company",
       merchantSubtitle: "Choose a published product. Commission details are not shown here.",
       openProduct: "View product",
+      originalLanguage: "Original language",
     };
   }
   return null;
@@ -110,19 +112,30 @@ async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCop
     : isValidLocale(base)
       ? base
       : "";
-  if (!dictionaryLocale) return fallbackCopy(locale);
+  if (!dictionaryLocale) return null;
+  const fallback = fallbackCopy(dictionaryLocale);
   try {
-    const dict = await getCustomerAppDictionaryForSplits(dictionaryLocale as Locale, ["growthPartners"]);
+    const dict = await getCustomerAppDictionaryForSplits(dictionaryLocale as Locale, [
+      "growthPartners",
+      "portalStructure",
+    ]);
     const section = (
       dict as {
         customerApp?: {
           salesPartnerCommercial?: { publicReferral?: Partial<PublicReferralCopy> };
+          portalStructure?: { knowledge?: { originalMarked?: string } };
         };
       }
-    ).customerApp?.salesPartnerCommercial?.publicReferral;
-    return completeCopy(section) ?? fallbackCopy(dictionaryLocale);
+    ).customerApp;
+    const chrome = completeCopy(section?.salesPartnerCommercial?.publicReferral) ?? fallback;
+    if (!chrome) return null;
+    const originalLanguage = String(
+      section?.portalStructure?.knowledge?.originalMarked ?? chrome.originalLanguage ?? "",
+    ).trim();
+    if (!originalLanguage) return null;
+    return { ...chrome, originalLanguage };
   } catch {
-    return fallbackCopy(dictionaryLocale);
+    return fallback;
   }
 }
 
@@ -166,7 +179,8 @@ export default async function PublicReferralTokenPage({
   const cookieStore = await cookies();
   const headerStore = await headers();
   const locale = resolveLocale(
-    query.lang ?? cookieStore.get(LOCALE_COOKIE)?.value,
+    query.lang,
+    cookieStore.get(LOCALE_COOKIE)?.value,
     headerStore.get("accept-language"),
   );
 
@@ -280,6 +294,9 @@ export default async function PublicReferralTokenPage({
                   ) : null}
                   <h3 className="text-base font-semibold text-[#7C3AED]">{card.title}</h3>
                   <p className="mt-2 flex-1 text-sm text-slate-600">{card.description}</p>
+                  {card.descriptionUsedFallback ? (
+                    <p className="mt-2 text-xs text-slate-500">{labels.originalLanguage}</p>
+                  ) : null}
                   <Link
                     href={card.href}
                     className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white hover:bg-[#6D28D9]"

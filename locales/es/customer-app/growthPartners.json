@@ -1598,7 +1598,17 @@
       "materialsTitle": "Materiales de venta",
       "materialsIntro": "Materiales de venta publicados para su relación de vendedor. Aquí solo aparecen los elementos publicados.",
       "certificatesTitle": "Certificados",
-      "certificatesIntro": "Estado de certificación de cada producto de venta. Un certificado aparece solo cuando las reglas del curso lo indican."
+      "certificatesIntro": "Estado de certificación de cada producto de venta. Un certificado aparece solo cuando las reglas del curso lo indican.",
+      "listProductFilter": "Producto",
+      "listProductFilterAll": "Todos los productos",
+      "salesSearchLabel": "Buscar ventas",
+      "salesSearchPlaceholder": "Buscar por producto, estado o fecha",
+      "salesFilterStatus": "Estado",
+      "salesFilterAll": "Todos los estados",
+      "salesResultCount": "Mostrando {shown} de {total}",
+      "salesNoMatchTitle": "Ninguna venta coincide con la búsqueda",
+      "salesNoMatchBody": "Borre la búsqueda o los filtros para ver las ventas registradas.",
+      "salesClearFilters": "Borrar filtros"
     }
   },
   "partnerCertification": {

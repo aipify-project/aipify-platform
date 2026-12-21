@@ -1712,7 +1712,17 @@
       "materialsTitle": "Матеріали для продажів",
       "materialsIntro": "Опубліковані матеріали для ваших відносин продавця. Тут з’являються лише опубліковані елементи.",
       "certificatesTitle": "Сертифікати",
-      "certificatesIntro": "Статус сертифікації кожного продукту для продажу. Сертифікат з’являється лише тоді, коли це дозволяють правила курсу."
+      "certificatesIntro": "Статус сертифікації кожного продукту для продажу. Сертифікат з’являється лише тоді, коли це дозволяють правила курсу.",
+      "listProductFilter": "Продукт",
+      "listProductFilterAll": "Усі продукти",
+      "salesSearchLabel": "Пошук продажів",
+      "salesSearchPlaceholder": "Шукати за продуктом, статусом або датою",
+      "salesFilterStatus": "Статус",
+      "salesFilterAll": "Усі статуси",
+      "salesResultCount": "Показано {shown} з {total}",
+      "salesNoMatchTitle": "Жоден продаж не відповідає пошуку",
+      "salesNoMatchBody": "Очистіть пошук або фільтри, щоб побачити зареєстровані продажі.",
+      "salesClearFilters": "Очистити фільтри"
     }
   },
   "partnerCertification": {

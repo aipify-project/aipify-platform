@@ -1712,7 +1712,17 @@
       "materialsTitle": "Materiały sprzedażowe",
       "materialsIntro": "Opublikowane materiały sprzedażowe dla Twojej relacji sprzedawcy. Tutaj pojawiają się tylko opublikowane elementy.",
       "certificatesTitle": "Certyfikaty",
-      "certificatesIntro": "Status certyfikacji każdego produktu sprzedażowego. Certyfikat pojawia się dopiero wtedy, gdy pozwalają na to zasady kursu."
+      "certificatesIntro": "Status certyfikacji każdego produktu sprzedażowego. Certyfikat pojawia się dopiero wtedy, gdy pozwalają na to zasady kursu.",
+      "listProductFilter": "Produkt",
+      "listProductFilterAll": "Wszystkie produkty",
+      "salesSearchLabel": "Szukaj sprzedaży",
+      "salesSearchPlaceholder": "Szukaj według produktu, statusu lub daty",
+      "salesFilterStatus": "Status sprzedaży",
+      "salesFilterAll": "Wszystkie statusy",
+      "salesResultCount": "Wyświetlono {shown} z {total}",
+      "salesNoMatchTitle": "Żadna sprzedaż nie pasuje do wyszukiwania",
+      "salesNoMatchBody": "Wyczyść wyszukiwanie lub filtry, aby zobaczyć zarejestrowane sprzedaże.",
+      "salesClearFilters": "Wyczyść filtry"
     }
   },
   "partnerCertification": {
