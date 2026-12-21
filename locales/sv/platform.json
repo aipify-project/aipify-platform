@@ -12003,6 +12003,17 @@
     "examRulesInvalid": "Ange ett positivt antal frågor och en godkändgräns från 0 till 100 procent.",
     "examRulesBankTooSmall": "Lägg till tillräckligt många frågor i kursbanken innan publicering eller provstart.",
     "examRulesStoragePending": "Provreglerna kunde inte sparas ännu. Försök igen när kurslagringen är uppdaterad.",
-    "productStoragePending": "Den valda produkten kunde inte sparas ännu. Försök igen när kurslagringen är uppdaterad."
+    "productStoragePending": "Den valda produkten kunde inte sparas ännu. Försök igen när kurslagringen är uppdaterad.",
+    "editQuestion": "Redigera fråga",
+    "addQuestion": "Lägg till fråga",
+    "saveQuestion": "Spara fråga",
+    "removeQuestion": "Ta bort fråga",
+    "questionPrompt": "Fråga",
+    "questionOption": "Svar",
+    "questionCorrectAnswer": "Rätt svar",
+    "questionsEmpty": "Inga frågor i den här kursbanken ännu.",
+    "questionsUnavailable": "Frågebanken kan inte uppdateras ännu. Försök igen när kurslagringen är uppdaterad.",
+    "questionSaved": "Frågan är sparad.",
+    "questionRemoved": "Frågan är borttagen."
   }
 }
