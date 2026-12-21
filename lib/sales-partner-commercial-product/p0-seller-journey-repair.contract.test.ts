@@ -150,6 +150,15 @@ assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /Platform Admin
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionRefundsTitle/);
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionPayoutBody/);
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /messagesNotReadyBody/);
+assert.match(read("app/app/sales-partner/messages/page.tsx"), /materialsUnavailable/);
+assert.doesNotMatch(
+  read("components/partners-portal/PartnersMessagesCenterPanel.tsx"),
+  /emptyFallback: "—"/,
+);
+assert.match(
+  read("components/partners-portal/PartnersMessagesCenterPanel.tsx"),
+  /emptyFallback: labels\.unavailable/,
+);
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /askCompanion/);
 assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceNotReadyBody/);
 assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceSuspendedTitle/);

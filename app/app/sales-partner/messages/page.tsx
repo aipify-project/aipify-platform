@@ -98,6 +98,9 @@ export default async function SalesPartnerMessagesPage() {
         labels.notReadyBody = tApp(
           "customerApp.salesPartnerCommercial.approvedSeller.messagesNotReadyBody",
         );
+        labels.unavailable = tApp(
+          "customerApp.salesPartnerCommercial.approvedSeller.materialsUnavailable",
+        );
         labels.askKompis = tApp("customerApp.portalStructure.knowledge.askCompanion");
         return (
           <PartnersMessagesCenterPanel

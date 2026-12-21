@@ -202,6 +202,7 @@ export type PartnersPortalMessagesLabels = {
   unread: string;
   openRelated: string;
   askKompis: string;
+  unavailable: string;
 };
 
 export function buildPartnersPortalMessagesLabels(t: Translator): PartnersPortalMessagesLabels {
@@ -249,5 +250,6 @@ export function buildPartnersPortalMessagesLabels(t: Translator): PartnersPortal
     unread: t(`${m}.unread`),
     openRelated: t(`${m}.openRelated`),
     askKompis: t(`${m}.askKompis`),
+    unavailable: t("partnersPortal.certifiedSalesPartner.overview.financialUnavailable"),
   };
 }
