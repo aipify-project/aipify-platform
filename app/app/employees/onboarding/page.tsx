@@ -3,6 +3,7 @@ import { buildEmployeeLifecycleLabels } from "@/lib/employee-lifecycle/labels";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function EmployeeOnboardingPage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function EmployeeOnboardingPage() {
   const t = createTranslator(dict);
   const labels = buildEmployeeLifecycleLabels(t);
 
-  return <OnboardingPanel labels={labels} />;
+  return wrapAssistantPageWithKompis(labels.title, <OnboardingPanel labels={labels} />);
 }

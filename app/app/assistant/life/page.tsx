@@ -1,4 +1,5 @@
 import { LifeDashboardPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import {
   LIFE_AREAS,
   LIFE_PERSONALITIES,
@@ -31,7 +32,8 @@ export default async function AppAssistantLifePage() {
     NOTIFICATION_FREQUENCIES.map((f) => [f, t(`customerApp.lifeOs.notificationFrequencies.${f}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.lifeOs.title"),
     <LifeDashboardPanel
       locale={locale}
       labels={{
@@ -76,6 +78,6 @@ export default async function AppAssistantLifePage() {
         proactivityLevels: proactivityLabels,
         notificationFrequencies: frequencyLabels,
       }}
-    />
+    />,
   );
 }

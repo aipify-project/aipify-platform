@@ -7,6 +7,7 @@ import {
 } from "@/lib/platform-kompis-knowledge-video";
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
@@ -61,7 +62,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const locale = request.nextUrl.searchParams.get("locale") ?? "en";
+    const locale =
+      request.nextUrl.searchParams.get("locale")?.trim() || (await getLocale());
     // Client product/panel query params are ignored for authorization.
     // Server-derived allowlists only (empty = fail closed on targeted videos).
     const serverProductRefs: string[] = [];

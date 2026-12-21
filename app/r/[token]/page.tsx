@@ -3,7 +3,7 @@ import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { LOCALE_COOKIE } from "@/lib/i18n/config";
+import { isValidLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { resolvePersonalSalesLocale } from "@/lib/personal-sales-page/locale";
 import { createClient } from "@/lib/supabase/server";
@@ -50,7 +50,7 @@ function resolveLocale(
   });
 }
 
-function fallbackCopy(locale: string): PublicReferralCopy {
+function fallbackCopy(locale: string): PublicReferralCopy | null {
   if (locale === "no") {
     return {
       title: "Produkter fra Aipify",
@@ -65,24 +65,57 @@ function fallbackCopy(locale: string): PublicReferralCopy {
       originalLanguage: "Originalspråk",
     };
   }
-  return {
-    title: "Products from Aipify",
-    subtitle: "Choose the product that fits. Prices are shown without commission.",
-    chooseProduct: "Available products",
-    unavailableTitle: "This sales link is not available",
-    unavailableBody: "This sales link is invalid or no longer active.",
-    unavailableHome: "Back to Aipify",
-    merchantTitle: "Products from this company",
-    merchantSubtitle: "Choose a published product. Commission details are not shown here.",
-    openProduct: "View product",
-    originalLanguage: "Original language",
-  };
+  if (locale === "en") {
+    return {
+      title: "Products from Aipify",
+      subtitle: "Choose the product that fits. Prices are shown without commission.",
+      chooseProduct: "Available products",
+      unavailableTitle: "This sales link is not available",
+      unavailableBody: "This sales link is invalid or no longer active.",
+      unavailableHome: "Back to Aipify",
+      merchantTitle: "Products from this company",
+      merchantSubtitle: "Choose a published product. Commission details are not shown here.",
+      openProduct: "View product",
+      originalLanguage: "Original language",
+    };
+  }
+  return null;
 }
 
-async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy> {
-  const fallback = fallbackCopy(locale);
+function completeCopy(section: Partial<PublicReferralCopy> | undefined): PublicReferralCopy | null {
+  if (!section) return null;
+  const keys: (keyof PublicReferralCopy)[] = [
+    "title",
+    "subtitle",
+    "chooseProduct",
+    "unavailableTitle",
+    "unavailableBody",
+    "unavailableHome",
+    "merchantTitle",
+    "merchantSubtitle",
+    "openProduct",
+  ];
+  const copy = {} as PublicReferralCopy;
+  for (const key of keys) {
+    const value = section[key];
+    if (typeof value !== "string" || value.trim().length === 0) return null;
+    copy[key] = value;
+  }
+  return copy;
+}
+
+async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy | null> {
+  if (!locale) return null;
+  const base = locale.split("-")[0]?.toLowerCase() ?? "";
+  const dictionaryLocale = isValidLocale(locale)
+    ? locale
+    : isValidLocale(base)
+      ? base
+      : "";
+  if (!dictionaryLocale) return null;
+  const fallback = fallbackCopy(dictionaryLocale);
   try {
-    const dict = await getCustomerAppDictionaryForSplits(locale as "en", [
+    const dict = await getCustomerAppDictionaryForSplits(dictionaryLocale as Locale, [
       "growthPartners",
       "portalStructure",
     ]);
@@ -94,23 +127,13 @@ async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCop
         };
       }
     ).customerApp;
-    const publicReferral = section?.salesPartnerCommercial?.publicReferral;
+    const chrome = completeCopy(section?.salesPartnerCommercial?.publicReferral) ?? fallback;
+    if (!chrome) return null;
     const originalLanguage = String(
-      section?.portalStructure?.knowledge?.originalMarked ?? fallback.originalLanguage,
-    );
-    if (!publicReferral) return { ...fallback, originalLanguage };
-    return {
-      title: String(publicReferral.title ?? fallback.title),
-      subtitle: String(publicReferral.subtitle ?? fallback.subtitle),
-      chooseProduct: String(publicReferral.chooseProduct ?? fallback.chooseProduct),
-      unavailableTitle: String(publicReferral.unavailableTitle ?? fallback.unavailableTitle),
-      unavailableBody: String(publicReferral.unavailableBody ?? fallback.unavailableBody),
-      unavailableHome: String(publicReferral.unavailableHome ?? fallback.unavailableHome),
-      merchantTitle: String(publicReferral.merchantTitle ?? fallback.merchantTitle),
-      merchantSubtitle: String(publicReferral.merchantSubtitle ?? fallback.merchantSubtitle),
-      openProduct: String(publicReferral.openProduct ?? fallback.openProduct),
-      originalLanguage,
-    };
+      section?.portalStructure?.knowledge?.originalMarked ?? chrome.originalLanguage ?? "",
+    ).trim();
+    if (!originalLanguage) return null;
+    return { ...chrome, originalLanguage };
   } catch {
     return fallback;
   }
@@ -173,9 +196,11 @@ export default async function PublicReferralTokenPage({
     redirect(`/p/${encodeURIComponent(token)}?channel=${encodeURIComponent(channel)}`);
   }
 
+  const labels = await loadPublicReferralCopy(locale);
+  if (!labels) notFound();
+
   if (kind === "merchant_referral") {
     const merchantCards = await listPublicMerchantReferralProducts(token);
-    const labels = await loadPublicReferralCopy(locale);
     if (merchantCards.length === 0) {
       return <UnavailableReferral labels={labels} />;
     }
@@ -224,8 +249,6 @@ export default async function PublicReferralTokenPage({
         allowedProductKeys: resolvedCsp.productKeys,
       })
     : [];
-
-  const labels = await loadPublicReferralCopy(locale);
 
   if (cards.length === 0) {
     return <UnavailableReferral labels={labels} />;

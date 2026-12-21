@@ -3,6 +3,7 @@ import { buildFormsDataCollectionLabels } from "@/lib/forms-data-collection/labe
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function FormsPage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function FormsPage() {
   const t = createTranslator(dict);
   const labels = buildFormsDataCollectionLabels(t);
 
-  return <FormsDataCollectionPanel labels={labels} />;
+  return wrapAssistantPageWithKompis(labels.title, <FormsDataCollectionPanel labels={labels} />);
 }

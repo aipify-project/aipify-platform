@@ -3,6 +3,7 @@ import { buildCustomerRelationshipLabels } from "@/lib/customer-relationship/lab
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function LeadsPage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function LeadsPage() {
   const t = createTranslator(dict);
   const labels = buildCustomerRelationshipLabels(t);
 
-  return <LeadManagementPanel labels={labels} />;
+  return wrapAssistantPageWithKompis(labels.title, <LeadManagementPanel labels={labels} />);
 }

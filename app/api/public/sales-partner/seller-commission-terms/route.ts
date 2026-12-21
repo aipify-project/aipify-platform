@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createPublicAnonSupabaseClient } from "@/lib/supabase/public-anon";
 import { normalizeRecruitmentSlug } from "@/lib/sales-partner-commercial-product/public-recruitment-page";
 import {
@@ -15,7 +16,8 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const slug = normalizeRecruitmentSlug(url.searchParams.get("slug") ?? "");
-    const language = (url.searchParams.get("language") ?? "en").trim().toLowerCase() || "en";
+    const language =
+      (url.searchParams.get("language") ?? "").trim().toLowerCase() || (await getLocale());
 
     if (!slug) {
       return NextResponse.json({ ok: false, error: "invalid_slug" }, { status: 400 });

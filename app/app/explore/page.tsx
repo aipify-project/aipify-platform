@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyIconTile } from "@/components/ui/aipify-icon";
 import { AIPIFY_PRODUCT_ICONS } from "@/lib/design/icons/product-icons";
 import { ProductStoreDetails } from "@/components/app/catalog/ProductStoreDetails";
@@ -147,6 +148,12 @@ export default async function ExploreProductsPage({ searchParams }: ExplorePageP
       contextLabel={formatHubContextLine(common, ctx)}
     >
       <div className={AppLayoutClasses.pageWidth}>
+        <div className="mb-4 flex justify-end">
+          <HomeKompisHelpButton
+            label={t("customerApp.portalStructure.knowledge.askCompanion")}
+            query={`${t("customerApp.portalStructure.knowledge.askCompanion")}: ${title}`}
+          />
+        </div>
         {focusedProduct ? (
           <>
             <ProductStoreScrollTarget tab={tab} />

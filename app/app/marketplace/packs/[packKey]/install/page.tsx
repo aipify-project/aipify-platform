@@ -1,4 +1,5 @@
 import { BusinessPackMarketplaceInstallPanel } from "@/components/app/business-pack-marketplace-engine";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -31,9 +32,9 @@ export default async function BusinessPackInstallPage({ params }: PageProps) {
     actionFailed: t(`${p}.actionFailed`),
   };
 
-  return (
+  return wrapAssistantPageWithKompis(labels.installWorkflow, (
     <div className="mx-auto max-w-3xl p-6">
       <BusinessPackMarketplaceInstallPanel packKey={packKey} labels={labels} />
     </div>
-  );
+  ));
 }

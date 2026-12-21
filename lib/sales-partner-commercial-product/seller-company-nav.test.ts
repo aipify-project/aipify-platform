@@ -23,6 +23,9 @@ assert.equal(resolveSellerFamilyTitle("kompis_bedrift", "en"), "Kompis Bedrift")
 assert.equal(resolveSellerFamilyTitle("sales_partner_commercial", "en"), "Sales Partner");
 assert.notEqual(resolveSellerFamilyTitle("kompis_web", "no"), "Pro");
 assert.notEqual(resolveSellerFamilyTitle("kompis_bedrift", "no"), "Buddy Business");
+assert.equal(resolveSellerFamilyTitle("kompis_web", "nb-NO"), "Kompis Web");
+assert.notEqual(resolveSellerFamilyTitle("sales_partner_commercial", "fr"), "Sales Partner");
+assert.equal(resolveSellerFamilyTitle("kompis_web", ""), "kompis web");
 
 const nav = buildSellerCompanyNavModel([
   {

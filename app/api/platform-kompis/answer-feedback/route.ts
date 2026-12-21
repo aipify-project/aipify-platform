@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { isPlatformAdminKompisWorkspace } from "@/lib/platform-kompis/platform-admin-answer-policy";
 import type { PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 const NEGATIVE_REASONS = new Set([
@@ -61,7 +62,8 @@ export async function POST(request: NextRequest) {
 
     const messageId = typeof body.messageId === "string" ? body.messageId.trim() : "";
     const feedbackType = body.feedbackType === "not_helpful" ? "not_helpful" : "helpful";
-    const locale = typeof body.locale === "string" ? body.locale.trim() : "en";
+    const locale =
+      (typeof body.locale === "string" && body.locale.trim()) || (await getLocale());
     const pathname =
       typeof body.pathname === "string"
         ? body.pathname
@@ -78,7 +80,7 @@ export async function POST(request: NextRequest) {
 
     const { data, error } = await supabase.rpc("record_platform_kompis_answer_feedback", {
       p_workspace: access.workspace,
-      p_locale: locale || "en",
+      p_locale: locale,
       p_message_id: messageId,
       p_feedback_type: feedbackType,
       p_negative_reason: negativeReason,

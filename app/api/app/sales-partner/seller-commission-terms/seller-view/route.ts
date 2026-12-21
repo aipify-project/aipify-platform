@@ -4,6 +4,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import {
   parseSellerCommissionTermsDocument,
@@ -25,7 +26,8 @@ export async function GET(request: Request) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const url = new URL(request.url);
-    const language = (url.searchParams.get("language") ?? "en").trim().toLowerCase() || "en";
+    const language =
+      (url.searchParams.get("language") ?? "").trim().toLowerCase() || (await getLocale());
     const companyId = url.searchParams.get("company")?.trim() || null;
 
     if (!companyId) {

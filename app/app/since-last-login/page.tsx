@@ -4,6 +4,7 @@ import { buildActivityOperationsLabels } from "@/lib/activity-operations/labels"
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function SinceLastLoginPage() {
   const locale = await getLocale();
@@ -11,7 +12,7 @@ export default async function SinceLastLoginPage() {
   const t = createTranslator(dict);
   const labels = buildActivityOperationsLabels(t);
   const sinceLastLoginUxLabels = buildSinceLastLoginUxLabels(t);
-  return (
+  return wrapAssistantPageWithKompis(labels.sinceLastLoginTitle, (
     <ActivityOperationsPanel
       labels={labels}
       sinceLastLoginUxLabels={sinceLastLoginUxLabels}
@@ -20,5 +21,5 @@ export default async function SinceLastLoginPage() {
       subtitleOverride={labels.sinceLastLoginSubtitle}
       visibleTabs={["since_last_login", "overview", "organization", "approvals", "companion_insights"]}
     />
-  );
+  ));
 }

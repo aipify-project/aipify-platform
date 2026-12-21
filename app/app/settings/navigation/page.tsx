@@ -3,6 +3,7 @@ import { buildDynamicNavigationLabels } from "@/lib/dynamic-navigation/labels";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function NavigationPreferencesPage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function NavigationPreferencesPage() {
   const t = createTranslator(dict);
   const labels = buildDynamicNavigationLabels(t);
 
-  return <NavigationPreferencesPanel labels={labels} />;
+  return wrapAssistantPageWithKompis(labels.title, <NavigationPreferencesPanel labels={labels} />);
 }

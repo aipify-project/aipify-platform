@@ -161,12 +161,17 @@ test("html-escapes name and reason; reason only on needs_information", () => {
   assert.ok(!rejected.text.includes("internal note 123"));
 });
 
-test("locale resolution maps aliases and falls back to en", () => {
+test("locale resolution maps aliases and keeps well-formed locales", () => {
   assert.equal(resolveCspOnboardingEmailLocale("nb-NO"), "no");
   assert.equal(resolveCspOnboardingEmailLocale("uk_UA"), "uk");
   assert.equal(resolveCspOnboardingEmailLocale("ES"), "es");
-  assert.equal(resolveCspOnboardingEmailLocale("fr"), "en");
-  assert.equal(resolveCspOnboardingEmailLocale(null), "en");
+  assert.equal(resolveCspOnboardingEmailLocale("fr"), "fr");
+  assert.equal(resolveCspOnboardingEmailLocale(null), "");
+});
+
+test("missing onboarding email copy fails closed instead of sending unmarked English", () => {
+  assert.throws(() => renderCspOnboardingEmail("approved", "fr", { name: "Alex Example" }), /locale_unavailable/);
+  assert.throws(() => renderCspOnboardingEmail("approved", "", { name: "Alex Example" }), /locale_unavailable/);
 });
 
 test("rate limiter enforces 60s per kind+email, case-insensitive", () => {

@@ -16,7 +16,7 @@ export async function getBusinessPackKnowledgeCenter(
 ): Promise<Record<string, unknown>> {
   const { data, error } = await supabase.rpc("get_business_pack_knowledge_center", {
     p_pack_key: params.packKey,
-    p_locale: params.locale ?? "en",
+    p_locale: params.locale,
     p_search: params.search ?? null,
     p_category: params.category ?? null,
     p_context_surface: params.contextSurface ?? null,

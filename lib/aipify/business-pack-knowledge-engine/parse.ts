@@ -53,7 +53,7 @@ export function parseBusinessPackKnowledgeCenter(data: unknown): BusinessPackKno
   return {
     found: true,
     pack_key: typeof row.pack_key === "string" ? row.pack_key : undefined,
-    locale: typeof row.locale === "string" ? (row.locale as BusinessPackKnowledgeCenter["locale"]) : "en",
+    locale: typeof row.locale === "string" ? row.locale : undefined,
     principle: typeof row.principle === "string" ? row.principle : undefined,
     definition: definition
       ? {

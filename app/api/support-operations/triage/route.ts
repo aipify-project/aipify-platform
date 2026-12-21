@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -22,7 +23,7 @@ export async function POST(request: Request) {
       p_body: body.body ?? "",
       p_channel: body.channel ?? "email",
       p_customer_name: body.customer_name ?? null,
-      p_language: body.language ?? null,
+      p_language: body.language?.trim() || (await getLocale()),
     });
 
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });

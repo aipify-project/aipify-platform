@@ -3,13 +3,14 @@ import { OrchestrationSettingsPanel } from "@/components/app/orchestration";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function OrchestrationSettingsPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "orchestration");
   const t = createTranslator(dict);
   const p = "customerApp.orchestration";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.settingsTitle`), (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div>
         <Link href="/app/orchestration" className="text-sm text-indigo-600 hover:underline">{t(`${p}.back`)}</Link>
@@ -30,5 +31,5 @@ export default async function OrchestrationSettingsPage() {
         }}
       />
     </div>
-  );
+  ));
 }

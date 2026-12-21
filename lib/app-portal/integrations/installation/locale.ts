@@ -2,8 +2,9 @@ import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import type { InstallationLocalizedText } from "./types";
 
 /**
- * Canonical global locale list for InstallationWizard.
+ * Bootstrap global locale list for InstallationWizard.
  * Sourced from Core language foundation (`LOCALES`) — never hardcode in wizard UI.
+ * The live wizard prefers Global Language Center active locales when that catalog loads.
  * Optional `registry` lets tests prove new locales work without wizard code changes.
  */
 export function listInstallationLocales(

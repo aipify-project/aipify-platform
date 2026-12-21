@@ -1,4 +1,5 @@
 import { BusinessPackLicenseCenterPanel } from "@/components/app/business-pack-license-engine";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -50,9 +51,9 @@ export default async function BusinessPackLicensePage({ params }: PageProps) {
     upgradeSuccess: t(`${p}.upgradeSuccess`),
   };
 
-  return (
+  return wrapAssistantPageWithKompis(labels.licenseCenter, (
     <div className="mx-auto max-w-5xl p-6">
       <BusinessPackLicenseCenterPanel packKey={packKey} labels={labels} />
     </div>
-  );
+  ));
 }

@@ -58,16 +58,16 @@ function mapSellerEmailLocaleAlias(base: string): string {
   return base;
 }
 
-/** Stored recipient locale. Missing or malformed tags stay English; well-formed tags are preserved. */
+/** Stored recipient locale. Missing or malformed tags stay empty; well-formed tags are preserved. */
 export function resolveGpSellerEmailLocale(raw: string | null | undefined): string {
   const first = (raw ?? "").trim().toLowerCase().split(",")[0]?.trim() ?? "";
   const token = first.split(";")[0]?.trim() ?? "";
-  if (!token) return "en";
+  if (!token) return "";
   const base = token.split("-")[0] ?? "";
   const mapped = mapSellerEmailLocaleAlias(base);
   if (isCustomerActiveLocale(mapped)) return mapped;
   if (isBcp47LocaleTagFormat(mapped)) return mapped;
-  return "en";
+  return "";
 }
 
 export function hasGpSellerEmailCopy(locale: string): locale is GpSellerEmailLocale {
@@ -504,8 +504,24 @@ export async function notifyGpAdminsOfNewApplication(input: {
   const recruiting =
     (input.recruitingCompanyName ?? "").trim().slice(0, 200) ||
     (programKind === "aipify_public" ? "Aipify Group AS" : "Recruiting company");
-  const adminLocale = resolveGpSellerEmailLocale(input.locale ?? "en");
-  const adminCopyLocale = hasGpSellerEmailCopy(adminLocale) ? adminLocale : "en";
+  const adminLocale = resolveGpSellerEmailLocale(input.locale);
+  if (!hasGpSellerEmailCopy(adminLocale)) {
+    const history = [
+      recordSellerEmailDeliveryEvent({
+        kind: "admin_new_application",
+        status: "locale_unavailable",
+        idempotencyKey: `gp-admin_new_application-${input.applicationReference}-locale`,
+        recipientCount: recipients.length,
+      }),
+    ];
+    return {
+      outcome: "locale_unavailable",
+      recipientCount: recipients.length,
+      source: resolution.source,
+      adminOk: false,
+      history,
+    };
+  }
 
   let worst: GpSellerEmailDeliveryOutcome = "accepted";
   const history: SellerEmailDeliveryEvent[] = [];
@@ -514,7 +530,7 @@ export async function notifyGpAdminsOfNewApplication(input: {
     const { outcome, providerId } = await deliverGpSellerConfirmationEmail({
       kind: "admin_new_application",
       to,
-      locale: adminCopyLocale,
+      locale: adminLocale,
       vars: {
         recruitingCompany: recruiting,
         applicationReference: input.applicationReference,

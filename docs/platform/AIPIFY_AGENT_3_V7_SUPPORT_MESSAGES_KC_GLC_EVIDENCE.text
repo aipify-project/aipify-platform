@@ -66,6 +66,10 @@ Unauthenticated Production: active-locales, academy languages, and Knowledge Cen
 Merge 4243bc4e8c425eeb8e46c84c3fe5b8a2db64c92d is Production-ready on both Vercel projects.
 Unauthenticated Production: active-locales, academy-studio languages, and Knowledge Center locales 401; seller contact, support requests, support history, support knowledge, getting started, success center, customer success, customer health, Knowledge Center, Knowledge Gaps, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
 
+#1399 LIVE
+Merge a4b4e0b7a80c7186c08d2cc063b3654233ff78aa is Production-ready on both Vercel projects.
+Unauthenticated Production: active-locales, academy-studio languages, and Knowledge Center locales 401; seller contact, support requests, support history, support knowledge, getting started, success center, customer success, customer health, Knowledge Center, Knowledge Gaps, seller messages, Customer Academy, Knowledge Fabric, desktop knowledge, global knowledge exchange, and learning 307 to login; aipify.ai and app.aipify.ai 200.
+
 ORDINARY CONTINUATION WHILE PRODUCTION BUILT
 Seller decision and confirmation mail keep a stored well-formed recipient locale and fail closed when localized copy is missing.
 Swedish, Danish, Polish, Ukrainian, and Spanish seller mail status labels are localized.
@@ -104,6 +108,48 @@ Customer Academy, pack knowledge, Knowledge Fabric, Hosts knowledge, desktop kno
 Desktop knowledge uses the localized Knowledge Center name instead of English-only link text.
 APP Knowledge Center keeps the requested or session locale and marks a missing article translation instead of preferring Norwegian or inventing English.
 Remaining APP knowledge engines and community knowledge open Kompis with the visible page title.
+Pack Knowledge Center starts on the current session locale and uses Global Language Center names instead of English-only bootstrap.
+Native APP seller sections and the seller sales page open Kompis with the visible page title.
+Installation wizard keeps the bootstrap language list until Global Language Center returns active locales.
+APP store, knowledge search, knowledge answers, and seller email studio keep the requested or session locale instead of inventing English.
+APP explore and pack detail open Kompis with the visible page title.
+Marketplace home, Kompis chat enqueue, seller commission terms, assistant phrases, and Kompis knowledge videos keep the requested or session locale instead of inventing English.
+APP install opens Kompis with the visible install title.
+Seller product presentation keeps the requested or session catalog locale instead of inventing English when the locale is missing.
+APP notification inbox opens Kompis with the visible page title.
+Support notification copy keeps the stored title when the requested locale has no localized copy, instead of filling unmarked English.
+Seller invite mail keeps the branding or session locale and does not invent English when the locale is missing.
+APP team and Account Center open Kompis with the visible page title.
+Support intake, Kompis answer feedback, Business DNA knowledge and templates, and public seller commission terms keep the requested or session locale instead of inventing English.
+APP Support AI, Self Support, Support Operations, Business DNA, seller email templates, seller branding, Growth Partner support, and System Health support open Kompis with the visible page title.
+Support request context, Platform Email Studio, commercial entitlement catalog, and Language Center bilingual preview keep the requested or session locale instead of inventing English. Support request context now reads the canonical locale cookie.
+Assistant Knowledge Center answers, support email draft and analysis, support triage, and assistant greeting keep the requested or session locale instead of inventing English. Support email draft no longer fills a missing customer name with unmarked English.
+APP seller products open Kompis with the visible products title.
+Seller confirmation, decision, and Certified Sales Partner onboarding mail keep a stored well-formed locale and fail closed when localized copy is missing, instead of sending unmarked English.
+APP seller Academy, merchant Sales Partner home, sellers, sales, marketing, settings, and recruitment preview open Kompis with the visible page title.
+Recruitment preview keeps a well-formed content locale and the operator session locale instead of inventing English.
+Seller invitation accept, merchant messages, and tenant seller messages open Kompis with the visible page title.
+Invite accept labels use the session locale translations. Kompis ask keeps a requested bootstrap locale or the session locale instead of inventing English.
+APP assistant, memory, life, goals, identity, relationships, context, calendars, attention, and decisions open Kompis with the visible page title.
+Assistant confirmation replies use the session locale. Platform Email Studio and Account Center keep the requested or session locale instead of inventing English.
+Production YES pack hashes were reconfirmed: 27 candidate files matched, none missing. Production SQL remains unapplied.
+APP profile opens Kompis with the visible profile title.
+APP account preferences, notifications, and integrations, Learning Center, and assistant identity settings open Kompis with the visible page title.
+APP workspace dashboard, settings, security, two-factor, and Kompis Web operator surfaces open Kompis with the visible page or product title. Public Website Kompis visitor files stay frozen.
+Kompis Bedrift operator surfaces and APP security dashboards open Kompis with the visible product or security title. Published sales copy stays on the requested locale and omits missing translations.
+APP organization surfaces open Kompis with the Organization title. Public seller referral cards and certified seller badges stay on the requested locale and omit missing translations. Public seller referral pages keep the visitor locale and fail closed when localized copy is missing.
+APP integration center and Sales Partner store page open Kompis with the visible title. Personal sales pages keep a matching visitor locale and do not default to English.
+APP Command Center, onboarding, community, customer success, feedback, memory, actions, and companion identity open Kompis with the visible center title.
+Remaining APP operations center layouts, services, inventory, and business pack settings open Kompis with the visible center title.
+APP Hosts, Academy, Marketplace, Action Center, Approvals, Skills, Notifications, Installations, Presence, Licenses, Developer settings, and Sales Partner onboarding open Kompis with the visible title.
+Remaining APP settings pages and Recommendations open Kompis with the visible page title.
+APP Companion and Executive surfaces open Kompis with the visible center title.
+Auth lifecycle mail and newsletter drafts keep a matching locale and fail closed when localized copy is missing, instead of sending unmarked English.
+APP desktop companion surfaces open Kompis with the visible desktop title.
+Remaining APP operations, business packs, trust, people, search, workforce, quality, automation, briefing, procurement, risk, resilience, scheduling, sales, projects, documents, customers, cases, communications, assets, analytics, compliance, calendar, simulations, proactive, value, and partner certification surfaces open Kompis with the visible center title.
+Activity, tasks, resource center, simulation, since last login, workflows, predictions, workspace, workspaces, welcome, personality, real estate, professional services, product automation, platform install, secure actions, value engines, community admin, subscription required, and Kompis operator pages open Kompis with the visible page title.
+Remaining first-level APP engine and operations pages open Kompis with the visible page title. Nested APP intelligence, governance, marketing, employee, website preview, and integration surfaces also open Kompis with the visible page title. Commission statement previews keep a matching locale and fail closed when localized copy is missing, instead of filling unmarked English. Partner application admin notices use the stored locale and fail closed when localized copy is missing.
+Public sales locale matching keeps `en-US` and `nb-NO` on the supported language, while a missing match stays empty instead of unmarked English. Seller branding keeps a stored default locale and fails closed when logo removal would otherwise write English. Seller catalog titles stay on the requested locale and omit missing translations. Assistant developer guidance uses the session locale and stays empty when that locale has no copy. Remaining Growth Partner operations, business planning, campaigns, marketing, and core values surfaces open Kompis with the visible page title. Forecast amounts use the session locale. Seller application admin notices keep the stored locale and fail closed when localized copy is missing. Seller branding save keeps the stored program locales and fails closed when the default locale is missing. Seller product amounts keep the requested locale and do not invent unmarked English suffixes. Pack Knowledge Center, pack language, pack legal, pack license, pack install, and pack landing open Kompis with the visible center title. Pack language center keeps a stored default language and does not invent English when that value is missing. Knowledge seed import keeps a stored article language and leaves a missing language empty instead of inventing English.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

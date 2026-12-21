@@ -75,9 +75,9 @@ export function supportedEmailStudioLocales(): readonly Locale[] {
 
 function resolvePlatformEmailStudioLocale(requested?: string): string {
   const tag = (requested ?? "").trim().toLowerCase();
-  if (!tag) return "en";
+  if (!tag) return "";
   if (STUDIO_LOCALE_TAG_FORMAT.test(tag)) return tag;
-  return "en";
+  return "";
 }
 
 export function openPlatformEmailStudioSession(input: {
@@ -114,7 +114,7 @@ export function openPlatformEmailStudioSession(input: {
     localePlan: planEmailStudioLocale({
       recipientPreferredLocale: locale,
       organizationDefaultLocale: locale,
-      senderUiLocale: "en",
+      senderUiLocale: locale,
     }),
   };
 }

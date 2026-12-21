@@ -3,6 +3,7 @@ import { buildMarketingBrandOperationsLabels } from "@/lib/marketing-brand-opera
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function MarketingCampaignsPage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function MarketingCampaignsPage() {
   const t = createTranslator(dict);
   const labels = buildMarketingBrandOperationsLabels(t);
 
-  return <MarketingBrandOperationsPanel labels={labels} initialTab="campaigns" />;
+  return wrapAssistantPageWithKompis(labels.title, <MarketingBrandOperationsPanel labels={labels} initialTab="campaigns" />);
 }

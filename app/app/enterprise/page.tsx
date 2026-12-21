@@ -2,6 +2,7 @@ import { EnterpriseDeploymentDashboardPanel } from "@/components/app/enterprise"
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function EnterprisePage() {
   const locale = await getLocale();
@@ -9,7 +10,7 @@ export default async function EnterprisePage() {
   const t = createTranslator(dict);
   const p = "customerApp.enterpriseDeployment";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <EnterpriseDeploymentDashboardPanel
       locale={locale}
       labels={{
@@ -37,5 +38,5 @@ export default async function EnterprisePage() {
         privacy: t(`${p}.privacy`),
       }}
     />
-  );
+  ));
 }

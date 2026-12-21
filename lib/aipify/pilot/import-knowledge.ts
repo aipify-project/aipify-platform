@@ -52,7 +52,7 @@ function parseSeedFileContent(content: string, sourcePath: string): TenantSeedAr
       title: String(fm.title),
       slug: String(fm.slug),
       category: String(fm.category ?? "faq"),
-      language: String(fm.language ?? "en"),
+      language: typeof fm.language === "string" ? fm.language.trim() : "",
       visibility: String(fm.visibility ?? "authenticated"),
       status: String(fm.status ?? "published"),
       tags: Array.isArray(fm.tags) ? fm.tags.map(String) : [],

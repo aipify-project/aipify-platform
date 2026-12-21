@@ -2,13 +2,14 @@ import { QualitySettingsPanel } from "@/components/app/quality";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function QualitySettingsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.quality.settingsTitle"), (
     <QualitySettingsPanel
       labels={{
         title: t("customerApp.quality.settingsTitle"),
@@ -32,5 +33,5 @@ export default async function QualitySettingsPage() {
         autoFixDisabled: t("customerApp.quality.autoFixDisabled"),
       }}
     />
-  );
+  ));
 }

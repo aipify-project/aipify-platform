@@ -11,6 +11,7 @@ import {
 } from "@/components/app/app-portal";
 import { AppStoreHomePanel } from "@/components/app/app-store/AppStoreHomePanel";
 import SinceLastLoginSummaryPanel from "@/components/shared/since-last-login/SinceLastLoginSummaryPanel";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { TeamCenterPanel } from "@/components/app/team/TeamCenterPanel";
 import { buildAppPortalLabels } from "@/lib/app-portal/labels";
 import { buildAppStoreLabels } from "@/lib/app-store/labels";
@@ -324,8 +325,16 @@ export async function renderAppPortalKnowledgePage(articleId?: string) {
 
 export async function renderAppPortalTeamPage() {
   const { locale, t } = await portalContext();
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
   return (
+    <div className="space-y-4">
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t("customerApp.portalStructure.pages.teamMembers.title")}`}
+        />
+      </div>
     <TeamCenterPanel
       locale={locale}
       embedded
@@ -393,6 +402,7 @@ export async function renderAppPortalTeamPage() {
         inviteExpires: t("customerApp.team.inviteExpires"),
       }}
     />
+    </div>
   );
 }
 

@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { SalesPartnerRecruitmentPreviewClient } from "@/components/app/sales-partner-commercial/SalesPartnerRecruitmentPreviewClient";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -22,37 +23,43 @@ export default async function SalesPartnerRecruitmentPreviewPage({
   const contentLocale =
     isCustomerActiveLocale(requested) || isBcp47LocaleTagFormat(requested)
       ? requested
-      : isCustomerActiveLocale(appLocale)
-        ? appLocale
-        : "en";
-  const chromeLocale: Locale = isValidLocale(contentLocale)
-    ? contentLocale
-    : isValidLocale(appLocale)
-      ? appLocale
-      : "en";
+      : appLocale;
+  const chromeLocale: Locale = isValidLocale(contentLocale) ? contentLocale : appLocale;
 
-  const dict = await getCustomerAppDictionaryForSplits(chromeLocale, ["growthPartners"]);
+  const dict = await getCustomerAppDictionaryForSplits(chromeLocale, [
+    "growthPartners",
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   const NS = "customerApp.salesPartnerCommercial.recruitment";
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
   return (
-    <SalesPartnerRecruitmentPreviewClient
-      contentLocale={contentLocale}
-      labels={{
-        formPreview: t(`${NS}.formPreview`),
-        formSubmit: t(`${NS}.formSubmit`),
-        formSubmitDisabled: t(`${NS}.formSubmitDisabled`),
-        noIncomePromise: t(`${NS}.noIncomePromise`),
-        benefitsTitle: t(`${NS}.benefitsSectionTitle`),
-        criteriaTitle: t(`${NS}.criteriaSectionTitle`),
-        terms: t(`customerApp.salesPartnerCommercial.fields.terms`),
-        privacy: t(`customerApp.salesPartnerCommercial.fields.privacy`),
-        previewModeBanner: t(`${NS}.fullPreviewBanner`),
-        applyName: t(`${NS}.applyName`),
-        applyEmail: t(`${NS}.applyEmail`),
-        unavailable: t(`${NS}.fullPreviewUnavailable`),
-        backToEditor: t(`${NS}.fullPreviewBack`),
-      }}
-    />
+    <div className="space-y-4">
+      <div className="flex justify-end px-6 pt-6">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t(`${NS}.fullPreviewBanner`)}`}
+        />
+      </div>
+      <SalesPartnerRecruitmentPreviewClient
+        contentLocale={contentLocale}
+        labels={{
+          formPreview: t(`${NS}.formPreview`),
+          formSubmit: t(`${NS}.formSubmit`),
+          formSubmitDisabled: t(`${NS}.formSubmitDisabled`),
+          noIncomePromise: t(`${NS}.noIncomePromise`),
+          benefitsTitle: t(`${NS}.benefitsSectionTitle`),
+          criteriaTitle: t(`${NS}.criteriaSectionTitle`),
+          terms: t(`customerApp.salesPartnerCommercial.fields.terms`),
+          privacy: t(`customerApp.salesPartnerCommercial.fields.privacy`),
+          previewModeBanner: t(`${NS}.fullPreviewBanner`),
+          applyName: t(`${NS}.applyName`),
+          applyEmail: t(`${NS}.applyEmail`),
+          unavailable: t(`${NS}.fullPreviewUnavailable`),
+          backToEditor: t(`${NS}.fullPreviewBack`),
+        }}
+      />
+    </div>
   );
 }

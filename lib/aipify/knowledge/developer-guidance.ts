@@ -41,6 +41,21 @@ export const DEVELOPER_KNOWLEDGE_TOPICS = [
   "Workflows",
 ] as const;
 
-/** Low-confidence footer when developer guidance should be escalated for review. */
-export const DEVELOPER_LOW_CONFIDENCE_NOTE =
-  "I'm not fully confident in this developer guidance. Please verify against the Developer Portal (/developers) or escalate for human review before deploying to production.";
+const DEVELOPER_LOW_CONFIDENCE_NOTES: Record<string, string> = {
+  en: "I'm not fully confident in this developer guidance. Please verify against the Developer Portal or escalate for human review before deploying to production.",
+  no: "Jeg er ikke helt trygg på denne utviklerveiledningen. Kontroller mot Utviklerportalen eller eskaler til menneskelig gjennomgang før produksjonssetting.",
+  sv: "Jag är inte helt säker på den här utvecklarvägledningen. Kontrollera mot Utvecklarportalen eller eskalera till mänsklig granskning innan driftsättning i produktion.",
+  da: "Jeg er ikke helt sikker på denne udviklervejledning. Kontrollér mod Udviklerportalen eller eskaler til menneskelig gennemgang før idriftsættelse i produktion.",
+  pl: "Nie mam pełnej pewności co do tych wskazówek dla deweloperów. Sprawdź je w Portalu dewelopera albo przekaż do przeglądu przez człowieka przed wdrożeniem produkcyjnym.",
+  uk: "Я не повністю впевнений у цих рекомендаціях для розробників. Перевірте їх у Порталі розробника або передайте на людську перевірку перед впровадженням у продакшен.",
+  es: "No estoy del todo seguro de esta guía para desarrolladores. Verifíquela en el Portal de desarrolladores o escálela a revisión humana antes de desplegar en producción.",
+};
+
+/** Low-confidence footer when developer guidance should be escalated for review. Missing locale copy stays empty. */
+export function developerLowConfidenceNote(locale: string | null | undefined): string {
+  const tag = String(locale ?? "").trim().toLowerCase().replace(/_/g, "-");
+  if (!tag) return "";
+  const base = tag.split("-")[0] ?? "";
+  if (base === "nb" || base === "nn") return DEVELOPER_LOW_CONFIDENCE_NOTES.no;
+  return DEVELOPER_LOW_CONFIDENCE_NOTES[base] ?? "";
+}

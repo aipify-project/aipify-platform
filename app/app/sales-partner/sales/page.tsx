@@ -1,8 +1,12 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { SalesPartnerSalesCommissionHubPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSalesCommissionHubPanel";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import {
@@ -40,19 +44,31 @@ export default async function SalesPartnerSalesPage() {
     return renderSellerPageUnavailable();
   }
 
+  const locale = await getLocale();
+  const t = createTranslator(await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]));
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
+
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-[200px] items-center justify-center">
-          <AipifyLoader centered />
-        </div>
-      }
-    >
-      <SalesPartnerSalesCommissionHubPanel
-        labels={ctx.labels}
-        licenseActive={ctx.licenseActive}
-        locale={ctx.locale}
-      />
-    </Suspense>
+    <div className="space-y-4">
+      <div className="flex justify-end px-6 pt-6">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${ctx.labels.salesHubTitle}`}
+        />
+      </div>
+      <Suspense
+        fallback={
+          <div className="flex min-h-[200px] items-center justify-center">
+            <AipifyLoader centered />
+          </div>
+        }
+      >
+        <SalesPartnerSalesCommissionHubPanel
+          labels={ctx.labels}
+          licenseActive={ctx.licenseActive}
+          locale={ctx.locale}
+        />
+      </Suspense>
+    </div>
   );
 }

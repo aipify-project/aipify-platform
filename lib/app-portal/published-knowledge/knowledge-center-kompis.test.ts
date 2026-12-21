@@ -42,10 +42,11 @@ for (const file of [
   "app/app/knowledge-fabric/layout.tsx",
   "components/app/knowledge-fabric-center/KnowledgeFabricCenterPanel.tsx",
   "app/app/business-pack-knowledge-engine/page.tsx",
-  "components/app/business-pack-knowledge-engine/BusinessPackKnowledgeCenterPanel.tsx",
+  "app/app/marketplace/layout.tsx",
   "components/app/app-portal/CustomerAcademyPanel.tsx",
-  "app/app/aipify-hosts/knowledge/page.tsx",
-  "app/app/desktop/knowledge/page.tsx",
+  "app/app/aipify-hosts/layout.tsx",
+  "app/app/academy/layout.tsx",
+  "app/app/desktop/layout.tsx",
   "components/app/implementation-onboarding-center/ImplementationOnboardingCenterPanel.tsx",
   "app/app/global-knowledge-exchange-engine/page.tsx",
   "app/app/aipify-knowledge-discovery-intelligent-search-engine/page.tsx",
@@ -65,5 +66,428 @@ const desktopKnowledge = readFileSync(
 );
 assert.doesNotMatch(desktopKnowledge, /Open Knowledge Center/);
 assert.match(desktopKnowledge, /customerApp\.portalStructure\.nav\.knowledgeCenter/);
+
+const packKnowledgePanel = readFileSync(
+  join(process.cwd(), "components/app/business-pack-knowledge-engine/BusinessPackKnowledgeCenterPanel.tsx"),
+  "utf8",
+);
+const packKnowledgePage = readFileSync(
+  join(process.cwd(), "app/app/marketplace/packs/[packKey]/knowledge/page.tsx"),
+  "utf8",
+);
+const packKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/business-pack-knowledge-engine/center/route.ts"),
+  "utf8",
+);
+assert.match(packKnowledgePage, /initialLocale=\{locale\}/);
+assert.match(packKnowledgePanel, /useState\(initialLocale\)/);
+assert.match(packKnowledgePanel, /fetchClientActiveLocales/);
+assert.match(packKnowledgePanel, /HomeKompisHelpButton/);
+assert.match(packKnowledgePage, /wrapAssistantPageWithKompis/);
+assert.doesNotMatch(packKnowledgePanel, /useState<PackLocale>\("en"\)/);
+assert.doesNotMatch(packKnowledgePanel, /\["en", "no", "sv", "da"\]/);
+assert.match(packKnowledgePanel, /toLocaleDateString\(dateLocale\)/);
+assert.match(packKnowledgeRoute, /getLocale/);
+assert.doesNotMatch(packKnowledgeRoute, /\?\? "en"/);
+
+const sellerSectionHost = readFileSync(
+  join(process.cwd(), "lib/app/render-app-seller-section.tsx"),
+  "utf8",
+);
+const sellerSalesPage = readFileSync(
+  join(process.cwd(), "app/app/sales-partner/sales-page/page.tsx"),
+  "utf8",
+);
+assert.match(sellerSectionHost, /HomeKompisHelpButton/);
+assert.match(sellerSectionHost, /query=\{`\$\{askKompis\}: \$\{labels\.title\}`\}/);
+assert.match(sellerSalesPage, /HomeKompisHelpButton/);
+
+const installationWizard = readFileSync(
+  join(process.cwd(), "components/app/app-portal/InstallationWizard.tsx"),
+  "utf8",
+);
+assert.match(installationWizard, /fetchClientActiveLocales/);
+assert.match(installationWizard, /listInstallationLocales/);
+
+const storeRoute = readFileSync(join(process.cwd(), "app/api/app/store/route.ts"), "utf8");
+const knowledgeSearchRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/search/route.ts"),
+  "utf8",
+);
+const knowledgeAnswerRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/retrieve-answer/route.ts"),
+  "utf8",
+);
+const sellerEmailStudioRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/email-studio/route.ts"),
+  "utf8",
+);
+assert.match(storeRoute, /getLocale/);
+assert.doesNotMatch(storeRoute, /\?\? "en"/);
+assert.match(knowledgeSearchRoute, /getLocale/);
+assert.doesNotMatch(knowledgeSearchRoute, /\?\? "en"/);
+assert.match(knowledgeAnswerRoute, /getLocale/);
+assert.doesNotMatch(knowledgeAnswerRoute, /\?\? "en"/);
+assert.match(sellerEmailStudioRoute, /getLocale/);
+assert.doesNotMatch(sellerEmailStudioRoute, /\?\? "en"/);
+
+for (const file of [
+  "app/app/explore/page.tsx",
+  "app/app/store/[pack]/page.tsx",
+  "app/app/install/page.tsx",
+  "components/app/notifications/NotificationInboxPanel.tsx",
+  "app/app/team/page.tsx",
+  "app/app/account/page.tsx",
+  "lib/app-portal/render-pages.tsx",
+  "app/app/support-ai-engine/page.tsx",
+  "app/app/self-support-engine/page.tsx",
+  "app/app/settings/support-operations/page.tsx",
+  "app/app/settings/business-dna/page.tsx",
+  "app/app/settings/sales-partner/email-templates/page.tsx",
+  "app/app/settings/sales-partner/branding/page.tsx",
+  "lib/growth-partner-operations-center/section-page.tsx",
+  "lib/reliability-operations-engine/customer-section-page.tsx",
+  "app/app/sales-partner/products/page.tsx",
+  "app/app/sales-partner/academy/page.tsx",
+  "app/app/sales-partner/settings/page.tsx",
+  "app/app/sales-partner/marketing/page.tsx",
+  "app/app/sales-partner/sellers/page.tsx",
+  "app/app/sales-partner/sales/page.tsx",
+  "app/app/sales-partner/page.tsx",
+  "app/app/sales-partner/recruitment/preview/page.tsx",
+  "app/app/sales-partner/invite/accept/page.tsx",
+  "app/app/sales-partner/messages/page.tsx",
+  "lib/app/assistant-page-kompis.tsx",
+  "app/app/profile/page.tsx",
+  "app/app/account/preferences/page.tsx",
+  "app/app/account/notifications/page.tsx",
+  "app/app/account/integrations/page.tsx",
+  "app/app/learning-center/page.tsx",
+  "app/app/settings/assistant-identity/page.tsx",
+  "app/app/dashboard/page.tsx",
+  "app/app/website-kompis/layout.tsx",
+  "app/app/settings/page.tsx",
+  "app/app/settings/security/page.tsx",
+  "app/app/settings/two-factor/page.tsx",
+  "app/app/kompis-bedrift/layout.tsx",
+  "app/app/security/layout.tsx",
+  "app/app/organization/layout.tsx",
+  "app/app/integrations/layout.tsx",
+  "app/app/store/sales-partner/page.tsx",
+  "app/app/command-center/layout.tsx",
+  "app/app/onboarding/layout.tsx",
+  "app/app/community/(network)/layout.tsx",
+  "app/app/customer-success/layout.tsx",
+  "app/app/feedback/layout.tsx",
+  "app/app/memory/layout.tsx",
+  "app/app/actions/layout.tsx",
+  "app/app/companion/layout.tsx",
+  "app/app/executive/layout.tsx",
+  "app/app/desktop/layout.tsx",
+  "app/app/operations/layout.tsx",
+  "app/app/business-packs/layout.tsx",
+  "app/app/trust/layout.tsx",
+  "app/app/people/layout.tsx",
+  "app/app/search/layout.tsx",
+  "app/app/workforce/layout.tsx",
+  "app/app/quality/layout.tsx",
+  "app/app/quality-operations/layout.tsx",
+  "app/app/automation/layout.tsx",
+  "app/app/briefing/layout.tsx",
+  "app/app/procurement/layout.tsx",
+  "app/app/risk/layout.tsx",
+  "app/app/resilience/layout.tsx",
+  "app/app/scheduling/layout.tsx",
+  "app/app/sales/layout.tsx",
+  "app/app/projects/layout.tsx",
+  "app/app/documents/layout.tsx",
+  "app/app/customers/layout.tsx",
+  "app/app/cases/layout.tsx",
+  "app/app/communications/layout.tsx",
+  "app/app/assets/layout.tsx",
+  "app/app/analytics/layout.tsx",
+  "app/app/compliance/layout.tsx",
+  "app/app/calendar/layout.tsx",
+  "app/app/simulations/layout.tsx",
+  "app/app/proactive/layout.tsx",
+  "app/app/value/layout.tsx",
+  "app/app/partners/layout.tsx",
+  "app/app/aos/layout.tsx",
+  "app/app/absence/layout.tsx",
+  "app/app/appointments/layout.tsx",
+  "app/app/business-continuity/layout.tsx",
+  "app/app/checkout/layout.tsx",
+  "app/app/client-relationships/layout.tsx",
+  "app/app/compensation/layout.tsx",
+  "app/app/digital-employees/layout.tsx",
+  "app/app/events/layout.tsx",
+  "app/app/evolution/layout.tsx",
+  "app/app/profitability/layout.tsx",
+  "app/app/rental/layout.tsx",
+  "app/app/revenue/layout.tsx",
+  "app/app/revenue-growth/layout.tsx",
+  "app/app/strategy/layout.tsx",
+  "app/app/system-health/layout.tsx",
+  "app/app/time-attendance/layout.tsx",
+  "app/app/workforce-scheduling/layout.tsx",
+  "app/app/inventory/layout.tsx",
+  "app/app/settings/business-packs/layout.tsx",
+  "app/app/services/layout.tsx",
+  "app/app/action-center/page.tsx",
+  "app/app/approvals/page.tsx",
+  "app/app/skills/layout.tsx",
+  "app/app/notifications/page.tsx",
+  "app/app/installations/page.tsx",
+  "app/app/presence/page.tsx",
+  "app/app/licenses/page.tsx",
+  "app/app/settings/developer/page.tsx",
+  "app/app/settings/sales-partner/onboarding/page.tsx",
+]) {
+  const source = readFileSync(join(process.cwd(), file), "utf8");
+  assert.match(source, /HomeKompisHelpButton/);
+}
+
+for (const file of [
+  "app/api/aipify/business-pack-marketplace-engine/home/route.ts",
+  "app/api/aipify/companion/chat/enqueue/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/seller-view/route.ts",
+  "app/api/aipify/assistant-identity/phrases/render/route.ts",
+  "app/api/platform-kompis-knowledge-video/authorized/route.ts",
+  "app/api/certified-sales-partner/products/presentation/route.ts",
+  "app/api/app/sales-partner/sellers/invite/route.ts",
+  "app/api/support-intake/web/route.ts",
+  "app/api/platform-kompis/answer-feedback/route.ts",
+  "app/api/business-dna/knowledge/route.ts",
+  "app/api/business-dna/templates/route.ts",
+  "app/api/public/sales-partner/seller-commission-terms/route.ts",
+  "app/api/aipify/support-requests/context/route.ts",
+  "app/api/platform/communications/email-studio/route.ts",
+  "app/api/platform-portal/commercial-entitlement/catalog/route.ts",
+  "app/api/platform/language-center/route.ts",
+  "app/api/assistant/route.ts",
+  "app/api/support/email/draft/route.ts",
+  "app/api/support/email/analyze/route.ts",
+  "app/api/support/triage/route.ts",
+  "app/api/support-operations/triage/route.ts",
+  "app/api/aipify/assistant-identity/greeting/route.ts",
+  "app/api/platform-kompis/ask/route.ts",
+]) {
+  const source = readFileSync(join(process.cwd(), file), "utf8");
+  assert.match(source, /getLocale/);
+  assert.doesNotMatch(source, /\?\? "en"/);
+  assert.doesNotMatch(source, /\|\| "en"/);
+}
+
+const assistantRoute = readFileSync(join(process.cwd(), "app/api/assistant/route.ts"), "utf8");
+assert.match(assistantRoute, /p_language: locale/);
+assert.doesNotMatch(assistantRoute, /p_language: "en"/);
+assert.doesNotMatch(assistantRoute, /Saved\. I'll help you remember/);
+assert.doesNotMatch(assistantRoute, /Added to your calendar/);
+assert.doesNotMatch(assistantRoute, /Your goal is set/);
+assert.doesNotMatch(assistantRoute, /Focus mode is on/);
+assert.match(assistantRoute, /developerLowConfidenceNote\(locale\)/);
+assert.doesNotMatch(assistantRoute, /DEVELOPER_LOW_CONFIDENCE_NOTE/);
+
+for (const file of [
+  "app/app/assistant/page.tsx",
+  "app/app/assistant/memory/page.tsx",
+  "app/app/assistant/life/page.tsx",
+  "app/app/assistant/goals/page.tsx",
+  "app/app/assistant/identity/page.tsx",
+  "app/app/assistant/relationships/page.tsx",
+  "app/app/assistant/context/page.tsx",
+  "app/app/assistant/calendars/page.tsx",
+  "app/app/assistant/attention/page.tsx",
+  "app/app/assistant/decisions/page.tsx",
+  "app/app/recommendations/page.tsx",
+  "app/app/settings/absence/page.tsx",
+  "app/app/settings/action-access/page.tsx",
+  "app/app/settings/automation/page.tsx",
+  "app/app/settings/billing/checkout-vat/page.tsx",
+  "app/app/settings/briefing/page.tsx",
+  "app/app/settings/change-history/page.tsx",
+  "app/app/settings/companion-presence/page.tsx",
+  "app/app/settings/devices/page.tsx",
+  "app/app/settings/devices/printers/page.tsx",
+  "app/app/settings/devices/printers/history/page.tsx",
+  "app/app/settings/governance/page.tsx",
+  "app/app/settings/intelligence/page.tsx",
+  "app/app/settings/module-access/page.tsx",
+  "app/app/settings/navigation/page.tsx",
+  "app/app/settings/organization-access/page.tsx",
+  "app/app/settings/personalization/page.tsx",
+  "app/app/settings/predictions/page.tsx",
+  "app/app/settings/quality/page.tsx",
+  "app/app/settings/roles-permissions/page.tsx",
+  "app/app/settings/updates/page.tsx",
+  "app/app/settings/working-style/page.tsx",
+  "app/app/activity/page.tsx",
+  "app/app/tasks/page.tsx",
+  "app/app/resource-center/page.tsx",
+  "app/app/simulation/page.tsx",
+  "app/app/since-last-login/page.tsx",
+  "app/app/workflows/page.tsx",
+  "app/app/predictions/page.tsx",
+  "app/app/workspace/page.tsx",
+  "app/app/workspaces/page.tsx",
+  "app/app/welcome/page.tsx",
+  "app/app/personality/page.tsx",
+  "app/app/real-estate/page.tsx",
+  "app/app/professional-services/page.tsx",
+  "app/app/product-automation/page.tsx",
+  "app/app/platform-install/page.tsx",
+  "app/app/secure-ai-actions/page.tsx",
+  "app/app/value-engine/page.tsx",
+  "app/app/value-realization-engine/page.tsx",
+  "app/app/community/admin/page.tsx",
+  "app/app/subscription-required/page.tsx",
+  "app/app/kompis/page.tsx",
+  "app/app/aipify-core/page.tsx",
+  "app/app/agents/page.tsx",
+  "app/app/bookings/page.tsx",
+  "app/app/finance/page.tsx",
+  "app/app/employees/page.tsx",
+  "app/app/goals/page.tsx",
+  "app/app/governance/policies/page.tsx",
+  "app/app/intelligence/briefing/page.tsx",
+  "app/app/platform/integrations/page.tsx",
+  "app/app/website/page-studio/page.tsx",
+  "app/app/billing/profile/page.tsx",
+  "app/app/growth-partner/business-planning/page.tsx",
+  "app/app/growth-partner/campaigns/page.tsx",
+  "app/app/growth-partner/core-values/page.tsx",
+  "app/app/growth-partner/marketing/page.tsx",
+  "app/app/marketplace/packs/[packKey]/page.tsx",
+  "app/app/marketplace/packs/[packKey]/knowledge/page.tsx",
+  "app/app/marketplace/packs/[packKey]/languages/page.tsx",
+  "app/app/marketplace/packs/[packKey]/legal/page.tsx",
+  "app/app/marketplace/packs/[packKey]/license/page.tsx",
+  "app/app/marketplace/packs/[packKey]/install/page.tsx",
+]) {
+  const source = readFileSync(join(process.cwd(), file), "utf8");
+  assert.match(source, /wrapAssistantPageWithKompis/);
+}
+
+const knowledgeRetrieve = readFileSync(join(process.cwd(), "lib/aipify/knowledge/retrieve.ts"), "utf8");
+assert.doesNotMatch(knowledgeRetrieve, /\?\? "en"/);
+
+const knowledgeSeedImport = readFileSync(join(process.cwd(), "lib/aipify/knowledge/import-seed.ts"), "utf8");
+assert.doesNotMatch(knowledgeSeedImport, /language: "en"/);
+assert.doesNotMatch(knowledgeSeedImport, /fm\.language \?\? "en"/);
+
+const tenantSeedImport = readFileSync(join(process.cwd(), "lib/aipify/pilot/import-knowledge.ts"), "utf8");
+assert.doesNotMatch(tenantSeedImport, /fm\.language \?\? "en"/);
+
+const supportEmailDraft = readFileSync(
+  join(process.cwd(), "app/api/support/email/draft/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(supportEmailDraft, /\?\? "there"/);
+
+const supportContextRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-requests/context/route.ts"),
+  "utf8",
+);
+assert.match(supportContextRoute, /LOCALE_COOKIE/);
+assert.doesNotMatch(supportContextRoute, /aipify_locale=/);
+assert.doesNotMatch(supportContextRoute, /return "en"/);
+
+const cspOnboardingEmail = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/onboarding-email.ts"),
+  "utf8",
+);
+const cspOnboardingCopy = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/onboarding-email-copy.ts"),
+  "utf8",
+);
+assert.match(cspOnboardingEmail, /locale_unavailable/);
+assert.doesNotMatch(cspOnboardingEmail, /input\.locale \?\? "en"/);
+assert.doesNotMatch(cspOnboardingCopy, /return "en"/);
+
+const sellerConfirmation = readFileSync(
+  join(process.cwd(), "lib/growth-partner-signup/confirmation-email.ts"),
+  "utf8",
+);
+assert.match(sellerConfirmation, /Missing or malformed tags stay empty/);
+assert.doesNotMatch(sellerConfirmation, /input\.locale \?\? "en"/);
+assert.doesNotMatch(sellerConfirmation, /hasGpSellerEmailCopy\(adminLocale\) \? adminLocale : "en"/);
+
+const recruitmentPreview = readFileSync(
+  join(process.cwd(), "app/app/sales-partner/recruitment/preview/page.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(recruitmentPreview, /\?\s*"en"/);
+assert.doesNotMatch(recruitmentPreview, /:\s*"en"/);
+
+const inviteAcceptPage = readFileSync(
+  join(process.cwd(), "app/app/sales-partner/invite/accept/page.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(inviteAcceptPage, /"Seller invitation"/);
+assert.doesNotMatch(inviteAcceptPage, /Something unexpected happened/);
+
+const kompisAskRoute = readFileSync(
+  join(process.cwd(), "app/api/platform-kompis/ask/route.ts"),
+  "utf8",
+);
+assert.match(kompisAskRoute, /getLocale/);
+assert.doesNotMatch(kompisAskRoute, /return "en"/);
+
+const settlementDocument = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/settlement-document.ts"),
+  "utf8",
+);
+assert.doesNotMatch(settlementDocument, /\(locale \?\? "en"\)/);
+assert.match(settlementDocument, /return \(STATEMENT_LOCALES as readonly string\[\]\)\.includes\(code\) \? \(code as StatementLocale\) : "";/);
+
+const cspAdminNotify = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/admin-notify.ts"),
+  "utf8",
+);
+assert.doesNotMatch(cspAdminNotify, /input\.locale \?\? "en"/);
+assert.match(cspAdminNotify, /locale: input\.locale \?\? ""/);
+
+const brandingRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/branding/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(brandingRoute, /default_locale \?\? "en"/);
+assert.match(brandingRoute, /storedDefaultLocale \|\| programLocales\[0\] \|\| ""/);
+assert.doesNotMatch(brandingRoute, /: \["en"\]/);
+assert.doesNotMatch(brandingRoute, /: "en"/);
+assert.match(brandingRoute, /defaultSalesPartnerWhiteLabel\(\)\.programLocales/);
+
+const sellerFamilyTitle = readFileSync(
+  join(process.cwd(), "lib/sales-partner-commercial-product/seller-sales-products.ts"),
+  "utf8",
+);
+assert.doesNotMatch(sellerFamilyTitle, /entry\.copy\.en\?\.title/);
+assert.match(sellerFamilyTitle, /cspProductDisplayNameForLocale/);
+assert.match(sellerFamilyTitle, /matchCustomerActiveLocale\(locale\)/);
+assert.doesNotMatch(sellerFamilyTitle, /input\.locale \?\? "en"/);
+assert.doesNotMatch(sellerFamilyTitle, /pricePerMonthSuffix \?\? "\/mo"/);
+assert.doesNotMatch(sellerFamilyTitle, /pricePerYearSuffix \?\? "\/yr"/);
+
+const sellerCatalogLoad = readFileSync(
+  join(process.cwd(), "lib/sales-partner-commercial-product/seller-aipify-catalog-load.ts"),
+  "utf8",
+);
+assert.doesNotMatch(sellerCatalogLoad, /entry\?\.copy\.en\?\.title/);
+assert.match(sellerCatalogLoad, /matchCustomerActiveLocale\(locale\)/);
+
+const gpSectionPage = readFileSync(
+  join(process.cwd(), "lib/growth-partner-operations-center/section-page.tsx"),
+  "utf8",
+);
+assert.match(gpSectionPage, /HomeKompisHelpButton/);
+assert.doesNotMatch(gpSectionPage, /activeSection === "support"/);
+
+const gpForecastPanel = readFileSync(
+  join(process.cwd(), "components/growth-partner-forecast/GrowthPartnerForecastPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(gpForecastPanel, /locale = "en"/);
+assert.match(gpForecastPanel, /locale: string/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

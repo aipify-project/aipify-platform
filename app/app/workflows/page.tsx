@@ -2,13 +2,14 @@ import { WorkflowsPanel } from "@/components/app/organizational-intelligence/Wor
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function WorkflowsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.workflows.title"), (
     <WorkflowsPanel
       labels={{
         title: t("customerApp.workflows.title"),
@@ -25,5 +26,5 @@ export default async function WorkflowsPage() {
         insightsLink: t("customerApp.workflows.insightsLink"),
       }}
     />
-  );
+  ));
 }

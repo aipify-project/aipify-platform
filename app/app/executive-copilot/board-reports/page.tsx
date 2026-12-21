@@ -3,11 +3,12 @@ import { buildExecutiveCopilotLabels } from "@/lib/customer-executive-copilot-op
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function ExecutiveCopilotBoardReportsPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "executiveCopilotOperations");
   const labels = buildExecutiveCopilotLabels(createTranslator(dict));
-  return (
+  return wrapAssistantPageWithKompis(labels.boardReportsTitle, (
     <ExecutiveCopilotPanel
       backHref="/app/executive-copilot"
       initialTab="reports"
@@ -15,5 +16,5 @@ export default async function ExecutiveCopilotBoardReportsPage() {
       titleOverride={labels.boardReportsTitle}
       labels={labels}
     />
-  );
+  ));
 }

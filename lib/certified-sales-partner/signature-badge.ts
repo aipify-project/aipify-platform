@@ -99,7 +99,8 @@ export function buildCertifiedSellerBadges(
   input: CspMultiCertificationBadgeInput,
 ): CspSignatureBadge[] {
   if (input.partnerActive !== true) return [];
-  const locale = input.locale ?? "en";
+  const locale = input.locale?.trim() ?? "";
+  if (!locale) return [];
   const preferredOrder: CspAcademyProductId[] = ["kompis_web", "kompis_bedrift", "sales_partner"];
   const normalized = [
     ...new Set(input.certifiedProductKeys.map((k) => k.trim().toLowerCase()).filter(Boolean)),

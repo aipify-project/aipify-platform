@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AppCustomerProfilePanel } from "@/components/app/account-profile/AppCustomerProfilePanel";
 import { MerchantSellerWorkspaceNavLoader } from "@/components/app/sales-partner-commercial/MerchantSellerWorkspaceNavLoader";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
@@ -92,6 +93,14 @@ export default async function CustomerProfilePage({
           title={view.sellerApplicant ? labels.sellerTitle : labels.title}
           description={view.sellerApplicant ? labels.sellerDescription : labels.description}
         >
+          <div className="mb-4 flex justify-end">
+            <HomeKompisHelpButton
+              label={t("customerApp.portalStructure.knowledge.askCompanion")}
+              query={`${t("customerApp.portalStructure.knowledge.askCompanion")}: ${
+                view.sellerApplicant ? labels.sellerTitle : labels.title
+              }`}
+            />
+          </div>
           <AppCustomerProfilePanel
             view={view}
             labels={labels}

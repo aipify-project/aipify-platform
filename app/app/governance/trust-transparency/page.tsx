@@ -2,6 +2,7 @@ import { TrustTransparencyPanel } from "@/components/app/governance/TrustTranspa
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function TrustTransparencyPage() {
   const locale = await getLocale();
@@ -9,7 +10,7 @@ export default async function TrustTransparencyPage() {
   const t = createTranslator(dict);
   const p = "customerApp.trustTransparency";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <TrustTransparencyPanel
       locale={locale}
       labels={{
@@ -89,5 +90,5 @@ export default async function TrustTransparencyPage() {
         privacyNote: t(`${p}.privacyNote`),
       }}
     />
-  );
+  ));
 }

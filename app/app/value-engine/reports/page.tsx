@@ -2,13 +2,14 @@ import { ValueEngineReportsPanel } from "@/components/app/value-engine";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function ValueEngineReportsPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "valueEngine");
   const t = createTranslator(dict);
   const p = "customerApp.valueEngine";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.reportsTitle`), (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t(`${p}.reportsTitle`)}</h1>
@@ -26,5 +27,5 @@ export default async function ValueEngineReportsPage() {
         }}
       />
     </div>
-  );
+  ));
 }

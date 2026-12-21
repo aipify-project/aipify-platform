@@ -1,4 +1,5 @@
 import { ContextDashboardPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { CONTEXT_MODES, PROACTIVE_ASSISTANCE_LEVELS } from "@/lib/context-engine";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -15,7 +16,8 @@ export default async function AppAssistantContextPage() {
       string
     >;
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.contextEngine.title"),
     <ContextDashboardPanel
       locale={locale}
       labels={{
@@ -58,6 +60,6 @@ export default async function AppAssistantContextPage() {
         },
         empty: t("customerApp.contextEngine.empty"),
       }}
-    />
+    />,
   );
 }

@@ -18,11 +18,20 @@ function test(name: string, fn: () => void) {
   }
 }
 
-test("locale resolver maps nb→no and unknown→en", () => {
+test("locale resolver maps nb→no and keeps missing copy closed", () => {
   assert.equal(resolveAuthLifecycleEmailLocale("nb-NO"), "no");
   assert.equal(resolveAuthLifecycleEmailLocale("no"), "no");
-  assert.equal(resolveAuthLifecycleEmailLocale("pt-BR"), "en");
-  assert.equal(resolveAuthLifecycleEmailLocale(null), "en");
+  assert.equal(resolveAuthLifecycleEmailLocale("pt-BR"), "");
+  assert.equal(resolveAuthLifecycleEmailLocale(null), "");
+  assert.throws(
+    () =>
+      renderAuthLifecycleEmail({
+        kind: "password_reset",
+        locale: "pt-BR",
+        actionUrl: "https://app.aipify.ai/auth/callback?token_hash=test&type=recovery",
+      }),
+    /missing_locale_copy/,
+  );
 });
 
 test("Norwegian password reset is localized and never English-only", () => {

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { packLandingRoute } from "@/lib/aipify/business-pack-identity-engine";
@@ -126,18 +127,24 @@ export function BusinessPackLanguageCenterPanel({ packKey, labels }: Props) {
   if (loading) {
     return (
       <div className="flex min-h-[320px] items-center justify-center">
-        <AipifyLoader label={labels.loading} />
+        <AipifyLoader accessibilityLabel={labels.loading} />
       </div>
     );
   }
 
   if (!center?.found || !center.definition) {
     return (
-      <PlatformEmptyState
-        title={labels.notFoundTitle}
-        message={labels.notFoundMessage}
-        primaryAction={{ label: labels.backToMarketplace, href: "/app/marketplace/activation" }}
-      />
+      <div className="space-y-4">
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.languageCenter}`}
+        />
+        <PlatformEmptyState
+          title={labels.notFoundTitle}
+          message={labels.notFoundMessage}
+          primaryAction={{ label: labels.backToMarketplace, href: "/app/marketplace/activation" }}
+        />
+      </div>
     );
   }
 
@@ -155,9 +162,15 @@ export function BusinessPackLanguageCenterPanel({ packKey, labels }: Props) {
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-gray-900">{definition.pack_name}</h1>
           {center.principle && <p className="mt-2 text-sm text-gray-600">{center.principle}</p>}
         </div>
-        <Link href={packLandingRoute(packKey)} className="text-sm font-medium text-indigo-700 hover:text-indigo-900">
-          {labels.viewPack}
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${definition.pack_name} ${labels.languageCenter}`}
+          />
+          <Link href={packLandingRoute(packKey)} className="text-sm font-medium text-indigo-700 hover:text-indigo-900">
+            {labels.viewPack}
+          </Link>
+        </div>
       </header>
 
       {message && (
@@ -169,11 +182,13 @@ export function BusinessPackLanguageCenterPanel({ packKey, labels }: Props) {
         <dl className="mt-4 grid gap-4 sm:grid-cols-3">
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">{labels.translationCompletion}</dt>
-            <dd className="mt-1 text-2xl font-bold text-gray-900">{overview?.translation_completion_percent ?? 0}%</dd>
+            <dd className="mt-1 text-2xl font-bold text-gray-900">
+              {overview ? `${overview.translation_completion_percent}%` : ""}
+            </dd>
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">{labels.defaultLanguage}</dt>
-            <dd className="mt-1 text-sm font-medium text-gray-900">{overview?.default_language_label ?? "English"}</dd>
+            <dd className="mt-1 text-sm font-medium text-gray-900">{overview?.default_language_label || ""}</dd>
           </div>
           <div>
             <dt className="text-xs font-semibold uppercase tracking-wide text-gray-500">{labels.resourcePath}</dt>

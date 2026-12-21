@@ -14,6 +14,7 @@ import {
   savePlatformEmailStudioDraft,
 } from "@/lib/email-studio/platform-draft-store";
 import { openPlatformEmailStudioSession } from "@/lib/email-studio/platform-workspace";
+import { getLocale } from "@/lib/i18n/get-locale";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +50,7 @@ export async function GET(request: Request) {
   }
 
   const templateKey = (url.searchParams.get("templateKey") ?? "").trim();
-  const locale = (url.searchParams.get("locale") ?? "en").trim();
+  const locale = (url.searchParams.get("locale") ?? "").trim() || (await getLocale());
   const wantPreview = url.searchParams.get("preview") === "1";
   if (!templateKey) {
     return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400, headers: NO_STORE });

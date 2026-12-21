@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Activity, ChevronRight, KeyRound, ShieldCheck } from "lucide-react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -12,9 +13,10 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
  * No invented status badges — only real Core-backed surfaces.
  */
 export default async function SecuritySettingsPage() {
-  const dict = await getCustomerAppDictionaryForModule(await getLocale(), "securityHub");
+  const dict = await getCustomerAppDictionaryForModule(await getLocale(), "securityHub", ["portalStructure"]);
   const t = createTranslator(dict);
   const p = "customerApp.securityHub";
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
   const items = [
     {
@@ -39,6 +41,12 @@ export default async function SecuritySettingsPage() {
 
   return (
     <div className={`${AppLayoutClasses.page} space-y-8`}>
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t(`${p}.title`)}`}
+        />
+      </div>
       <div>
         <p className="text-sm font-medium text-aipify-text-secondary">
           <Link href="/app/settings" className="hover:text-violet-700">

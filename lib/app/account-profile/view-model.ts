@@ -100,7 +100,7 @@ export function buildAccountProfileView(input: {
   companySubmittedNotVerified?: boolean;
   locale?: string;
 }): AccountProfileView {
-  const locale = input.locale?.trim() || "en";
+  const locale = input.locale?.trim() || "";
   const context = input.context;
   const ready = context?.state === "ready";
   const fullName = input.user?.full_name?.trim() || null;

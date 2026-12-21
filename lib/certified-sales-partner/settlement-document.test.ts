@@ -59,6 +59,7 @@ for (const locale of STATEMENT_LOCALES) {
   };
   assert.equal(file.statement.title, STATEMENT_TITLES[locale]);
   const model = buildSettlementDocument(own!, locale);
+  assert.ok(model);
   assert.equal(model.title, STATEMENT_TITLES[locale]);
   assert.equal(model.issued, false);
   assert.equal(model.documentNumber, null);
@@ -73,6 +74,7 @@ const paidWithoutProof = buildSettlementDocument(
   { ...own!, status: "paid", paidAt: null, paymentReference: null },
   "no",
 );
+assert.ok(paidWithoutProof);
 assert.equal(paidWithoutProof.payment, null);
 assert.equal(paidWithoutProof.status, "paid");
 
@@ -80,7 +82,9 @@ const paidWithProof = buildSettlementDocument(
   { ...own!, status: "paid", paidAt: "2026-11-01T10:00:00.000Z", paymentReference: "BANK-100" },
   "en",
 );
+assert.ok(paidWithProof);
 assert.equal(paidWithProof.payment?.paymentReference, "BANK-100");
+assert.equal(buildSettlementDocument(own!, "pt-BR"), null);
 
 const blocked = buildSettlementTransitionArgs({
   settlementId: idA,
@@ -153,14 +157,18 @@ assert.equal(refund.reason, "needs_reversal_review");
 
 const uk = buildSettlementDocument(own!, "uk");
 const pl = buildSettlementDocument(other!, "pl");
+assert.ok(uk);
+assert.ok(pl);
+const ukModel = uk!;
+const plModel = pl!;
 async function renderPreviews() {
-  const ukPdf = await renderSettlementPreviewPdf(uk);
-  const plPdf = await renderSettlementPreviewPdf(pl);
+  const ukPdf = await renderSettlementPreviewPdf(ukModel);
+  const plPdf = await renderSettlementPreviewPdf(plModel);
   assert.equal(Buffer.from(ukPdf.subarray(0, 5)).toString(), "%PDF-");
   assert.equal(Buffer.from(plPdf.subarray(0, 5)).toString(), "%PDF-");
   assert.ok(ukPdf.byteLength > 1000);
-  assert.ok(settlementPreviewLines(uk).includes("Розрахунок комісійних"));
-  assert.ok(settlementPreviewLines(pl).includes("Rozliczenie prowizji"));
+  assert.ok(settlementPreviewLines(ukModel).includes("Розрахунок комісійних"));
+  assert.ok(settlementPreviewLines(plModel).includes("Rozliczenie prowizji"));
 }
 renderPreviews().then(() => {
   console.log("settlement-document.test.ts PASS");

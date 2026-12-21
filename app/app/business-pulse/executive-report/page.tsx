@@ -3,6 +3,7 @@ import { PULSE_AREAS, PULSE_STATUSES, PULSE_ALERT_SEVERITIES } from "@/lib/aipif
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function BusinessPulseExecutiveReportPage() {
   const locale = await getLocale();
@@ -19,7 +20,7 @@ export default async function BusinessPulseExecutiveReportPage() {
     PULSE_ALERT_SEVERITIES.map((s) => [s, t(`customerApp.businessPulse.severities.${s}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.businessPulse.title"), (
     <BusinessPulsePanel
       executiveReport
       labels={{
@@ -56,5 +57,5 @@ export default async function BusinessPulseExecutiveReportPage() {
         emptyHistory: t("customerApp.businessPulse.emptyHistory"),
       }}
     />
-  );
+  ));
 }

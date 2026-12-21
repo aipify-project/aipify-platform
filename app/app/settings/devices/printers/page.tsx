@@ -2,13 +2,14 @@ import { PrintOutputCenterPanel } from "@/components/app/settings/devices/PrintO
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function PrintersSettingsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard", "navigation"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.printOutput.title"), (
     <PrintOutputCenterPanel
       labels={{
         title: t("customerApp.printOutput.title"),
@@ -54,5 +55,5 @@ export default async function PrintersSettingsPage() {
         department: t("customerApp.printOutput.department"),
       }}
     />
-  );
+  ));
 }

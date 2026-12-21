@@ -1,4 +1,5 @@
 import { AssistantMemoryPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { PAME_MEMORY_TYPES, type PameMemoryType } from "@/lib/assistant-memory";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -13,7 +14,8 @@ export default async function AppAssistantMemoryPage() {
     PAME_MEMORY_TYPES.map((cat) => [cat, t(`customerApp.assistantMemory.categories.${cat}`)])
   ) as Record<PameMemoryType, string>;
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.assistantMemory.title"),
     <AssistantMemoryPanel
       locale={locale}
       labels={{
@@ -40,6 +42,6 @@ export default async function AppAssistantMemoryPage() {
         saved: t("customerApp.assistantMemory.saved"),
         principle: t("customerApp.assistantMemory.principle"),
       }}
-    />
+    />,
   );
 }

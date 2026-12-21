@@ -26,6 +26,7 @@ for (const file of files) {
 
 const wizardText = readFileSync(WIZARD, "utf8");
 assert.ok(wizardText.includes("listInstallationLocales"));
+assert.ok(wizardText.includes("fetchClientActiveLocales"));
 assert.equal(/locale\s*:\s*["']en["']\s*\|\s*["']no["']/.test(wizardText), false);
 assert.equal(/\["en",\s*"no",\s*"sv"/.test(wizardText), false);
 assert.equal(/fallbackLocale\s*[:=]\s*["']no["']/.test(wizardText), false);

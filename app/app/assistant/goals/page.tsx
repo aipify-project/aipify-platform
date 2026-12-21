@@ -1,4 +1,5 @@
 import { GoalsDashboardPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { ACCOUNTABILITY_LEVELS, GOAL_CATEGORIES } from "@/lib/goals-dreams-engine";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -15,7 +16,8 @@ export default async function AppAssistantGoalsPage() {
       string
     >;
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.goalsDreams.title"),
     <GoalsDashboardPanel
       labels={{
         title: t("customerApp.goalsDreams.title"),
@@ -50,6 +52,6 @@ export default async function AppAssistantGoalsPage() {
         accountabilityLevels: mapKeys(ACCOUNTABILITY_LEVELS, "accountabilityLevels"),
         empty: t("customerApp.goalsDreams.empty"),
       }}
-    />
+    />,
   );
 }

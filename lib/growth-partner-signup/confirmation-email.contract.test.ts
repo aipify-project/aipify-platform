@@ -27,4 +27,6 @@ test("confirmation email module reuses CSP Resend transport (no parallel engine)
   assert.match(mod, /sendCspOnboardingEmail/);
   assert.match(mod, /isCspOnboardingEmailConfigured/);
   assert.doesNotMatch(mod, /nodemailer|createTransport|smtp:\/\//i);
+  assert.doesNotMatch(mod, /input\.locale \?\? "en"/);
+  assert.match(mod, /outcome: "locale_unavailable"/);
 });

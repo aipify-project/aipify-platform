@@ -3,6 +3,7 @@ import { AUTOMATION_RISK_LEVELS } from "@/lib/aipify/adaptive-automation";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function AutomationLibraryPage() {
   const locale = await getLocale();
@@ -12,7 +13,7 @@ export default async function AutomationLibraryPage() {
     AUTOMATION_RISK_LEVELS.map((r) => [r, t(`customerApp.automation.risk.${r}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.automation.library.title"), (
     <AutomationLibraryPanel
       labels={{
         title: t("customerApp.automation.library.title"),
@@ -26,5 +27,5 @@ export default async function AutomationLibraryPage() {
         tenant: t("customerApp.automation.library.tenant"),
       }}
     />
-  );
+  ));
 }

@@ -2,13 +2,14 @@ import { ApprovalProfilesPanel } from "@/components/app/governance/ApprovalProfi
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function ApprovalProfilesPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "approvalProfiles");
   const t = createTranslator(dict);
   const p = "customerApp.approvalProfiles";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <ApprovalProfilesPanel
       labels={{
         title: t(`${p}.title`),
@@ -51,5 +52,5 @@ export default async function ApprovalProfilesPage() {
         },
       }}
     />
-  );
+  ));
 }

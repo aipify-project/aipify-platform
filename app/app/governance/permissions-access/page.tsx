@@ -2,6 +2,7 @@ import { PermissionAccessGovernancePanel } from "@/components/app/governance/Per
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function PermissionAccessGovernancePage() {
   const locale = await getLocale();
@@ -9,7 +10,7 @@ export default async function PermissionAccessGovernancePage() {
   const t = createTranslator(dict);
   const p = "customerApp.permissionAccessGovernance";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <PermissionAccessGovernancePanel
       locale={locale}
       labels={{
@@ -95,5 +96,5 @@ export default async function PermissionAccessGovernancePage() {
         privacyNote: t(`${p}.privacyNote`),
       }}
     />
-  );
+  ));
 }

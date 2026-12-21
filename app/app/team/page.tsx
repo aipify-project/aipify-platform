@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { TeamCenterPanel } from "@/components/app/team/TeamCenterPanel";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -6,12 +7,21 @@ import { createTranslator } from "@/lib/i18n/translate";
 export default async function TeamPage() {
   const locale = await getLocale();
   const dict = {
-    ...(await getCustomerAppDictionaryForSplits(locale, ["dashboard"])),
+    ...(await getCustomerAppDictionaryForSplits(locale, ["dashboard", "portalStructure"])),
     ...(await getDictionary(locale, ["dashboard", "branding"])),
   };
   const t = createTranslator(dict);
 
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
+
   return (
+    <div className="space-y-4">
+      <div className="flex justify-end px-6 pt-6">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t("customerApp.team.title")}`}
+        />
+      </div>
     <TeamCenterPanel
       locale={locale}
       labels={{
@@ -78,5 +88,6 @@ export default async function TeamPage() {
         inviteExpires: t("customerApp.team.inviteExpires"),
       }}
     />
+    </div>
   );
 }

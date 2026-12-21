@@ -43,6 +43,7 @@ import {
   type PersistedInstallationHandoff,
 } from "@/lib/app-portal/integrations/installation";
 import type { AppPortalIntegrationSetup, AppPortalIntegrationsLabels } from "@/lib/app-portal/integrations";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
 
 /** Connect-route and other real install entry points — never inferred as preview. */
 export type InstallationWizardEntry =
@@ -268,7 +269,20 @@ export function InstallationWizard({
   );
 
   // Prove dynamic locale list is not hardcoded in the wizard component.
-  const availableLocales = listInstallationLocales();
+  const [availableLocales, setAvailableLocales] = useState<readonly string[]>(() => [
+    ...listInstallationLocales(),
+  ]);
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled) return;
+      const ids = locales?.map((entry) => entry.id).filter(Boolean) ?? [];
+      if (ids.length > 0) setAvailableLocales(ids);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const persistSession = useCallback(
     async (patch: {

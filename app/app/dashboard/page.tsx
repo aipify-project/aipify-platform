@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AppContentWidth, AppErrorState } from "@/components/app/design";
 import { WorkspaceDashboardPanel } from "@/components/app/workspace-dashboard/WorkspaceDashboardPanel";
 import {
@@ -179,9 +180,17 @@ export default async function AppWorkspaceDashboardPage() {
     criticalFailure = true;
   }
 
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
+
   if (criticalFailure || !bundle) {
     return (
       <AppContentWidth className="relative">
+        <div className="mb-4 flex justify-end">
+          <HomeKompisHelpButton
+            label={askKompis}
+            query={`${askKompis}: ${labels.title}`}
+          />
+        </div>
         <AppErrorState
           title={labels.loadErrorTitle}
           description={labels.loadErrorDescription}
@@ -194,6 +203,14 @@ export default async function AppWorkspaceDashboardPage() {
   }
 
   return (
-    <WorkspaceDashboardPanel labels={labels} bundle={bundle} locale={locale} />
+    <div className="space-y-4">
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${labels.title}`}
+        />
+      </div>
+      <WorkspaceDashboardPanel labels={labels} bundle={bundle} locale={locale} />
+    </div>
   );
 }

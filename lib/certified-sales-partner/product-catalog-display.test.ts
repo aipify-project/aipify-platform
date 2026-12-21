@@ -4,6 +4,7 @@ import { LOCALES } from "@/lib/i18n/config";
 import {
   CSP_CATALOG_PRODUCTS,
   cspProductDisplayName,
+  cspProductDisplayNameForLocale,
   filterCspCatalogProducts,
   getLocalizedCspCatalogProducts,
   localizeCspCatalogProduct,
@@ -40,6 +41,10 @@ test("catalog: every product has text for every locale and no commission data", 
   assert.equal(cspProductDisplayName("kompis_bedrift", "en"), "Kompis Bedrift");
   assert.equal(cspProductDisplayName("kompis_bedrift", "no"), "Kompis Bedrift");
   assert.equal(cspProductDisplayName("sales_partner", "en"), "Sales Partner");
+  assert.equal(cspProductDisplayNameForLocale("kompis_web", "nb-NO"), "Kompis Web");
+  assert.equal(cspProductDisplayNameForLocale("sales_partner", "fr-FR"), null);
+  assert.equal(cspProductDisplayNameForLocale("kompis_web", ""), null);
+  assert.equal(cspProductDisplayNameForLocale("kompis_web", "fr-FR"), null);
 });
 
 test("catalog: planned price is marked planned_not_stripe_live", () => {

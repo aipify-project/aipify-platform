@@ -10,7 +10,7 @@
  */
 import { remapKompisFamilyProductNames } from "@/lib/brand/kompis-buddy-display";
 import { KOMPIS_WEB_PLANNED_CATALOG } from "./academy/kompis-web-lessons";
-import { localeBlock as L, pickLocale, type CspLocaleBlock } from "./academy/types";
+import { localeBlock as L, pickLocale, pickLocaleDetails, type CspLocaleBlock } from "./academy/types";
 
 export const CSP_CATALOG_PRODUCT_KEYS = ["kompis_web", "kompis_bedrift", "aipify_voice"] as const;
 export type CspCatalogProductKey = (typeof CSP_CATALOG_PRODUCT_KEYS)[number];
@@ -286,10 +286,32 @@ export function cspProductDisplayName(key: string | null | undefined, locale: st
   return null;
 }
 
+/** Exact locale product name. Missing translations stay empty instead of unmarked English. */
+export function cspProductDisplayNameForLocale(
+  key: string | null | undefined,
+  locale: string,
+): string | null {
+  const productKey = key?.trim() ?? "";
+  const requested = locale.trim();
+  if (!productKey || !requested) return null;
+  const catalog = CSP_CATALOG_PRODUCTS.find((product) => product.key === productKey);
+  if (catalog) {
+    const picked = pickLocaleDetails(catalog.title, requested);
+    if (picked.usedFallback || !picked.text.trim()) return null;
+    return remapKompisFamilyProductNames(picked.text);
+  }
+  if (productKey === "sales_partner" || productKey === "sales_partner_commercial") {
+    const picked = pickLocaleDetails(SALES_PARTNER_DISPLAY_TITLE, requested);
+    if (picked.usedFallback || !picked.text.trim()) return null;
+    return picked.text;
+  }
+  return null;
+}
+
 export function cspProductDisplayNameMap(locale: string): Record<string, string> {
   const map: Record<string, string> = {};
   for (const key of [...CSP_CATALOG_PRODUCT_KEYS, "sales_partner", "sales_partner_commercial"]) {
-    const title = cspProductDisplayName(key, locale);
+    const title = cspProductDisplayNameForLocale(key, locale);
     if (title) map[key] = title;
   }
   return map;

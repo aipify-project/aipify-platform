@@ -1,4 +1,5 @@
 import { CompanionBriefingPageIntro } from "@/components/app/briefing";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { SupportAiEngineDashboardPanel } from "@/components/app/support-ai-engine";
 import { buildCompanionBriefingLabels } from "@/lib/app/companion-briefing-labels";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
@@ -6,12 +7,22 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function SupportAiEnginePage() {
-  const dict = await getCustomerAppDictionaryForModule(await getLocale(), "supportAiEngine");
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForModule(locale, "supportAiEngine", [
+    "portalStructure",
+  ]);
   const t = createTranslator(dict);
   const p = "customerApp.supportAiEngine";
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t(`${p}.title`)}`}
+        />
+      </div>
       <CompanionBriefingPageIntro
         title={t(`${p}.title`)}
         subtitle={t(`${p}.subtitle`)}

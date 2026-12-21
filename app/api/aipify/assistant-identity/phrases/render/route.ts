@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -16,7 +17,8 @@ export async function POST(request: Request) {
     }
     const { data, error } = await supabase.rpc("render_assistant_phrase", {
       p_phrase_key: body.phrase_key,
-      p_language: body.language ?? "en",
+      p_language:
+        (typeof body.language === "string" && body.language.trim()) || (await getLocale()),
       p_variables: body.variables ?? {},
     });
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });

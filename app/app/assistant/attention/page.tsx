@@ -1,4 +1,5 @@
 import { AttentionDashboardPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import {
   ATTENTION_STATES,
   FOCUS_PERIODS,
@@ -20,7 +21,8 @@ export default async function AppAssistantAttentionPage() {
       string
     >;
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.attentionGuardian.title"),
     <AttentionDashboardPanel
       locale={locale}
       labels={{
@@ -70,6 +72,6 @@ export default async function AppAssistantAttentionPage() {
         empty: t("customerApp.attentionGuardian.empty"),
         focusActive: t("customerApp.attentionGuardian.focusActive"),
       }}
-    />
+    />,
   );
 }

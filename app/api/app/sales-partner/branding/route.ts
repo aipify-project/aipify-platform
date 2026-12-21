@@ -38,6 +38,10 @@ type CoreBrandingRow = {
 
 function mapCoreBranding(row: CoreBrandingRow | null | undefined): SalesPartnerWhiteLabelBranding {
   if (!row) return defaultSalesPartnerWhiteLabel();
+  const programLocales = Array.isArray(row.program_locales) && row.program_locales.length
+    ? row.program_locales.filter((x): x is string => typeof x === "string")
+    : defaultSalesPartnerWhiteLabel().programLocales;
+  const storedDefaultLocale = typeof row.default_locale === "string" ? row.default_locale.trim() : "";
   return {
     companyName: String(row.company_name ?? "").trim(),
     programName: String(row.program_name ?? "").trim() || "Sales Partner",
@@ -59,10 +63,8 @@ function mapCoreBranding(row: CoreBrandingRow | null | undefined): SalesPartnerW
           )
           .map((x) => ({ network: x.network, url: x.url }))
       : [],
-    programLocales: Array.isArray(row.program_locales) && row.program_locales.length
-      ? row.program_locales.filter((x): x is string => typeof x === "string")
-      : defaultSalesPartnerWhiteLabel().programLocales,
-    defaultLocale: row.default_locale ?? "en",
+    programLocales,
+    defaultLocale: storedDefaultLocale || programLocales[0] || "",
     allowRemoveVendorAttribution: false,
   };
 }
@@ -207,8 +209,8 @@ export async function PATCH(request: Request) {
       domainVerified: Boolean(body.domainVerified),
       programLocales: Array.isArray(body.programLocales)
         ? body.programLocales.filter((x): x is string => typeof x === "string")
-        : ["en"],
-      defaultLocale: typeof body.defaultLocale === "string" ? body.defaultLocale : "en",
+        : defaultSalesPartnerWhiteLabel().programLocales,
+      defaultLocale: typeof body.defaultLocale === "string" ? body.defaultLocale : "",
       socialLinks: Array.isArray(body.socialLinks)
         ? body.socialLinks
             .filter(

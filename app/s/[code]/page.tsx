@@ -46,10 +46,12 @@ export async function generateMetadata({
     cookieLocale: cookieStore.get(LOCALE_COOKIE)?.value,
     acceptLanguage: headerStore.get("accept-language"),
   });
-  const safeLocale = isPublicFooterEnabledLocale(locale) ? locale : "en";
-  const dict = await getDictionary(safeLocale, ["marketing"]);
-  const chrome = parseKompisWebSalesLabels(dict.marketing as Record<string, unknown>, safeLocale);
-  const shared = buildKompisWebSalesMetadata(chrome, "/", safeLocale);
+  if (!isPublicFooterEnabledLocale(locale)) {
+    return { robots: { index: false, follow: false } };
+  }
+  const dict = await getDictionary(locale, ["marketing"]);
+  const chrome = parseKompisWebSalesLabels(dict.marketing as Record<string, unknown>, locale);
+  const shared = buildKompisWebSalesMetadata(chrome, "/", locale);
   const languages = Object.fromEntries(
     PUBLIC_FOOTER_ENABLED_LOCALES.map((item) => [item, personalSalesLocalePath(code, item)]),
   );
@@ -64,7 +66,7 @@ export async function generateMetadata({
     openGraph: {
       title: shared.title ?? undefined,
       description: shared.description ?? undefined,
-      url: `https://aipify.ai${personalSalesLocalePath(code, safeLocale)}`,
+      url: `https://aipify.ai${personalSalesLocalePath(code, locale)}`,
       siteName: "Aipify",
       type: "website",
       images: [{ url: SHARE_IMAGE, alt: "Aipify" }],
@@ -96,11 +98,11 @@ export default async function PersonalSalesPage({
     cookieLocale: cookieStore.get(LOCALE_COOKIE)?.value,
     acceptLanguage: headerStore.get("accept-language"),
   });
-  const safeLocale = isPublicFooterEnabledLocale(locale) ? locale : "en";
+  if (!isPublicFooterEnabledLocale(locale)) notFound();
 
-  const dict = await getDictionary(safeLocale, ["common", "marketing"]);
+  const dict = await getDictionary(locale, ["common", "marketing"]);
   const marketing = dict.marketing as Record<string, unknown>;
-  const chrome = parseKompisWebSalesLabels(marketing, safeLocale);
+  const chrome = parseKompisWebSalesLabels(marketing, locale);
   const labels = parsePersonalSalesLabels(marketing.personalSalesPage);
   const common = dict.common as Record<string, string>;
   const appName = typeof common.appName === "string" ? common.appName : "Aipify";
@@ -118,13 +120,13 @@ export default async function PersonalSalesPage({
 
   const publication = publicationFromPublicResolve({ code, resolved });
   const productBlocked = Boolean(query.product) && query.product !== "kompis_web";
-  const attributed = publication.state === "published" && !productBlocked ? personalSalesProductPath(code, safeLocale) : null;
+  const attributed = publication.state === "published" && !productBlocked ? personalSalesProductPath(code, locale) : null;
 
   return (
     <PersonalSalesPageView
       chrome={chrome}
       appName={appName}
-      locale={safeLocale}
+      locale={locale}
       code={code}
       labels={labels}
       publication={publication}

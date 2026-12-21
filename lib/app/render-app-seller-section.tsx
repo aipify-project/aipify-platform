@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { CertifiedSalesPartnerWorkspacePanel } from "@/components/partners-portal/CertifiedSalesPartnerWorkspacePanel";
 import {
   getCustomerAppDictionaryForSplits,
@@ -34,15 +35,23 @@ export async function renderAppSellerSection(input: {
   labels.title = tApp(`${APP_NS}.${input.titleKey}`);
   labels.subtitle = tApp(`${APP_NS}.${input.subtitleKey}`);
 
+  const askKompis = tApp("customerApp.portalStructure.knowledge.askCompanion");
+
   return (
     <div className="space-y-5">
-      <header className="space-y-2">
-        <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
-          {labels.title}
-        </h1>
-        <p className="max-w-3xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
-          {labels.subtitle}
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="space-y-2">
+          <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
+            {labels.title}
+          </h1>
+          <p className="max-w-3xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
+            {labels.subtitle}
+          </p>
+        </div>
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${labels.title}`}
+        />
       </header>
       <CertifiedSalesPartnerWorkspacePanel labels={labels}>
         {input.children({ locale, t, tApp })}

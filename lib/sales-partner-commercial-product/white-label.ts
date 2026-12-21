@@ -180,7 +180,7 @@ export function validateSalesPartnerWhiteLabel(
   }
 
   const programLocales = (input.programLocales ?? [...LOCALES]).map((l) => l.trim()).filter(Boolean);
-  const defaultLocale = String(input.defaultLocale ?? "en").trim();
+  const defaultLocale = String(input.defaultLocale ?? "").trim();
   if (!programLocales.includes(defaultLocale)) issues.push("default_locale_not_in_program");
 
   if (input.allowRemoveVendorAttribution === true) {

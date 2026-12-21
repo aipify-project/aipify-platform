@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { CopyLinkButton } from "@/components/personal-sales-page/CopyLinkButton";
 import { ShareLinkButton } from "@/components/personal-sales-page/ShareLinkButton";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
@@ -115,12 +116,20 @@ export default async function AppSalesPartnerSalesPageAlias() {
   return (
     <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8 py-6`}>
       <section className={AppLayoutClasses.card} aria-labelledby="my-sales-page">
-        <h1 id="my-sales-page" className="text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
-          {t(`${ns}.landingTitle`)}
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
-          {t(`${ns}.landingIntro`)}
-        </p>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h1 id="my-sales-page" className="text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
+              {t(`${ns}.landingTitle`)}
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
+              {t(`${ns}.landingIntro`)}
+            </p>
+          </div>
+          <HomeKompisHelpButton
+            label={t("customerApp.portalStructure.knowledge.askCompanion")}
+            query={`${t("customerApp.portalStructure.knowledge.askCompanion")}: ${t(`${ns}.landingTitle`)}`}
+          />
+        </div>
         {!overview.ready || !view ? (
           <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingUnavailable`)}</p>
         ) : null}

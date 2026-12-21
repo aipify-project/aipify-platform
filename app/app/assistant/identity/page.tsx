@@ -1,4 +1,5 @@
 import { IdentityDashboardPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import {
   COMMUNICATION_STYLES,
   IDENTITY_MODES,
@@ -24,7 +25,8 @@ export default async function AppAssistantIdentityPage() {
       string
     >;
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.identity.title"),
     <IdentityDashboardPanel
       labels={{
         title: t("customerApp.identity.title"),
@@ -67,6 +69,6 @@ export default async function AppAssistantIdentityPage() {
         viewMemories: t("customerApp.identity.viewMemories"),
         viewLife: t("customerApp.identity.viewLife"),
       }}
-    />
+    />,
   );
 }
