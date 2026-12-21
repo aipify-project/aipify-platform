@@ -66,3 +66,38 @@ test("refund before earn does not flag review", () => {
   assert.equal(s.needsReversalReview, false);
   assert.equal(s.paidPeriods, 1);
 });
+
+test("annual first paid period earns once", () => {
+  const s = ev({ billingInterval: "annual" });
+  assert.equal(s.paidPeriods, 1);
+  assert.equal(s.status, "earned");
+  assert.equal(s.commissionEarned, true);
+  assert.equal(s.newlyEarned, true);
+  assert.equal(s.reason, "commission_earned");
+});
+
+test("one-time first paid period earns once", () => {
+  const s = ev({ billingInterval: "one_time" });
+  assert.equal(s.status, "earned");
+  assert.equal(s.newlyEarned, true);
+});
+
+test("annual renewal does not earn a second commission", () => {
+  const s = ev({ currentPaidPeriods: 1, eventPeriodOrdinal: 2, billingInterval: "annual" });
+  assert.equal(s.paidPeriods, 2);
+  assert.equal(s.newlyEarned, false);
+  assert.equal(s.commissionEarned, true);
+  assert.equal(s.reason, "renewal_no_new_commission");
+});
+
+test("refund after annual earn flags reversal review", () => {
+  const s = ev({
+    currentPaidPeriods: 1,
+    eventPeriodOrdinal: 1,
+    isSuccessfulCharge: false,
+    isRefundOrChargeback: true,
+    billingInterval: "annual",
+  });
+  assert.equal(s.needsReversalReview, true);
+  assert.equal(s.commissionEarned, true);
+});

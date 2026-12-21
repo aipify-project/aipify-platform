@@ -1,9 +1,12 @@
 /**
  * CSP verified paid-period state machine — pure, fail-closed.
- * Commission is earned exactly once, on the 2nd verified successful charge.
- * History is never deleted: refunds/chargebacks only flag a reversal review.
+ * Monthly Aipify sales earn exactly once, on the 2nd verified successful charge.
+ * Annual and one-time Aipify sales earn on the first confirmed paid period.
+ * Missing interval stays on the monthly path. History is never deleted:
+ * refunds/chargebacks only flag a reversal review.
  */
-import { CSP_REQUIRED_PAID_PERIODS, type CspSaleStatus } from "./constants";
+import { type CspSaleStatus } from "./constants";
+import { hasReachedEarnThreshold, requiredPaidPeriodsForInterval } from "./commission-rules";
 
 export type CspPaidPeriodInput = {
   currentPaidPeriods: number;
@@ -13,6 +16,8 @@ export type CspPaidPeriodInput = {
   isRefundOrChargeback: boolean;
   /** Optional carry-over of an earlier flag so it is never silently cleared. */
   currentNeedsReversalReview?: boolean;
+  /** Aipify program interval. Missing stays on the monthly path. */
+  billingInterval?: string | null;
 };
 
 export type CspPaidPeriodState = {
@@ -28,19 +33,20 @@ export type CspPaidPeriodState = {
   reason: string;
 };
 
-function baseStatus(paidPeriods: number): CspSaleStatus | null {
-  if (paidPeriods >= CSP_REQUIRED_PAID_PERIODS) return "earned";
+function baseStatus(paidPeriods: number, billingInterval?: string | null): CspSaleStatus | null {
+  if (hasReachedEarnThreshold(paidPeriods, billingInterval)) return "earned";
   if (paidPeriods === 1) return "registered_awaiting_second_payment";
   return null;
 }
 
 export function applyVerifiedPaidPeriod(input: CspPaidPeriodInput): CspPaidPeriodState {
   const current = Number.isFinite(input.currentPaidPeriods) ? Math.max(0, Math.floor(input.currentPaidPeriods)) : 0;
-  const earned = current >= CSP_REQUIRED_PAID_PERIODS;
+  const earnAt = requiredPaidPeriodsForInterval(input.billingInterval);
+  const earned = hasReachedEarnThreshold(current, input.billingInterval);
   const review = input.currentNeedsReversalReview === true;
   const state = (over: Partial<CspPaidPeriodState> & { reason: string }): CspPaidPeriodState => ({
     paidPeriods: current,
-    status: baseStatus(current),
+    status: baseStatus(current, input.billingInterval),
     commissionEarned: earned,
     earnOnce: earned,
     newlyEarned: false,
@@ -68,9 +74,9 @@ export function applyVerifiedPaidPeriod(input: CspPaidPeriodInput): CspPaidPerio
   if (input.eventPeriodOrdinal !== current + 1) return state({ reason: "period_out_of_sequence" });
 
   const next = current + 1;
-  if (next === 1) {
+  if (next < earnAt) {
     return state({
-      paidPeriods: 1,
+      paidPeriods: next,
       status: "registered_awaiting_second_payment",
       commissionEarned: false,
       earnOnce: false,
@@ -78,7 +84,7 @@ export function applyVerifiedPaidPeriod(input: CspPaidPeriodInput): CspPaidPerio
       reason: "first_period_paid",
     });
   }
-  if (next === CSP_REQUIRED_PAID_PERIODS) {
+  if (next === earnAt) {
     return state({
       paidPeriods: next,
       status: "earned",

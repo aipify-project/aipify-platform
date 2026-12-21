@@ -1,10 +1,12 @@
 /**
  * CSP commission rules — pure functions, no I/O.
  *
- * Model (authoritative):
+ * Model (authoritative for the Aipify seller program):
  *  - ONE-TIME fixed commission per product (not a percentage).
- *  - Earned only after TWO successful paid subscription periods.
- *  - NO renewal commission — periods beyond the second never create new commission.
+ *  - Monthly sales earn after TWO successful paid subscription periods.
+ *  - Annual and one-time sales earn on the first confirmed paid period.
+ *  - Missing interval stays on the monthly path.
+ *  - NO renewal commission — later periods never create new commission.
  *  - The amount is SNAPSHOTTED at the first confirmed sale from the rate version
  *    effective at that moment; later rate changes never alter it.
  *  - At most one qualifying commission per (partner, customer org, product).
@@ -68,34 +70,53 @@ export function snapshotCommissionAtFirstConfirmedSale(
   return { amount: v.amount, currency: v.currency, rateVersionId: v.id };
 }
 
-/** Commission is earned once two successful paid periods exist. */
-export function hasReachedEarnThreshold(paidPeriodsCount: number): boolean {
-  return Number.isInteger(paidPeriodsCount) && paidPeriodsCount >= CSP_REQUIRED_PAID_PERIODS;
+/** Paid periods required before the Aipify program earns. Unknown interval stays monthly. */
+export function requiredPaidPeriodsForInterval(billingInterval?: string | null): number {
+  const raw = (billingInterval ?? "").trim().toLowerCase();
+  if (raw === "annual" || raw === "year" || raw === "yearly") return 1;
+  if (raw === "one_time" || raw === "onetime" || raw === "once") return 1;
+  return CSP_REQUIRED_PAID_PERIODS;
+}
+
+/** Commission is earned once the interval-specific paid-period threshold exists. */
+export function hasReachedEarnThreshold(
+  paidPeriodsCount: number,
+  billingInterval?: string | null,
+): boolean {
+  return (
+    Number.isInteger(paidPeriodsCount) &&
+    paidPeriodsCount >= requiredPaidPeriodsForInterval(billingInterval)
+  );
 }
 
 /**
- * Pre-payout status derived from paid periods only.
- *  0 periods → registered_awaiting_second_payment is NOT yet applicable (no confirmed sale);
- *              callers should not create a qualified sale before the first paid period.
- *  1 period  → registered_awaiting_second_payment
- *  2+        → earned (never more than one commission, no renewals)
+ * Pre-payout status derived from paid periods and the sale interval.
+ *  0 periods → not yet a qualified sale
+ *  monthly 1 → registered_awaiting_second_payment
+ *  annual/one-time 1 → earned
+ *  later periods → earned (never more than one commission, no renewals)
  */
-export function deriveSaleStatusFromPaidPeriods(paidPeriodsCount: number): CspSaleStatus | null {
+export function deriveSaleStatusFromPaidPeriods(
+  paidPeriodsCount: number,
+  billingInterval?: string | null,
+): CspSaleStatus | null {
   if (!Number.isInteger(paidPeriodsCount) || paidPeriodsCount < 1) return null;
-  return hasReachedEarnThreshold(paidPeriodsCount)
+  return hasReachedEarnThreshold(paidPeriodsCount, billingInterval)
     ? "earned"
     : "registered_awaiting_second_payment";
 }
 
 /**
  * Commission payable for a sale: the snapshot once earned, else 0.
- * Renewals (paid periods > 2) never increase the amount.
+ * Renewals never increase the amount.
  */
 export function commissionAmountForSale(
-  sale: Pick<QualifiedSale, "paidPeriodsCount" | "snapshotAmount" | "status">,
+  sale: Pick<QualifiedSale, "paidPeriodsCount" | "snapshotAmount" | "status"> & {
+    billingInterval?: string | null;
+  },
 ): number {
   if (sale.status === "reversed" || sale.status === "rejected") return 0;
-  if (!hasReachedEarnThreshold(sale.paidPeriodsCount)) return 0;
+  if (!hasReachedEarnThreshold(sale.paidPeriodsCount, sale.billingInterval)) return 0;
   return sale.snapshotAmount ?? 0;
 }
 
