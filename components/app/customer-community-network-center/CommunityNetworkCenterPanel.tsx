@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import {
   parseCommunityNetworkCenter,
   type CommunityNetworkCenter,
@@ -56,9 +57,17 @@ export function CommunityNetworkCenterPanel({ labels, activeSection }: Props) {
 
   if (!center?.found) {
     return (
-      <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
-        <p className="font-medium">{labels.accessDenied}</p>
-        {center?.error ? <p className="mt-2 text-sm">{center.error}</p> : null}
+      <div className="space-y-4">
+        {activeSection === "knowledge" ? (
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.sections.knowledge}`}
+          />
+        ) : null}
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
+          <p className="font-medium">{labels.accessDenied}</p>
+          {center?.error ? <p className="mt-2 text-sm">{center.error}</p> : null}
+        </div>
       </div>
     );
   }
@@ -80,9 +89,17 @@ export function CommunityNetworkCenterPanel({ labels, activeSection }: Props) {
           <h2 className="text-lg font-semibold text-zinc-900">{sectionTitle}</h2>
           {center.privacyNote ? <p className="mt-1 text-xs text-zinc-500">{center.privacyNote}</p> : null}
         </div>
-        <button type="button" onClick={() => void load()} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50">
-          {labels.refresh}
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {activeSection === "knowledge" ? (
+            <HomeKompisHelpButton
+              label={labels.askKompis}
+              query={`${labels.askKompis}: ${sectionTitle}`}
+            />
+          ) : null}
+          <button type="button" onClick={() => void load()} className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50">
+            {labels.refresh}
+          </button>
+        </div>
       </div>
 
       {activeSection === "overview" ? (

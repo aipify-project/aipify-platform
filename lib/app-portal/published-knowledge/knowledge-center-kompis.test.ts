@@ -47,6 +47,13 @@ for (const file of [
   "app/app/aipify-hosts/knowledge/page.tsx",
   "app/app/desktop/knowledge/page.tsx",
   "components/app/implementation-onboarding-center/ImplementationOnboardingCenterPanel.tsx",
+  "app/app/global-knowledge-exchange-engine/page.tsx",
+  "app/app/aipify-knowledge-discovery-intelligent-search-engine/page.tsx",
+  "app/app/aipify-enterprise-search-universal-knowledge-access-engine/page.tsx",
+  "app/app/aipify-enterprise-knowledge-validation-quality-assurance-engine/page.tsx",
+  "app/app/aipify-mentorship-knowledge-transfer-engine/page.tsx",
+  "app/app/aipify-legacy-preservation-knowledge-continuity-engine/page.tsx",
+  "components/app/customer-community-network-center/CommunityNetworkCenterPanel.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
