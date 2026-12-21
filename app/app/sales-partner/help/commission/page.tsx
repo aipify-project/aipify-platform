@@ -24,7 +24,13 @@ export default async function SalesPartnerHelpCommissionPage() {
                 <h2 className="text-base font-semibold text-[#20283A]">
                   {id === "refunds"
                     ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRefundsTitle")
-                    : t(`${p}.topics.${id}.title`)}
+                    : id === "registration"
+                      ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRegistrationTitle")
+                      : id === "trial"
+                        ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTrialTitle")
+                        : id === "basis"
+                          ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionBasisTitle")
+                          : t(`${p}.topics.${id}.title`)}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#667085]">
                   {id === "monthly"
@@ -39,33 +45,43 @@ export default async function SalesPartnerHelpCommissionPage() {
                             ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRefundsBody")
                             : id === "payout"
                               ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionPayoutBody")
-                              : t(`${p}.topics.${id}.body`)}
+                              : id === "registration"
+                                ? tApp(
+                                    "customerApp.salesPartnerCommercial.approvedSeller.commissionRegistrationBody",
+                                  )
+                                : id === "trial"
+                                  ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTrialBody")
+                                  : id === "basis"
+                                    ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionBasisBody")
+                                    : t(`${p}.topics.${id}.body`)}
                 </p>
               </section>
             ))}
           </div>
-          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${p}.illustrationNote`)}</p>
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+            {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionIllustrationNote")}
+          </p>
           <div className="flex flex-wrap gap-2">
             {pendingHelpLocked ? null : (
               <Link
                 href="/app/sales-partner/commissions"
                 className="inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
               >
-                {t(`${p}.toSettlement`)}
+                {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionToSettlement")}
               </Link>
             )}
             <Link
               href="/app/profile?tab=payout"
               className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
             >
-              {t(`${p}.toPayout`)}
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionToPayout")}
             </Link>
             {pendingHelpLocked ? null : (
               <Link
                 href="/app/sales-partner/pipeline"
                 className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
               >
-                {t(`${p}.toSales`)}
+                {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionToSales")}
               </Link>
             )}
           </div>

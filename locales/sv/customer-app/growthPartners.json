@@ -2219,7 +2219,28 @@
       "salesResultCount": "Visar {shown} av {total}",
       "salesNoMatchTitle": "Ingen försäljning matchar sökningen",
       "salesNoMatchBody": "Rensa sökningen eller filtren för att se registrerade försäljningar.",
-      "salesClearFilters": "Rensa filter"
+      "salesClearFilters": "Rensa filter",
+      "materialsProductUnknown": "Produkt",
+      "materialsUnavailable": "Inte tillgängligt",
+      "toolsAssetsEmptyTitle": "Inga publicerade banners ännu",
+      "toolsAssetsEmptyBody": "Godkända produktbanners visas här per produkt och språk när Aipify publicerar dem. Använd tills vidare din personliga säljlänk med godkänd text.",
+      "toolsLocaleNote": "Marknadsföringsspråk är skilt från språket i appen. Byt språk här för att förhandsvisa material för den marknaden.",
+      "templatesLocaleNote": "Marknadsföringsspråk är skilt från språket i appen. Ofullständiga språk förblir otillgängliga och ersätts aldrig av engelska.",
+      "templatesSendLockedBody": "Förhandsvisning är tillgänglig för godkända mallar. Utskick förblir låst tills säker transport, samtycke och godkännande finns på plats.",
+      "commissionHeroTitle": "Se vad som är registrerat, intjänat och klart för avräkning.",
+      "commissionHeroSupport": "Tidslinjen förklarar statusarna. Den räknar inte fram en ny provision.",
+      "commissionTimelineTitle": "Så rör sig ett sälj",
+      "commissionRegistrationTitle": "Registrering av sälj",
+      "commissionRegistrationBody": "Ett sälj registreras vid den första bekräftade lyckade betalningen.",
+      "commissionTrialTitle": "Provperioder",
+      "commissionTrialBody": "Gratis provperioder räknas aldrig som betalda perioder.",
+      "commissionBasisTitle": "Fast eller procent",
+      "commissionBasisBody": "Ett fast belopp är en engångsprovision. Procent, när den är aktiverad, använder betalt nettobelopp utan moms efter rabatt.",
+      "commissionIllustrationNote": "Belopp som nämns på andra ställen är illustrationer, inte dina aktuella erbjudandepriser.",
+      "commissionToSettlement": "Öppna provisionsöversikt",
+      "commissionToPayout": "Ändra utbetalningsuppgifter",
+      "commissionToSales": "Öppna mina sälj",
+      "gettingStartedLinkBody": "Använd din personliga säljlänk när säljrättigheterna är öppna."
     }
   }
 }

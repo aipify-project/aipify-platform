@@ -139,14 +139,19 @@ export default async function SalesPartnerCommissionsPage() {
 
         <details className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4">
           <summary className="cursor-pointer text-sm font-semibold text-[color:var(--aipify-text-primary)]">
-            {commission.hero.title}
+            {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionHeroTitle")}
           </summary>
           <div className="mt-4 space-y-4">
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{commission.hero.support}</p>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionHeroSupport")}
+            </p>
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">
               {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionLedgerNote")}
             </p>
-            <CommissionStatusTimeline title={commission.timelineTitle} steps={commission.steps} />
+            <CommissionStatusTimeline
+              title={tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineTitle")}
+              steps={commission.steps}
+            />
             <div className="grid gap-3 md:grid-cols-2">
               {rules.map((card) => (
                 <CommissionExplainerCard key={card.id} card={card} />

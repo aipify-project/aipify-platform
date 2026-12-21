@@ -406,7 +406,7 @@ export function SellerMarketingMaterialsCenter({
           </p>
             </>
           )}
-          {phase === "ready" && !writesActivated ? (
+          {phase === "ready" && !writesActivated && !hideHeader ? (
             <div
               className="mt-4 max-w-3xl rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-3"
               role="status"
@@ -420,6 +420,7 @@ export function SellerMarketingMaterialsCenter({
             </div>
           ) : null}
         </div>
+        {hideHeader ? null : (
         <button
           type="button"
           className="inline-flex shrink-0 items-center justify-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 py-2 text-sm font-semibold text-[color:var(--aipify-text-primary)]"
@@ -428,6 +429,7 @@ export function SellerMarketingMaterialsCenter({
         >
           {labels.premium.designSuggestions}
         </button>
+        )}
       </header>
 
       <SharedMarketingSellerCampaignShelf
