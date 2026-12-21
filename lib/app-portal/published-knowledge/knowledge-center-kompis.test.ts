@@ -13,10 +13,14 @@ const knowledgeGaps = readFileSync(
 
 assert.match(knowledgeCenter, /HomeKompisHelpButton/);
 assert.match(knowledgeCenter, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
+assert.match(knowledgeCenter, /labels\.loadError/);
+assert.doesNotMatch(knowledgeCenter, /payload\.error/);
 assert.doesNotMatch(knowledgeCenter, />\s*Retry\s*</);
 assert.doesNotMatch(knowledgeCenter, /Knowledge Evolution/);
 assert.match(knowledgeGaps, /HomeKompisHelpButton/);
 assert.match(knowledgeGaps, /labels\.frequency/);
+assert.match(knowledgeGaps, /labels\.loadError/);
+assert.match(knowledgeGaps, /labels\.retry/);
 assert.doesNotMatch(knowledgeGaps, /Asked \{gap\.frequency_count\} times/);
 
 for (const file of [
@@ -829,5 +833,24 @@ assert.doesNotMatch(supportAssistantSearchRoute, /requestedLocale \?\? appLocale
 assert.match(supportAssistantContextRoute, /matchCustomerActiveLocale/);
 assert.match(supportAssistantContextRoute, /missing_locale_copy/);
 assert.doesNotMatch(supportAssistantContextRoute, /body\.user_language \?\? locale/);
+assert.doesNotMatch(supportAssistantContextRoute, /error\.message/);
+
+const knowledgeCenterRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/route.ts"),
+  "utf8",
+);
+const organizationKnowledgeSearchRoute = readFileSync(
+  join(process.cwd(), "app/api/knowledge/search/route.ts"),
+  "utf8",
+);
+assert.match(knowledgeCenterRoute, /read_failed/);
+assert.doesNotMatch(knowledgeCenterRoute, /error: message/);
+assert.match(organizationKnowledgeSearchRoute, /matchCustomerActiveLocale/);
+assert.match(organizationKnowledgeSearchRoute, /missing_locale_copy/);
+assert.doesNotMatch(organizationKnowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeSearchRoute, /read_failed/);
+assert.doesNotMatch(knowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeAnswerRoute, /read_failed/);
+assert.doesNotMatch(knowledgeAnswerRoute, /error\.message/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

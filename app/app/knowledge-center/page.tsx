@@ -53,6 +53,7 @@ export default async function KnowledgeCenterPage() {
         },
         statuses,
         retry: t("customerApp.portalStructure.knowledge.retry"),
+        loadError: t("customerApp.portalStructure.knowledge.loadErrorTitle"),
         askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
       }}
     />

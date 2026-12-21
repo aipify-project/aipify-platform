@@ -24,6 +24,7 @@ type KnowledgeCenterPanelProps = {
     links: { gaps: string; settings: string; organizationalMemory: string; organizationalLearning: string; knowledgeEvolution: string };
     statuses: Record<string, string>;
     retry: string;
+    loadError: string;
     askKompis: string;
   };
 };
@@ -48,12 +49,11 @@ export function KnowledgeCenterPanel({ labels }: KnowledgeCenterPanelProps) {
     if (res.ok) {
       setCenter(parseKnowledgeCenter(await res.json()));
     } else {
-      const payload = (await res.json()) as { error?: string };
-      setLoadError(typeof payload.error === "string" ? payload.error : "Failed to load Knowledge Center");
+      setLoadError(labels.loadError);
       setCenter(null);
     }
     setLoading(false);
-  }, []);
+  }, [labels.loadError]);
 
   useEffect(() => {
     void refresh();

@@ -10,11 +10,11 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_knowledge_evolution_engine");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to load Knowledge Evolution Engine" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
 
@@ -39,12 +39,12 @@ export async function POST(request: Request) {
         p_action: body.manage_action ?? "approve",
         p_patch: body.patch ?? {},
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "save_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
-    return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+    return NextResponse.json({ error: "invalid_input" }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: "Failed to process knowledge evolution request" }, { status: 500 });
+    return NextResponse.json({ error: "save_failed" }, { status: 500 });
   }
 }

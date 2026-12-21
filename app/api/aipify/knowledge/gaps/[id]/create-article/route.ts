@@ -11,9 +11,9 @@ export async function POST(_request: Request, { params }: Ctx) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("create_article_from_knowledge_gap", { p_gap_id: id });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "create_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Create article failed" }, { status: 500 });
+    return NextResponse.json({ error: "create_failed" }, { status: 500 });
   }
 }

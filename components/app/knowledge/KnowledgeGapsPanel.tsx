@@ -16,6 +16,8 @@ type KnowledgeGapsPanelProps = {
     createFromGap: string;
     dismiss: string;
     frequency: string;
+    loadError: string;
+    retry: string;
     askKompis: string;
   };
 };
@@ -23,22 +25,50 @@ type KnowledgeGapsPanelProps = {
 export function KnowledgeGapsPanel({ labels }: KnowledgeGapsPanelProps) {
   const [gaps, setGaps] = useState<KnowledgeGap[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     const res = await fetch("/api/aipify/knowledge");
     if (res.ok) {
       const center = parseKnowledgeCenter(await res.json());
       setGaps(center.open_gaps);
+    } else {
+      setLoadError(labels.loadError);
+      setGaps([]);
     }
     setLoading(false);
-  }, []);
+  }, [labels.loadError]);
 
   useEffect(() => {
     void refresh();
   }, [refresh]);
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
+
+  if (loadError) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4 p-6">
+        <Link href="/app/knowledge-center" className="text-sm text-indigo-600 hover:underline">{labels.back}</Link>
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <h1 className="text-2xl font-semibold">{labels.title}</h1>
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
+        </div>
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => void refresh()}
+          className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white hover:bg-[#6D28D9]"
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-6">

@@ -34,9 +34,14 @@ export async function GET() {
     const access_state = isDatabaseExecutionError(message)
       ? "database_execution_error"
       : classifyAppPortalError(message);
+    const permissionDenied =
+      access_state === "permission_missing" ||
+      access_state === "entitlement_missing" ||
+      /permission|unauthorized|forbidden/i.test(message);
+    const errorCode = permissionDenied ? "permission_denied" : "read_failed";
     console.error("[aipify/knowledge/settings]", message);
     return NextResponse.json(
-      { error: message, access_state, found: false },
+      { error: errorCode, error_code: errorCode, access_state, found: false },
       { status: rpcErrorStatus(message, access_state) }
     );
   }
@@ -68,9 +73,14 @@ export async function PATCH(request: Request) {
     const access_state = isDatabaseExecutionError(message)
       ? "database_execution_error"
       : classifyAppPortalError(message);
+    const permissionDenied =
+      access_state === "permission_missing" ||
+      access_state === "entitlement_missing" ||
+      /permission|unauthorized|forbidden/i.test(message);
+    const errorCode = permissionDenied ? "permission_denied" : "save_failed";
     console.error("[aipify/knowledge/settings]", message);
     return NextResponse.json(
-      { error: message, access_state, found: false },
+      { error: errorCode, error_code: errorCode, access_state, found: false },
       { status: rpcErrorStatus(message, access_state) }
     );
   }
