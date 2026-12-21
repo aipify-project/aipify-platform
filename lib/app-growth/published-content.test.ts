@@ -177,6 +177,25 @@ assert.notEqual(
   JSON.parse(readFileSync(join(process.cwd(), "locales/no/shell.json"), "utf8")).appGrowth.sellerTitle,
   JSON.parse(readFileSync(join(process.cwd(), "locales/en/shell.json"), "utf8")).appGrowth.sellerTitle,
 );
+const pendingHomeTitles = {
+  en: /under review/i,
+  no: /under behandling/,
+  sv: /under behandling/,
+  da: /under behandling/,
+  es: /en revisión/i,
+  pl: /w trakcie rozpatrywania/,
+  uk: /на розгляді/,
+} as const;
+for (const [locale, pattern] of Object.entries(pendingHomeTitles)) {
+  const title = JSON.parse(readFileSync(join(process.cwd(), `locales/${locale}/shell.json`), "utf8"))
+    .appGrowth.sellerPendingTitle as string;
+  assert.match(title, pattern, `${locale} sellerPendingTitle`);
+  assert.doesNotMatch(
+    title,
+    /in progress|behandlas|en curso|w toku|розглядається|til vurdering/i,
+    `${locale} sellerPendingTitle leftover`,
+  );
+}
 assert.match(
   JSON.parse(readFileSync(join(process.cwd(), "locales/no/customer-app/portalStructure.json"), "utf8"))
     .portalStructure.accountProfile.countryStartBody,

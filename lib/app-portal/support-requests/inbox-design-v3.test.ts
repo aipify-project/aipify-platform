@@ -23,7 +23,6 @@ function loadPortal(locale: string) {
     portalStructure: {
       supportRequests: Record<string, unknown>;
       customerSuccess: { subscriptionRequired: string };
-      accountProfile: { openLicense: string };
     };
   };
 }
@@ -65,9 +64,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(labels.title.length > 2, locale);
   assert.ok(labels.loadErrorTitle.length > 2, locale);
   assert.ok(labels.loadErrorBody.length > 2, locale);
-  assert.ok(labels.loadErrorSubscription.length > 2, locale);
   assert.ok(labels.retry.length > 2, locale);
-  assert.ok(labels.openLicense.length > 2, locale);
   assert.ok(labels.askKompis.length > 2, locale);
   assert.ok(labels.detail.sendReply.length > 2, locale);
   assert.ok(labels.form.submit.length > 2, locale);
