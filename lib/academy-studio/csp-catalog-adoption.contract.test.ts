@@ -8,6 +8,10 @@ const forward = readFileSync(
   join(root, "supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1.sql"),
   "utf8",
 );
+const forwardFix = readFileSync(
+  join(root, "supabase/candidates/20261221140000_academy_studio_csp_catalog_adoption_v1_1.sql"),
+  "utf8",
+);
 const payload = readFileSync(
   join(root, "supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json"),
   "utf8",
@@ -35,4 +39,10 @@ test("adoption SQL preserves Core banks, attempts, and certificates", () => {
   assert.match(forward, /issued_question_locked/);
   assert.doesNotMatch(payload, /answer_key/);
   assert.doesNotMatch(payload, /correct_answer/);
+});
+
+test("adoption V1.1 stores NULL Studio exam count when Core stored count is 0", () => {
+  assert.match(forwardFix, /nullif\(coalesce\(v_csp\.exam_question_count, 0\), 0\)/);
+  assert.doesNotMatch(forwardFix, /exam_question_count = coalesce\(v_csp\.exam_question_count, 0\)/);
+  assert.doesNotMatch(forwardFix, /delete from public\.csp_academy_questions/);
 });
