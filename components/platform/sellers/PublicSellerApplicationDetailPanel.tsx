@@ -14,6 +14,7 @@ import {
   publicSellerApplicationNeedsReview,
   publicSellerCertificationComplete,
   publicSellerDecideRequiresReason,
+  publicSellerProgramApproved,
   publicSellerRegistryBlocksApproval,
   publicSellerSalesRightsGranted,
   type PublicSellerDecideStatus,
@@ -62,10 +63,12 @@ export function PublicSellerApplicationDetailPanel({
   profileId,
   locale,
   labels,
+  environment,
 }: {
   profileId: string;
   locale: string;
   labels: PublicSellerApplicationsLabels;
+  environment: string;
 }) {
   const [phase, setPhase] = useState<Phase>("loading");
   const [detail, setDetail] = useState<Detail | null>(null);
@@ -74,7 +77,7 @@ export function PublicSellerApplicationDetailPanel({
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (): Promise<Detail | null> => {
     setPhase((prev) => (prev === "ready" ? prev : "loading"));
     try {
       const response = await fetch(`/api/platform/sellers/public-applications/${encodeURIComponent(profileId)}`, {
@@ -84,23 +87,25 @@ export function PublicSellerApplicationDetailPanel({
       if (response.status === 401 || response.status === 403) {
         setDetail(null);
         setPhase("forbidden");
-        return;
+        return null;
       }
       if (response.status === 404) {
         setDetail(null);
         setPhase("missing");
-        return;
+        return null;
       }
       if (!response.ok || !body?.ok || !body.application) {
         setDetail(null);
         setPhase("error");
-        return;
+        return null;
       }
       setDetail(body.application);
       setPhase("ready");
+      return body.application;
     } catch {
       setDetail(null);
       setPhase("error");
+      return null;
     }
   }, [profileId]);
 
@@ -129,7 +134,11 @@ export function PublicSellerApplicationDetailPanel({
           idempotency_key: `platform-decide-${detail.profileId}-${status}`,
         }),
       });
-      const body = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      const body = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        partner_status?: string;
+      } | null;
       if (response.status === 503 || body?.error === "decision_unavailable") {
         setNotice(labels.decisionUnavailable);
         return;
@@ -142,9 +151,19 @@ export function PublicSellerApplicationDetailPanel({
         setNotice(labels.decisionFailed);
         return;
       }
-      setNotice(labels.decisionSaved);
       setPending(null);
-      await load();
+      const refreshed = await load();
+      const expectedApproved = status === "approved";
+      const readbackApproved = publicSellerProgramApproved(refreshed?.partnerStatus ?? body.partner_status);
+      if (expectedApproved && !readbackApproved) {
+        setNotice(labels.decisionSavedStatusMismatch);
+        return;
+      }
+      if (refreshed?.partnerStatus && refreshed.partnerStatus !== status && !(status === "approved" && readbackApproved)) {
+        setNotice(labels.decisionSavedStatusMismatch);
+        return;
+      }
+      setNotice(labels.decisionSaved);
     } catch {
       setNotice(labels.decisionFailed);
     } finally {
@@ -397,6 +416,35 @@ export function PublicSellerApplicationDetailPanel({
         open={pending !== null}
         title={pending?.title ?? ""}
         description={pending?.body ?? ""}
+        organization={labels.recruitingOrganization}
+        environment={environment}
+        currentState={labelPublicSellerPartnerStatus(labels, detail?.partnerStatus ?? null)}
+        expectedState={
+          pending?.status === "approved" && detail?.partnerStatus === "suspended"
+            ? labels.confirmReactivateExpected
+            : pending?.status === "approved"
+              ? labels.confirmApproveExpected
+              : pending?.status === "rejected"
+                ? labels.confirmRejectExpected
+                : pending?.status === "needs_information"
+                  ? labels.confirmInfoExpected
+                  : pending?.status === "suspended"
+                    ? labels.confirmSuspendExpected
+                    : (pending?.body ?? "")
+        }
+        consequences={
+          pending?.status === "approved" ? labels.confirmApproveConsequence : (pending?.body ?? "")
+        }
+        requiredPermissions={labels.confirmRequiredPermissionsValue}
+        labels={{
+          organization: labels.confirmOrganization,
+          environment: labels.confirmEnvironment,
+          currentState: labels.confirmCurrentState,
+          expectedState: labels.confirmExpectedState,
+          consequences: labels.confirmConsequences,
+          requiredPermissions: labels.confirmRequiredPermissions,
+          working: labels.confirmWorking,
+        }}
         confirmLabel={labels.confirm}
         cancelLabel={labels.cancel}
         danger={pending?.danger === true}

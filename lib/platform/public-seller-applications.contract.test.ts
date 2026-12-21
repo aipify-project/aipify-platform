@@ -27,7 +27,12 @@ test("platform sellers overview loads public seller applications", () => {
   assert.match(detailPage, /PublicSellerApplicationDetailPanel/);
   assert.match(decide, /decide_platform_public_seller_application/);
   assert.match(decide, /promoteCanonicalCspAfterPublicApproval/);
+  assert.match(decide, /reassertPublicSellerApprovalAfterCspPromote/);
+  assert.match(decide, /fetchPublicSellerApplicationDetail/);
   assert.match(decide, /deliverPublicSellerDecisionEmail/);
+  assert.match(detailApi, /reassertPublicSellerApprovalAfterCspPromote/);
+  assert.match(detail, /decisionSavedStatusMismatch/);
+  assert.match(detail, /confirmApproveConsequence/);
   assert.doesNotMatch(decide, /lastDecisionReason|last_decision_reason/);
   const signup = readFileSync(join(ROOT, "app/api/marketing/growth-partner-signup/route.ts"), "utf8");
   assert.match(signup, /ensureCanonicalCspPartnerForPublicSeller/);
@@ -98,6 +103,20 @@ test("public seller application labels exist in every active platform locale", (
       "registryStatusArchived",
       "registryStatusSuspended",
       "decisionUnavailable",
+      "decisionSavedStatusMismatch",
+      "confirmOrganization",
+      "confirmEnvironment",
+      "confirmCurrentState",
+      "confirmExpectedState",
+      "confirmConsequences",
+      "confirmRequiredPermissions",
+      "confirmWorking",
+      "recruitingOrganization",
+      "environmentProduction",
+      "environmentPreview",
+      "confirmApproveExpected",
+      "confirmApproveConsequence",
+      "confirmRequiredPermissionsValue",
     ]) {
       assert.equal(typeof block[key], "string", `${locale} missing ${key}`);
       assert.ok(String(block[key]).trim(), `${locale} empty ${key}`);

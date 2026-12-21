@@ -86,8 +86,26 @@ export type PublicSellerApplicationsLabels = {
   confirm: string;
   cancel: string;
   decisionSaved: string;
+  decisionSavedStatusMismatch: string;
   decisionUnavailable: string;
   decisionFailed: string;
+  confirmOrganization: string;
+  confirmEnvironment: string;
+  confirmCurrentState: string;
+  confirmExpectedState: string;
+  confirmConsequences: string;
+  confirmRequiredPermissions: string;
+  confirmWorking: string;
+  recruitingOrganization: string;
+  environmentProduction: string;
+  environmentPreview: string;
+  confirmApproveExpected: string;
+  confirmApproveConsequence: string;
+  confirmRejectExpected: string;
+  confirmInfoExpected: string;
+  confirmSuspendExpected: string;
+  confirmReactivateExpected: string;
+  confirmRequiredPermissionsValue: string;
   partnerStatus: Record<string, string>;
   certificationStatus: Record<string, string>;
 };
@@ -206,8 +224,26 @@ export function buildPublicSellerApplicationsLabels(t: Translator): PublicSeller
     confirm: k("confirm"),
     cancel: k("cancel"),
     decisionSaved: k("decisionSaved"),
+    decisionSavedStatusMismatch: k("decisionSavedStatusMismatch"),
     decisionUnavailable: k("decisionUnavailable"),
     decisionFailed: k("decisionFailed"),
+    confirmOrganization: k("confirmOrganization"),
+    confirmEnvironment: k("confirmEnvironment"),
+    confirmCurrentState: k("confirmCurrentState"),
+    confirmExpectedState: k("confirmExpectedState"),
+    confirmConsequences: k("confirmConsequences"),
+    confirmRequiredPermissions: k("confirmRequiredPermissions"),
+    confirmWorking: k("confirmWorking"),
+    recruitingOrganization: k("recruitingOrganization"),
+    environmentProduction: k("environmentProduction"),
+    environmentPreview: k("environmentPreview"),
+    confirmApproveExpected: k("confirmApproveExpected"),
+    confirmApproveConsequence: k("confirmApproveConsequence"),
+    confirmRejectExpected: k("confirmRejectExpected"),
+    confirmInfoExpected: k("confirmInfoExpected"),
+    confirmSuspendExpected: k("confirmSuspendExpected"),
+    confirmReactivateExpected: k("confirmReactivateExpected"),
+    confirmRequiredPermissionsValue: k("confirmRequiredPermissionsValue"),
     partnerStatus: Object.fromEntries(PARTNER_STATUS_KEYS.map((key) => [key, k(`partnerStatus.${key}`)])),
     certificationStatus: Object.fromEntries(
       CERTIFICATION_STATUS_KEYS.map((key) => [key, k(`certificationStatus.${key}`)]),

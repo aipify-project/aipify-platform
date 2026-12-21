@@ -46,6 +46,23 @@ test("full datetime never returns raw ISO", () => {
   assert.match(formatted, /juli/i);
 });
 
+test("naive UTC timestamps without offset keep the same instant as explicit UTC", () => {
+  const naive = formatPlatformDateTimeShort("2026-12-21T00:47:25.584272", {
+    locale: "no",
+    timeZone: "Europe/Oslo",
+    emptyFallback: "—",
+    invalidFallback: "ugyldig",
+  });
+  const explicit = formatPlatformDateTimeShort("2026-12-21T00:47:25.584272Z", {
+    locale: "no",
+    timeZone: "Europe/Oslo",
+    emptyFallback: "—",
+    invalidFallback: "ugyldig",
+  });
+  assert.equal(naive, explicit);
+  assert.match(naive, /01:47/);
+});
+
 test("short datetime stays compact and localized", () => {
   const formatted = formatPlatformDateTimeShort(ISO, {
     locale: "no",

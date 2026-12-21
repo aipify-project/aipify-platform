@@ -21,7 +21,11 @@ function parseInstant(value: string | number | Date | null | undefined): Date | 
   }
   const trimmed = String(value).trim();
   if (!trimmed) return null;
-  const ms = Date.parse(trimmed);
+  // Core often stores UTC timestamps without an offset. Treat those as UTC so
+  // Platform does not render the UTC clock as if it were local time.
+  const normalized =
+    /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed) ? `${trimmed.replace(" ", "T")}Z` : trimmed;
+  const ms = Date.parse(normalized);
   if (Number.isNaN(ms)) return null;
   const date = new Date(ms);
   return Number.isNaN(date.getTime()) ? null : date;

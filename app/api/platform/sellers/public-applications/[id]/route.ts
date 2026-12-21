@@ -10,7 +10,11 @@ import {
   isPublicSellerProfileId,
 } from "@/lib/platform/public-seller-application-detail";
 import { createClient } from "@/lib/supabase/server";
-import { promoteCanonicalCspAfterPublicApproval } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  promoteCanonicalCspAfterPublicApproval,
+  reassertPublicSellerApprovalAfterCspPromote,
+} from "@/lib/platform/public-seller-canonical-csp";
+import { publicSellerProgramApproved } from "@/lib/platform/public-seller-application-review";
 
 export const runtime = "nodejs";
 
@@ -27,7 +31,13 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
       return NextResponse.json({ ok: false, error: "not_found" }, { status: 404, headers: NO_STORE });
     }
 
+    const before = await fetchPublicSellerApplicationDetail(id);
+    const approvedBefore =
+      before.kind === "found" && publicSellerProgramApproved(before.detail.partnerStatus);
     await promoteCanonicalCspAfterPublicApproval({ supabase, profileId: id });
+    if (approvedBefore) {
+      await reassertPublicSellerApprovalAfterCspPromote({ supabase, profileId: id });
+    }
     const result = await fetchPublicSellerApplicationDetail(id);
     if (result.kind === "not_found") {
       return NextResponse.json({ ok: false, error: "not_found" }, { status: 404, headers: NO_STORE });
