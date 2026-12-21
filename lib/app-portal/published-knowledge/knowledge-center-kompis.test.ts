@@ -66,4 +66,24 @@ const desktopKnowledge = readFileSync(
 assert.doesNotMatch(desktopKnowledge, /Open Knowledge Center/);
 assert.match(desktopKnowledge, /customerApp\.portalStructure\.nav\.knowledgeCenter/);
 
+const packKnowledgePanel = readFileSync(
+  join(process.cwd(), "components/app/business-pack-knowledge-engine/BusinessPackKnowledgeCenterPanel.tsx"),
+  "utf8",
+);
+const packKnowledgePage = readFileSync(
+  join(process.cwd(), "app/app/marketplace/packs/[packKey]/knowledge/page.tsx"),
+  "utf8",
+);
+const packKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/business-pack-knowledge-engine/center/route.ts"),
+  "utf8",
+);
+assert.match(packKnowledgePage, /initialLocale=\{locale\}/);
+assert.match(packKnowledgePanel, /useState\(initialLocale\)/);
+assert.match(packKnowledgePanel, /fetchClientActiveLocales/);
+assert.doesNotMatch(packKnowledgePanel, /useState<PackLocale>\("en"\)/);
+assert.doesNotMatch(packKnowledgePanel, /\["en", "no", "sv", "da"\]/);
+assert.match(packKnowledgeRoute, /getLocale/);
+assert.doesNotMatch(packKnowledgeRoute, /\?\? "en"/);
+
 console.log("knowledge-center-kompis.test.ts: ok");

@@ -11,14 +11,17 @@ import {
   parseBusinessPackKnowledgeCenter,
   type BusinessPackKnowledgeCenter,
   type KnowledgeArticle,
-  type PackLocale,
 } from "@/lib/aipify/business-pack-knowledge-engine";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
 
 type Props = {
   packKey: string;
   labels: Record<string, string>;
+  initialLocale: string;
   initialContext?: string | null;
 };
+
+type PackLocaleOption = { id: string; nativeName: string };
 
 function ArticleCard({
   article,
@@ -100,15 +103,43 @@ function ArticleCard({
   );
 }
 
-export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialContext }: Props) {
+export function BusinessPackKnowledgeCenterPanel({
+  packKey,
+  labels,
+  initialLocale,
+  initialContext,
+}: Props) {
   const [center, setCenter] = useState<BusinessPackKnowledgeCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const [locale, setLocale] = useState<PackLocale>("en");
+  const [locale, setLocale] = useState(initialLocale);
+  const [localeOptions, setLocaleOptions] = useState<PackLocaleOption[]>([
+    { id: initialLocale, nativeName: initialLocale },
+  ]);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setLocale(initialLocale);
+  }, [initialLocale]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      setLocaleOptions(
+        locales.map((row) => ({
+          id: row.id,
+          nativeName: row.nativeName,
+        })),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -224,13 +255,23 @@ export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialConte
           />
           <select
             value={locale}
-            onChange={(e) => setLocale(e.target.value as PackLocale)}
+            onChange={(e) => setLocale(e.target.value)}
             className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
             aria-label={labels.language}
           >
-            {(center.definition.supported_locales ?? ["en", "no", "sv", "da"]).map((loc) => (
-              <option key={loc} value={loc}>{loc.toUpperCase()}</option>
-            ))}
+            {(() => {
+              const packLocales = center.definition.supported_locales ?? [];
+              const source = packLocales.length > 0 ? packLocales : localeOptions.map((row) => row.id);
+              const ids = source.includes(locale) ? source : [locale, ...source];
+              return ids.map((loc) => {
+                const named = localeOptions.find((row) => row.id === loc);
+                return (
+                  <option key={loc} value={loc}>
+                    {named?.nativeName ?? loc}
+                  </option>
+                );
+              });
+            })()}
           </select>
           <button
             type="button"

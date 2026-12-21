@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBusinessPackKnowledgeCenter } from "@/lib/core/business-pack-knowledge-engine";
 import { parseBusinessPackKnowledgeCenter } from "@/lib/aipify/business-pack-knowledge-engine/parse";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
@@ -15,7 +16,7 @@ export async function GET(request: Request) {
 
     const data = await getBusinessPackKnowledgeCenter(supabase, {
       packKey,
-      locale: url.searchParams.get("locale") ?? "en",
+      locale: (url.searchParams.get("locale") ?? "").trim() || (await getLocale()),
       search: url.searchParams.get("search"),
       category: url.searchParams.get("category"),
       contextSurface: url.searchParams.get("context"),

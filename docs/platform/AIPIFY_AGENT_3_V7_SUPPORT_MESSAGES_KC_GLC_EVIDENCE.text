@@ -66,6 +66,10 @@ Unauthenticated Production: active-locales, academy languages, and Knowledge Cen
 Merge 4243bc4e8c425eeb8e46c84c3fe5b8a2db64c92d is Production-ready on both Vercel projects.
 Unauthenticated Production: active-locales, academy-studio languages, and Knowledge Center locales 401; seller contact, support requests, support history, support knowledge, getting started, success center, customer success, customer health, Knowledge Center, Knowledge Gaps, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
 
+#1399 LIVE
+Merge a4b4e0b7a80c7186c08d2cc063b3654233ff78aa is Production-ready on both Vercel projects.
+Unauthenticated Production: active-locales, academy-studio languages, and Knowledge Center locales 401; seller contact, support requests, support history, support knowledge, getting started, success center, customer success, customer health, Knowledge Center, Knowledge Gaps, seller messages, Customer Academy, Knowledge Fabric, desktop knowledge, global knowledge exchange, and learning 307 to login; aipify.ai and app.aipify.ai 200.
+
 ORDINARY CONTINUATION WHILE PRODUCTION BUILT
 Seller decision and confirmation mail keep a stored well-formed recipient locale and fail closed when localized copy is missing.
 Swedish, Danish, Polish, Ukrainian, and Spanish seller mail status labels are localized.
@@ -104,6 +108,7 @@ Customer Academy, pack knowledge, Knowledge Fabric, Hosts knowledge, desktop kno
 Desktop knowledge uses the localized Knowledge Center name instead of English-only link text.
 APP Knowledge Center keeps the requested or session locale and marks a missing article translation instead of preferring Norwegian or inventing English.
 Remaining APP knowledge engines and community knowledge open Kompis with the visible page title.
+Pack Knowledge Center starts on the current session locale and uses Global Language Center names instead of English-only bootstrap.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
