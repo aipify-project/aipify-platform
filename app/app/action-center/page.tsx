@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { ActionCenterPanel } from "@/components/app/action-center/ActionCenterPanel";
 import { buildApprovalDelegationLabels } from "@/lib/action-center-approval";
 import { buildExecutionCoordinationLabels } from "@/lib/action-center-execution";
@@ -10,8 +11,10 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function ActionCenterPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["commandCenter"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["commandCenter", "portalStructure"]);
   const t = createTranslator(dict);
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
+  const title = t("customerApp.actionCenter.title");
 
   const riskLabels = Object.fromEntries(
     RISK_LEVELS.map((level) => [level, t(`customerApp.actionCenter.riskLevels.${level}`)])
@@ -24,9 +27,16 @@ export default async function ActionCenterPage() {
   );
 
   return (
+    <div className="space-y-4">
+      <div className="flex justify-end px-6 pt-6">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${title}`}
+        />
+      </div>
     <ActionCenterPanel
       labels={{
-        title: t("customerApp.actionCenter.title"),
+        title,
         subtitle: t("customerApp.actionCenter.subtitle"),
         loading: t("customerApp.actionCenter.loading"),
         back: t("customerApp.actionCenter.back"),
@@ -83,5 +93,6 @@ export default async function ActionCenterPage() {
       executionLabels={buildExecutionCoordinationLabels(t)}
       portfolioLabels={buildStrategicInitiativePortfolioLabels(t)}
     />
+    </div>
   );
 }

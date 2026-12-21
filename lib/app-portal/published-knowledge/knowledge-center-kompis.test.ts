@@ -42,9 +42,10 @@ for (const file of [
   "app/app/knowledge-fabric/layout.tsx",
   "components/app/knowledge-fabric-center/KnowledgeFabricCenterPanel.tsx",
   "app/app/business-pack-knowledge-engine/page.tsx",
-  "components/app/business-pack-knowledge-engine/BusinessPackKnowledgeCenterPanel.tsx",
+  "app/app/marketplace/layout.tsx",
   "components/app/app-portal/CustomerAcademyPanel.tsx",
-  "app/app/aipify-hosts/knowledge/page.tsx",
+  "app/app/aipify-hosts/layout.tsx",
+  "app/app/academy/layout.tsx",
   "app/app/desktop/knowledge/page.tsx",
   "components/app/implementation-onboarding-center/ImplementationOnboardingCenterPanel.tsx",
   "app/app/global-knowledge-exchange-engine/page.tsx",
@@ -199,6 +200,15 @@ for (const file of [
   "app/app/inventory/layout.tsx",
   "app/app/settings/business-packs/layout.tsx",
   "app/app/services/layout.tsx",
+  "app/app/action-center/page.tsx",
+  "app/app/approvals/page.tsx",
+  "app/app/skills/layout.tsx",
+  "app/app/notifications/page.tsx",
+  "app/app/installations/page.tsx",
+  "app/app/presence/page.tsx",
+  "app/app/licenses/page.tsx",
+  "app/app/settings/developer/page.tsx",
+  "app/app/settings/sales-partner/onboarding/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
