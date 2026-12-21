@@ -47,8 +47,7 @@ export function PartnerSuccessEngineDashboardPanel({ labels }: Props) {
       }),
     });
     if (!res.ok) {
-      const body = (await res.json()) as { error?: string };
-      setActionError(body.error ?? labels.createFailed);
+      setActionError(labels.createFailed);
     } else {
       setPartnerName("");
       await load();
@@ -65,8 +64,7 @@ export function PartnerSuccessEngineDashboardPanel({ labels }: Props) {
       body: JSON.stringify({}),
     });
     if (!res.ok) {
-      const body = (await res.json()) as { error?: string };
-      setActionError(body.error ?? labels.exportFailed);
+      setActionError(labels.exportFailed);
     }
     setExporting(false);
   };
