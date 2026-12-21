@@ -10,8 +10,11 @@ import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import {
   buildSellerSalesProductsModel,
   filterSellerSalesRowsByCompanyNav,
+  groupSellerSalesRowsForSelectedInterval,
   resolveSellerFamilyTitle,
+  type SellerCommissionIntervalCell,
   type SellerProductAvailabilityStatus,
+  type SellerSalesProductDisplayRow,
   type SellerSalesProductInput,
   type SellerSalesProductRow,
 } from "@/lib/sales-partner-commercial-product/seller-sales-products";
@@ -184,20 +187,11 @@ export function SalesPartnerSellerSalesProductsPanel({
 
   const filteredRows = useMemo(() => {
     const byCompany = filterSellerSalesRowsByCompanyNav(model.rows, navTab);
-    const hasIntervalRows = byCompany.some(
-      (row) => row.billingInterval === "month" || row.billingInterval === "year",
-    );
-    if (!hasIntervalRows) return byCompany;
-    return byCompany.filter(
-      (row) =>
-        row.billingInterval === billingInterval ||
-        row.billingInterval === "one_time" ||
-        row.billingInterval == null,
-    );
+    return groupSellerSalesRowsForSelectedInterval(byCompany, billingInterval);
   }, [model.rows, billingInterval, navTab]);
 
   const familyGroups = useMemo(() => {
-    const map = new Map<string, SellerSalesProductRow[]>();
+    const map = new Map<string, SellerSalesProductDisplayRow[]>();
     for (const row of filteredRows) {
       const key = sellerProductFamilyGroupKey(row.companyId, row.productKey);
       const list = map.get(key) ?? [];
@@ -378,7 +372,7 @@ export function SalesPartnerSellerSalesProductsPanel({
     );
   }
 
-  function commissionCell(row: SellerSalesProductRow) {
+  function commissionBlockedCopy() {
     if (
       aipifyLifecycle === "not_applied" ||
       aipifyLifecycle === "application_pending" ||
@@ -390,37 +384,99 @@ export function SalesPartnerSellerSalesProductsPanel({
     if (!model.trackingReady) {
       return labels.sellerProductsCommissionDataUnavailable;
     }
-    if (row.commissionStatus === "zero") {
+    return null;
+  }
+
+  function commissionIntervalCell(
+    cell: SellerCommissionIntervalCell,
+    options?: { emphasizeAnnual?: boolean },
+  ) {
+    const blocked = commissionBlockedCopy();
+    if (blocked) return blocked;
+    if (!cell.variantPresent) {
       return (
-        <div className="space-y-0.5">
-          <p className="font-semibold text-[color:var(--aipify-text-primary)]">
-            {labels.sellerProductsCommissionZero}
-          </p>
-        </div>
+        <span className="text-[color:var(--aipify-text-muted)]" aria-label={labels.sellerProductsNoIntervalVariant}>
+          —
+        </span>
       );
     }
-    if (row.commissionStatus === "configured") {
+    if (cell.readFailed) {
+      return labels.sellerProductsCommissionDataUnavailable;
+    }
+    if (cell.status === "zero") {
       return (
         <div className="space-y-0.5">
-          <p className="font-semibold text-[color:var(--aipify-text-primary)]">
-            {row.commissionLabel}
+          <p
+            className={`font-semibold ${
+              options?.emphasizeAnnual
+                ? "text-emerald-700"
+                : "text-[color:var(--aipify-text-primary)]"
+            }`}
+          >
+            {cell.zeroLabel || labels.sellerProductsCommissionZero}
           </p>
-          {row.commissionFrequencyKey ? (
+          {cell.frequencyKey ? (
             <p className="text-xs text-[color:var(--aipify-text-muted)]">
-              {row.commissionFrequencyKey === "recurring"
+              {cell.frequencyKey === "recurring"
                 ? labels.sellerProductsCommissionFrequencyRecurring
                 : labels.sellerProductsCommissionFrequencyOneTime}
             </p>
           ) : null}
-          {row.earningTrigger ? (
+          {cell.earningTrigger ? (
             <p className="text-xs text-[color:var(--aipify-text-muted)]">
-              {labels.productCommissionTriggers[row.earningTrigger] ?? row.earningTrigger}
+              {labels.productCommissionTriggers[cell.earningTrigger] ?? cell.earningTrigger}
+            </p>
+          ) : null}
+        </div>
+      );
+    }
+    if (cell.status === "configured") {
+      return (
+        <div className="space-y-0.5">
+          <p
+            className={`font-semibold ${
+              options?.emphasizeAnnual
+                ? "text-emerald-700"
+                : "text-[color:var(--aipify-text-primary)]"
+            }`}
+          >
+            {cell.amountLabel}
+          </p>
+          {cell.frequencyKey ? (
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {cell.frequencyKey === "recurring"
+                ? labels.sellerProductsCommissionFrequencyRecurring
+                : labels.sellerProductsCommissionFrequencyOneTime}
+            </p>
+          ) : null}
+          {cell.earningTrigger ? (
+            <p className="text-xs text-[color:var(--aipify-text-muted)]">
+              {labels.productCommissionTriggers[cell.earningTrigger] ?? cell.earningTrigger}
             </p>
           ) : null}
         </div>
       );
     }
     return labels.sellerProductsValueUnavailable;
+  }
+
+  function commissionCell(row: SellerSalesProductDisplayRow) {
+    return (
+      <div className="grid grid-cols-2 gap-3">
+        <div>
+          <p className="text-xs text-[color:var(--aipify-text-muted)] md:hidden">
+            {labels.sellerProductsColCommissionMonth}
+          </p>
+          {commissionIntervalCell(row.monthCommission)}
+        </div>
+        <div>
+          <p className="text-xs text-[color:var(--aipify-text-muted)] md:hidden">
+            {labels.sellerProductsColCommissionYear}
+          </p>
+          {commissionIntervalCell(row.yearCommission, { emphasizeAnnual: true })}
+        </div>
+      </div>
+    );
   }
 
   const sellerActionLabels: SellerProductActionLabels = {
@@ -937,20 +993,28 @@ export function SalesPartnerSellerSalesProductsPanel({
                     <caption className="sr-only">{familyHeading}</caption>
                     <thead>
                       <tr className="border-b border-[color:var(--aipify-border)] text-[color:var(--aipify-text-secondary)]">
-                        <th scope="col" className="px-3 py-2 font-medium">
+                        <th scope="col" rowSpan={2} className="px-3 py-2 font-medium align-bottom">
                           {labels.sellerProductsColName}
                         </th>
-                        <th scope="col" className="px-3 py-2 font-medium">
+                        <th scope="col" rowSpan={2} className="px-3 py-2 font-medium align-bottom">
                           {labels.sellerProductsColPrice}
                         </th>
-                        <th scope="col" className="px-3 py-2 font-medium">
+                        <th scope="colgroup" colSpan={2} className="px-3 py-2 text-center font-medium">
                           {labels.sellerProductsColCommission}
                         </th>
-                        <th scope="col" className="px-3 py-2 font-medium">
+                        <th scope="col" rowSpan={2} className="px-3 py-2 font-medium align-bottom">
                           {labels.sellerProductsColLink}
                         </th>
-                        <th scope="col" className="px-3 py-2 font-medium">
+                        <th scope="col" rowSpan={2} className="px-3 py-2 font-medium align-bottom">
                           <span className="sr-only">{labels.sellerProductsColActions}</span>
+                        </th>
+                      </tr>
+                      <tr className="border-b border-[color:var(--aipify-border)] text-[color:var(--aipify-text-secondary)]">
+                        <th scope="col" className="px-3 py-2 font-medium">
+                          {labels.sellerProductsColCommissionMonth}
+                        </th>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                          {labels.sellerProductsColCommissionYear}
                         </th>
                       </tr>
                     </thead>
@@ -993,7 +1057,14 @@ export function SalesPartnerSellerSalesProductsPanel({
                           <td className="px-3 py-3 text-[color:var(--aipify-text-secondary)]">
                             {row.referencePriceLabel ?? labels.sellerProductsValueUnavailable}
                           </td>
-                          <td className="px-3 py-3">{commissionCell(row)}</td>
+                          <td className="px-3 py-3">
+                            {commissionIntervalCell(row.monthCommission)}
+                          </td>
+                          <td className="px-3 py-3">
+                            {commissionIntervalCell(row.yearCommission, {
+                              emphasizeAnnual: true,
+                            })}
+                          </td>
                           <td className="px-3 py-3">{linkCell(row)}</td>
                           <td className="px-3 py-3 text-right">{actionsCell(row)}</td>
                         </tr>

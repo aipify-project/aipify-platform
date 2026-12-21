@@ -82,6 +82,10 @@ export type SellerSalesProductRow = {
   commissionConfigured: boolean;
   /** Distinguishes configured 0 from missing Core commission configuration. */
   commissionStatus: SellerCommissionDisplayStatus;
+  /** ISO currency from Core — used to format explicit zero without inventing amounts. */
+  currency: string;
+  /** Localized explicit-zero amount, e.g. 0 kr. Empty when commission is not an explicit zero. */
+  commissionZeroLabel: string;
   /**
    * Only when Core commission is configured — never the draft default
    * `first_confirmed_payment` alone.
@@ -213,6 +217,26 @@ export function formatSellerFacingCommissionLabel(input: {
   return "";
 }
 
+/** Explicit configured zero — never used for missing or failed commission reads. */
+export function formatSellerFacingZeroCommissionLabel(input: {
+  mode: ProductCommissionRegisterDraft["mode"];
+  currency: string;
+  locale?: string;
+}): string {
+  if (input.mode === "percent") {
+    return formatSellerFacingAmount(0, input.locale, {
+      style: "percent",
+      maximumFractionDigits: 2,
+    });
+  }
+  if (!input.currency.trim()) return "";
+  return formatSellerFacingAmount(0, input.locale, {
+    style: "currency",
+    currency: input.currency,
+    maximumFractionDigits: 0,
+  });
+}
+
 export function sellerCommissionFrequencyKey(
   earningTrigger: ProductCommissionRegisterDraft["earningTrigger"] | null,
 ): "one_time" | "recurring" | null {
@@ -341,6 +365,14 @@ export function buildSellerSalesProductsModel(input: {
             earningTrigger: p.draft.earningTrigger,
             locale,
           });
+    const commissionZeroLabel =
+      commissionVisible && commissionStatus === "zero"
+        ? formatSellerFacingZeroCommissionLabel({
+            mode: p.draft.mode,
+            currency: p.draft.currency,
+            locale,
+          })
+        : "";
     const companyId = p.companyId?.trim() || SELLER_COMPANY_NAV_AIPIFY_ID;
     const productKey = p.id.includes("::") ? p.id.split("::")[0] ?? p.id : p.id;
     const variantKey = parseVariantKey(p.id);
@@ -458,6 +490,8 @@ export function buildSellerSalesProductsModel(input: {
       commissionFrequencyKey: sellerCommissionFrequencyKey(earningTrigger),
       commissionConfigured: commissionStatus !== "missing",
       commissionStatus,
+      currency: p.draft.currency,
+      commissionZeroLabel,
       earningTrigger,
       billingInterval,
       variantKey,
@@ -494,4 +528,130 @@ export function filterSellerSalesRowsByCompanyNav(
   tab: SellerCompanyNavTab,
 ): SellerSalesProductRow[] {
   return rows.filter((row) => sellerProductMatchesCompanyNav(row.companyId, tab));
+}
+
+export type SellerCommissionIntervalCell = {
+  interval: "month" | "year";
+  variantPresent: boolean;
+  readFailed: boolean;
+  status: SellerCommissionDisplayStatus;
+  amountLabel: string;
+  zeroLabel: string;
+  frequencyKey: "one_time" | "recurring" | null;
+  earningTrigger: ProductCommissionRegisterDraft["earningTrigger"] | null;
+};
+
+export type SellerSalesProductDisplayRow = SellerSalesProductRow & {
+  selectedInterval: "month" | "year";
+  monthCommission: SellerCommissionIntervalCell;
+  yearCommission: SellerCommissionIntervalCell;
+};
+
+function sellerSalesVariantGroupKey(row: SellerSalesProductRow): string {
+  return `${row.companyId}::${row.productKey}::${row.variantKey ?? ""}`;
+}
+
+function intervalCellFromRow(
+  interval: "month" | "year",
+  row: SellerSalesProductRow | undefined,
+): SellerCommissionIntervalCell {
+  if (!row) {
+    return {
+      interval,
+      variantPresent: false,
+      readFailed: false,
+      status: "missing",
+      amountLabel: "",
+      zeroLabel: "",
+      frequencyKey: null,
+      earningTrigger: null,
+    };
+  }
+  const readFailed =
+    row.availabilityStatus === "variants_unavailable" ||
+    row.availabilityStatus === "data_unavailable";
+  return {
+    interval,
+    variantPresent: true,
+    readFailed,
+    status: row.commissionStatus,
+    amountLabel: row.commissionLabel,
+    zeroLabel: row.commissionZeroLabel,
+    frequencyKey: row.commissionFrequencyKey,
+    earningTrigger: row.earningTrigger,
+  };
+}
+
+function selectedIntervalRow(
+  group: readonly SellerSalesProductRow[],
+  selectedInterval: "month" | "year",
+): SellerSalesProductRow | null {
+  const exact = group.find((row) => row.billingInterval === selectedInterval);
+  if (exact) return exact;
+  const oneTime = group.find((row) => row.billingInterval === "one_time");
+  if (oneTime) return oneTime;
+  const unspecified = group.find((row) => row.billingInterval == null);
+  if (unspecified) return unspecified;
+  return null;
+}
+
+/**
+ * Keep one product row per company/package. Price and sales link follow the
+ * selected billing period; month and year commission stay visible together.
+ */
+export function groupSellerSalesRowsForSelectedInterval(
+  rows: readonly SellerSalesProductRow[],
+  selectedInterval: "month" | "year",
+): SellerSalesProductDisplayRow[] {
+  const groups = new Map<string, SellerSalesProductRow[]>();
+  for (const row of rows) {
+    const key = sellerSalesVariantGroupKey(row);
+    const list = groups.get(key) ?? [];
+    list.push(row);
+    groups.set(key, list);
+  }
+
+  const display: SellerSalesProductDisplayRow[] = [];
+  for (const group of groups.values()) {
+    const monthRow =
+      group.find((row) => row.billingInterval === "month") ??
+      group.find((row) => row.billingInterval === "one_time") ??
+      group.find((row) => row.billingInterval == null);
+    const yearRow = group.find((row) => row.billingInterval === "year");
+    const selected = selectedIntervalRow(group, selectedInterval);
+    const fallback = selected ?? monthRow ?? yearRow ?? group[0];
+    if (!fallback) continue;
+
+    const selectedMissing = selected == null;
+    display.push({
+      ...fallback,
+      selectedInterval,
+      billingInterval: selected?.billingInterval ?? fallback.billingInterval,
+      referencePriceLabel: selectedMissing ? null : selected.referencePriceLabel,
+      productLinkPath: selectedMissing ? "" : selected.productLinkPath,
+      canPromote: selectedMissing ? false : selected.canPromote,
+      promoteBlockReason: selectedMissing
+        ? fallback.promoteBlockReason ?? "not_enabled"
+        : selected.promoteBlockReason,
+      availabilityStatus: selectedMissing
+        ? fallback.availabilityStatus === "certification_required"
+          ? "certification_required"
+          : "not_enabled_for_seller_sales"
+        : selected.availabilityStatus,
+      productId: selected?.productId ?? fallback.productId,
+      name: selected?.name ?? fallback.name,
+      monthCommission: intervalCellFromRow("month", monthRow),
+      yearCommission: intervalCellFromRow("year", yearRow),
+    });
+  }
+
+  display.sort((a, b) => {
+    if (a.companyId !== b.companyId) return a.companyId.localeCompare(b.companyId);
+    const fa = sellerCatalogFamilySortKey(a.productKey);
+    const fb = sellerCatalogFamilySortKey(b.productKey);
+    if (fa !== fb) return fa - fb;
+    if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+    return a.name.localeCompare(b.name);
+  });
+  return display;
 }

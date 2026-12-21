@@ -453,6 +453,9 @@ export type SalesPartnerCommercialLabels = {
   sellerProductsColName: string;
   sellerProductsColPrice: string;
   sellerProductsColCommission: string;
+  sellerProductsColCommissionMonth: string;
+  sellerProductsColCommissionYear: string;
+  sellerProductsNoIntervalVariant: string;
   sellerProductsColLink: string;
   sellerProductsColActions: string;
   sellerProductsLinkUnavailable: string;
@@ -1723,6 +1726,9 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     sellerProductsColName: t(`${NS}.sellerProducts.colName`),
     sellerProductsColPrice: t(`${NS}.sellerProducts.colPrice`),
     sellerProductsColCommission: t(`${NS}.sellerProducts.colCommission`),
+    sellerProductsColCommissionMonth: t(`${NS}.sellerProducts.colCommissionMonth`),
+    sellerProductsColCommissionYear: t(`${NS}.sellerProducts.colCommissionYear`),
+    sellerProductsNoIntervalVariant: t(`${NS}.sellerProducts.noIntervalVariant`),
     sellerProductsColLink: t(`${NS}.sellerProducts.colLink`),
     sellerProductsColActions: t(`${NS}.sellerProducts.colActions`),
     sellerProductsLinkUnavailable: t(`${NS}.sellerProducts.linkUnavailable`),
