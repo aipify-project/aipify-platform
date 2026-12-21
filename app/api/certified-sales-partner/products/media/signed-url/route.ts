@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createChannelProductMediaSignedUrl } from "@/lib/product-catalog/product-media-signed-url";
 import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -30,7 +31,12 @@ export async function POST(request: Request) {
           ? body.productKey.trim().toLowerCase()
           : "";
     const locale =
-      typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "en";
+      typeof body.locale === "string" && body.locale.trim()
+        ? body.locale.trim().toLowerCase()
+        : (await getLocale());
+    if (!locale) {
+      return NextResponse.json({ ok: false, error: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
+    }
     const kind =
       typeof body.kind === "string" ? body.kind.trim().toLowerCase() : "";
 

@@ -138,7 +138,7 @@ export function parseApprovedProductContent(raw: unknown): ApprovedProductConten
     productKey,
     channel: channelRaw,
     contentMissing: asBool(root.content_missing ?? root.contentMissing) === true,
-    requestedLocale: asString(root.requested_locale ?? root.requestedLocale) ?? "en",
+    requestedLocale: asString(root.requested_locale ?? root.requestedLocale) ?? "",
     locale: localeRaw && isProductContentLocale(localeRaw) ? localeRaw : null,
     title: asString(root.title),
     tagline: asString(root.tagline),
