@@ -59,7 +59,7 @@ export async function dispatchSupportIntakeEmails(input: {
   rpc?: RpcClient;
 }): Promise<SupportIntakeEmailDispatchResult> {
   const customerEmail = normalizeSupportRecipientEmail(input.contactEmail ?? "");
-  const locale = input.locale ?? "en";
+  const locale = input.locale?.trim() || "";
   const subjectLine = (input.subject ?? "").trim().slice(0, 160);
 
   let customerConfirmation: SupportIntakeEmailDispatchResult["customerConfirmation"] = {
