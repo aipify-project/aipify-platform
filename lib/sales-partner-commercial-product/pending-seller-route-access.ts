@@ -31,6 +31,15 @@ function registryCancelled(profile: PendingSellerRouteProfile): boolean {
   );
 }
 
+const PENDING_HELP_OPERATIONAL_SECTION_IDS = new Set([
+  "academy",
+  "salesLinks",
+  "payouts",
+  "materials",
+]);
+
+const PENDING_HELP_OPEN_GETTING_STARTED_STEPS = new Set(["identity", "payout"]);
+
 /** Pending public applicants may see status, support, invite accept, and shared notifications. */
 export function isPendingSellerSupportPath(pathname: string | null | undefined): boolean {
   const path = pathOnly(pathname);
@@ -62,6 +71,21 @@ export function pendingSellerOperationalRouteLocked(
 export function sellerApplicationVisibleStatusKey(status: string | null | undefined): string {
   const value = (status ?? "pending").trim().toLowerCase() || "pending";
   return REVIEW_DISPLAY_AS_PENDING.has(value) ? "pending" : value;
+}
+
+/** Pending help may explain later seller steps without offering operational CTAs. */
+export function hidePendingSellerHelpOperationalCtas<
+  T extends { id: string; href?: string; cta?: string },
+>(sections: T[]): T[] {
+  return sections.map((section) =>
+    PENDING_HELP_OPERATIONAL_SECTION_IDS.has(section.id)
+      ? { ...section, href: undefined, cta: undefined }
+      : section,
+  );
+}
+
+export function pendingSellerGettingStartedStepOpen(stepId: string): boolean {
+  return PENDING_HELP_OPEN_GETTING_STARTED_STEPS.has(stepId);
 }
 
 /** Pending review uses the same customer label as profile and sidebar. */

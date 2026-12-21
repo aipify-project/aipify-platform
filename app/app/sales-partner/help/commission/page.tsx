@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
+import { loadAppPendingSellerHelpLocked } from "@/lib/sales-partner-commercial-product/load-app-pending-seller-help-gate";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
 
 const TOPICS = ["registration", "monthly", "yearly", "oneTime", "trial", "renewals", "basis", "refunds", "payout"] as const;
 
 export default async function SalesPartnerHelpCommissionPage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/help/commission");
+  const pendingHelpLocked = await loadAppPendingSellerHelpLocked();
   return renderAppSellerSection({
     titleKey: "helpCommissionTitle",
     subtitleKey: "helpCommissionIntro",
@@ -44,24 +46,28 @@ export default async function SalesPartnerHelpCommissionPage() {
           </div>
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${p}.illustrationNote`)}</p>
           <div className="flex flex-wrap gap-2">
-            <Link
-              href="/app/sales-partner/commissions"
-              className="inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
-            >
-              {t(`${p}.toSettlement`)}
-            </Link>
+            {pendingHelpLocked ? null : (
+              <Link
+                href="/app/sales-partner/commissions"
+                className="inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white"
+              >
+                {t(`${p}.toSettlement`)}
+              </Link>
+            )}
             <Link
               href="/app/profile?tab=payout"
               className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
             >
               {t(`${p}.toPayout`)}
             </Link>
-            <Link
-              href="/app/sales-partner/pipeline"
-              className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
-            >
-              {t(`${p}.toSales`)}
-            </Link>
+            {pendingHelpLocked ? null : (
+              <Link
+                href="/app/sales-partner/pipeline"
+                className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 text-sm font-semibold text-[#7C3AED]"
+              >
+                {t(`${p}.toSales`)}
+              </Link>
+            )}
           </div>
         </article>
       );

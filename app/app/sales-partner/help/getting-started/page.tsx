@@ -1,11 +1,13 @@
 import { CertifiedSalesPartnerGettingStartedPanel } from "@/components/partners-portal/CertifiedSalesPartnerGettingStartedPanel";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
+import { loadAppPendingSellerHelpLocked } from "@/lib/sales-partner-commercial-product/load-app-pending-seller-help-gate";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
 
 const STEP_IDS = ["identity", "payout", "academy", "link", "materials", "share", "follow"] as const;
 
 export default async function SalesPartnerHelpGettingStartedPage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/help/getting-started");
+  const pendingHelpLocked = await loadAppPendingSellerHelpLocked();
   return renderAppSellerSection({
     titleKey: "helpGettingStartedTitle",
     subtitleKey: "helpGettingStartedIntro",
@@ -27,6 +29,7 @@ export default async function SalesPartnerHelpGettingStartedPage() {
       return (
         <CertifiedSalesPartnerGettingStartedPanel
           hideHeader
+          pendingHelpLocked={pendingHelpLocked}
           labels={{
             title: t(`${p}.title`),
             intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpGettingStartedIntro"),

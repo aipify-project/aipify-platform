@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  hidePendingSellerHelpOperationalCtas,
   isPendingSellerSupportPath,
+  pendingSellerGettingStartedStepOpen,
   pendingSellerOperationalRouteLocked,
   publicSellerAwaitingProgramDecision,
   sellerApplicationDisplayStatusLabel,
@@ -30,6 +32,19 @@ assert.equal(isPendingSellerSupportPath("/app/sales-partner/help/contact"), true
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/messages"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/links"), false);
 assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/links", pending), true);
+assert.equal(pendingSellerGettingStartedStepOpen("identity"), true);
+assert.equal(pendingSellerGettingStartedStepOpen("payout"), true);
+assert.equal(pendingSellerGettingStartedStepOpen("academy"), false);
+assert.deepEqual(
+  hidePendingSellerHelpOperationalCtas([
+    { id: "academy", href: "/app/sales-partner/academy", cta: "Open Academy" },
+    { id: "contact", href: "/app/sales-partner/help/contact", cta: "Contact" },
+  ]),
+  [
+    { id: "academy", href: undefined, cta: undefined },
+    { id: "contact", href: "/app/sales-partner/help/contact", cta: "Contact" },
+  ],
+);
 assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner", pending), false);
 assert.equal(
   pendingSellerOperationalRouteLocked("/app/sales-partner/academy", { ...pending, partnerStatus: "approved" }),
