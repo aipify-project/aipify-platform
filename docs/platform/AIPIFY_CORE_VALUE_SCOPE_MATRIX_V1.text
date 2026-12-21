@@ -564,3 +564,5 @@ V7 remaining open gates:
   OVERALL_COMPLETE=NO.
   APP seller tools, materials, templates, and remaining commission help copy stay on seller terms.
   Materials product filters use family names and never show a raw product slug.
+  APP getting-started steps, contact intro, and remaining commission topic titles stay on seller terms.
+  Seller list pages keep a loader if the portal session is ready without a portal payload.

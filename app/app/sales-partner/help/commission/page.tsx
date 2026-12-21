@@ -11,8 +11,7 @@ export default async function SalesPartnerHelpCommissionPage() {
   return renderAppSellerSection({
     titleKey: "helpCommissionTitle",
     subtitleKey: "helpCommissionIntro",
-    children: ({ t, tApp }) => {
-      const p = "partnersPortal.certifiedSalesPartner.guides.commission";
+    children: ({ tApp }) => {
       return (
         <article className="space-y-6">
           <div className="grid gap-4 md:grid-cols-2">
@@ -30,7 +29,15 @@ export default async function SalesPartnerHelpCommissionPage() {
                         ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTrialTitle")
                         : id === "basis"
                           ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionBasisTitle")
-                          : t(`${p}.topics.${id}.title`)}
+                          : id === "monthly"
+                            ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionMonthlyTitle")
+                            : id === "yearly"
+                              ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionYearlyTitle")
+                              : id === "oneTime"
+                                ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeTitle")
+                                : id === "renewals"
+                                  ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsTitle")
+                                  : tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionPayoutTopicTitle")}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#667085]">
                   {id === "monthly"
@@ -51,9 +58,7 @@ export default async function SalesPartnerHelpCommissionPage() {
                                   )
                                 : id === "trial"
                                   ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTrialBody")
-                                  : id === "basis"
-                                    ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionBasisBody")
-                                    : t(`${p}.topics.${id}.body`)}
+                                : tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionBasisBody")}
                 </p>
               </section>
             ))}
