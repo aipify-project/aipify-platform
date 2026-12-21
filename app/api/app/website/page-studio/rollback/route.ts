@@ -3,6 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
 import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
+import { getLocale } from "@/lib/i18n/get-locale";
+import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { resolvePageStudioEntitlements } from "@/lib/website-page-studio/entitlements";
 import { executePageStudioLiveRollback } from "@/lib/website-page-studio/publish-workflow";
@@ -39,7 +42,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const catalog = await loadAppSoftwareCatalog("en").catch(() => null);
+    const sessionLocale = matchCustomerActiveLocale(await getLocale());
+    const catalogLocale = sessionLocale ? resolveProductCatalogLocale(sessionLocale) : null;
+    const catalog = catalogLocale
+      ? await loadAppSoftwareCatalog(catalogLocale).catch(() => null)
+      : null;
     const entitlements = resolvePageStudioEntitlements(catalog?.activeProductKeys ?? null);
     if (!entitlements.entitled) {
       return NextResponse.json({ ok: false, code: "entitlement_denied" }, { status: 403, headers });

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -44,13 +45,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "category, question, and answer required" }, { status: 400 });
     }
 
+    const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
+    const language = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
+    if (!language) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
+
     const { data, error } = await supabase.rpc("create_support_knowledge_item", {
       p_category: body.category,
       p_question: body.question,
       p_answer: body.answer,
       p_source: body.source ?? "manual",
-      p_language:
-        (typeof body.language === "string" && body.language.trim()) || (await getLocale()),
+      p_language: language,
       p_approved: body.approved ?? false,
     });
 

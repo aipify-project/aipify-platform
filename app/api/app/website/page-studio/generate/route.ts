@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
 import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
@@ -65,19 +66,28 @@ export async function POST(request: Request) {
 
     const customerIntent =
       typeof body.customerIntent === "string" ? body.customerIntent : "";
-    const defaultLocale =
-      typeof body.defaultLocale === "string" && body.defaultLocale.trim()
-        ? body.defaultLocale.trim()
-        : await getLocale();
+    const requestedDefault = typeof body.defaultLocale === "string" ? body.defaultLocale.trim() : "";
+    const defaultLocale = requestedDefault
+      ? matchCustomerActiveLocale(requestedDefault)
+      : matchCustomerActiveLocale(await getLocale());
     if (!defaultLocale) {
       return NextResponse.json(
         { ok: false, code: "missing_locale_copy" },
         { status: 400, headers },
       );
     }
-    const locales = Array.isArray(body.locales)
+    const requestedLocales = Array.isArray(body.locales)
       ? body.locales.filter((l): l is string => typeof l === "string")
       : [defaultLocale];
+    const locales = requestedLocales
+      .map((l) => matchCustomerActiveLocale(l))
+      .filter((l): l is NonNullable<typeof l> => Boolean(l));
+    if (locales.length === 0 || locales.length !== requestedLocales.length) {
+      return NextResponse.json(
+        { ok: false, code: "missing_locale_copy" },
+        { status: 400, headers },
+      );
+    }
 
     let entitlements = resolvePageStudioEntitlements(null);
     const catalogLocale = resolveProductCatalogLocale(defaultLocale);
