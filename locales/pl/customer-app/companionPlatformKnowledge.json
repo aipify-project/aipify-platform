@@ -25,19 +25,19 @@
     "coverage": {
       "readiness": {
         "productionReady": "Gotowe do produkcji — źródło na żywo zweryfikowane.",
-        "productionReadyCandidate": "Kandydat do produkcji — wymagane uwierzytelnione E2E.",
+        "productionReadyCandidate": "Kandydat do produkcji — wymagany uwierzytelniony przegląd całej ścieżki klienta.",
         "connected": "Połączone z Buddy.",
         "connectedButPartial": "Połączone z częściowymi danymi lub lukami adaptera.",
         "adapterMissing": "Manifest zarejestrowany — adapter na żywo nie jest jeszcze podłączony.",
         "sourceMissing": "Funkcja zdefiniowana — zatwierdzone źródło na żywo nie jest podłączone.",
         "manifestOnly": "Tylko manifest — metadane odkrywania bez odczytów na żywo.",
         "specificationOnly": "Tylko specyfikacja — niepodłączone do środowiska uruchomieniowego.",
-        "placeholder": "Placeholder — oczekuje na implementację.",
+        "placeholder": "Symbol zastępczy — oczekuje na implementację.",
         "disabled": "Wyłączone do czasu aktywacji lub uprawnień.",
-        "blockedByGovernance": "Zablokowane przez governance lub politykę prywatności."
+        "blockedByGovernance": "Zablokowane przez nadzór lub politykę prywatności."
       },
       "gapPriority": {
-        "p0": "Krytyczne — błędny readiness lub brakujące źródło bezpieczeństwa.",
+        "p0": "Krytyczne — błędna gotowość lub brakujące źródło bezpieczeństwa.",
         "p1": "Wysokie — dane na żywo istnieją, brakuje adaptera lub połączenia APP.",
         "p2": "Średnie — częściowa funkcja lub integracja panelu.",
         "p3": "Niskie — specyfikacja lub przyszła praca nad adapterem."
@@ -63,8 +63,8 @@
     },
     "schema": {
       "accessDenied": "Dane wykrywanie schematu nie są dostępne dla Twojej roli. Poproś administratora o szczegóły dostępu do encji.",
-      "empty": "Nie wykryto jeszcze zatwierdzonych encji danych ani metadanych schema dla tej organizacji.",
-      "entitlementBlocked": "Widoczność schema jest niedostępna, gdy subskrypcja organizacji jest wstrzymana lub zawieszona.",
+      "empty": "Nie wykryto jeszcze zatwierdzonych encji danych ani metadanych schematu dla tej organizacji.",
+      "entitlementBlocked": "Widoczność schematu jest niedostępna, gdy subskrypcja organizacji jest wstrzymana lub zawieszona.",
       "entitiesSummary": "Zatwierdzone encje danych dostępne dla Aipify: {count}. Przykłady: {entities}.",
       "operationsSummary": "Obsługiwane operacje: {operations}.",
       "readOnlyNote": "Operacje zapisu wymagają wyraźnej zgody i pasujących uprawnień.",
@@ -93,7 +93,7 @@
       "metricList": "{label} : {items}",
       "metricGrouped": "{label} : {items}",
       "permissionDenied": "Twoja rola nie może odczytać danych na żywo dla tej funkcji.",
-      "unknownEntity": "Ta encja nie jest dostępna w zatwierdzonym kontekście schema.",
+      "unknownEntity": "Ta encja nie jest dostępna w zatwierdzonym kontekście schematu.",
       "providerFailure": "Zweryfikowana integracja nie zwróciła użytecznych danych tylko do odczytu."
     },
     "operational": {
@@ -144,7 +144,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Inteligencja organizacji",
-      "readinessNote": "Readiness: production_ready_candidate — tylko live uwierzytelnione źródła; bez danych proxy ani demo.",
+      "readinessNote": "Gotowość: kandydat do przeglądu produkcyjnego — tylko uwierzytelnione źródła na żywo; bez danych zastępczych ani demonstracyjnych.",
       "memberCountLead": "Zarejestrowani członkowie w podłączonym rejestrze członków: {count}.",
       "memberActiveListLead": "Aktywni członkowie z podłączonego rejestru członków:",
       "memberActiveListItem": "{name} ( {status} )",

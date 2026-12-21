@@ -25,19 +25,19 @@
     "coverage": {
       "readiness": {
         "productionReady": "Produktionsklar — aktiv kilde verificeret.",
-        "productionReadyCandidate": "Produktionsklar kandidat — autentiseret E2E mangler.",
+        "productionReadyCandidate": "Produktionsklar kandidat — autentiseret gennemgang af hele kunderejsen mangler.",
         "connected": "Forbundet til Kompis.",
         "connectedButPartial": "Forbundet med delvis data eller adapterhuller.",
-        "adapterMissing": "Manifest registreret — live adapter er ikke forbundet endnu.",
+        "adapterMissing": "Manifest registreret — aktiv adapter er ikke forbundet endnu.",
         "sourceMissing": "Funktionen er defineret — godkendt aktiv kilde er ikke forbundet endnu.",
         "manifestOnly": "Kun manifest — opdagelsesmetadata uden aktiv læsning.",
         "specificationOnly": "Kun specifikation — ikke koblet til kørslen.",
         "placeholder": "Pladsholder — afventer implementering.",
         "disabled": "Deaktiveret indtil aktivering eller rettighed er fuldført.",
-        "blockedByGovernance": "Blokeret af governance eller privatlivspolitik."
+        "blockedByGovernance": "Blokeret af styring eller privatlivspolitik."
       },
       "gapPriority": {
-        "p0": "Kritisk — forkert readiness eller manglende sikkerhedskilde.",
+        "p0": "Kritisk — forkert beredskab eller manglende sikkerhedskilde.",
         "p1": "Høj — aktive data findes, men adapter eller APP-kobling mangler.",
         "p2": "Middel — delvis funktion eller panelintegration.",
         "p3": "Lav — specifikation eller fremtidigt adapterarbejde."
@@ -63,7 +63,7 @@
     },
     "schema": {
       "accessDenied": "Data fra schemaopdagelse er ikke tilgængelig for din rolle. Bed en administrator om entitetsadgang.",
-      "empty": "Ingen godkendte dataentiteter eller schema-metadata blev opdaget for denne organisation endnu.",
+      "empty": "Ingen godkendte dataentiteter eller skemametadata blev opdaget for denne organisation endnu.",
       "entitlementBlocked": "Schemasynlighed er utilgængelig, mens organisationens abonnement er sat på pause eller suspenderet.",
       "entitiesSummary": "Godkendte dataentiteter tilgængelige for Aipify: {count}. Eksempler: {entities}.",
       "operationsSummary": "Understøttede operationer: {operations}.",
@@ -93,7 +93,7 @@
       "metricList": "{label}: {items}",
       "metricGrouped": "{label}: {items}",
       "permissionDenied": "Din rolle kan ikke læse aktive data for den funktion.",
-      "unknownEntity": "Entiteten findes ikke i din godkendte schema-kontekst.",
+      "unknownEntity": "Entiteten findes ikke i din godkendte skemakontekst.",
       "providerFailure": "Den verificerede integration returnerede ikke brugbare data med kun læseadgang."
     },
     "operational": {
@@ -144,7 +144,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Organisationsintelligens",
-      "readinessNote": "Readiness: production_ready_candidate — kun live autentificerede kilder; ingen proxy- eller demodata.",
+      "readinessNote": "Beredskab: kandidat til produktionsgennemgang — kun aktive autentificerede kilder; ingen erstatnings- eller demodata.",
       "memberCountLead": "Registrerede medlemmer i dit tilsluttede medlemsregister: {count}.",
       "memberActiveListLead": "Aktive medlemmer fra det tilsluttede medlemsregister:",
       "memberActiveListItem": "• {name} ({status})",

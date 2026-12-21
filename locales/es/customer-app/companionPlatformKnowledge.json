@@ -25,7 +25,7 @@
     "coverage": {
       "readiness": {
         "productionReady": "Listo para producción — fuente en vivo verificada.",
-        "productionReadyCandidate": "Candidato a producción — falta E2E autenticado.",
+        "productionReadyCandidate": "Candidato a producción — falta la revisión autenticada de extremo a extremo.",
         "connected": "Conectado al Buddy.",
         "connectedButPartial": "Conectado con datos parciales o lagunas de adaptador.",
         "adapterMissing": "Manifiesto registrado — adaptador en vivo aún no conectado.",
@@ -37,7 +37,7 @@
         "blockedByGovernance": "Bloqueado por gobernanza o política de privacidad."
       },
       "gapPriority": {
-        "p0": "Crítico — readiness incorrecto o fuente de seguridad faltante.",
+        "p0": "Crítico — preparación incorrecta o fuente de seguridad faltante.",
         "p1": "Alto — existen datos en vivo pero falta adaptador o conexión APP.",
         "p2": "Medio — capacidad parcial o integración de panel.",
         "p3": "Bajo — especificación o trabajo futuro de adaptador."
@@ -63,8 +63,8 @@
     },
     "schema": {
       "accessDenied": "Los datos de descubrimiento de esquema no están disponibles para tu rol. Pide detalles de acceso a entidades a un administrador.",
-      "empty": "Aún no se descubrieron entidades de datos o metadatos de schema aprobados para esta organización.",
-      "entitlementBlocked": "La visibilidad del schema no está disponible mientras la suscripción de la organización esté pausada o suspendida.",
+      "empty": "Aún no se descubrieron entidades de datos o metadatos de esquema aprobados para esta organización.",
+      "entitlementBlocked": "La visibilidad del esquema no está disponible mientras la suscripción de la organización esté pausada o suspendida.",
       "entitiesSummary": "Entidades de datos aprobadas disponibles para Aipify: {count}. Ejemplos: {entities}.",
       "operationsSummary": "Operaciones admitidas: {operations}.",
       "readOnlyNote": "Las operaciones de escritura requieren aprobación explícita y derechos coincidentes.",
@@ -93,7 +93,7 @@
       "metricList": "{label} : {items}",
       "metricGrouped": "{label} : {items}",
       "permissionDenied": "Tu rol no puede leer datos en vivo para esa capacidad.",
-      "unknownEntity": "Esa entidad no está disponible en tu contexto de schema aprobado.",
+      "unknownEntity": "Esa entidad no está disponible en tu contexto de esquema aprobado.",
       "providerFailure": "La integración verificada no devolvió datos de solo lectura utilizables."
     },
     "operational": {
@@ -144,7 +144,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Inteligencia organizacional",
-      "readinessNote": "Readiness: production_ready_candidate — solo fuentes live autenticadas; sin datos proxy ni demo.",
+      "readinessNote": "Preparación: candidato a revisión de producción — solo fuentes autenticadas en vivo; sin datos de sustitución ni de demostración.",
       "memberCountLead": "Miembros registrados en tu directorio conectado: {count}.",
       "memberActiveListLead": "Miembros activos del directorio conectado:",
       "memberActiveListItem": "• {name} ( {status} )",

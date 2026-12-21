@@ -25,10 +25,10 @@
     "coverage": {
       "readiness": {
         "productionReady": "Produktionsklar — aktiv källa verifierad.",
-        "productionReadyCandidate": "Produktionsklar kandidat — autentiserat E2E återstår.",
+        "productionReadyCandidate": "Produktionsklar kandidat — autentiserad genomgång av hela kundresan återstår.",
         "connected": "Ansluten till Kompis.",
         "connectedButPartial": "Ansluten med partiell data eller adapterluckor.",
-        "adapterMissing": "Manifest registrerat — liveadapter är inte ansluten ännu.",
+        "adapterMissing": "Manifest registrerat — aktiv adapter är inte ansluten ännu.",
         "sourceMissing": "Funktionen är definierad — godkänd aktiv källa är inte ansluten ännu.",
         "manifestOnly": "Endast manifest — upptäcktsmetadata utan aktiv läsning.",
         "specificationOnly": "Endast specifikation — inte kopplad till körningen.",
@@ -37,7 +37,7 @@
         "blockedByGovernance": "Blockerad av styrning eller integritetspolicy."
       },
       "gapPriority": {
-        "p0": "Kritisk — felaktig readiness eller saknad säkerhetskälla.",
+        "p0": "Kritisk — felaktig beredskap eller saknad säkerhetskälla.",
         "p1": "Hög — aktiva data finns, men adapter eller APP-koppling saknas.",
         "p2": "Medel — partiell funktion eller panelintegration.",
         "p3": "Låg — specifikation eller framtida adapterarbete."
@@ -63,7 +63,7 @@
     },
     "schema": {
       "accessDenied": "Data från schemaupptäckt är inte tillgänglig för din roll. Be en administratör om entitetsåtkomst.",
-      "empty": "Inga godkända dataentiteter eller schema-metadata upptäcktes för denna organisation ännu.",
+      "empty": "Inga godkända dataentiteter eller schemametadata upptäcktes för denna organisation ännu.",
       "entitlementBlocked": "Schemasynlighet är otillgänglig medan organisationens prenumeration är pausad eller suspenderad.",
       "entitiesSummary": "Godkända dataentiteter tillgängliga för Aipify: {count}. Exempel: {entities}.",
       "operationsSummary": "Stödda operationer: {operations}.",
@@ -93,7 +93,7 @@
       "metricList": "{label}: {items}",
       "metricGrouped": "{label}: {items}",
       "permissionDenied": "Din roll kan inte läsa aktiva data för den funktionen.",
-      "unknownEntity": "Entiteten finns inte i din godkända schema-kontext.",
+      "unknownEntity": "Entiteten finns inte i din godkända schemakontext.",
       "providerFailure": "Den verifierade integrationen returnerade inte användbara data med endast läsbehörighet."
     },
     "operational": {
@@ -144,7 +144,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Organisationsintelligens",
-      "readinessNote": "Readiness: production_ready_candidate — endast live autentiserade källor; ingen proxy- eller demodata.",
+      "readinessNote": "Beredskap: kandidat för produktionsgranskning — endast aktiva autentiserade källor; ingen ersättnings- eller demodata.",
       "memberCountLead": "Registrerade medlemmar i ditt anslutna medlemsregister: {count}.",
       "memberActiveListLead": "Aktiva medlemmar från det anslutna medlemsregistret:",
       "memberActiveListItem": "• {name} ({status})",
