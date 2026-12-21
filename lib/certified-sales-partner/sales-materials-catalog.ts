@@ -10,7 +10,7 @@
  * catalog-based set. Platform-side publish/withdraw persistence does not exist yet, so the partner
  * UI must say the set is the approved bundle — not a live, admin-published library.
  */
-import { localeBlock as L, pickLocale, type CspLocaleBlock } from "./academy/types";
+import { localeBlock as L, type CspLocaleBlock } from "./academy/types";
 
 export const CSP_SALES_MATERIAL_CATEGORIES = [
   "product_images",
@@ -322,20 +322,26 @@ export function listPublishedSalesCopyForLocale(
   });
 }
 
-/** Published approved copy for a product, localized (English fallback). Never returns invented copy. */
+/** Published approved copy for a product in the requested locale. Missing copy stays empty. */
 export function listPublishedSalesCopy(
   opts: { productKey: string; locale?: string },
   registry: readonly CspSalesCopyItem[] = CSP_SALES_COPY_REGISTRY,
 ): CspLocalizedSalesCopy[] {
-  return registry
-    .filter((item) => item.published && item.productKey === opts.productKey)
-    .map((item) => ({
-      id: item.id,
-      productKey: item.productKey,
-      tone: item.tone,
-      text: pickLocale(item.text, opts.locale ?? "en"),
-      version: item.version,
-    }));
+  const locale = opts.locale?.trim() ?? "";
+  return registry.flatMap((item) => {
+    if (!item.published || item.productKey !== opts.productKey) return [];
+    const text = item.text[locale as keyof CspLocaleBlock];
+    if (typeof text !== "string" || text.trim().length === 0) return [];
+    return [
+      {
+        id: item.id,
+        productKey: item.productKey,
+        tone: item.tone,
+        text,
+        version: item.version,
+      },
+    ];
+  });
 }
 
 /** The registered product visual for a product (png), or `null` when none is published. */

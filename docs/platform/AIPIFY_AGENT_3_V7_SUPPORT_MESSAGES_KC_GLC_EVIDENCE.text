@@ -136,6 +136,7 @@ Production YES pack hashes were reconfirmed: 27 candidate files matched, none mi
 APP profile opens Kompis with the visible profile title.
 APP account preferences, notifications, and integrations, Learning Center, and assistant identity settings open Kompis with the visible page title.
 APP workspace dashboard, settings, security, two-factor, and Kompis Web operator surfaces open Kompis with the visible page or product title. Public Website Kompis visitor files stay frozen.
+Kompis Bedrift operator surfaces and APP security dashboards open Kompis with the visible product or security title. Published sales copy stays on the requested locale and omits missing translations.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
