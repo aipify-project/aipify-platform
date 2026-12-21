@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   isOpenSupportStatus,
+  customer360PersonalSellerStatusKey,
   mapScopeStatusLabel,
   unavailableMembershipSummary,
   unavailableProductScope,
@@ -19,5 +20,11 @@ assert.equal(unavailableSalesScope().acquisitionCount, null);
 assert.deepEqual(unavailableProductScope().moduleGrants, []);
 assert.equal(unavailablePersonalSellerScope().readState, "unavailable");
 assert.equal(unavailablePersonalSellerScope().applicationReference, null);
+assert.equal(customer360PersonalSellerStatusKey("approved", "pending"), "certification_required");
+assert.equal(customer360PersonalSellerStatusKey("in_academy", "pending"), "certification_required");
+assert.equal(customer360PersonalSellerStatusKey("certification_required", "pending"), "certification_required");
+assert.equal(customer360PersonalSellerStatusKey("approved", "passed"), "approved");
+assert.equal(customer360PersonalSellerStatusKey("pending", "pending"), "pending");
+assert.equal(customer360PersonalSellerStatusKey("approved", null), "approved");
 
 console.log("customer-360-scope.test.ts: ok");

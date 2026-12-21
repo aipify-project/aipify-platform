@@ -127,6 +127,21 @@ export function mapScopeStatusLabel(
   return labels[key] ?? labels[value ?? ""] ?? fallback;
 }
 
+/** Approved sellers without completed certification stay approved-but-uncertified, not awaiting review. */
+export function customer360PersonalSellerStatusKey(
+  partnerStatus: string | null | undefined,
+  certificationStatus: string | null | undefined,
+): string | null {
+  const partner = (partnerStatus ?? "").trim().toLowerCase();
+  if (!partner) return null;
+  if (partner === "certification_required") return "certification_required";
+  const approved = partner === "approved" || partner === "in_academy" || partner === "active";
+  const certification = (certificationStatus ?? "").trim().toLowerCase();
+  const certified = certification === "passed" || certification === "certified" || certification === "verified";
+  if (approved && certification && !certified) return "certification_required";
+  return partner;
+}
+
 export function unavailableMembershipSummary(): CustomerMembershipSummary {
   return { readState: "unavailable", registeredCount: null, activeCount: null, members: [] };
 }
