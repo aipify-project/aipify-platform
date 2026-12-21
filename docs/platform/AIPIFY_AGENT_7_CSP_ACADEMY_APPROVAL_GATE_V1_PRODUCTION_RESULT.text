@@ -236,5 +236,11 @@ seller with no passed product certificate. That session listed no certificates
 and certificate download returned 403 certification_not_passed. Production
 preview remained 403. No Production certificate was issued. Staging company
 issuer identity is incomplete because the organization number is missing.
+A later live recheck kept the approved-seller empty list, 403
+certification_not_passed download, 403 preview, and public 410 revoked
+verify. Staging company issuer identity remained incomplete.
+A further live recheck after later Production aliases kept the same denial,
+empty list, Norwegian certificates page without a PDF download, and revoked
+public authenticity. Agent 7 did not start a course or issue a certificate.
 COMPANY_A4_CERTIFICATE_PASS and COMPANY_QR_SIGNATURE_PASS remain PARTIAL.
 OVERALL_COMPLETE=false.

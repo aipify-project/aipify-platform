@@ -60,5 +60,8 @@ temporary pending Aipify status. Agent 2 matrix files were not rewritten.
 A4/QR 21.12.2026: earlier pending applicant certificate download remained
 Forbidden. Later approved-seller download returned 403 because no
 certification was passed. Public Production verify returned revoked for the
-existing suspended-partner certificate. Agent 2 matrix files were not
-rewritten. OVERALL_COMPLETE=false.
+existing suspended-partner certificate. A later live recheck kept the same
+denial and revoked authenticity. A further live recheck after later
+Production aliases kept the same denial and revoked authenticity.
+Agent 2 matrix files were not rewritten.
+OVERALL_COMPLETE=false.
