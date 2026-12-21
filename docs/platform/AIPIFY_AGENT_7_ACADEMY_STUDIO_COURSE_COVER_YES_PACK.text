@@ -1,0 +1,58 @@
+AIPIFY — PROTECTED YES PACK
+Agent 7 Academy Studio course cover V1
+21 December 2026
+
+This document is not a SQL YES and not a storage YES.
+Do not apply this pack without an exact owner YES naming this pack.
+Do not reuse earlier Academy YES tokens.
+Do not reapply completed PACK A, PACK B, or PACK C V1.1.
+Do not apply obsolete PACK C V1.
+
+Used tokens that must not be reused:
+  YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
+  YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
+  YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
+
+Requested owner tokens, not yet issued:
+  YES_STAGING_ACADEMY_STUDIO_COURSE_COVER_V1
+  YES_PRODUCTION_ACADEMY_STUDIO_COURSE_COVER_V1
+
+Apply Staging first after the exact Staging YES.
+Apply Production only after a separate exact Production YES.
+Do not seed owner course images.
+Do not write Production courses, exams, certificates, progress, media, or GLC.
+
+FORWARD
+  supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+  SHA256 fddd8cb522b0fe41cc3fbe55238149dad9bc9d8b834b5130e57097ddf44beaf0
+VERIFY
+  supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+  SHA256 95ac35e4b2bac20823db71e88a170001b2244b6c1402106487da8762149c085e
+ROLLBACK
+  supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+  SHA256 d03cc420cba3b38d3f89eac1ffcf66ec575bc671fda1575e757dcf72b0e4e55f
+
+The pack:
+  adds nullable cover_url, cover_alt, and cover_caption on academy_studio_courses
+  adds set_academy_studio_course_cover for authorized Studio writers
+  copies a saved cover to linked csp_academy_courses.artwork_url
+  returns cover fields from the Studio course row builder
+  does not seed covers or change chapters, exams, prices, or certificates
+
+Readonly pre-apply VERIFY on 21.12.2026:
+  Production cover columns/setter/builder cover: false
+  Staging cover columns/setter/builder cover: false
+  published linked platform courses remain 3 / 3
+  attempts remain 1 / 4
+  certificates remain 1 / 8
+
+Rollback drops the setter and restores the previous Studio row builder.
+Nullable cover columns remain. History is not deleted.
+
+GitHub SQL candidate commit SHA
+  6490d83d17e74a426b3e95d03af2a2b4dce4e644
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_YES_PACK.text
