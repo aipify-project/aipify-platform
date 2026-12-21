@@ -151,12 +151,12 @@ ACADEMY_EXAM_LOCK_AND_CERTIFICATION_GATES_PRESERVED=PASS
   questions were not rewritten. Existing exam-lock contracts remain.
 
 COMPANY_A4_CERTIFICATE_PASS=PARTIAL
-  Ordinary A4 landscape builder and contract tests PASS. No Production
-  company-issued certificate or print/visual proof this round.
+  A4 landscape print layout and locale copy PASS. Pending applicant download
+  is Forbidden. Approved seller live download remains unproven.
 
 COMPANY_QR_SIGNATURE_PASS=PARTIAL
-  Ordinary QR/signature builder and verify URL contracts PASS. No Production
-  company QR page or signature visual proof this round.
+  Public Production verify returned revoked for the existing suspended-partner
+  certificate. A valid company QR remains blocked by incomplete issuer identity.
 
 MARKETING_PLATFORM_MATERIALS_PUBLISH_PASS=BLOCKED
   Production writers/storage flags remain false. Catalog currently has 0
@@ -370,29 +370,103 @@ Production readonly after Staging probes:
 
 COMPANY_A4_CERTIFICATE_PASS remains PARTIAL:
   Staging listed existing passed certificates and ordinary A4 builder tests
-  passed. No authenticated Staging or Production A4 print/download visual
-  proof was captured. Studio certificates remain 0, so no Studio certificate
-  PDF was issued.
+  passed. Studio certificates remain 0, so no Studio certificate PDF was
+  issued. See section 9 for the later A4/QR verification.
 
 COMPANY_QR_SIGNATURE_PASS remains PARTIAL:
-  Public invalid-id verification is fail-closed. No live issued-certificate
-  QR page was opened, because that would require exposing a real certificate
-  identifier. The public verify page currently sends robots index,follow.
+  Public invalid-id verification is fail-closed. See section 9 for the later
+  live public QR verification. The public verify page currently sends robots
+  index,follow.
 
 Authenticated Production publisher Studio, approved seller Academy, exam,
 certificate download, and sales unlock remain unproven until a later
 legitimate approval. Marketing Production writers remain separately gated.
 
 ================================================================================
-9. NEXT ACTION
+9. A4 CERTIFICATE PDF, PRINT LAYOUT AND PUBLIC QR 21.12.2026
+================================================================================
+Owner instruction: finalize the follow-up PR, then verify A4 download, print
+layout, public QR authenticity, seller identity, product certification,
+language, and access. Use authorized Staging fixtures where necessary. Do not
+issue test certificates in Production. Do not modify the pending application.
+Do not reapply completed SQL packs.
+
+No SQL pack was reapplied. No Production certificate was issued. No new
+Staging users. The pending application remains under review.
+
+A4 print layout, local authorized builder:
+  platform PDF en/no/sv/da/pl/uk = 1 page, 842 x 595 pt
+  company PDF no = 1 page, 842 x 595 pt
+  print-safe 36 pt margin and gold double border
+  QR placed bottom-right and decoded to the canonical public verify URL
+  platform PDF uses Aipify issuer and product certification title
+  company PDF uses the company issuer only and never falls back to Aipify
+  locale copy matched the selected language
+  generated PDFs used fixture identity only
+
+Certificate contracts this round:
+  certificate.test.ts PASS 6/6
+  verify-certificate.contract.test.ts PASS 5/5
+  company-certificate.contract.test.ts PASS 5/5
+  certificate-issuer.test.ts PASS 4/4
+  certificate-recipient-name.test.ts PASS 4/4
+  api-access.contract.test.ts included in the 27/27 run
+
+Staging authenticity, existing passed certificates only:
+  product certificates 8 passed
+  1 company certificate, partner active, product key valid, issuer course present
+  7 platform certificates, partner terminated
+  public verify rule for blocked partners is revoked
+  company issuer organization is named, but organization number is missing
+  company public verify therefore fail-closes until issuer identity is complete
+  Staging certificate ids do not resolve as valid on Production public verify
+
+Production authenticity, readonly:
+  passed certificates 1
+  that certificate belongs to a suspended partner
+  public verify API returned 410 revoked
+  product label, issuer, organization number, country, and issue date present
+  holder initials omitted on the revoked result
+  public verify page showed Certificate revoked
+  locales en/no/sv/da/pl/uk showed the localized revoked title
+  invalid id remained 404 not_found with no holder
+  unauthenticated download/list/preview 401
+
+Authenticated pending-applicant access, read-only:
+  certificate download Forbidden
+  certificate list Forbidden
+  /app/sales-partner/certificates remained on application status
+  application stayed under review
+  no certificate was issued
+
+COMPANY_A4_CERTIFICATE_PASS remains PARTIAL:
+  Print layout, language, and pending-applicant denial are verified.
+  No legitimate approved seller session downloaded a live A4 PDF.
+  The Staging company issuer still lacks a complete organization number.
+
+COMPANY_QR_SIGNATURE_PASS remains PARTIAL:
+  Public authenticity for the existing Production certificate is verified as
+  revoked. A currently valid issued-certificate QR was not available: the
+  Production passed certificate belongs to a suspended partner, and the
+  Staging company issuer identity is incomplete. No Production certificate
+  was issued to create a valid QR.
+
+Production after this pass:
+  questions 65
+  under_review 1
+  suspended 3
+  passed certificates 1
+  application unchanged
+
+================================================================================
+10. NEXT ACTION
 ================================================================================
 Protected V7 and CSP packs remain applied on Staging and Production.
 Do not reapply them.
 Do not approve the owner application.
-Staging Studio publication and certificate-control SQL probes are complete
-and rolled back.
-Approved seller Academy, live A4/QR, marketing Production publish, and the
-owner single final E2E remain after a later legitimate approval.
+Approved seller A4 download, a valid company QR, marketing Production publish,
+and the owner single final E2E remain after a later legitimate approval and
+complete company issuer identity.
 Agent 1 collects the combined V6 RESULT.
 
 OVERALL_COMPLETE=false
