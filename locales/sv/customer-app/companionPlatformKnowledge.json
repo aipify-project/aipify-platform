@@ -2349,176 +2349,176 @@
           "summary": "Aipify upptäckte en händelse från en ansluten källa."
         },
         "activity_change": {
-          "title": "activity change kräver granskning",
-          "summary": "Anslutna källor rapporterade activity change."
+          "title": "Aktivitetsändring kräver granskning",
+          "summary": "Anslutna källor rapporterade en aktivitetsändring."
         },
         "new_members": {
-          "title": "new members kräver granskning",
-          "summary": "Anslutna källor rapporterade new members."
+          "title": "Nya medlemmar kräver granskning",
+          "summary": "Anslutna källor rapporterade nya medlemmar."
         },
         "reward_milestone": {
-          "title": "reward milestone kräver granskning",
-          "summary": "Anslutna källor rapporterade reward milestone."
+          "title": "Belöningsmilstolpe kräver granskning",
+          "summary": "Anslutna källor rapporterade en belöningsmilstolpe."
         },
         "pending_moderation": {
-          "title": "pending moderation kräver granskning",
-          "summary": "Anslutna källor rapporterade pending moderation."
+          "title": "Väntande moderering kräver granskning",
+          "summary": "Anslutna källor rapporterade väntande moderering."
         },
         "reports_requiring_attention": {
-          "title": "reports requiring attention kräver granskning",
-          "summary": "Anslutna källor rapporterade reports requiring attention."
+          "title": "Rapporter som kräver uppmärksamhet",
+          "summary": "Anslutna källor rapporterade ärenden som kräver uppmärksamhet."
         },
         "listing_review": {
-          "title": "listing review kräver granskning",
-          "summary": "Anslutna källor rapporterade listing review."
+          "title": "Granskning av annons kräver behandling",
+          "summary": "Anslutna källor rapporterade en annons som väntar på granskning."
         },
         "new_lead": {
-          "title": "new lead kräver granskning",
-          "summary": "Anslutna källor rapporterade new lead."
+          "title": "Ny förfrågan kräver granskning",
+          "summary": "Anslutna källor rapporterade en ny förfrågan."
         },
         "lead_without_follow_up": {
-          "title": "lead without follow up kräver granskning",
-          "summary": "Anslutna källor rapporterade lead without follow up."
+          "title": "Förfrågan utan uppföljning kräver granskning",
+          "summary": "Anslutna källor rapporterade en förfrågan utan uppföljning."
         },
         "recommended_follow_up": {
-          "title": "recommended follow up kräver granskning",
-          "summary": "Anslutna källor rapporterade recommended follow up."
+          "title": "Rekommenderad uppföljning kräver granskning",
+          "summary": "Anslutna källor rapporterade rekommenderad uppföljning."
         },
         "deal_status_change": {
-          "title": "deal status change kräver granskning",
-          "summary": "Anslutna källor rapporterade deal status change."
+          "title": "Ändring i avtalsstatus kräver granskning",
+          "summary": "Anslutna källor rapporterade en ändring i avtalsstatus."
         },
         "sales_target_deviation": {
-          "title": "sales target deviation kräver granskning",
-          "summary": "Anslutna källor rapporterade sales target deviation."
+          "title": "Avvikelse från säljmål kräver granskning",
+          "summary": "Anslutna källor rapporterade avvikelse från säljmål."
         },
         "customer_health_warning": {
-          "title": "customer health warning kräver granskning",
-          "summary": "Anslutna källor rapporterade customer health warning."
+          "title": "Varning om kundhälsa kräver granskning",
+          "summary": "Anslutna källor rapporterade en varning om kundhälsa."
         },
         "churn_risk": {
-          "title": "churn risk kräver granskning",
-          "summary": "Anslutna källor rapporterade churn risk."
+          "title": "Risk för bortfall kräver granskning",
+          "summary": "Anslutna källor rapporterade risk för bortfall."
         },
         "conversion_deviation": {
-          "title": "conversion deviation kräver granskning",
-          "summary": "Anslutna källor rapporterade conversion deviation."
+          "title": "Avvikelse i konvertering kräver granskning",
+          "summary": "Anslutna källor rapporterade avvikelse i konvertering."
         },
         "overdue_invoice": {
-          "title": "overdue invoice kräver granskning",
-          "summary": "Anslutna källor rapporterade overdue invoice."
+          "title": "Förfallen faktura kräver granskning",
+          "summary": "Anslutna källor rapporterade en förfallen faktura."
         },
         "subscription_change": {
-          "title": "subscription change kräver granskning",
-          "summary": "Anslutna källor rapporterade subscription change."
+          "title": "Ändring i abonnemang kräver granskning",
+          "summary": "Anslutna källor rapporterade en ändring i abonnemang."
         },
         "forecast_warning": {
-          "title": "forecast warning kräver granskning",
-          "summary": "Anslutna källor rapporterade forecast warning."
+          "title": "Prognosvarning kräver granskning",
+          "summary": "Anslutna källor rapporterade en prognosvarning."
         },
         "revenue_deviation": {
-          "title": "revenue deviation kräver granskning",
-          "summary": "Anslutna källor rapporterade revenue deviation."
+          "title": "Intäktsavvikelse kräver granskning",
+          "summary": "Anslutna källor rapporterade en intäktsavvikelse."
         },
         "payment_failure": {
-          "title": "payment failure kräver granskning",
-          "summary": "Anslutna källor rapporterade payment failure."
+          "title": "Betalningsfel kräver granskning",
+          "summary": "Anslutna källor rapporterade ett betalningsfel."
         },
         "payout_attention": {
-          "title": "payout attention kräver granskning",
-          "summary": "Anslutna källor rapporterade payout attention."
+          "title": "Utbetalning kräver granskning",
+          "summary": "Anslutna källor rapporterade en utbetalning som behöver uppmärksamhet."
         },
         "reconciliation_issue": {
-          "title": "reconciliation issue kräver granskning",
-          "summary": "Anslutna källor rapporterade reconciliation issue."
+          "title": "Avstämningsproblem kräver granskning",
+          "summary": "Anslutna källor rapporterade ett avstämningsproblem."
         },
         "verification_pending": {
-          "title": "verification pending kräver granskning",
-          "summary": "Anslutna källor rapporterade verification pending."
+          "title": "Väntande verifiering kräver granskning",
+          "summary": "Anslutna källor rapporterade väntande verifiering."
         },
         "access_review_required": {
-          "title": "access review required kräver granskning",
-          "summary": "Anslutna källor rapporterade access review required."
+          "title": "Åtkomstgranskning krävs",
+          "summary": "Anslutna källor rapporterade att åtkomstgranskning krävs."
         },
         "security_incident": {
-          "title": "security incident kräver granskning",
-          "summary": "Anslutna källor rapporterade security incident."
+          "title": "Säkerhetsincident kräver granskning",
+          "summary": "Anslutna källor rapporterade en säkerhetsincident."
         },
         "failed_login_2fa_issue": {
-          "title": "failed login 2fa issue kräver granskning",
-          "summary": "Anslutna källor rapporterade failed login 2fa issue."
+          "title": "Misslyckad inloggning eller tvåstegsverifiering kräver granskning",
+          "summary": "Anslutna källor rapporterade misslyckad inloggning eller problem med tvåstegsverifiering."
         },
         "expiring_certificate": {
-          "title": "expiring certificate kräver granskning",
-          "summary": "Anslutna källor rapporterade expiring certificate."
+          "title": "Certifikat som löper ut kräver granskning",
+          "summary": "Anslutna källor rapporterade ett certifikat som löper ut."
         },
         "compliance_attention": {
-          "title": "compliance attention kräver granskning",
-          "summary": "Anslutna källor rapporterade compliance attention."
+          "title": "Efterlevnad kräver granskning",
+          "summary": "Anslutna källor rapporterade en efterlevnadssignal."
         },
         "unresolved_risk_signal": {
-          "title": "unresolved risk signal kräver granskning",
-          "summary": "Anslutna källor rapporterade unresolved risk signal."
+          "title": "Olöst risksignal kräver granskning",
+          "summary": "Anslutna källor rapporterade en olöst risksignal."
         },
         "permission_anomaly": {
-          "title": "permission anomaly kräver granskning",
-          "summary": "Anslutna källor rapporterade permission anomaly."
+          "title": "Avvikelse i behörigheter kräver granskning",
+          "summary": "Anslutna källor rapporterade en avvikelse i behörigheter."
         },
         "onboarding_in_progress": {
-          "title": "onboarding in progress kräver granskning",
-          "summary": "Anslutna källor rapporterade onboarding in progress."
+          "title": "Introduktion pågår och kräver granskning",
+          "summary": "Anslutna källor rapporterade introduktion som pågår."
         },
         "absence_upcoming": {
-          "title": "absence upcoming kräver granskning",
-          "summary": "Anslutna källor rapporterade absence upcoming."
+          "title": "Kommande frånvaro kräver granskning",
+          "summary": "Anslutna källor rapporterade kommande frånvaro."
         },
         "expiring_certifications": {
-          "title": "expiring certifications kräver granskning",
-          "summary": "Anslutna källor rapporterade expiring certifications."
+          "title": "Certifieringar som löper ut kräver granskning",
+          "summary": "Anslutna källor rapporterade certifieringar som löper ut."
         },
         "training_pending": {
-          "title": "training pending kräver granskning",
-          "summary": "Anslutna källor rapporterade training pending."
+          "title": "Väntande utbildning kräver granskning",
+          "summary": "Anslutna källor rapporterade väntande utbildning."
         },
         "pending_invitations": {
-          "title": "pending invitations kräver granskning",
-          "summary": "Anslutna källor rapporterade pending invitations."
+          "title": "Väntande inbjudningar kräver granskning",
+          "summary": "Anslutna källor rapporterade väntande inbjudningar."
         },
         "performance_reviews": {
-          "title": "performance reviews kräver granskning",
-          "summary": "Anslutna källor rapporterade performance reviews."
+          "title": "Medarbetarsamtal kräver granskning",
+          "summary": "Anslutna källor rapporterade medarbetarsamtal."
         },
         "low_stock": {
-          "title": "low stock kräver granskning",
-          "summary": "Anslutna källor rapporterade low stock."
+          "title": "Lågt lager kräver granskning",
+          "summary": "Anslutna källor rapporterade lågt lager."
         },
         "delayed_receipt": {
-          "title": "delayed receipt kräver granskning",
-          "summary": "Anslutna källor rapporterade delayed receipt."
+          "title": "Försenad mottagning kräver granskning",
+          "summary": "Anslutna källor rapporterade en försenad mottagning."
         },
         "transfer_in_progress": {
-          "title": "transfer in progress kräver granskning",
-          "summary": "Anslutna källor rapporterade transfer in progress."
+          "title": "Överföring pågår och kräver granskning",
+          "summary": "Anslutna källor rapporterade en överföring som pågår."
         },
         "inventory_discrepancy": {
-          "title": "inventory discrepancy kräver granskning",
-          "summary": "Anslutna källor rapporterade inventory discrepancy."
+          "title": "Lageravvikelse kräver granskning",
+          "summary": "Anslutna källor rapporterade en lageravvikelse."
         },
         "replenishment_required": {
-          "title": "replenishment required kräver granskning",
-          "summary": "Anslutna källor rapporterade replenishment required."
+          "title": "Påfyllning krävs",
+          "summary": "Anslutna källor rapporterade att påfyllning krävs."
         },
         "unresolved_support_case": {
-          "title": "unresolved support case kräver granskning",
-          "summary": "Anslutna källor rapporterade unresolved support case."
+          "title": "Olöst kundserviceärende kräver granskning",
+          "summary": "Anslutna källor rapporterade ett olöst kundserviceärende."
         },
         "sla_risk": {
-          "title": "sla risk kräver granskning",
-          "summary": "Anslutna källor rapporterade sla risk."
+          "title": "Risk för tjänstenivå kräver granskning",
+          "summary": "Anslutna källor rapporterade risk för tjänstenivå."
         },
         "escalation_required": {
-          "title": "escalation required kräver granskning",
-          "summary": "Anslutna källor rapporterade escalation required."
+          "title": "Eskalering krävs",
+          "summary": "Anslutna källor rapporterade att eskalering krävs."
         }
       }
     }

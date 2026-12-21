@@ -9442,7 +9442,8 @@
         "unknown": "Статус недоступний",
         "active": "Активний",
         "certified": "Сертифікований",
-        "in_academy": "В academy"
+        "in_academy": "В Академії",
+        "certification_required": "Схвалено – потрібна сертифікація"
       },
       "viewApplication": "Переглянути заявку",
       "sectionAttributionBody": "Посилання для продажів, кліки та реєстрації за продавцями.",

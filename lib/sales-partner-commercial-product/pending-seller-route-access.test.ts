@@ -194,4 +194,29 @@ for (const [locale, expected] of Object.entries(gettingStartedFaqByLocale)) {
   assert.doesNotMatch(portal.portalStructure.gettingStarted.faq.revisitAnswer, /^Yes\./);
 }
 
+
+const sellerRoleByLocale = {
+  en: "Sales Partner",
+  no: "Salgspartner",
+  sv: "Försäljningspartner",
+  da: "Salgspartner",
+  es: "Sales Partner",
+  pl: "Partner sprzedaży",
+  uk: "Партнер з продажів",
+} as const;
+
+for (const [locale, expected] of Object.entries(sellerRoleByLocale)) {
+  const shell = JSON.parse(readFileSync(join(process.cwd(), `locales/${locale}/shell.json`), "utf8")) as {
+    licenseSidebar: { sellerProgram: string; sellerRoleGrowthPartner: string };
+  };
+  assert.equal(shell.licenseSidebar.sellerProgram, expected, locale);
+  if (locale !== "en") {
+    assert.equal(shell.licenseSidebar.sellerRoleGrowthPartner, expected, locale);
+    assert.doesNotMatch(shell.licenseSidebar.sellerRoleGrowthPartner, /Growth Partner/);
+  }
+}
+
+const layoutLabels = readFileSync(join(process.cwd(), "lib/app/layout-shell-labels.ts"), "utf8");
+assert.match(layoutLabels, /sellerRoleGrowthPartner: t\(`\$\{p\}\.sellerProgram`\)/);
+
 console.log("pending-seller-route-access.test.ts: ok");

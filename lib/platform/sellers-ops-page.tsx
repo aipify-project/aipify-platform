@@ -74,6 +74,7 @@ function buildOpsLabels(t: (key: string) => string): SellersOpsLabels {
       active: live("partnerStatus.active"),
       certified: live("partnerStatus.certified"),
       in_academy: live("partnerStatus.in_academy"),
+      certification_required: live("partnerStatus.certification_required"),
       rejected: live("partnerStatus.rejected"),
       suspended: live("partnerStatus.suspended"),
       unknown: live("partnerStatus.unknown"),

@@ -9442,7 +9442,8 @@
         "unknown": "Status niedostępny",
         "active": "Aktywny",
         "certified": "Certyfikowany",
-        "in_academy": "W academy"
+        "in_academy": "W Akademii",
+        "certification_required": "Zatwierdzony – wymagana certyfikacja"
       },
       "viewApplication": "Zobacz wniosek",
       "sectionAttributionBody": "Linki sprzedażowe, kliknięcia i rejestracje według sprzedawców.",

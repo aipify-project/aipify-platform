@@ -2349,176 +2349,176 @@
           "summary": "Aipify oppdaget en hendelse fra en tilkoblet kilde."
         },
         "activity_change": {
-          "title": "activity change krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte activity change."
+          "title": "Aktivitetsendring krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en aktivitetsendring."
         },
         "new_members": {
-          "title": "new members krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte new members."
+          "title": "Nye medlemmer krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte nye medlemmer."
         },
         "reward_milestone": {
-          "title": "reward milestone krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte reward milestone."
+          "title": "Belønningsmilepæl krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en belønningsmilepæl."
         },
         "pending_moderation": {
-          "title": "pending moderation krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte pending moderation."
+          "title": "Ventende moderering krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte ventende moderering."
         },
         "reports_requiring_attention": {
-          "title": "reports requiring attention krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte reports requiring attention."
+          "title": "Rapporter som krever oppmerksomhet",
+          "summary": "Tilkoblede kilder rapporterte saker som krever oppmerksomhet."
         },
         "listing_review": {
-          "title": "listing review krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte listing review."
+          "title": "Gjennomgang av oppføring krever behandling",
+          "summary": "Tilkoblede kilder rapporterte en oppføring som venter på gjennomgang."
         },
         "new_lead": {
-          "title": "new lead krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte new lead."
+          "title": "Ny henvendelse krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en ny henvendelse."
         },
         "lead_without_follow_up": {
-          "title": "lead without follow up krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte lead without follow up."
+          "title": "Henvendelse uten oppfølging krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en henvendelse uten oppfølging."
         },
         "recommended_follow_up": {
-          "title": "recommended follow up krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte recommended follow up."
+          "title": "Anbefalt oppfølging krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte anbefalt oppfølging."
         },
         "deal_status_change": {
-          "title": "deal status change krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte deal status change."
+          "title": "Endring i avtalestatus krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en endring i avtalestatus."
         },
         "sales_target_deviation": {
-          "title": "sales target deviation krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte sales target deviation."
+          "title": "Avvik fra salgsmål krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte avvik fra salgsmål."
         },
         "customer_health_warning": {
-          "title": "customer health warning krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte customer health warning."
+          "title": "Advarsel om kundetilstand krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en advarsel om kundetilstand."
         },
         "churn_risk": {
-          "title": "churn risk krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte churn risk."
+          "title": "Risiko for frafall krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte risiko for frafall."
         },
         "conversion_deviation": {
-          "title": "conversion deviation krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte conversion deviation."
+          "title": "Avvik i konvertering krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte avvik i konvertering."
         },
         "overdue_invoice": {
-          "title": "overdue invoice krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte overdue invoice."
+          "title": "Forfalt faktura krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en forfalt faktura."
         },
         "subscription_change": {
-          "title": "subscription change krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte subscription change."
+          "title": "Endring i abonnement krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en endring i abonnement."
         },
         "forecast_warning": {
-          "title": "forecast warning krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte forecast warning."
+          "title": "Prognoseadvarsel krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en prognoseadvarsel."
         },
         "revenue_deviation": {
-          "title": "revenue deviation krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte revenue deviation."
+          "title": "Inntektsavvik krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et inntektsavvik."
         },
         "payment_failure": {
-          "title": "payment failure krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte payment failure."
+          "title": "Betalingsfeil krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en betalingsfeil."
         },
         "payout_attention": {
-          "title": "payout attention krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte payout attention."
+          "title": "Utbetaling krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en utbetaling som trenger oppmerksomhet."
         },
         "reconciliation_issue": {
-          "title": "reconciliation issue krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte reconciliation issue."
+          "title": "Avstemmingsproblem krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et avstemmingsproblem."
         },
         "verification_pending": {
-          "title": "verification pending krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte verification pending."
+          "title": "Ventende verifisering krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte ventende verifisering."
         },
         "access_review_required": {
-          "title": "access review required krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte access review required."
+          "title": "Tilgangsgjennomgang kreves",
+          "summary": "Tilkoblede kilder rapporterte at tilgangsgjennomgang kreves."
         },
         "security_incident": {
-          "title": "security incident krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte security incident."
+          "title": "Sikkerhetshendelse krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en sikkerhetshendelse."
         },
         "failed_login_2fa_issue": {
-          "title": "failed login 2fa issue krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte failed login 2fa issue."
+          "title": "Mislykket innlogging eller totrinnsbekreftelse krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte mislykket innlogging eller problem med totrinnsbekreftelse."
         },
         "expiring_certificate": {
-          "title": "expiring certificate krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte expiring certificate."
+          "title": "Sertifikat som utløper krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et sertifikat som utløper."
         },
         "compliance_attention": {
-          "title": "compliance attention krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte compliance attention."
+          "title": "Etterlevelse krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et etterlevelsessignal."
         },
         "unresolved_risk_signal": {
-          "title": "unresolved risk signal krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte unresolved risk signal."
+          "title": "Uløst risikosignal krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et uløst risikosignal."
         },
         "permission_anomaly": {
-          "title": "permission anomaly krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte permission anomaly."
+          "title": "Avvik i tilganger krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et avvik i tilganger."
         },
         "onboarding_in_progress": {
-          "title": "onboarding in progress krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte onboarding in progress."
+          "title": "Oppstart pågår og krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte oppstart som pågår."
         },
         "absence_upcoming": {
-          "title": "absence upcoming krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte absence upcoming."
+          "title": "Kommende fravær krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte kommende fravær."
         },
         "expiring_certifications": {
-          "title": "expiring certifications krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte expiring certifications."
+          "title": "Sertifiseringer som utløper krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte sertifiseringer som utløper."
         },
         "training_pending": {
-          "title": "training pending krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte training pending."
+          "title": "Ventende opplæring krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte ventende opplæring."
         },
         "pending_invitations": {
-          "title": "pending invitations krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte pending invitations."
+          "title": "Ventende invitasjoner krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte ventende invitasjoner."
         },
         "performance_reviews": {
-          "title": "performance reviews krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte performance reviews."
+          "title": "Medarbeidersamtaler krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte medarbeidersamtaler."
         },
         "low_stock": {
-          "title": "low stock krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte low stock."
+          "title": "Lav beholdning krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte lav beholdning."
         },
         "delayed_receipt": {
-          "title": "delayed receipt krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte delayed receipt."
+          "title": "Forsinket mottak krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et forsinket mottak."
         },
         "transfer_in_progress": {
-          "title": "transfer in progress krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte transfer in progress."
+          "title": "Overføring pågår og krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en overføring som pågår."
         },
         "inventory_discrepancy": {
-          "title": "inventory discrepancy krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte inventory discrepancy."
+          "title": "Avvik i lager krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte et avvik i lager."
         },
         "replenishment_required": {
-          "title": "replenishment required krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte replenishment required."
+          "title": "Påfylling kreves",
+          "summary": "Tilkoblede kilder rapporterte at påfylling kreves."
         },
         "unresolved_support_case": {
-          "title": "unresolved support case krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte unresolved support case."
+          "title": "Uløst kundeservicesak krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte en uløst kundeservicesak."
         },
         "sla_risk": {
-          "title": "sla risk krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte sla risk."
+          "title": "Risiko for tjenestenivå krever gjennomgang",
+          "summary": "Tilkoblede kilder rapporterte risiko for tjenestenivå."
         },
         "escalation_required": {
-          "title": "escalation required krever gjennomgang",
-          "summary": "Tilkoblede kilder rapporterte escalation required."
+          "title": "Eskalering kreves",
+          "summary": "Tilkoblede kilder rapporterte at eskalering kreves."
         }
       }
     }

@@ -9436,7 +9436,8 @@
         "approved": "Approved",
         "active": "Active",
         "certified": "Certified",
-        "in_academy": "In academy",
+        "in_academy": "In Academy",
+        "certification_required": "Approved – certification required",
         "rejected": "Rejected",
         "suspended": "Suspended",
         "unknown": "Status unavailable"
