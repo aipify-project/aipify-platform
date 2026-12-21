@@ -1,0 +1,54 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_1_V7_KOMPIS_PAID_FULFILLMENT_RESULT
+21. desember 2026
+AGENT: Agent 1
+STATUS: ORDINARY CODE READY FOR MERGE AFTER GREEN CHECKS · PRODUCTION SQL APPLY_BLOCKED
+OVERALL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+
+This is a slice result for paid Kompis fulfillment. It is not the V7 overall RESULT.
+
+FEATURE_OWNER: CUSTOMER APP commerce webhook · CORE entitlement writers
+REPO: aipify-project/aipify-platform
+BRANCH: agent1/v7-kompis-paid-fulfillment
+PR: https://github.com/aipify-project/aipify-platform/pull/1380
+CODE_COMMIT: 1c23c3b65a93fb2ec3d73d0053ca0b85a9b77aeb
+
+WHAT THIS SLICE DOES
+- After Stripe signature verification, a paid checkout for Kompis Web or
+  Kompis Bedrift can activate the matching Core entitlement.
+- Extra-domain and extra-employee add-ons stay closed.
+- Sales Partner fulfillment is unchanged.
+- Checkout flags, offer publication, purchasable flags, and prices are unchanged.
+
+PRODUCTION READ-ONLY FACTS USED
+- Kompis Web paid plan writers already exist and require service_role:
+  set_website_kompis_license_plan, record_website_kompis_paid_through.
+- Those writers require an existing website_kompis tenant_modules row.
+- Production currently has 2 website_kompis rows and 1 kompis_bedrift row.
+- Kompis Bedrift paid activation has no payment writer. Platform activate
+  remains operator-gated.
+- app_commerce_published_offers currently has no Kompis Web or Kompis Bedrift
+  published offers.
+
+PROTECTED SQL — NOT APPLIED
+docs/platform/sql-candidates/kompis_paid_license_from_payment_v7.sql
+  SHA-256: c16aa6e074b6df5472057f690a314995becbebb9fee8bad6162dfe18d3ff0fe5
+docs/platform/sql-candidates/kompis_paid_license_from_payment_v7_rollback.sql
+  SHA-256: ccaf547a626a8e358efee255f949223c132a119a1fdc98232b6d74980237d18d
+
+Until YES-apply, the webhook fails closed with fulfillment_rpc_unavailable.
+No Production entitlement write was performed in this slice.
+
+TESTS
+- npx tsx lib/app-commerce/kompis-paid-license-level.test.ts
+- npx tsx lib/app-commerce/stripe-kompis-license-webhook.test.ts
+- npx tsx lib/billing/stripe-webhook-gate.test.ts
+- npx tsx lib/billing/payment-rpc-hardening-v1.test.ts
+
+NOT DONE
+- Checkout remains fail-closed without YES_PRODUCTION_CHECKOUT_FLAGS.
+- Kompis Web / Kompis Bedrift offers are not published.
+- Catalog all-variants SQL remains APPLY_BLOCKED.
+- Sales Partner publish_sale remains false.
+- No real payment, mail, or Production test write.
