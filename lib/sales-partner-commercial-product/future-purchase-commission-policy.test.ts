@@ -199,6 +199,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
       sellerCommissionTerms?: { kompisPrompt?: string };
       approvedSeller?: {
         customersQualificationNote?: string;
+        customersAttributionDurationNote?: string;
         commissionRenewalsBody?: string;
         commissionHeroSupport?: string;
       };
