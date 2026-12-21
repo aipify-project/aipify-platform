@@ -88,6 +88,15 @@ assert.equal(classifyPublicReferralToken("../evil"), "invalid");
     assert.equal(salesPartnerNo.length, 1);
     assert.equal(salesPartnerNo[0]?.descriptionUsedFallback, false);
     assert.match(salesPartnerNo[0]?.description ?? "", /selgernettverk/);
+    const salesPartnerPl = buildCspPublicReferralProductCards({
+      code: "csp-e31836d28c3b",
+      locale: "pl",
+      allowedProductKeys: ["sales_partner"],
+    });
+    assert.equal(salesPartnerPl.length, 1);
+    assert.equal(salesPartnerPl[0]?.descriptionUsedFallback, false);
+    assert.match(salesPartnerPl[0]?.description ?? "", /dalszą obsługę sprzedaży/);
+    assert.doesNotMatch(salesPartnerPl[0]?.description ?? "", /follow-up/i);
     const salesPartnerFr = buildCspPublicReferralProductCards({
       code: "csp-e31836d28c3b",
       locale: "fr-FR",

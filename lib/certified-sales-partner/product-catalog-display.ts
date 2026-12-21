@@ -279,7 +279,7 @@ const SALES_PARTNER_PUBLIC_DESCRIPTION = L(
   "Bygg ditt eget selgernettverk og samle rekruttering, salgslenker, provisjoner og salgsoppfølging på ett sted. Velg kapasiteten som passer virksomheten.",
   "Bygg ditt eget säljarnätverk och samla rekrytering, säljlänkar, provisioner och uppföljning på ett ställe. Välj kapaciteten som passar verksamheten.",
   "Byg dit eget sælgernetværk og saml rekruttering, salgslinks, provisioner og opfølgning ét sted. Vælg kapaciteten, der passer til virksomheden.",
-  "Zbuduj własną sieć sprzedawców i zbierz rekrutację, linki sprzedażowe, prowizje i follow-up w jednym miejscu. Wybierz pojemność dopasowaną do firmy.",
+  "Zbuduj własną sieć sprzedawców i zbierz rekrutację, linki sprzedażowe, prowizje i dalszą obsługę sprzedaży w jednym miejscu. Wybierz pojemność dopasowaną do firmy.",
   "Побудуйте власну мережу продавців і зберіть рекрутинг, посилання для продажу, комісії та супровід в одному місці. Оберіть місткість, що пасує бізнесу.",
   "Construye tu propia red de vendedores y reúne reclutamiento, enlaces de venta, comisiones y seguimiento en un solo lugar. Elige la capacidad que encaje con tu negocio.",
 );
