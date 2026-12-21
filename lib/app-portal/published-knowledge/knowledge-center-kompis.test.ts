@@ -26,6 +26,11 @@ for (const file of [
   "app/app/knowledge/memory/page.tsx",
   "app/app/knowledge/evolution/page.tsx",
   "app/app/knowledge-center-engine/page.tsx",
+  "components/app/settings/EmployeeKnowledgeAdminPanel.tsx",
+  "components/app/settings/KnowledgeSettingsPanel.tsx",
+  "components/app/app-portal/CommunicationsPanel.tsx",
+  "components/app/app-portal/CommunicationDetailPanel.tsx",
+  "components/app/service-experience/ServiceCommunicationsPanel.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);

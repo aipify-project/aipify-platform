@@ -4,6 +4,7 @@ import type { ServiceCommunicationsSection } from "./communications-config";
 export type ServiceCommunicationsLabels = {
   title: string;
   subtitle: string;
+  askKompis: string;
   loading: string;
   empty: string;
   refresh: string;
@@ -62,6 +63,7 @@ export function buildServiceCommunicationsLabels(t: Translator): ServiceCommunic
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     loading: t(`${p}.loading`),
     empty: t(`${p}.empty`),
     refresh: t(`${p}.refresh`),

@@ -88,6 +88,7 @@ export type CommunicationDetail = {
 export type CommunicationsLabels = {
   title: string;
   subtitle: string;
+  askKompis: string;
   loading: string;
   principle: string;
   emptyTitle: string;

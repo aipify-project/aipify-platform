@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import {
   parseServiceExperienceCenter,
@@ -104,7 +105,11 @@ export function ServiceCommunicationsPanel({
   if (!center?.found) {
     return (
       <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
-        <p className="font-medium">{labels.empty}</p>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+        <p className="mt-4 font-medium">{labels.empty}</p>
       </div>
     );
   }
@@ -119,13 +124,19 @@ export function ServiceCommunicationsPanel({
           <h2 className="text-lg font-semibold text-zinc-900">{sectionTitle}</h2>
           {center.principle ? <p className="mt-1 text-sm text-zinc-600">{center.principle}</p> : null}
         </div>
-        <button
-          type="button"
-          onClick={() => void load()}
-          className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
-        >
-          {labels.refresh}
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${sectionTitle}`}
+          />
+          <button
+            type="button"
+            onClick={() => void load()}
+            className="rounded-lg border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+          >
+            {labels.refresh}
+          </button>
+        </div>
       </div>
 
       {activeSection === "overview" ? (

@@ -9,6 +9,7 @@ export function buildEmployeeKnowledgeLabels(t: TranslateFn) {
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     loading: t(`${p}.loading`),
     back: t(`${p}.back`),
     save: t(`${p}.save`),

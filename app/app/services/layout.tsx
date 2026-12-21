@@ -19,7 +19,7 @@ export default async function ServicesLayout({ children }: { children: ReactNode
     getCustomerAppDictionaryForModule(locale, "serviceNetwork"),
     getCustomerAppDictionaryForModule(locale, "servicePayments"),
     getCustomerAppDictionaryForModule(locale, "serviceIntake"),
-    getCustomerAppDictionaryForModule(locale, "serviceCommunications"),
+    getCustomerAppDictionaryForModule(locale, "serviceCommunications", ["portalStructure"]),
     getCustomerAppDictionaryForModule(locale, "serviceRebooking"),
     getCustomerAppDictionaryForModule(locale, "serviceFeedback"),
     getCustomerAppDictionaryForModule(locale, "serviceQuality"),
