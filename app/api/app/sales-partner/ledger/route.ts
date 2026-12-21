@@ -169,7 +169,7 @@ export async function GET(request: Request) {
           ok: false,
           status,
           rows: [],
-          error: error.message,
+          error: "ledger_unavailable",
           access_state: "database_execution_error",
           coreReady: true,
         },
@@ -316,7 +316,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false },
+      { error: "ledger_unavailable", access_state, ok: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
