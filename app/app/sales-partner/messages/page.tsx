@@ -93,13 +93,19 @@ export default async function SalesPartnerMessagesPage() {
     return renderAppSellerSection({
       titleKey: "messagesTitle",
       subtitleKey: "messagesIntro",
-      children: ({ locale, t }) => (
-        <PartnersMessagesCenterPanel
-          locale={locale}
-          labels={buildPartnersPortalMessagesLabels(t)}
-          hideHeader
-        />
-      ),
+      children: ({ locale, t, tApp }) => {
+        const labels = buildPartnersPortalMessagesLabels(t);
+        labels.notReadyBody = tApp(
+          "customerApp.salesPartnerCommercial.approvedSeller.messagesNotReadyBody",
+        );
+        return (
+          <PartnersMessagesCenterPanel
+            locale={locale}
+            labels={labels}
+            hideHeader
+          />
+        );
+      },
     });
   }
   if (ctx.mode !== "tenant_commercial") {
