@@ -45,6 +45,7 @@ export function buildAppKnowledgeLabels(t: Translator): AppKnowledgeLabels {
     loadMore: t(`${p}.loadMore`),
     loadErrorPermission: t(`${p}.loadErrorPermission`),
     openArticle: t(`${p}.openArticle`),
+    languages: t("customerApp.businessPackLanguage.languages"),
     categoryLabels,
   };
 }

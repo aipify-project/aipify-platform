@@ -42,6 +42,9 @@ assert.match(appFaq, /dispatchOpenKompis/);
 assert.match(appFaq, /labels.askCompanion/);
 assert.match(appFaq, /companionPromptForArticle/);
 assert.match(appFaq, /\$\{labels\.askCompanion\}: \$\{labels\.title\}/);
+assert.match(appFaq, /fetchClientActiveLocales/);
+assert.match(appFaq, /labels\.languages/);
+assert.match(appFaq, /params\.set\("locale", contentLocale\)/);
 assert.doesNotMatch(appFaq, /openCompanion\(labels\.askCompanion\)/);
 assert.doesNotMatch(appFaq, /useOptionalCompanionExperience/);
 assert.doesNotMatch(appFaq, /APP_PORTAL_FAQ_ARTICLES/);
@@ -246,6 +249,14 @@ for (const locale of CUSTOMER_ACTIVE_LOCALE_ORDER) {
     assert.equal(typeof knowledge[key], "string", `${locale}.${key}`);
     assert.ok(String(knowledge[key]).length > 1, `${locale}.${key}`);
   }
+}
+
+for (const locale of CUSTOMER_ACTIVE_LOCALE_ORDER) {
+  const core = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/core.json`), "utf8"),
+  ) as { businessPackLanguage?: { languages?: string } };
+  assert.equal(typeof core.businessPackLanguage?.languages, "string", `${locale}.languages`);
+  assert.ok(String(core.businessPackLanguage?.languages).length > 1, `${locale}.languages`);
 }
 
 const noKnowledge = JSON.parse(

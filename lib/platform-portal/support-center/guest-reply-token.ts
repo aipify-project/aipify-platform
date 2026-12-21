@@ -37,6 +37,15 @@ export function normalizeSupportRecipientEmail(email: string): string | null {
   return trimmed;
 }
 
+/** Well-formed BCP47 tag for guest-reply session locale. Malformed values stay empty. */
+export function normalizeSupportGuestReplyLocale(
+  locale: string | null | undefined,
+): string | null {
+  const token = (locale ?? "").trim().toLowerCase();
+  if (!token || token.length < 2 || token.length > 16) return null;
+  return /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/.test(token) ? token : null;
+}
+
 /** Guest portal path carries only the opaque token — no email, no ticket id. */
 export function buildSupportGuestReplyPath(token: string): string {
   if (!isOpaqueSupportGuestReplyToken(token)) {

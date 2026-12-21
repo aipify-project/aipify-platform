@@ -53,5 +53,6 @@ export type AppKnowledgeLabels = {
   loadMore: string;
   loadErrorPermission: string;
   openArticle: string;
+  languages: string;
   categoryLabels: Record<string, string>;
 };
