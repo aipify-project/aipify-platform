@@ -6,6 +6,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import {
   defaultSalesPartnerWhiteLabel,
@@ -68,7 +69,10 @@ export async function POST(request: Request) {
 
     const prepared = prepareSalesPartnerEmailDispatch({
       templateKey,
-      locale: typeof body.locale === "string" ? body.locale : "en",
+      locale:
+        typeof body.locale === "string" && body.locale.trim()
+          ? body.locale.trim()
+          : await getLocale(),
       branding: defaultSalesPartnerWhiteLabel(),
       recipientHash: "preview",
       organizationIdHash: (access.context.organization_id ?? "unknown").slice(0, 32),

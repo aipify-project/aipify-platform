@@ -165,8 +165,8 @@ export async function POST(request: Request) {
           to: applicantEmail,
           locale:
             appRow && typeof appRow.accepted_terms_locale === "string"
-              ? appRow.accepted_terms_locale
-              : "en",
+              ? appRow.accepted_terms_locale.trim()
+              : "",
           vars: {
             name: appRow && typeof appRow.full_name === "string" ? appRow.full_name : null,
             recruitingCompany,

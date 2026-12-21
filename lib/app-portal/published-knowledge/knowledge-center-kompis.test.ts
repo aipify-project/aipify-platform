@@ -549,6 +549,34 @@ const catalogCopy = readFileSync(
 assert.doesNotMatch(catalogCopy, /locale: string = "en"/);
 assert.doesNotMatch(catalogCopy, /locale \|\| "en"/);
 
+const merchantDecideRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/sellers/applications/decide/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(merchantDecideRoute, /: "en"/);
+
+const sellerEmailPreviewRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/email/preview/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(sellerEmailPreviewRoute, /: "en"/);
+assert.match(sellerEmailPreviewRoute, /getLocale/);
+
+assert.doesNotMatch(sellerEmailStudioRoute, /: "en"/);
+
+const inviteStagingOnce = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/sellers/invite/staging-transport-once/route.ts"),
+  "utf8",
+);
+const inviteProductionOnce = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/sellers/invite/production-transport-once/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(inviteStagingOnce, /: "en"/);
+assert.doesNotMatch(inviteProductionOnce, /: "en"/);
+assert.match(inviteStagingOnce, /missing_locale_copy/);
+assert.match(inviteProductionOnce, /missing_locale_copy/);
+
 const globalExpansionPanel = readFileSync(
   join(process.cwd(), "components/app/global-expansion/GlobalExpansionDashboardPanel.tsx"),
   "utf8",
