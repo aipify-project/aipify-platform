@@ -4,6 +4,7 @@
  */
 
 import type { maybeActivateSalesPartnerCommercialLicenseFromAuthorizedStripe } from "./stripe-sp-license-webhook";
+import { resolveSalesPartnerCommercialLicenseLevel } from "./sales-partner-license-level";
 
 export type WebhookFixtureCase = {
   id: string;
@@ -188,6 +189,26 @@ export const SP_LICENSE_WEBHOOK_ADVERSARIAL_FIXTURES: WebhookFixtureCase[] = [
     },
   },
   {
+    id: "yearly_starter_offer_resolves_level",
+    expectAttempted: true,
+    expectApplied: false,
+    event: {
+      eventId: "evt_test_year_1",
+      eventType: "checkout.session.completed",
+      object: {
+        id: "cs_test_year_1",
+        payment_status: "paid",
+        metadata: {
+          product_key: "sales_partner_commercial",
+          commerce_offer_id: "sales_partner_commercial_starter_year_nok",
+          aipify_org_id: VALID_TENANT,
+          aipify_customer_id: VALID_TENANT,
+          aipify_auth_user_id: VALID_USER,
+        },
+      },
+    },
+  },
+  {
     id: "duplicate_event_same_payment_ref",
     expectAttempted: true,
     expectApplied: false,
@@ -233,22 +254,12 @@ export function evaluateWebhookFixturePreRpc(fixture: WebhookFixtureCase): {
     return { attempted: false, applied: false, reason: "not_sales_partner_commercial" };
   }
 
-  const offer =
-    typeof meta?.commerce_offer_id === "string" ? meta.commerce_offer_id : "";
-  const offerMatch = offer.match(
-    /^sales_partner_commercial_(starter|business|professional|enterprise)_month_nok$/i,
-  );
-  let level =
-    offerMatch?.[1]?.toLowerCase() ??
-    (typeof meta?.license_level_key === "string" ? meta.license_level_key.toLowerCase() : "");
+  const level = resolveSalesPartnerCommercialLicenseLevel(meta);
   if (!level) {
     return { attempted: true, applied: false, reason: "license_level_unresolved" };
   }
   if (level === "custom") {
     return { attempted: true, applied: false, reason: "custom_no_auto_checkout" };
-  }
-  if (!["starter", "business", "professional", "enterprise"].includes(level) && !offerMatch) {
-    return { attempted: true, applied: false, reason: "license_level_unresolved" };
   }
 
   const tenant =
