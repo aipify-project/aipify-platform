@@ -9226,7 +9226,7 @@
       "nextCertWaitingApproval": "Passed – waiting for approval",
       "nextRejected": "This application cannot continue from this page. Open support if you need help with the current status.",
       "askKompis": "Get help from Buddy",
-      "homeAttentionBody": "Application {reference} is under review. Complete your profile and payout details while you wait.",
+      "homeAttentionBody": "Application {reference} is being reviewed. Complete your profile and payout details while you wait.",
       "homeAttentionCta": "Open application status",
       "homeAttentionTitle": "Your application is under review",
       "homeStatus": "Application under review",

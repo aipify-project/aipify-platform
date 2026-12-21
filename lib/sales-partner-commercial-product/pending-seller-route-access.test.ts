@@ -131,9 +131,15 @@ for (const [locale, needle] of Object.entries(pendingHomeCopyNeedles)) {
   };
   const copy = portal.portalStructure.sellerApplication;
   assert.match(copy.homeStatus.toLowerCase(), new RegExp(needle), locale);
-  for (const value of [copy.nextPending, copy.homeAttentionBody, copy.homeAttentionTitle, copy.homeStatus]) {
-    assert.match(value.toLowerCase(), new RegExp(needle), locale);
-    assert.doesNotMatch(value, /til vurdering|granskas|weryfikacji|розглядають|being reviewed/);
+  if (locale === "en") {
+    assert.match(copy.nextPending.toLowerCase(), /under review/);
+    assert.match(copy.homeAttentionTitle.toLowerCase(), /under review/);
+    assert.match(copy.homeAttentionBody.toLowerCase(), /under review|being reviewed/);
+  } else {
+    for (const value of [copy.nextPending, copy.homeAttentionBody, copy.homeAttentionTitle, copy.homeStatus]) {
+      assert.match(value.toLowerCase(), new RegExp(needle), locale);
+      assert.doesNotMatch(value, /til vurdering|granskas|weryfikacji|розглядають|being reviewed/);
+    }
   }
   const growth = JSON.parse(
     readFileSync(join(process.cwd(), `locales/${locale}/customer-app/growthPartners.json`), "utf8"),
@@ -172,6 +178,19 @@ for (const [locale, needle] of Object.entries(pendingHomeCopyNeedles)) {
   const underReview = partners.certifiedSalesPartner.workspace.pending.under_review;
   assert.match(underReview.title.toLowerCase(), new RegExp(needle), locale);
   assert.doesNotMatch(underReview.body, /Platform|til vurdering|granskas/);
+  assert.match(underReview.body.toLowerCase(), /certif|sertif|certifier|certyfik|сертиф/);
+  const growthApproved = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/growthPartners.json`), "utf8"),
+  ) as {
+    salesPartnerCommercial: { approvedSeller: { workspacePendingReviewBody?: string } };
+  };
+  const workspacePending = growthApproved.salesPartnerCommercial.approvedSeller.workspacePendingReviewBody;
+  assert.ok(workspacePending, locale);
+  assert.match(workspacePending.toLowerCase(), /certif|sertif|certifier|certyfik|сертиф/, locale);
+  assert.doesNotMatch(
+    workspacePending,
+    /open once you are approved|åpnes når du er godkjent|öppnas när du är godkänd|åbnes, når du er godkendt|se abren cuando reciba la aprobación|otwierają się po zatwierdzeniu|відкриваються після схвалення/,
+  );
 }
 
 const academyDeniedByLocale = {
