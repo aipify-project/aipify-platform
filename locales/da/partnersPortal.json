@@ -435,7 +435,7 @@
         "contactCta": "Kontakt Aipify",
         "under_review": {
           "title": "Din ansøgning er under behandling",
-          "body": "Aipify har modtaget din ansøgning, og den afventer godkendelse fra Platform. Uddannelse, salgslinks og provision åbnes, når du er godkendt.",
+          "body": "Aipify har modtaget din ansøgning, og den afventer godkendelse. Academy åbnes efter godkendelse. Salgslinks og provision forbliver lukket, indtil certificeringen er fuldført.",
           "next": "Du behøver ikke gøre noget lige nu. Du får besked, når der er en afgørelse, og du kan til enhver tid vende tilbage til denne side."
         },
         "needs_information": {
@@ -689,7 +689,7 @@
       "statusLabel": "Sælgerstatus",
       "partnerStatus": {
         "registered": "Registreret",
-        "under_review": "Under vurdering",
+        "under_review": "Under behandling",
         "needs_information": "Mere information påkrævet",
         "approved": "Aktiv sælger",
         "active": "Aktiv sælger",
@@ -1401,7 +1401,7 @@
       "nextCertificationCta": "Se tilgængelige kurser",
       "shareCopied": "Verifikationslink kopieret",
       "welcomeTitle": "Velkommen til Aipify Sales Academy.",
-      "pendingApplication": "Din ansøgning behandles. Du kan starte oplæringen nu.",
+      "pendingApplication": "Din ansøgning er under behandling. Academy åbnes efter godkendelse.",
       "approvedNeedCert": "Godkendt – fuldfør certificeringen for at åbne salgslinks.",
       "passedPendingApproval": "Bestået – venter på godkendelse",
       "certifiedSalesPendingAccess": "Certificeringen er fuldført. Salgslinks åbnes, når sælgeradgangen og produktcertifikatet er bekræftet.",

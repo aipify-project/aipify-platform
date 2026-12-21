@@ -311,7 +311,7 @@
         "contactCta": "Skontaktuj się z Aipify",
         "under_review": {
           "title": "Twoje zgłoszenie jest w trakcie rozpatrywania",
-          "body": "Aipify otrzymało Twoje zgłoszenie i oczekuje ono na zatwierdzenie przez Platform. Szkolenia, linki sprzedażowe i prowizje zostaną odblokowane po zatwierdzeniu.",
+          "body": "Aipify otrzymało Twoje zgłoszenie i oczekuje ono na zatwierdzenie. Academy otworzy się po zatwierdzeniu. Linki sprzedażowe i prowizje pozostają zamknięte do ukończenia certyfikacji.",
           "next": "Teraz nie musisz nic robić. Poinformujemy Cię o decyzji, a na tę stronę możesz wrócić w dowolnym momencie."
         },
         "needs_information": {
@@ -565,7 +565,7 @@
       "statusLabel": "Status sprzedawcy",
       "partnerStatus": {
         "registered": "Zarejestrowany",
-        "under_review": "W trakcie oceny",
+        "under_review": "W trakcie rozpatrywania",
         "needs_information": "Potrzebne dodatkowe informacje",
         "approved": "Aktywny sprzedawca",
         "active": "Aktywny sprzedawca",
@@ -1278,7 +1278,7 @@
       "nextCertificationCta": "Przeglądaj dostępne kursy",
       "shareCopied": "Skopiowano link weryfikacyjny",
       "welcomeTitle": "Witamy w Aipify Sales Academy.",
-      "pendingApplication": "Twoje zgłoszenie jest rozpatrywane. Możesz już rozpocząć szkolenie.",
+      "pendingApplication": "Twój wniosek jest w trakcie rozpatrywania. Academy otworzy się po zatwierdzeniu.",
       "approvedNeedCert": "Zatwierdzono — ukończ certyfikację, aby otworzyć linki sprzedażowe.",
       "passedPendingApproval": "Zdane — oczekuje na zatwierdzenie",
       "certifiedSalesPendingAccess": "Certyfikacja jest ukończona. Linki sprzedażowe otworzą się po potwierdzeniu dostępu sprzedawcy i certyfikatu produktu.",

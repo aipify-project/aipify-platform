@@ -1173,7 +1173,7 @@
       "recruitBenefitOverview": "Przegląd sprzedaży, prowizji i wypłat.",
       "recruitCta": "Aplikuj, aby zostać sprzedawcą Aipify",
       "applicationPending": "Wniosek wysłany",
-      "applicationPendingBody": "Twój wniosek o status sprzedawcy Aipify jest rozpatrywany. Nie możesz złożyć kolejnego wniosku, dopóki ten jest w toku.",
+      "applicationPendingBody": "Twój wniosek o status sprzedawcy Aipify jest w trakcie rozpatrywania. Nie możesz złożyć kolejnego wniosku, dopóki ten jest w toku.",
       "approvedNotCertified": "Zostałeś zatwierdzony. Ukończ wymaganą certyfikację Academy, zanim pojawią się produktowe linki sprzedażowe.",
       "suspended": "Dostęp sprzedawcy Aipify jest zawieszony. Historyczne dane finansowe pozostają dostępne zgodnie z polityką.",
       "commissionMustConfigure": "Prowizja musi zostać skonfigurowana",

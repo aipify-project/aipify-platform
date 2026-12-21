@@ -5,6 +5,7 @@ import {
   hidePendingSellerHelpOperationalCtas,
   isPendingSellerSupportPath,
   pendingSellerGettingStartedStepOpen,
+  pendingSellerSupportContentPath,
   pendingSellerOperationalRouteLocked,
   publicSellerAwaitingProgramDecision,
   sellerApplicationDisplayStatusLabel,
@@ -31,6 +32,11 @@ assert.equal(isPendingSellerSupportPath("/app/sales-partner"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/help/contact"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/messages"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/links"), false);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner"), false);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/help"), true);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/messages"), true);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/notifications"), true);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/academy"), false);
 assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/links", pending), true);
 assert.equal(pendingSellerGettingStartedStepOpen("identity"), true);
 assert.equal(pendingSellerGettingStartedStepOpen("payout"), true);
@@ -98,6 +104,57 @@ for (const [locale, expected] of Object.entries(pendingStatusByLocale)) {
     assert.equal(portal.portalStructure.sellerApplication.statuses.under_review, expected, locale);
     assert.equal(shell.licenseSidebar.sellerApplicationPendingStatus, expected, locale);
   }
+}
+
+const pendingHomeCopyNeedles = {
+  en: "under review",
+  no: "under behandling",
+  sv: "under behandling",
+  da: "under behandling",
+  es: "en revisión",
+  pl: "w trakcie rozpatrywania",
+  uk: "на розгляді",
+} as const;
+
+for (const [locale, needle] of Object.entries(pendingHomeCopyNeedles)) {
+  const portal = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
+  ) as {
+    portalStructure: {
+      sellerApplication: {
+        nextPending: string;
+        homeAttentionBody: string;
+        homeAttentionTitle: string;
+        homeStatus: string;
+      };
+    };
+  };
+  const copy = portal.portalStructure.sellerApplication;
+  assert.match(copy.homeStatus.toLowerCase(), new RegExp(needle), locale);
+  if (locale !== "en") {
+    for (const value of [copy.nextPending, copy.homeAttentionBody, copy.homeAttentionTitle, copy.homeStatus]) {
+      assert.match(value.toLowerCase(), new RegExp(needle), locale);
+      assert.doesNotMatch(value, /til vurdering|granskas|weryfikacji|розглядають/);
+    }
+  }
+  const partners = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/partnersPortal.json`), "utf8"),
+  ) as {
+    certifiedSalesPartner: {
+      academyHub: { pendingApplication: string };
+      workspace: { pending: { under_review: { title: string; body: string } } };
+    };
+  };
+  const pendingApplication = partners.certifiedSalesPartner.academyHub.pendingApplication.toLowerCase();
+  assert.match(pendingApplication, new RegExp(needle), locale);
+  assert.match(pendingApplication, /academy/, locale);
+  assert.doesNotMatch(
+    pendingApplication,
+    /start training now|starte opplæringen nå|börja utbildningen nu|starte oplæringen nu|empezar la formación|rozpocząć szkolenie|розпочати навчання/,
+  );
+  const underReview = partners.certifiedSalesPartner.workspace.pending.under_review;
+  assert.match(underReview.title.toLowerCase(), new RegExp(needle), locale);
+  assert.doesNotMatch(underReview.body, /Platform|til vurdering|granskas/);
 }
 
 const academyDeniedByLocale = {

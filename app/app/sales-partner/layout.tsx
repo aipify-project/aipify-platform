@@ -31,6 +31,7 @@ import {
   sellerApplicationPanelView,
 } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import {
+  pendingSellerSupportContentPath,
   publicSellerAwaitingProgramDecision,
   sellerApplicationDisplayStatusLabel,
   sellerApplicationVisibleStatusKey,
@@ -89,6 +90,36 @@ async function SellerApplicationStatusLayout({
         {...sellerApplicationPanelView(profile)}
       />
     </CspSalesPartnerAppShell>
+  );
+}
+
+async function PendingSellerSupportLayout({
+  access,
+  prefer,
+  children,
+}: {
+  access: CommercialPanelAccess;
+  prefer: "auto" | "sales_partner_commercial";
+  children: ReactNode;
+}) {
+  return (
+    <CspPortalSessionProvider>
+      <CspSalesPartnerAppShell source="growth">
+        <SalesPartnerSurfaceSwitchSlot access={access} prefer={prefer} />
+        {children}
+      </CspSalesPartnerAppShell>
+    </CspPortalSessionProvider>
+  );
+}
+
+function pendingSellerMayOpenSupportContent(
+  pathname: string,
+  profile: PublicSellerCanonicalProfile,
+): boolean {
+  return (
+    !publicSellerBlockedStatus(profile) &&
+    publicSellerAwaitingProgramDecision(profile) &&
+    pendingSellerSupportContentPath(pathname)
   );
 }
 
@@ -188,6 +219,13 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         !keepMerchantSurface &&
         (publicSellerBlockedStatus(profile) || publicSellerAwaitingProgramDecision(profile))
       ) {
+        if (pendingSellerMayOpenSupportContent(pathname, profile)) {
+          return (
+            <PendingSellerSupportLayout access={access} prefer={prefer}>
+              {children}
+            </PendingSellerSupportLayout>
+          );
+        }
         return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
       }
     }
@@ -215,6 +253,13 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
         if (profile && publicSellerAwaitingProgramDecision(profile) && !publicSellerBlockedStatus(profile)) {
+          if (pendingSellerMayOpenSupportContent(pathname, profile)) {
+            return (
+              <PendingSellerSupportLayout access={access} prefer={prefer}>
+                {children}
+              </PendingSellerSupportLayout>
+            );
+          }
           return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
         }
         if (profile && !publicSellerBlockedStatus(profile) && !publicSellerAwaitingProgramDecision(profile)) {
@@ -237,6 +282,13 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
         if (profile && (publicSellerBlockedStatus(profile) || publicSellerAwaitingProgramDecision(profile))) {
+          if (pendingSellerMayOpenSupportContent(pathname, profile)) {
+            return (
+              <PendingSellerSupportLayout access={access} prefer={prefer}>
+                {children}
+              </PendingSellerSupportLayout>
+            );
+          }
           return <SellerApplicationStatusLayout profile={profile} access={access} prefer={prefer} />;
         }
         if (profile) {

@@ -435,7 +435,7 @@
         "contactCta": "Contact Aipify",
         "under_review": {
           "title": "Your application is under review",
-          "body": "Aipify has received your application and it is awaiting Platform approval. Training, sales links and commissions open once you are approved.",
+          "body": "Aipify has received your application and it is awaiting approval. Academy opens after approval. Sales links and commissions stay closed until certification is complete.",
           "next": "No action is needed from you right now. You will be notified when there is a decision, and you can return to this page at any time."
         },
         "needs_information": {
@@ -1401,7 +1401,7 @@
       "nextCertificationCta": "Browse available courses",
       "shareCopied": "Verification link copied",
       "welcomeTitle": "Welcome to Aipify Sales Academy.",
-      "pendingApplication": "Your application is being reviewed. You can start training now.",
+      "pendingApplication": "Your application is under review. Academy opens after approval.",
       "approvedNeedCert": "Approved — complete certification to open sales links.",
       "passedPendingApproval": "Passed — waiting for approval",
       "certifiedSalesPendingAccess": "Certification is complete. Sales links open after seller access and the product certificate are confirmed.",

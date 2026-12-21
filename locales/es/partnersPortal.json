@@ -311,7 +311,7 @@
         "contactCta": "Contactar con Aipify",
         "under_review": {
           "title": "Tu solicitud está en revisión",
-          "body": "Aipify ha recibido tu solicitud y está pendiente de aprobación por parte de Platform. La formación, los enlaces de venta y las comisiones se abren cuando seas aprobado.",
+          "body": "Aipify ha recibido tu solicitud y está pendiente de aprobación. Academy se abre después de la aprobación. Los enlaces de venta y las comisiones permanecen cerrados hasta completar la certificación.",
           "next": "Ahora mismo no tienes que hacer nada. Se te avisará cuando haya una decisión y puedes volver a esta página en cualquier momento."
         },
         "needs_information": {
@@ -1252,7 +1252,7 @@
       "nextCertificationCta": "Ver cursos disponibles",
       "shareCopied": "Enlace de verificación copiado",
       "welcomeTitle": "Bienvenido a Aipify Sales Academy.",
-      "pendingApplication": "Tu solicitud está en revisión. Ya puedes empezar la formación.",
+      "pendingApplication": "Tu solicitud está en revisión. Academy se abre después de la aprobación.",
       "approvedNeedCert": "Aprobado: completa la certificación para abrir los enlaces de venta.",
       "passedPendingApproval": "Aprobado — pendiente de aprobación",
       "certifiedSalesPendingAccess": "La certificación está completa. Los enlaces de venta se abren cuando se confirman el acceso de vendedor y el certificado del producto.",
