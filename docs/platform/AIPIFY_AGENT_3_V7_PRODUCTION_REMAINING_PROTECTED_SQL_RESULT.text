@@ -1,0 +1,20 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_RESULT
+STATUS: STAGING PASS · PRODUCTION NOT APPLIED
+OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false
+
+Staging apply RESULT:
+docs/platform/AIPIFY_AGENT_3_V7_STAGING_PROTECTED_SQL_APPLY_RESULT.text
+docs/platform/AIPIFY_AGENT_3_V7_GLC_Y1_STAGING_PERSISTENCE_APPLY_RESULT.text
+
+Production YES pack:
+docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
+
+Production SQL was not applied. German was not activated. Paid translation remains closed.
+Production Y1 schema remains present with 0 language rows. Production list RPC remains absent.
+Production support remains paid-gated. Production pending inbox helper remains absent.
+Production optional-field writers, KC worker, KC bounded list, and KC reader remain absent.
+
+Empty Production/Staging language catalogs are not dynamic language-control proof.
+Published Norwegian APP FAQ count remains 0 on Staging and Production. No FAQ seed or publication was performed.

@@ -1,0 +1,84 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_V7_GLC_Y1_STAGING_PERSISTENCE_APPLY_RESULT
+OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false
+
+OWNER YES
+YES LANGUAGE_CENTER_Y1_STAGING_PERSISTENCE_V1 auedugihkduoaikfusqe 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+
+TARGET
+Staging only: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw was not written.
+
+HASH CONTROL
+Candidate
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+  SHA256 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
+Verify readonly
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1_verify_readonly.sql
+  SHA256 abbec406153b131f712e8374568114fb095e02345b00e23093198eda9fcc091d
+Rollback
+  supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+  SHA256 6b2859b836179187c29ff13f5009cffb02e86366443bac65a38f99e776a25d71
+Sealed pack commit 24fcafb828e88829b38ebffd6320207d4804c264
+https://github.com/aipify-project/aipify-platform/blob/24fcafb828e88829b38ebffd6320207d4804c264/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/24fcafb828e88829b38ebffd6320207d4804c264/supabase/migrations/candidates/20261205083000_platform_language_center_persistence_v1.rollback.sql
+https://github.com/aipify-project/aipify-platform/blob/24fcafb828e88829b38ebffd6320207d4804c264/docs/platform/AIPIFY_GLOBAL_LANGUAGE_CENTER_V1-Agent3_Y1_STAGING_YES_PACK.text
+
+PREFLIGHT STAGING
+platform_language_definitions absent
+markets/units/versions/audit absent
+get_bundle / upsert_language / upsert_unit / publish_version absent
+list_customer_active_language_definitions present
+aipify_locale_registry absent
+Candidate body does not create a competing locale registry and does not seed language rows.
+
+APPLY
+exec --file of the sealed candidate on Staging only. PASS.
+
+VERIFY STAGING
+platform_language_definitions true
+platform_language_markets true
+platform_translation_units true
+platform_translation_versions true
+platform_language_center_audit true
+competing_locale_registry_must_be_absent true
+get_bundle true
+upsert_language true
+upsert_unit true
+publish_version true
+list_rpc true
+definition_rows 0
+published_customer_active_count 0
+german_row false
+german_customer_active false
+
+AUTHZ STAGING
+Tables not selectable by anon or authenticated. RLS enabled on all five tables.
+Admin RPCs executable by authenticated, not by anon. Function bodies require platform admin.
+Helpers _plc_require_platform_admin and _plc_log_audit not executable by anon or authenticated.
+List RPC anon false / authenticated true.
+Unauthenticated list RPC call raises not_authenticated.
+
+PRODUCTION UNCHANGED
+Y1 schema and admin RPCs remain present. List RPC remains absent.
+platform_language_definitions remains 0 rows. German remains inactive.
+
+HONESTY
+Schema presence is not dynamic language-control proof.
+Empty durable catalog still falls through to bootstrap seven locales.
+Dynamic proof requires published customer-active GLC metadata, including a newly activated locale, appearing without a code-list change.
+German was not activated. No language rows were seeded. fi was not created.
+Paid translation remains closed.
+
+FUNCTIONAL E2E
+NOT_RUN. No authorized Platform admin session was available. No admin session was fabricated.
+Pack steps create_draft_locale fi, translation unit upsert, version publish, and History audit remain unexecuted.
+
+NOT AUTHORIZED AND NOT DONE
+Production apply
+German activation
+Paid OpenAI
+GSC writes
+Canonical URL migration
+Email send

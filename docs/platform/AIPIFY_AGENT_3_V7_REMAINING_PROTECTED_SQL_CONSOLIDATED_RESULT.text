@@ -6,15 +6,20 @@ FUNCTIONAL_COMPLETE=false
 
 Staging apply RESULT:
 docs/platform/AIPIFY_AGENT_3_V7_STAGING_PROTECTED_SQL_APPLY_RESULT.text
+docs/platform/AIPIFY_AGENT_3_V7_GLC_Y1_STAGING_PERSISTENCE_APPLY_RESULT.text
 
 SQL AND VERIFY COMMIT
 61dbdea509eef368a71045b825aa5eeb994e9402
 https://github.com/aipify-project/aipify-platform/commit/61dbdea509eef368a71045b825aa5eeb994e9402
 
 The six Staging YES tokens were executed sequentially with hash control, VERIFY and AUTHZ. All PASS.
+Language Center Y1 Staging persistence later applied PASS after exact YES.
 Production SQL was not applied. German was not activated. Paid translation remains closed.
 
 GLC
-Staging table remains absent. Staging list RPC returns an empty array.
-Production table exists with 0 rows.
+Staging table now exists with 0 rows. Staging list RPC returns an empty array.
+Production table exists with 0 rows. Production list RPC remains absent.
 Empty list is not dynamic language-control proof.
+
+Production YES pack after Staging PASS:
+docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
