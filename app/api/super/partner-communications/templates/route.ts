@@ -4,6 +4,7 @@ import {
   queueSuperPartnerCommunicationTest,
   updateSuperPartnerCommunicationTemplate,
 } from "@/lib/core/partner-communications-email";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { parseSuperPartnerEmailTemplates } from "@/lib/partner-communications-email";
 import { createClient } from "@/lib/supabase/server";
 
@@ -53,7 +54,8 @@ export async function POST(request: Request) {
     if (!body.template_key || !body.recipient_email) {
       return NextResponse.json({ error: "template_key and recipient_email required" }, { status: 400 });
     }
-    if (!body.language?.trim()) {
+    const language = matchCustomerActiveLocale(body.language);
+    if (!language) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
 
@@ -62,7 +64,7 @@ export async function POST(request: Request) {
       body.template_key,
       body.recipient_email,
       body.org_id,
-      body.language,
+      language,
     );
     await processPartnerCommunicationOutbox(supabase, 5).catch(() => undefined);
     return NextResponse.json(data);

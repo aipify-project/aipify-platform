@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -48,13 +49,20 @@ export async function POST(request: Request) {
       );
     }
 
+    const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
+    const language = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
+    if (!language) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
+
     const { data, error } = await supabase.rpc("create_business_email_template", {
       p_template_name: body.template_name,
       p_category: body.category,
       p_subject: body.subject,
       p_body: body.body,
-      p_language:
-        (typeof body.language === "string" && body.language.trim()) || (await getLocale()),
+      p_language: language,
       p_variables: body.variables ?? [],
       p_approved: body.approved ?? false,
     });

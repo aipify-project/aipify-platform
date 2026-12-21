@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPartnerMaterials } from "@/lib/core/partner-materials";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { parsePartnerMaterialsOverview } from "@/lib/partner-materials";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,9 +13,14 @@ export async function GET(request: Request) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const url = new URL(request.url);
+    const requestedLanguage = url.searchParams.get("language")?.trim() ?? "";
+    const language = requestedLanguage ? matchCustomerActiveLocale(requestedLanguage) : undefined;
+    if (requestedLanguage && !language) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
     const data = await getPartnerMaterials(supabase, {
       category: url.searchParams.get("category") ?? undefined,
-      language: url.searchParams.get("language") ?? undefined,
+      language: language ?? undefined,
       format: url.searchParams.get("format") ?? undefined,
       industry: url.searchParams.get("industry") ?? undefined,
       business_pack: url.searchParams.get("business_pack") ?? undefined,

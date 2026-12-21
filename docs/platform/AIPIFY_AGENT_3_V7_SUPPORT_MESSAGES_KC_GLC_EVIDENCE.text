@@ -171,10 +171,22 @@ Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Kn
 APP Knowledge Center list and article reads keep a present requested or session locale and fail closed when that locale is missing.
 
 #1436 LIVE
-Merge e8a269da1f078231bdb00090196bd6f4f7c8b527 is Production-ready on both Vercel projects: aipify-platform Ready dpl_FWz2RVUPQETP49QLHqWQxhU3S2kb aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_4A8MWHtxik1UCshhDNNEnAzUzFAM aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Merge e8a269da1f078231bdb00090196bd6f4f7c8b527 is contained in later Production-ready main SHA e45150e26a352222cf9221e795882e720f5ee234.
+Both Vercel projects completed on the #1436 merge: aipify-platform Ready dpl_FWz2RVUPQETP49QLHqWQxhU3S2kb aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_4A8MWHtxik1UCshhDNNEnAzUzFAM aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
 Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list and article 401; support assistant search 401 including locale=es; seller help, support requests, and knowledge 307 to login.
 APP support assistant search keeps Spanish as Spanish. Knowledge Center list and article reads map regional language tags and mark a missing translation. Later Agent 1 Knowledge Center regional mapping on main stays intact.
-Knowledge Center marks a regional article locale as present when it matches the requested language. Support, store, pack knowledge, marketplace, knowledge videos, knowledge search, Email Studio, and public support intake map regional tags and fail closed when a requested locale has no copy. Customer service tells the customer when an active subscription is required and opens License center.
+
+#1438 LIVE
+Merge de9ff0b27d9241b24379b3defe257ce8307c502f is contained in Production-ready successor SHA e45150e26a352222cf9221e795882e720f5ee234.
+The #1438 merge deploy was canceled because a later main deploy superseded it. Both Vercel projects completed on that successor SHA: aipify-platform Ready dpl_7Z2oAMXFjVs28Ddx19PXQkA3pfvk aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_GfqeEezukLwWq25em8mYtmcs4D9s aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list and article 401; support assistant search 401; store and support request context 401; seller help, support requests, and knowledge 307 to login.
+Knowledge Center marks a regional article locale as present when it matches the requested language. Support, store, pack knowledge, marketplace, knowledge videos, knowledge search, Email Studio, and public support intake map regional tags and fail closed when a requested locale has no copy. Customer service tells the customer when an active subscription is required and opens License center. Later Agent 1 Sales Partner copy and error-code work on main stays intact.
+
+ORDINARY CONTINUATION AFTER #1438
+Support email draft, analyze, triage, and support-operations triage map regional language tags and fail closed when a requested language has no copy.
+Business DNA knowledge and templates, assistant greeting and phrase render, website preview and rollback preview, Page Studio generate, revise, translate, and candidate, website candidate locales, APP and partner product media, seller email preview, seller invite locale, seller branding locales, partner materials language, partner communication test language, and Knowledge Evolution filters map regional tags and fail closed when a requested locale has no copy.
+Page Studio candidate, publish, and rollback entitlement reads use the session catalog locale. Later Agent 1 commission-terms language work, Agent 1 restore of kundeservice without a paid-license path, Agent 2 companion locale paths, Agent 7 academy defaults, and the frozen Website Kompis public chain stay intact.
+#1438 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

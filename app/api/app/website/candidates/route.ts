@@ -4,6 +4,7 @@ import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-acce
 import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
 import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
 import { createKompisOperatorIdempotencyKey } from "@/lib/kompis-operator/ids";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { buildWebsiteCandidateFromDrafts } from "@/lib/website-cms/candidate";
 
 const headers = { "Cache-Control": "no-store" };
@@ -40,7 +41,18 @@ export async function POST(request: Request) {
 
     const body = record(await request.json().catch(() => null));
     const draftIds = Array.isArray(body.draftIds) ? body.draftIds.filter((v): v is string => typeof v === "string") : [];
-    const locales = Array.isArray(body.locales) ? body.locales.filter((v): v is string => typeof v === "string") : [];
+    const requestedLocales = Array.isArray(body.locales)
+      ? body.locales.filter((v): v is string => typeof v === "string")
+      : [];
+    const locales = requestedLocales
+      .map((l) => matchCustomerActiveLocale(l))
+      .filter((l): l is NonNullable<typeof l> => Boolean(l));
+    if (requestedLocales.length > 0 && locales.length !== requestedLocales.length) {
+      return NextResponse.json(
+        { error: "Locale copy is missing.", code: "missing_locale_copy" },
+        { status: 400, headers },
+      );
+    }
     const internalReason =
       typeof body.internalReason === "string" && body.internalReason.trim() ? body.internalReason.trim() : "";
     if (!internalReason) {

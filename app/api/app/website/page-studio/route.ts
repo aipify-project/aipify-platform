@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
 import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { reviseIntelligentWebsiteDocument } from "@/lib/website-page-studio/intelligent-revision";
@@ -193,10 +194,15 @@ export async function PATCH(request: Request) {
     let messageKey = "websitePageStudio.draftSaved";
 
     if (action === "revise") {
+      const requestedLocale = typeof body.locale === "string" ? body.locale.trim() : "";
+      const mappedLocale = requestedLocale ? matchCustomerActiveLocale(requestedLocale) : null;
+      if (requestedLocale && !mappedLocale) {
+        return NextResponse.json({ ok: false, code: "missing_locale_copy" }, { status: 400, headers });
+      }
       const revised = reviseIntelligentWebsiteDocument({
         document: loaded.document,
         customerIntent: typeof body.customerIntent === "string" ? body.customerIntent : "",
-        locale: typeof body.locale === "string" ? body.locale : undefined,
+        locale: mappedLocale ?? undefined,
         entitlementGranted: entitled,
       });
       if (!revised.ok) {
@@ -205,9 +211,15 @@ export async function PATCH(request: Request) {
       nextDocument = revised.document;
       messageKey = revised.messageKey;
     } else if (action === "translate") {
-      const targets = Array.isArray(body.targetLocales)
+      const requestedTargets = Array.isArray(body.targetLocales)
         ? body.targetLocales.filter((l): l is string => typeof l === "string")
         : [];
+      const targets = requestedTargets
+        .map((l) => matchCustomerActiveLocale(l))
+        .filter((l): l is NonNullable<typeof l> => Boolean(l));
+      if (requestedTargets.length > 0 && targets.length !== requestedTargets.length) {
+        return NextResponse.json({ ok: false, code: "missing_locale_copy" }, { status: 400, headers });
+      }
       const translated = translateIntelligentWebsiteDocument({
         document: loaded.document,
         targetLocales: targets,
