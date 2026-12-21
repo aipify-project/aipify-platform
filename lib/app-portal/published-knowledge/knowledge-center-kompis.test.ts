@@ -170,6 +170,14 @@ for (const file of [
   "app/app/organization/layout.tsx",
   "app/app/integrations/layout.tsx",
   "app/app/store/sales-partner/page.tsx",
+  "app/app/command-center/layout.tsx",
+  "app/app/onboarding/layout.tsx",
+  "app/app/community/(network)/layout.tsx",
+  "app/app/customer-success/layout.tsx",
+  "app/app/feedback/layout.tsx",
+  "app/app/memory/layout.tsx",
+  "app/app/actions/layout.tsx",
+  "app/app/companion/identity/layout.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
