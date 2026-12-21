@@ -1,12 +1,12 @@
 {
   "portalStructure": {
     "businessPackSettings": {
-      "eyebrow": "ZARZĄDZANIE BUSINESS PACK",
-      "title": "Ustawienia pakiet",
-      "description": "Zarządzaj konfiguracją, dostępem i aktywacją zainstalowanych pakiety.",
+      "eyebrow": "ZARZĄDZANIE PAKIETAMI",
+      "title": "Ustawienia pakietów",
+      "description": "Zarządzaj konfiguracją, dostępem i aktywacją zainstalowanych pakietów.",
       "breadcrumbBusinessPacks": "Pakiety biznesowe",
       "breadcrumbSettings": "Ustawienia",
-      "backToBusinessPacks": "Powrót do pakiety",
+      "backToBusinessPacks": "Powrót do pakietów",
       "exploreAvailable": "Przeglądaj dostępne pakiety",
       "viewUpgradeOptions": "Zobacz opcje ulepszenia",
       "contactSales": "Kontakt ze sprzedażą",
@@ -14,7 +14,7 @@
       "currentPlan": "Obecny plan",
       "requiredPlan": "Dostępne od",
       "requiredPlanValue": "Biznes",
-      "capabilitySummary": "Ulepsz plan, aby centralnie zarządzać konfiguracją pakiet, aktywacją, zależnościami, dostępem i walidacją.",
+      "capabilitySummary": "Ulepsz plan, aby centralnie zarządzać konfiguracją pakietów, aktywacją, zależnościami, dostępem i walidacją.",
       "configure": "Konfiguruj",
       "openWorkspace": "Otwórz obszar roboczy",
       "version": "Wersja",
@@ -26,7 +26,7 @@
       "states": {
         "planRequired": {
           "title": "Wymagane ulepszenie",
-          "body": "Ustawienia pakiet są dostępne w planie Business."
+          "body": "Ustawienia pakietów są dostępne w planie Business."
         },
         "pendingActivation": {
           "title": "Aktywacja w toku",
@@ -34,19 +34,19 @@
         },
         "activationFailed": {
           "title": "Aktywacja wymaga uwagi",
-          "body": "Aipify nie ukończył aktywacji. Problem został zarejestrowany, a Platform Admin został powiadomiony."
+          "body": "Aipify nie ukończył aktywacji. Problem został zarejestrowany, a administrator platformy został powiadomiony."
         },
         "suspended": {
           "title": "Dostęp zawieszony",
-          "body": "Ustawienia pakiet są tymczasowo niedostępne z powodu zawieszenia subskrypcji, licencji lub dostępu do pakietu."
+          "body": "Ustawienia pakietów są tymczasowo niedostępne z powodu zawieszenia subskrypcji, licencji lub dostępu do pakietów."
         },
         "noInstalledPacks": {
-          "title": "Brak zainstalowanych pakiety",
+          "title": "Brak zainstalowanych pakietów",
           "body": "Przeglądaj dostępne pakiety, aby dodać nowe możliwości do organizacji."
         },
         "permissionMissing": {
           "title": "Wymagane uprawnienie",
-          "body": "Twoja rola organizacyjna nie obejmuje uprawnienia do zarządzania ustawieniami pakiet."
+          "body": "Twoja rola w organizacji nie obejmuje uprawnienia do zarządzania ustawieniami pakietów."
         },
         "organizationContextMissing": {
           "title": "Wymagany kontekst organizacji",
@@ -54,7 +54,7 @@
         },
         "subscriptionInactive": {
           "title": "Subskrypcja nieaktywna",
-          "body": "Ustawienia pakiet wymagają aktywnej subskrypcji."
+          "body": "Ustawienia pakietów wymagają aktywnej subskrypcji. Sprawdź rozliczenia, aby przywrócić dostęp."
         },
         "licenseInactive": {
           "title": "Licencja nieaktywna",
@@ -62,13 +62,13 @@
         },
         "entitlementMissing": {
           "title": "Wymagane uprawnienie pakietowe",
-          "body": "Organizacja nie obejmuje obecnie zarządzania pakiet. Ulepsz plan lub dodaj wymagany pakiet."
+          "body": "Organizacja nie obejmuje obecnie zarządzania pakietami. Ulepsz plan lub dodaj wymagany pakiet."
         }
       },
       "valueCards": {
         "packConfiguration": {
           "title": "Konfiguracja pakietu",
-          "description": "Zarządzaj ustawieniami zainstalowanych pakiety."
+          "description": "Zarządzaj ustawieniami zainstalowanych pakietów."
         },
         "activationStatus": {
           "title": "Status aktywacji",
@@ -96,7 +96,7 @@
         "updateAvailable": "Dostępna aktualizacja"
       },
       "loadError": {
-        "title": "Nie udało się załadować ustawień pakiet",
+        "title": "Nie udało się załadować ustawień pakietów",
         "body": "Aipify nie mógł pobrać bieżącej konfiguracji pakietów. Spróbuj ponownie wkrótce.",
         "retry": "Spróbuj ponownie"
       },
@@ -561,7 +561,7 @@
         "approvalCompleted": "Zakończono homologację",
         "taskUpdated": "Aktualizacja zadania",
         "integrationConnected": "Integracja",
-        "businessPackInstalled": "Zainstalowany pakiet",
+        "businessPackInstalled": "Pakiet zainstalowany",
         "billingEvent": "Event Billing",
         "securityEvent": "Zdarzenie związane z bezpieczeństwem",
         "supportEvent": "Zdarzenie wspierające",
@@ -898,7 +898,7 @@
         },
         "business_packs": {
           "title": "Przyjęcie pakiety",
-          "description": "Zainstaluj pakiety, które odpowiadają Twoim priorytetom operacyjnym. kgm",
+          "description": "Zainstaluj pakiety, które odpowiadają priorytetom operacyjnym.",
           "action": "Poznaj pakiety"
         },
         "integrations": {
@@ -941,8 +941,8 @@
           "impact": "Breadth of organisation participation."
         },
         "business_packs": {
-          "label": "Zainstalowany pakiety",
-          "impact": "Montowane pakiety Canonical nie uprawniają do korzystania z modula. kgm"
+          "label": "Zainstalowane pakiety",
+          "impact": "Zainstalowane pakiety nie uprawniają samodzielnie do korzystania z modułu."
         },
         "open_support": {
           "label": "Otwarte wnioski o wsparcie",
@@ -1088,7 +1088,7 @@
         "integrationSync": "Przejrzyj stan synchronizacji",
         "packInstall": "Zainstaluj pierwszy pakiet",
         "packReview": "Przejrzyj możliwości pakiet",
-        "packConfigure": "Skonfiguruj ustawienia pakiet",
+        "packConfigure": "Skonfiguruj ustawienia pakietów",
         "knowledgeExplore": "Przejrzyj centrum wiedzy",
         "supportAssistant": "Zobacz, jak Buddy może pomóc",
         "supportContact": "Dowiedz się, jak skontaktować się z obsługą klienta"
@@ -1225,7 +1225,7 @@
         "customerSuccess": "Sukces klienta",
         "security": "Bezpieczeństwo",
         "integrations": "Integracje",
-        "businessPackAdoption": "Adopcja pakiet",
+        "businessPackAdoption": "Wdrożenie pakietów",
         "decisionProcesses": "Procesy decyzyjne",
         "organizationalMemory": "Pamięć organizacyjna"
       },
@@ -1285,7 +1285,7 @@
         "knowledgeCustomerSuccess": "Sukces klienta i wytyczne dotyczące adopcji",
         "knowledgeSecurity": "Artykuły do konfiguracji zabezpieczeń",
         "knowledgeIntegrations": "Przewodniki konfiguracji integracji",
-        "knowledgeBusinessPacks": "Dokumentacja pakiet",
+        "knowledgeBusinessPacks": "Dokumentacja pakietów",
         "knowledgeDecisions": "Wytyczne dotyczące śledzenia decyzji",
         "knowledgeMemory": "Najlepsze praktyki w zakresie działalności i historii"
       },
@@ -3888,7 +3888,7 @@
       "recommendations": {
         "scheduleOnboardingRefresh": "Schedule onboarding refresh training.",
         "reviewOpenSupportRequests": "Review open support requests.",
-        "exploreBusinessPacks": "Explore recommended pakiety.",
+        "exploreBusinessPacks": "Poznaj rekomendowane pakiety.",
         "encourageAssignedLearning": "Encourage completion of assigned learning.",
         "activateSecurityProtections": "Activate additional security protections.",
         "conductQuarterlyReview": "Przeprowadzaj kwartalne przeglądy sukcesu.",
@@ -4021,7 +4021,7 @@
       "strengths": {
         "activeUsers": "Użytkownicy aktywni",
         "teamSize": "Rozmiar zespołu",
-        "businessPacks": "Zainstalowany pakiety",
+        "businessPacks": "Zainstalowane pakiety",
         "integrations": "Połączone integracje",
         "openSupport": "Pomoc rozwiązana",
         "pendingApprovals": "Zatwierdzenia jasne",
@@ -4040,7 +4040,7 @@
       "needsAttention": {
         "activeUsers": "Niska aktywność użytkownika",
         "teamSize": "Ograniczona szerokość zespołu",
-        "businessPacks": "Brak zainstalowanych pakiety",
+        "businessPacks": "Brak zainstalowanych pakietów",
         "integrations": "Brak połączonych integracji",
         "openSupport": "Otwarte wnioski o wsparcie",
         "pendingApprovals": "Oczekujące zatwierdzenia",
@@ -4626,14 +4626,14 @@
     "businessPackSuccess": {
       "title": "Pakiet Centrum Sukcesu",
       "subtitle": "Zmaksymalizować wartość zainstalowanego pakiety poprzez wskazówki adopcji, przewodnictwo na pokładzie, i najlepsze zalecenia praktyki.",
-      "loading": "Aipify dokonuje przeglądu podróży sukcesu pakiet",
+      "loading": "Aipify przegląda przebieg sukcesu pakietów…",
       "principle": "Aipify zapewnia zalecenia i spostrzeżenia organizacji pozostają odpowiedzialne za wdrażanie.",
       "emptyTitle": "Nie zainstalowano jeszcze pakiety.",
       "emptyBody": "Pakiety pomóc organizacjom odblokować specjalistyczne możliwości w ramach Aipify.",
       "emptyCta": "Poznaj pakiety",
-      "accessDenied": "Pakiet Success Center nie jest dostępny dla Twojej roli.",
+      "accessDenied": "Centrum sukcesu pakietów nie jest dostępne dla Twojej roli.",
       "filters": {
-        "search": "Szukaj informacji o sukcesie pakiet",
+        "search": "Szukaj informacji o sukcesie pakietów…",
         "pack": "Pakiet biznesowy",
         "adoptionStatus": "Status przyjęcia",
         "priority": "Priorytet",
@@ -4683,11 +4683,11 @@
       },
       "recommendations": {
         "completeOnboardingSteps": "Kompletne kroki na pokładzie.",
-        "exploreAdvancedCapabilities": "Poznaj zaawansowane capabilities. kgm",
+        "exploreAdvancedCapabilities": "Poznaj zaawansowane możliwości.",
         "trainAdditionalUsers": "Pociąg dodatkowych użytkowników.",
         "activateRecommendedIntegrations": "Aktywować zalecane integracje. od",
         "reviewBestPractices": "Przegląd najlepszych praktyk.",
-        "scheduleBusinessPackReview": "Przegląd harmonogramu pakiet.",
+        "scheduleBusinessPackReview": "Zaplanuj przegląd pakietu.",
         "exploreBusinessPacks": "Poznaj dostępny pakiety."
       },
       "milestones": {
@@ -4702,7 +4702,7 @@
       "onboarding": {
         "initialSetup": "Kompletna konfiguracja początkowa",
         "recommendedConfiguration": "Zastosuj zalecaną konfigurację",
-        "assignUsers": "Przypisz użytkownikom ten pakiet",
+        "assignUsers": "Przypisz użytkowników do tego pakietu",
         "integrationSetup": "Aktywować zalecane interakcje",
         "governanceReview": "Zalecenia dotyczące zarządzania przeglądem"
       },
@@ -4710,29 +4710,29 @@
         "featuresFrequentlyUsed": "Funkcje często używane",
         "featuresRarelyUsed": "Cechy rzadko używane",
         "usersActivelyEngaging": "Użytkownicy aktywnie zaangażowani",
-        "areasRequiringOnboarding": "Obszary wymagające dodatkowego wsiadaniaName",
+        "areasRequiringOnboarding": "Obszary wymagające dodatkowego wdrożenia",
         "learningOpportunities": "Możliwości uczenia się",
         "recommendedConfigurations": "Zalecane konfiguracje"
       },
       "faq": {
         "title": "Pakiet Centrum Sukces",
-        "whatIs": "Co to jest pakiet Success Center?",
-        "whatIsAnswer": "Pakiet Success Center pomaga organizacjom maksymalizować wartość ich zainstalowanych pakiety poprzez poradnictwo na pokładzie, spostrzeżenia adopcyjne i rekomendacje best @-@ practice.",
-        "improveAutomatically": "Czy Aipify może automatycznie poprawić adopcję pakiet ?",
+        "whatIs": "Czym jest centrum sukcesu pakietów?",
+        "whatIsAnswer": "Centrum sukcesu pakietów pomaga organizacjom maksymalizować wartość zainstalowanych pakietów dzięki wskazówkom wdrożeniowym, wglądowi w adopcję i rekomendacjom najlepszych praktyk.",
+        "improveAutomatically": "Czy Aipify może automatycznie poprawić wdrożenie pakietu?",
         "improveAutomaticallyAnswer": "Aipify dostarcza rekomendacji i spostrzeżeń, podczas gdy organizacje pozostają odpowiedzialne za wdrażanie.",
         "whyImportant": "Dlaczego spostrzeżenia adopcyjne są ważne?",
         "whyImportantAnswer": "Organizacje często zdają sobie sprawę z większej wartości, kiedy aktywnie angażują się w możliwości, w które już zainwestowali."
       }
     },
     "businessPackRecommendations": {
-      "title": "Zalecenia pakiet",
+      "title": "Zalecenia dotyczące pakietów",
       "subtitle": "Odkryj pakiety, który może zapewnić wartość w oparciu o organizację przemysłu, dojrzałości i wzorca.",
       "loading": "Aipify identyfikuje odpowiedni pakiety dla Twojej organizacji",
       "principle": "Aipify dostarcza rekomendacji doradczych organizacji zawsze zdecydować, co zainstalować.",
       "emptyTitle": "W tej chwili nie ma zaleceń.",
       "emptyBody": "Aipify stale identyfikuje możliwości, które mogą pomóc Twojej organizacji rosnąć.",
-      "emptyCta": "Poznaj rynek pakiet",
-      "accessDenied": "Zalecenia pakiet nie są dostępne dla Twojej rolki.",
+      "emptyCta": "Poznaj katalog pakietów",
+      "accessDenied": "Zalecenia dotyczące pakietów nie są dostępne dla Twojej roli.",
       "filters": {
         "search": "Wyszukaj zalecenia",
         "industry": "Przemysł",
@@ -4810,7 +4810,7 @@
       },
       "reasons": {
         "similarOrganizationsInstall": "Podobne organizacje często instalują ten pakiet.",
-        "complementsExisting": "Ten pakiet uzupełnia istniejące kapability. kgm",
+        "complementsExisting": "Ten pakiet uzupełnia istniejące możliwości.",
         "maturityReadiness": "Dojrzałość operacyjna sugeruje czytelność.",
         "securityPostureBenefit": "Z tej możliwości może skorzystać pozycja w zakresie bezpieczeństwa.",
         "teamsSimilarNeeds": "Zespoły o podobnych potrzebach często przyjmują takie rozwiązanie.",
@@ -4834,8 +4834,8 @@
       },
       "faq": {
         "title": "FaQ silnika pakietu biznesowego",
-        "whatIs": "Czym jest inżynier rekomendacji pakiet ?",
-        "whatIsAnswer": "Rekomendacja Engine pomaga organizacjom odkryć pakiety, które mogą zapewnić wartość w oparciu o ich aktualne możliwości i potrzeby.",
+        "whatIs": "Czym jest silnik rekomendacji pakietów?",
+        "whatIsAnswer": "Silnik rekomendacji pomaga organizacjom odkrywać pakiety, które mogą przynieść wartość na podstawie obecnych możliwości i potrzeb.",
         "autoInstall": "Czy Aipify automatycznie instaluje pakiety biznesowe?",
         "autoInstallAnswer": "Nie. Organizacje zawsze decydują, czy zainstalować dodatkowy pakiety.",
         "whyChange": "Dlaczego zalecenia zmieniają się z czasem?",
@@ -4843,16 +4843,16 @@
       }
     },
     "businessPackLifecycle": {
-      "title": "Centrum cyklu życia pakiet",
+      "title": "Centrum cyklu życia pakietów",
       "subtitle": "Zarządzanie pakiety z oceny i wdrażania poprzez optymalizację i emeryturę.",
-      "loading": "Aipify przegląda twój ekosystem pakiet",
-      "principle": "Organizacje pozostają w pełnej kontroli aktywacji pakiet i zalecenia emerytury Aipify są doradzone.",
-      "emptyTitle": "Nie ma jeszcze informacji dotyczących cyklu życia pakiet.",
-      "emptyBody": "Aipify pomaga organizacjom zarządzać pakiety przez cały okres ich życia.",
+      "loading": "Aipify przegląda ekosystem pakietów…",
+      "principle": "Organizacje zachowują pełną kontrolę nad aktywacją i wycofaniem pakietów. Zalecenia Aipify mają charakter doradczy.",
+      "emptyTitle": "Nie ma jeszcze informacji o cyklu życia pakietów.",
+      "emptyBody": "Aipify pomaga organizacjom zarządzać pakietami przez cały cykl życia.",
       "emptyCta": "Poznaj pakiety",
-      "accessDenied": "Informacje o cyklu życia pakiet nie są dostępne dla Twojej roli.",
+      "accessDenied": "Informacje o cyklu życia pakietów nie są dostępne dla Twojej roli.",
       "filters": {
-        "search": "Szukaj pakiety",
+        "search": "Szukaj pakietów",
         "lifecycleStage": "Etap cyklu życia",
         "reviewOwner": "Właściciel przeglądu",
         "department": "Dział",
@@ -4865,7 +4865,7 @@
         "highAdoption": "Wysoki poziom adopcji"
       },
       "dashboard": {
-        "totalInstalled": "Zainstalowany pakiety",
+        "totalInstalled": "Łączna liczba zainstalowanych pakietów",
         "lifecycleDistribution": "Dystrybucja w cyklu życia",
         "packsRequiringReview": "Pakiety wymaga przeglądu",
         "recentlyActivated": "Ostatnio aktywowane",
@@ -4954,8 +4954,8 @@
       },
       "faq": {
         "title": "FAQ centrum cyklu życia pakietów",
-        "whatIs": "Co to jest Center Życia?",
-        "whatIsAnswer": "Centrum Lifecycle pomaga organizacjom zarządzać pakiety od oceny i wdrażania poprzez optymalizację i emeryturę.",
+        "whatIs": "Czym jest centrum cyklu życia?",
+        "whatIsAnswer": "Centrum cyklu życia pomaga organizacjom zarządzać pakietami od oceny i wdrożenia przez optymalizację aż do wycofania.",
         "autoRetire": "Czy Aipify może przejść na emeryturę automatycznie?",
         "autoRetireAnswer": "Nie. Organizacje pozostają odpowiedzialne za wszystkie decyzje o uruchomieniu, optymalizacji i emeryturze.",
         "whyReviews": "Dlaczego ocena cyklu życia jest ważna?",
@@ -4964,15 +4964,15 @@
     },
     "businessPackValue": {
       "title": "Centrum wartości pakietu biznesowego",
-      "subtitle": "Zrozum szacowany wpływ na biznes i wartość wygenerowaną przez inwestycję pakiet.",
-      "loading": "Aipify oblicza wartość pakiet",
+      "subtitle": "Poznaj szacowany wpływ biznesowy i wartość wynikającą z inwestycji w pakiety.",
+      "loading": "Aipify oblicza wartość pakietów…",
       "principle": "Wszystkie obliczenia ROI są szacunkowe, a organizacje doradcze pozostają odpowiedzialne za interpretację wyników.",
       "emptyTitle": "Nie są jeszcze dostępne żadne spostrzeżenia dotyczące wartości.",
-      "emptyBody": "Aipify pomaga organizacjom zrozumieć wpływ generowany przez ich inwestycje pakiet.",
+      "emptyBody": "Aipify pomaga organizacjom zrozumieć wpływ wynikający z inwestycji w pakiety.",
       "emptyCta": "Przegląd pakiety",
-      "accessDenied": "Dla Twojej roli nie są dostępne informacje o wartości pakiet.",
+      "accessDenied": "Informacje o wartości pakietów nie są dostępne dla Twojej roli.",
       "filters": {
-        "search": "Szukaj pakiety",
+        "search": "Szukaj pakietów",
         "packKey": "Pakiet biznesowy",
         "valueCategory": "Kategoria wartości",
         "department": "Dział",
@@ -4992,7 +4992,7 @@
         "realizedVsPotential": "Zrealizowane w stosunku do wartości potencjalnej",
         "recommendedActions": "Zalecenia",
         "executiveSummary": "Streszczenie",
-        "installedPacks": "Przegląd wartości pakiet",
+        "installedPacks": "Przegląd wartości pakietów",
         "valueTimeline": "Licznik wartości",
         "executiveReport": "Sprawozdanie dotyczące wartości wykonawczej",
         "exportReport": "Sprawozdanie z wywozu"
@@ -5056,9 +5056,9 @@
         "strategicAchievement": "Osiągnięcie strategiczne"
       },
       "faq": {
-        "title": "Pakiet Value Center",
-        "whatIs": "Czym jest Center wartości?",
-        "whatIsAnswer": "Centrum wartości pomaga organizacjom zrozumieć szacunkowy wpływ i wartość generowane przez ich inwestycji pakiet.",
+        "title": "Najczęstsze pytania o centrum wartości pakietów",
+        "whatIs": "Czym jest centrum wartości?",
+        "whatIsAnswer": "Centrum wartości pomaga organizacjom zrozumieć szacowany wpływ i wartość wynikające z inwestycji w pakiety.",
         "exactRoi": "Czy obliczenia ROI są dokładne?",
         "exactRoiAnswer": "Nie. Dostrzeganie wartości jest przeznaczone do wspierania planowania, optymalizacji i podejmowania decyzji wykonawczych.",
         "whyImportant": "Dlaczego wartość realizacji jest ważna?",
@@ -5066,16 +5066,16 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Centrum dowodzenia pakiet",
-      "subtitle": "Jednolity przegląd operacyjny całego ekosystemu pakiet.",
-      "loading": "Aipify przygotowuje centrum dowodzenia pakiet",
+      "title": "Centrum dowodzenia pakietami",
+      "subtitle": "Jednolity przegląd operacyjny całego ekosystemu pakietów.",
+      "loading": "Aipify przygotowuje centrum dowodzenia pakietami…",
       "principle": "Organizacje pozostają odpowiedzialne za wszystkie decyzje operacyjne Aipify zalecenia są doradza.",
-      "emptyTitle": "Nie są jeszcze dostępne żadne spostrzeżenia dotyczące pakiet.",
-      "emptyBody": "Aipify Command Center łączy swój ekosystem pakiet w jednym wspólnym doświadczeniu.",
+      "emptyTitle": "Nie są jeszcze dostępne żadne spostrzeżenia dotyczące pakietów.",
+      "emptyBody": "Aipify łączy ekosystem pakietów w jednym spójnym doświadczeniu.",
       "emptyCta": "Poznaj pakiety",
-      "accessDenied": "Pakiet Command Center nie jest dostępna dla Twojej roli.",
+      "accessDenied": "Centrum dowodzenia pakietami nie jest dostępne dla Twojej roli.",
       "filters": {
-        "search": "Szukaj pakiety",
+        "search": "Szukaj pakietów",
         "packKey": "Pakiet biznesowy",
         "healthStatus": "Status zdrowotny",
         "adoptionLevel": "Poziom przyjęcia",
@@ -5089,8 +5089,8 @@
         "highAdoption": "Wysoki poziom adopcji"
       },
       "dashboard": {
-        "totalInstalled": "Zainstalowany pakiety",
-        "activePacks": "Aktywny pakiety",
+        "totalInstalled": "Łączna liczba zainstalowanych pakietów",
+        "activePacks": "Aktywne pakiety",
         "adoptionOverview": "Przegląd przyjęcia",
         "valueOverview": "Przegląd wartości",
         "packsRequiringAttention": "Pakiety wymaga uwagi",
@@ -5098,9 +5098,9 @@
         "executiveSummary": "Streszczenie",
         "recommendedActions": "Zalecane działania",
         "ecosystemStatus": "Status ekosystemu",
-        "healthOverview": "Przegląd zdrowia pakiet",
+        "healthOverview": "Przegląd kondycji pakietów",
         "commandInsights": "Obserwacje Centrum Dowodzenia",
-        "timeline": "Czas pakiet"
+        "timeline": "Oś czasu pakietów"
       },
       "card": {
         "healthStatus": "Status zdrowotny",
@@ -5148,9 +5148,9 @@
         "strategicValue": "Wartość strategiczna"
       },
       "recommendations": {
-        "scheduleReviews": "Harmonogram pakiet",
+        "scheduleReviews": "Zaplanuj przeglądy pakietów",
         "increaseAdoptionLearning": "Zwiększenie liczby adopcji poprzez ukierunkowane kształcenie",
-        "reassignOwnership": "Przypisz własność pakiet",
+        "reassignOwnership": "Przypisz ponownie właściciela pakietu",
         "exploreExpansion": "Rozwijanie możliwości",
         "retireUnderutilized": "Niewykorzystane możliwości",
         "celebrateSuccess": "Świętuj udaną implementację"
@@ -5158,7 +5158,7 @@
       "insights": {
         "mostValuable": "Najcenniejszy pakiety",
         "leastAdopted": "Przynajmniej pakiety",
-        "fastestGrowing": "Najszybszy wzrost pakiety",
+        "fastestGrowing": "Najszybciej rosnące pakiety",
         "requiringReview": "Pakiety wymaga przeglądu",
         "trainingOpportunities": "Możliwości szkolenia",
         "governanceObservations": "Uwagi dotyczące zarządzania"
@@ -5173,25 +5173,25 @@
       },
       "faq": {
         "title": "Pakiet Centrum dowodzenia",
-        "whatIs": "Co to jest pakiet Command Center?",
-        "whatIsAnswer": "Pakiet Command Center zapewnia jednolity przegląd wyników pakiet, adopcji, realizacji wartości i optymalizacji.",
-        "replacePages": "Czy centrum dowodzenia zastępuje poszczególne strony pakiet ?",
+        "whatIs": "Czym jest centrum dowodzenia pakietami?",
+        "whatIsAnswer": "Centrum dowodzenia pakietami daje jednolity przegląd wyników, wdrożenia, realizacji wartości i możliwości optymalizacji.",
+        "replacePages": "Czy centrum dowodzenia zastępuje osobne strony pakietów?",
         "replacePagesAnswer": "Nie. Centrum dowodzenia podsumowuje ekosystem, pozwalając użytkownikom wiercić się w dół do pojedynczego pakiety, gdy potrzeba.",
-        "autoManage": "Czy Aipify może automatycznie zarządzać pakiety ?",
+        "autoManage": "Czy Aipify może automatycznie zarządzać pakietami?",
         "autoManageAnswer": "Nie. Organizacje pozostają odpowiedzialne za wszystkie decyzje operacyjne, podczas gdy Aipify dostarcza spostrzeżenia i zalecenia."
       }
     },
     "businessPackEcosystemIntelligence": {
       "title": "Pakiet Ekosystem Intelligence",
       "subtitle": "Zrozum, jak działa pakiety, uzupełniają się nawzajem i przyczyniają się do organizacji.",
-      "loading": "Aipify analizuje twój ekosystem pakiet",
+      "loading": "Aipify analizuje ekosystem pakietów…",
       "principle": "Organizacje pozostają odpowiedzialne za wszystkie decyzje wykonawcze zalecenia Aipify są doradza.",
       "emptyTitle": "Nie ma jeszcze żadnych spostrzeżeń dotyczących ekosystemu.",
       "emptyBody": "Aipify pomaga organizacjom zrozumieć, jak pakiety współpracują ze sobą, aby stworzyć większą wartość.",
-      "emptyCta": "Poznaj ekosystem pakiet",
+      "emptyCta": "Poznaj ekosystem pakietów",
       "accessDenied": "Ekosystem Intelligence nie jest dostępny dla twojej roli.",
       "filters": {
-        "search": "Szukaj pakiety",
+        "search": "Szukaj pakietów",
         "packKey": "Pakiet biznesowy",
         "coverageCategory": "Kategoria pokrycia",
         "ecosystemStatus": "Status ekosystemu",
@@ -5202,7 +5202,7 @@
       },
       "dashboard": {
         "healthScore": "Ocena stanu zdrowia ekosystemu",
-        "relationshipMap": "Mapa związku pakiet",
+        "relationshipMap": "Mapa relacji pakietów",
         "coverageOverview": "Przegląd zakresu ekosystemu",
         "crossUtilization": "Ocena wykorzystania opakowania krzyżowego",
         "opportunities": "Możliwości ekosystemowe",
@@ -5212,7 +5212,7 @@
         "ecosystemStatus": "Status ekosystemu",
         "coverageAnalysis": "Analiza pokrycia",
         "timeline": "Terminy ekosystemowe",
-        "installedPacks": "Ekosystem pakiet"
+        "installedPacks": "Ekosystem pakietów"
       },
       "card": {
         "adoptionScore": "Ocena przyjęcia",
@@ -5271,7 +5271,7 @@
       "recommendations": {
         "encourageCrossFunctional": "Zachęcanie do przyjęcia w ramach funkcji przekrojowych",
         "reviewEcosystemOwnership": "Przegląd przydziałów własności ekosystemu",
-        "strengthenCollaboration": "Wzmocnienie współpracy pakiet",
+        "strengthenCollaboration": "Wzmocnij współpracę pakietów",
         "expandEcosystemLearning": "Rozwijanie inicjatyw w zakresie uczenia się przez całe życie",
         "addressCoverageGaps": "Adres zidentyfikowany brak zasięgu",
         "celebrateMaturity": "Świętowanie osiągnięć w zakresie dojrzałości ekosystemu"
@@ -5286,18 +5286,18 @@
       },
       "faq": {
         "title": "Pakiet Ekosystem Intelligence",
-        "whatIs": "Co to jest Ecosystem Intelligence?",
+        "whatIs": "Czym jest analityka ekosystemu pakietów?",
         "whatIsAnswer": "Ekosystem Intelligence pomaga organizacjom zrozumieć, jak pakiety oddziałują i gdzie istnieją możliwości wzmocnienia ogólnej skuteczności.",
         "autoOptimize": "Czy Aipify może automatycznie zoptymalizować ekosystem?",
         "autoOptimizeAnswer": "Aipify zapewnia widoczność i zalecenia, podczas gdy organizacje pozostają odpowiedzialne za decyzje wdrożeniowe.",
-        "whyRelationships": "Dlaczego relacje pakiet są ważne?",
+        "whyRelationships": "Dlaczego relacje między pakietami są ważne?",
         "whyRelationshipsAnswer": "Organizacje często zdają sobie sprawę z większej wartości, gdy możliwości uzupełniają się wzajemnie, a nie działają samodzielnie."
       }
     },
     "businessPackAutomation": {
-      "title": "Centrum automatyzacji pakiet",
-      "subtitle": "Odkryj, zarządzaj i zoptymalizuj automatykę pakiet z aprobatą dla ludzi i przejrzystym przeglądem.",
-      "loading": "Aipify przegląda twoje automaty pakiet",
+      "title": "Centrum automatyzacji pakietów",
+      "subtitle": "Odkrywaj, nadzoruj i optymalizuj automatyzacje pakietów z udziałem człowieka i przejrzystym nadzorem.",
+      "loading": "Aipify przegląda automatyzacje pakietów…",
       "principle": "Organizacje pozostają odpowiedzialne za umożliwienie automatyzacji rekomendacji Aipify są doradcze i zawsze wymagana jest wyraźna aprobata.",
       "emptyTitle": "Nie ma jeszcze żadnych spostrzeżeń dotyczących automatyki.",
       "emptyBody": "Aipify pomaga organizacjom odkrywać możliwości automatyzacji przy jednoczesnym zachowaniu kontroli człowieka.",
@@ -5362,7 +5362,7 @@
         "governance": "Automatyzacja zarządzania",
         "executive": "Automaty wykonawcze",
         "notification": "Automatyzacja powiadomień",
-        "businessPack": "Automaty pakiet",
+        "businessPack": "Automatyzacje pakietów",
         "customerSuccess": "Automatyzacja sukcesu klienta",
         "custom": "Automaty własne"
       },
@@ -5378,7 +5378,7 @@
         "expandSuccessful": "Rozwijanie udanych automatyzacji",
         "reviewFailing": "Przegląd niesprawności automatyzacji",
         "reduceManualEffort": "Ograniczenie ręcznego wysiłku administracyjnego",
-        "explorePackAutomation": "Poznaj możliwości automatyzacji pakiet"
+        "explorePackAutomation": "Poznaj możliwości automatyzacji pakietów"
       },
       "insights": {
         "mostValuable": "Najcenniejsza automatyzacja",
@@ -5398,8 +5398,8 @@
       },
       "faq": {
         "title": "FAQ Centrum Automatyzacji",
-        "whatIs": "Co to jest Automation Center?",
-        "whatIsAnswer": "Centrum Automatyzacji pomaga organizacjom odkrywać, zarządzać i optymalizować automatykę pakiet.",
+        "whatIs": "Czym jest centrum automatyzacji?",
+        "whatIsAnswer": "Centrum automatyzacji pomaga organizacjom odkrywać, nadzorować i optymalizować automatyzacje pakietów.",
         "autoActivate": "Czy Aipify może automatycznie aktywować automatykę?",
         "autoActivateAnswer": "Nie. Przed dopuszczeniem automatyzacji wymagana jest wyraźna homologacja.",
         "whyGovernance": "Dlaczego zarządzanie jest ważne dla automatyzacji?",
@@ -5407,16 +5407,16 @@
       }
     },
     "businessPackGovernance": {
-      "title": "Centrum Zarządzania pakiet",
-      "subtitle": "Ustanowienie przejrzystego nadzoru nad posiadaniem, odpowiedzialnością i zarządzaniem dla każdego pakiet.",
-      "loading": "Aipify dokonuje przeglądu struktury zarządzania pakiet",
+      "title": "Centrum zarządzania pakietami",
+      "subtitle": "Ustal jasne właścicielstwo, odpowiedzialność i nadzór nad każdym pakietem.",
+      "loading": "Aipify przegląda strukturę zarządzania pakietami…",
       "principle": "Organizacje pozostają odpowiedzialne za decyzje w sprawie zarządzania, zalecenia Aipify są doradcami, a własność nigdy nie jest przydzielana automatycznie.",
       "emptyTitle": "Nie ma jeszcze żadnych informacji na temat zarządzania.",
       "emptyBody": "Silny system zarządzania zapewnia, że pakiety pozostaje odpowiedzialny, skuteczny i zrównoważony.",
-      "emptyCta": "Przegląd zarządzania pakiet",
+      "emptyCta": "Przejrzyj zarządzanie pakietami",
       "accessDenied": "Centrum Zarządzania nie jest dostępne dla twojej roli.",
       "filters": {
-        "search": "Szukaj pakiety",
+        "search": "Szukaj pakietów",
         "governanceStatus": "Status zarządzania",
         "department": "Dział",
         "primaryOwner": "Główny właściciel",
@@ -5510,21 +5510,21 @@
         "whatIsAnswer": "Centrum Zarządzania pomaga organizacjom w ustaleniu odpowiedzialności i odpowiedzialności za pakiety.",
         "whyOwners": "Dlaczego pakiety potrzebuje właścicieli?",
         "whyOwnersAnswer": "Własność poprawia rozliczalność, wzmacnia zarządzanie i zapewnia dalsze osiąganie wartości.",
-        "autoAssign": "Czy Aipify może automatycznie przydzielać właścicielom pakiet ?",
+        "autoAssign": "Czy Aipify może automatycznie przypisywać właścicieli pakietów?",
         "autoAssignAnswer": "Nie. Organizacje pozostają odpowiedzialne za decyzje własnościowe, podczas gdy Aipify zapewnia poradnictwo i widoczność."
       }
     },
     "businessPackCompliance": {
-      "title": "Centrum zgodności pakiet",
-      "subtitle": "Monitoruj dostosowanie polityki pakiet, przeglądy zarządzania i postawę zgodności w całej organizacji.",
-      "loading": "Aipify dokonuje przeglądu pozycji pakiet",
+      "title": "Centrum zgodności pakietów",
+      "subtitle": "Monitoruj zgodność pakietów z politykami, przeglądy zarządzania i stan zgodności w całej organizacji.",
+      "loading": "Aipify przegląda stan zgodności pakietów…",
       "principle": "Aipify zapewnia widoczność i wsparcie dla zarządzania Organizacje pozostają odpowiedzialne za decyzje zgodności.",
       "emptyTitle": "Nie ma jeszcze żadnych informacji na temat zgodności.",
-      "emptyBody": "Aipify pomaga organizacjom wzmocnić zarządzanie pakiet poprzez widoczność i ustrukturyzowane przeglądy.",
+      "emptyBody": "Aipify pomaga organizacjom wzmocnić zarządzanie pakietami przez widoczność i ustrukturyzowane przeglądy.",
       "emptyCta": "Rozpoczęcie przeglądu zgodności",
       "accessDenied": "Centrum zgodności nie jest dostępne dla Twojej roli.",
       "filters": {
-        "search": "Szukaj pakiety",
+        "search": "Szukaj pakietów",
         "complianceStatus": "Status zgodności",
         "packKey": "Pakiet biznesowy",
         "policyCategory": "Kategoria polityki",
@@ -5629,8 +5629,8 @@
       },
       "faq": {
         "title": "FAQ Centrum zgodności",
-        "whatIs": "Co to jest Compliance Center?",
-        "whatIsAnswer": "Centrum zgodności pomaga organizacjom monitorować dostosowanie polityki pakiet i działania w zakresie przeglądu zarządzania.",
+        "whatIs": "Czym jest centrum zgodności?",
+        "whatIsAnswer": "Centrum zgodności pomaga organizacjom monitorować zgodność pakietów z politykami oraz przeglądy zarządzania.",
         "legalAdvice": "Czy Aipify udziela porad prawnych?",
         "legalAdviceAnswer": "Nr Aipify zapewnia widoczność i wsparcie w zakresie zarządzania, ale nie zastępuje porady prawnej, regulacyjnej lub zawodowej.",
         "completeCompliance": "Czy Aipify może zapewnić pełną zgodność?",
@@ -5638,16 +5638,16 @@
       }
     },
     "businessPackExecutivePortfolio": {
-      "title": "Portfel zarządczy pakiet",
-      "subtitle": "Strategiczny przegląd wyników pakiet, realizacji wartości i dojrzałości zarządzania w całej organizacji.",
+      "title": "Portfel zarządczy pakietów",
+      "subtitle": "Strategiczny przegląd wyników pakietów, realizacji wartości i dojrzałości zarządzania w całej organizacji.",
       "loading": "Aipify przygotowuje swoje informacje dotyczące portfela",
       "principle": "Aipify zapewnia widoczność i rekomendacje menedżerskie pozostają odpowiedzialne za wszystkie decyzje inwestycyjne i portfelowe.",
-      "emptyTitle": "Nie są jeszcze dostępne żadne przeglądy portfela pakiet.",
-      "emptyBody": "Aipify pomaga przywódcom zrozumieć strategiczną wartość ich ekosystemu pakiet.",
-      "emptyCta": "Przegląd pakiet Portfolio",
-      "accessDenied": "Executive Portfolio Center wymaga autoryzacji właściciela lub wyraźnego grantu.",
+      "emptyTitle": "Nie są jeszcze dostępne żadne przeglądy portfela pakietów.",
+      "emptyBody": "Aipify pomaga liderom zrozumieć strategiczną wartość ekosystemu pakietów.",
+      "emptyCta": "Przejrzyj portfel pakietów",
+      "accessDenied": "Dostęp do centrum portfela zarządczego wymaga autoryzacji właściciela lub wyraźnego uprawnienia.",
       "filters": {
-        "search": "Szukaj pakiety",
+        "search": "Szukaj pakietów",
         "portfolioStatus": "Status portfolio",
         "packKey": "Pakiet biznesowy",
         "maturityLevel": "Poziom dojrzałości",
@@ -5658,8 +5658,8 @@
       },
       "dashboard": {
         "portfolioHealthScore": "Ocena stanu zdrowia portfela",
-        "totalInstalled": "Zainstalowany pakiety",
-        "totalActive": "Aktywny pakiety",
+        "totalInstalled": "Łączna liczba zainstalowanych pakietów",
+        "totalActive": "Łączna liczba aktywnych pakietów",
         "totalValueRealized": "Wartość szacunkowa ogółem",
         "packsRequiringAttention": "Pakiety wymaga uwagi wykonawczej",
         "portfolioGrowthTrend": "Tendencja wzrostu portfela",
@@ -5668,7 +5668,7 @@
         "portfolioInsights": "Uwagi dotyczące portfela",
         "recommendedActions": "Zalecenia dotyczące portfela",
         "timeline": "Terminal portfela",
-        "healthOverview": "Przegląd Executive pakiet",
+        "healthOverview": "Przegląd pakietów dla kierownictwa",
         "maturityLevel": "Poziom zapadalności portfela"
       },
       "overview": {
@@ -5765,12 +5765,12 @@
       },
       "faq": {
         "title": "FAQ centrum portfela zarządczego",
-        "whatIs": "Co to jest Executive Portfolio Center?",
-        "whatIsAnswer": "Centrum Portfolio Executive zapewnia liderom strategiczny przegląd wyników pakiet, wartości i zarządzania w całej organizacji.",
+        "whatIs": "Czym jest centrum portfela zarządczego?",
+        "whatIsAnswer": "Centrum portfela kierowniczego daje liderom strategiczny przegląd wyników, wartości i zarządzania pakietami w całej organizacji.",
         "investmentDecisions": "Czy Aipify podejmuje decyzje inwestycyjne?",
         "investmentDecisionsAnswer": "Aipify zapewnia widoczność i zalecenia, podczas gdy kierownictwo pozostaje odpowiedzialne za wszystkie decyzje inwestycyjne i portfelowe.",
         "whyOversight": "Dlaczego nadzór nad portfelem jest ważny?",
-        "whyOversightAnswer": "Nadzór portfolio pomaga organizacjom maksymalizować wartość, wzmacniać zarządzanie i zapewnić pakiety nadal wspierać cele strategiczne."
+        "whyOversightAnswer": "Nadzór nad portfelem pomaga organizacjom maksymalizować wartość, wzmacniać zarządzanie i zapewniać, że pakiety nadal wspierają cele strategiczne."
       }
     },
     "enterpriseBenchmarking": {
@@ -5798,7 +5798,7 @@
         "governanceMaturity": "Termin zapadalności zarządzania",
         "learningMaturity": "Dojrzałość uczenia się",
         "executiveIntelligence": "Termin zapadalności wywiadu wykonawczego",
-        "businessPackMaturity": "Termin ważności pakiet",
+        "businessPackMaturity": "Dojrzałość pakietów",
         "recommendedFocus": "Zalecane obszary ostrości",
         "executiveSummary": "Streszczenie",
         "benchmarkInsights": "Wskaźniki odniesienia",
@@ -5844,7 +5844,7 @@
         "governanceCompliance": "KLASYFIKACJA DZIAŁANIA",
         "learningDevelopment": "Kształcenie i rozwój",
         "customerSuccess": "Sukces klienta",
-        "businessPackAdoption": "Adopcja pakiet",
+        "businessPackAdoption": "Wdrożenie pakietów",
         "strategicExecution": "Wykonanie strategiczne",
         "riskResilience": "Rezystancja ryzyka",
         "automationReadiness": "Czystość automatyki",
@@ -5859,7 +5859,7 @@
       "recommendations": {
         "expandLearningInitiatives": "Rozwijanie inicjatyw",
         "strengthenExecutiveReviews": "Wzmocnienie praktyk w zakresie przeglądu wykonawczego",
-        "increaseBusinessPackAdoption": "Zwiększenie adopcji pakiet",
+        "increaseBusinessPackAdoption": "Zwiększ wdrożenie pakietów",
         "reviewGovernanceResponsibilities": "Obowiązki w zakresie zarządzania przeglądem",
         "prioritizeStrategicExecution": "Priorytetowe udoskonalenia w zakresie realizacji",
         "celebrateMaturityAdvancements": "Uczczenie postępów w zakresie dojrzałości"
@@ -5954,7 +5954,7 @@
         "learning": "Przewidywania dotyczące uczenia się",
         "governance": "Przewidywania dotyczące zarządzania",
         "risk": "Przewidywania dotyczące ryzyka",
-        "businessPack": "Przewidywania pakiet"
+        "businessPack": "Prognozy dotyczące pakietów"
       },
       "confidenceLevels": {
         "exploratory": "Badanie",
@@ -7203,7 +7203,7 @@
     "businessPackDetail": {
       "breadcrumbBusinessPacks": "Pakiety biznesowe",
       "breadcrumbDetail": "Szczegóły",
-      "backToAvailable": "Wróć do dostępnych pakiety",
+      "backToAvailable": "Wróć do dostępnych pakietów",
       "backToRecommendations": "Wróć do rekomendacji",
       "whatItHelpsWith": "W czym ten pakiet pomaga",
       "coreCapabilities": "Kluczowe możliwości",
@@ -7211,10 +7211,10 @@
       "planAndAccess": "Plan i dostęp",
       "relatedPacks": "Powiązane pakiety",
       "comingLaterTitle": "Wkrótce",
-      "comingLaterBody": "Ten pakiet jest widoczny do planowania. Skontaktuj się z Aipify, gdy organizacja będzie gotowa na wdrożenie enterprise.",
+      "comingLaterBody": "Ten pakiet jest widoczny do planowania. Skontaktuj się z Aipify, gdy organizacja będzie gotowa na wdrożenie w całej firmie.",
       "contactAipify": "Skontaktuj się z Aipify",
       "unavailableTitle": "Pakiet niedostępny",
-      "unavailableBody": "Aipify nie znalazło tego pakiet w katalogu. Przeglądaj dostępne pakiety lub skontaktuj się z Aipify.",
+      "unavailableBody": "Aipify nie znalazło tego pakietu w katalogu. Przeglądaj dostępne pakiety lub skontaktuj się z Aipify.",
       "viewAvailable": "Wróć do dostępnych",
       "viewRecommendations": "Zobacz rekomendacje",
       "exploreAvailable": "Przeglądaj dostępne pakiety",
@@ -8380,7 +8380,7 @@
         "module": "Moduł",
         "businessPack": "Pakiet biznesowy"
       },
-      "emptyBusinessPacks": "Brak dostępnych pakiety dla tej organizacji.",
+      "emptyBusinessPacks": "Dla tej organizacji nie ma jeszcze dostępnych pakietów.",
       "packageCopy": {
         "starter": {
           "name": "Aipify",
@@ -9100,7 +9100,7 @@
       "organizationOverview": "Przegląd organizacji",
       "teamActivity": "Podsumowanie aktywności zespołu",
       "subscriptionStatus": "Status subskrypcji",
-      "businessPackStatus": "Status pakiet",
+      "businessPackStatus": "Status pakietów",
       "tasksAttention": "Zadania wymagające uwagi",
       "recommendedActions": "Zalecane działania",
       "notifications": "Powiadomienia",
@@ -9108,8 +9108,8 @@
       "importantUpdates": "Ważne aktualizacje",
       "completedActions": "Ukończone działania",
       "newNotifications": "Nowe powiadomienia",
-      "businessPackHighlights": "Pakiet",
-      "noBusinessPacks": "Nie zainstalowano jeszcze pakiety.",
+      "businessPackHighlights": "Najważniejsze informacje o pakietach",
+      "noBusinessPacks": "Nie zainstalowano jeszcze żadnych pakietów.",
       "openModule": "Zobacz pełne streszczenie",
       "portalModules": "Moduły APP",
       "activeMembers": "Członkowie aktywni",
@@ -9404,8 +9404,8 @@
         "subtitle": "Przeglądaj pakiety dostępny dla Twojej subskrypcji."
       },
       "businessPackSettings": {
-        "title": "Ustawienia pakiet",
-        "subtitle": "Konfiguracja zainstalowanych modułów pakiet."
+        "title": "Ustawienia pakietów",
+        "subtitle": "Konfiguracja zainstalowanych modułów pakietów."
       },
       "tasks": {
         "title": "Zadania",
