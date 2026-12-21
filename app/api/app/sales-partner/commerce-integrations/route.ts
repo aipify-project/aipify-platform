@@ -22,7 +22,7 @@ export async function GET() {
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized", ok: false },
+        { error: "unauthorized", ok: false },
         { status: 401, headers: NO_STORE },
       );
     }

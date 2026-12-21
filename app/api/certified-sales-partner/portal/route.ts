@@ -8,7 +8,7 @@ export async function GET() {
   try {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const result = await callCspRpc(supabase, "csp_get_partner_overview");
     if (!result.ready) {

@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) {
       return NextResponse.json(
-        { ok: false, error: "Unauthorized", stored: false },
+        { ok: false, error: "unauthorized", stored: false },
         { status: 401, headers: NO_STORE },
       );
     }

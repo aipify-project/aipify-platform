@@ -20,6 +20,7 @@ for (const rel of routes) {
   const source = read(rel);
   assert.doesNotMatch(source, /error:\s*error\.message/);
   assert.doesNotMatch(source, /error:\s*message/);
+  assert.doesNotMatch(source, /Unauthorized/);
 }
 
 const recruitment = read("app/api/app/sales-partner/recruitment/route.ts");

@@ -22,7 +22,7 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
     const result = await callCspRpc(supabase, "csp_get_partner_bank_profile");
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
 

@@ -24,7 +24,7 @@ export async function GET() {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", ok: false }, { status: 401, headers: NO_STORE });
+      return NextResponse.json({ error: "unauthorized", ok: false }, { status: 401, headers: NO_STORE });
     }
 
     const access = await requireReadyAppPortalContext(supabase);
