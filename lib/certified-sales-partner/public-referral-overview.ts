@@ -10,7 +10,7 @@ import {
 } from "./attribution-policy";
 import { resolveConfiguredProductDisplayName } from "./academy/product-labels";
 import { CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
-import { pickLocale } from "./academy/types";
+import { pickLocaleDetails } from "./academy/types";
 
 export type PublicReferralTokenKind = "csp" | "growth_partner" | "merchant_referral" | "invalid";
 
@@ -32,6 +32,8 @@ export type PublicReferralProductCard = {
   description: string;
   href: string;
   imagePath: string | null;
+  descriptionUsedFallback: boolean;
+  descriptionSourceLocale: string;
 };
 
 /**
@@ -55,7 +57,14 @@ export function buildCspPublicReferralProductCards(input: {
   const cards: PublicReferralProductCard[] = [];
   const seen = new Set<string>();
 
-  const pushCard = (productKey: string, title: string, description: string, imagePath: string | null) => {
+  const pushCard = (
+    productKey: string,
+    title: string,
+    description: string,
+    imagePath: string | null,
+    descriptionUsedFallback: boolean,
+    descriptionSourceLocale: string,
+  ) => {
     if (!productKey || seen.has(productKey)) return;
     if (resolveCspProductDestination(productKey) === null) return;
     const href = buildCspPublicLinkPath({
@@ -71,17 +80,23 @@ export function buildCspPublicReferralProductCards(input: {
       description,
       href,
       imagePath,
+      descriptionUsedFallback,
+      descriptionSourceLocale,
     });
   };
 
   for (const product of CSP_CATALOG_PRODUCTS) {
     if (product.future || !product.sellable) continue;
     if (!allowed.has(product.key)) continue;
+    const title = pickLocaleDetails(product.title, locale);
+    const description = pickLocaleDetails(product.description, locale);
     pushCard(
       product.key,
-      pickLocale(product.title, locale),
-      pickLocale(product.description, locale),
+      title.text,
+      description.text,
       product.imagePath,
+      description.usedFallback,
+      description.resolvedLocale,
     );
   }
 
@@ -91,17 +106,21 @@ export function buildCspPublicReferralProductCards(input: {
     const catalog = CSP_CATALOG_PRODUCTS.find((product) => product.key === catalogKey);
     if (catalog) {
       if (catalog.future || !catalog.sellable) continue;
+      const title = pickLocaleDetails(catalog.title, locale);
+      const description = pickLocaleDetails(catalog.description, locale);
       pushCard(
         productKey,
-        pickLocale(catalog.title, locale),
-        pickLocale(catalog.description, locale),
+        title.text,
+        description.text,
         catalog.imagePath,
+        description.usedFallback,
+        description.resolvedLocale,
       );
       continue;
     }
     const title = resolveConfiguredProductDisplayName(productKey, locale);
     if (!title) continue;
-    pushCard(productKey, title, title, null);
+    pushCard(productKey, title, title, null, false, locale);
   }
   return cards;
 }

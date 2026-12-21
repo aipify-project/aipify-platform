@@ -3,6 +3,7 @@
  * Pure, client-safe. Contains NO answer keys.
  */
 import type { Locale } from "@/lib/i18n/config";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 
 /** One string per supported locale (en, no, sv, da, pl, uk, es). English is the baseline. */
 export type CspLocaleBlock = Readonly<Record<Locale, string>>;
@@ -20,10 +21,42 @@ export function localeBlock(
   return { en, no, sv, da, pl, uk, es };
 }
 
+export type CspLocalePick = {
+  text: string;
+  requestedLocale: string;
+  resolvedLocale: Locale;
+  usedFallback: boolean;
+};
+
+/**
+ * Picks approved locale text. Language variants such as `en-US` map to the supported locale.
+ * Missing translations fall back to approved English and are marked as fallback, not as a translation.
+ */
+export function pickLocaleDetails(block: CspLocaleBlock, locale: string): CspLocalePick {
+  const requested = matchCustomerActiveLocale(locale);
+  if (requested) {
+    const value = block[requested];
+    if (typeof value === "string" && value.length > 0) {
+      return {
+        text: value,
+        requestedLocale: requested,
+        resolvedLocale: requested,
+        usedFallback: false,
+      };
+    }
+  }
+  const raw = locale.trim();
+  return {
+    text: block.en,
+    requestedLocale: requested ?? (raw || "en"),
+    resolvedLocale: "en",
+    usedFallback: requested ? requested !== "en" : raw.length > 0,
+  };
+}
+
 /** Picks the text for a locale; falls back to English for an unknown locale. */
 export function pickLocale(block: CspLocaleBlock, locale: string): string {
-  const value = (block as Readonly<Record<string, string | undefined>>)[locale];
-  return typeof value === "string" && value.length > 0 ? value : block.en;
+  return pickLocaleDetails(block, locale).text;
 }
 
 /**

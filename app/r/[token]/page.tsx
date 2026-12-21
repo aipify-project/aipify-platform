@@ -3,8 +3,9 @@ import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
-import { isValidLocale, LOCALE_COOKIE } from "@/lib/i18n/config";
+import { LOCALE_COOKIE } from "@/lib/i18n/config";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { resolvePersonalSalesLocale } from "@/lib/personal-sales-page/locale";
 import { createClient } from "@/lib/supabase/server";
 import {
   CSP_SESSION_COOKIE,
@@ -34,18 +35,19 @@ type PublicReferralCopy = {
   merchantTitle: string;
   merchantSubtitle: string;
   openProduct: string;
+  originalLanguage: string;
 };
 
-function resolveLocale(cookieLocale: string | undefined, acceptLanguage: string | null): string {
-  const fromCookie = cookieLocale?.trim().toLowerCase();
-  if (fromCookie && isValidLocale(fromCookie)) return fromCookie;
-  const primary = String(acceptLanguage ?? "")
-    .split(",")[0]
-    ?.trim()
-    .toLowerCase()
-    .slice(0, 2);
-  if (primary && isValidLocale(primary)) return primary;
-  return "en";
+function resolveLocale(
+  queryLang: string | undefined,
+  cookieLocale: string | undefined,
+  acceptLanguage: string | null,
+): string {
+  return resolvePersonalSalesLocale({
+    queryLang,
+    cookieLocale,
+    acceptLanguage,
+  });
 }
 
 function fallbackCopy(locale: string): PublicReferralCopy {
@@ -60,6 +62,7 @@ function fallbackCopy(locale: string): PublicReferralCopy {
       merchantTitle: "Produkter fra dette selskapet",
       merchantSubtitle: "Velg et publisert produkt. Provisjonsdetaljer vises ikke her.",
       openProduct: "Se produkt",
+      originalLanguage: "Originalspråk",
     };
   }
   return {
@@ -72,31 +75,41 @@ function fallbackCopy(locale: string): PublicReferralCopy {
     merchantTitle: "Products from this company",
     merchantSubtitle: "Choose a published product. Commission details are not shown here.",
     openProduct: "View product",
+    originalLanguage: "Original language",
   };
 }
 
 async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy> {
   const fallback = fallbackCopy(locale);
   try {
-    const dict = await getCustomerAppDictionaryForSplits(locale as "en", ["growthPartners"]);
+    const dict = await getCustomerAppDictionaryForSplits(locale as "en", [
+      "growthPartners",
+      "portalStructure",
+    ]);
     const section = (
       dict as {
         customerApp?: {
           salesPartnerCommercial?: { publicReferral?: Partial<PublicReferralCopy> };
+          portalStructure?: { knowledge?: { originalMarked?: string } };
         };
       }
-    ).customerApp?.salesPartnerCommercial?.publicReferral;
-    if (!section) return fallback;
+    ).customerApp;
+    const publicReferral = section?.salesPartnerCommercial?.publicReferral;
+    const originalLanguage = String(
+      section?.portalStructure?.knowledge?.originalMarked ?? fallback.originalLanguage,
+    );
+    if (!publicReferral) return { ...fallback, originalLanguage };
     return {
-      title: String(section.title ?? fallback.title),
-      subtitle: String(section.subtitle ?? fallback.subtitle),
-      chooseProduct: String(section.chooseProduct ?? fallback.chooseProduct),
-      unavailableTitle: String(section.unavailableTitle ?? fallback.unavailableTitle),
-      unavailableBody: String(section.unavailableBody ?? fallback.unavailableBody),
-      unavailableHome: String(section.unavailableHome ?? fallback.unavailableHome),
-      merchantTitle: String(section.merchantTitle ?? fallback.merchantTitle),
-      merchantSubtitle: String(section.merchantSubtitle ?? fallback.merchantSubtitle),
-      openProduct: String(section.openProduct ?? fallback.openProduct),
+      title: String(publicReferral.title ?? fallback.title),
+      subtitle: String(publicReferral.subtitle ?? fallback.subtitle),
+      chooseProduct: String(publicReferral.chooseProduct ?? fallback.chooseProduct),
+      unavailableTitle: String(publicReferral.unavailableTitle ?? fallback.unavailableTitle),
+      unavailableBody: String(publicReferral.unavailableBody ?? fallback.unavailableBody),
+      unavailableHome: String(publicReferral.unavailableHome ?? fallback.unavailableHome),
+      merchantTitle: String(publicReferral.merchantTitle ?? fallback.merchantTitle),
+      merchantSubtitle: String(publicReferral.merchantSubtitle ?? fallback.merchantSubtitle),
+      openProduct: String(publicReferral.openProduct ?? fallback.openProduct),
+      originalLanguage,
     };
   } catch {
     return fallback;
@@ -143,7 +156,8 @@ export default async function PublicReferralTokenPage({
   const cookieStore = await cookies();
   const headerStore = await headers();
   const locale = resolveLocale(
-    query.lang ?? cookieStore.get(LOCALE_COOKIE)?.value,
+    query.lang,
+    cookieStore.get(LOCALE_COOKIE)?.value,
     headerStore.get("accept-language"),
   );
 
@@ -257,6 +271,9 @@ export default async function PublicReferralTokenPage({
                   ) : null}
                   <h3 className="text-base font-semibold text-[#7C3AED]">{card.title}</h3>
                   <p className="mt-2 flex-1 text-sm text-slate-600">{card.description}</p>
+                  {card.descriptionUsedFallback ? (
+                    <p className="mt-2 text-xs text-slate-500">{labels.originalLanguage}</p>
+                  ) : null}
                   <Link
                     href={card.href}
                     className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white hover:bg-[#6D28D9]"

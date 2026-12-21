@@ -1,7 +1,4 @@
-import {
-  isPublicFooterEnabledLocale,
-  type PublicFooterEnabledLocale,
-} from "@/lib/i18n/public-locales";
+import { type PublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
 
 /**
  * Public sales-page language.
@@ -54,8 +51,8 @@ export function resolvePersonalSalesLocale(input: {
 }): PublicFooterEnabledLocale {
   const query = matchPublicSalesLocale(input.queryLang);
   if (query) return query;
-  const cookie = input.cookieLocale?.trim();
-  if (cookie && isPublicFooterEnabledLocale(cookie)) return cookie;
+  const cookie = matchPublicSalesLocale(input.cookieLocale);
+  if (cookie) return cookie;
   return negotiateAcceptLanguage(input.acceptLanguage) ?? "en";
 }
 
