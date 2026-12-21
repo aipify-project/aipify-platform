@@ -8,6 +8,7 @@ FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 SQL_APPLIED=false
+CANDIDATE_COMMIT=7d753a0a3a51e678a2b40ad98190e0d9f8ce6388
 
 Root cause:
   Staging academy_studio_course_progress is missing updated_at.
