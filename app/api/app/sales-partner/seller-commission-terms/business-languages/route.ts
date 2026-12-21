@@ -69,12 +69,12 @@ export async function GET(request: Request) {
     return NextResponse.json({ ok: true, ...catalogPayload(q) }, { headers: NO_STORE });
   } catch (err) {
     const message =
-      err instanceof Error ? err.message : "Failed to list business languages";
+      err instanceof Error ? err.message : "business_languages_failed";
     const access_state = isDatabaseExecutionError(message)
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false },
+      { error: "business_languages_failed", access_state, ok: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
@@ -139,7 +139,7 @@ export async function PUT(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false },
+      { error: "business_languages_failed", access_state, ok: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }

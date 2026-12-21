@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false },
+      { error: "seller_commission_terms_translate_failed", access_state, ok: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
