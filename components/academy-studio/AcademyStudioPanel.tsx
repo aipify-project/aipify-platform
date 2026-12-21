@@ -194,6 +194,9 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
   const [workspaceSection, setWorkspaceSection] = useState<WorkspaceSection>("details");
   const [createCourseOpen, setCreateCourseOpen] = useState(false);
   const [studioLanguages, setStudioLanguages] = useState<string[]>([]);
+  const [studioLocales, setStudioLocales] = useState<
+    Array<{ id: string; displayName: string; nativeName: string; flagSrc: string | null; flagEmoji: string | null }>
+  >([]);
   const [languageCatalogDynamic, setLanguageCatalogDynamic] = useState<boolean | null>(null);
   const [createLanguage, setCreateLanguage] = useState(locale || "en");
   const [createProductId, setCreateProductId] = useState("");
@@ -226,17 +229,54 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
     if (parsed) setCenter(parsed);
     const languagesRes = await fetch("/api/academy-studio/languages");
     if (languagesRes.ok) {
-      const payload = (await languagesRes.json()) as { languages?: string[]; dynamic_catalog?: boolean };
+      const payload = (await languagesRes.json()) as {
+        languages?: string[];
+        dynamic_catalog?: boolean;
+        locales?: Array<{
+          id?: string;
+          displayName?: string;
+          nativeName?: string;
+          flagSrc?: string | null;
+          flagEmoji?: string | null;
+        }>;
+      };
       const nextLanguages = Array.isArray(payload.languages)
         ? payload.languages.filter((code) => typeof code === "string" && code.trim())
         : [];
+      const nextLocales = Array.isArray(payload.locales)
+        ? payload.locales
+            .map((row) => ({
+              id: typeof row.id === "string" ? row.id : "",
+              displayName: typeof row.displayName === "string" ? row.displayName : row.id ?? "",
+              nativeName: typeof row.nativeName === "string" ? row.nativeName : row.displayName ?? row.id ?? "",
+              flagSrc: typeof row.flagSrc === "string" && row.flagSrc.trim() ? row.flagSrc.trim() : null,
+              flagEmoji: typeof row.flagEmoji === "string" && row.flagEmoji.trim() ? row.flagEmoji.trim() : null,
+            }))
+            .filter((row) => row.id)
+        : nextLanguages.map((id) => ({
+            id,
+            displayName: id,
+            nativeName: id,
+            flagSrc: null,
+            flagEmoji: null,
+          }));
       setStudioLanguages(nextLanguages);
+      setStudioLocales(nextLocales);
       setLanguageCatalogDynamic(payload.dynamic_catalog === true);
       if (nextLanguages.length > 0 && !nextLanguages.includes(createLanguage)) {
         setCreateLanguage(nextLanguages[0] ?? "en");
       }
     } else if (parsed?.supported_languages?.length) {
       setStudioLanguages(parsed.supported_languages);
+      setStudioLocales(
+        parsed.supported_languages.map((id) => ({
+          id,
+          displayName: id,
+          nativeName: id,
+          flagSrc: null,
+          flagEmoji: null,
+        })),
+      );
       setLanguageCatalogDynamic(false);
     } else {
       setLanguageCatalogDynamic(null);
@@ -1120,6 +1160,8 @@ export function AcademyStudioPanel({ surface, labels, backHref, locale = "en" }:
           locale={locale}
           surface={surface}
           languages={studioLanguages}
+          localeOptions={studioLocales}
+          languageCatalogDynamic={languageCatalogDynamic}
           categories={categories}
           products={publisherProducts}
           isCompanyPublisher={isCompanyPublisher}

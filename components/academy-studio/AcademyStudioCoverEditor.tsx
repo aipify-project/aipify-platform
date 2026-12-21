@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AipifyAlert } from "@/components/partners-portal/design/AipifyAlert";
 import type { AcademyCourse, AcademyStudioLabels } from "@/lib/academy-studio";
 
@@ -11,14 +11,39 @@ type Props = {
   busy: boolean;
   onCenter: (center: unknown) => void;
   onNotice: (notice: string, tone?: "success" | "error" | "warning" | "info") => void;
+  onDirtyChange?: (dirty: boolean) => void;
 };
 
-export function AcademyStudioCoverEditor({ course, labels, surface, busy, onCenter, onNotice }: Props) {
+export function AcademyStudioCoverEditor({
+  course,
+  labels,
+  surface,
+  busy,
+  onCenter,
+  onNotice,
+  onDirtyChange,
+}: Props) {
   const [coverUrl, setCoverUrl] = useState(course.cover_url ?? "");
   const [coverAlt, setCoverAlt] = useState(course.cover_alt ?? "");
   const [coverCaption, setCoverCaption] = useState(course.cover_caption ?? "");
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [storagePending, setStoragePending] = useState(false);
+
+  const dirty =
+    coverUrl !== (course.cover_url ?? "") ||
+    coverAlt !== (course.cover_alt ?? "") ||
+    coverCaption !== (course.cover_caption ?? "");
+
+  useEffect(() => {
+    setCoverUrl(course.cover_url ?? "");
+    setCoverAlt(course.cover_alt ?? "");
+    setCoverCaption(course.cover_caption ?? "");
+  }, [course.cover_alt, course.cover_caption, course.cover_url, course.id]);
+
+  useEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
 
   const saveCover = async (nextUrl: string | null) => {
     setSaving(true);
@@ -40,14 +65,17 @@ export function AcademyStudioCoverEditor({ course, labels, surface, busy, onCent
         center?: unknown;
       };
       if (!res.ok) {
+        const pending = data.error === "cover_storage_pending" || data.pending === true;
+        setStoragePending(pending);
         onNotice(
-          data.error === "cover_storage_pending" || data.pending
+          pending
             ? labels.coverStoragePending ?? labels.saveFailed ?? labels.youDecide
             : labels.coverSaveFailed ?? labels.saveFailed ?? labels.youDecide,
-          data.error === "cover_storage_pending" || data.pending ? "warning" : "error",
+          pending ? "warning" : "error",
         );
         return false;
       }
+      setStoragePending(false);
       if (data.center) onCenter(data.center);
       setCoverUrl(nextUrl ?? "");
       onNotice(labels.coverSaved ?? labels.saved ?? labels.youDecide, "success");
@@ -58,19 +86,25 @@ export function AcademyStudioCoverEditor({ course, labels, surface, busy, onCent
   };
 
   return (
-    <div className="space-y-3 rounded-2xl border border-gray-200 bg-white p-4">
+    <div className="space-y-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
       <h3 className="text-sm font-semibold text-gray-900">{labels.courseCover ?? labels.table.title}</h3>
       <p className="text-xs text-gray-600">{labels.courseCoverHelp ?? labels.materialsHelp}</p>
+      {storagePending ? (
+        <AipifyAlert tone="warning">{labels.coverStoragePending ?? labels.saveFailed}</AipifyAlert>
+      ) : null}
       {coverUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- studio cover preview uses authorized media URL
         <img
           src={coverUrl}
           alt={coverAlt || course.title}
-          className="aspect-video w-full max-w-md rounded-xl object-cover"
+          className="aspect-video w-full rounded-xl object-cover"
         />
       ) : (
-        <p className="text-sm text-gray-600">{labels.courseCoverEmpty ?? labels.materialsEmpty}</p>
+        <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-[#F0EAFE] text-sm text-[#5B21B6]">
+          {labels.courseCoverEmpty ?? labels.materialsEmpty}
+        </div>
       )}
+      {coverCaption.trim() ? <p className="text-xs text-gray-600">{coverCaption}</p> : null}
       <label className="flex flex-col gap-1 text-sm text-gray-700">
         <span>{labels.courseCoverUpload ?? labels.chapterImageUpload}</span>
         <input
@@ -111,7 +145,7 @@ export function AcademyStudioCoverEditor({ course, labels, surface, busy, onCent
         />
       </label>
       <label className="flex flex-col gap-1 text-sm text-gray-700">
-        <span>{labels.chapterImageUrl}</span>
+        <span>{labels.courseCoverUrl ?? labels.chapterImageUrl}</span>
         <input
           value={coverUrl}
           onChange={(event) => setCoverUrl(event.target.value)}
@@ -119,7 +153,7 @@ export function AcademyStudioCoverEditor({ course, labels, surface, busy, onCent
         />
       </label>
       <label className="flex flex-col gap-1 text-sm text-gray-700">
-        <span>{labels.chapterImageAlt}</span>
+        <span>{labels.courseCoverAlt ?? labels.chapterImageAlt}</span>
         <input
           value={coverAlt}
           onChange={(event) => setCoverAlt(event.target.value)}
@@ -127,13 +161,16 @@ export function AcademyStudioCoverEditor({ course, labels, surface, busy, onCent
         />
       </label>
       <label className="flex flex-col gap-1 text-sm text-gray-700">
-        <span>{labels.chapterImageCaption}</span>
+        <span>{labels.courseCoverCaption ?? labels.chapterImageCaption}</span>
         <input
           value={coverCaption}
           onChange={(event) => setCoverCaption(event.target.value)}
           className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
         />
       </label>
+      {dirty ? (
+        <AipifyAlert tone="info">{labels.unsavedChangesTitle ?? labels.unsavedChangesConfirm}</AipifyAlert>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
@@ -141,7 +178,9 @@ export function AcademyStudioCoverEditor({ course, labels, surface, busy, onCent
           className="rounded-lg bg-[#7C3AED] px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
           onClick={() => void saveCover(coverUrl.trim())}
         >
-          {labels.courseCoverSave ?? labels.saveCourse}
+          {course.cover_url
+            ? labels.courseCoverReplace ?? labels.courseCoverSave ?? labels.saveCourse
+            : labels.courseCoverSave ?? labels.saveCourse}
         </button>
         <button
           type="button"

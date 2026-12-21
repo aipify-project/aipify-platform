@@ -38,6 +38,20 @@ function emptyDraft() {
 
 const PAGE_SIZE = 20;
 
+function pageRangeLabel(
+  labels: AcademyStudioLabels,
+  page: number,
+  total: number,
+): string {
+  if (total < 1) return "";
+  const from = page * PAGE_SIZE + 1;
+  const to = Math.min(total, page * PAGE_SIZE + PAGE_SIZE);
+  return (labels.pageRange ?? "{from}–{to} / {total}")
+    .replace("{from}", String(from))
+    .replace("{to}", String(to))
+    .replace("{total}", String(total));
+}
+
 export function AcademyStudioQuestionEditor({ course, labels, surface, busy, onCenter, onNotice }: Props) {
   const [draft, setDraft] = useState(emptyDraft);
   const [saving, setSaving] = useState(false);
@@ -45,6 +59,7 @@ export function AcademyStudioQuestionEditor({ course, labels, surface, busy, onC
   const [page, setPage] = useState(0);
   const [editorOpen, setEditorOpen] = useState(false);
   const [baseline, setBaseline] = useState(emptyDraft);
+  const [removeId, setRemoveId] = useState<string | null>(null);
   const [pendingDraft, setPendingDraft] = useState<null | { kind: "create" } | { kind: "edit"; question: AcademyQuestion } | { kind: "close" }>(
     null,
   );
@@ -123,96 +138,108 @@ export function AcademyStudioQuestionEditor({ course, labels, surface, busy, onC
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold text-gray-900">{labels.bankSizeLabel ?? labels.sections.assessments}</h3>
-        <button
-          type="button"
-          className="rounded-lg bg-[#7C3AED] px-3 py-1.5 text-xs font-medium text-white"
-          onClick={startCreate}
-        >
-          {labels.addQuestion ?? labels.addChapter}
-        </button>
-      </div>
-      <input
-        value={query}
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setPage(0);
-        }}
-        placeholder={labels.searchQuestions ?? labels.searchCourses}
-        className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
-      />
-      {filtered.length === 0 ? (
-        <p className="text-sm text-gray-600">{labels.questionsEmpty ?? labels.emptyState}</p>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
-                <th className="px-2 py-2">#</th>
-                <th className="px-2 py-2">{labels.questionPrompt ?? labels.table.title}</th>
-                <th className="px-2 py-2">{labels.table.actions}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pageRows.map((question, index) => (
-                <tr key={question.id} className="border-b border-gray-50">
-                  <td className="px-2 py-2 text-gray-500">{page * PAGE_SIZE + index + 1}</td>
-                  <td className="px-2 py-2 text-gray-900">{question.prompt}</td>
-                  <td className="px-2 py-2">
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        className="text-xs font-medium text-indigo-700"
-                        onClick={() => startEdit(question)}
-                      >
-                        {labels.editQuestion ?? labels.editCourse}
-                      </button>
-                      {course.certification_required && course.status === "published" ? null : (
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(280px,420px)]">
+      <div className="space-y-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-semibold text-gray-900">{labels.bankSizeLabel ?? labels.sections.assessments}</h3>
+            <p className="mt-1 text-sm text-gray-700">
+              {labels.bankSizeLabel}: {course.questions.length}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="rounded-lg bg-[#7C3AED] px-3 py-1.5 text-xs font-medium text-white"
+            onClick={startCreate}
+          >
+            + {labels.addQuestion ?? labels.addChapter}
+          </button>
+        </div>
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.searchQuestions ?? labels.searchCourses}</span>
+          <input
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(0);
+            }}
+            placeholder={labels.searchQuestions ?? labels.searchCourses}
+            className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+          />
+        </label>
+        {filtered.length === 0 ? (
+          <p className="text-sm text-gray-600">{labels.questionsEmpty ?? labels.emptyState}</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-gray-100 text-xs uppercase tracking-wide text-gray-500">
+                  <th className="px-2 py-2">#</th>
+                  <th className="px-2 py-2">{labels.questionPrompt ?? labels.table.title}</th>
+                  <th className="px-2 py-2">{labels.table.actions}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pageRows.map((question, index) => (
+                  <tr key={question.id} className="border-b border-gray-50">
+                    <td className="px-2 py-2 text-gray-500">{page * PAGE_SIZE + index + 1}</td>
+                    <td className="px-2 py-2 text-gray-900">{question.prompt}</td>
+                    <td className="px-2 py-2">
+                      <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
-                          disabled={busy || saving}
-                          className="text-xs font-medium text-amber-800 disabled:opacity-50"
-                          onClick={() => {
-                            void post({ action: "delete", question_id: question.id }).then((ok) => {
-                              if (ok) onNotice(labels.questionRemoved ?? labels.saved ?? labels.youDecide, "success");
-                            });
-                          }}
+                          className="text-xs font-medium text-indigo-700"
+                          onClick={() => startEdit(question)}
                         >
-                          {labels.removeQuestion ?? labels.archiveCourse}
+                          {labels.editQuestion ?? labels.editCourse}
                         </button>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-      {filtered.length > PAGE_SIZE ? (
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            disabled={page === 0}
-            className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs disabled:opacity-50"
-            onClick={() => setPage((current) => Math.max(0, current - 1))}
-          >
-            {labels.previousPage ?? labels.back}
-          </button>
-          <button
-            type="button"
-            disabled={page + 1 >= pageCount}
-            className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs disabled:opacity-50"
-            onClick={() => setPage((current) => current + 1)}
-          >
-            {labels.nextPage ?? labels.table.actions}
-          </button>
-        </div>
-      ) : null}
+                        {course.certification_required && course.status === "published" ? null : (
+                          <button
+                            type="button"
+                            disabled={busy || saving}
+                            className="text-xs font-medium text-amber-800 disabled:opacity-50"
+                            onClick={() => setRemoveId(question.id)}
+                          >
+                            {labels.removeQuestion ?? labels.archiveCourse}
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {filtered.length > 0 ? (
+          <p className="text-xs text-gray-600">{pageRangeLabel(labels, page, filtered.length)}</p>
+        ) : null}
+        {filtered.length > PAGE_SIZE ? (
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={page === 0}
+              className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs disabled:opacity-50"
+              onClick={() => setPage((current) => Math.max(0, current - 1))}
+            >
+              {labels.previousPage ?? labels.back}
+            </button>
+            <button
+              type="button"
+              disabled={page + 1 >= pageCount}
+              className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs disabled:opacity-50"
+              onClick={() => setPage((current) => current + 1)}
+            >
+              {labels.nextPage ?? labels.table.actions}
+            </button>
+          </div>
+        ) : null}
+      </div>
       {editorOpen ? (
-        <div className="space-y-2 rounded-2xl border border-gray-200 bg-gray-50 p-4">
+        <div className="space-y-2 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <h3 className="text-sm font-semibold text-gray-900">
+            {draft.questionId ? labels.editQuestion ?? labels.questionPrompt : labels.addQuestion ?? labels.questionPrompt}
+          </h3>
           <label className="flex flex-col gap-1 text-sm text-gray-700">
             <span>{labels.questionPrompt}</span>
             <input
@@ -315,6 +342,23 @@ export function AcademyStudioQuestionEditor({ course, labels, surface, busy, onC
             setBaseline(emptyDraft());
             setEditorOpen(false);
           }
+        }}
+      />
+      <SalesPartnerConfirmDialog
+        open={Boolean(removeId)}
+        title={labels.removeQuestion ?? labels.archiveCourse ?? labels.table.actions}
+        body={labels.removeQuestionConfirm ?? labels.removeChapterConfirm ?? labels.youDecide}
+        confirmLabel={labels.removeQuestion ?? labels.archiveCourse ?? labels.table.actions}
+        cancelLabel={labels.cancelEdit ?? labels.back}
+        busy={saving}
+        onCancel={() => setRemoveId(null)}
+        onConfirm={() => {
+          const questionId = removeId;
+          setRemoveId(null);
+          if (!questionId) return;
+          void post({ action: "delete", question_id: questionId }).then((ok) => {
+            if (ok) onNotice(labels.questionRemoved ?? labels.saved ?? labels.youDecide, "success");
+          });
         }}
       />
     </div>
