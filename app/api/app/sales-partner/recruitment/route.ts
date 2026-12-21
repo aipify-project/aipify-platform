@@ -190,7 +190,7 @@ export async function GET() {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "recruitment_failed", access_state },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
@@ -310,7 +310,7 @@ export async function PATCH(request: Request) {
         persisted: false,
         writesActivated: true,
         notice: "recruitment_core_writer_pending",
-        error: error.message,
+        error: "recruitment_save_failed",
       });
     }
 
@@ -354,7 +354,7 @@ export async function PATCH(request: Request) {
       : classifyAppPortalError(message);
     return NextResponse.json(
       {
-        error: message,
+        error: "recruitment_failed",
         access_state,
         saved: false,
         persisted: false,

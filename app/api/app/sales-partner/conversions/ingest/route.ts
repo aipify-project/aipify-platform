@@ -83,7 +83,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, accepted: false },
+      { error: "conversion_ingest_failed", access_state, accepted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

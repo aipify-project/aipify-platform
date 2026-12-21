@@ -202,8 +202,10 @@ export async function POST(request: Request) {
       optional_fields_persisted: optionalFieldsPersisted,
       email_delivery: { receipt: receiptOutcome },
     });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "apply_failed";
-    return NextResponse.json({ ok: false, error: message, persisted: false }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "recruitment_apply_failed", persisted: false },
+      { status: 500 },
+    );
   }
 }
