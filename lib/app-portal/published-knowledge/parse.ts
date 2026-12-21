@@ -75,3 +75,28 @@ export function parseAppPublishedKnowledgeArticle(value: unknown): AppPublishedK
   if (!row || row.found !== true) return null;
   return parseItem(row);
 }
+
+export function markPublishedKnowledgeItemLocale(
+  item: AppPublishedKnowledgeItem,
+  requestedLocale: string,
+): AppPublishedKnowledgeItem {
+  const requested = requestedLocale.trim().toLowerCase();
+  const articleLocale = (item.locale ?? "").trim().toLowerCase();
+  return {
+    ...item,
+    translation_missing:
+      item.translation_missing || !articleLocale || articleLocale !== requested,
+    original_locale: item.original_locale ?? item.locale,
+  };
+}
+
+export function markPublishedKnowledgeListLocale(
+  list: AppPublishedKnowledgeList,
+  requestedLocale: string,
+): AppPublishedKnowledgeList {
+  return {
+    ...list,
+    locale: requestedLocale.trim().toLowerCase() || list.locale,
+    items: list.items.map((item) => markPublishedKnowledgeItemLocale(item, requestedLocale)),
+  };
+}

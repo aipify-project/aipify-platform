@@ -691,7 +691,27 @@ const knowledgeArticleRoute = readFileSync(
 );
 assert.match(knowledgeListRoute, /getLocale/);
 assert.match(knowledgeListRoute, /missing_locale_copy/);
+assert.match(knowledgeListRoute, /matchCustomerActiveLocale/);
+assert.match(knowledgeListRoute, /markPublishedKnowledgeListLocale/);
 assert.match(knowledgeArticleRoute, /getLocale/);
 assert.match(knowledgeArticleRoute, /missing_locale_copy/);
+assert.match(knowledgeArticleRoute, /matchCustomerActiveLocale/);
+assert.match(knowledgeArticleRoute, /markPublishedKnowledgeItemLocale/);
+
+const supportAssistantSearchRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-assistant/search/route.ts"),
+  "utf8",
+);
+const supportAssistantContextRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-assistant/context/route.ts"),
+  "utf8",
+);
+assert.match(supportAssistantSearchRoute, /matchCustomerActiveLocale/);
+assert.match(supportAssistantSearchRoute, /missing_locale_copy/);
+assert.match(supportAssistantSearchRoute, /isCoreLocale/);
+assert.doesNotMatch(supportAssistantSearchRoute, /requestedLocale \?\? appLocale/);
+assert.match(supportAssistantContextRoute, /matchCustomerActiveLocale/);
+assert.match(supportAssistantContextRoute, /missing_locale_copy/);
+assert.doesNotMatch(supportAssistantContextRoute, /body\.user_language \?\? locale/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

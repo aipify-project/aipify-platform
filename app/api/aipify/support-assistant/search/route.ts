@@ -22,6 +22,8 @@ import { loadCanvaHandoffConnectionMaterial } from "@/lib/integration-intelligen
 import { assertCanvaHandoffPermissionForRole } from "@/lib/integration-intelligence/providers/canva/permissions";
 import { enrichAnswerWithArtifactContext } from "@/lib/companion-runtime/artifact-context/enrich-answer";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { isCoreLocale, type Locale } from "@/lib/i18n/config";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { buildCompanionExperienceLabels } from "@/lib/app/companion/labels";
@@ -58,7 +60,10 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const query = searchParams.get("q") ?? "";
     const articleId = searchParams.get("article_id");
-    const requestedLocale = searchParams.get("locale");
+    const requestedLocale = matchCustomerActiveLocale(searchParams.get("locale"));
+    if ((searchParams.get("locale") ?? "").trim() && !requestedLocale) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
     const integrationContextParam = searchParams.get("integration_context");
     const integrationContext =
       integrationContextParam && integrationContextParam.trim().length > 0
@@ -79,10 +84,15 @@ export async function GET(request: Request) {
         }
       : undefined;
 
-    const appLocale = await getLocale();
-    const answerLocale = query
-      ? resolveAnswerLocale(requestedLocale ?? appLocale, query)
-      : resolveAnswerLocale(requestedLocale ?? appLocale, articleId ?? "");
+    const appLocale = matchCustomerActiveLocale(requestedLocale ?? (await getLocale()));
+    if (!appLocale) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
+    const answerLocale: Locale = isCoreLocale(appLocale)
+      ? query
+        ? resolveAnswerLocale(appLocale, query)
+        : resolveAnswerLocale(appLocale, articleId ?? "")
+      : appLocale;
 
     const dict = await getCustomerAppDictionaryForSplits(answerLocale, [
       "navigation",

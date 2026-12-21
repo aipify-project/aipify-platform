@@ -164,6 +164,11 @@ Both Vercel projects completed on that successor SHA: aipify-platform Ready dpl_
 Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center locales 401; partner and platform product media, partner presentation, and Knowledge Center video 401; seller help 307 to login.
 Partner catalog, product media, Knowledge Center video, and approved product-content parse keep the requested or session locale and fail closed when that locale is missing. Later Agent 1 pending-seller help and public sales locale fallback on main stay intact.
 
+#1432 LIVE
+Merge 73ba0317e262de61c2332091f0c375160960e9ca is Production-ready on both Vercel projects: aipify-platform Ready dpl_AE4ezbHH1GimrwTJMiiKNVUJv9Z2 aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_CQMgHDM49Etf1N4TbX8FVy9DJ8ev aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list and article 401; support assistant search 401; seller help 307 to login.
+APP Knowledge Center list and article reads keep a present requested or session locale and fail closed when that locale is missing.
+
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
 Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.
