@@ -56,7 +56,7 @@ export const CSP_CATALOG_PRODUCTS: readonly CspCatalogProduct[] = [
     future: false,
     sellable: true,
     hasTraining: true,
-    title: L("Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web"),
+    title: L("Buddy Web", "Kompis Web", "Kompis Web", "Kompis Web", "Buddy Web", "Buddy Web", "Buddy Web"),
     description: L(
       "Give visitors faster access to information from the company's own website. Buddy helps customers find relevant answers based on approved and available content.",
       "Gi besøkende rask tilgang til informasjon fra bedriftens eget nettsted. Kompis hjelper kundene med å finne relevante svar basert på godkjent og tilgjengelig innhold.",
@@ -118,13 +118,13 @@ export const CSP_CATALOG_PRODUCTS: readonly CspCatalogProduct[] = [
     sellable: true,
     hasTraining: false,
     title: L(
+      "Buddy Business",
       "Kompis Bedrift",
       "Kompis Bedrift",
       "Kompis Bedrift",
-      "Kompis Bedrift",
-      "Kompis Bedrift",
-      "Kompis Bedrift",
-      "Kompis Bedrift",
+      "Buddy Business",
+      "Buddy Business",
+      "Buddy Business",
     ),
     description: L(
       "A digital companion for businesses that want better access to approved internal knowledge, clearer workflows and more effective information sharing. Training for this product is not published yet.",
