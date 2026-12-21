@@ -205,6 +205,16 @@ assert.match(read("app/app/sales-partner/email-templates/page.tsx"), /cspProduct
 assert.doesNotMatch(read("app/app/sales-partner/email-templates/page.tsx"), /filterKompisWeb/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionTimelinePaidBody/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsStatementRecipientPending/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsSettlementsTitle/);
+assert.doesNotMatch(read("locales/en/customer-app/growthPartners.json"), /"commissionsSettlementsTitle": "Monthly settlements"/);
+assert.match(read("locales/en/platform.json"), /"title": "Aipify seller register"/);
+assert.match(read("locales/en/platform.json"), /"kpiApprovedPartners": "Approved sellers"/);
+assert.match(read("locales/no/platform.json"), /"title": "Aipifys selgerregister"/);
+assert.match(
+  read("locales/en/platform.json"),
+  /"productLabels": \{\s*"kompis_web": "Kompis Web",\s*"kompis_bedrift": "Kompis Bedrift",\s*"sales_partner": "Sales Partner",\s*"unknown": "Product"/,
+);
+assert.match(read("lib/partners-portal/csp-workspace-labels.ts"), /"kompis_bedrift", "sales_partner"/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /@\/app\/partners\//);

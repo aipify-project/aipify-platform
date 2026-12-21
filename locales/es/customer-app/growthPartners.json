@@ -1671,7 +1671,7 @@
       "salesLoadError": "Sus ventas no se pudieron cargar ahora. Inténtelo de nuevo.",
       "linksFailClosed": "El área de vendedor aún no está disponible. No se muestran enlaces de venta hasta que el servicio esté listo.",
       "linksLoadError": "Los enlaces de venta no se pudieron cargar ahora. Inténtelo de nuevo.",
-      "commissionsSettlementsTitle": "Liquidaciones mensuales",
+      "commissionsSettlementsTitle": "Liquidaciones",
       "commissionsSettlementsIntro": "Puede ver cobros próximos e históricos. No puede cambiar los importes registrados.",
       "commissionsPayoutTitle": "Datos bancarios para el cobro de comisiones",
       "commissionsPayoutBannerBody": "Registre la cuenta en la que desea recibir la comisión ganada. Esta página conserva el historial de ventas y comisiones.",
