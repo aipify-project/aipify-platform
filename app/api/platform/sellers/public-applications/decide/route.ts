@@ -12,7 +12,11 @@ import {
 } from "@/lib/platform/public-seller-application-review";
 import { isPublicSellerProfileId } from "@/lib/platform/public-seller-application-detail";
 import { createClient } from "@/lib/supabase/server";
-import { promoteCanonicalCspAfterPublicApproval } from "@/lib/platform/public-seller-canonical-csp";
+import {
+  promoteCanonicalCspAfterPublicApproval,
+  reassertPublicSellerApprovalAfterCspPromote,
+} from "@/lib/platform/public-seller-canonical-csp";
+import { fetchPublicSellerApplicationDetail } from "@/lib/platform/public-seller-application-detail";
 import { deliverPublicSellerDecisionEmail } from "@/lib/growth-partner-signup/decision-email";
 
 export const runtime = "nodejs";
@@ -73,11 +77,24 @@ export async function POST(request: Request) {
 
     if ((row.partner_status ?? status) === "approved") {
       await promoteCanonicalCspAfterPublicApproval({ supabase, profileId });
+      await reassertPublicSellerApprovalAfterCspPromote({
+        supabase,
+        profileId,
+        idempotencyKey: idempotencyKey || null,
+      });
     }
+
+    const readback = await fetchPublicSellerApplicationDetail(profileId);
+    const committedStatus =
+      readback.kind === "found" && readback.detail.partnerStatus
+        ? readback.detail.partnerStatus
+        : typeof row.partner_status === "string"
+          ? row.partner_status
+          : status;
 
     const emailDelivery = await deliverPublicSellerDecisionEmail({
       profileId,
-      status: typeof row.partner_status === "string" ? row.partner_status : status,
+      status: committedStatus,
       previousStatus: typeof row.previous_status === "string" ? row.previous_status : null,
       unchanged: row.unchanged === true,
       idempotencyKey: idempotencyKey || null,
@@ -88,9 +105,12 @@ export async function POST(request: Request) {
         ok: true,
         unchanged: row.unchanged === true,
         profile_id: row.profile_id ?? profileId,
-        partner_status: row.partner_status ?? status,
+        partner_status: committedStatus,
         previous_status: row.previous_status ?? null,
-        certification_status: row.certification_status ?? null,
+        certification_status:
+          readback.kind === "found"
+            ? readback.detail.certificationStatus
+            : (row.certification_status ?? null),
         application_reference: row.application_reference ?? null,
         email_delivery: emailDelivery,
       },
