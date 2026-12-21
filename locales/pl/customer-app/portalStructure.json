@@ -113,11 +113,11 @@
       "title": "Wnioski zarządcze",
       "subtitle": "Zwięzły przegląd kondycji organizacji, priorytetów, ryzyk, szans i zalecanych kolejnych kroków — wsparcie decyzji, nie analityka.",
       "loading": "Aipify przygotowuje wnioski zarządcze…",
-      "principle": "Wnioski zarządcze wspiera podejmowanie decyzji. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+      "principle": "Wnioski zarządcze wspierają podejmowanie decyzji. Ostateczne decyzje pozostają pod kontrolą człowieka.",
       "accessDeniedTitle": "Wymagany dostęp wykonawczy",
-      "accessDeniedBody": "Wnioski zarządcze jest dostępny dla właścicieli, administratorów i menedżerów.",
+      "accessDeniedBody": "Wnioski zarządcze są dostępne dla właścicieli organizacji, administratorów i menedżerów. Zwykli członkowie zespołu nie mają dostępu do tego obszaru.",
       "emptyTitle": "Brak wniosków zarządczych",
-      "emptyBody": "Wnioski zarządcze stanie się bardziej cenne, gdy Aipify dowie się, jak działa Twoja organizacja.",
+      "emptyBody": "Wnioski zarządcze staną się bardziej wartościowe, gdy Aipify pozna sposób działania Twojej organizacji.",
       "exploreBusinessPacks": "Poznaj Business Packs",
       "sections": {
         "health": "Zdrowie organizacji",
@@ -128,25 +128,25 @@
         "recommendations": "Zalecenia Aipify"
       },
       "health": {
-        "score": "Ocena stanu zdrowia",
+        "score": "Ocena kondycji",
         "trend": "Trend",
         "status": "Stan",
-        "factors": "Czynniki przyczyniające",
+        "factors": "Czynniki wpływające",
         "trends": {
           "improving": "Poprawa",
           "stable": "Stabilny",
-          "declining": "Wymaga uwagi."
+          "declining": "Wymaga uwagi"
         },
         "statuses": {
-          "healthy": "Zdrowe",
+          "healthy": "Dobra",
           "warning": "Ostrzeżenie",
           "critical": "Krytyczne"
         }
       },
       "sinceLastLogin": {
         "newTeamMembers": "Nowi członkowie zespołu",
-        "integrationsConnected": "Związane interakcje",
-        "businessPacksInstalled": "Zainstalowany Business Packs",
+        "integrationsConnected": "Połączone integracje",
+        "businessPacksInstalled": "Zainstalowane Business Packs",
         "tasksCompleted": "Zadania zakończone",
         "majorEvents": "Główne zdarzenia operacyjne",
         "billingEvents": "Zdarzenia rozliczeniowe"
@@ -173,7 +173,7 @@
       "executiveInsights": "Wnioski zarządcze"
     },
     "nav": {
-      "executiveInsights": "Wgląd kierowniczy",
+      "executiveInsights": "Wnioski zarządcze",
       "followUps": "Dalsze działania",
       "decisionCenter": "Centrum decyzji",
       "activityHistory": "Historia aktywności",

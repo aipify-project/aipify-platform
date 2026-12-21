@@ -8850,9 +8850,9 @@
   },
   "executiveInsightsEngine": {
     "title": "Ledningsinsikter",
-    "subtitle": "Tenant-aware executive reporting — organization health, risks, opportunities, and action summaries.",
-    "loading": "Förbereder executive insights overview…",
-    "engineTitle": "Motor för chefsinsikter",
+    "subtitle": "Tydlig ledningsvägledning från organisationsdata — hälsa, risker, möjligheter, sammanfattningar sedan sist och förklarbara åtgärdsrekommendationer.",
+    "loading": "Aipify förbereder översikten över ledningsinsikter…",
+    "engineTitle": "Motor för ledningsinsikter",
     "analytics": "Analys",
     "operations": "Drift",
     "customerSuccess": "Kundframgång",
@@ -8867,7 +8867,7 @@
     "recommendedActions": "Rekommenderade åtgärder",
     "expectedOutcome": "Förväntat utfall",
     "estimatedEffort": "Uppskattad ansträngning",
-    "openModule": "Öppen modul",
+    "openModule": "Öppna modul",
     "recentReports": "Nyliga rapporter",
     "generateWeekly": "Skapa veckorapport",
     "generateMonthly": "Skapa månadsrapport",
@@ -8905,43 +8905,43 @@
       "strategicSuccessCriteria": "Strategiska framgångskriterier"
     },
     "phase66": {
-      "companionEngagement": "Executive companion-engagemang",
+      "companionEngagement": "Engagemang för lednings-Kompis",
       "companionHealthScore": "Organisationshälsa",
-      "companionReports": "Executive-rapporter",
+      "companionReports": "Ledningsrapporter",
       "companionRisks": "Operativa risker",
       "companionActions": "Rekommenderade åtgärder",
-      "companionObjectivesTitle": "Executive companion-mål",
-      "companionDailyBriefings": "Executive dagliga briefings",
+      "companionObjectivesTitle": "Mål för lednings-Kompis",
+      "companionDailyBriefings": "Dagliga ledningsbriefingar",
       "leadershipPreparation": "Ledarskapsförberedelse",
-      "executiveReflection": "Executive reflektion",
-      "companionPriorityAlignment": "Prioritetsjustering (companion)",
+      "executiveReflection": "Ledningsreflektion",
+      "companionPriorityAlignment": "Prioritetsjustering (Kompis)",
       "organizationalVisibility": "Organisationssynlighet",
-      "executiveDecisionSupport": "Executive beslutsstöd",
-      "companionTrust": "Förtroende och transparens (companion)",
+      "executiveDecisionSupport": "Beslutsstöd för ledningen",
+      "companionTrust": "Förtroende och transparens (Kompis)",
       "whatInformsObservations": "Vad informerar observationer",
       "uncertaintyAreas": "Osäkerhetsområden",
       "companionSelfLove": "Self Love och hållbart ledarskap",
-      "companionSuccessCriteria": "Executive companion framgångskriterier"
+      "companionSuccessCriteria": "Framgångskriterier för lednings-Kompis"
     },
     "blueprint": {
       "phase82": {
-        "phase82Title": "Executive Reflection Engine (Fas 82)",
-        "reflectionEngagement": "Executive reflektion-engagemang",
+        "phase82Title": "Motor för ledningsreflektion (fas 82)",
+        "reflectionEngagement": "Engagemang för ledningsreflektion",
         "reflectionHealthScore": "Organisationshälsa",
-        "reflectionReports": "Executive-rapporter",
+        "reflectionReports": "Ledningsrapporter",
         "reflectionPromptsAvailable": "Reflektionsprompt tillgängliga",
-        "reflectionObjectivesTitle": "Executive reflektion-mål",
+        "reflectionObjectivesTitle": "Mål för ledningsreflektion",
         "reflectionPrompts": "Ledarskapsreflektionsprompt",
         "decisionLearning": "Beslutsinlärning",
         "leadershipGrowth": "Ledarskapstillväxt",
-        "reflectionCompanionGuidance": "Reflektion companion-vägledning",
+        "reflectionCompanionGuidance": "Kompis-vägledning för reflektion",
         "reflectionTrust": "Förtroende och integritet (reflektion)",
         "whatContributes": "Vad bidrar till prompt",
         "whatRemainsPrivate": "Vad förblir privat",
         "reflectionSelfLove": "Self Love och självmedkänsla",
         "recognitionConnection": "Erkännande och tacksamhet",
         "privacyPrinciples": "Integritetsprinciper",
-        "reflectionSuccessCriteria": "Executive reflektion framgångskriterier",
+        "reflectionSuccessCriteria": "Framgångskriterier för ledningsreflektion",
         "reflectionVisionPhrases": "Visionsfraser",
         "integrationLinks": "Relaterade ytor"
       }
@@ -24445,7 +24445,7 @@
       "connectedIntegrations": "Anslutna integrationer",
       "connectIntegration": "Anslut integration",
       "apiAccess": "API-åtkomst",
-      "executiveInsights": "Executive Insights",
+      "executiveInsights": "Ledningsinsikter",
       "followUps": "Follow-Ups",
       "decisionCenter": "Decision Center",
       "activityHistory": "Activity History",
@@ -24790,13 +24790,13 @@
         "sinceLastLogin": "Sedan sista inloggningen",
         "opportunities": "Möjligheter",
         "risks": "Risker",
-        "recommendations": "Aipify Rekommendationer"
+        "recommendations": "Aipify-rekommendationer"
       },
       "health": {
         "score": "Hälsopoäng",
         "trend": "Trend",
         "status": "Status",
-        "factors": "Bidragande faktorer:",
+        "factors": "Bidragande faktorer",
         "trends": {
           "improving": "Förbättras",
           "stable": "Stabil",
@@ -24809,11 +24809,11 @@
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "Nya teammedlemmar →",
-        "integrationsConnected": "Integrationer",
+        "newTeamMembers": "Nya teammedlemmar",
+        "integrationsConnected": "Anslutna integrationer",
         "businessPacksInstalled": "Business Packs installerade",
         "tasksCompleted": "Slutförda uppgifter",
-        "majorEvents": "Stora operationella händelser",
+        "majorEvents": "Viktiga driftshändelser",
         "billingEvents": "Faktureringshändelser"
       },
       "recommendation": {
@@ -25411,7 +25411,7 @@
         "enable2fa": "Enable two-factor authentication to protect your workspace.",
         "installFirstPack": "Install your first Business Pack to unlock operational capabilities.",
         "reviewSupportAssistant": "Review Support Assistant capabilities to find answers faster.",
-        "exploreExecutiveInsights": "Explore Executive Insights for a concise organizational overview."
+        "exploreExecutiveInsights": "Utforska ledningsinsikter för en kort översikt av organisationen."
       },
       "milestones": {
         "orgSetupComplete": "Congratulations! Your organization setup is complete.",

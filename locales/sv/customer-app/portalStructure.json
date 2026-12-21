@@ -1590,13 +1590,13 @@
         "sinceLastLogin": "Sedan sista inloggningen",
         "opportunities": "Möjligheter",
         "risks": "Risker",
-        "recommendations": "Aipify Rekommendationer"
+        "recommendations": "Aipify-rekommendationer"
       },
       "health": {
         "score": "Hälsopoäng",
         "trend": "Trend",
         "status": "Status",
-        "factors": "Bidragande faktorer:",
+        "factors": "Bidragande faktorer",
         "trends": {
           "improving": "Förbättras",
           "stable": "Stabil",
@@ -1609,11 +1609,11 @@
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "Nya teammedlemmar →",
-        "integrationsConnected": "Integrationer",
+        "newTeamMembers": "Nya teammedlemmar",
+        "integrationsConnected": "Anslutna integrationer",
         "businessPacksInstalled": "Business Packs installerade",
         "tasksCompleted": "Slutförda uppgifter",
-        "majorEvents": "Stora operationella händelser",
+        "majorEvents": "Viktiga driftshändelser",
         "billingEvents": "Faktureringshändelser"
       },
       "recommendation": {

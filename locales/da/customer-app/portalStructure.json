@@ -1579,10 +1579,10 @@
       "subtitle": "Et kortfattet overblik over organisationens sundhed, prioriteter, risici, muligheder og anbefalede næste skridt — beslutningsstøtte, ikke analyse.",
       "loading": "Aipify forbereder din ledelsesindsigt…",
       "principle": "Ledelsesindsigt støtter beslutninger. Endelige beslutninger forbliver under menneskelig kontrol.",
-      "accessDeniedTitle": "Krævet adgang til den daglige drift",
-      "accessDeniedBody": "Ledelsesindsigt er tilgængelig for organisationsejere, administratorer og administratorer.",
+      "accessDeniedTitle": "Ledelsesadgang kræves",
+      "accessDeniedBody": "Ledelsesindsigt er tilgængelig for organisationsejere, administratorer og ledere. Almindelige teammedlemmer kan ikke få adgang til dette område.",
       "emptyTitle": "Ingen ledelsesindsigt endnu",
-      "emptyBody": "Ledelsesindsigt bliver mere værdifuld, da Aipify lærer, hvordan din organisation fungerer.",
+      "emptyBody": "Ledelsesindsigt bliver mere værdifuld, efterhånden som Aipify lærer, hvordan din organisation fungerer.",
       "exploreBusinessPacks": "Udforsk Business Packs",
       "sections": {
         "health": "Organisationshelbred",
@@ -1590,7 +1590,7 @@
         "sinceLastLogin": "Siden sidste login",
         "opportunities": "Muligheder",
         "risks": "Risici",
-        "recommendations": "Aipify Anbefalinger"
+        "recommendations": "Aipify-anbefalinger"
       },
       "health": {
         "score": "Helbredsscore",
@@ -1610,15 +1610,15 @@
       },
       "sinceLastLogin": {
         "newTeamMembers": "Nye teammedlemmer",
-        "integrationsConnected": "Integrationer",
-        "businessPacksInstalled": "Installeret Business Packs",
+        "integrationsConnected": "Tilsluttede integrationer",
+        "businessPacksInstalled": "Business Packs installeret",
         "tasksCompleted": "Fuldførte opgaver",
         "majorEvents": "Større operationelle begivenheder",
         "billingEvents": "Faktureringshændelser"
       },
       "recommendation": {
         "why": "Hvorfor",
-        "expectedImpact": "Forventede virkninger",
+        "expectedImpact": "Forventet effekt",
         "suggestedAction": "Foreslået handling"
       },
       "severity": {

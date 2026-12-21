@@ -3641,11 +3641,11 @@
     "exportReport": "Експорт",
     "scheduleReport": "Графік роботи",
     "auditLog": "Недавній аналітичний центр",
-    "insightsLink": "Виконавчий Інсайт",
+    "insightsLink": "Виконавчі висновки",
     "tasksLink": "Завдання",
     "assetsLink": "Матеріали",
     "save": "Зберегти",
-    "insightsTitle": "Виконавчий Інсайт",
+    "insightsTitle": "Виконавчі висновки",
     "insightsSubtitle": "Конвертувати дані в рекомендації — щоденно, щотижнево, щомісячно та щоквартальніше брифінгу.",
     "generateInsights": "Регенерація інсайтів",
     "dailyBrief": "Щоденне випробування",
@@ -3853,7 +3853,7 @@
     "successActions": "Успіхові дії",
     "feedback": "Відгуки клієнтів",
     "healthy": "Здорово",
-    "stable": "Сливники",
+    "stable": "Стабільно",
     "atRisk": "У ризику",
     "critical": "Критично",
     "save": "Зберегти"
@@ -3979,7 +3979,7 @@
     "probability": "Проблюзив",
     "health": "Здоров'я",
     "healthy": "Здорово",
-    "stable": "Сливники",
+    "stable": "Стабільно",
     "attention": "Потребує уваги",
     "atRisk": "У ризику",
     "noOpportunities": "Немає можливостей, але не існує",
@@ -5350,7 +5350,7 @@
     },
     "marketStatuses": {
       "growing": "Вирощування зернових",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "competitive": "Конкурентний",
       "high_risk": "Високий ризик"
     },
@@ -6147,7 +6147,7 @@
     },
     "resilienceLabels": {
       "strong": "Сильний",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "vulnerable": "Виннержаватель",
       "critical": "Критично"
     },

@@ -11,33 +11,33 @@
       "emptyBody": "Las perspectivas ejecutivas serán más valiosas a medida que Aipify aprenda cómo opera su organización.",
       "exploreBusinessPacks": "Explorar Business Packs",
       "sections": {
-        "health": "Organización salud",
+        "health": "Salud de la organización",
         "priorities": "Prioridades principales",
         "sinceLastLogin": "Desde la última entrada",
         "opportunities": "Oportunidades",
         "risks": "Riesgos",
-        "recommendations": "Aipify"
+        "recommendations": "Recomendaciones de Aipify"
       },
       "health": {
-        "score": "Marcación de salud",
+        "score": "Puntuación de salud",
         "trend": "Tendencia",
         "status": "Estado",
         "factors": "Factores de contribución",
         "trends": {
-          "improving": "Mejoramiento",
+          "improving": "Mejorando",
           "stable": "Estable",
-          "declining": "Necesidades de atención"
+          "declining": "Requiere atención"
         },
         "statuses": {
           "healthy": "Saludable",
           "warning": "Advertencia",
-          "critical": "Crítica"
+          "critical": "Crítico"
         }
       },
       "sinceLastLogin": {
         "newTeamMembers": "Nuevos miembros del equipo",
         "integrationsConnected": "Integraciones conectadas",
-        "businessPacksInstalled": "Business Packs instalado",
+        "businessPacksInstalled": "Business Packs instalados",
         "tasksCompleted": "Tareas completadas",
         "majorEvents": "Principales eventos operacionales",
         "billingEvents": "Eventos de facturación"
@@ -48,7 +48,7 @@
         "suggestedAction": "Acción sugerida"
       },
       "severity": {
-        "low": "Baja",
+        "low": "Bajo",
         "medium": "Medio",
         "high": "Alto"
       },
@@ -989,7 +989,7 @@
         "enable2fa": "Activa la autenticación en dos pasos para proteger tu espacio de trabajo.",
         "installFirstPack": "Instala tu primer Business Pack para desbloquear capacidades operativas.",
         "reviewSupportAssistant": "Descubre cómo Buddy puede ayudarte a encontrar respuestas más rápido.",
-        "exploreExecutiveInsights": "Explora la información ejecutiva para obtener un resumen conciso de la organización."
+        "exploreExecutiveInsights": "Explora las perspectivas ejecutivas para obtener un resumen conciso de la organización."
       },
       "milestones": {
         "orgSetupComplete": "La configuración de la organización está completa.",

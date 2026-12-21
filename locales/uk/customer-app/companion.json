@@ -999,7 +999,7 @@
     "healthLevels": {
       "excellent": "Чудовий",
       "healthy": "Здоровий та здоровий",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "needsAttention": "Потрібні умови",
       "atRisk": "На Ризі"
     },
