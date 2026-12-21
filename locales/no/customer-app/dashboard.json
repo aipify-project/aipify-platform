@@ -1917,7 +1917,7 @@
     "title": "Aipify Academy",
     "subtitle": "Strukturert læring for adopsjon, kompetanseutvikling og langsiktig suksess — kurs, sertifiseringer og rollebaserte løp.",
     "loading": "Laster academy dashboard…",
-    "learningReadiness": "Læring",
+    "learningReadiness": "Læringsberedskap",
     "generateBriefing": "Generer learning briefing",
     "completionRate": "fullføringsrate",
     "participation": "deltakelse",
@@ -2087,7 +2087,7 @@
     "governanceCompatible": "Governance-kompatibel",
     "advanceInitiative": "Fremrykk initiativ",
     "pilotOpportunitiesSection": "Pilot-muligheter",
-    "readinessAssessments": "Readiness-vurderinger",
+    "readinessAssessments": "Beredskapsvurderinger",
     "scenarioPlanning": "Scenarioplanlegging",
     "recommendations": "Anbefalinger",
     "dismiss": "Avvis",
@@ -2111,7 +2111,7 @@
       "dogfooding": "Dogfooding",
       "successCriteria": "Blueprint suksesskriterier",
       "engagementSummary": "Engasjementssammendrag",
-      "readinessAssessmentsCount": "Readiness-vurderinger",
+      "readinessAssessmentsCount": "Beredskapsvurderinger",
       "scenarioPlansCount": "Scenarioplaner",
       "activeScenarioPlans": "Aktive scenarier",
       "criterionMet": "Oppfylt",
@@ -7535,7 +7535,7 @@
     "workflowsTitle": "Workflows kartlagt",
     "actionsTitle": "Aktiviteter som er tilgjengelige",
     "peopleTitle": "Lag som er identifisert",
-    "readinessTitle": "Lese vurdering",
+    "readinessTitle": "Beredskapsvurdering",
     "recommendationsTitle": "Installer anbefalinger",
     "auditTitle": "Discovery revisjonsspor",
     "noAudit": "Ingen hendelser som er registrert ennå.",
@@ -7552,7 +7552,7 @@
       "workflowDiscovery": "workflow Discovery",
       "actionDiscovery": "Action Discovery",
       "peopleDiscovery": "Discovery",
-      "readinessAssessment": "Lese vurdering"
+      "readinessAssessment": "Beredskapsvurdering"
     },
     "readinessStates": {
       "notReady": "Ikke klar",
@@ -7578,7 +7578,7 @@
     "permissionTitle": "Les mer",
     "personalizationTitle": "Personalization",
     "firstSuccessTitle": "Første suksess",
-    "readinessTitle": "Lesemelding",
+    "readinessTitle": "Beredskapsrapport",
     "recommendationsTitle": "Første dags anbefalinger",
     "confidenceTitle": "Fortrolighetsmeldinger",
     "auditTitle": "Første dags revisjonsspor",
@@ -7598,7 +7598,7 @@
       "permissionReview": "Tilgangsanmeldelse",
       "personalization": "Personalization",
       "firstSuccess": "Første suksess",
-      "readinessReport": "Lesemelding"
+      "readinessReport": "Beredskapsrapport"
     },
     "adoptionStages": {
       "observer": "Observer",
@@ -7980,7 +7980,7 @@
     "domain": "Domain",
     "severity": "Severity",
     "reviewState": "Anmeldelsestilstand",
-    "readiness": "Readiness",
+    "readiness": "Beredskap",
     "dismiss": "Dismiss",
     "accept": "Accept",
     "acknowledge": "Acknowledge",
@@ -10207,7 +10207,7 @@
     "dashboardTitle": "Futures dashboard",
     "scenariosTitle": "Scenarioutforskning",
     "signalsTitle": "Signaldetektering",
-    "readinessTitle": "Lesemotor",
+    "readinessTitle": "Beredskapsmotor",
     "reviewsTitle": "Anmeldelser av Futures",
     "timelineTitle": "Futures timeline",
     "archivesTitle": "Arkiverte scenarier",
@@ -15872,7 +15872,7 @@
     "companionRecommendations": "Feriereadiness-anbefalinger",
     "noRecords": "Ingen poster ennå.",
     "maxCoverageLevel": "Maks dekningnivå",
-    "readinessScore": "Readiness-poeng",
+    "readinessScore": "Beredskapspoeng",
     "transparentNotice": "Transparent Aipify-varsel",
     "settingsTitle": "Administratorpolicyer for fravær",
     "settingsSubtitle": "Konfigurer maks dekning, delegering, maler, urgency og revisjon.",
@@ -15892,7 +15892,7 @@
     "stats": {
       "activeModes": "Aktive moduser",
       "teamAway": "Team borte",
-      "readinessScore": "Readiness-poeng",
+      "readinessScore": "Beredskapspoeng",
       "delegations": "Delegeringer",
       "templates": "Svarmaler",
       "leadContinuity": "Lead-kontinuitet"

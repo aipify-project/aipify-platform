@@ -1666,7 +1666,7 @@
     "title": "Aipify Academy",
     "subtitle": "Strukturerat lärande för adoption, kompetensutveckling och långsiktig framgång — kurser, certifieringar och rollbaserade vägar.",
     "loading": "Laddar academy dashboard…",
-    "learningReadiness": "Lära sig beredskaper",
+    "learningReadiness": "Lärandeberedskap",
     "generateBriefing": "Generera learning briefing",
     "completionRate": "slutförandegrad",
     "participation": "deltagande",
@@ -1836,7 +1836,7 @@
     "governanceCompatible": "Governance-kompatibel",
     "advanceInitiative": "Framåt initiativ",
     "pilotOpportunitiesSection": "Pilot-möjligheter",
-    "readinessAssessments": "Readiness-bedömningar",
+    "readinessAssessments": "Beredskapsbedömningar",
     "scenarioPlanning": "Scenarieplanering",
     "recommendations": "Rekommendationer",
     "dismiss": "Avvisa",
@@ -1860,7 +1860,7 @@
       "dogfooding": "Dogfooding",
       "successCriteria": "Blueprint framgångskriterier",
       "engagementSummary": "Engagemangssammanfattning",
-      "readinessAssessmentsCount": "Readiness-bedömningar",
+      "readinessAssessmentsCount": "Beredskapsbedömningar",
       "scenarioPlansCount": "Scenarieplaner",
       "activeScenarioPlans": "Aktiva scenarier",
       "criterionMet": "Uppfyllt",
@@ -7386,7 +7386,7 @@
     "workflowsTitle": "Workflows kartlagda",
     "actionsTitle": "Åtgärder tillgängliga",
     "peopleTitle": "Team identifierade",
-    "readinessTitle": "Beredskap bedömning",
+    "readinessTitle": "Beredskapsbedömning",
     "recommendationsTitle": "Installera rekommendationer",
     "auditTitle": "Upptäck revision trail",
     "noAudit": "Inga upptäckts händelser spelade in ännu.",
@@ -7403,7 +7403,7 @@
       "workflowDiscovery": "Workflow Discovery",
       "actionDiscovery": "Action Discovery",
       "peopleDiscovery": "Människor upptäcker 🙂",
-      "readinessAssessment": "Beredskap bedöms"
+      "readinessAssessment": "Beredskapsbedömning"
     },
     "readinessStates": {
       "notReady": "Inte redo för",
@@ -7449,7 +7449,7 @@
       "permissionReview": "Tillstånd Review",
       "personalization": "Personalization",
       "firstSuccess": "Första framgångarna",
-      "readinessReport": "Beredskap Rapport"
+      "readinessReport": "Beredskapsrapport"
     },
     "adoptionStages": {
       "observer": "Observer",
@@ -7831,7 +7831,7 @@
     "domain": "Domain",
     "severity": "Severity",
     "reviewState": "Granska staten",
-    "readiness": "Readiness",
+    "readiness": "Beredskap",
     "dismiss": "Dismiss",
     "accept": "Accept",
     "acknowledge": "Acknowledge",
