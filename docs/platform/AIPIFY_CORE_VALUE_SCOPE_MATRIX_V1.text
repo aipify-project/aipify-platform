@@ -502,6 +502,7 @@ Help, messages, templates, leads, customers, sales list use native APP headings.
 Leads, customers, and sales lists use APP empty copy. Partner hero duplicates are removed.
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
+APP commission explainer yearly, one-time, and renewal cards follow published terms rather than a universal rate.
 List loading uses AipifyLoader rather than an empty card.
 Personal referral asks to select a company only when more than one authorized program has a link.
 Landing visits stay not measured until Core stores a verified visit count. Registrations and sales stay distinct.

@@ -63,7 +63,29 @@ export default async function SalesPartnerCommissionsPage() {
   return renderAppSellerSection({
     titleKey: "commissionsTitle",
     subtitleKey: "commissionsIntro",
-    children: ({ locale: sectionLocale, t }) => (
+    children: ({ locale: sectionLocale, t, tApp }) => {
+      const rules = commission.rules.map((card) => {
+        if (card.id === "yearly") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionYearlyBody"),
+          };
+        }
+        if (card.id === "oneTime") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeBody"),
+          };
+        }
+        if (card.id === "renewals") {
+          return {
+            ...card,
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody"),
+          };
+        }
+        return card;
+      });
+      return (
       <div className="space-y-6">
         <aside className="flex flex-col gap-3 rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
@@ -107,9 +129,12 @@ export default async function SalesPartnerCommissionsPage() {
           </summary>
           <div className="mt-4 space-y-4">
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{commission.hero.support}</p>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionLedgerNote")}
+            </p>
             <CommissionStatusTimeline title={commission.timelineTitle} steps={commission.steps} />
             <div className="grid gap-3 md:grid-cols-2">
-              {commission.rules.map((card) => (
+              {rules.map((card) => (
                 <CommissionExplainerCard key={card.id} card={card} />
               ))}
             </div>
@@ -121,6 +146,7 @@ export default async function SalesPartnerCommissionsPage() {
           </div>
         </details>
       </div>
-    ),
+      );
+    },
   });
 }
