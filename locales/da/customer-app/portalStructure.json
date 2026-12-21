@@ -3,7 +3,7 @@
     "navGroups": {
       "home": "Hjem",
       "organization": "Organisation",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Pakker",
       "operations": "Drift",
       "billing": "Fakturering",
       "support": "Kundeservice",
@@ -30,7 +30,7 @@
       "rolesPermissions": "Roller og adgange",
       "activityOverview": "Aktivitet",
       "installedBusinessPacks": "Installerede pakker",
-      "availableBusinessPacks": "Tilgængelige Business Packs",
+      "availableBusinessPacks": "Tilgængelige pakker",
       "businessPackSettings": "Indstillinger",
       "tasks": "Opgaver",
       "workflows": "Arbejdsgange",
@@ -126,7 +126,7 @@
       "kompisBedriftDashboard": "Oversigt",
       "kompisBedriftEmployees": "Medarbejdere og adgang",
       "kompisBedriftDocuments": "Dokumenter",
-      "kompisBedriftFaq": "FAQ og viden",
+      "kompisBedriftFaq": "Spørgsmål og viden",
       "kompisBedriftComms": "Kommunikation",
       "kompisBedriftMeetings": "Møder",
       "kompisBedriftModules": "Moduler",
@@ -172,14 +172,14 @@
     },
     "dashboard": {
       "title": "APP-dashboard",
-      "subtitle": "Din organisations arbejdsområde — abonnement, Business Packs, teamsamarbejde og operationel indsigt.",
+      "subtitle": "Din organisations arbejdsområde — abonnement, pakker, teamsamarbejde og operationel indsigt.",
       "loading": "Indlæser APP-dashboard…",
-      "principle": "Levere værdi gennem din abonnement, Business Packs, og team samarbejde med klare operationelle synlighed.",
+      "principle": "Levere værdi gennem din abonnement, pakker, og team samarbejde med klare operationelle synlighed.",
       "privacyNote": "Din organisations data forbliver hos organisationen.",
       "organizationOverview": "Organisationsoversigt",
       "teamActivity": "Sammenfatning af gruppens aktiviteter",
       "subscriptionStatus": "Abonnementsstatus",
-      "businessPackStatus": "Status for Business Pack",
+      "businessPackStatus": "Status for pakke",
       "tasksAttention": "Opgaver, der kræver opmærksomhed",
       "recommendedActions": "Anbefalede foranstaltninger",
       "notifications": "Notifikationer",
@@ -187,8 +187,8 @@
       "importantUpdates": "Vigtige opdateringer",
       "completedActions": "Fuldførte handlinger",
       "newNotifications": "Nye meddelelser",
-      "businessPackHighlights": "Business Pack @-@ højdepunkter",
-      "noBusinessPacks": "Ingen Business Packs installeret ye.",
+      "businessPackHighlights": "Pakke @-@ højdepunkter",
+      "noBusinessPacks": "Ingen pakker installeret endnu.",
       "openModule": "Vis fuld oversigt",
       "portalModules": "APP @-@ moduler",
       "activeMembers": "Aktive medlemmer",
@@ -209,19 +209,19 @@
     },
     "businessPackSettings": {
       "eyebrow": "BUSINESS PACK-STYRING",
-      "title": "Business Pack-indstillinger",
-      "description": "Administrer konfiguration, adgang og aktivering for dine installerede Business Packs.",
-      "breadcrumbBusinessPacks": "Business Packs",
+      "title": "Pakke-indstillinger",
+      "description": "Administrer konfiguration, adgang og aktivering for dine installerede pakker.",
+      "breadcrumbBusinessPacks": "Pakker",
       "breadcrumbSettings": "Indstillinger",
-      "backToBusinessPacks": "Tilbage til Business Packs",
-      "exploreAvailable": "Udforsk tilgængelige Business Packs",
+      "backToBusinessPacks": "Tilbage til pakker",
+      "exploreAvailable": "Udforsk tilgængelige pakker",
       "viewUpgradeOptions": "Se opgraderingsmuligheder",
       "contactSales": "Kontakt salg",
       "contactSupport": "Kontakt kundeservice",
       "currentPlan": "Nuværende plan",
       "requiredPlan": "Tilgængelig fra",
       "requiredPlanValue": "Business",
-      "capabilitySummary": "Opgrader for centralt at administrere Business Pack-konfiguration, aktivering, afhængigheder, adgang og validering.",
+      "capabilitySummary": "Opgrader for centralt at administrere pakke-konfiguration, aktivering, afhængigheder, adgang og validering.",
       "configure": "Konfigurer",
       "openWorkspace": "Åbn arbejdsområde",
       "version": "Version",
@@ -233,11 +233,11 @@
       "states": {
         "planRequired": {
           "title": "Opgradering påkrævet",
-          "body": "Business Pack-indstillinger er tilgængelige fra Business-planen."
+          "body": "Pakke-indstillinger er tilgængelige fra Business-planen."
         },
         "pendingActivation": {
           "title": "Aktivering i gang",
-          "body": "Aipify forbereder Business Pack og validerer nødvendige tjenester. Adgang bliver tilgængelig automatisk, når valideringen er fuldført."
+          "body": "Aipify forbereder pakke og validerer nødvendige tjenester. Adgang bliver tilgængelig automatisk, når valideringen er fuldført."
         },
         "activationFailed": {
           "title": "Aktivering kræver opmærksomhed",
@@ -245,15 +245,15 @@
         },
         "suspended": {
           "title": "Adgang suspenderet",
-          "body": "Business Pack-indstillinger er midlertidigt utilgængelige, fordi abonnement, licens eller pakkeadgang er suspenderet."
+          "body": "Pakke-indstillinger er midlertidigt utilgængelige, fordi abonnement, licens eller pakkeadgang er suspenderet."
         },
         "noInstalledPacks": {
-          "title": "Ingen Business Packs installeret",
-          "body": "Udforsk tilgængelige Business Packs for at tilføje nye muligheder til organisationen."
+          "title": "Ingen pakker installeret",
+          "body": "Udforsk tilgængelige pakker for at tilføje nye muligheder til organisationen."
         },
         "permissionMissing": {
           "title": "Tilladelse påkrævet",
-          "body": "Din organisationsrolle inkluderer ikke tilladelse til at administrere Business Pack-indstillinger."
+          "body": "Din organisationsrolle inkluderer ikke tilladelse til at administrere pakke-indstillinger."
         },
         "organizationContextMissing": {
           "title": "Organisationskontekst påkrævet",
@@ -261,7 +261,7 @@
         },
         "subscriptionInactive": {
           "title": "Abonnement inaktivt",
-          "body": "Business Pack-indstillinger kræver et aktivt abonnement."
+          "body": "Pakke-indstillinger kræver et aktivt abonnement."
         },
         "licenseInactive": {
           "title": "Licens inaktiv",
@@ -269,13 +269,13 @@
         },
         "entitlementMissing": {
           "title": "Rettighed påkrævet",
-          "body": "Organisationen inkluderer ikke Business Pack-administration. Opgrader eller tilføj den nødvendige pakke."
+          "body": "Organisationen inkluderer ikke pakke-administration. Opgrader eller tilføj den nødvendige pakke."
         }
       },
       "valueCards": {
         "packConfiguration": {
           "title": "Pakkekonfiguration",
-          "description": "Administrer indstillinger for installerede Business Packs."
+          "description": "Administrer indstillinger for installerede pakker."
         },
         "activationStatus": {
           "title": "Aktiveringsstatus",
@@ -303,7 +303,7 @@
         "updateAvailable": "Opdatering tilgængelig"
       },
       "loadError": {
-        "title": "Business Pack-indstillinger kunne ikke indlæses",
+        "title": "Pakke-indstillinger kunne ikke indlæses",
         "body": "Aipify kunne ikke hente den aktuelle pakkekonfiguration. Prøv igen om lidt.",
         "retry": "Prøv igen"
       },
@@ -369,16 +369,16 @@
         "subtitle": "Oversigt over seneste team- og driftsaktivitet."
       },
       "installedBusinessPacks": {
-        "title": "Installerede Business Packs",
-        "subtitle": "Business Packs, der er licenseret og aktive for organisationen."
+        "title": "Installerede pakker",
+        "subtitle": "Pakker, der er licenseret og aktive for organisationen."
       },
       "availableBusinessPacks": {
-        "title": "Tilgængelige Business Packs",
-        "subtitle": "Gennemse Business Packs, der er tilgængelige for abonnementet."
+        "title": "Tilgængelige pakker",
+        "subtitle": "Gennemse pakker, der er tilgængelige for abonnementet."
       },
       "businessPackSettings": {
-        "title": "Indstillinger for Business Packs",
-        "subtitle": "Konfigurer installerede Business Pack-moduler."
+        "title": "Indstillinger for pakker",
+        "subtitle": "Konfigurer installerede pakke-moduler."
       },
       "tasks": {
         "title": "Opgaver",
@@ -451,7 +451,7 @@
       "inviteTeamMembers": "Hvordan inviterer jeg teammedlemmer?",
       "changeSubscriptions": "Hvordan ændrer jeg abonnement?",
       "upgradePlan": "Hvordan opgraderer jeg planen?",
-      "whatAreBusinessPacks": "Hvad er Business Packs?",
+      "whatAreBusinessPacks": "Hvad er pakker?",
       "viewInvoices": "Hvor kan jeg se fakturaer?",
       "contactSupport": "Hvordan kontakter jeg kundeservice?",
       "roleManagement": "Hvordan fungerer rolleadministration?",
@@ -461,15 +461,15 @@
       "notificationPreferences": "Hvordan opdaterer jeg notifikationsindstillinger?"
     },
     "faqAnswers": {
-      "what-is-aipify": "Aipify er Aipify Business Operating System (ABOS) — en driftsplatform, der hjælper organisationen med abonnementer, Business Packs, teamsamarbejde og driftsindsigt. APP er kundens arbejdsområde.",
+      "what-is-aipify": "Aipify er Aipify Business Operating System (ABOS) — en driftsplatform, der hjælper organisationen med abonnementer, pakker, teamsamarbejde og driftsindsigt. APP er kundens arbejdsområde.",
       "invite-team-members": "Åbn Organisation → Teammedlemmer for at se teamet. Ejere og administratorer kan styre teamadgang.",
       "change-subscriptions": "Åbn Fakturering → Abonnement for at se den aktuelle plan. Planændringer styres i abonnementsindstillingerne og kan kræve godkendelse fra ejer eller administrator.",
       "upgrade-plan": "Åbn Fakturering → Opgraderingsvalg for at sammenligne planer. Opgradering kan åbne flere moduler og funktioner på højere niveauer.",
-      "what-are-business-packs": "Business Packs er licenserede modulære funktioner, som organisationen kan aktivere ud over abonnementet. Se installerede og tilgængelige pakker under Business Packs i APP-navigationen.",
+      "what-are-business-packs": "Pakker er licenserede modulære funktioner, som organisationen kan aktivere ud over abonnementet. Se installerede og tilgængelige pakker under pakker i APP-navigationen.",
       "view-invoices": "Åbn Fakturering → Fakturaer for at se og downloade fakturaer for organisationens abonnement.",
       "contact-support": "Åbn Kundeservice for at kontakte Aipify. Angiv organisationsnavn og et tydeligt resumé af spørgsmålet. Du kan også få hjælp af Kompis.",
       "role-management": "Organisationsroller styrer adgang i arbejdsområdet: ejer, administrator, leder og medlem. Roller og rettigheder under Organisation viser adgangsrammen.",
-      "since-last-login": "Siden sidste login opsummerer vigtige opdateringer, fuldførte handlinger, nye notifikationer, anbefalede næste skridt og Business Pack-højdepunkter siden sidste besøg. Åbn Hjem → Siden sidste login for hele oversigten.",
+      "since-last-login": "Siden sidste login opsummerer vigtige opdateringer, fuldførte handlinger, nye notifikationer, anbefalede næste skridt og pakke-højdepunkter siden sidste besøg. Åbn Hjem → Siden sidste login for hele oversigten.",
       "feature-access": "Funktioner styres af aktivt abonnement og licenserede moduler. Utilgængelige områder viser opgraderingsmuligheder. Direkte URL'er kan ikke omgå licenskontrol.",
       "upgrade-permissions": "Opgradering af planen kan åbne flere moduler og rollefunktioner. Eksisterende teamrettigheder gælder, indtil en administrator opdaterer roller.",
       "notification-preferences": "Åbn Konto → Notifikationsindstillinger for at styre notifikationer. Driftsnotifikationer følger organisationens abonnement og rolle."
@@ -500,7 +500,7 @@
         "canManageNote": "Du kan forbinde, teste, erstatte og fjerne integreringer for din organisation. m",
         "viewOnlyNote": "Din rolle kan se integration, men kan ikke ændre sig. Kontakt en organisation adminant.",
         "connectedTitle": "Forbundet integration",
-        "noConnections": "Ingen integration forbundet med ye.",
+        "noConnections": "Ingen integration forbundet med endnu.",
         "providersTitle": "Disponible platforme",
         "connectCta": "Connect",
         "manageCta": "Manage",
@@ -1583,7 +1583,7 @@
       "accessDeniedBody": "Ledelsesindsigt er tilgængelig for organisationsejere, administratorer og ledere. Almindelige teammedlemmer kan ikke få adgang til dette område.",
       "emptyTitle": "Ingen ledelsesindsigt endnu",
       "emptyBody": "Ledelsesindsigt bliver mere værdifuld, efterhånden som Aipify lærer, hvordan din organisation fungerer.",
-      "exploreBusinessPacks": "Udforsk Business Packs",
+      "exploreBusinessPacks": "Udforsk pakker",
       "sections": {
         "health": "Organisationshelbred",
         "priorities": "Vigtigste prioriteter",
@@ -1611,7 +1611,7 @@
       "sinceLastLogin": {
         "newTeamMembers": "Nye teammedlemmer",
         "integrationsConnected": "Tilsluttede integrationer",
-        "businessPacksInstalled": "Business Packs installeret",
+        "businessPacksInstalled": "Pakker installeret",
         "tasksCompleted": "Fuldførte opgaver",
         "majorEvents": "Større operationelle begivenheder",
         "billingEvents": "Faktureringshændelser"
@@ -1770,7 +1770,7 @@
         "outcomeEvaluation": "Resultatvurdering",
         "auditHistory": "Revisionshistorik",
         "expectedOutcome": "Forventet resultat",
-        "businessPacks": "Relaterede Business Packs",
+        "businessPacks": "Relaterede pakker",
         "save": "Gem ændringer",
         "saved": "Ændringerne er gemt.",
         "evaluate": "Gem evaluering",
@@ -1878,7 +1878,7 @@
         "approvalCompleted": "Godkendelse gennemført",
         "taskUpdated": "Opgave opdateret",
         "integrationConnected": "Integration forbundet",
-        "businessPackInstalled": "Business Pack installeret",
+        "businessPackInstalled": "Pakke installeret",
         "billingEvent": "Fangstbegivenhed",
         "securityEvent": "Sikkerhedsbegivenhed",
         "supportEvent": "Støttebegivenhed",
@@ -1896,7 +1896,7 @@
         "approvals": "Godkendelser",
         "tasks": "Opgaver",
         "integrations": "Integrationer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Pakker",
         "billing": "Fakturering",
         "security": "Sikkerhed",
         "support": "Kundeservice",
@@ -2185,8 +2185,8 @@
       "title": "Kompis",
       "subtitle": "Find svar i videnscentret, før du opretter en kundeservicesag.",
       "loading": "Aipify søger i videnscentret…",
-      "emptyPrompt": "Spørg Kompis om opsætning, abonnement, integrationer eller Business Packs.",
-      "searchPlaceholder": "Søg i opsætning, abonnement, integrationer, Business Packs…",
+      "emptyPrompt": "Spørg Kompis om opsætning, abonnement, integrationer eller pakker.",
+      "searchPlaceholder": "Søg i opsætning, abonnement, integrationer, pakker…",
       "searchButton": "Søg",
       "suggestedTitle": "Foreslåede spørgsmål",
       "answerTitle": "Vejledning",
@@ -2226,9 +2226,9 @@
           "step3": "Brug invitation, når det er tilgængeligt — administratorer styrer adgangen."
         },
         "installBusinessPack": {
-          "title": "Hvordan installerer jeg en Business Pack?",
-          "summary": "Business Packs er licenserede moduler, organisationen kan aktivere ud over abonnementet.",
-          "step1": "Åbn Produktbutik eller tilgængelige Business Packs.",
+          "title": "Hvordan installerer jeg en pakke?",
+          "summary": "Pakker er licenserede moduler, organisationen kan aktivere ud over abonnementet.",
+          "step1": "Åbn Produktbutik eller tilgængelige pakker.",
           "step2": "Gennemgå hvilke pakker, der indgår i abonnementet.",
           "step3": "Installer eller aktivér pakker — ejere og administratorer styrer licenserne."
         },
@@ -2259,7 +2259,7 @@
       "breadcrumbSuccessCenter": "Succescenter",
       "backToSupport": "Tilbage til kundeservice",
       "purposeSummary": {
-        "healthy": "Organisationen viser stærk adoption og engagement. Aipify anbefaler at fastholde momentum og udforske flere Business Packs, hvor de tilfører værdi.",
+        "healthy": "Organisationen viser stærk adoption og engagement. Aipify anbefaler at fastholde momentum og udforske flere pakker, hvor de tilfører værdi.",
         "moderate": "Organisationen gør fremskridt, men adoption og teamengagement kan styrkes. Gennemgå anbefalingerne nedenfor for de vigtigste næste skridt.",
         "poor": "Flere succesindikatorer kræver opmærksomhed. Fokuser på teamadoption, integrationer og åbne operative sager.",
         "critical": "Succesindikatorerne tyder på betydelige adoptionshuller. Prioriter onboarding, teaminvitationer og løsning af åbne support- eller godkendelsessager."
@@ -2293,7 +2293,7 @@
         "recommendedNextAction": "Anbefalet næste handling"
       },
       "scoreExplanations": {
-        "adoption": "Afspejler teambredde, Business Pack-adoption og tilsluttede integrationer — ikke rettigheder alene.",
+        "adoption": "Afspejler teambredde, pakke-adoption og tilsluttede integrationer — ikke rettigheder alene.",
         "engagement": "Baseret på andelen af teammedlemmer aktive de seneste 14 dage i forhold til teamstørrelse.",
         "utilization": "Baseret på operativ aktivitet mod aktiverede kapabiliteter — ikke licenserede moduler alene."
       },
@@ -2334,8 +2334,8 @@
           "action": "Åbn teamadministration"
         },
         "explorePacks": {
-          "title": "Udforsk Business Packs",
-          "reason": "Flere Business Packs låser kapabiliteter op, der matcher jeres mål.",
+          "title": "Udforsk pakker",
+          "reason": "Flere pakker låser kapabiliteter op, der matcher jeres mål.",
           "benefit": "Udvid hvad Aipify kan forberede og anbefale.",
           "action": "Gennemse tilgængelige pakker"
         },
@@ -2383,9 +2383,9 @@
           "action": "Administrer team"
         },
         "business_packs": {
-          "title": "Adopter Business Packs",
-          "description": "Installer Business Packs, der matcher operative prioriteringer.",
-          "action": "Udforsk Business Packs"
+          "title": "Adopter pakker",
+          "description": "Installer pakker, der matcher operative prioriteringer.",
+          "action": "Udforsk pakker"
         },
         "integrations": {
           "title": "Forbind integrationer",
@@ -2401,7 +2401,7 @@
       "adoption": {
         "activeUsers": "Aktive brugere (14 dage)",
         "teamSize": "Teamstørrelse",
-        "businessPacks": "Installerede Business Packs",
+        "businessPacks": "Installerede pakker",
         "activeCapabilities": "Aktive kapabiliteter",
         "integrationsUsed": "Tilsluttede integrationer",
         "unusedCapabilities": "Ubrugte kapabiliteter"
@@ -2416,7 +2416,7 @@
           "impact": "Bredde i organisationsdeltagelse."
         },
         "business_packs": {
-          "label": "Installerede Business Packs",
+          "label": "Installerede pakker",
           "impact": "Kanoniske installerede pakker — ikke modulrettigheder."
         },
         "integrations": {
@@ -2439,7 +2439,7 @@
       "factorActions": {
         "active_users": "Administrer team",
         "team_size": "Inviter kolleger",
-        "business_packs": "Se Business Packs",
+        "business_packs": "Se pakker",
         "integrations": "Administrer integrationer",
         "open_support": "Gennemgå support",
         "pending_approvals": "Gennemgå godkendelser",
@@ -2447,7 +2447,7 @@
       },
       "understandingScore": {
         "adoptionTitle": "Ibrugtagning",
-        "adoptionBody": "Måler hvor bredt organisationen har konfigureret Aipify — teamdeltagelse, installerede Business Packs og tilsluttede integrationer.",
+        "adoptionBody": "Måler hvor bredt organisationen har konfigureret Aipify — teamdeltagelse, installerede pakker og tilsluttede integrationer.",
         "engagementTitle": "Involvering",
         "engagementBody": "Afspejler hvor aktivt teamet bruger Aipify baseret på seneste login i forhold til teamstørrelse.",
         "utilizationTitle": "Udnyttelse",
@@ -2504,7 +2504,7 @@
         "team": "Teamopsætning",
         "security": "Sikkerhedsopsætning",
         "integrations": "Integrationer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Pakker",
         "knowledgeSupport": "Viden og kundeservice"
       },
       "tasks": {
@@ -2520,9 +2520,9 @@
         "integrationConnect": "Tilslut første integration",
         "integrationHealth": "Kontrollér integrationsstatus",
         "integrationSync": "Gennemgå synkroniseringsstatus",
-        "packInstall": "Installer første Business Pack",
-        "packReview": "Gennemgå Business Pack-muligheder",
-        "packConfigure": "Konfigurer Business Pack-indstillinger",
+        "packInstall": "Installer første pakke",
+        "packReview": "Gennemgå pakke-muligheder",
+        "packConfigure": "Konfigurer pakke-indstillinger",
         "knowledgeExplore": "Udforsk videnscenteret",
         "supportAssistant": "Se hvordan Kompis kan hjælpe",
         "supportContact": "Lær hvordan du kontakter kundeservice"
@@ -2530,7 +2530,7 @@
       "recommendations": {
         "inviteAdmins": "Inviter flere administratorer for at styrke styringen i organisationen.",
         "enable2fa": "Aktivér tofaktorgodkendelse for at beskytte arbejdsområdet.",
-        "installFirstPack": "Installer første Business Pack for at låse op for operationelle muligheder.",
+        "installFirstPack": "Installer første pakke for at låse op for operationelle muligheder.",
         "reviewSupportAssistant": "Se hvordan Kompis kan hjælpe dig med at finde svar hurtigere.",
         "exploreExecutiveInsights": "Udforsk ledelsesindsigt for et kort overblik over organisationen."
       },
@@ -2542,7 +2542,7 @@
       "adoption": {
         "featuresExplored": "Features explored",
         "featuresNotDiscovered": "Features not yet discovered",
-        "suggestedPacks": "Foreslåede Business Packs",
+        "suggestedPacks": "Foreslåede pakker",
         "nextActions": "Recommended next actions",
         "explored": "Udforskede funktioner",
         "recommended": "Anbefalet at udforske",
@@ -2671,7 +2671,7 @@
         "customerSuccessAdoption": "Aipify Adgangssignaler indikerer en stigende værdi fra Aipif.",
         "securityAwareness": "Sikkerhedspraksis begynder at tage form.",
         "integrationsConnected": "Integrationer forbinder Aipify med dit operationelle miljø.",
-        "packsActive": "Business Packs udvider driftskapaciteter.",
+        "packsActive": "Pakker udvider driftskapaciteter.",
         "decisionsTracked": "Beslutningsaktivitet støtter organisationernes regnskaber.",
         "memoryActivity": "Organisatorisk aktivitet skaber et nyttigt driftsregister."
       },
@@ -2683,7 +2683,7 @@
         "customerSuccessExpansion": "Deepen adoption på tværs af yderligere kapaciteter. ler.",
         "securityHardening": "Styrke sikkerhedskonfigurationen på tværs af administratorer.",
         "integrationsExpansion": "Tilslut yderligere systemer til at udvide operationelle vej.",
-        "packsBreadth": "Broaden Business Pack @-@ adoption på tværs af brugssager.",
+        "packsBreadth": "Broaden pakke @-@ adoption på tværs af brugssager.",
         "decisionsFormalization": "Formalisere beslutningssporing for centrale organisatoriske valg.",
         "memoryDocumentation": "Styrke dokumentationen for driftshistorie og outcomes."
       },
@@ -2695,7 +2695,7 @@
         "customerSuccessAction": "Besøg Success Center og få startet guide.",
         "securityAction": "Aktivér to @-@ faktor- autentificering og gennemgang af sikkerhedssætninger.",
         "integrationsAction": "Forbind og valid integration sundhed.",
-        "packsAction": "Installer og konfigurér yderligere Business Packs.",
+        "packsAction": "Installer og konfigurér yderligere pakker.",
         "decisionsAction": "Brug beslutningscentret til at spore vigtige valg.",
         "memoryAction": "Gennemgå Aktivitet Historie at bevare organisatoriske kontekst."
       },
@@ -2707,7 +2707,7 @@
         "successCenter": "Succescenter",
         "accountSecurity": "Kontosikkerhed",
         "integrationsHub": "Integrationer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Pakker",
         "decisionCenter": "Beslutningscenter",
         "activityHistory": "Aktivitetshistorik"
       },
@@ -2719,14 +2719,14 @@
         "knowledgeCustomerSuccess": "Kundesucces- og adoptionsguider",
         "knowledgeSecurity": "Sikkerhedskonfigurationer",
         "knowledgeIntegrations": "Integreringsopsætningsvejledninger",
-        "knowledgeBusinessPacks": "Dokumentation for Business Packs",
+        "knowledgeBusinessPacks": "Dokumentation for pakker",
         "knowledgeDecisions": "Retningslinjer for overvågning af beslutninger",
         "knowledgeMemory": "Aktivitet og historie bedste praksis"
       },
       "recommendations": {
         "enable2fa": "Aktivér tofaktorgodkendelse for administratorer.",
         "improveFollowUps": "Forbedre opfølgningsgraden på tværs af operationer.",
-        "expandPacks": "Udvid Business Pack adoption på tværs af din organisation.",
+        "expandPacks": "Udvid pakke adoption på tværs af din organisation.",
         "formalizeDecisions": "Formalisere beslutning sporing for regnskab.",
         "adminCoverage": "Øge administratordækningen for organisationsledelse.",
         "strengthenDocs": "Styrke den organisatoriske dokumentation i videncentret.",
@@ -2945,7 +2945,7 @@
         "approvals": "Godkendelser",
         "supportRequests": "Støtteanmodninger",
         "integrations": "Integrationer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Pakker",
         "billing": "Fakturering",
         "security": "Sikkerhed",
         "operations": "Drift"
@@ -4891,7 +4891,7 @@
       "recommendations": {
         "onboarding": "Anbefales til at fuldføre din arbejdsrum.",
         "security": "Styrke sikkerhedspraksis for din organisation.",
-        "businessPacks": "Udvid operationelle kapaciteter med Business Packs.",
+        "businessPacks": "Udvid operationelle kapaciteter med pakker.",
         "adoption": "Forbedre adoption på tværs af din organisation."
       },
       "understanding": {
@@ -4924,7 +4924,7 @@
       "organizationMissing": "Organisationskontekst mangler. Vælg eller konfigurer arbejdsområdet, før du bruger Kundesucces.",
       "subscriptionRequired": "Dette område kræver et aktivt organisationsabonnement.",
       "permissionMissing": "Du har ikke adgang til dette område. Kontakt organisationens administrator.",
-      "entitlementMissing": "Denne funktion er ikke inkluderet i organisationens aktive Business Packs eller plan.",
+      "entitlementMissing": "Denne funktion er ikke inkluderet i organisationens aktive pakker eller plan.",
       "errorTitle": "Kundesucces utilgængelig",
       "errorBody": "Aipify kunne ikke indlæse kundesucces-data for organisationen. Bekræft tilladelser og prøv igen.",
       "pageLoadError": "Siden kunne ikke indlæses. Prøv igen om lidt.",
@@ -5002,7 +5002,7 @@
         "securityCompletion": "Sikkerhedsfuldførelse",
         "integrationUsage": "Integrationbrug",
         "teamCount": "Teammedlemmer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Pakker",
         "integrationsConnected": "Tilkoblede integrationer",
         "twoFaAdoption": "2FA-adoption"
       },
@@ -5031,9 +5031,9 @@
           "action": "Åbn Kom i gang"
         },
         "exploreUnusedBusinessPacks": {
-          "title": "Udforsk ubrugte Business Packs",
-          "reason": "Flere Business Packs kan udvide operativ værdi uden ekstra kompleksitet.",
-          "action": "Udforsk Business Packs"
+          "title": "Udforsk ubrugte pakker",
+          "reason": "Flere pakker kan udvide operativ værdi uden ekstra kompleksitet.",
+          "action": "Udforsk pakker"
         },
         "connectIntegrations": {
           "title": "Forbind anbefalede integrationer",
@@ -5165,7 +5165,7 @@
       "organizationMissing": "Organisationskontekst mangler. Vælg eller konfigurer arbejdsområdet, før du bruger Kundesundhed.",
       "subscriptionRequired": "Dette område kræver et aktivt organisationsabonnement.",
       "permissionMissing": "Du har ikke adgang til dette område. Kontakt organisationens administrator.",
-      "entitlementLocked": "Denne funktion er ikke inkluderet i organisationens aktive Business Packs eller abonnement.",
+      "entitlementLocked": "Denne funktion er ikke inkluderet i organisationens aktive pakker eller abonnement.",
       "pageLoadError": "Siden kunne ikke indlæses. Prøv igen om lidt.",
       "noDataYet": "Ingen kundesundhedsdata endnu. Aipify viser verificerede kundesundhedssignaler her, når data bliver tilgængelige.",
       "purposeSummary": {
@@ -5244,7 +5244,7 @@
       "strengths": {
         "activeUsers": "Aktive brugere",
         "teamSize": "Teamstørrelse",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Pakker",
         "integrations": "Tilsluttede integrationer",
         "openSupport": "Kundeservice",
         "pendingApprovals": "Godkendelser",
@@ -5253,7 +5253,7 @@
       "needsAttention": {
         "activeUsers": "Active users",
         "teamSize": "Team size",
-        "businessPacks": "Business Packs",
+        "businessPacks": "Pakker",
         "integrations": "Ingen integrationer tilsluttet",
         "openSupport": "Kundeservice",
         "pendingApprovals": "Godkendelser",
@@ -5267,7 +5267,7 @@
       },
       "operationalSignals": {
         "teamActivity": "Team aktivitet",
-        "businessPacksInstalled": "Business Packs",
+        "businessPacksInstalled": "Pakker",
         "capabilitiesEnabled": "Capabilities",
         "operationsActivity": "Driftsaktivitet"
       },
@@ -5326,7 +5326,7 @@
         "q3": "Dømmer Aipify vores organisation?",
         "a3": "Nej. Helbredsindikatorer er vejledning. Jeres team træffer beslutninger og implementerer.",
         "q4": "Hvordan bør vi bruge dette arbejdsområde?",
-        "a4": "Gennemgå oversigt og drivere, følg anbefalet næste skridt, og overvåg trend over tid. Business Pack-tællinger viser kanoniske installerede pakker — kapabiliteter listes separat."
+        "a4": "Gennemgå oversigt og drivere, følg anbefalet næste skridt, og overvåg trend over tid. pakke-tællinger viser kanoniske installerede pakker — kapabiliteter listes separat."
       },
       "recommendations": {
         "inviteTeam": {
@@ -5335,7 +5335,7 @@
           "action": "Handling"
         },
         "explorePacks": {
-          "title": "Business Packs",
+          "title": "Pakker",
           "reason": "Reason",
           "action": "Handling"
         },
@@ -5378,7 +5378,7 @@
       "strengthValues": {
         "activeUsers": "{count} aktive medlemmer ) inden for de sidste 14 dage",
         "teamSize": "{count} unit description in lists",
-        "businessPacks": "{count} Business Packss ) installeret",
+        "businessPacks": "{count} installerede pakker",
         "integrations": "{count} integrationer forbundet",
         "openSupport": "Ingen åbne støtteanmodninger",
         "pendingApprovals": "Ingen udestående godkendelser",
@@ -5393,7 +5393,7 @@
       },
       "signalDescriptions": {
         "teamActivity": "{count} aktive medlemmer ) inden for de sidste 14 dage",
-        "businessPacksInstalled": "{count} Business Packss ) installeret",
+        "businessPacksInstalled": "{count} installerede pakker",
         "capabilitiesEnabled": "{count} unit synonyms for matching user input",
         "operationsActivity": "{count} Operationelle aktivitetsrapporter )"
       },
@@ -5473,7 +5473,7 @@
       "subtitle": "Forstå, om initiativer bevæger sig fremad, langsommere eller bliver stalle.",
       "loading": "Aipify gennemgår den organisatoriske udførelse momentum",
       "principle": "Momentum indikatorer forbliver information. anbefalinger er rådgivende ledere og hold forbliver ansvarlige for gennemførelsen.",
-      "emptyTitle": "Ingen momentum indsigt er tilgængelige ye.",
+      "emptyTitle": "Ingen momentum indsigt er tilgængelige endnu.",
       "emptyBody": "Aipify hjælper organisationer med at forstå, om udførelse skrider frem som intention.",
       "emptyCta": "Gennemgå udførelsesmomentum",
       "accessDenied": "Du har ikke tilladelse til at få adgang til Momentum.",
@@ -5799,7 +5799,7 @@
       "organizationMissing": "Organisationskontekst mangler. Vælg eller konfigurer arbejdsområdet, før du bruger Command Center.",
       "subscriptionRequired": "Dette område kræver et aktivt organisationsabonnement.",
       "permissionMissing": "Du har ikke adgang til Command Center.",
-      "entitlementLocked": "Denne funktion er ikke inkluderet i organisationens aktive Business Packs eller abonnement.",
+      "entitlementLocked": "Denne funktion er ikke inkluderet i organisationens aktive pakker eller abonnement.",
       "pageLoadError": "Siden kunne ikke indlæses. Prøv igen om lidt.",
       "filters": {
         "search": "Søg i kommandocenter",
@@ -5903,17 +5903,17 @@
       }
     },
     "businessPackSuccess": {
-      "title": "Succescenter for Business Pack",
-      "subtitle": "Maksimere værdien af dine installerede Business Packs gennem adoptionsindsigter, onboarding guidance og best @-@ practice anbefalinger.",
-      "loading": "Aipify er at gennemgå din Business Pack succes rejser",
+      "title": "Succescenter for pakke",
+      "subtitle": "Maksimere værdien af dine installerede pakker gennem adoptionsindsigter, onboarding guidance og best @-@ practice anbefalinger.",
+      "loading": "Aipify er at gennemgå din pakke succes rejser",
       "principle": "Aipify giver anbefalinger og indsigter organisationer forbliver ansvarlige for gennemførelsen.",
-      "emptyTitle": "Ingen Business Packs er blevet installeret ye.",
-      "emptyBody": "Aipify Business Packs hjælper organisationer med at låse specialiserede kapaciteter inden for Aipif.",
-      "emptyCta": "Udforsk Business Packs",
-      "accessDenied": "Adgang til Business Pack Success Center er ikke tilgængelig for din role.",
+      "emptyTitle": "Ingen pakker er blevet installeret endnu.",
+      "emptyBody": "Aipify pakker hjælper organisationer med at låse specialiserede kapaciteter inden for Aipif.",
+      "emptyCta": "Udforsk pakker",
+      "accessDenied": "Adgang til pakke Success Center er ikke tilgængelig for din role.",
       "filters": {
-        "search": "Søgning Business Pack succes inden for",
-        "pack": "Business Pack",
+        "search": "Søgning pakke succes inden for",
+        "pack": "Pakke",
         "adoptionStatus": "Adgangsstatus",
         "priority": "Prioritet",
         "successStatus": "Successtatus",
@@ -5921,10 +5921,10 @@
         "all": "Alle"
       },
       "dashboard": {
-        "installedPacks": "Installeret Business Packs",
+        "installedPacks": "Installeret pakker",
         "overallAdoptionScore": "Samlet adoptionsscore",
-        "mostActivePacks": "De fleste aktive Business Packs",
-        "underutilizedPacks": "Underudnyttede Business Packs",
+        "mostActivePacks": "De fleste aktive pakker",
+        "underutilizedPacks": "Underudnyttede pakker",
         "recommendedNextActions": "Anbefalede næste handlinger",
         "successMilestones": "Succesmilepæle opnået",
         "learningOpportunities": "Læringsmuligheder",
@@ -5966,8 +5966,8 @@
         "trainAdditionalUsers": "Træn ekstra bruger. m",
         "activateRecommendedIntegrations": "Aktivér anbefalede integrationer. læ",
         "reviewBestPractices": "Gennemgå bedste praksis.",
-        "scheduleBusinessPackReview": "Schedule Business Pack gennemgang.",
-        "exploreBusinessPacks": "Udforsk tilgængelige Business Packs."
+        "scheduleBusinessPackReview": "Schedule pakke gennemgang.",
+        "exploreBusinessPacks": "Udforsk tilgængelige pakker."
       },
       "milestones": {
         "installedSuccessfully": "Installeret med succes",
@@ -5981,7 +5981,7 @@
       "onboarding": {
         "initialSetup": "Komplet indledende opsætning",
         "recommendedConfiguration": "Anvend anbefalet konfiguration",
-        "assignUsers": "Tildel brugere til denne Business Pack",
+        "assignUsers": "Tildel brugere til denne pakke",
         "integrationSetup": "Aktivér anbefalede integrationerNAME OF TRANSLATORS",
         "governanceReview": "Revurdering af styringsanbefalinger"
       },
@@ -5994,24 +5994,24 @@
         "recommendedConfigurations": "Anbefalede konfigurationer"
       },
       "faq": {
-        "title": "Ofte stillede spørgsmål om succescenter for Business Pack",
-        "whatIs": "Hvad er Business Pack Succes Centerer?",
-        "whatIsAnswer": "Business Pack Success Center hjælper organisationer med at maksimere værdien af deres installerede Business Packs gennem onboarding guidance. adoption indsigt og best @-@ praksis anbefalinger.",
-        "improveAutomatically": "Kan Aipify forbedre Business Pack adoption automatisk?",
+        "title": "Ofte stillede spørgsmål om succescenter for pakke",
+        "whatIs": "Hvad er pakke Succes Centerer?",
+        "whatIsAnswer": "Pakke Success Center hjælper organisationer med at maksimere værdien af deres installerede pakker gennem onboarding guidance. adoption indsigt og best @-@ praksis anbefalinger.",
+        "improveAutomatically": "Kan Aipify forbedre pakke adoption automatisk?",
         "improveAutomaticallyAnswer": "No Aipify giver anbefalinger og indsigt, mens organisationer forbliver ansvarlige for gennemførelsen.",
         "whyImportant": "Hvorfor er adoptionsindsigter vigtige?",
         "whyImportantAnswer": "Organisationer ofte indse større værdi, når de aktivt engagere sig med og optimere de kapaciteter, de allerede har investeret i."
       }
     },
     "businessPackRecommendations": {
-      "title": "Anbefalinger vedrørende Business Packs",
-      "subtitle": "Oplev Business Packs, der kan give værdi baseret på din organisation industri, modning, og operationelle mønstre.",
-      "loading": "Aipify identificerer relevante Business Packs til din organisation",
+      "title": "Anbefalinger vedrørende pakker",
+      "subtitle": "Oplev pakker, der kan give værdi baseret på din organisation industri, modning, og operationelle mønstre.",
+      "loading": "Aipify identificerer relevante pakker til din organisation",
       "principle": "Aipify giver rådgivende anbefalinger til organisationer altid beslutte, hvad de skal installere.",
       "emptyTitle": "Der foreligger ingen anbefalinger på dette tidspunkt.",
       "emptyBody": "Aipify løbende identificerer muligheder, der kan hjælpe din organisation vokse.",
-      "emptyCta": "Udforsk Business Pack Marketplace",
-      "accessDenied": "Business Pack anbefalinger er ikke tilgængelige for din role.",
+      "emptyCta": "Udforsk pakke Marketplace",
+      "accessDenied": "Pakke anbefalinger er ikke tilgængelige for din role.",
       "filters": {
         "search": "Søgeanbefalinger",
         "industry": "Branche",
@@ -6025,8 +6025,8 @@
         "notInstalled": "Ikke installeret"
       },
       "dashboard": {
-        "recommendedPacks": "Anbefalede Business Packs",
-        "installedPacks": "Installeret Business Packs",
+        "recommendedPacks": "Anbefalede pakker",
+        "installedPacks": "Installeret pakker",
         "savedRecommendations": "Reddede anbefalinger",
         "recentlyViewed": "Nyligt viste anbefalinger",
         "operationalCategories": "Operationelle kategorier",
@@ -6039,7 +6039,7 @@
         "benefits": "Potentiel fordel",
         "complexity": "Estimated complexity",
         "suggestedUsers": "Foreslåede brugere",
-        "relatedPacks": "Relaterede Business Packs",
+        "relatedPacks": "Relaterede pakker",
         "learnMore": "Læs mere",
         "saveRecommendation": "Gem anbefaling",
         "dismiss": "Afvis",
@@ -6050,13 +6050,13 @@
         "compare": "Sammenlign"
       },
       "compare": {
-        "title": "Sammenlign Business Packs",
+        "title": "Sammenlign pakker",
         "features": "Funktioner",
         "benefits": "Fordele",
         "complexity": "Kompleksitet",
         "impact": "Estimeret påvirkning",
         "audience": "Anbefalet publikum",
-        "related": "Relaterede Business Packs",
+        "related": "Relaterede pakker",
         "runCompare": "Sammenlign valgt",
         "selectTwo": "Vælg to eller flere anbefalinger til at sammenligne."
       },
@@ -6088,8 +6088,8 @@
         "strategicTransformation": "Strategisk transformation"
       },
       "reasons": {
-        "similarOrganizationsInstall": "Lignende organisationer ofte installere denne Business Package.",
-        "complementsExisting": "Denne Business Pack supplerer eksisterende capabilities. kgm",
+        "similarOrganizationsInstall": "Lignende organisationer ofte installere denne pakkeage.",
+        "complementsExisting": "Denne pakke supplerer eksisterende capabilities. kgm",
         "maturityReadiness": "Den operationelle modenhed tyder på, at der er behov for at læse.",
         "securityPostureBenefit": "Sikkerhedsposition kan drage fordel af denne kapacitet.",
         "teamsSimilarNeeds": "Teams med lignende behov ofte vedtage denne løsning.",
@@ -6112,24 +6112,24 @@
         "expandExecutiveIntelligence": "Udvid den udøvende efterretningskapacitet."
       },
       "faq": {
-        "title": "Ofte stillede spørgsmål om anbefalinger for Business Pack",
-        "whatIs": "Hvad er Business Pack Recommendation Engineering?",
-        "whatIsAnswer": "Anbefalingen Engine hjælper organisationer opdage Business Packs, der kan give værdi baseret på deres nuværende kapaciteter og behov.",
-        "autoInstall": "Er Aipify automatisk installere Business Packs?",
-        "autoInstallAnswer": "No Organisations altid beslutte, om du skal installere yderligere Business Packs.",
+        "title": "Ofte stillede spørgsmål om anbefalinger for pakke",
+        "whatIs": "Hvad er pakke Recommendation Engineering?",
+        "whatIsAnswer": "Anbefalingen Engine hjælper organisationer opdage pakker, der kan give værdi baseret på deres nuværende kapaciteter og behov.",
+        "autoInstall": "Er Aipify automatisk installere pakker?",
+        "autoInstallAnswer": "No Organisations altid beslutte, om du skal installere yderligere pakker.",
         "whyChange": "Hvorfor ændrer anbefalinger sig over tid?",
         "whyChangeAnswer": "Anbefalinger udvikler sig, efterhånden som organisationer modnes, vedtager nye kapaciteter og udvider operationelle behov. behov."
       }
     },
     "businessPackLifecycle": {
-      "title": "Livscykluscenter for Business Pack",
-      "subtitle": "Regering Business Packs fra evaluering og implementering gennem optimering og pensionering.",
-      "loading": "Aipify er at gennemgå din Business Pack ecosystem",
-      "principle": "Aipify Organisationer forbliver i fuld kontrol af Business Pack aktivering og pensionering Recommendations er tilrådelige.",
-      "emptyTitle": "Ingen Business Pack livscyklusinformation er tilgængelig ye.",
-      "emptyBody": "Aipify hjælper organisationer med at administrere Business Packs i hele deres livstid.",
-      "emptyCta": "Udforsk Business Packs",
-      "accessDenied": "Business Pack livscyklusinformation er ikke tilgængelig for din role.",
+      "title": "Livscykluscenter for pakke",
+      "subtitle": "Regering pakker fra evaluering og implementering gennem optimering og pensionering.",
+      "loading": "Aipify er at gennemgå din pakke ecosystem",
+      "principle": "Aipify Organisationer forbliver i fuld kontrol af pakke aktivering og pensionering Recommendations er tilrådelige.",
+      "emptyTitle": "Ingen pakke livscyklusinformation er tilgængelig endnu.",
+      "emptyBody": "Aipify hjælper organisationer med at administrere pakker i hele deres livstid.",
+      "emptyCta": "Udforsk pakker",
+      "accessDenied": "Pakke livscyklusinformation er ikke tilgængelig for din role.",
       "filters": {
         "search": "Søg efter pakker",
         "lifecycleStage": "Livscyklusstadie",
@@ -6144,17 +6144,17 @@
         "highAdoption": "Høj vedtagelse"
       },
       "dashboard": {
-        "totalInstalled": "Samlet installeret Business Packs",
+        "totalInstalled": "Samlet installeret pakker",
         "lifecycleDistribution": "Livscyklusfordeling",
-        "packsRequiringReview": "Business Packs, der kræver revision",
+        "packsRequiringReview": "Pakker, der kræver revision",
         "recentlyActivated": "For nylig aktiveret",
         "recentlyRetired": "For nylig pensioneret",
         "recommendedActions": "Anbefalede livscyklushandlinger",
         "upcomingReviews": "Kommende anmeldelser",
-        "installedPacks": "Installeret Business Packs",
+        "installedPacks": "Installeret pakker",
         "lifecycleTimeline": "Livscyklustidslinje",
         "reviewCenter": "Gennemgangscenter",
-        "governance": "Styring af Business Packs"
+        "governance": "Styring af pakker"
       },
       "card": {
         "lifecycleStage": "Nuværende livscyklusfase",
@@ -6164,7 +6164,7 @@
         "usersAssigned": "Brugere tildelt",
         "reviewFrequency": "Gennemgangsfrekvens",
         "reviewOwner": "Gennemgå ejer",
-        "relatedPacks": "Relaterede Business Packs",
+        "relatedPacks": "Relaterede pakker",
         "upcomingMilestones": "Kommende milepæle",
         "viewDetails": "Se detaljer"
       },
@@ -6176,7 +6176,7 @@
         "submitReview": "Fuldfør gennemgang",
         "notes": "Gennemgangsnoter",
         "owner": "Gennemgå ejer",
-        "activelyUsed": "Anvendes Business Pack aktivt?",
+        "activelyUsed": "Anvendes pakke aktivt?",
         "objectivesAchieved": "Opnås der mål?",
         "additionalUsers": "Er der behov for yderligere brugere?",
         "trainingRecommended": "Anbefales der en yderligere uddannelse?",
@@ -6232,27 +6232,27 @@
         "celebrateMatureImplementations": "Fejre modne implementeringer"
       },
       "faq": {
-        "title": "Livscykluscenter for Business Pack",
+        "title": "Livscykluscenter for pakke",
         "whatIs": "Hvad er livscykluscentret?",
-        "whatIsAnswer": "Lifecycle Center hjælper organisationer styre Business Packs fra evaluering og implementering gennem optimering og pensionering.",
-        "autoRetire": "Kan Aipify pensionere Business Packs automatisk?",
+        "whatIsAnswer": "Lifecycle Center hjælper organisationer styre pakker fra evaluering og implementering gennem optimering og pensionering.",
+        "autoRetire": "Kan Aipify pensionere pakker automatisk?",
         "autoRetireAnswer": "No. Organisationer forbliver ansvarlige for alle aktiverings-, optimerings- og pensionsbeslutninger.",
         "whyReviews": "Hvorfor er livscyklusvurderinger vigtige?",
-        "whyReviewsAnswer": "Regelmæssige anmeldelser hjælper organisationer med at maksimere værdien, styrke styringen og sikre, at Business Packs fortsat understøtter forretningsmål."
+        "whyReviewsAnswer": "Regelmæssige anmeldelser hjælper organisationer med at maksimere værdien, styrke styringen og sikre, at pakker fortsat understøtter forretningsmål."
       }
     },
     "businessPackValue": {
-      "title": "Værdicenter for Business Pack",
-      "subtitle": "Forstå den anslåede virkning og værdi af dine Business Pack investeringer.",
-      "loading": "Aipify beregner din Business Pack @-@ værdi",
+      "title": "Værdicenter for pakke",
+      "subtitle": "Forstå den anslåede virkning og værdi af dine pakke investeringer.",
+      "loading": "Aipify beregner din pakke @-@ værdi",
       "principle": "Alle ROI beregninger er skøn og vejledning organisationer forbliver ansvarlig for tolkning resultater.",
       "emptyTitle": "Der er ingen værdiindsigt.",
-      "emptyBody": "Aipify hjælper organisationer med at forstå den virkning, deres Business Pack investeringer.",
-      "emptyCta": "Anmeldelse Business Packs",
-      "accessDenied": "Business Pack @-@ værdiindsigter er ikke tilgængelige for din role.",
+      "emptyBody": "Aipify hjælper organisationer med at forstå den virkning, deres pakke investeringer.",
+      "emptyCta": "Anmeldelse pakker",
+      "accessDenied": "Pakke @-@ værdiindsigter er ikke tilgængelige for din role.",
       "filters": {
         "search": "Søg efter pakker",
-        "packKey": "Business Pack",
+        "packKey": "Pakke",
         "valueCategory": "Værdikategori",
         "department": "Afdeling",
         "periodFrom": "Aktivitet siden",
@@ -6266,7 +6266,7 @@
       "dashboard": {
         "totalEstimatedValue": "Samlet anslået værdi",
         "totalTimeSaved": "Anslået tidsbesparelse",
-        "highestValuePacks": "Business Packs med højeste værdi",
+        "highestValuePacks": "Pakker med højeste værdi",
         "valueTrends": "Værdiudvikling",
         "realizedVsPotential": "Realiseret vs potentiel værdi",
         "recommendedActions": "Anbefalinger",
@@ -6335,9 +6335,9 @@
         "strategicAchievement": "Strategiske resultater"
       },
       "faq": {
-        "title": "Ofte stillede spørgsmål om værdicenter for Business Pack",
+        "title": "Ofte stillede spørgsmål om værdicenter for pakke",
         "whatIs": "Hvad er værdicentret?",
-        "whatIsAnswer": "The Value Center hjælper organisationer med at forstå den anslåede effekt og værdi genereret af deres Business Pack investeringer.",
+        "whatIsAnswer": "The Value Center hjælper organisationer med at forstå den anslåede effekt og værdi genereret af deres pakke investeringer.",
         "exactRoi": "Er ROI @-@ beregninger nøjagtige?",
         "exactRoiAnswer": "No. Værdi indsigt er skøn, der skal understøtte planlægning, optimering og udøvende beslutninger.",
         "whyImportant": "Hvorfor er værdirealisering vigtig?",
@@ -6345,17 +6345,17 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Kommandocenter for Business Pack",
-      "subtitle": "Et samlet operationelt overblik over hele Business Pack @-@ økosystemet.",
-      "loading": "Aipify er ved at forberede din Business Pack Command CenterName",
+      "title": "Kommandocenter for pakke",
+      "subtitle": "Et samlet operationelt overblik over hele pakke @-@ økosystemet.",
+      "loading": "Aipify er ved at forberede din pakke Command CenterName",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for alle operationelle beslutninger.",
-      "emptyTitle": "Ingen Business Pack indsigt er tilgængelige ye.",
-      "emptyBody": "Aipify Command Center bringer dit Business Pack økosystem sammen i én samlet oplevelse.",
-      "emptyCta": "Udforsk Business Packs",
-      "accessDenied": "Business Pack Command Center er ikke tilgængelig for din role.",
+      "emptyTitle": "Ingen pakke indsigt er tilgængelige endnu.",
+      "emptyBody": "Aipify Command Center bringer dit pakke økosystem sammen i én samlet oplevelse.",
+      "emptyCta": "Udforsk pakker",
+      "accessDenied": "Pakke Command Center er ikke tilgængelig for din role.",
       "filters": {
         "search": "Søg efter pakker",
-        "packKey": "Business Pack",
+        "packKey": "Pakke",
         "healthStatus": "Helbredstilstand",
         "adoptionLevel": "Adoptionsniveau",
         "valueCategory": "Værdikategori",
@@ -6368,18 +6368,18 @@
         "highAdoption": "Høj vedtagelse"
       },
       "dashboard": {
-        "totalInstalled": "Samlet installeret Business Packs",
-        "activePacks": "Aktive Business Packs",
+        "totalInstalled": "Samlet installeret pakker",
+        "activePacks": "Aktive pakker",
         "adoptionOverview": "Vedtagelse oversigt",
         "valueOverview": "Værdioversigt",
-        "packsRequiringAttention": "Business Packs, der kræver opmærksomhed",
+        "packsRequiringAttention": "Pakker, der kræver opmærksomhed",
         "optimizationOpportunities": "Optimeringsmuligheder",
         "executiveSummary": "Ledelsesresumé",
         "recommendedActions": "Anbefalede foranstaltninger",
         "ecosystemStatus": "Status for økosystemet",
-        "healthOverview": "Oversigt over Business Pack",
+        "healthOverview": "Oversigt over pakke",
         "commandInsights": "Indsigt i kommandocentret",
-        "timeline": "Business Pack @-@ tidslinje"
+        "timeline": "Pakke @-@ tidslinje"
       },
       "card": {
         "healthStatus": "Helbredstilstand",
@@ -6427,7 +6427,7 @@
         "strategicValue": "Strategisk værdi"
       },
       "recommendations": {
-        "scheduleReviews": "Plan Business Pack anmeldelser",
+        "scheduleReviews": "Plan pakke anmeldelser",
         "increaseAdoptionLearning": "Forøg adoption gennem målrettet læring",
         "reassignOwnership": "Omtildeling af virksomhedspakning",
         "exploreExpansion": "Udforsk udvidelsesmuligheder",
@@ -6435,10 +6435,10 @@
         "celebrateSuccess": "Fejre succesfulde implementeringer"
       },
       "insights": {
-        "mostValuable": "Mest værdifulde Business Packs",
-        "leastAdopted": "Mindst vedtagne Business Packs",
-        "fastestGrowing": "Hurtigste voksende Business Packs",
-        "requiringReview": "Business Packs, der kræver revision",
+        "mostValuable": "Mest værdifulde pakker",
+        "leastAdopted": "Mindst vedtagne pakker",
+        "fastestGrowing": "Hurtigste voksende pakker",
+        "requiringReview": "Pakker, der kræver revision",
         "trainingOpportunities": "Uddannelsesmuligheder",
         "governanceObservations": "Bemærkninger fra ledelsen"
       },
@@ -6451,27 +6451,27 @@
         "valueMilestone": "Værdi milepæl opnået"
       },
       "faq": {
-        "title": "Ofte stillede spørgsmål om kommandocenter for Business Pack",
-        "whatIs": "Hvad er Business Pack Command Centerer?",
-        "whatIsAnswer": "Business Pack Command Center giver et samlet overblik over Business Pack performance, adoption, værdirealisering og optimeringsmuligheder.",
-        "replacePages": "Erstatter Command Center individuelle Business Pack @-@ sider?",
-        "replacePagesAnswer": "Nr. Kommandocentret opsummerer økosystemet, samtidig med at brugerne kan bore ned i individuelle Business Packs, når der er behov herfor.",
-        "autoManage": "Kan Aipify styre Business Packs automatisk?",
+        "title": "Ofte stillede spørgsmål om kommandocenter for pakke",
+        "whatIs": "Hvad er pakke Command Centerer?",
+        "whatIsAnswer": "Pakke Command Center giver et samlet overblik over pakke performance, adoption, værdirealisering og optimeringsmuligheder.",
+        "replacePages": "Erstatter Command Center individuelle pakke @-@ sider?",
+        "replacePagesAnswer": "Nr. Kommandocentret opsummerer økosystemet, samtidig med at brugerne kan bore ned i individuelle pakker, når der er behov herfor.",
+        "autoManage": "Kan Aipify styre pakker automatisk?",
         "autoManageAnswer": "Nr. Organisationer forbliver ansvarlige for alle operationelle beslutninger, mens Aipify giver indsigt og anbefalinger."
       }
     },
     "businessPackEcosystemIntelligence": {
-      "title": "Økosystemindsigt for Business Pack",
-      "subtitle": "Forstå, hvordan din Business Packs interact, supplere hinanden og bidrage til organisatoriske outcomes.",
-      "loading": "Aipify er at analysere din Business Pack ecosystem",
+      "title": "Økosystemindsigt for pakke",
+      "subtitle": "Forstå, hvordan din pakker interact, supplere hinanden og bidrage til organisatoriske outcomes.",
+      "loading": "Aipify er at analysere din pakke ecosystem",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for alle gennemførelsesbeslutninger.",
-      "emptyTitle": "Ingen økosystemindsigt er tilgængelige ye.",
-      "emptyBody": "Aipify hjælper organisationer med at forstå, hvordan Business Packs arbejde sammen om at skabe større værdi.",
-      "emptyCta": "Udforsk Business Pack Ecosystem",
+      "emptyTitle": "Ingen økosystemindsigt er tilgængelige endnu.",
+      "emptyBody": "Aipify hjælper organisationer med at forstå, hvordan pakker arbejde sammen om at skabe større værdi.",
+      "emptyCta": "Udforsk pakke Ecosystem",
       "accessDenied": "Ecosystem Intelligence er ikke tilgængelig for din role.",
       "filters": {
         "search": "Søg efter pakker",
-        "packKey": "Business Pack",
+        "packKey": "Pakke",
         "coverageCategory": "Dækkategori",
         "ecosystemStatus": "Status for økosystemet",
         "relationshipStrength": "Relationsstyrke",
@@ -6481,7 +6481,7 @@
       },
       "dashboard": {
         "healthScore": "Sundhedsscore for økosystemet",
-        "relationshipMap": "Business Pack @-@ forholdskort",
+        "relationshipMap": "Pakke @-@ forholdskort",
         "coverageOverview": "Overblik over økosystemdækningen",
         "crossUtilization": "Cross- pack- udnyttelsesscore",
         "opportunities": "Muligheder for økosystem",
@@ -6491,7 +6491,7 @@
         "ecosystemStatus": "Status for økosystemet",
         "coverageAnalysis": "Dækningsanalyse",
         "timeline": "Ecosystem @-@ tidslinje",
-        "installedPacks": "Business Pack @-@ økosystem"
+        "installedPacks": "Pakke @-@ økosystem"
       },
       "card": {
         "adoptionScore": "Adoptionsscore",
@@ -6534,14 +6534,14 @@
         "immediateAttention": "Øjeblikkelig opmærksomhed"
       },
       "opportunities": {
-        "greaterValueTogether": "Eksisterende Business Packs kunne levere større værdi sammen",
+        "greaterValueTogether": "Eksisterende pakker kunne levere større værdi sammen",
         "ecosystemTraining": "Yderligere uddannelse kan forbedre økosystemets adoption",
         "expandCrossFunctional": "Cross @-@ funktionelle arbejdsgange kan udvides",
         "strengthenGovernance": "Styringspraksis kan styrke økosystemets ydeevne",
         "improveExecutiveVisibility": "Den overordnede synlighed kan forbedres"
       },
       "risks": {
-        "underutilizedPacks": "Underudnyttede Business Packs",
+        "underutilizedPacks": "Underudnyttede pakker",
         "missingOwnership": "Manglende ejerskab",
         "duplicateCapabilities": "Duplikér egenskaber",
         "fragmentedAdoption": "Opsplittet vedtagelse",
@@ -6550,13 +6550,13 @@
       "recommendations": {
         "encourageCrossFunctional": "Tilskyndelse til tværfunktionel adoption",
         "reviewEcosystemOwnership": "Gennemgå økosystemejeropgaver",
-        "strengthenCollaboration": "Styrke Business Pack @-@ samarbejdet",
+        "strengthenCollaboration": "Styrke pakke @-@ samarbejdet",
         "expandEcosystemLearning": "Udvid økosystemindlæringsinitiativer",
         "addressCoverageGaps": "Adresser på identificerede dækningshuller",
         "celebrateMaturity": "Fejre resultater af økosystemets modenhed"
       },
       "timelineEvents": {
-        "packAdded": "Ny Business Pack tilføjet",
+        "packAdded": "Ny pakke tilføjet",
         "relationshipStrengthened": "Forbundet",
         "adoptionImproved": "Forbedrede adoptionsmuligheder",
         "optimizationCompleted": "Optimeringsinitiativ afsluttet",
@@ -6564,21 +6564,21 @@
         "valueMilestone": "Værdi milepæl opnået"
       },
       "faq": {
-        "title": "Ofte stillede spørgsmål om økosystemindsigt for Business Pack",
+        "title": "Ofte stillede spørgsmål om økosystemindsigt for pakke",
         "whatIs": "Hvad er Ecosystem Intelligence?",
-        "whatIsAnswer": "Ecosystem Intelligence hjælper organisationer med at forstå, hvordan Business Packs interagerer, og hvor der er muligheder for at styrke den samlede effektivitet.",
+        "whatIsAnswer": "Ecosystem Intelligence hjælper organisationer med at forstå, hvordan pakker interagerer, og hvor der er muligheder for at styrke den samlede effektivitet.",
         "autoOptimize": "Kan Aipify automatisk optimere økosystemet?",
         "autoOptimizeAnswer": "Nr. Aipify giver synlighed og anbefalinger, mens organisationer forbliver ansvarlige for gennemførelsen beslutninger.",
-        "whyRelationships": "Hvorfor er Business Pack @-@ forhold vigtige?",
+        "whyRelationships": "Hvorfor er pakke @-@ forhold vigtige?",
         "whyRelationshipsAnswer": "Organisationer indser ofte større værdi, når kapaciteter supplerer hinanden i stedet for at fungere uafhængigt."
       }
     },
     "businessPackAutomation": {
-      "title": "Automatiseringscenter for Business Pack",
-      "subtitle": "Discover, styre og optimere Business Pack automationer med menneskelig godkendelse og gennemsigtig overblik.",
-      "loading": "Aipify er at gennemgå din Business Pack automatiseringsName",
+      "title": "Automatiseringscenter for pakke",
+      "subtitle": "Discover, styre og optimere pakke automationer med menneskelig godkendelse og gennemsigtig overblik.",
+      "loading": "Aipify er at gennemgå din pakke automatiseringsName",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for at muliggøre automatiseringer og anbefalinger er rådgivende og udtrykkelig godkendelse er altid påkrævet.",
-      "emptyTitle": "Ingen automatisering indsigt er tilgængelige ye.",
+      "emptyTitle": "Ingen automatisering indsigt er tilgængelige endnu.",
       "emptyBody": "Aipify hjælper organisationer med at opdage automatiseringsmuligheder og samtidig opretholde menneskelig kontrol.",
       "emptyCta": "Udforsk Automation Muligheder",
       "accessDenied": "Automation Center er ikke tilgængelig for din role.",
@@ -6587,7 +6587,7 @@
         "category": "Kategori",
         "status": "Status",
         "owner": "Ejer",
-        "packKey": "Business Pack",
+        "packKey": "Pakke",
         "healthStatus": "Helbredstilstand",
         "periodFrom": "Aktivitet siden",
         "all": "Alle"
@@ -6641,7 +6641,7 @@
         "governance": "Styringsautomationer",
         "executive": "Eksekutivautomatiseringer",
         "notification": "Meddelelsesautomatiseringer",
-        "businessPack": "Business Pack @-@ automatiseringer",
+        "businessPack": "Pakke @-@ automatiseringer",
         "customerSuccess": "Automatisering af kundesucces",
         "custom": "Brugerdefinerede automatiseringer"
       },
@@ -6657,7 +6657,7 @@
         "expandSuccessful": "Udvid succesfulde automatiseringer",
         "reviewFailing": "Gennemgå mangler automatiseringer",
         "reduceManualEffort": "Reducer den manuelle administrative indsats",
-        "explorePackAutomation": "Udforsk muligheder for at automatisere Business Pack"
+        "explorePackAutomation": "Udforsk muligheder for at automatisere pakke"
       },
       "insights": {
         "mostValuable": "Mest værdifulde automatiseringer",
@@ -6678,7 +6678,7 @@
       "faq": {
         "title": "FAQ for automatiseringscenter",
         "whatIs": "Hvad er Automation Centerer?",
-        "whatIsAnswer": "Automation Center hjælper organisationer med at opdage, styre og optimere Business Pack automationer.",
+        "whatIsAnswer": "Automation Center hjælper organisationer med at opdage, styre og optimere pakke automationer.",
         "autoActivate": "Kan Aipify aktivere automatiseringer automatisk?",
         "autoActivateAnswer": "Nr. Eksplicit godkendelse er altid påkrævet, før automatisering.",
         "whyGovernance": "Hvorfor er styreformer vigtige for automatiseringen?",
@@ -6686,13 +6686,13 @@
       }
     },
     "businessPackGovernance": {
-      "title": "Styringscenter for Business Pack",
+      "title": "Styringscenter for pakke",
       "subtitle": "Etablere et klart ejerskabs-, ansvars- og ledelsestilsyn for hver enkelt forretningspakke.",
-      "loading": "Aipify gennemgår din Business Pack government structureName",
+      "loading": "Aipify gennemgår din pakke government structureName",
       "principle": "Aipify Organisationerne er fortsat ansvarlige for ledelsesbeslutninger, og anbefalingerne er rådgivende, og ejerskab tildeles aldrig automatisk.",
       "emptyTitle": "Der er ingen viden om styreformer.",
-      "emptyBody": "Stærk styring sikrer, at Business Packs forbliver regnskabsmæssige, effektive og bæredygtige.",
-      "emptyCta": "Anmeldelse Business Pack Governance",
+      "emptyBody": "Stærk styring sikrer, at pakker forbliver regnskabsmæssige, effektive og bæredygtige.",
+      "emptyCta": "Anmeldelse pakke Governance",
       "accessDenied": "Governance Center er ikke tilgængelig for din role.",
       "filters": {
         "search": "Søg efter pakker",
@@ -6706,8 +6706,8 @@
       },
       "dashboard": {
         "totalPacks": "Forretningsområder i alt",
-        "packsWithOwners": "Business Packs med ejere",
-        "packsMissingOwners": "Business Packs mangler ejere",
+        "packsWithOwners": "Pakker med ejere",
+        "packsMissingOwners": "Pakker mangler ejere",
         "governanceHealthScore": "Styringssundhed",
         "upcomingReviews": "Kommende anmeldelser",
         "ownershipChanges": "Ændringer i ejerforhold",
@@ -6786,26 +6786,26 @@
       "faq": {
         "title": "FAQ for forvaltningscenter",
         "whatIs": "Hvad er Governance Centerer?",
-        "whatIsAnswer": "Governance Center hjælper organisationer med at etablere klart ejerskab og ansvarlighed for Business Packs.",
-        "whyOwners": "Hvorfor har Business Packs brug for ejere?",
+        "whatIsAnswer": "Governance Center hjælper organisationer med at etablere klart ejerskab og ansvarlighed for pakker.",
+        "whyOwners": "Hvorfor har pakker brug for ejere?",
         "whyOwnersAnswer": "Ejerskab forbedrer regnskabenog styrker styringen og sikrer, at kapaciteten fortsat leverer værdi.",
-        "autoAssign": "Kan Aipify tildele Business Pack ejere automatisk?",
+        "autoAssign": "Kan Aipify tildele pakke ejere automatisk?",
         "autoAssignAnswer": "Nr. Organisationer forbliver ansvarlige for ejerskabsbeslutninger, mens Aipify giver vejledning og synlighed."
       }
     },
     "businessPackCompliance": {
-      "title": "Efterlevelsescenter for Business Pack",
-      "subtitle": "Overvågning Business Pack politik tilpasning, styring anmeldelser og overholdelse holdning på tværs af din organisation.",
-      "loading": "Aipify gennemgår din Business Pack compliance posituree",
+      "title": "Efterlevelsescenter for pakke",
+      "subtitle": "Overvågning pakke politik tilpasning, styring anmeldelser og overholdelse holdning på tværs af din organisation.",
+      "loading": "Aipify gennemgår din pakke compliance posituree",
       "principle": "Aipify giver synlighed og governance support organisationer forbliver ansvarlig for compliance beslutninger. Dette er ikke juridisk råd.",
       "emptyTitle": "Der er ingen compliance @-@ indsigt.",
-      "emptyBody": "Aipify hjælper organisationer med at styrke Business Pack @-@ styring gennem synlighed og strukturerede reviews.",
+      "emptyBody": "Aipify hjælper organisationer med at styrke pakke @-@ styring gennem synlighed og strukturerede reviews.",
       "emptyCta": "Start compliance anmeldelse",
       "accessDenied": "Compliance Center er ikke tilgængelig for din role.",
       "filters": {
         "search": "Søg efter pakker",
         "complianceStatus": "Overholdelsesstatus",
-        "packKey": "Business Pack",
+        "packKey": "Pakke",
         "policyCategory": "Politikkategori",
         "reviewer": "Gennemgår",
         "reviewPeriod": "Undersøgelsesperiode",
@@ -6814,8 +6814,8 @@
       },
       "dashboard": {
         "complianceHealthScore": "Overholdelse af sundhedsscore",
-        "packsUnderReview": "Business Packs under revision",
-        "packsMissingReviews": "Business Packs manglende anmeldelser",
+        "packsUnderReview": "Pakker under revision",
+        "packsMissingReviews": "Pakker manglende anmeldelser",
         "upcomingReviews": "Kommende compliance @-@ anmeldelser",
         "recentlyCompleted": "Nyligt afsluttede anmeldelser",
         "openRecommendations": "Åbne compliance @-@ anbefalinger",
@@ -6892,7 +6892,7 @@
         "celebrateStrongCompliance": "Fejre stærk compliance praksis"
       },
       "insights": {
-        "approachingDeadlines": "Business Packs, der nærmer sig vurderingsfrister",
+        "approachingDeadlines": "Pakker, der nærmer sig vurderingsfrister",
         "missingAcknowledgements": "Manglende politiske anerkendelser",
         "governanceGaps": "Mangler i forvaltningen",
         "strongPractices": "Stærke overholdelsesmetoder",
@@ -6909,7 +6909,7 @@
       "faq": {
         "title": "Overholdelsescenter FAQ",
         "whatIs": "Hvad er Compliance Centerer?",
-        "whatIsAnswer": "Compliance Center hjælper organisationer med at overvåge Business Pack politik tilpasning og styring gennemgang aktiviteter.",
+        "whatIsAnswer": "Compliance Center hjælper organisationer med at overvåge pakke politik tilpasning og styring gennemgang aktiviteter.",
         "legalAdvice": "Giver Aipify juridisk rådgivning?",
         "legalAdviceAnswer": "No Aipify giver synlighed og governance støtte, men erstatter ikke juridiske, lovgivningsmæssige eller faglige råd.",
         "completeCompliance": "Kan Aipify sikre fuldstændig kompliance?",
@@ -6917,18 +6917,18 @@
       }
     },
     "businessPackExecutivePortfolio": {
-      "title": "Business Pack Executive Portefølje",
-      "subtitle": "Strategisk oversigt over Business Pack resultater, værdi realisation og styring modenhed på tværs af din organisation.",
+      "title": "Pakke Executive Portefølje",
+      "subtitle": "Strategisk oversigt over pakke resultater, værdi realisation og styring modenhed på tværs af din organisation.",
       "loading": "Aipify er ved at forberede din executive portefølje insightscut",
       "principle": "Aipify giver synlighed og anbefalinger er stadig ansvarlige for alle investeringer og portefølje beslutninger.",
-      "emptyTitle": "Ingen Business Pack portefølje indsigt er tilgængelige ye.",
-      "emptyBody": "Aipify hjælper ledere med at forstå den strategiske værdi af deres Business Pack økosystem.",
-      "emptyCta": "Anmeldelse Business Pack Portefølje",
+      "emptyTitle": "Ingen pakke portefølje indsigt er tilgængelige endnu.",
+      "emptyBody": "Aipify hjælper ledere med at forstå den strategiske værdi af deres pakke økosystem.",
+      "emptyCta": "Anmeldelse pakke Portefølje",
       "accessDenied": "Executive Portfolio Center adgang kræver ejergodkendelse eller en udtrykkelig fordel.",
       "filters": {
         "search": "Søg efter pakker",
         "portfolioStatus": "Porteføljestatus",
-        "packKey": "Business Pack",
+        "packKey": "Pakke",
         "maturityLevel": "Løbetid",
         "executiveSponsor": "Ledelsessponsor",
         "priorityLevel": "Prioriteret niveau",
@@ -6937,21 +6937,21 @@
       },
       "dashboard": {
         "portfolioHealthScore": "Porteføljesundhedsscore",
-        "totalInstalled": "Antal installerede Business Packs",
-        "totalActive": "Aktive Business Packs i alt",
+        "totalInstalled": "Antal installerede pakker",
+        "totalActive": "Aktive pakker i alt",
         "totalValueRealized": "Samlet anslået værdi",
-        "packsRequiringAttention": "Business Packs, der kræver opmærksomhed",
+        "packsRequiringAttention": "Pakker, der kræver opmærksomhed",
         "portfolioGrowthTrend": "Udviklingen i porteføljevæksten",
         "executiveSummary": "Ledelsesresumé",
         "portfolioOverview": "Porteføljeoversigt",
         "portfolioInsights": "Porteføljeindsigter",
         "recommendedActions": "Porteføljeanbefalinger",
         "timeline": "Porteføljetidslinje",
-        "healthOverview": "Executive Business Pack @-@ oversigt",
+        "healthOverview": "Executive pakke @-@ oversigt",
         "maturityLevel": "Porteføljeløbetid"
       },
       "overview": {
-        "installedPacks": "Installeret Business Packs",
+        "installedPacks": "Installeret pakker",
         "adoptionOverview": "Vedtagelse oversigt",
         "governanceOverview": "Styringsoversigt",
         "complianceOverview": "Overblik over overholdelse",
@@ -7019,7 +7019,7 @@
         "emerging": "Fremvoksende"
       },
       "recommendations": {
-        "expandSuccessfulPacks": "Udvid succesfulde Business Packs",
+        "expandSuccessfulPacks": "Udvid succesfulde pakker",
         "scheduleExecutiveReviews": "Planlæg executive portfolieanmeldelser",
         "strengthenGovernance": "Styrke forvaltningspraksis",
         "reviewUnderperforming": "Gennemgå underpræsterende kapaciteter",
@@ -7027,15 +7027,15 @@
         "prioritizeOptimization": "Primær optimering"
       },
       "insights": {
-        "highestPerforming": "Højtydende Business Packs",
-        "underutilized": "Underudnyttede Business Packs",
-        "strongestRoi": "Business Packs med stærkeste ROI",
-        "governanceAttention": "Business Packs, der kræver opmærksomhed fra ledelsen",
+        "highestPerforming": "Højtydende pakker",
+        "underutilized": "Underudnyttede pakker",
+        "strongestRoi": "Pakker med stærkeste ROI",
+        "governanceAttention": "Pakker, der kræver opmærksomhed fra ledelsen",
         "optimizationOpportunities": "Nye optimeringsmuligheder",
         "maturityObservations": "Porteføljeløbetidsobservationer"
       },
       "timelineEvents": {
-        "packIntroduced": "New Business Pack introduceret",
+        "packIntroduced": "New pakke introduceret",
         "portfolioReviewCompleted": "Porteføljegennemgang afsluttet",
         "governanceImprovement": "Forbedring af forvaltningen",
         "valueMilestone": "Værdi milepæl opnået",
@@ -7045,11 +7045,11 @@
       "faq": {
         "title": "Ofte stillede spørgsmål om ledelsesportefølje",
         "whatIs": "Hvad er Executive Portefølje Centerer?",
-        "whatIsAnswer": "Executive Portefølje Center giver ledere et strategisk overblik over Business Pack performance, værdi og styring på tværs af organisationen.",
+        "whatIsAnswer": "Executive Portefølje Center giver ledere et strategisk overblik over pakke performance, værdi og styring på tværs af organisationen.",
         "investmentDecisions": "Træffer Aipify investeringsbeslutninger?",
         "investmentDecisionsAnswer": "No. Aipify giver synlighed og anbefalinger, mens ledere forbliver ansvarlige for alle investeringer og porteføljer beslutninger.",
         "whyOversight": "Hvorfor er porteføljeovervågning vigtig?",
-        "whyOversightAnswer": "Porteføljetilsyn hjælper organisationer med at maksimere værdien, styrke styringen og sikre, at Business Packs fortsat støtter strategiske mål."
+        "whyOversightAnswer": "Porteføljetilsyn hjælper organisationer med at maksimere værdien, styrke styringen og sikre, at pakker fortsat støtter strategiske mål."
       }
     },
     "enterpriseBenchmarking": {
@@ -7138,7 +7138,7 @@
       "recommendations": {
         "expandLearningInitiatives": "Udvid indlæringsinitiativer",
         "strengthenExecutiveReviews": "Styrke den udøvende revisionspraksis",
-        "increaseBusinessPackAdoption": "Forøg vedtagelse af Business Packs",
+        "increaseBusinessPackAdoption": "Forøg vedtagelse af pakker",
         "reviewGovernanceResponsibilities": "Revurdering af ledelsesansvar",
         "prioritizeStrategicExecution": "Prioritere forbedringer af den strategiske gennemførelse",
         "celebrateMaturityAdvancements": "Fejre fremskridt med hensyn til løbetid"
@@ -7233,7 +7233,7 @@
         "learning": "Læring Forudsigelser",
         "governance": "Forudsigelser af styreformer",
         "risk": "Risikoforudsigelser",
-        "businessPack": "Forudsigelser vedrørende Business Packs"
+        "businessPack": "Forudsigelser vedrørende pakker"
       },
       "confidenceLevels": {
         "exploratory": "Udforskende",
@@ -7298,7 +7298,7 @@
       "principle": "Scenarieplanlægning understøtter tænkning forud simuleringer aldrig udføre handlinger eller ændre produktionssystemer.",
       "isolationNote": "Aipify Alle simulationer er isolerede planlægningsaktiviteter.",
       "simulationLabLink": "Simulering af Decision Lab",
-      "emptyTitle": "Ingen scenarier er tilgængelige ye.",
+      "emptyTitle": "Ingen scenarier er tilgængelige endnu.",
       "emptyBody": "Aipify hjælper ledere med at udforske futures med struktureret scenario modellering og sammenligning.",
       "emptyCta": "Initialiser Scenario Portfolio",
       "accessDenied": "Scenario Planning adgang kræver ejergodkendelse eller en udtrykkelig støtte.",
@@ -8480,23 +8480,23 @@
       "insights": "Insights"
     },
     "businessPackDetail": {
-      "breadcrumbBusinessPacks": "Business Packs",
+      "breadcrumbBusinessPacks": "Pakker",
       "breadcrumbDetail": "Detalje",
-      "backToAvailable": "Tilbage til tilgængelige Business Packs",
+      "backToAvailable": "Tilbage til tilgængelige pakker",
       "backToRecommendations": "Tilbage til anbefalinger",
       "whatItHelpsWith": "Hvad denne pakke hjælper med",
       "coreCapabilities": "Kernefunktioner",
       "recommendedFor": "Anbefalet til",
       "planAndAccess": "Plan og adgang",
-      "relatedPacks": "Relaterede Business Packs",
+      "relatedPacks": "Relaterede pakker",
       "comingLaterTitle": "Kommer senere",
-      "comingLaterBody": "Dette Business Pack er synligt til planlægning. Kontakt Aipify, når organisationen er klar til enterprise-udrulning.",
+      "comingLaterBody": "Dette pakke er synligt til planlægning. Kontakt Aipify, når organisationen er klar til enterprise-udrulning.",
       "contactAipify": "Kontakt Aipify",
-      "unavailableTitle": "Business Pack utilgængelig",
-      "unavailableBody": "Aipify kunne ikke finde denne Business Pack i katalogen. Udforsk tilgængelige pakker, eller kontakt Aipify for vejledning.",
+      "unavailableTitle": "Pakke utilgængelig",
+      "unavailableBody": "Aipify kunne ikke finde denne pakke i katalogen. Udforsk tilgængelige pakker, eller kontakt Aipify for vejledning.",
       "viewAvailable": "Tilbage til tilgængelige",
       "viewRecommendations": "Se anbefalinger",
-      "exploreAvailable": "Udforsk tilgængelige Business Packs",
+      "exploreAvailable": "Udforsk tilgængelige pakker",
       "capabilityNote": "Platformfunktion"
     },
     "businessPackResolver": {
@@ -8650,8 +8650,8 @@
       }
     },
     "softwareCatalog": {
-      "title": "Software",
-      "subtitle": "Se din aktive pakke, moduler og Business Packs fra Aipify — uden at forlade arbejdsfladen.",
+      "title": "Produktkatalog",
+      "subtitle": "Se din aktive pakke, moduler og pakker fra Aipify — uden at forlade arbejdsfladen.",
       "loading": "Indlæser softwarekatalog",
       "empty": "Ingen softwareelementer er tilgængelige for denne organisation endnu.",
       "error": "Softwareinformation er midlertidigt utilgængelig. Prøv igen.",
@@ -8660,7 +8660,7 @@
       "currentPackage": "Din pakke",
       "packages": "Pakker",
       "modules": "Moduler",
-      "businessPacks": "Business Packs",
+      "businessPacks": "Pakker",
       "activeModules": "Aktive moduler",
       "availableModules": "Tilgængelige moduler",
       "seeDetails": "Se detaljer",
@@ -8676,9 +8676,9 @@
       "sourceTypes": {
         "package": "Pakke",
         "module": "Modul",
-        "businessPack": "Business Pack"
+        "businessPack": "Pakke"
       },
-      "emptyBusinessPacks": "Ingen Business Packs er tilgængelige for denne organisation endnu.",
+      "emptyBusinessPacks": "Ingen pakker er tilgængelige for denne organisation endnu.",
       "packageCopy": {
         "starter": {
           "name": "Aipify Aipific- starterName",
