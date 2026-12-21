@@ -2349,176 +2349,176 @@
           "summary": "Aipify wykrył zdarzenie z podłączonego źródła."
         },
         "activity_change": {
-          "title": "activity change wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły activity change."
+          "title": "Zmiana aktywności wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły zmianę aktywności."
         },
         "new_members": {
-          "title": "new members wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły new members."
+          "title": "Nowi członkowie wymagają przeglądu",
+          "summary": "Podłączone źródła zgłosiły nowych członków."
         },
         "reward_milestone": {
-          "title": "reward milestone wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły reward milestone."
+          "title": "Kamień milowy nagrody wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły kamień milowy nagrody."
         },
         "pending_moderation": {
-          "title": "pending moderation wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły pending moderation."
+          "title": "Oczekująca moderacja wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły oczekującą moderację."
         },
         "reports_requiring_attention": {
-          "title": "reports requiring attention wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły reports requiring attention."
+          "title": "Zgłoszenia wymagające uwagi wymagają przeglądu",
+          "summary": "Podłączone źródła zgłosiły zgłoszenia wymagające uwagi."
         },
         "listing_review": {
-          "title": "listing review wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły listing review."
+          "title": "Przegląd oferty wymaga sprawdzenia",
+          "summary": "Podłączone źródła zgłosiły ofertę oczekującą na przegląd."
         },
         "new_lead": {
-          "title": "new lead wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły new lead."
+          "title": "Nowe zapytanie wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły nowe zapytanie."
         },
         "lead_without_follow_up": {
-          "title": "lead without follow up wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły lead without follow up."
+          "title": "Zapytanie bez dalszego kontaktu wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły zapytanie bez dalszego kontaktu."
         },
         "recommended_follow_up": {
-          "title": "recommended follow up wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły recommended follow up."
+          "title": "Zalecany dalszy kontakt wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły zalecany dalszy kontakt."
         },
         "deal_status_change": {
-          "title": "deal status change wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły deal status change."
+          "title": "Zmiana statusu umowy wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły zmianę statusu umowy."
         },
         "sales_target_deviation": {
-          "title": "sales target deviation wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły sales target deviation."
+          "title": "Odchylenie od celu sprzedaży wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły odchylenie od celu sprzedaży."
         },
         "customer_health_warning": {
-          "title": "customer health warning wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły customer health warning."
+          "title": "Ostrzeżenie o kondycji klienta wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły ostrzeżenie o kondycji klienta."
         },
         "churn_risk": {
-          "title": "churn risk wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły churn risk."
+          "title": "Ryzyko odejścia wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły ryzyko odejścia."
         },
         "conversion_deviation": {
-          "title": "conversion deviation wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły conversion deviation."
+          "title": "Odchylenie konwersji wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły odchylenie konwersji."
         },
         "overdue_invoice": {
-          "title": "overdue invoice wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły overdue invoice."
+          "title": "Zaległa faktura wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły zaległą fakturę."
         },
         "subscription_change": {
-          "title": "subscription change wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły subscription change."
+          "title": "Zmiana subskrypcji wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły zmianę subskrypcji."
         },
         "forecast_warning": {
-          "title": "forecast warning wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły forecast warning."
+          "title": "Ostrzeżenie prognozy wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły ostrzeżenie prognozy."
         },
         "revenue_deviation": {
-          "title": "revenue deviation wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły revenue deviation."
+          "title": "Odchylenie przychodów wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły odchylenie przychodów."
         },
         "payment_failure": {
-          "title": "payment failure wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły payment failure."
+          "title": "Błąd płatności wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły błąd płatności."
         },
         "payout_attention": {
-          "title": "payout attention wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły payout attention."
+          "title": "Wypłata wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły wypłatę wymagającą uwagi."
         },
         "reconciliation_issue": {
-          "title": "reconciliation issue wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły reconciliation issue."
+          "title": "Problem uzgodnienia wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły problem uzgodnienia."
         },
         "verification_pending": {
-          "title": "verification pending wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły verification pending."
+          "title": "Oczekująca weryfikacja wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły oczekującą weryfikację."
         },
         "access_review_required": {
-          "title": "access review required wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły access review required."
+          "title": "Wymagany jest przegląd dostępu",
+          "summary": "Podłączone źródła zgłosiły, że wymagany jest przegląd dostępu."
         },
         "security_incident": {
-          "title": "security incident wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły security incident."
+          "title": "Incydent bezpieczeństwa wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły incydent bezpieczeństwa."
         },
         "failed_login_2fa_issue": {
-          "title": "failed login 2fa issue wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły failed login 2fa issue."
+          "title": "Nieudane logowanie lub problem z dwuetapowym potwierdzeniem wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły nieudane logowanie lub problem z dwuetapowym potwierdzeniem."
         },
         "expiring_certificate": {
-          "title": "expiring certificate wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły expiring certificate."
+          "title": "Wygasający certyfikat wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły wygasający certyfikat."
         },
         "compliance_attention": {
-          "title": "compliance attention wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły compliance attention."
+          "title": "Zgodność wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły sygnał zgodności."
         },
         "unresolved_risk_signal": {
-          "title": "unresolved risk signal wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły unresolved risk signal."
+          "title": "Nierozwiązany sygnał ryzyka wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły nierozwiązany sygnał ryzyka."
         },
         "permission_anomaly": {
-          "title": "permission anomaly wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły permission anomaly."
+          "title": "Anomalia uprawnień wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły anomalię uprawnień."
         },
         "onboarding_in_progress": {
-          "title": "onboarding in progress wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły onboarding in progress."
+          "title": "Wdrażanie w toku wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły wdrażanie w toku."
         },
         "absence_upcoming": {
-          "title": "absence upcoming wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły absence upcoming."
+          "title": "Nadchodząca nieobecność wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły nadchodzącą nieobecność."
         },
         "expiring_certifications": {
-          "title": "expiring certifications wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły expiring certifications."
+          "title": "Wygasające certyfikacje wymagają przeglądu",
+          "summary": "Podłączone źródła zgłosiły wygasające certyfikacje."
         },
         "training_pending": {
-          "title": "training pending wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły training pending."
+          "title": "Oczekujące szkolenie wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły oczekujące szkolenie."
         },
         "pending_invitations": {
-          "title": "pending invitations wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły pending invitations."
+          "title": "Oczekujące zaproszenia wymagają przeglądu",
+          "summary": "Podłączone źródła zgłosiły oczekujące zaproszenia."
         },
         "performance_reviews": {
-          "title": "performance reviews wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły performance reviews."
+          "title": "Oceny okresowe wymagają przeglądu",
+          "summary": "Podłączone źródła zgłosiły oceny okresowe."
         },
         "low_stock": {
-          "title": "low stock wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły low stock."
+          "title": "Niski stan magazynowy wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły niski stan magazynowy."
         },
         "delayed_receipt": {
-          "title": "delayed receipt wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły delayed receipt."
+          "title": "Opóźnione przyjęcie wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły opóźnione przyjęcie."
         },
         "transfer_in_progress": {
-          "title": "transfer in progress wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły transfer in progress."
+          "title": "Transfer w toku wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły transfer w toku."
         },
         "inventory_discrepancy": {
-          "title": "inventory discrepancy wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły inventory discrepancy."
+          "title": "Rozbieżność magazynowa wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły rozbieżność magazynową."
         },
         "replenishment_required": {
-          "title": "replenishment required wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły replenishment required."
+          "title": "Wymagane jest uzupełnienie zapasów",
+          "summary": "Podłączone źródła zgłosiły, że wymagane jest uzupełnienie zapasów."
         },
         "unresolved_support_case": {
-          "title": "unresolved support case wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły unresolved support case."
+          "title": "Nierozwiązana sprawa obsługi wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły nierozwiązaną sprawę obsługi."
         },
         "sla_risk": {
-          "title": "sla risk wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły sla risk."
+          "title": "Ryzyko poziomu usługi wymaga przeglądu",
+          "summary": "Podłączone źródła zgłosiły ryzyko poziomu usługi."
         },
         "escalation_required": {
-          "title": "escalation required wymaga przeglądu",
-          "summary": "Podłączone źródła zgłosiły escalation required."
+          "title": "Wymagana jest eskalacja",
+          "summary": "Podłączone źródła zgłosiły, że wymagana jest eskalacja."
         }
       }
     }

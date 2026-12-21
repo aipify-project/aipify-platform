@@ -571,6 +571,7 @@
         "active": "Aktywny sprzedawca",
         "certified": "Aktywny sprzedawca",
         "in_academy": "W Akademii",
+        "certification_required": "Zatwierdzony – wymagana certyfikacja",
         "rejected": "Niezatwierdzony",
         "suspended": "Zawieszony",
         "unknown": "Status niedostępny"

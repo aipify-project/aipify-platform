@@ -695,6 +695,7 @@
         "active": "Active seller",
         "certified": "Active seller",
         "in_academy": "In the Academy",
+        "certification_required": "Approved – certification required",
         "rejected": "Not approved",
         "suspended": "Suspended",
         "unknown": "Status not available"

@@ -695,6 +695,7 @@
         "active": "Aktiv sælger",
         "certified": "Aktiv sælger",
         "in_academy": "I akademiet",
+        "certification_required": "Godkendt – certificering kræves",
         "rejected": "Ikke godkendt",
         "suspended": "Suspenderet",
         "unknown": "Status ikke tilgængelig"

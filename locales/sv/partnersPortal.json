@@ -695,6 +695,7 @@
         "active": "Aktiv säljare",
         "certified": "Aktiv säljare",
         "in_academy": "I akademin",
+        "certification_required": "Godkänd – certifiering krävs",
         "rejected": "Inte godkänd",
         "suspended": "Pausad",
         "unknown": "Status inte tillgänglig"
