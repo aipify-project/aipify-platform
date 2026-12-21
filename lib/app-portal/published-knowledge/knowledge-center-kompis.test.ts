@@ -411,7 +411,51 @@ const supportEmailDraft = readFileSync(
   join(process.cwd(), "app/api/support/email/draft/route.ts"),
   "utf8",
 );
+const supportEmailAnalyze = readFileSync(
+  join(process.cwd(), "app/api/support/email/analyze/route.ts"),
+  "utf8",
+);
+const supportTriageRoute = readFileSync(
+  join(process.cwd(), "app/api/support/triage/route.ts"),
+  "utf8",
+);
+const supportOperationsTriageRoute = readFileSync(
+  join(process.cwd(), "app/api/support-operations/triage/route.ts"),
+  "utf8",
+);
+const businessDnaKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/business-dna/knowledge/route.ts"),
+  "utf8",
+);
+const businessDnaTemplatesRoute = readFileSync(
+  join(process.cwd(), "app/api/business-dna/templates/route.ts"),
+  "utf8",
+);
+const assistantGreetingRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/assistant-identity/greeting/route.ts"),
+  "utf8",
+);
+const assistantPhraseRenderRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/assistant-identity/phrases/render/route.ts"),
+  "utf8",
+);
 assert.doesNotMatch(supportEmailDraft, /\?\? "there"/);
+assert.match(supportEmailDraft, /matchCustomerActiveLocale/);
+assert.match(supportEmailDraft, /missing_locale_copy/);
+assert.match(supportEmailAnalyze, /matchCustomerActiveLocale/);
+assert.match(supportEmailAnalyze, /missing_locale_copy/);
+assert.match(supportTriageRoute, /matchCustomerActiveLocale/);
+assert.match(supportTriageRoute, /missing_locale_copy/);
+assert.match(supportOperationsTriageRoute, /matchCustomerActiveLocale/);
+assert.match(supportOperationsTriageRoute, /missing_locale_copy/);
+assert.match(businessDnaKnowledgeRoute, /matchCustomerActiveLocale/);
+assert.match(businessDnaKnowledgeRoute, /missing_locale_copy/);
+assert.match(businessDnaTemplatesRoute, /matchCustomerActiveLocale/);
+assert.match(businessDnaTemplatesRoute, /missing_locale_copy/);
+assert.match(assistantGreetingRoute, /matchCustomerActiveLocale/);
+assert.match(assistantGreetingRoute, /missing_locale_copy/);
+assert.match(assistantPhraseRenderRoute, /matchCustomerActiveLocale/);
+assert.match(assistantPhraseRenderRoute, /missing_locale_copy/);
 
 const supportContextRoute = readFileSync(
   join(process.cwd(), "app/api/aipify/support-requests/context/route.ts"),
@@ -590,6 +634,8 @@ const sellerEmailPreviewRoute = readFileSync(
 );
 assert.doesNotMatch(sellerEmailPreviewRoute, /: "en"/);
 assert.match(sellerEmailPreviewRoute, /getLocale/);
+assert.match(sellerEmailPreviewRoute, /matchCustomerActiveLocale/);
+assert.match(sellerEmailPreviewRoute, /missing_locale_copy/);
 
 assert.doesNotMatch(sellerEmailStudioRoute, /: "en"/);
 
@@ -643,6 +689,8 @@ const appProductMediaSignedUrl = readFileSync(
 );
 assert.doesNotMatch(appProductMediaSignedUrl, /: "en"/);
 assert.match(appProductMediaSignedUrl, /getLocale/);
+assert.match(appProductMediaSignedUrl, /matchCustomerActiveLocale/);
+assert.match(appProductMediaSignedUrl, /missing_locale_copy/);
 
 const websitePreviewRoute = readFileSync(
   join(process.cwd(), "app/api/app/website/preview/route.ts"),
@@ -655,7 +703,9 @@ const websiteRollbackPreviewRoute = readFileSync(
 assert.doesNotMatch(websitePreviewRoute, /: "en"/);
 assert.doesNotMatch(websiteRollbackPreviewRoute, /: "en"/);
 assert.match(websitePreviewRoute, /getLocale/);
+assert.match(websitePreviewRoute, /matchCustomerActiveLocale/);
 assert.match(websiteRollbackPreviewRoute, /getLocale/);
+assert.match(websiteRollbackPreviewRoute, /matchCustomerActiveLocale/);
 
 const pageStudioGenerateRoute = readFileSync(
   join(process.cwd(), "app/api/app/website/page-studio/generate/route.ts"),
@@ -663,6 +713,8 @@ const pageStudioGenerateRoute = readFileSync(
 );
 assert.doesNotMatch(pageStudioGenerateRoute, /: "en"/);
 assert.match(pageStudioGenerateRoute, /getLocale/);
+assert.match(pageStudioGenerateRoute, /matchCustomerActiveLocale/);
+assert.match(pageStudioGenerateRoute, /missing_locale_copy/);
 
 const partnerProductMediaSignedUrl = readFileSync(
   join(process.cwd(), "app/api/certified-sales-partner/products/media/signed-url/route.ts"),
@@ -694,9 +746,11 @@ const approvedProductContentParse = readFileSync(
 );
 assert.doesNotMatch(partnerProductMediaSignedUrl, /: "en"/);
 assert.match(partnerProductMediaSignedUrl, /getLocale/);
+assert.match(partnerProductMediaSignedUrl, /matchCustomerActiveLocale/);
 assert.match(partnerProductMediaSignedUrl, /missing_locale_copy/);
 assert.doesNotMatch(platformProductMediaSignedUrl, /: "en"/);
 assert.match(platformProductMediaSignedUrl, /getLocale/);
+assert.match(platformProductMediaSignedUrl, /matchCustomerActiveLocale/);
 assert.match(platformProductMediaSignedUrl, /missing_locale_copy/);
 assert.doesNotMatch(partnerProductPresentation, /: "en"/);
 assert.match(partnerProductPresentation, /resolveProductCatalogLocale/);

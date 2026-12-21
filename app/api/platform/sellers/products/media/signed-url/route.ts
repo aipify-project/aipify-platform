@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createChannelProductMediaSignedUrl } from "@/lib/product-catalog/product-media-signed-url";
 import { createClient } from "@/lib/supabase/server";
@@ -30,10 +31,10 @@ export async function POST(request: Request) {
         : typeof body.productKey === "string"
           ? body.productKey.trim().toLowerCase()
           : "";
-    const locale =
-      typeof body.locale === "string" && body.locale.trim()
-        ? body.locale.trim().toLowerCase()
-        : (await getLocale());
+    const requestedRaw = typeof body.locale === "string" ? body.locale.trim() : "";
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
     if (!locale) {
       return NextResponse.json({ ok: false, error: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
     }
