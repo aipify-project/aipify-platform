@@ -10,6 +10,7 @@ YES_KC_ADMIN_BOUNDED_LIST_V1_STAGING
 YES_APP_PUBLISHED_KNOWLEDGE_READER_V1_CTE_REPAIR_STAGING
 YES_CSP_PENDING_SELLER_MESSAGES_INBOX_V1_STAGING
 YES_LIST_CUSTOMER_ACTIVE_LANGUAGE_DEFINITIONS_V1_STAGING
+YES LANGUAGE_CENTER_Y1_STAGING_PERSISTENCE_V1 auedugihkduoaikfusqe 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
 
 Hash control matched the consolidated pack before apply.
 SQL commit 61dbdea509eef368a71045b825aa5eeb994e9402
@@ -25,7 +26,8 @@ PACK RESULTS
 3. KC admin bounded list — VERIFY all true. AUTHZ: list/action authenticated true / anon false. Kind helper not executable by authenticated.
 4. KC APP reader CTE repair — VERIFY all true. AUTHZ all true. Original V1 reader was not reapplied.
 5. Pending seller inbox — VERIFY all true. AUTHZ helper not executable by anon/authenticated; list/send remain security definer. No fixtures or inbound messages created.
-6. Customer-active language list RPC — VERIFY list_rpc_present=true, language_definitions_present=false, published_customer_active_count=0, german_customer_active=false. AUTHZ anon false / authenticated true.
+6. Customer-active language list RPC — VERIFY list_rpc_present=true, language_definitions_present=false at that apply, published_customer_active_count=0, german_customer_active=false. AUTHZ anon false / authenticated true.
+7. Language Center Y1 persistence — VERIFY tables and admin RPCs present, definition_rows=0, published_customer_active_count=0, german_customer_active=false. AUTHZ tables not selectable by anon/authenticated; helpers not executable by anon/authenticated. See docs/platform/AIPIFY_AGENT_3_V7_GLC_Y1_STAGING_PERSISTENCE_APPLY_RESULT.text
 
 POSTFLIGHT STAGING
 optional_gp_rpc=true
@@ -35,7 +37,8 @@ kc_worker_start=true
 kc_bounded_list=true
 pending_inbox_helper=true
 glc_list_rpc=true
-glc_table=false
+glc_table=true
+glc_definition_rows=0
 
 PRODUCTION UNCHANGED
 No Production SQL was applied.
@@ -44,15 +47,12 @@ KC reader/worker/bounded list, optional-field writers, pending inbox helper, and
 Support Production YES was not given.
 
 GLC TABLE CLARIFICATION
-Staging never received durable Language Center persistence.
-Missing Staging objects: platform_language_definitions, platform_language_markets, platform_translation_units, platform_translation_versions, platform_language_center_audit, get_platform_language_center_bundle, upsert_platform_language_definition.
-The Staging list RPC is present and returns an empty language array while the table is absent.
-Production has the durable GLC tables and admin RPCs, but platform_language_definitions currently has 0 rows. published customer-active count is 0. German is not present.
+Staging Y1 persistence is now applied. Tables and admin RPCs exist. definition_rows=0. German is not present.
+The Staging list RPC is present and returns an empty language array while the catalog has no published customer-active rows.
+Production has the durable GLC tables and admin RPCs, but platform_language_definitions currently has 0 rows. Production list RPC remains absent.
 An empty language list, or a bootstrap fallback of the existing seven locales, is not proof of functioning dynamic language control.
 Dynamic proof requires durable published customer-active metadata, including a newly activated locale such as de, appearing without a code-list change.
-Creating the Staging GLC table requires a separate exact YES:
-YES LANGUAGE_CENTER_Y1_STAGING_PERSISTENCE_V1 auedugihkduoaikfusqe 940e1d036654c1300f273854596a6d6659521651155fc37631701c694fa3f242
-That persistence pack was not applied. German was not activated. No paid translation.
+German was not activated. No paid translation. No language rows were seeded.
 
 NOT DONE
 Authenticated Staging/Production E2E
@@ -60,3 +60,4 @@ Production apply of Staging-first SQL
 Production support SQL
 Owner two-way message proof
 Norwegian APP FAQ publication
+Dynamic GLC catalog while language definitions remain empty
