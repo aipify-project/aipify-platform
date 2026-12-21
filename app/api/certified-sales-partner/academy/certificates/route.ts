@@ -11,7 +11,7 @@ import {
   preparePublicSellerSalesJourney,
 } from "@/lib/platform/public-seller-canonical-csp";
 import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
-import { academyProductDisplayName, companyCertificateTitle, isAcademyProductId } from "@/lib/certified-sales-partner/academy/product-labels";
+import { academyCourseDisplayTitle, companyCertificateTitle, isAcademyProductId } from "@/lib/certified-sales-partner/academy/product-labels";
 import { CSP_CERTIFICATE_VERIFY_PATH_PREFIX } from "@/lib/certified-sales-partner/academy/certificate";
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
@@ -69,7 +69,7 @@ export async function GET(request: Request) {
       if (isAcademyProductId(row.productKey)) {
         issuerKind = "platform";
         issuerName = COMPANY_CONFIG.legalCompanyName;
-        title = academyProductDisplayName(row.productKey, locale);
+        title = academyCourseDisplayTitle(row.productKey, locale);
       } else if (row.issuerOrganizationId) {
         const identity = await resolveAuthorizedCompanyIssuerIdentity(row.issuerOrganizationId);
         if (!identity?.complete) continue;

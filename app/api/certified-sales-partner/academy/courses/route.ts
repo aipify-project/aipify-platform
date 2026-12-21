@@ -5,6 +5,7 @@ import {
   CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC,
 } from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
 import { enrichEligibleAcademyCatalogCompanyIssuers } from "@/lib/certified-sales-partner/academy/enrich-company-issuer";
+import { enrichEligibleAcademyCatalogPresentation } from "@/lib/certified-sales-partner/academy/enrich-catalog-presentation";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 import { preparePublicSellerSalesJourney } from "@/lib/platform/public-seller-canonical-csp";
 
@@ -41,7 +42,7 @@ export async function GET(request: Request) {
         authUserId: gate.access.userId,
       });
     } catch {
-      return NextResponse.json({ error: "courses_unavailable", ready: false, courses: [] }, { status: 503 });
+      // Catalog listing stays available for an already eligible seller.
     }
     try {
       const { data, error } = await gate.access.supabase.rpc(CSP_LIST_ELIGIBLE_ACADEMY_COURSES_RPC, {
@@ -60,16 +61,19 @@ export async function GET(request: Request) {
       }
     }
 
-    const catalog = await enrichEligibleAcademyCatalogCompanyIssuers(
-      buildEligibleAcademyCatalog({
-        locale,
-        blurbs: {
-          kompis_web: "",
-          kompis_bedrift: "",
-          sales_partner: "",
-        },
-        corePayload: rpcMissing ? undefined : (corePayload ?? undefined),
-      }),
+    const catalog = await enrichEligibleAcademyCatalogPresentation(
+      await enrichEligibleAcademyCatalogCompanyIssuers(
+        buildEligibleAcademyCatalog({
+          locale,
+          blurbs: {
+            kompis_web: "",
+            kompis_bedrift: "",
+            sales_partner: "",
+          },
+          corePayload: rpcMissing ? undefined : (corePayload ?? undefined),
+        }),
+      ),
+      locale,
     );
 
     if (!rpcMissing && corePayload == null) {
@@ -77,9 +81,11 @@ export async function GET(request: Request) {
     }
 
     if (!rpcMissing && catalog.error) {
+      const denied =
+        catalog.error === "partner_not_eligible" || catalog.error === "partner_not_found";
       return NextResponse.json(
-        { error: "courses_unavailable", ready: false, courses: [] },
-        { status: 503 },
+        { error: denied ? "Forbidden" : "courses_unavailable", ready: false, courses: [] },
+        { status: denied ? 403 : 503 },
       );
     }
 

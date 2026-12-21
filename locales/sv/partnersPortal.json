@@ -743,11 +743,14 @@
     },
     "certifications": {
       "title": "Certifieringsstatus per produkt",
-      "intro": "En certifiering visas som klarad först när Aipify har registrerat den. Gränsen för godkänt är 80 %.",
+      "intro": "En certifiering visas som klarad först när Aipify har registrerat den. Kravet för godkänt följer kursens konfiguration.",
       "productCol": "Produkt",
       "statusCol": "Status",
       "scoreCol": "Resultat",
       "passedOnCol": "Klarad",
+      "requirementCol": "Krav för godkänt",
+      "passRequirement": "{passCorrect} av {total} ({pct} %)",
+      "notRecorded": "Inte registrerat ännu",
       "status": {
         "not_started": "Inte påbörjad",
         "in_progress": "Pågår",

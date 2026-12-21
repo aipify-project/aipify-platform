@@ -619,11 +619,14 @@
     },
     "certifications": {
       "title": "Estado de certificación por producto",
-      "intro": "Una certificación solo aparece como aprobada cuando Aipify la ha registrado. La nota de aprobado es 80 %.",
+      "intro": "Una certificación solo aparece como aprobada cuando Aipify la ha registrado. El requisito de aprobado procede de la configuración del curso.",
       "productCol": "Producto",
       "statusCol": "Estado",
       "scoreCol": "Resultado",
       "passedOnCol": "Aprobado el",
+      "requirementCol": "Requisito de aprobado",
+      "passRequirement": "{passCorrect} de {total} ({pct} %)",
+      "notRecorded": "Aún no registrado",
       "status": {
         "not_started": "Sin empezar",
         "in_progress": "En curso",

@@ -10,12 +10,21 @@ const blurbs = {
 } as const;
 
 test("fallback catalog exposes three Aipify tracks with platform issuer", () => {
-  const catalog = buildEligibleAcademyCatalog({ locale: "en", blurbs });
+  const catalog = buildEligibleAcademyCatalog({ locale: "no", blurbs });
   assert.equal(catalog.usingFallback, true);
   assert.equal(catalog.courses.length, 3);
   assert.ok(catalog.courses.every((c) => c.issuer.kind === "platform"));
   assert.ok(catalog.courses.every((c) => c.issuer.legalName === COMPANY_CONFIG.legalCompanyName));
   assert.ok(catalog.courses.every((c) => c.contentAvailable));
+  assert.deepEqual(
+    catalog.courses.map((c) => c.title),
+    [
+      "Kompis Web – Salgssertifisering",
+      "Kompis Bedrift – Salgssertifisering",
+      "Sales Partner – Salgssertifisering",
+    ],
+  );
+  assert.ok(catalog.courses.every((c) => c.examQuestionCount > 0));
 });
 
 test("Core denial does not fall back to Aipify tracks", () => {
@@ -72,4 +81,34 @@ test("Core RPC payload maps company issuer without Aipify branding", () => {
   assert.equal(catalog.courses[0]?.issuer.kind, "company");
   assert.equal(catalog.courses[0]?.issuer.organizationNumber, "999999999");
   assert.equal(catalog.courses[0]?.issuer.country, "Norway");
+});
+
+test("Core slug titles become localized course names", () => {
+  const catalog = buildEligibleAcademyCatalog({
+    locale: "no",
+    blurbs,
+    corePayload: {
+      ok: true,
+      courses: [
+        {
+          course_key: "kompis_web_v1",
+          product_key: "kompis_web",
+          title: "kompis_web",
+          summary: "",
+          chapter_count: 0,
+          exam_question_count: 0,
+          pass_correct: 1,
+          content_available: true,
+          issuer: {
+            kind: "platform",
+            legal_name: COMPANY_CONFIG.legalCompanyName,
+            organization_number: COMPANY_CONFIG.organizationNumber,
+            country: COMPANY_CONFIG.country,
+          },
+        },
+      ],
+    },
+  });
+  assert.equal(catalog.courses[0]?.title, "Kompis Web – Salgssertifisering");
+  assert.equal(catalog.courses[0]?.productKey, "kompis_web");
 });

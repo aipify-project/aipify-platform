@@ -743,11 +743,14 @@
     },
     "certifications": {
       "title": "Certification status by product",
-      "intro": "A certification is only shown as passed once Aipify has recorded it. The pass mark is 80%.",
+      "intro": "A certification is only shown as passed once Aipify has recorded it. The pass requirement comes from the course.",
       "productCol": "Product",
       "statusCol": "Status",
       "scoreCol": "Score",
       "passedOnCol": "Passed on",
+      "requirementCol": "Pass requirement",
+      "passRequirement": "{passCorrect} of {total} ({pct}%)",
+      "notRecorded": "Not recorded yet",
       "status": {
         "not_started": "Not started",
         "in_progress": "In progress",

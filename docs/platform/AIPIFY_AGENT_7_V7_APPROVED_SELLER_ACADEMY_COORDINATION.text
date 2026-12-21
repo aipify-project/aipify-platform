@@ -1,0 +1,106 @@
+AIPIFY — AGENT 7 → AGENT 1 COORDINATION
+V7 approved-seller Academy catalog, certificates, A4/QR, Studio
+21 December 2026
+
+Agent 1 owns the combined V7 RESULT.
+Agent 7 does not create a competing master RESULT.
+OVERALL_COMPLETE=false
+OWNER_CERT_E2E=pending
+PRODUCTION_TEST_WRITES=false
+
+================================================================================
+BASELINE RECONFIRMED
+================================================================================
+V7 Studio publication objects and CSP Academy Approval Gate V1 remain applied.
+Unchanged packs were not reapplied.
+Pending/blocked Aipify gates stay in force.
+The owner seller application was not approved, rejected, reset, or modified.
+
+Readonly Production, 21.12.2026:
+  CSP questions 65 preserved
+  CSP courses 4 preserved
+  published platform seller courses 3
+  unpublished company probe course 1
+  stored exam_question_count 0 on the three published platform courses
+  live banks: Kompis Web 25, Kompis Bedrift 20, Sales Partner 20
+  title_blocks empty on the three published platform courses
+  catalog RPC still falls back to product_key and returns stored exam count 0
+  CSP partners: active 1, suspended 3
+  public seller profiles: approved 1
+  Studio courses 3 / published 1
+  CSP studio courses synced into seller catalog 0
+  CSP sales materials 0
+  Growth Partner sales materials 0
+  merchant materials 1 draft, 0 published
+  banner packages 0
+
+Readonly Staging:
+  questions 80
+  CSP courses 6 / published 5
+  platform banks match Production sizes
+  company course has its own stored exam size and pass score
+
+================================================================================
+WHY THE APPROVED SELLER CATALOG FAILED THE OWNER QA
+================================================================================
+The three published platform courses are eligible and mapped to the three
+product families. The catalog RPC returned those courses with technical
+product keys as titles because Core title blocks are empty. The same RPC
+returned stored exam_question_count 0, so the hub showed 0 exam questions
+even though the live banks are present.
+
+A later catalog load failure is a separate 5xx/unavailable path. Ordinary
+code now keeps the already eligible catalog readable if journey preparation
+throws, and returns Forbidden instead of a generic unavailable error when
+Core denies partner eligibility. Pending applicants remain blocked by the
+existing Academy API gate.
+
+No reseed, dummy questions, fake counts, or answer-key exposure.
+
+================================================================================
+ORDINARY CODE IN THIS PASS
+================================================================================
+Seller Academy catalog now:
+  replaces raw kompis_web / kompis_bedrift / sales_partner titles with
+  localized course names
+  Norwegian titles:
+    Kompis Web – Salgssertifisering
+    Kompis Bedrift – Salgssertifisering
+    Sales Partner – Salgssertifisering
+  fills issued exam size from the live bank and the existing Core rule
+    Kompis Web 15 from 25
+    Kompis Bedrift 20
+    Sales Partner 20
+  keeps a real configured Core title when one exists
+
+Certificates page now:
+  lists the three Academy families with localized names
+  shows the course pass requirement instead of a universal 80% claim
+  uses Not recorded yet instead of dash placeholders
+
+Seller signature fallback uses the localized Kompis/Buddy product name.
+
+A4/QR:
+  existing download and public verify contract unchanged
+  no Production certificate issued
+  live approved-seller A4 PDF remains unproven until a passed certification
+  valid company QR remains blocked by incomplete Staging company issuer identity
+  OWNER_CERT_E2E stays pending until the owner completes Academy
+
+Studio/materials:
+  publisher authorization from the applied V7 pack is unchanged
+  Production seller-visible published materials remain empty
+  marketing Production publish stays blocked without a protected YES
+  no fake materials were created
+
+================================================================================
+FLAGS FOR AGENT 1
+================================================================================
+APPROVED_SELLER_ACADEMY_CATALOG_PASS=PARTIAL until Production LIVE recheck
+ACADEMY_PENDING_GATE_PASS=PASS from prior applied packs
+PRODUCT_SPECIFIC_EXAM_CERT_UNLOCK_PASS=PARTIAL until owner exam E2E
+A4_QR_VERIFY_PASS=PARTIAL
+CERTIFIED_SELLER_SIGNATURE_PASS=PARTIAL until a valid cert exists
+STUDIO_AUTHZ_AND_PUBLISHED_MATERIALS_PASS=PARTIAL
+PRODUCTION_TEST_WRITES=false
+OVERALL_COMPLETE=false

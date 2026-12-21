@@ -64,8 +64,77 @@ const CERTIFICATE_TITLES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> 
   ),
 };
 
+const COURSE_TITLES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> = {
+  kompis_web: L(
+    "Buddy Web – Sales certification",
+    "Kompis Web – Salgssertifisering",
+    "Kompis Web – Säljcertifiering",
+    "Kompis Web – Salgscertificering",
+    "Buddy Web – Certyfikacja sprzedażowa",
+    "Buddy Web – Сертифікація з продажу",
+    "Buddy Web – Certificación de ventas",
+  ),
+  kompis_bedrift: L(
+    "Buddy Business – Sales certification",
+    "Kompis Bedrift – Salgssertifisering",
+    "Kompis Bedrift – Säljcertifiering",
+    "Kompis Bedrift – Salgscertificering",
+    "Buddy Business – Certyfikacja sprzedażowa",
+    "Buddy Business – Сертифікація з продажу",
+    "Buddy Business – Certificación de ventas",
+  ),
+  sales_partner: L(
+    "Sales Partner – Sales certification",
+    "Sales Partner – Salgssertifisering",
+    "Sales Partner – Säljcertifiering",
+    "Sales Partner – Salgscertificering",
+    "Sales Partner – Certyfikacja sprzedażowa",
+    "Sales Partner – Сертифікація з продажу",
+    "Sales Partner – Certificación de ventas",
+  ),
+};
+
 export function academyProductDisplayName(productId: CspAcademyProductId, locale: string): string {
   return pickLocale(PRODUCT_NAMES[productId], locale);
+}
+
+export function academyCourseDisplayTitle(
+  productId: CspAcademyProductId,
+  locale: string,
+): string {
+  return pickLocale(COURSE_TITLES[productId], locale);
+}
+
+/** True when Core returned a technical key instead of a configured course name. */
+export function isRawAcademyCatalogTitle(
+  title: string | null | undefined,
+  productKey: string,
+  courseKey?: string | null,
+): boolean {
+  const value = String(title ?? "").trim().toLowerCase();
+  if (!value) return true;
+  const product = productKey.trim().toLowerCase();
+  const course = String(courseKey ?? "").trim().toLowerCase();
+  return value === product || value === course || value === `${product}_v1`;
+}
+
+export function resolveAcademyCatalogTitle(input: {
+  title?: string | null;
+  productKey: string;
+  courseKey?: string | null;
+  locale: string;
+}): string {
+  const productKey = input.productKey.trim();
+  if (
+    isAcademyProductId(productKey) &&
+    isRawAcademyCatalogTitle(input.title, productKey, input.courseKey)
+  ) {
+    return academyCourseDisplayTitle(productKey, input.locale);
+  }
+  const title = String(input.title ?? "").trim();
+  if (title) return title;
+  if (isAcademyProductId(productKey)) return academyCourseDisplayTitle(productKey, input.locale);
+  return productKey;
 }
 
 export function academyCertificateTitle(productId: CspAcademyProductId, locale: string): string {
