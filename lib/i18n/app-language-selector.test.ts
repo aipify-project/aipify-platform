@@ -164,6 +164,20 @@ test("resolvePublicLocale explicit lang beats cookie and browser", () => {
   assert.equal(resolved.source, "explicit");
 });
 
+test("resolvePublicLocale maps regional language tags without using Accept-Language", () => {
+  assert.equal(resolvePublicLocale({ explicitLocale: "nb-NO", cookieLocale: "en" }).locale, "no");
+  assert.equal(resolvePublicLocale({ explicitLocale: "en-US", cookieLocale: "no" }).locale, "en");
+  assert.equal(resolvePublicLocale({ cookieLocale: "en-US" }).locale, "en");
+  assert.equal(resolvePublicLocale({ explicitLocale: "fr-FR", cookieLocale: "sv" }).locale, "sv");
+  assert.equal(resolvePublicLocale({ explicitLocale: "fr-FR", acceptLanguage: "nb-NO" }).locale, "en");
+});
+
+test("resolveAppUiLocale maps regional language tags on explicit selection and cookie", () => {
+  assert.equal(resolveAppUiLocale({ explicitLocale: "nb-NO", cookieLocale: "en" }).locale, "no");
+  assert.equal(resolveAppUiLocale({ explicitLocale: "en-US", cookieLocale: "no" }).locale, "en");
+  assert.equal(resolveAppUiLocale({ cookieLocale: "sv-SE" }).locale, "sv");
+});
+
 test("route preservation keeps pathname search and hash", () => {
   const pathname = "/app/support/success-center";
   const search = "?tab=overview";
