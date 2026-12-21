@@ -12033,6 +12033,7 @@
     "requiredCorrectLabel": "Nödvändiga rätta svar: {count}",
     "examRulesInvalid": "Ange ett positivt antal frågor och en godkändgräns från 0 till 100 procent.",
     "examRulesBankTooSmall": "Lägg till tillräckligt många frågor i kursbanken innan publicering eller provstart.",
-    "examRulesStoragePending": "Provreglerna kunde inte sparas ännu. Försök igen när kurslagringen är uppdaterad."
+    "examRulesStoragePending": "Provreglerna kunde inte sparas ännu. Försök igen när kurslagringen är uppdaterad.",
+    "productStoragePending": "Den valda produkten kunde inte sparas ännu. Försök igen när kurslagringen är uppdaterad."
   }
 }

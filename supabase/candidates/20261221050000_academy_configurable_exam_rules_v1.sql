@@ -1,7 +1,8 @@
 -- CANDIDATE ONLY — not applied without an exact owner YES naming this pack.
 -- AIPIFY_V7_ACADEMY_CONFIGURABLE_EXAM_RULES_ADDENDUM_V1
 -- Purpose: allow a configured exam question count and a 0-100 pass mark,
--- including 0, for Platform and company Academy Studio courses.
+-- including 0, for Platform and company Academy Studio courses, and persist
+-- the selected product on draft create and edit.
 -- Does NOT seed questions, change prices, issue certificates, or reapply
 -- completed V7/CSP packs. Does NOT auto-change live Kompis Web 15-of-25
 -- while stored exam_question_count remains 0.
@@ -15,7 +16,12 @@ begin
      or to_regprocedure('public._ast284_build_course_row(public.academy_studio_courses)') is null
      or to_regprocedure('public.csp_list_eligible_academy_courses(text)') is null
      or to_regprocedure('public.csp_record_academy_attempt(uuid,numeric,boolean,jsonb)') is null
-     or to_regprocedure('public.csp_sync_academy_studio_to_seller_catalog(uuid,text,text,text,uuid,text,text,boolean)') is null then
+     or to_regprocedure('public.csp_sync_academy_studio_to_seller_catalog(uuid,text,text,text,uuid,text,text,boolean)') is null
+     or not exists (
+       select 1 from pg_attribute
+        where attrelid = 'public.academy_studio_courses'::regclass
+          and attname = 'csp_product_key' and not attisdropped
+     ) then
     raise exception 'academy_exam_rules_preflight_missing_objects' using errcode = 'P0001';
   end if;
 end
@@ -137,6 +143,7 @@ begin
     'renewal_period_days', p_course.renewal_period_days,
     'passing_threshold', p_course.passing_threshold,
     'exam_question_count', p_course.exam_question_count,
+    'csp_product_key', p_course.csp_product_key,
     'status', p_course.status,
     'workflow_step', p_course.workflow_step, 'objective', p_course.objective,
     'outline', p_course.outline, 'content_types', p_course.content_types,
@@ -206,6 +213,57 @@ $$;
 revoke all on function public.set_academy_studio_exam_rules(uuid, integer, integer) from public, anon;
 grant execute on function public.set_academy_studio_exam_rules(uuid, integer, integer) to authenticated;
 revoke all on function public._academy_exam_required_correct(integer, integer) from public, anon, authenticated;
+
+create or replace function public.set_academy_studio_course_product(
+  p_course_id uuid,
+  p_product_key text
+)
+returns jsonb
+language plpgsql
+volatile
+security definer
+set search_path = public
+as $$
+declare
+  v_course public.academy_studio_courses;
+  v_key text;
+begin
+  if auth.uid() is null then
+    return jsonb_build_object('ok', false, 'error', 'unauthorized');
+  end if;
+  v_key := lower(nullif(btrim(coalesce(p_product_key, '')), ''));
+  if v_key is null or v_key !~ '^[a-z0-9_]{2,32}$' then
+    return jsonb_build_object('ok', false, 'error', 'product_family_required');
+  end if;
+
+  v_course := public._academy_studio_require_course_write(p_course_id);
+
+  if coalesce(v_course.csp_issuer_kind, '') = 'company' then
+    if v_key !~ '^[a-f0-9]{32}$' then
+      return jsonb_build_object('ok', false, 'error', 'product_family_required');
+    end if;
+  elsif not exists (
+    select 1 from public.csp_sales_products where product_key = v_key
+  ) then
+    return jsonb_build_object('ok', false, 'error', 'product_family_required');
+  end if;
+
+  update public.academy_studio_courses
+     set csp_product_key = v_key,
+         updated_at = now()
+   where id = v_course.id
+   returning * into v_course;
+
+  return jsonb_build_object(
+    'ok', true,
+    'course_id', v_course.id,
+    'csp_product_key', v_course.csp_product_key
+  );
+end;
+$$;
+
+revoke all on function public.set_academy_studio_course_product(uuid, text) from public, anon;
+grant execute on function public.set_academy_studio_course_product(uuid, text) to authenticated;
 
 
 create or replace function public.csp_list_eligible_academy_courses(p_locale text default 'en')

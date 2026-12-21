@@ -7,7 +7,7 @@ It is not the combined V7 RESULT.
 OVERALL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 PROTECTED_SQL_APPLIED=false
-CANDIDATE_COMMIT=ed33fa7225a921ef1d3b1da748915a594cb9132b
+CANDIDATE_COMMIT=edf0d9ad60980ad191ac7dba486d63305f5f5ecb
 
 Owner decision:
   No issuer has a fixed question count or pass mark.
@@ -24,24 +24,28 @@ Ordinary code on the existing Academy addendum:
   Catalog and certificate requirement display accept 0 percent.
   Live Kompis Web 15-of-25 is not auto-changed while stored count remains 0.
   Published Core pass_score is used when present, including 0.
+  Platform and company Studio create/edit send the selected product.
+  Studio reloads the stored product key when Core returns it.
 
 Protected Core persistence is prepared and not applied:
   FORWARD supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
-    SHA256 efea1bc37384ac198463f1e93b5770abb84adc412279b883bfa1bf6318a4b2b1
+    SHA256 e71e2afb38a818c5c817b045c7afd7b4cde7a4acd5809e0a55704378ae4f0594
   VERIFY supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
-    SHA256 37ffdf311a8e2a1bebd59a756140c21d7ebd50124cac62c1276996898bb0e943
+    SHA256 20e437921c19375d698aa46106ab581391e62632e01dc3304e7fc618fe3b9157
   ROLLBACK supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
-    SHA256 f4aa8203a48eeb83da8e01320649c3f74676f8ec781e89282c2319c3ce445f82
+    SHA256 2c9a593defa3459424afbb336f8ce76efb88ba37273e3c24bd78a449a207bdc4
 
 Until the protected pack is applied:
   Core checks still reject 0 percent.
   Studio question-count persistence remains pending.
   Edit of pass mark remains pending.
   Create of 1-100 pass mark can still use the existing create payload.
+  Draft product persistence remains pending.
+  Edit of the selected product fail-closes until the product setter exists.
 
 CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL
 AIPIFY_OWN_EXAM_POLICY_PRESERVED=configured values, not a hardcoded system rule
 PROTECTED_APPROVAL_PENDING=true
-ORDINARY_CODE_LIVE=true
-MERGED_MAIN=9c26bdc07771c3bb7cca05b5355e53c7029a3230
+ORDINARY_CODE_LIVE=false
+MERGED_MAIN=ca9742e0d0e073d18be800f8332296bdb73eb76e
 OVERALL_COMPLETE=false

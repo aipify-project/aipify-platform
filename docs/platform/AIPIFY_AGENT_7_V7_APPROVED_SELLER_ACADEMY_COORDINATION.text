@@ -158,7 +158,8 @@ Shipped ordinary Academy behavior:
   0 percent is accepted as an explicit configured value, not treated as missing
   Required correct answers are shown from ceil(question count × pass mark / 100)
   Core persistence of 0 percent and question count still needs the protected exam-rules pack
-  Product on draft create is validated; Core create still persists product at publish bind
+  Product on draft create and edit is sent to Core; persistence needs the protected product setter
+  Studio reloads the stored product key when Core returns it
   Studio success, error, warning, and info notices use the shared Aipify alert
 
 AIPIFY_V7_ACADEMY_CONFIGURABLE_EXAM_RULES_ADDENDUM_V1

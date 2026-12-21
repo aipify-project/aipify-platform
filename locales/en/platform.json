@@ -12036,6 +12036,7 @@
     "requiredCorrectLabel": "Required correct answers: {count}",
     "examRulesInvalid": "Enter a positive question count and a pass mark from 0 to 100 percent.",
     "examRulesBankTooSmall": "Add enough questions to the course bank before publishing or starting the exam.",
-    "examRulesStoragePending": "The exam rules could not be saved yet. Try again after the course storage update is available."
+    "examRulesStoragePending": "The exam rules could not be saved yet. Try again after the course storage update is available.",
+    "productStoragePending": "The selected product could not be saved yet. Try again after the course storage update is available."
   }
 }
