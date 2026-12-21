@@ -86,4 +86,17 @@ const empty = renderAipifyNewsletterDraft({
 });
 assert.equal(empty.ok, false);
 
+const missingLocale = renderAipifyNewsletterDraft({
+  locale: "pt-BR",
+  intro: "Aipify update",
+  occurrenceKey: "x",
+  unsubscribeHref: "https://app.aipify.ai/settings/notifications",
+  preferencesHref: "https://app.aipify.ai/settings/notifications",
+  products: [],
+});
+assert.equal(missingLocale.ok, false);
+if (!missingLocale.ok) {
+  assert.equal(missingLocale.reason, "missing_locale_copy");
+}
+
 console.log("aipify-newsletter.test.ts: ok");

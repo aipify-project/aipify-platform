@@ -7,6 +7,7 @@ import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function KompisOperatorPage() {
   const locale = await getLocale();
@@ -16,7 +17,7 @@ export default async function KompisOperatorPage() {
   const websiteCmsLabels = buildWebsiteCmsLabels(t);
   const websiteRuntimeLabels = buildAppCustomerWebsiteRuntimeLabels(t);
 
-  return (
+  return wrapAssistantPageWithKompis(labels.title, (
     <Suspense
       fallback={
         <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center">
@@ -31,5 +32,5 @@ export default async function KompisOperatorPage() {
         locale={locale}
       />
     </Suspense>
-  );
+  ));
 }

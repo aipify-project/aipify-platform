@@ -3,6 +3,7 @@ import { FOCUS_AREAS, COMMUNICATION_STYLES, UNCERTAINTY_HANDLING, ADDRESS_NAME_M
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function AssistantWelcomePage() {
   const dict = await getCustomerAppDictionaryForSplits(await getLocale(), ["core"]);
@@ -11,7 +12,7 @@ export default async function AssistantWelcomePage() {
   const mapKeys = (keys: readonly string[], prefix: string) =>
     Object.fromEntries(keys.map((k) => [k, t(`customerApp.assistantIdentity.${prefix}.${k}`)]));
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.assistantIdentity.welcome.title"), (
     <AssistantWelcomePanel
       labels={{
         title: t("customerApp.assistantIdentity.welcome.title"),
@@ -35,5 +36,5 @@ export default async function AssistantWelcomePage() {
       uncertaintyOptions={mapKeys(UNCERTAINTY_HANDLING, "uncertaintyHandling")}
       addressModeOptions={mapKeys(ADDRESS_NAME_MODES, "addressModes")}
     />
-  );
+  ));
 }

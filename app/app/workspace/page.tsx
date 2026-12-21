@@ -9,17 +9,18 @@ import {
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function WorkspaceProductivityHubPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard", "companion"]);
   const t = createTranslator(dict);
   const p = "customerApp.workspaceProductivityHub";
 
   const mapKeys = <K extends string>(keys: readonly K[], suffix: string) =>
     Object.fromEntries(keys.map((k) => [k, t(`${p}.${suffix}.${k}`)])) as Record<K, string>;
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <WorkspaceProductivityHubPanel
       labels={{
         title: t(`${p}.title`),
@@ -84,5 +85,5 @@ export default async function WorkspaceProductivityHubPage() {
         youDecide: t(`${p}.youDecide`),
       }}
     />
-  );
+  ));
 }

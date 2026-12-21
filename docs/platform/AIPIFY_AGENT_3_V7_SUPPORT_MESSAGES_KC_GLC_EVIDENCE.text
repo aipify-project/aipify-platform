@@ -144,6 +144,10 @@ Remaining APP operations center layouts, services, inventory, and business pack 
 APP Hosts, Academy, Marketplace, Action Center, Approvals, Skills, Notifications, Installations, Presence, Licenses, Developer settings, and Sales Partner onboarding open Kompis with the visible title.
 Remaining APP settings pages and Recommendations open Kompis with the visible page title.
 APP Companion and Executive surfaces open Kompis with the visible center title.
+Auth lifecycle mail and newsletter drafts keep a matching locale and fail closed when localized copy is missing, instead of sending unmarked English.
+APP desktop companion surfaces open Kompis with the visible desktop title.
+Remaining APP operations, business packs, trust, people, search, workforce, quality, automation, briefing, procurement, risk, resilience, scheduling, sales, projects, documents, customers, cases, communications, assets, analytics, compliance, calendar, simulations, proactive, value, and partner certification surfaces open Kompis with the visible center title.
+Activity, tasks, resource center, simulation, since last login, workflows, predictions, workspace, workspaces, welcome, personality, real estate, professional services, product automation, platform install, secure actions, value engines, community admin, subscription required, and Kompis operator pages open Kompis with the visible page title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

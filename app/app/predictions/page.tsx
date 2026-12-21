@@ -3,6 +3,7 @@ import { ALERT_SEVERITIES, ALERT_TYPES } from "@/lib/aipify/predictive-intellige
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function PredictionsPage() {
   const locale = await getLocale();
@@ -16,7 +17,7 @@ export default async function PredictionsPage() {
     ALERT_TYPES.map((type) => [type, t(`customerApp.predictions.types.${type}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.predictions.title"), (
     <PredictionsPanel
       labels={{
         title: t("customerApp.predictions.title"),
@@ -47,5 +48,5 @@ export default async function PredictionsPage() {
         settingsLink: t("customerApp.predictions.settingsLink"),
       }}
     />
-  );
+  ));
 }

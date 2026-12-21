@@ -3,6 +3,7 @@ import { buildOrganizationOperationsLabels } from "@/lib/organization-operations
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function WorkspacesPage() {
   const locale = await getLocale();
@@ -10,13 +11,13 @@ export default async function WorkspacesPage() {
   const t = createTranslator(dict);
   const labels = buildOrganizationOperationsLabels(t);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.organizationOperations.workspacesPage.title"), (
     <OrganizationOperationsPanel
       labels={labels}
       initialTab="workspaces"
       visibleTabs={["overview", "workspaces", "brands", "domains", "health", "companion"]}
-      titleOverride={t("organizationOperations.workspacesPage.title")}
-      subtitleOverride={t("organizationOperations.workspacesPage.subtitle")}
+      titleOverride={t("customerApp.organizationOperations.workspacesPage.title")}
+      subtitleOverride={t("customerApp.organizationOperations.workspacesPage.subtitle")}
     />
-  );
+  ));
 }
