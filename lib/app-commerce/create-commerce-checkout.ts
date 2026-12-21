@@ -12,6 +12,7 @@ import { assertAgent1MasterRegistryContract } from "./master-registry-orchestrat
 import { evaluateProductSubscriptionCheckoutGate } from "./product-subscription-gate";
 import { findPublishedOffer } from "./published-catalog";
 import { createCommerceStripeCheckoutSession } from "./stripe-commerce-session";
+import { buildCheckoutFulfillmentMetadata } from "./checkout-fulfillment-metadata";
 import {
   isProductionThreeProductPurchaseKey,
   resolveProductionThreeProductLiveBinding,
@@ -270,6 +271,11 @@ export async function createAppCommerceCheckout(
         amount: String(matched.price.amount),
         market: matched.price.market,
         quantity: String(quantity),
+        ...buildCheckoutFulfillmentMetadata({
+          productKey: matched.product.productKey,
+          offerId: matched.price.offerId,
+          variantKey: matched.price.variantKey,
+        }),
       },
       idempotencyKey: `commerce:${input.organizationId}:${matched.price.offerId}:q${quantity}`,
     });

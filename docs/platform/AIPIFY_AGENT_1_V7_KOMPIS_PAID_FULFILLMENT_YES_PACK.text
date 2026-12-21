@@ -1,0 +1,54 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_1_V7_KOMPIS_PAID_FULFILLMENT_YES_PACK
+21. desember 2026
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO PRODUCTION SQL APPLY
+FEATURE_OWNER: CORE
+REPO: aipify-project/aipify-platform
+BRANCH: agent1/v7-kompis-paid-fulfillment
+PR: https://github.com/aipify-project/aipify-platform/pull/1380
+CODE_COMMIT: 1c23c3b65a93fb2ec3d73d0053ca0b85a9b77aeb
+
+THIS PACK DOES NOT AUTHORIZE
+- checkout flags
+- Stripe writes or price changes
+- offer publication or purchasable flags
+- Sales Partner publish_sale
+- real payments, mail, or Production test writes
+- catalog all-variants SQL
+- billing_interval SQL
+- USB mapper SQL
+
+EXACT YES SCOPE
+Apply only the Kompis paid fulfillment candidate on Production
+qbcqoixhrvhnuwphefvw after this pack is on the remote branch.
+
+ARTIFACTS
+SQL candidate:
+  docs/platform/sql-candidates/kompis_paid_license_from_payment_v7.sql
+  SHA-256: c16aa6e074b6df5472057f690a314995becbebb9fee8bad6162dfe18d3ff0fe5
+  https://github.com/aipify-project/aipify-platform/blob/1c23c3b65a93fb2ec3d73d0053ca0b85a9b77aeb/docs/platform/sql-candidates/kompis_paid_license_from_payment_v7.sql
+
+Rollback:
+  docs/platform/sql-candidates/kompis_paid_license_from_payment_v7_rollback.sql
+  SHA-256: ccaf547a626a8e358efee255f949223c132a119a1fdc98232b6d74980237d18d
+  https://github.com/aipify-project/aipify-platform/blob/1c23c3b65a93fb2ec3d73d0053ca0b85a9b77aeb/docs/platform/sql-candidates/kompis_paid_license_from_payment_v7_rollback.sql
+
+RESULT:
+  docs/platform/AIPIFY_AGENT_1_V7_KOMPIS_PAID_FULFILLMENT_RESULT.text
+
+WHAT APPLY DOES
+- Creates service_role-only writers:
+  activate_kompis_web_license_from_payment
+  activate_kompis_bedrift_license_from_payment
+- Creates kompis_paid_license_activations for payment-ref idempotency
+- On a later verified paid checkout, creates or updates tenant_modules for
+  website_kompis / kompis_bedrift
+- Apply itself writes no customer entitlement rows
+
+ROLLBACK
+Drops the two writers and the activations table.
+Does not delete tenant_modules rows already created by a verified payment.
+
+TOKEN
+YES_KOMPIS_PAID_FULFILLMENT_SQL_V7
