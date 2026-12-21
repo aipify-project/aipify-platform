@@ -10,6 +10,8 @@ docs/platform/AIPIFY_AGENT_3_V7_GLC_Y1_STAGING_PERSISTENCE_APPLY_RESULT.text
 
 Production YES pack:
 docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_YES_PACK.text
+Artifact commit 2cd8b8b6223322e50063e52d39c89118d6a56197
+https://github.com/aipify-project/aipify-platform/commit/2cd8b8b6223322e50063e52d39c89118d6a56197
 
 Production SQL was not applied. German was not activated. Paid translation remains closed.
 Production Y1 schema remains present with 0 language rows. Production list RPC remains absent.

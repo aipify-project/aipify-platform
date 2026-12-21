@@ -11,8 +11,8 @@ Production Y1 persistence is already present and must not be reapplied.
 Production platform_language_definitions currently has 0 rows. Empty catalog is not dynamic language-control proof.
 
 SQL AND VERIFY COMMIT
-COMMIT_SHA_PLACEHOLDER
-https://github.com/aipify-project/aipify-platform/commit/COMMIT_SHA_PLACEHOLDER
+2cd8b8b6223322e50063e52d39c89118d6a56197
+https://github.com/aipify-project/aipify-platform/commit/2cd8b8b6223322e50063e52d39c89118d6a56197
 
 RESULT
 docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_RESULT.text
@@ -20,7 +20,7 @@ docs/platform/AIPIFY_AGENT_3_V7_PRODUCTION_REMAINING_PROTECTED_SQL_RESULT.text
 PREFLIGHT — READ ONLY
 docs/platform/sql-candidates/20261221050000_agent3_v7_production_remaining_sql_preflight_readonly.sql
 SHA256 2d8ff83ad5b29e44e98b70eab8c9e7d2bc97f6b1fdd4bf0446a0eeead35566c4
-https://github.com/aipify-project/aipify-platform/blob/COMMIT_SHA_PLACEHOLDER/docs/platform/sql-candidates/20261221050000_agent3_v7_production_remaining_sql_preflight_readonly.sql
+https://github.com/aipify-project/aipify-platform/blob/2cd8b8b6223322e50063e52d39c89118d6a56197/docs/platform/sql-candidates/20261221050000_agent3_v7_production_remaining_sql_preflight_readonly.sql
 
 Observed Production preflight on 21.12.2026:
 optional_gp_rpc=false
