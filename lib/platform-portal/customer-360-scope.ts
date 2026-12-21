@@ -3,6 +3,12 @@
  * Derived from Core. Not a parallel registry.
  */
 
+import {
+  publicSellerApplicationNeedsReview,
+  publicSellerCertificationComplete,
+  publicSellerProgramApproved,
+} from "@/lib/platform/public-seller-application-review";
+
 export type CustomerMembershipRow = {
   userId: string;
   displayName: string | null;
@@ -125,6 +131,31 @@ export function mapScopeStatusLabel(
   const key = (value ?? "").trim().toLowerCase();
   if (!key) return fallback;
   return labels[key] ?? labels[value ?? ""] ?? fallback;
+}
+
+/**
+ * Customer 360 seller status.
+ * Public signup stores `certification_required` before Platform approval, so that value
+ * stays on awaiting review. Approved sellers without completed certification use
+ * Approved – certification required. Missing certification is not invented.
+ */
+export function customer360PersonalSellerStatusKey(
+  partnerStatus: string | null | undefined,
+  certificationStatus: string | null | undefined,
+): string | null {
+  const partner = (partnerStatus ?? "").trim().toLowerCase();
+  if (!partner) return null;
+  if (partner === "certification_required" || partner === "applied") return "pending";
+  if (publicSellerApplicationNeedsReview(partner)) return partner;
+  const certification = (certificationStatus ?? "").trim().toLowerCase();
+  if (
+    (publicSellerProgramApproved(partner) || partner === "in_academy") &&
+    certification &&
+    !publicSellerCertificationComplete(certification)
+  ) {
+    return "certification_required";
+  }
+  return partner;
 }
 
 export function unavailableMembershipSummary(): CustomerMembershipSummary {
