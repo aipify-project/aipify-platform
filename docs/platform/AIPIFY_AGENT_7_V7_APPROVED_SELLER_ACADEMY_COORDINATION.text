@@ -180,42 +180,50 @@ AIPIFY_ACADEMY_CERTIFICATES_HERO_V1
   Academy tests reconfirmed after the main merge: Kompis Web / Kompis Bedrift copy
   and canonical 25/20/20 exam banks remain in ordinary code
 
-Readonly Production recheck after #1366 LIVE:
+Readonly Production recheck after YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1:
   published platform seller courses remain 3
+  adopted published platform Studio courses 3
+  Studio modules 6/20/20 with lesson mapping 46
+  Studio questions 25/20/20 linked with prompts and answer keys
   stored exam_question_count remains 0
+  Studio exam_question_count stored NULL
   stored pass_score remains 80
-  title_blocks remain empty in Core
+  title_blocks filled on the three published platform courses
   live banks remain Kompis Web 25, Kompis Bedrift 20, Sales Partner 20
   live Kompis Web 15-of-25 is not auto-changed while stored count remains 0
-  exam-rules setter RPC is not present
-  Studio exam_question_count column is not present
-  private academy-studio-media bucket is not present
-  combined YES pack remains unapplied
+  exam-rules setter RPC is present
+  Studio exam_question_count column is present
+  private academy-studio-media bucket is present
+  Studio question upsert RPC is present
+  attempts remain 1
+  certificates remain 1
+  unpublished company issued course preserved
+  unlinked starter titles archived
   no Production course, exam, certificate, or upload write was performed
 
 CANONICAL_ACADEMY_CORE_REUSED=PASS
-PLATFORM_STUDIO_FULL_ADMIN=PARTIAL, Staging Core adoption applied; Production Studio still empty until Production YES
-PLATFORM_STUDIO_EMPTY_LIST_CAUSE=seller catalog and Studio currently read different Core tables; Studio has no linked rows for the three published platform courses
-PLATFORM_STUDIO_CATALOG_UNIFY_ORDINARY_CODE=LIVE on 1ca3c86eef6d5b7c237cc277cebd7efaf365140e; Studio list remains empty until PACK C
-READONLY_PRODUCTION_AFTER_1398=studio_linked 0, published platform seller courses 3, question upsert RPC absent
+PLATFORM_STUDIO_FULL_ADMIN=PARTIAL, Production Core adoption applied; authenticated Studio list unverified
+PLATFORM_STUDIO_EMPTY_LIST_CAUSE=resolved in Core; Studio now holds the three linked published platform courses
+PLATFORM_STUDIO_CATALOG_UNIFY_ORDINARY_CODE=LIVE on 1ca3c86eef6d5b7c237cc277cebd7efaf365140e; Core adoption applied after Production YES
+READONLY_PRODUCTION_AFTER_PACKS=studio_linked 3, published platform seller courses 3, question upsert RPC present
 STAGING_PACK_A_B=applied and VERIFY passed after YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
 STAGING_PACK_C_V1=failed closed and rolled back; Studio cannot store exam_question_count 0
 STAGING_PACK_C_V1_1=applied and VERIFY passed after YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
-PRODUCTION_PACKS=unapplied, needs YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
+PRODUCTION_PACKS=applied and VERIFY passed after YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
 MERCHANT_STUDIO_FULL_ADMIN=PARTIAL
 PRODUCT_FIRST_PLATFORM_AND_MERCHANT=PASS in ordinary Production LIVE code, owner visual QA pending
 OWN_PRODUCT_REGISTER_LINK=PASS in ordinary code
 ENTITLEMENT_AUDIENCE_MATRIX=PARTIAL with Agent 1
 TENANT_AND_ROLE_ISOLATION=PARTIAL
 CANONICAL_QUESTION_BANK_AND_COUNTERS=PARTIAL, Production banks 25/20/20 remain, stored Core count still 0
-CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, ordinary form ready, Core persistence needs protected SQL
+CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, Core persistence applied; authenticated save/readback unverified
 AIPIFY_OWN_EXAM_POLICY_PRESERVED=configured values only; live 15-of-25 not auto-changed
 EXAM_SERVER_ANSWER_PROTECTION_AND_KOMPIS_PAUSE=PARTIAL
 PERSISTENCE_AND_READBACK=PARTIAL
-ALL_THREE_PRODUCT_COURSES_CONTENT_READY=PARTIAL until Production content publish YES
+ALL_THREE_PRODUCT_COURSES_CONTENT_READY=PARTIAL, Core lessons and questions adopted; authenticated seller readback unverified
 A4_QR_CERT_AND_SIGNATURE=PARTIAL
-IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, ordinary upload route ready, private bucket needs protected YES
-MEDIA_STORAGE_AND_ACCESS=PARTIAL, Staging private bucket applied; Production bucket still needs protected YES
+IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, private bucket applied; authenticated upload unverified
+MEDIA_STORAGE_AND_ACCESS=PARTIAL, Production private bucket applied; authenticated upload unverified
 GLC_DYNAMIC_NEW_LOCALE=PARTIAL with Agent 3
 COURSE_TRANSLATION_REVIEW_VERSION=PARTIAL
 CONTEXTUAL_KOMPIS_AND_KNOWLEDGE=PARTIAL with Agent 3
@@ -229,7 +237,7 @@ COMMERCIAL_THREE_PRODUCTS_ACTIVATION=Agent 1 commercial lead
 V7_MASTER_REGRESSION=PARTIAL
 OWNER_CERT_E2E=pending
 OWNER_VISUAL_QA=pending
-PROTECTED_APPROVAL_PENDING=true
+PROTECTED_APPROVAL_PENDING=false for this combined pack
 ORDINARY_CODE_LIVE=true
-PRODUCTION_RUNTIME_VERIFIED=PARTIAL, #1398 aliases live; seller/company/platform Academy surfaces blocked on the current session; Studio list still empty until PACK C
+PRODUCTION_RUNTIME_VERIFIED=PARTIAL, aliases live; Core adoption applied; seller/company/platform Academy surfaces blocked on the current session
 OVERALL_COMPLETE=false

@@ -1,14 +1,14 @@
 AIPIFY — COMBINED PROTECTED YES PACK
 Agent 7 Academy Studio Core exam rules, image storage, and seller-catalog adoption
-21 December 2026 | STAGING PACK A, PACK B, AND PACK C V1.1 APPLIED — PRODUCTION NOT APPLIED
+21 December 2026 | STAGING AND PRODUCTION PACK A, PACK B, AND PACK C V1.1 APPLIED
 
 This document is not a SQL YES and not a storage YES.
-Do not apply any pack without an exact owner YES naming the target,
-hashes, and environment.
+Do not reapply completed packs.
 
 Do not reuse earlier Academy YES tokens.
 Do not reapply completed V7 Studio publication or CSP approval-gate packs.
-Do not reapply Staging PACK A or PACK B. Their VERIFY checks already pass.
+Do not reapply Staging or Production PACK A, PACK B, or PACK C V1.1.
+Their VERIFY checks already pass.
 
 Used token:
   YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
@@ -29,7 +29,16 @@ Used token:
   Staging isolation checks passed
   Production was not touched
 
-Apply order after a separate exact Production YES:
+Used token:
+  YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
+  Production PACK A applied and VERIFY passed
+  Production PACK B applied and VERIFY passed
+  Production PACK C V1.1 applied and VERIFY passed
+  Production isolation checks passed
+  PACK C V1 was not applied
+  no Production course, exam, certificate, or upload write was performed
+
+Apply order used after the exact Production YES:
   1. Production exam-rules FORWARD
   2. Production exam-rules VERIFY
   3. Production Studio media storage FORWARD
@@ -101,9 +110,10 @@ GitHub SQL candidate commit SHA
   https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
   https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
   https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
-Used Staging token:
+Used Staging tokens:
+  YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
   YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
-Proposed Production token, unused until the owner quotes it exactly:
+Used Production token:
   YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
 
 The combined pack:
