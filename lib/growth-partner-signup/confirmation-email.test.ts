@@ -28,6 +28,26 @@ test("application_received email is honest and includes friendly reference", () 
   assert.match(rendered.html, /color:#FFFFFF/);
 });
 
+test("decision emails stay localized in active seller locales", () => {
+  const english = {
+    application_approved: "Your Aipify seller application was approved",
+    application_rejected: "Update on your Aipify seller application",
+    needs_information: "Additional information needed for your seller application",
+  } as const;
+  for (const locale of ["no", "sv", "da", "pl", "uk", "es"] as const) {
+    for (const kind of ["application_approved", "application_rejected", "needs_information"] as const) {
+      const rendered = renderGpSellerConfirmationEmail(kind, locale, {
+        name: "Alex Example",
+        recruitingCompany: "Aipify Group AS",
+        applicationReference: "AIP-000099",
+        status: kind === "application_approved" ? "approved" : kind === "application_rejected" ? "rejected" : "pending",
+      });
+      assert.notEqual(rendered.subject, english[kind]);
+      assert.doesNotMatch(rendered.subject, /Your Aipify seller application was approved|Update on your Aipify seller application|Additional information needed/);
+    }
+  }
+});
+
 test("admin notify copy points to Platform sellers admin", () => {
   const rendered = renderGpSellerConfirmationEmail("admin_new_application", "en", {
     applicationReference: "AIP-000099",
