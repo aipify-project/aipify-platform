@@ -10,6 +10,7 @@ export default async function SupportAiEnginePage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForModule(locale, "supportAiEngine", [
     "portalStructure",
+    "support",
   ]);
   const t = createTranslator(dict);
   const p = "customerApp.supportAiEngine";
@@ -67,9 +68,10 @@ export default async function SupportAiEnginePage() {
           successCriteria: t(`${p}.successCriteria`),
           trustConnection: t(`${p}.trustConnection`),
           dogfooding: t(`${p}.dogfooding`),
-          loadError: t("customerApp.portalStructure.supportRequests.loadErrorTitle"),
-          retry: t("customerApp.portalStructure.supportRequests.retry"),
-          saveError: t("customerApp.portalStructure.accountProfile.saveError"),
+          loadError: t("customerApp.supportAiEngine.loadError"),
+          retry: t("customerApp.supportAiEngine.retry"),
+          approveError: t("customerApp.supportAiEngine.approveError"),
+          sendError: t("customerApp.supportAiEngine.sendError"),
         }}
       />
     </div>

@@ -55,6 +55,8 @@ type SupportOperationsAdminPanelProps = {
     loadError: string;
     retry: string;
     saveError: string;
+    proactiveError: string;
+    triageError: string;
   };
 };
 
@@ -122,7 +124,7 @@ export function SupportOperationsAdminPanel({ labels }: SupportOperationsAdminPa
       body: JSON.stringify({ action: "proactive_check" }),
     });
     if (!res.ok) {
-      setActionError(labels.saveError);
+      setActionError(labels.proactiveError);
       return;
     }
     await refresh();
@@ -142,7 +144,7 @@ export function SupportOperationsAdminPanel({ labels }: SupportOperationsAdminPa
     });
     if (!res.ok) {
       setTriageResult(null);
-      setActionError(labels.saveError);
+      setActionError(labels.triageError);
       return;
     }
     setTriageResult(await res.json());

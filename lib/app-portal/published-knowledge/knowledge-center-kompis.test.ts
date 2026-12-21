@@ -936,11 +936,56 @@ assert.match(supportSuggestRoute, /suggest_failed/);
 assert.doesNotMatch(supportSuggestRoute, /error\.message/);
 assert.match(supportOperationsPanel, /labels\.loadError/);
 assert.match(supportOperationsPanel, /labels\.saveError/);
+assert.match(supportOperationsPanel, /labels\.proactiveError/);
+assert.match(supportOperationsPanel, /labels\.triageError/);
 assert.match(supportOperationsPanel, /labels\.retry/);
 assert.match(supportOperationsPanel, /if \(!res\.ok\)/);
 assert.match(supportAiEnginePanel, /labels\.loadError/);
-assert.match(supportAiEnginePanel, /labels\.saveError/);
+assert.match(supportAiEnginePanel, /labels\.approveError/);
+assert.match(supportAiEnginePanel, /labels\.sendError/);
 assert.match(supportAiEnginePanel, /labels\.retry/);
 assert.match(supportAiEnginePanel, /if \(!res\.ok\)/);
+assert.doesNotMatch(supportOperationsPanel, /accountProfile\.saveError/);
+assert.doesNotMatch(supportAiEnginePanel, /accountProfile\.saveError/);
+assert.doesNotMatch(supportAiEnginePanel, /labels\.saveError/);
+
+const supportOperationsPage = readFileSync(
+  join(process.cwd(), "app/app/settings/support-operations/page.tsx"),
+  "utf8",
+);
+const supportAiEnginePage = readFileSync(
+  join(process.cwd(), "app/app/support-ai-engine/page.tsx"),
+  "utf8",
+);
+assert.match(supportOperationsPage, /supportOperations\.loadError/);
+assert.match(supportOperationsPage, /supportOperations\.saveError/);
+assert.match(supportOperationsPage, /supportOperations\.proactiveError/);
+assert.match(supportOperationsPage, /supportOperations\.triageError/);
+assert.match(supportOperationsPage, /"support"/);
+assert.doesNotMatch(supportOperationsPage, /supportRequests\.loadErrorTitle/);
+assert.doesNotMatch(supportOperationsPage, /accountProfile\.saveError/);
+assert.match(supportAiEnginePage, /supportAiEngine\.loadError/);
+assert.match(supportAiEnginePage, /supportAiEngine\.approveError/);
+assert.match(supportAiEnginePage, /supportAiEngine\.sendError/);
+assert.match(supportAiEnginePage, /"support"/);
+assert.doesNotMatch(supportAiEnginePage, /supportRequests\.loadErrorTitle/);
+assert.doesNotMatch(supportAiEnginePage, /accountProfile\.saveError/);
+
+const supportCopyEn = readFileSync(join(process.cwd(), "locales/en/customer-app/support.json"), "utf8");
+const supportCopyNo = readFileSync(join(process.cwd(), "locales/no/customer-app/support.json"), "utf8");
+assert.match(supportCopyEn, /Support operations could not be loaded/);
+assert.match(supportCopyEn, /The draft could not be approved/);
+assert.match(supportCopyNo, /Supportoperasjoner kunne ikke lastes/);
+assert.doesNotMatch(supportCopyEn, /Customer service cases could not be loaded/);
+assert.doesNotMatch(supportCopyNo, /Kundeservicesakene kunne ikke lastes/);
+
+const agent3Evidence = readFileSync(
+  join(process.cwd(), "docs/platform/AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE.text"),
+  "utf8",
+);
+assert.match(
+  agent3Evidence,
+  /Unmatched organization knowledge search still fail-closes on current main until the locale-delivery repair is merged/,
+);
 
 console.log("knowledge-center-kompis.test.ts: ok");

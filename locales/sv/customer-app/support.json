@@ -1,0 +1,15 @@
+{
+  "supportOperations": {
+    "loadError": "Supportoperationer kunde inte laddas. Försök igen.",
+    "retry": "Försök igen",
+    "saveError": "Inställningarna för supportoperationer kunde inte sparas. Försök igen.",
+    "proactiveError": "Den proaktiva kontrollen kunde inte slutföras. Försök igen.",
+    "triageError": "Triage kunde inte slutföras. Försök igen."
+  },
+  "supportAiEngine": {
+    "loadError": "Aipify stöd kunde inte laddas. Försök igen.",
+    "retry": "Försök igen",
+    "approveError": "Utkastet kunde inte godkännas. Försök igen.",
+    "sendError": "Svaret kunde inte skickas. Försök igen."
+  }
+}

@@ -60,7 +60,7 @@ export function SupportAiEngineDashboardPanel({ labels }: SupportAiEngineDashboa
     setActionError(null);
     const res = await fetch(`/api/support/responses/${id}/${action}`, { method: "POST" });
     if (!res.ok) {
-      setActionError(labels.saveError);
+      setActionError(action === "approve" ? labels.approveError : labels.sendError);
       setActionId(null);
       return;
     }

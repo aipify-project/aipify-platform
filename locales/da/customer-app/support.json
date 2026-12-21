@@ -1,0 +1,15 @@
+{
+  "supportOperations": {
+    "loadError": "Supportoperationer kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen",
+    "saveError": "Indstillingerne for supportoperationer kunne ikke gemmes. Prøv igen.",
+    "proactiveError": "Den proaktive kontrol kunne ikke gennemføres. Prøv igen.",
+    "triageError": "Triage kunne ikke gennemføres. Prøv igen."
+  },
+  "supportAiEngine": {
+    "loadError": "Aipify-support kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen",
+    "approveError": "Kladden kunne ikke godkendes. Prøv igen.",
+    "sendError": "Svaret kunne ikke sendes. Prøv igen."
+  }
+}
