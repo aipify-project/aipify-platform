@@ -43,6 +43,8 @@ function toItem(row: PublishedKnowledgeArticleRow, locale: string): AppPublished
   const title = (row.title ?? "").trim();
   if (!title) return null;
   const articleLocale = (row.locale ?? "").trim() || null;
+  const articleMapped =
+    resolvePublishedKnowledgeLocale(articleLocale) ?? (articleLocale ?? "").toLowerCase();
   return {
     id: row.id,
     title,
@@ -54,7 +56,7 @@ function toItem(row: PublishedKnowledgeArticleRow, locale: string): AppPublished
     external_id: (row.external_id ?? "").trim() || null,
     published_at: row.published_at,
     updated_at: row.updated_at,
-    translation_missing: (articleLocale ?? "").toLowerCase() !== locale,
+    translation_missing: !articleMapped || articleMapped !== locale,
     original_locale: articleLocale,
   };
 }
