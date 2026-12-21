@@ -34,10 +34,10 @@ Ordinary code in this delivery:
   not as a verified zero.
   PR #1431 merged 13876fe03c3a1549ff0e4e9305779e2404024b72.
   Current main 01ab9c168c8320f86d2c8bec4a421ca975115c15 is still deploying.
-  Production is split until both projects are Ready on the same SHA.
+  Production LIVE SHA 1efd27f1956742cc82fe1fa9215d0c1cdc251ff0 until both projects are Ready on current main.
   Current Production aliases Ready:
-    aipify-platform Ready dpl_6yUK5K7BCiw4KsgKTcZP3bsLL1QK alias https://app.aipify.ai on 06fc056ae2479d79a780dc16151208e178f7330d
-    aipify-platform-iz5z Ready dpl_4Wr49LmPZxp1X9etPELTUbcmoKF1 alias https://aipify.ai on 1efd27f1956742cc82fe1fa9215d0c1cdc251ff0
+    aipify-platform Ready dpl_C44jsJ7cEktZ6q4oXpDoxVybQouK alias https://app.aipify.ai
+    aipify-platform-iz5z Ready dpl_4Wr49LmPZxp1X9etPELTUbcmoKF1 alias https://aipify.ai
   Unauthenticated GET remains 401. Staging updated_at is still missing.
 
 Protected pack prepared, not applied:

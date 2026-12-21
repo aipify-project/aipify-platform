@@ -274,7 +274,7 @@ AUTHENTICATED_PRODUCTION_READONLY=BLOCKED
 OWNER_VISUAL_QA=pending
 PROTECTED_APPROVAL_PENDING=true for Production course-cover pack and Staging progress updated_at pack; Staging cover applied
 ORDINARY_CODE_LIVE=true
-List error-code fail-close LIVE via #1431. Current main 01ab9c168c8320f86d2c8bec4a421ca975115c15 is still deploying. Production is split: app alias on 06fc056ae2479d79a780dc16151208e178f7330d, public alias on 1efd27f1956742cc82fe1fa9215d0c1cdc251ff0.
+List error-code fail-close LIVE via #1431. Current main 01ab9c168c8320f86d2c8bec4a421ca975115c15 is still deploying. Production LIVE SHA 1efd27f1956742cc82fe1fa9215d0c1cdc251ff0.
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
 See docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_YES_PACK.text
