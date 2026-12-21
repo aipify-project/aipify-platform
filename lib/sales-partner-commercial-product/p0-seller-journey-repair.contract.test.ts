@@ -96,6 +96,11 @@ assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingTitle/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingVisits/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingNotMeasured/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingLockedTitle/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /publicAccessOpen/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /AipifyStatusBadge/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPreviewSeller/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /journey.salesRightsOpen && attributionLink/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingCountUnavailable/);
 assert.doesNotMatch(
   read("app/app/sales-partner/sales-page/page.tsx"),
