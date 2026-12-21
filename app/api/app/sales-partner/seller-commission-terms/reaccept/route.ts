@@ -6,6 +6,7 @@ import {
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { createClient } from "@/lib/supabase/server";
 import {
+  normalizeTermsLocale,
   parseSellerCommissionTermsDocument,
   SELLER_COMMISSION_TERMS_CORE_RPCS,
 } from "@/lib/sales-partner-commercial-product/seller-commission-terms";
@@ -66,7 +67,7 @@ export async function POST(request: Request) {
         : null;
     const locale =
       typeof body?.acceptedTermsLocale === "string"
-        ? body.acceptedTermsLocale.trim().toLowerCase()
+        ? (normalizeTermsLocale(body.acceptedTermsLocale) ?? "")
         : "";
     const idempotencyKey =
       typeof body?.idempotencyKey === "string" ? body.idempotencyKey.trim() : "";
