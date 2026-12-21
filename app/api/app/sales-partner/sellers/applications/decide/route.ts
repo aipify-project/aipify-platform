@@ -105,7 +105,7 @@ export async function POST(request: Request) {
         ok: false,
         persisted: false,
         notice: "seller_application_core_writer_pending",
-        error: error.message,
+        error: "seller_application_decide_failed",
       });
     }
 
@@ -198,7 +198,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false, persisted: false },
+      { error: "seller_application_decide_failed", access_state, ok: false, persisted: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }

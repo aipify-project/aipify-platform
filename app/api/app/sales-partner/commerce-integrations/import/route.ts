@@ -188,7 +188,7 @@ export async function POST(request: Request) {
         );
         if (error) {
           return NextResponse.json(
-            { ok: false, error: error.message, writesActivated: true },
+            { ok: false, error: "commerce_import_failed", writesActivated: true },
             { status: 500, headers: NO_STORE },
           );
         }

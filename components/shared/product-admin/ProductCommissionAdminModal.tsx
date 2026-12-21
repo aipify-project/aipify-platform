@@ -165,7 +165,7 @@ export function ProductCommissionAdminModal({
         const loaded = await loadVariants();
         if (!loaded.ok) {
           setPhase("error");
-          setErrorDetail(loaded.error ?? labels.loadError);
+          setErrorDetail(labels.loadError);
           setDrafts([]);
           return;
         }
@@ -182,7 +182,7 @@ export function ProductCommissionAdminModal({
         } | null;
         if (!res.ok || !body?.found) {
           setPhase("error");
-          setErrorDetail(body?.error ?? labels.loadError);
+          setErrorDetail(labels.loadError);
           setDrafts([]);
           return;
         }
@@ -248,7 +248,7 @@ export function ProductCommissionAdminModal({
         const saved = await saveVariants(variants);
         if (!saved.ok) {
           setSavePhase("error");
-          setErrorDetail(saved.error ?? labels.saveError);
+          setErrorDetail(labels.saveError);
           return;
         }
       } else {
@@ -264,7 +264,7 @@ export function ProductCommissionAdminModal({
         } | null;
         if (!res.ok || !body?.ok) {
           setSavePhase("error");
-          setErrorDetail(body?.error ?? labels.saveError);
+          setErrorDetail(labels.saveError);
           return;
         }
       }

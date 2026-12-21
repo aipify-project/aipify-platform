@@ -300,7 +300,7 @@ export async function POST(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { ok: false, persisted: false, error: error.message },
+          { ok: false, persisted: false, error: "materials_write_failed" },
           { status: 503, headers: NO_STORE },
         );
       }
@@ -333,7 +333,7 @@ export async function POST(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { ok: false, persisted: false, error: error.message },
+          { ok: false, persisted: false, error: "materials_write_failed" },
           { status: 503, headers: NO_STORE },
         );
       }
@@ -387,7 +387,7 @@ export async function POST(request: Request) {
       });
       if (error) {
         return NextResponse.json(
-          { ok: false, persisted: false, error: error.message },
+          { ok: false, persisted: false, error: "materials_write_failed" },
           { status: 503, headers: NO_STORE },
         );
       }
