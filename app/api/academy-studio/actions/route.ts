@@ -7,7 +7,10 @@ import {
   unpublishSellerCatalogCourse,
 } from "@/lib/certified-sales-partner/academy/studio-catalog-sync";
 import { notifyAcademyCoursePublished } from "@/lib/certified-sales-partner/academy/publish-notification";
-import { resolveCompanyCourseProductBinding } from "@/lib/sales-partner-commercial-product/company-course-product-bind";
+import {
+  listPublishedCompanyCourseProductFamilies,
+  resolveCompanyCourseProductBinding,
+} from "@/lib/sales-partner-commercial-product/company-course-product-bind";
 import { assertLocaleAllowedForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
 
@@ -68,6 +71,51 @@ export async function POST(request: Request) {
     let boundCompanyProductKey: string | undefined;
     const certificationRequired = payload.certification_required === true;
     const generalLearning = payload.certification_required === false || payload.learning_kind === "general";
+    if (body.action === "create_course") {
+      const companyCreate =
+        surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company";
+      if (companyCreate) {
+        const organizationId = await resolveCallerCompanyOrganizationId(supabase, user.id);
+        const productId = asString(payload.product_id);
+        const audience = asString(payload.audience);
+        const needsProduct =
+          certificationRequired ||
+          audience === "growth_partners" ||
+          audience === "both" ||
+          audience === "company_sellers";
+        if (!organizationId) {
+          return NextResponse.json({ error: "company_unavailable" }, { status: 403 });
+        }
+        if (needsProduct && !productId) {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+        if (productId) {
+          const families = await listPublishedCompanyCourseProductFamilies(supabase);
+          if (!families.some((row) => row.productId === productId)) {
+            return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+          }
+        }
+      } else {
+        const productKey = asString(payload.product_key) ?? asString(payload.product_id);
+        if (!productKey) {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+        try {
+          const { createServiceRoleClient } = await import("@/lib/supabase/service-role");
+          const admin = createServiceRoleClient();
+          const { data: product } = await admin
+            .from("csp_sales_products")
+            .select("id, product_key")
+            .eq("product_key", productKey)
+            .maybeSingle();
+          if (!product?.id) {
+            return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+          }
+        } catch {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+      }
+    }
     if (
       body.action === "publish_course" &&
       (surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company") &&
@@ -96,6 +144,18 @@ export async function POST(request: Request) {
     }
     if (body.action === "publish_course" && generalLearning && certificationRequired) {
       return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+    }
+    if (
+      body.action === "publish_course" &&
+      surface !== "app" &&
+      surface !== "partner" &&
+      asString(payload.issuer_kind) !== "company" &&
+      !generalLearning
+    ) {
+      const productKey = asString(payload.product_key) ?? asString(payload.product_id);
+      if (!productKey) {
+        return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+      }
     }
     if (body.action === "unpublish_course" || body.action === "archive_course") {
       const studioCourseId = asString(payload.course_id);

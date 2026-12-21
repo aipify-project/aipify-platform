@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MODULE_TYPES, type AcademyCourse, type AcademyModule, type AcademyStudioLabels } from "@/lib/academy-studio";
 import { parseAcademyModuleContent } from "@/lib/academy-studio/module-content";
 import { AcademyModuleContentView } from "@/components/app/academy/AcademyModuleContentView";
+import { AcademyStudioSelect } from "@/components/academy-studio/AcademyStudioSelect";
 
 type Props = {
   course: AcademyCourse;
@@ -160,17 +161,15 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
           className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
         />
         <div className="flex flex-wrap gap-2">
-          <select
+          <AcademyStudioSelect
             value={draft.moduleType}
-            onChange={(event) => setDraft((current) => ({ ...current, moduleType: event.target.value }))}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-          >
-            {MODULE_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {labels.moduleTypes[type]}
-              </option>
-            ))}
-          </select>
+            onChange={(value) => setDraft((current) => ({ ...current, moduleType: value }))}
+            label={labels.chapterType ?? labels.table.title}
+            options={MODULE_TYPES.map((type) => ({
+              value: type,
+              label: labels.moduleTypes[type],
+            }))}
+          />
           <input
             value={draft.minutes}
             onChange={(event) => setDraft((current) => ({ ...current, minutes: event.target.value }))}
@@ -184,6 +183,34 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
           placeholder={labels.chapterBody ?? labels.descriptionLabel}
           className="min-h-[96px] rounded-lg border border-gray-200 px-3 py-2 text-sm"
         />
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.chapterImageUpload ?? labels.chapterImageUrl}</span>
+          <input
+            type="file"
+            accept="image/*"
+            className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (!file) return;
+              onNotice(
+                labels.chapterImageUploadUnavailable ??
+                  labels.chapterImageLibrary ??
+                  labels.materialsHelp ??
+                  labels.youDecide,
+              );
+              setDraft((current) => ({
+                ...current,
+                imageAlt: current.imageAlt || file.name,
+              }));
+            }}
+          />
+        </label>
+        <a
+          href={surface === "app" ? "/app/settings/employee-knowledge" : "/platform/academy"}
+          className="text-xs font-medium text-[#7C3AED]"
+        >
+          {labels.chapterImageLibrary ?? labels.openMaterials}
+        </a>
         <input
           value={draft.imageUrl}
           onChange={(event) => setDraft((current) => ({ ...current, imageUrl: event.target.value }))}

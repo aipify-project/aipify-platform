@@ -237,4 +237,16 @@ export type AcademyStudioLabels = {
   settingsCertificationCourses?: string;
   settingsIssuerReady?: string;
   settingsIssuerIncomplete?: string;
+  selectProduct?: string;
+  productFirstHelp?: string;
+  passMarkLabel?: string;
+  questionCountLabel?: string;
+  questionCountHelp?: string;
+  openOwnProducts?: string;
+  noProductsForCourse?: string;
+  chapterImageUpload?: string;
+  chapterImageLibrary?: string;
+  chapterImageUploadUnavailable?: string;
+  participantsHelp?: string;
+  numericUnverified?: string;
 };

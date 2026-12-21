@@ -9120,7 +9120,7 @@
     },
     "academy": {
       "title": "Академія та тести",
-      "subtitle": "Подивіться спроби Академії та сертифікації. Банк питань залишається в застосунку партнера."
+      "subtitle": "Перегляньте спроби Академії та сертифікації курсів продавців Aipify."
     },
     "materials": {
       "title": "Маркетингові матеріали",
@@ -9431,7 +9431,7 @@
       "academyEmptyTitle": "Core поки не надає даних про тести чи сертифікації",
       "academyEmptyBody": "Core поки не повідомляє спроби тестів або сертифікації в огляді платформи. Ми не показуємо нічого замість оціночних значень.",
       "academyNoteTitle": "Де керують тестами",
-      "academyNoteBody": "Банк запитань і уроки наразі розміщені в застосунку партнера. Вони перейдуть до Core після внесення туди запитань. Ця сторінка лише для читання.",
+      "academyNoteBody": "Курси продавців Aipify, іспити й сертифікати керуються в Academy Studio. Цей огляд лишається лише для читання.",
       "partnerStatus": {
         "registered": "Зареєстровано",
         "under_review": "На розгляді",
@@ -9494,11 +9494,11 @@
       "nextPage": "Наступна",
       "academyCatalogTitle": "Продукти та сертифікація",
       "academyTotalsNote": "Цифри вище — це підсумки, які повернув Core. Вони не розділені за продуктами.",
-      "academyWebStatus": "Наявний шлях академії. Питання залишаються в застосунку партнера.",
-      "academyBedriftStatus": "Окремий шлях сертифікації не збережено в цьому записі.",
+      "academyWebStatus": "Курс продавця для Kompis Web. Відкрийте Academy Studio, щоб переглянути публікацію та питання.",
+      "academyBedriftStatus": "Курс продавця для Kompis Bedrift. Відкрийте Academy Studio, щоб переглянути публікацію та питання.",
       "academyVoiceStatus": "Майбутній продукт. Посилання для продажу та сертифікація не активні.",
       "academyVoiceTitle": "Aipify Voice",
-      "academyGenericStatus": "Сертифікацію цього продукту не повідомлено окремо.",
+      "academyGenericStatus": "Відкрийте Academy Studio, щоб переглянути курс продавця для цього продукту.",
       "academyNotForSellers": "Не опубліковано для продавців.",
       "registerColImage": "Mark",
       "registerColName": "Product",
@@ -9557,7 +9557,9 @@
       "ratesStatNeedsSetup": "Потрібне налаштування комісії",
       "filterAllStatuses": "Усі статуси",
       "filterConfigured": "Налаштовано",
-      "filterNeedsSetup": "Потрібне налаштування"
+      "filterNeedsSetup": "Потрібне налаштування",
+      "academySalesPartnerStatus": "Курс продавця для Sales Partner. Відкрийте Academy Studio, щоб переглянути публікацію та питання.",
+      "academyOpenStudio": "Відкрити Academy Studio"
     },
     "drawer": {
       "title": "Деталі заявки",
@@ -11918,7 +11920,7 @@
     "chapterBody": "Текст розділу",
     "chapterType": "Тип розділу",
     "chapterMinutes": "Хвилини",
-    "chapterImageUrl": "URL зображення",
+    "chapterImageUrl": "Або вставте URL зображення",
     "chapterImageAlt": "Альтернативний текст зображення",
     "chapterImageCaption": "Підпис зображення",
     "chapterVideoUrl": "URL відео",
@@ -11960,6 +11962,18 @@
     "settingsLanguages": "Мови курсу",
     "settingsCertificationCourses": "Сертифікаційні курси",
     "settingsIssuerReady": "Дані компанії готові для сертифікатів.",
-    "settingsIssuerIncomplete": "Додайте відсутні дані компанії, перш ніж можна буде видавати сертифікати."
+    "settingsIssuerIncomplete": "Додайте відсутні дані компанії, перш ніж можна буде видавати сертифікати.",
+    "selectProduct": "Продукт",
+    "productFirstHelp": "Спочатку виберіть продукт. Продукт має належати видавцю цього курсу.",
+    "passMarkLabel": "Поріг складання",
+    "questionCountLabel": "Питання іспиту",
+    "questionCountHelp": "Іспит використовує питання, додані до цього курсу. Власні курси Aipify зберігають затверджене правило іспиту Aipify.",
+    "openOwnProducts": "Відкрити реєстр продуктів",
+    "noProductsForCourse": "Додайте й опублікуйте продукт у реєстрі продуктів, перш ніж створювати для нього курс.",
+    "chapterImageUpload": "Завантажити зображення",
+    "chapterImageLibrary": "Вибрати з медіатеки",
+    "participantsHelp": "Учасники показують, хто проходить кожен курс, прогрес і поточний урок. Працівники й продавці лишаються розділеними за ліцензією та роллю.",
+    "chapterImageUploadUnavailable": "Пряме завантаження зображення ще недоступне. Виберіть зображення з медіатеки або вставте URL зображення.",
+    "numericUnverified": "Не перевірено"
   }
 }

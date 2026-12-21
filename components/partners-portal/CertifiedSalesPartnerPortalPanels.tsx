@@ -812,28 +812,29 @@ export function CertifiedSalesPartnerCertificationsPanel({
           status: cert?.status ?? product.certificationStatus ?? "not_started",
           score: cert?.score ?? null,
           passedAt: cert?.passedAt ?? null,
-          productKey: product.productKey,
+          productKey: product.productKey ?? key,
         });
       }
       for (const cert of portal.overview.certifications) {
-        if (!cert.productKey || publishedKeys.has(cert.productKey) || byKey.has(cert.productKey)) {
-          const existing = cert.productKey ? byKey.get(cert.productKey) : null;
-          if (existing && cert.productKey) {
-            byKey.set(cert.productKey, {
+        const certProductKey = cert.productKey;
+        if (!certProductKey || publishedKeys.has(certProductKey) || byKey.has(certProductKey)) {
+          const existing = certProductKey ? byKey.get(certProductKey) : null;
+          if (existing && certProductKey) {
+            byKey.set(certProductKey, {
               ...existing,
-              status: cert.status,
+              status: cert.status ?? existing.status,
               score: cert.score,
               passedAt: cert.passedAt,
             });
           }
           continue;
         }
-        byKey.set(cert.productKey, {
-          key: cert.productKey,
-          status: cert.status,
+        byKey.set(certProductKey, {
+          key: certProductKey,
+          status: cert.status ?? "not_started",
           score: cert.score,
           passedAt: cert.passedAt,
-          productKey: cert.productKey,
+          productKey: certProductKey,
         });
       }
     }

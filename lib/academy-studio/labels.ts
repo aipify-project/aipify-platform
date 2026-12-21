@@ -222,5 +222,17 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
     settingsCertificationCourses: t(`${namespace}.settingsCertificationCourses`),
     settingsIssuerReady: t(`${namespace}.settingsIssuerReady`),
     settingsIssuerIncomplete: t(`${namespace}.settingsIssuerIncomplete`),
+    selectProduct: t(`${namespace}.selectProduct`),
+    productFirstHelp: t(`${namespace}.productFirstHelp`),
+    passMarkLabel: t(`${namespace}.passMarkLabel`),
+    questionCountLabel: t(`${namespace}.questionCountLabel`),
+    questionCountHelp: t(`${namespace}.questionCountHelp`),
+    openOwnProducts: t(`${namespace}.openOwnProducts`),
+    noProductsForCourse: t(`${namespace}.noProductsForCourse`),
+    chapterImageUpload: t(`${namespace}.chapterImageUpload`),
+    chapterImageLibrary: t(`${namespace}.chapterImageLibrary`),
+    chapterImageUploadUnavailable: t(`${namespace}.chapterImageUploadUnavailable`),
+    participantsHelp: t(`${namespace}.participantsHelp`),
+    numericUnverified: t(`${namespace}.numericUnverified`),
   };
 }

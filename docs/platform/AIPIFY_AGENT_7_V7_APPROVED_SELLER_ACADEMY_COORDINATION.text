@@ -104,3 +104,55 @@ CERTIFIED_SELLER_SIGNATURE_PASS=PARTIAL until a valid cert exists
 STUDIO_AUTHZ_AND_PUBLISHED_MATERIALS_PASS=PARTIAL
 PRODUCTION_TEST_WRITES=false
 OVERALL_COMPLETE=false
+
+================================================================================
+ADDENDUM PARTIAL MATRIX FOR AGENT 1
+AIPIFY_V7_ACADEMY_STUDIO_PRODUCT_LANGUAGE_DESIGN_KOMPIS_COMPLETE_ADDENDUM_V1
+================================================================================
+Ordinary code on the Academy addendum branch, not yet Production LIVE:
+  Studio create now asks for the issuer product first
+  Platform and merchant Studio use the same Academy engine
+  Native Studio selects replaced with an accessible listbox pending Agent 2 shared Select
+  Category save fails closed and confirms the saved category by readback
+  Localized Studio principle, pass mark with percent, and participant help
+  Platform Academy overview uses localized product names and opens Academy Studio
+  Learner course and exam headers use localized catalog titles
+  Sales Partner lessons rewritten as seller training, ids preserved
+  File upload is offered first; without a Studio storage path the image is not persisted
+  Merchant exam question count is not shown as saved because Core create does not store it
+  Create-time pass mark is sent; later pass-mark changes still need protected SQL
+  Product on draft create is validated; Core create still persists product at publish bind
+
+CANONICAL_ACADEMY_CORE_REUSED=PASS
+PLATFORM_STUDIO_FULL_ADMIN=PARTIAL
+MERCHANT_STUDIO_FULL_ADMIN=PARTIAL
+PRODUCT_FIRST_PLATFORM_AND_MERCHANT=PARTIAL until Production LIVE
+OWN_PRODUCT_REGISTER_LINK=PASS in ordinary code
+ENTITLEMENT_AUDIENCE_MATRIX=PARTIAL with Agent 1
+TENANT_AND_ROLE_ISOLATION=PARTIAL
+CANONICAL_QUESTION_BANK_AND_COUNTERS=PARTIAL until Production LIVE catalog recheck
+CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, question-count persistence needs protected SQL
+AIPIFY_OWN_EXAM_POLICY_PRESERVED=PASS in ordinary catalog/exam overlay
+EXAM_SERVER_ANSWER_PROTECTION_AND_KOMPIS_PAUSE=PARTIAL
+PERSISTENCE_AND_READBACK=PARTIAL
+ALL_THREE_PRODUCT_COURSES_CONTENT_READY=PARTIAL until Production content publish YES
+A4_QR_CERT_AND_SIGNATURE=PARTIAL
+IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, Studio storage upload needs protected YES
+MEDIA_STORAGE_AND_ACCESS=PARTIAL
+GLC_DYNAMIC_NEW_LOCALE=PARTIAL with Agent 3
+COURSE_TRANSLATION_REVIEW_VERSION=PARTIAL
+CONTEXTUAL_KOMPIS_AND_KNOWLEDGE=PARTIAL with Agent 3
+KOMPIS_PRODUCT_SCOPE_MARKETING_TRUTH=PARTIAL
+SHARED_SELECT_COMBOBOX=PARTIAL pending Agent 2 shared Select
+BOOTSTRAP_ALERT_STANDARD=PARTIAL
+FULL_APPROVED_LEGACY_NOTIFICATION_REQUIREMENTS=PARTIAL with Agent 3
+LOCALIZED_PRODUCT_NAMES_AND_COPY=PARTIAL until Production LIVE
+ALL_ACTIVE_UI_LOCALES=PASS for touched Studio and Platform Academy copy
+COMMERCIAL_THREE_PRODUCTS_ACTIVATION=Agent 1 commercial lead
+V7_MASTER_REGRESSION=PARTIAL
+OWNER_CERT_E2E=pending
+OWNER_VISUAL_QA=pending
+PROTECTED_APPROVAL_PENDING=true
+ORDINARY_CODE_LIVE=false
+PRODUCTION_RUNTIME_VERIFIED=false
+OVERALL_COMPLETE=false

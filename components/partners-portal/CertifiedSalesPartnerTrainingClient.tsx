@@ -734,7 +734,16 @@ export function CertifiedSalesPartnerTrainingClient({
             labels={examLabels}
             locale={locale}
             productKey={product}
-            productName={activeCourse?.title ?? presentation.productName}
+            productName={
+              activeCourse
+                ? resolveAcademyCatalogTitle({
+                    title: activeCourse.title,
+                    productKey: product,
+                    courseKey: activeCourse.courseKey,
+                    locale,
+                  })
+                : presentation.productName
+            }
             autoStart={examMode === "practice" || !alreadyPassed}
             alreadyPassed={alreadyPassed && examMode !== "practice"}
             passedScore={productCert?.score ?? null}
@@ -784,10 +793,17 @@ export function CertifiedSalesPartnerTrainingClient({
 
       <header className="rounded-2xl border border-[#E2E8F0] bg-[#F0E9FC] px-5 py-4 sm:px-6">
         <h1 className="text-xl font-semibold tracking-tight text-[#1F2937] sm:text-2xl">
-          {activeCourse?.title ?? fillAcademyTemplate(lessonsLabels.title, {
-            ...heroValues,
-            product: activeCourse?.title ?? heroValues.product,
-          })}
+          {activeCourse
+            ? resolveAcademyCatalogTitle({
+                title: activeCourse.title,
+                productKey: product,
+                courseKey: activeCourse.courseKey,
+                locale,
+              })
+            : fillAcademyTemplate(lessonsLabels.title, {
+                ...heroValues,
+                product: heroValues.product,
+              })}
         </h1>
         <p className="mt-1 text-sm text-[#64748B]">
           {`${presentation.lessons.length || activeCourse?.chapterCount || 0} ${hubLabels.chaptersLabel}`}

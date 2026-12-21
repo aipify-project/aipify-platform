@@ -104,6 +104,10 @@ export async function POST(request: Request) {
       }
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
+    const payload = asRecord(data);
+    if (payload.ok === false) {
+      return NextResponse.json({ error: asString(payload.error) || "category_unavailable" }, { status: 400 });
+    }
     return NextResponse.json(data ?? { ok: true });
   } catch {
     return NextResponse.json({ error: "categories_unavailable" }, { status: 503 });

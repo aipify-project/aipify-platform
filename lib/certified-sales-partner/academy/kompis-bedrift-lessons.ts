@@ -464,7 +464,7 @@ export const KOMPIS_BEDRIFT_LESSONS: readonly CspAcademyLesson[] = [
     body: [
       L(
       "Training and exams must keep meaning and correct answers aligned across en/no/sv/da/pl/uk/es.",
-      "Opplæring og eksamen må beholde mening og fasit på tvers av språkene.",
+      "Opplæring og eksamen må beholde samme mening og riktige svar på tvers av språkene.",
       "Utbildning och examen måste behålla betydelse och facit över språken.",
       "Uddannelse og eksamen skal beholde mening og facit på tværs af sprog.",
       "Szkolenie i egzamin muszą zachować znaczenie i poprawne odpowiedzi.",
