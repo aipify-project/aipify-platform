@@ -50,7 +50,7 @@ function resolveLocale(
   });
 }
 
-function fallbackCopy(locale: string): PublicReferralCopy | null {
+function fallbackCopy(locale: string): PublicReferralCopy {
   if (locale === "no") {
     return {
       title: "Produkter fra Aipify",
@@ -65,21 +65,18 @@ function fallbackCopy(locale: string): PublicReferralCopy | null {
       originalLanguage: "Originalspråk",
     };
   }
-  if (locale === "en") {
-    return {
-      title: "Products from Aipify",
-      subtitle: "Choose the product that fits. Prices are shown without commission.",
-      chooseProduct: "Available products",
-      unavailableTitle: "This sales link is not available",
-      unavailableBody: "This sales link is invalid or no longer active.",
-      unavailableHome: "Back to Aipify",
-      merchantTitle: "Products from this company",
-      merchantSubtitle: "Choose a published product. Commission details are not shown here.",
-      openProduct: "View product",
-      originalLanguage: "Original language",
-    };
-  }
-  return null;
+  return {
+    title: "Products from Aipify",
+    subtitle: "Choose the product that fits. Prices are shown without commission.",
+    chooseProduct: "Available products",
+    unavailableTitle: "This sales link is not available",
+    unavailableBody: "This sales link is invalid or no longer active.",
+    unavailableHome: "Back to Aipify",
+    merchantTitle: "Products from this company",
+    merchantSubtitle: "Choose a published product. Commission details are not shown here.",
+    openProduct: "View product",
+    originalLanguage: "Original language",
+  };
 }
 
 function completeCopy(section: Partial<PublicReferralCopy> | undefined): PublicReferralCopy | null {
@@ -104,15 +101,13 @@ function completeCopy(section: Partial<PublicReferralCopy> | undefined): PublicR
   return copy;
 }
 
-async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy | null> {
-  if (!locale) return null;
+async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCopy> {
   const base = locale.split("-")[0]?.toLowerCase() ?? "";
   const dictionaryLocale = isValidLocale(locale)
     ? locale
     : isValidLocale(base)
       ? base
-      : "";
-  if (!dictionaryLocale) return null;
+      : "en";
   const fallback = fallbackCopy(dictionaryLocale);
   try {
     const dict = await getCustomerAppDictionaryForSplits(dictionaryLocale as Locale, [
@@ -128,11 +123,9 @@ async function loadPublicReferralCopy(locale: string): Promise<PublicReferralCop
       }
     ).customerApp;
     const chrome = completeCopy(section?.salesPartnerCommercial?.publicReferral) ?? fallback;
-    if (!chrome) return null;
     const originalLanguage = String(
-      section?.portalStructure?.knowledge?.originalMarked ?? chrome.originalLanguage ?? "",
-    ).trim();
-    if (!originalLanguage) return null;
+      section?.portalStructure?.knowledge?.originalMarked ?? chrome.originalLanguage ?? fallback.originalLanguage,
+    ).trim() || fallback.originalLanguage;
     return { ...chrome, originalLanguage };
   } catch {
     return fallback;
@@ -197,7 +190,6 @@ export default async function PublicReferralTokenPage({
   }
 
   const labels = await loadPublicReferralCopy(locale);
-  if (!labels) notFound();
 
   if (kind === "merchant_referral") {
     const merchantCards = await listPublicMerchantReferralProducts(token);

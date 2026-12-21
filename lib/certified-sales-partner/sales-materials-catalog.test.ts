@@ -42,5 +42,8 @@ describe("sales-materials-catalog", () => {
     assert.equal(fallback.every((row) => row.usedFallback === true && row.sourceLocale === "en"), true);
     const norwegian = listPublishedSalesCopy({ productKey: "kompis_web", locale: "nb-NO" });
     assert.equal(norwegian.every((row) => row.usedFallback === false && row.sourceLocale === "no"), true);
+    const omitted = listPublishedSalesCopy({ productKey: "kompis_web" });
+    assert.ok(omitted.length > 0);
+    assert.equal(omitted.every((row) => row.sourceLocale === "en"), true);
   });
 });

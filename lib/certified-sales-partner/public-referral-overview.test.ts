@@ -55,6 +55,12 @@ assert.equal(classifyPublicReferralToken("../evil"), "invalid");
     allowedProductKeys: ["kompis_web"],
   });
   assert.ok(unknownLocaleCards.length >= 1);
+  const omittedLocaleCards = buildCspPublicReferralProductCards({
+    code: "csp-e31836d28c3b",
+    allowedProductKeys: ["kompis_web"],
+  });
+  assert.ok(omittedLocaleCards.length >= 1);
+  assert.equal(omittedLocaleCards[0]?.descriptionSourceLocale, "en");
   assert.equal(unknownLocaleCards[0]?.descriptionUsedFallback, true);
   assert.equal(unknownLocaleCards[0]?.descriptionSourceLocale, "en");
   assert.equal(
