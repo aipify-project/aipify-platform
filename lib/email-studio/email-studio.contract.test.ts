@@ -215,6 +215,13 @@ const translate = buildEmailStudioKompisSuggestion({
 });
 assert.equal(translate.provider, "mock");
 assert.match(translate.suggested, /\[NO draft\]/);
+const missingTranslateLocale = buildEmailStudioKompisSuggestion({
+  action: "translate",
+  field: "body",
+  text: "Welcome to the seller program.",
+});
+assert.equal(missingTranslateLocale.suggested, "Welcome to the seller program.");
+assert.doesNotMatch(missingTranslateLocale.suggested, /\[EN draft\]/);
 assert.equal(translate.paidActivated, false);
 assert.equal(emailStudioKompisProviderContract().executesPaidCalls, false);
 assert.equal(emailStudioKompisProviderContract().compileTimePaidActivated, false);

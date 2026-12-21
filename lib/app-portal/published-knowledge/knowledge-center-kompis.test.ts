@@ -596,4 +596,43 @@ const partnerCommsQueue = readFileSync(
 assert.doesNotMatch(partnerCommsQueue, /language \?\? "en"/);
 assert.match(partnerCommsQueue, /missing_locale_copy/);
 
+const emailStudioKompisAssist = readFileSync(
+  join(process.cwd(), "lib/email-studio/kompis-assist.ts"),
+  "utf8",
+);
+const emailStudioPaidCompletion = readFileSync(
+  join(process.cwd(), "lib/email-studio/kompis-paid-completion.ts"),
+  "utf8",
+);
+assert.doesNotMatch(emailStudioKompisAssist, /targetLocale \?\? "en"/);
+assert.doesNotMatch(emailStudioPaidCompletion, /targetLocale \?\? "en"/);
+assert.match(emailStudioPaidCompletion, /missing_locale_copy/);
+
+const appProductMediaSignedUrl = readFileSync(
+  join(process.cwd(), "app/api/app/products/media/signed-url/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(appProductMediaSignedUrl, /: "en"/);
+assert.match(appProductMediaSignedUrl, /getLocale/);
+
+const websitePreviewRoute = readFileSync(
+  join(process.cwd(), "app/api/app/website/preview/route.ts"),
+  "utf8",
+);
+const websiteRollbackPreviewRoute = readFileSync(
+  join(process.cwd(), "app/api/app/website/rollback/preview/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(websitePreviewRoute, /: "en"/);
+assert.doesNotMatch(websiteRollbackPreviewRoute, /: "en"/);
+assert.match(websitePreviewRoute, /getLocale/);
+assert.match(websiteRollbackPreviewRoute, /getLocale/);
+
+const pageStudioGenerateRoute = readFileSync(
+  join(process.cwd(), "app/api/app/website/page-studio/generate/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(pageStudioGenerateRoute, /: "en"/);
+assert.match(pageStudioGenerateRoute, /getLocale/);
+
 console.log("knowledge-center-kompis.test.ts: ok");

@@ -88,6 +88,7 @@ export type IntelligentGenerationResult =
         | "forbidden_markup"
         | "intent_required"
         | "organization_required"
+        | "locale_required"
         | "generation_failed";
     };
 
@@ -240,7 +241,10 @@ export function generateIntelligentWebsiteFromIntent(
     return { ok: false, reason: "forbidden_markup" };
   }
 
-  const defaultLocale = (input.defaultLocale?.trim() || "en").slice(0, 12);
+  const defaultLocale = (input.defaultLocale?.trim() || "").slice(0, 12);
+  if (!defaultLocale) {
+    return { ok: false, reason: "locale_required" };
+  }
   const locales = (
     input.locales?.length ? [...input.locales] : [defaultLocale]
   )

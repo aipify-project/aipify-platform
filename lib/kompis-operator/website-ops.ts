@@ -226,8 +226,8 @@ export function buildWebsiteLocaleCoverage(pages: Array<Record<string, unknown>>
     activeLocales,
     pagesPerLocale: counts,
     missingTranslations: missing,
-    fallbackStatus: "central_english_fallback",
-    defaultLocale: activeLocales.includes("en" as never) ? "en" : activeLocales[0] ?? "en",
+    fallbackStatus: "missing_translation",
+    defaultLocale: "",
     localeGaps: missing.length,
   };
 }

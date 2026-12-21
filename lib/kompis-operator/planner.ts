@@ -552,15 +552,15 @@ export function planKompisOperatorRequestDeterministic(rawRequest: string): Komp
     const hints = extractWebsiteContentHints(request);
     safeInputArg = {
       customerIntent: request.trim().slice(0, 2000),
-      locale: hints.locale ?? "en",
-      defaultLocale: hints.locale ?? "en",
+      locale: hints.locale ?? "",
+      defaultLocale: hints.locale ?? "",
     };
   } else if (matched.intent === "website_page_draft") {
     const hints = extractWebsiteContentHints(request);
     if (hints.path || hints.locale || hints.title) {
       safeInputArg = {
         path: hints.path,
-        locale: hints.locale ?? "en",
+        locale: hints.locale ?? "",
         title: hints.title,
         text: hints.text,
         excludeHomepage: true,

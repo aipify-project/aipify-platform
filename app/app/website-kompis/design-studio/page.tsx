@@ -18,6 +18,7 @@ import {
   resolveDesignPackEntitlement,
   type DesignStudioThemeId,
 } from "@/lib/kompis-design-pack";
+import { resolveProductCatalogLocale } from "@/lib/product-catalog/catalog-locale";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -64,13 +65,11 @@ export default async function KompisDesignStudioPage({ searchParams }: PageProps
 
   // Per-site Design Pack only — org product key alone never unlocks premium.
   // Agent 1 must project entitledInstallIds after verified payment.
-  const catalogLocale =
-    locale === "no" || locale === "sv" || locale === "da" || locale === "pl" || locale === "uk" || locale === "es"
-      ? locale
-      : "en";
+  const catalogLocale = resolveProductCatalogLocale(locale);
   let activeProductKeys: string[] | null = null;
   let hasActiveKompisWeb: boolean | null = null;
   try {
+    if (!catalogLocale) throw new Error("catalog_locale_unavailable");
     const catalog = await loadAppSoftwareCatalog(catalogLocale);
     activeProductKeys = [...catalog.activeProductKeys];
     hasActiveKompisWeb =

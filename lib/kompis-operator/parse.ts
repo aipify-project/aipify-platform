@@ -36,7 +36,7 @@ export function parseCreateConversationInput(body: unknown):
   | { ok: false; code: string } {
   const raw = record(body) ?? {};
   const title = text(raw.title) ?? "Kompis";
-  const locale = text(raw.locale) ?? "en";
+  const locale = text(raw.locale) ?? "";
   if (title.length > 120) return { ok: false, code: "invalid_title" };
   if (locale.length > 16) return { ok: false, code: "invalid_locale" };
   return { ok: true, title, locale };

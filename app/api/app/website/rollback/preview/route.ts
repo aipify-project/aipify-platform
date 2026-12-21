@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireReadyAppPortalContext } from "@/lib/tenant/app-portal-route-access";
 import { assertKompisOperatorRateLimit } from "@/lib/kompis-operator/rate-limit";
 import { mapKompisOperatorRpcError } from "@/lib/kompis-operator/parse";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createWebsiteVersionPreview } from "@/lib/website-cms/preview";
 
 const headers = { "Cache-Control": "no-store" };
@@ -48,7 +49,16 @@ export async function POST(request: Request) {
         { status: 400, headers },
       );
     }
-    const locale = typeof body.locale === "string" && body.locale.trim() ? body.locale.trim() : "en";
+    const locale =
+      typeof body.locale === "string" && body.locale.trim()
+        ? body.locale.trim()
+        : await getLocale();
+    if (!locale) {
+      return NextResponse.json(
+        { error: "Preview locale is required.", code: "missing_locale_copy" },
+        { status: 400, headers },
+      );
+    }
 
     const result = await createWebsiteVersionPreview(supabase, targetVersionId, locale);
     if (!result.ok) {

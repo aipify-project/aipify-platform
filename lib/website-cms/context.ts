@@ -59,7 +59,7 @@ export async function resolveWebsiteCmsContext(supabase: SupabaseClient): Promis
               (website.status as "provisioned" | "ready" | "attention" | "archived") ?? "provisioned",
             domainId: typeof website.domain_id === "string" ? website.domain_id : null,
             installationId: typeof website.installation_id === "string" ? website.installation_id : null,
-            defaultLocale: typeof website.default_locale === "string" ? website.default_locale : "en",
+            defaultLocale: typeof website.default_locale === "string" ? website.default_locale : "",
             activeLocales: asStringArray(website.active_locales),
             currentVersionId:
               typeof website.current_version_id === "string" ? website.current_version_id : null,
@@ -124,7 +124,7 @@ export async function resolvePublicWebsiteActiveVersion(
             return {
               pageId: String(p.page_id ?? p.id ?? ""),
               path: typeof p.path === "string" ? p.path : "/",
-              locale: typeof p.locale === "string" ? p.locale : "en",
+              locale: typeof p.locale === "string" ? p.locale : "",
               revisionNumber: Number(p.revision_number ?? 0),
               title: typeof p.title === "string" ? p.title : "",
               content: asRecord(p.content),
@@ -135,7 +135,7 @@ export async function resolvePublicWebsiteActiveVersion(
         : [],
       extras: Array.isArray(manifestRaw.extras) ? manifestRaw.extras.map(asRecord) : [],
       locales: asStringArray(manifestRaw.locales),
-      defaultLocale: typeof manifestRaw.default_locale === "string" ? manifestRaw.default_locale : "en",
+      defaultLocale: typeof manifestRaw.default_locale === "string" ? manifestRaw.default_locale : "",
       generatedAt: typeof manifestRaw.generated_at === "string" ? manifestRaw.generated_at : null,
     },
     contentChecksum: typeof row.content_checksum === "string" ? row.content_checksum : undefined,

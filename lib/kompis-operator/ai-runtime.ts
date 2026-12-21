@@ -11,6 +11,7 @@ import {
   resolveKompisHealthProfile,
   resolveKompisPlannerProfile,
 } from "./model-profiles";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { buildKompisSystemPromptV3, KOMPIS_AI_SYSTEM_PROMPT_VERSION } from "./prompt";
 import {
   getKompisAiSecretPresence,
@@ -267,7 +268,10 @@ export async function requestKompisAiPlan(
             messages: [
               {
                 role: "system",
-                content: buildKompisSystemPromptV3({ allowlistedToolKeys: toolKeys }),
+                content: buildKompisSystemPromptV3({
+                  locale: await getLocale().catch(() => ""),
+                  allowlistedToolKeys: toolKeys,
+                }),
               },
               { role: "user", content: redacted },
             ],
