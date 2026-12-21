@@ -499,10 +499,21 @@ Approved overview leaves application-status layout.
 Help, messages, templates, leads, customers, sales list use native APP headings.
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
+List loading uses AipifyLoader rather than an empty card.
+Sales Partner display names and public destination /sales-partner are ready for Core keys
+sales_partner and sales_partner_commercial. Agent 2 does not publish SALE catalog rows.
+
+V7-SALE | Production csp_sales_products read-only 2026-12-21
+kompis_web and kompis_bedrift: published true, publish_sale true.
+sales_partner: published false, publish_sale false.
+sales_partner_commercial: published false, publish_app true, publish_sale false.
+Seller products omit Sales Partner until Core SALE publication. Agent 1 owns three-product seller activation.
+Live overview RPC still lists where published. Protected SQL is not applied by Agent 2.
 
 V7 remaining open gates:
   Authenticated owner APP/Platform E2E NOT_RUN.
   Agent 1 three-product checkout PR 1377 and protected activation YES.
+  Agent 1/Product Center SALE publication for Sales Partner.
   Agent 3 support/KC/messages/paid translation.
   Agent 7 Academy/cert/materials.
   Paid KC translation YES missing.

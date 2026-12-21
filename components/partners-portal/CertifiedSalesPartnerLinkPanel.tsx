@@ -11,6 +11,7 @@ import {
   isCspSocialPlatform,
   type CspSocialPlatform,
 } from "@/lib/certified-sales-partner/social-share";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { CspSocialPlatformPicker, type CspSocialPickerLabels } from "./CspSocialPlatformPicker";
 import {
@@ -284,6 +285,7 @@ export function CertifiedSalesPartnerLinkPanel({
       {tab === "mine" ? (
       <section className="rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-6 shadow-sm">
         <h2 className="text-lg font-semibold">{labels.existingTitle}</h2>
+        {linksState.phase === "loading" ? <AipifyLoader centered /> : null}
         {linksState.phase === "unavailable" ? (
           <p className="mt-3 text-sm text-[color:var(--aipify-text-secondary)]">{labels.failClosed}</p>
         ) : null}

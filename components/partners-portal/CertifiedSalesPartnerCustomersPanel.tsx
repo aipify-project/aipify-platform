@@ -27,6 +27,7 @@ import {
   useCspList,
   type CspStatusLabels,
 } from "./CertifiedSalesPartnerPortalPanels";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
 
@@ -42,6 +43,7 @@ export type CspCustomersLabels = {
   /** Sale status labels (reused from the sales list). */
   saleStatus: CspStatusLabels;
   productCol: string;
+  unknownProduct: string;
   statusCol: string;
   qualificationCol: string;
   periodsCol: string;
@@ -127,6 +129,7 @@ export function CertifiedSalesPartnerCustomersPanel({
       <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.qualificationNote}</p>
 
       <div className="mt-4">
+        {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
 
         {state.phase === "ready" && rows.length === 0 ? (
@@ -210,7 +213,10 @@ export function CertifiedSalesPartnerCustomersPanel({
                         qual === "qualified" && row.snapshotAmount !== null && row.snapshotCurrency !== null;
                       return (
                         <tr key={row.id ?? index}>
-                          <td className={TD}>{(row.productKey && (productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) || "—"}</td>
+                          <td className={TD}>
+                            {(row.productKey && (productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                              labels.unknownProduct}
+                          </td>
                           <td className={TD}>{lookup(labels.saleStatus, row.status)}</td>
                           <td className={TD}>
                             <Pill kind={qual === "qualified" ? "ok" : qual === "not_qualified" ? "warn" : "info"}>

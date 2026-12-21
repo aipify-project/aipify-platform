@@ -47,6 +47,9 @@ assert.match(read("app/app/sales-partner/customers/page.tsx"), /renderAppSellerS
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /customersQualificationNote/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /hideHeader/);
 assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /hideHeader/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"), /AipifyLoader/);
+assert.match(read("lib/certified-sales-partner/attribution-policy.ts"), /sales_partner_commercial/);
+assert.match(read("lib/certified-sales-partner/product-catalog-display.ts"), /sales_partner_commercial/);
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /hideHeader/);
 assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /renderAppSellerSection/);

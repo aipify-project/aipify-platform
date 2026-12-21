@@ -279,13 +279,15 @@ export function cspProductDisplayName(key: string | null | undefined, locale: st
   if (!productKey) return null;
   const catalog = CSP_CATALOG_PRODUCTS.find((product) => product.key === productKey);
   if (catalog) return pickLocale(catalog.title, locale);
-  if (productKey === "sales_partner") return pickLocale(SALES_PARTNER_DISPLAY_TITLE, locale);
+  if (productKey === "sales_partner" || productKey === "sales_partner_commercial") {
+    return pickLocale(SALES_PARTNER_DISPLAY_TITLE, locale);
+  }
   return null;
 }
 
 export function cspProductDisplayNameMap(locale: string): Record<string, string> {
   const map: Record<string, string> = {};
-  for (const key of [...CSP_CATALOG_PRODUCT_KEYS, "sales_partner"]) {
+  for (const key of [...CSP_CATALOG_PRODUCT_KEYS, "sales_partner", "sales_partner_commercial"]) {
     const title = cspProductDisplayName(key, locale);
     if (title) map[key] = title;
   }

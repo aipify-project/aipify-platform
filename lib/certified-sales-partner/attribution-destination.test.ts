@@ -6,6 +6,8 @@ test("destination: known products map to allowlisted paths; unknown fails closed
   assert.equal(resolveCspProductDestination("kompis_web"), "/");
   assert.equal(resolveCspProductDestination("kompis-web"), "/");
   assert.equal(resolveCspProductDestination("kompis_bedrift"), "/book-demo");
+  assert.equal(resolveCspProductDestination("sales_partner"), "/sales-partner");
+  assert.equal(resolveCspProductDestination("sales_partner_commercial"), "/sales-partner");
   assert.equal(resolveCspProductDestination("aipify_voice"), null);
   assert.equal(resolveCspProductDestination("https://evil.example"), null);
   assert.equal(resolveCspProductDestination(null), null);
@@ -25,4 +27,12 @@ test("public link path is remapped from the Core placeholder and fail-closed for
   );
   assert.equal(buildCspPublicLinkPath({ code: "bad", productKey: "kompis_web", channel: "email" }), null);
   assert.equal(buildCspPublicLinkPath({ code: "csp-0123456789ab", productKey: "aipify_voice", channel: "email" }), null);
+  assert.equal(
+    buildCspPublicLinkPath({
+      code: "csp-0123456789ab",
+      productKey: "sales_partner_commercial",
+      channel: "email",
+    }),
+    "/p/csp-0123456789ab/sales_partner_commercial?channel=email",
+  );
 });

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { CspPendingStatus } from "@/lib/certified-sales-partner/portal-gate";
 import { buildCspLoginUrl } from "@/lib/certified-sales-partner/registration-outcome";
 import {
@@ -77,7 +78,12 @@ function WorkspaceBody({ labels, children }: Props) {
 
   return (
     <div className="space-y-5">
-      {state === "loading" ? <p className="sr-only">{labels.loading}</p> : null}
+      {state === "loading" ? (
+        <>
+          <p className="sr-only">{labels.loading}</p>
+          <AipifyLoader centered />
+        </>
+      ) : null}
 
       {state === "closed" ? (
         <section

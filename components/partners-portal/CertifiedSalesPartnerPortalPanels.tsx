@@ -138,6 +138,7 @@ export type CspSalesLabels = {
   title: string;
   intro: string;
   productCol: string;
+  unknownProduct: string;
   statusCol: string;
   intervalCol: string;
   intervalMonthly: string;
@@ -1081,6 +1082,7 @@ export function CertifiedSalesPartnerSalesPanel({
         </>
       )}
       <div className="mt-4">
+        {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
         {state.phase === "ready" && state.rows.length === 0 ? (
           emptyModel ? (
@@ -1118,7 +1120,10 @@ export function CertifiedSalesPartnerSalesPanel({
                           : labels.intervalUnknown;
                   return (
                     <tr key={row.id ?? index}>
-                      <td className={TD}>{(row.productKey && (names[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) || "—"}</td>
+                      <td className={TD}>
+                        {(row.productKey && (names[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                          labels.unknownProduct}
+                      </td>
                       <td className={TD}>
                         <Pill kind={earned ? "ok" : bad ? "warn" : "info"}>{lookup(labels.status, presented.status)}</Pill>
                       </td>
@@ -1189,6 +1194,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
         </h2>
         <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
         <div className="mt-4">
+          {state.phase === "loading" ? <AipifyLoader centered /> : null}
           {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
           {state.phase === "ready" && state.rows.length === 0 ? (
             <EmptyState title={labels.emptyTitle} body={labels.emptyBody} />

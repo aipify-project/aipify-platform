@@ -78,6 +78,7 @@ test("personal link keeps the seller code and an allowlisted language", () => {
   appendAllowlistedShareLocale(target, "de");
   assert.equal(target.searchParams.get("lang"), "de");
   assert.equal(isCspShareLocale("uk"), true);
+  assert.equal(resolveCspProductDestination("sales_partner"), "/sales-partner");
   assert.equal(resolveCspProductDestination("aipify_voice"), null);
   assert.equal(buildCspPublicLinkPath({ code: "csp-0123456789ab", productKey: "aipify_voice", channel: "referral_link" }), null);
 });

@@ -25,6 +25,7 @@ import {
   useCspList,
   type CspStatusLabels,
 } from "./CertifiedSalesPartnerPortalPanels";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
 
@@ -43,6 +44,7 @@ export type CspLeadsLabels = {
   channelCol: string;
   stageCol: string;
   productCol: string;
+  unknownProduct: string;
   registeredCol: string;
   expiresCol: string;
   noSaleYet: string;
@@ -122,6 +124,7 @@ export function CertifiedSalesPartnerLeadsPanel({
       )}
 
       <div className="mt-4">
+        {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
 
         {state.phase === "ready" && rows.length === 0 ? (
@@ -210,7 +213,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                           <td className={TD}>
                             {row.productKey ? (
                               <>
-                                {productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale) ?? "—"}
+                                {productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale) ?? labels.unknownProduct}
                                 {row.saleStatus ? (
                                   <span className="block text-xs text-[color:var(--aipify-text-muted)]">
                                     {lookup(labels.saleStatus, row.saleStatus)}
