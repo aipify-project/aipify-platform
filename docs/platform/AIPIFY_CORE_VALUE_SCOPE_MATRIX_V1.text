@@ -437,7 +437,11 @@ V7 ADDENDUM — APPROVED SELLER PRODUCTION FUNCTIONAL CLOSURE
 Date: 2026-12-21
 Assignment: AIPIFY_V7_APPROVED_SELLER_COMPLETE_PRODUCTION_FUNCTIONAL_CLOSURE
 Candidate branch: agent2/v7-approved-seller-app-status
-PR: 1372. Not claimed LIVE on this addendum.
+PR 1372 merged 2026-12-21 06:37 UTC as d6f2cd6c9. Both Production Vercel projects completed.
+PR 1402 merged 2026-12-21 06:50 UTC as 5ec11a5e5. Both Production Vercel projects completed.
+Aliases aipify.ai dpl_B1zam4WDjQ1VjKuR6Hc4Us1MjmWg and app.aipify.ai dpl_8wwjizbiQUBkJqaG9KdVLsekyNRD served that SHA.
+Agent 1 PR 1404 merged 2026-12-21 07:02 UTC as b2b078490 and set family product names to Kompis Web / Kompis Bedrift in every locale.
+Authenticated Production retest remains NOT_RUN.
 OVERALL_COMPLETE remains NO.
 ================================================================================
 
@@ -458,7 +462,7 @@ Source: growth_partner_app_profiles + resolvePersonalSellerJourney.
 Seller-only without paid APP plan: account type Selger, status Godkjent, certification Gjenstår.
 Do not map that context to Pakke Ikke tildelt / Status Ikke konfigurert.
 Dual role keeps the real subscription separately.
-Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+LIVE on PR 1372 / 5ec11a5e5. Authenticated Production retest NOT_RUN.
 
 V7-HOME | APP /app | organization, products, attention
 Organization uses workspace/applicant company, not recruiter.
@@ -467,29 +471,29 @@ Seller-only unowned Kompis Web / Kompis Bedrift show unavailable, not data-unava
 Alt i orden only when no remaining seller action and product reads are verified.
 Billing quick actions hidden for seller-only without paid plan.
 Home greeting uses the browser local hour. Dashboard last-updated time uses the browser timezone.
-Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+LIVE on PR 1372 / 5ec11a5e5. Authenticated Production retest NOT_RUN.
 
 V7-DASHBOARD | APP /app/dashboard | Selgerpanel
 Personal seller context uses Selgerpanel / Åpne selgerpanel.
 Paid merchant product name Sales Partner stays on merchant surfaces.
 Seller panel remains visible when personal seller context is approved even if economy KPIs are unread; unread KPIs stay unavailable, not 0.
-Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+LIVE on PR 1372 / 5ec11a5e5. Authenticated Production retest NOT_RUN.
 
 V7-PROFILE | APP /app/profile | status, recruiter, package
 SEL/AIP refs, recruiter, localized seller status and certification.
 AIP is labeled as the customer number. SEL remains the application reference.
 Package/license stay separate from seller approval. Pending is not used as package text after approval.
-Candidate code on PR 1372. Authenticated Production retest NOT_RUN.
+LIVE on PR 1372 / 5ec11a5e5. Authenticated Production retest NOT_RUN.
 
 V7-C360 | Platform Customer 360 | personal seller relation
 Source: growth_partner_app_profiles.organization_id = customer id.
 Does not use attribution fields. Merchant Sales Partner license remains a separate block.
-Candidate code on PR 1372. Authenticated Platform retest NOT_RUN.
+LIVE on PR 1372 / 5ec11a5e5. Authenticated Platform retest NOT_RUN.
 
 V7-KPI | Platform seller register | approved count
 Approved includes approved noncertified public applications and does not double-count CSP mirrors.
 Unknown stays notReported. Counts are not hardcoded.
-Candidate code on PR 1372. Authenticated Platform retest NOT_RUN.
+LIVE on PR 1372 / 5ec11a5e5. Authenticated Platform retest NOT_RUN.
 
 V7-STORE | APP /app/explore | monthly vs annual
 Canonical store remains /app/explore. Annual savings only on annual interval.
@@ -505,8 +509,10 @@ Leads, customers, and sales lists use APP empty copy. Partner hero duplicates ar
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
 APP commission explainer monthly, yearly, one-time, and renewal cards follow published terms rather than a universal rate.
-Seller product names follow locale companion naming: Kompis in no/sv/da, Buddy in en/es/pl/uk.
-Certificate product names use the same locale companion names. Academy course mapping remains Agent 7.
+Seller product names follow Agent 1 family naming: Kompis Web and Kompis Bedrift in every locale.
+PR 1402 restored Buddy family titles in en/es/pl/uk. Agent 1 PR 1404 then set Kompis family names in every locale and is LIVE on b2b078490.
+English APP store titles and seller grow cards now use those same family names. Companion helper names stay Kompis in no/sv/da and Buddy elsewhere.
+Certificate product names use the same family product names. Academy course mapping remains Agent 7.
 List loading uses AipifyLoader rather than an empty card.
 Portal-dependent list panels keep the loader while the seller session is still loading.
 Approved seller customers KPI uses the distinct customer count, not sale-row length.
@@ -526,9 +532,11 @@ Seller product family headings keep space between the product name and the certi
 APP sidebar navigation keeps extra bottom space so the last items remain reachable.
 
 V7-SALE | Production csp_sales_products read-only 2026-12-21
-kompis_web and kompis_bedrift: published true, publish_sale true.
-sales_partner: published false, publish_sale false.
+Reconfirmed read-only 2026-12-21 after PR 1372/1402:
+kompis_web and kompis_bedrift: published true, publish_sale true, publish_app true.
+sales_partner: published false, publish_sale false, publish_app false.
 sales_partner_commercial: published false, publish_app true, publish_sale false.
+Approved seller profile remains approved / certification pending. Same identity. Agent 2 did not write Production.
 Seller products omit Sales Partner until Core SALE publication. Agent 1 owns three-product seller activation.
 Live overview RPC still lists where published. Protected SQL is not applied by Agent 2.
 
