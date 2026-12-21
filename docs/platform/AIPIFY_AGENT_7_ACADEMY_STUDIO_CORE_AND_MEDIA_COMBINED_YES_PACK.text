@@ -43,6 +43,17 @@ ROLLBACK
   supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
   SHA256 b35bea4b20e6fe5c57ca6c39560a92d75dba288546b4459b4c652fcba850ecf4
 
+GitHub commit SHA
+  d55e93af2e57c913c21c6899366c76edfe36b235
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/supabase/candidates/20261221060000_academy_studio_media_storage_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/supabase/candidates/20261221060000_academy_studio_media_storage_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/d55e93af2e57c913c21c6899366c76edfe36b235/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
+
 Proposed tokens, unused until the owner quotes them exactly:
   YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
   YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
