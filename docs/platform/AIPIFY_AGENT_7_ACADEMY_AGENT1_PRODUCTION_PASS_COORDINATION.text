@@ -81,7 +81,8 @@ A4 AND PUBLIC QR 21.12.2026
 ================================================================================
 A4 print layout and locale copy PASS on fixture PDFs.
 Public Production QR verified the existing passed certificate as revoked.
-Pending applicant certificate download remained Forbidden.
-No Production certificate was issued. Pending application unchanged.
-Approved seller live A4 download and a valid company QR remain PARTIAL.
-OVERALL_COMPLETE=false
+Earlier pending applicant certificate download remained Forbidden.
+Later approved-seller download returned 403 because no certification was passed.
+No Production certificate was issued. Agent 7 did not change the owner
+seller application. Approved seller live A4 download and a valid company QR
+remain PARTIAL. OVERALL_COMPLETE=false
