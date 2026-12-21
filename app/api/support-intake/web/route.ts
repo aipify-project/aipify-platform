@@ -150,16 +150,6 @@ export async function POST(request: NextRequest) {
       (typeof body.locale === "string" && body.locale.trim()) ||
       (typeof body.preferred_locale === "string" && body.preferred_locale.trim()) ||
       "";
-    if (explicitRequestedLocale && !matchCustomerActiveLocale(explicitRequestedLocale)) {
-      return NextResponse.json(
-        {
-          error: "unsupported_locale",
-          code: "unsupported_locale",
-          ...getSupportIntakeGateState(),
-        },
-        { status: 400, headers: NO_STORE },
-      );
-    }
 
     const gate = getSupportIntakeGateState();
     const idempotencyKey = readSupportIntakeIdempotencyKey(body);
