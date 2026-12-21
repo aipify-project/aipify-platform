@@ -76,10 +76,17 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     "app/api/platform-knowledge-evolution/locales/route.ts",
     "components/partners-portal/CertifiedSalesPartnerEmailTemplatesPanel.tsx",
     "components/partners-portal/CertifiedSalesPartnerMarketingCenter.tsx",
+    "components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx",
+    "components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx",
+    "lib/global-language-center/fetch-active-locales-client.ts",
   ];
   for (const file of files) {
     const source = readFileSync(join(process.cwd(), file), "utf8");
-    assert.match(source, /loadAuthoritativeActiveLocales|\/api\/global-language-center\/active-locales/, file);
+    assert.match(
+      source,
+      /loadAuthoritativeActiveLocales|\/api\/global-language-center\/active-locales|fetchClientActiveLocales/,
+      file,
+    );
   }
   const activeLocalesRoute = readFileSync(
     join(process.cwd(), "app/api/global-language-center/active-locales/route.ts"),

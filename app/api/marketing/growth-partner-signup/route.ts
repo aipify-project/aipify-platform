@@ -110,7 +110,7 @@ export async function POST(request: Request) {
     }
 
     const preferredLocale = resolveGpSellerEmailLocale(
-      sanitize(body.preferred_locale, 8) ?? sanitize(body.locale, 8) ?? request.headers.get("accept-language"),
+      sanitize(body.preferred_locale, 16) ?? sanitize(body.locale, 16) ?? request.headers.get("accept-language"),
     );
 
     const payload = {

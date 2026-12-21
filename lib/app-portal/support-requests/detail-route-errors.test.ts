@@ -36,5 +36,6 @@ assert.match(detailPanel, /loadFailed/);
 assert.match(detailPanel, /labels.loadErrorBody/);
 assert.match(detailPanel, /labels.retry/);
 assert.match(detailPanel, /HomeKompisHelpButton/);
+assert.match(detailPanel, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
 
 console.log("detail-route-errors.test.ts: ok");

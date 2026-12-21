@@ -35,6 +35,20 @@ test("decision mail prefers stored application locale, then recipient APP locale
     "da",
   );
   assert.equal(resolveRecipientDecisionEmailLocale({}), null);
+  assert.equal(
+    resolveRecipientDecisionEmailLocale({
+      applicationPreferredLocale: "de",
+      userPreferredLocale: "no",
+    }),
+    "de",
+  );
+  assert.equal(
+    resolveRecipientDecisionEmailLocale({
+      applicationPreferredLocale: "not a locale",
+      userPreferredLocale: "sv",
+    }),
+    "sv",
+  );
 });
 
 test("decision mail source never uses admin browser locale or silent preferredLocale fallback", () => {

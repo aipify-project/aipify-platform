@@ -68,6 +68,13 @@ import {
 } from "@/lib/email-studio";
 import { resolveEmailStudioCompanyIdentity } from "@/lib/email-studio/company-identity";
 import { getCustomerActiveLocaleDefinitions } from "@/lib/i18n/customer-active-locale-registry";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
+
+type StudioLocaleOption = {
+  locale: string;
+  nativeLabel: string;
+  flagSrc: string | null;
+};
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -99,8 +106,17 @@ function updateSectionContent(
 export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) {
   const studio = labels.emailStudio;
   const merchantTemplates = useMemo(() => listMerchantProgramEmailTemplates(), []);
-  const localeDefs = useMemo(() => getCustomerActiveLocaleDefinitions(), []);
-  const localeCounts = useMemo(() => buildEmailStudioLibraryLocaleCounts(), []);
+  const [localeDefs, setLocaleDefs] = useState<StudioLocaleOption[]>(() =>
+    getCustomerActiveLocaleDefinitions().map((def) => ({
+      locale: def.locale,
+      nativeLabel: def.nativeLabel,
+      flagSrc: def.flagSrc,
+    })),
+  );
+  const localeCounts = useMemo(
+    () => buildEmailStudioLibraryLocaleCounts(localeDefs.map((def) => def.locale)),
+    [localeDefs],
+  );
   const [mode, setMode] = useState<StudioMode>("library");
   const [selected, setSelected] = useState(merchantTemplates[0]?.key ?? "");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
@@ -127,6 +143,23 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     Array<{ id: string; versionStatus: string; revision: string; subject: string; updatedAt: string }>
   >([]);
   const [restoreConfirmOpen, setRestoreConfirmOpen] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      setLocaleDefs(
+        locales.map((row) => ({
+          locale: row.id,
+          nativeLabel: row.nativeName,
+          flagSrc: row.flagSrc,
+        })),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -702,8 +735,10 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                       : "border border-[color:var(--aipify-border)] bg-white"
                   }`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={def.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                  {def.flagSrc ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={def.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                  ) : null}
                   <span>{def.nativeLabel}</span>
                 </button>
               );
@@ -1587,8 +1622,10 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                         : "border border-[color:var(--aipify-border)] bg-white hover:border-[color:var(--aipify-companion-purple)]/40"
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={def?.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                    {def?.flagSrc ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={def.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                    ) : null}
                     <span>{def?.nativeLabel ?? row.localeId}</span>
                     <span className="rounded-md bg-[color:var(--aipify-surface-muted)] px-1.5 py-0.5 text-xs tabular-nums text-[color:var(--aipify-text-muted)]">
                       {studio.localeCount.replace("{count}", String(row.catalogAvailable))}

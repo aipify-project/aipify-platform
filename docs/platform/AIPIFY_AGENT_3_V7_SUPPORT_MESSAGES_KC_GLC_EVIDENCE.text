@@ -51,6 +51,19 @@ Merge 982602dd650a3326a1dfcbb6909bea24a82ebfbe is contained in later Production-
 Both Vercel projects completed on that successor SHA.
 Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact and support requests 307 to login; aipify.ai 200.
 
+#1386 LIVE
+Merge 70cf003a04e0649b31ebd70c7cd604f03c68acc1 is contained in Production-ready main SHA 9c26bdc07771c3bb7cca05b5355e53c7029a3230.
+Both Vercel projects completed on that successor SHA. The merge SHA itself was superseded before Ready.
+Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact, support requests, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
+Production remaining SQL preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present, support paid gate present.
+
+ORDINARY CONTINUATION WHILE PRODUCTION BUILT
+Seller decision and confirmation mail keep a stored well-formed recipient locale and fail closed when localized copy is missing.
+Swedish, Danish, Polish, Ukrainian, and Spanish seller mail status labels are localized.
+Support inbox, create, and detail open Kompis with page context. Seller message empty states open Kompis with the messages title.
+APP email studio and recruitment settings load Global Language Center active locales, with bootstrap fallback when the catalog is unavailable.
+Partner communications copy is localized in no/sv/da/pl/uk/es and no longer uses Growth Partner access wording.
+
 NOT DONE
 Authenticated E2E
 Production apply of Staging-first SQL
