@@ -1,3 +1,4 @@
+import { resolvePublishedKnowledgeLocale } from "./eligibility";
 import type {
   AppPublishedKnowledgeCategory,
   AppPublishedKnowledgeItem,
@@ -80,8 +81,10 @@ export function markPublishedKnowledgeItemLocale(
   item: AppPublishedKnowledgeItem,
   requestedLocale: string,
 ): AppPublishedKnowledgeItem {
-  const requested = requestedLocale.trim().toLowerCase();
-  const articleLocale = (item.locale ?? "").trim().toLowerCase();
+  const requested =
+    resolvePublishedKnowledgeLocale(requestedLocale) ?? requestedLocale.trim().toLowerCase();
+  const articleLocale =
+    resolvePublishedKnowledgeLocale(item.locale) ?? (item.locale ?? "").trim().toLowerCase();
   return {
     ...item,
     translation_missing:

@@ -101,7 +101,7 @@ export async function GET(request: Request) {
         p_limit: 500,
       });
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 503 });
+        return NextResponse.json({ error: "reports_unavailable" }, { status: 503 });
       }
       let rows = asArray<MerchantConversionListRow>(data, "events");
       if (reportType === "refunds") {
@@ -140,7 +140,7 @@ export async function GET(request: Request) {
         p_limit: 500,
       });
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 503 });
+        return NextResponse.json({ error: "reports_unavailable" }, { status: 503 });
       }
       const rows = asArray<MerchantCommissionLedgerRow>(data, "entries");
       const headers = [
@@ -174,7 +174,7 @@ export async function GET(request: Request) {
         p_limit: 500,
       });
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 503 });
+        return NextResponse.json({ error: "reports_unavailable" }, { status: 503 });
       }
       const rows = asArray<MerchantSettlementListRow>(data, "settlements");
       const headers = [
@@ -248,7 +248,7 @@ export async function GET(request: Request) {
       p_limit: 500,
     });
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 503 });
+      return NextResponse.json({ error: "reports_unavailable" }, { status: 503 });
     }
     const events = asArray<MerchantConversionListRow & { product_key?: string }>(data, "events");
     const byProduct = new Map<
@@ -282,7 +282,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "reports_failed", access_state },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
