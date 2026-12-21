@@ -2349,176 +2349,176 @@
           "summary": "Aipify виявив подію з підключеного джерела."
         },
         "activity_change": {
-          "title": "activity change потребує перегляду",
-          "summary": "Підключені джерела повідомили про activity change."
+          "title": "Зміна активності потребує перегляду",
+          "summary": "Підключені джерела повідомили про зміну активності."
         },
         "new_members": {
-          "title": "new members потребує перегляду",
-          "summary": "Підключені джерела повідомили про new members."
+          "title": "Нові учасники потребують перегляду",
+          "summary": "Підключені джерела повідомили про нових учасників."
         },
         "reward_milestone": {
-          "title": "reward milestone потребує перегляду",
-          "summary": "Підключені джерела повідомили про reward milestone."
+          "title": "Етап винагороди потребує перегляду",
+          "summary": "Підключені джерела повідомили про етап винагороди."
         },
         "pending_moderation": {
-          "title": "pending moderation потребує перегляду",
-          "summary": "Підключені джерела повідомили про pending moderation."
+          "title": "Модерація, що очікує, потребує перегляду",
+          "summary": "Підключені джерела повідомили про модерацію, що очікує."
         },
         "reports_requiring_attention": {
-          "title": "reports requiring attention потребує перегляду",
-          "summary": "Підключені джерела повідомили про reports requiring attention."
+          "title": "Звіти, що потребують уваги, потребують перегляду",
+          "summary": "Підключені джерела повідомили про звіти, що потребують уваги."
         },
         "listing_review": {
-          "title": "listing review потребує перегляду",
-          "summary": "Підключені джерела повідомили про listing review."
+          "title": "Перегляд оголошення потребує перевірки",
+          "summary": "Підключені джерела повідомили про оголошення, що очікує перегляду."
         },
         "new_lead": {
-          "title": "new lead потребує перегляду",
-          "summary": "Підключені джерела повідомили про new lead."
+          "title": "Нове звернення потребує перегляду",
+          "summary": "Підключені джерела повідомили про нове звернення."
         },
         "lead_without_follow_up": {
-          "title": "lead without follow up потребує перегляду",
-          "summary": "Підключені джерела повідомили про lead without follow up."
+          "title": "Звернення без подальшого контакту потребує перегляду",
+          "summary": "Підключені джерела повідомили про звернення без подальшого контакту."
         },
         "recommended_follow_up": {
-          "title": "recommended follow up потребує перегляду",
-          "summary": "Підключені джерела повідомили про recommended follow up."
+          "title": "Рекомендований подальший контакт потребує перегляду",
+          "summary": "Підключені джерела повідомили про рекомендований подальший контакт."
         },
         "deal_status_change": {
-          "title": "deal status change потребує перегляду",
-          "summary": "Підключені джерела повідомили про deal status change."
+          "title": "Зміна статусу угоди потребує перегляду",
+          "summary": "Підключені джерела повідомили про зміну статусу угоди."
         },
         "sales_target_deviation": {
-          "title": "sales target deviation потребує перегляду",
-          "summary": "Підключені джерела повідомили про sales target deviation."
+          "title": "Відхилення від цілі продажів потребує перегляду",
+          "summary": "Підключені джерела повідомили про відхилення від цілі продажів."
         },
         "customer_health_warning": {
-          "title": "customer health warning потребує перегляду",
-          "summary": "Підключені джерела повідомили про customer health warning."
+          "title": "Попередження про стан клієнта потребує перегляду",
+          "summary": "Підключені джерела повідомили про попередження щодо стану клієнта."
         },
         "churn_risk": {
-          "title": "churn risk потребує перегляду",
-          "summary": "Підключені джерела повідомили про churn risk."
+          "title": "Ризик відтоку потребує перегляду",
+          "summary": "Підключені джерела повідомили про ризик відтоку."
         },
         "conversion_deviation": {
-          "title": "conversion deviation потребує перегляду",
-          "summary": "Підключені джерела повідомили про conversion deviation."
+          "title": "Відхилення конверсії потребує перегляду",
+          "summary": "Підключені джерела повідомили про відхилення конверсії."
         },
         "overdue_invoice": {
-          "title": "overdue invoice потребує перегляду",
-          "summary": "Підключені джерела повідомили про overdue invoice."
+          "title": "Прострочений рахунок потребує перегляду",
+          "summary": "Підключені джерела повідомили про прострочений рахунок."
         },
         "subscription_change": {
-          "title": "subscription change потребує перегляду",
-          "summary": "Підключені джерела повідомили про subscription change."
+          "title": "Зміна підписки потребує перегляду",
+          "summary": "Підключені джерела повідомили про зміну підписки."
         },
         "forecast_warning": {
-          "title": "forecast warning потребує перегляду",
-          "summary": "Підключені джерела повідомили про forecast warning."
+          "title": "Попередження прогнозу потребує перегляду",
+          "summary": "Підключені джерела повідомили про попередження прогнозу."
         },
         "revenue_deviation": {
-          "title": "revenue deviation потребує перегляду",
-          "summary": "Підключені джерела повідомили про revenue deviation."
+          "title": "Відхилення доходу потребує перегляду",
+          "summary": "Підключені джерела повідомили про відхилення доходу."
         },
         "payment_failure": {
-          "title": "payment failure потребує перегляду",
-          "summary": "Підключені джерела повідомили про payment failure."
+          "title": "Помилка оплати потребує перегляду",
+          "summary": "Підключені джерела повідомили про помилку оплати."
         },
         "payout_attention": {
-          "title": "payout attention потребує перегляду",
-          "summary": "Підключені джерела повідомили про payout attention."
+          "title": "Виплата потребує перегляду",
+          "summary": "Підключені джерела повідомили про виплату, що потребує уваги."
         },
         "reconciliation_issue": {
-          "title": "reconciliation issue потребує перегляду",
-          "summary": "Підключені джерела повідомили про reconciliation issue."
+          "title": "Проблема звірки потребує перегляду",
+          "summary": "Підключені джерела повідомили про проблему звірки."
         },
         "verification_pending": {
-          "title": "verification pending потребує перегляду",
-          "summary": "Підключені джерела повідомили про verification pending."
+          "title": "Перевірка, що очікує, потребує перегляду",
+          "summary": "Підключені джерела повідомили про перевірку, що очікує."
         },
         "access_review_required": {
-          "title": "access review required потребує перегляду",
-          "summary": "Підключені джерела повідомили про access review required."
+          "title": "Потрібен перегляд доступу",
+          "summary": "Підключені джерела повідомили, що потрібен перегляд доступу."
         },
         "security_incident": {
-          "title": "security incident потребує перегляду",
-          "summary": "Підключені джерела повідомили про security incident."
+          "title": "Інцидент безпеки потребує перегляду",
+          "summary": "Підключені джерела повідомили про інцидент безпеки."
         },
         "failed_login_2fa_issue": {
-          "title": "failed login 2fa issue потребує перегляду",
-          "summary": "Підключені джерела повідомили про failed login 2fa issue."
+          "title": "Невдалий вхід або проблема двоетапного підтвердження потребує перегляду",
+          "summary": "Підключені джерела повідомили про невдалий вхід або проблему двоетапного підтвердження."
         },
         "expiring_certificate": {
-          "title": "expiring certificate потребує перегляду",
-          "summary": "Підключені джерела повідомили про expiring certificate."
+          "title": "Сертифікат, що закінчується, потребує перегляду",
+          "summary": "Підключені джерела повідомили про сертифікат, що закінчується."
         },
         "compliance_attention": {
-          "title": "compliance attention потребує перегляду",
-          "summary": "Підключені джерела повідомили про compliance attention."
+          "title": "Відповідність потребує перегляду",
+          "summary": "Підключені джерела повідомили про сигнал відповідності."
         },
         "unresolved_risk_signal": {
-          "title": "unresolved risk signal потребує перегляду",
-          "summary": "Підключені джерела повідомили про unresolved risk signal."
+          "title": "Невирішений сигнал ризику потребує перегляду",
+          "summary": "Підключені джерела повідомили про невирішений сигнал ризику."
         },
         "permission_anomaly": {
-          "title": "permission anomaly потребує перегляду",
-          "summary": "Підключені джерела повідомили про permission anomaly."
+          "title": "Аномалія дозволів потребує перегляду",
+          "summary": "Підключені джерела повідомили про аномалію дозволів."
         },
         "onboarding_in_progress": {
-          "title": "onboarding in progress потребує перегляду",
-          "summary": "Підключені джерела повідомили про onboarding in progress."
+          "title": "Адаптація в процесі потребує перегляду",
+          "summary": "Підключені джерела повідомили про адаптацію в процесі."
         },
         "absence_upcoming": {
-          "title": "absence upcoming потребує перегляду",
-          "summary": "Підключені джерела повідомили про absence upcoming."
+          "title": "Майбутня відсутність потребує перегляду",
+          "summary": "Підключені джерела повідомили про майбутню відсутність."
         },
         "expiring_certifications": {
-          "title": "expiring certifications потребує перегляду",
-          "summary": "Підключені джерела повідомили про expiring certifications."
+          "title": "Сертифікації, що закінчуються, потребують перегляду",
+          "summary": "Підключені джерела повідомили про сертифікації, що закінчуються."
         },
         "training_pending": {
-          "title": "training pending потребує перегляду",
-          "summary": "Підключені джерела повідомили про training pending."
+          "title": "Навчання, що очікує, потребує перегляду",
+          "summary": "Підключені джерела повідомили про навчання, що очікує."
         },
         "pending_invitations": {
-          "title": "pending invitations потребує перегляду",
-          "summary": "Підключені джерела повідомили про pending invitations."
+          "title": "Запрошення, що очікують, потребують перегляду",
+          "summary": "Підключені джерела повідомили про запрошення, що очікують."
         },
         "performance_reviews": {
-          "title": "performance reviews потребує перегляду",
-          "summary": "Підключені джерела повідомили про performance reviews."
+          "title": "Оцінювання результатів потребує перегляду",
+          "summary": "Підключені джерела повідомили про оцінювання результатів."
         },
         "low_stock": {
-          "title": "low stock потребує перегляду",
-          "summary": "Підключені джерела повідомили про low stock."
+          "title": "Низький запас потребує перегляду",
+          "summary": "Підключені джерела повідомили про низький запас."
         },
         "delayed_receipt": {
-          "title": "delayed receipt потребує перегляду",
-          "summary": "Підключені джерела повідомили про delayed receipt."
+          "title": "Затримане отримання потребує перегляду",
+          "summary": "Підключені джерела повідомили про затримане отримання."
         },
         "transfer_in_progress": {
-          "title": "transfer in progress потребує перегляду",
-          "summary": "Підключені джерела повідомили про transfer in progress."
+          "title": "Переміщення в процесі потребує перегляду",
+          "summary": "Підключені джерела повідомили про переміщення в процесі."
         },
         "inventory_discrepancy": {
-          "title": "inventory discrepancy потребує перегляду",
-          "summary": "Підключені джерела повідомили про inventory discrepancy."
+          "title": "Розбіжність запасів потребує перегляду",
+          "summary": "Підключені джерела повідомили про розбіжність запасів."
         },
         "replenishment_required": {
-          "title": "replenishment required потребує перегляду",
-          "summary": "Підключені джерела повідомили про replenishment required."
+          "title": "Потрібне поповнення запасів",
+          "summary": "Підключені джерела повідомили, що потрібне поповнення запасів."
         },
         "unresolved_support_case": {
-          "title": "unresolved support case потребує перегляду",
-          "summary": "Підключені джерела повідомили про unresolved support case."
+          "title": "Невирішена справа підтримки потребує перегляду",
+          "summary": "Підключені джерела повідомили про невирішену справу підтримки."
         },
         "sla_risk": {
-          "title": "sla risk потребує перегляду",
-          "summary": "Підключені джерела повідомили про sla risk."
+          "title": "Ризик рівня обслуговування потребує перегляду",
+          "summary": "Підключені джерела повідомили про ризик рівня обслуговування."
         },
         "escalation_required": {
-          "title": "escalation required потребує перегляду",
-          "summary": "Підключені джерела повідомили про escalation required."
+          "title": "Потрібна ескалація",
+          "summary": "Підключені джерела повідомили, що потрібна ескалація."
         }
       }
     }

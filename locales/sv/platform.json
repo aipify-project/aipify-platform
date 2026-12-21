@@ -9442,7 +9442,8 @@
         "unknown": "Status otillgänglig",
         "active": "Aktiv",
         "certified": "Certifierad",
-        "in_academy": "I academy"
+        "in_academy": "I Akademin",
+        "certification_required": "Godkänd – certifiering krävs"
       },
       "viewApplication": "Visa ansökan",
       "sectionAttributionBody": "Försäljningslänkar, klick och registreringar per säljare.",
