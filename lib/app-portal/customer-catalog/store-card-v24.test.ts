@@ -114,6 +114,9 @@ for (const locale of locales) {
   assert.ok(catalog.productInfo.length > 2);
   assert.equal(catalog.salesPartnerTitle, "Sales Partner");
   assert.doesNotMatch(catalog.salesPartnerDescription, /Sell Aipify|Selg Aipify/i);
+  if (locale !== "en") {
+    assert.doesNotMatch(catalog.salesPartnerDescription, /follow-up/i);
+  }
   assert.ok(catalog.salesPartnerDescription.length > 8);
   assert.ok(String(catalog.salesPartnerBenefit1).length > 2);
   assert.ok(String(catalog.salesPartnerBenefit2).length > 2);
@@ -129,6 +132,12 @@ assert.match(
     readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8"),
   ).customerCatalog.salesPartnerDescription,
   /selgernettverk/i,
+);
+assert.match(
+  JSON.parse(
+    readFileSync(join(process.cwd(), "locales/pl/customer-app/customerCatalog.json"), "utf8"),
+  ).customerCatalog.salesPartnerDescription,
+  /dalszą obsługę sprzedaży/i,
 );
 assert.equal(
   JSON.parse(
