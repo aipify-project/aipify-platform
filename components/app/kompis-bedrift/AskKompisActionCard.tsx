@@ -17,7 +17,7 @@ export function AskKompisActionCard({ title, description, icon }: Props) {
   return (
     <button
       type="button"
-      onClick={() => dispatchOpenKompis()}
+      onClick={() => dispatchOpenKompis(`${title}: ${description}`)}
       className={`${AppVisualClasses.cardInteractive} group relative z-[1] flex h-full w-full flex-col gap-5 !p-6 text-left sm:!p-7`}
     >
       <div className="flex items-start gap-4">

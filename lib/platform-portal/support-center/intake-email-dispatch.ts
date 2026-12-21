@@ -9,6 +9,7 @@ import { parseConfiguredNotifyEmails } from "@/lib/growth-partner-signup/admin-n
 import { sendSupportTransactionalEmail } from "./email-transport";
 import { persistSupportGuestReplyToken } from "./guest-reply-portal";
 import { normalizeSupportRecipientEmail } from "./guest-reply-token";
+import { buildSupportIntakeCustomerBody } from "./email-copy";
 
 type RpcClient = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +54,7 @@ export async function dispatchSupportIntakeEmails(input: {
   contactEmail?: string | null;
   contactName?: string | null;
   subject?: string | null;
-  locale?: "en" | "no" | "sv" | "da" | "pl" | "uk" | "es";
+  locale?: string | null;
   /** Service-role client required to persist guest-reply token hashes. */
   rpc?: RpcClient;
 }): Promise<SupportIntakeEmailDispatchResult> {
@@ -73,57 +74,62 @@ export async function dispatchSupportIntakeEmails(input: {
 
   if (customerEmail) {
     const name = (input.contactName ?? "").trim().slice(0, 120);
-    const body = [
-      name ? `Hello ${name},` : "Hello,",
-      "",
-      `We received your request and registered it as ${input.ticketNumber}.`,
-      subjectLine ? `Subject: ${subjectLine}` : null,
-      "",
-      "Aipify Support will follow up. You can reply using the secure link in later messages when available.",
-      "",
-      "— Aipify Support",
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
-
-    const result = await sendSupportTransactionalEmail({
-      templateKey: "case-created-to-customer",
-      ticketId: input.ticketId,
-      ticketNumber: input.ticketNumber,
-      recipientEmail: customerEmail,
-      recipientName: name || null,
-      bodyText: body,
-      idempotencyKey: `support-case-created:${input.ticketId}`,
-      includeGuestReplyToken: true,
+    const body = buildSupportIntakeCustomerBody({
       locale,
+      name,
+      ticketNumber: input.ticketNumber,
+      subject: subjectLine,
     });
-
-    let guestTokenPersist: SupportIntakeEmailDispatchResult["customerConfirmation"]["guestTokenPersist"] =
-      "not_requested";
-    if (result.guestTokenRecord) {
-      const persisted = await persistSupportGuestReplyToken({
-        tokenHash: result.guestTokenRecord.tokenHash,
-        ticketId: result.guestTokenRecord.ticketId,
-        recipientEmailNormalized: result.guestTokenRecord.recipientEmailNormalized,
-        expiresAtIso: result.guestTokenRecord.expiresAtIso,
-        rpc: input.rpc,
+    if (!body) {
+      customerConfirmation = {
+        attempted: true,
+        emailStatus: "failed",
+        deliveryStatus: "failed",
+        providerMessageId: null,
+        reason: "missing_locale_copy",
+        guestReplyPath: null,
+        guestTokenPersist: "not_requested",
+      };
+    } else {
+      const result = await sendSupportTransactionalEmail({
+        templateKey: "case-created-to-customer",
+        ticketId: input.ticketId,
+        ticketNumber: input.ticketNumber,
+        recipientEmail: customerEmail,
+        recipientName: name || null,
+        bodyText: body,
+        idempotencyKey: `support-case-created:${input.ticketId}`,
+        includeGuestReplyToken: true,
+        locale,
       });
-      guestTokenPersist = persisted.ok
-        ? "persisted"
-        : persisted.reason === "core_not_applied"
-          ? "core_not_applied"
-          : "persist_failed";
-    }
 
-    customerConfirmation = {
-      attempted: true,
-      emailStatus: result.emailStatus,
-      deliveryStatus: result.deliveryStatus,
-      providerMessageId: result.providerMessageId,
-      reason: result.reason,
-      guestReplyPath: result.guestReplyPath,
-      guestTokenPersist,
-    };
+      let guestTokenPersist: SupportIntakeEmailDispatchResult["customerConfirmation"]["guestTokenPersist"] =
+        "not_requested";
+      if (result.guestTokenRecord) {
+        const persisted = await persistSupportGuestReplyToken({
+          tokenHash: result.guestTokenRecord.tokenHash,
+          ticketId: result.guestTokenRecord.ticketId,
+          recipientEmailNormalized: result.guestTokenRecord.recipientEmailNormalized,
+          expiresAtIso: result.guestTokenRecord.expiresAtIso,
+          rpc: input.rpc,
+        });
+        guestTokenPersist = persisted.ok
+          ? "persisted"
+          : persisted.reason === "core_not_applied"
+            ? "core_not_applied"
+            : "persist_failed";
+      }
+
+      customerConfirmation = {
+        attempted: true,
+        emailStatus: result.emailStatus,
+        deliveryStatus: result.deliveryStatus,
+        providerMessageId: result.providerMessageId,
+        reason: result.reason,
+        guestReplyPath: result.guestReplyPath,
+        guestTokenPersist,
+      };
+    }
   }
 
   const admins = resolveSupportAdminNotifyEmails();

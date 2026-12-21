@@ -1,7 +1,7 @@
 /**
  * Reply-template picker identity. One template key can exist in several locales.
- * The composer must select the locale row, then fall back to English, then any
- * other active row. Archived rows are never selected.
+ * The composer selects the recipient locale row only. Missing locale copy stays
+ * unavailable. Archived rows are never selected.
  */
 
 export type LocaleSelectableTemplate = {
@@ -40,18 +40,12 @@ export function findActiveSupportTemplate<T extends LocaleSelectableTemplate>(
   );
 }
 
-/** Recipient locale, then English, then the first remaining active locale. */
+/** Recipient locale only. Missing copy does not fall back to English or another locale. */
 export function fallbackActiveSupportTemplate<T extends LocaleSelectableTemplate>(
   templates: readonly T[],
   id: string,
   recipientLocale: string | null | undefined,
 ): T | null {
-  const active = templates.filter(
-    (template) => template.id === id && isActiveTemplate(template),
-  );
-  const preferred = recipientLocale
-    ? active.find((template) => template.locale === recipientLocale)
-    : undefined;
-  if (preferred) return preferred;
-  return active.find((template) => template.locale === "en") ?? active[0] ?? null;
+  if (!recipientLocale) return null;
+  return findActiveSupportTemplate(templates, id, recipientLocale);
 }

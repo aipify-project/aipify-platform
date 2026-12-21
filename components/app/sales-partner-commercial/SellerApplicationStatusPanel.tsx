@@ -165,7 +165,10 @@ export function SellerApplicationStatusPanel({
             ) : null}
           </div>
           <div className="mt-4">
-            <SellerWelcomeKompisButton label={labels.askKompis} />
+            <SellerWelcomeKompisButton
+              label={labels.askKompis}
+              query={`${labels.askKompis}: ${labels.cancelledTitle}`}
+            />
           </div>
         </section>
 
@@ -249,7 +252,10 @@ export function SellerApplicationStatusPanel({
           ) : null}
         </div>
         <div className="mt-4">
-          <SellerWelcomeKompisButton label={labels.askKompis} />
+          <SellerWelcomeKompisButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${approved ? labels.introApproved : labels.intro}`}
+          />
         </div>
       </section>
 

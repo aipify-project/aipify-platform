@@ -9818,13 +9818,13 @@
     }
   },
   "guestReply": {
-    "title": "Svar til Aipify Support",
-    "subtitle": "Send et sikkert svar på denne supportsag. Siden opretter ikke en ny sag.",
+    "title": "Svar til Aipify kundeservice",
+    "subtitle": "Send et sikkert svar på denne kundeservicesag. Siden opretter ikke en ny sag.",
     "ticketLabel": "Sag",
     "message": "Din besked",
     "submit": "Send svar",
     "submitting": "Sender…",
-    "success": "Dit svar er registreret. Support kan fortsætte på samme sag.",
+    "success": "Dit svar er registreret. Kundeservice kan fortsætte på samme sag.",
     "errorGeneric": "Kunne ikke sende svaret. Prøv igen snart.",
     "errorUnavailable": "Dette sikre svarlink er ikke tilgængeligt lige nu.",
     "errorExpired": "Dette sikre svarlink er udløbet eller tilbagekaldt.",

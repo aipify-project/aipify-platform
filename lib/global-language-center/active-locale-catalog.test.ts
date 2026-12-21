@@ -76,10 +76,18 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     "app/api/platform-knowledge-evolution/locales/route.ts",
     "components/partners-portal/CertifiedSalesPartnerEmailTemplatesPanel.tsx",
     "components/partners-portal/CertifiedSalesPartnerMarketingCenter.tsx",
+    "components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx",
+    "components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx",
+    "components/app/sales-partner-commercial/SalesPartnerBrandingSettingsPanel.tsx",
+    "lib/global-language-center/fetch-active-locales-client.ts",
   ];
   for (const file of files) {
     const source = readFileSync(join(process.cwd(), file), "utf8");
-    assert.match(source, /loadAuthoritativeActiveLocales|\/api\/global-language-center\/active-locales/, file);
+    assert.match(
+      source,
+      /loadAuthoritativeActiveLocales|\/api\/global-language-center\/active-locales|fetchClientActiveLocales/,
+      file,
+    );
   }
   const activeLocalesRoute = readFileSync(
     join(process.cwd(), "app/api/global-language-center/active-locales/route.ts"),
@@ -93,4 +101,25 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   );
   assert.match(academyLanguagesRoute, /dynamic_catalog: loaded\.dynamicCatalog/);
   assert.match(academyLanguagesRoute, /bootstrap_fallback/);
+  const emailStudioPanel = readFileSync(
+    join(
+      process.cwd(),
+      "components/app/sales-partner-commercial/SalesPartnerEmailTemplatesAdminPanel.tsx",
+    ),
+    "utf8",
+  );
+  assert.doesNotMatch(emailStudioPanel, /defaultSubject\.en/);
+  assert.doesNotMatch(emailStudioPanel, /defaultIntro\.en/);
+  assert.doesNotMatch(emailStudioPanel, /programLocales: branding\?\.programLocales \?\? \["en"\]/);
+  assert.doesNotMatch(emailStudioPanel, /defaultLocale: branding\?\.defaultLocale \?\? "en"/);
+  assert.match(emailStudioPanel, /studio\.missingTranslation/);
+  const brandingPanel = readFileSync(
+    join(
+      process.cwd(),
+      "components/app/sales-partner-commercial/SalesPartnerBrandingSettingsPanel.tsx",
+    ),
+    "utf8",
+  );
+  assert.doesNotMatch(brandingPanel, /CORE_LOCALES/);
+  assert.doesNotMatch(brandingPanel, /defaultLocale: "en"/);
 });

@@ -2,14 +2,13 @@ import { SalesPartnerRecruitmentPreviewClient } from "@/components/app/sales-par
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
-import {
-  isCustomerActiveLocale,
-  type CustomerActiveLocale,
-} from "@/lib/i18n/customer-active-locale-registry";
+import { isValidLocale, type Locale } from "@/lib/i18n/config";
+import { isCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
+import { isBcp47LocaleTagFormat } from "@/lib/platform-kompis/locale-contract";
 
 /**
  * Full-page operator preview — same public recruitment template; submit disabled.
- * Chrome labels follow selected content locale (query), not APP UI locale.
+ * Content locale follows the selected recruitment language. Chrome labels use that locale when APP translations exist; otherwise they stay on the operator APP locale.
  * Feature owner: CUSTOMER APP.
  */
 export default async function SalesPartnerRecruitmentPreviewPage({
@@ -19,13 +18,20 @@ export default async function SalesPartnerRecruitmentPreviewPage({
 }) {
   const params = await searchParams;
   const appLocale = await getLocale();
-  const contentLocale: CustomerActiveLocale = isCustomerActiveLocale(params.contentLocale ?? "")
-    ? (params.contentLocale as CustomerActiveLocale)
-    : isCustomerActiveLocale(appLocale)
+  const requested = (params.contentLocale ?? "").trim().toLowerCase();
+  const contentLocale =
+    isCustomerActiveLocale(requested) || isBcp47LocaleTagFormat(requested)
+      ? requested
+      : isCustomerActiveLocale(appLocale)
+        ? appLocale
+        : "en";
+  const chromeLocale: Locale = isValidLocale(contentLocale)
+    ? contentLocale
+    : isValidLocale(appLocale)
       ? appLocale
       : "en";
 
-  const dict = await getCustomerAppDictionaryForSplits(contentLocale, ["growthPartners"]);
+  const dict = await getCustomerAppDictionaryForSplits(chromeLocale, ["growthPartners"]);
   const t = createTranslator(dict);
   const NS = "customerApp.salesPartnerCommercial.recruitment";
 

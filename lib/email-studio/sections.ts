@@ -195,7 +195,7 @@ export function addSection(
 }
 
 function pickLocale(map: Record<string, string>, locale: string): string {
-  return map[locale] || map.en || Object.values(map)[0] || "";
+  return (map[locale] ?? "").trim();
 }
 
 export function createEmailStudioDraftFromTemplate(

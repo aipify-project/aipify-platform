@@ -1,15 +1,18 @@
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import {
-  coerceToCustomerActiveLocale,
-  isCustomerActiveLocale,
-} from "@/lib/i18n/customer-active-locale-registry";
+import { isCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
+import { isBcp47LocaleTagFormat } from "@/lib/platform-kompis/locale-contract";
 import { resolveGpSellerEmailLocale } from "./confirmation-email";
 
-function activeLocaleOrNull(raw: string | null | undefined): string | null {
+function storedLocaleOrNull(raw: string | null | undefined): string | null {
   if (!raw || !raw.trim()) return null;
-  const base = raw.trim().toLowerCase().split("-")[0] ?? "";
+  const token = raw.trim().toLowerCase().split(",")[0]?.split(";")[0]?.trim() ?? "";
+  if (!token) return null;
+  const base = token.split("-")[0] ?? "";
   const mapped = base === "nb" || base === "nn" ? "no" : base === "ua" ? "uk" : base;
-  return isCustomerActiveLocale(mapped) ? mapped : null;
+  if (isCustomerActiveLocale(mapped) || isBcp47LocaleTagFormat(mapped)) {
+    return resolveGpSellerEmailLocale(raw);
+  }
+  return null;
 }
 
 /**
@@ -23,9 +26,9 @@ export function resolveRecipientDecisionEmailLocale(input: {
   organizationDefaultLanguage?: string | null;
 }): string | null {
   return (
-    activeLocaleOrNull(input.applicationPreferredLocale) ??
-    activeLocaleOrNull(input.userPreferredLocale) ??
-    activeLocaleOrNull(input.organizationDefaultLanguage)
+    storedLocaleOrNull(input.applicationPreferredLocale) ??
+    storedLocaleOrNull(input.userPreferredLocale) ??
+    storedLocaleOrNull(input.organizationDefaultLanguage)
   );
 }
 
@@ -36,7 +39,7 @@ export async function loadPublicSellerDecisionEmailLocale(input: {
   const fromApplication = resolveRecipientDecisionEmailLocale({
     applicationPreferredLocale: input.applicationPreferredLocale,
   });
-  if (fromApplication) return resolveGpSellerEmailLocale(fromApplication);
+  if (fromApplication) return fromApplication;
 
   try {
     const admin = createServiceRoleClient();
@@ -79,10 +82,10 @@ export async function loadPublicSellerDecisionEmailLocale(input: {
       userPreferredLocale,
       organizationDefaultLanguage,
     });
-    if (resolved) return resolveGpSellerEmailLocale(resolved);
+    if (resolved) return resolved;
   } catch {
     // Missing optional locale columns must not block delivery; last resort stays explicit.
   }
 
-  return coerceToCustomerActiveLocale(null);
+  return "en";
 }

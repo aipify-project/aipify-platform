@@ -29,6 +29,8 @@ export type SupportReplyEmailDispatchInput = {
   /** Guest tickets may include secure reply token. */
   includeGuestReplyToken?: boolean;
   idempotencyKey?: string | null;
+  /** Recipient locale for customer-facing copy. Missing copy fails closed. */
+  locale?: string | null;
   /** Optional Core client for guest-token persistence (secure association). */
   rpc?: RpcClient;
 };
@@ -59,6 +61,7 @@ export async function resolveSupportReplyRecipientEmail(input: {
   reason: string;
   displayName?: string | null;
   ticketNumber?: string | null;
+  locale?: string | null;
 }> {
   const explicit = normalizeSupportRecipientEmail(input.explicitEmail ?? "");
   if (explicit) {
@@ -89,6 +92,7 @@ export async function resolveSupportReplyRecipientEmail(input: {
               typeof row.display_name === "string" ? row.display_name : null,
             ticketNumber:
               typeof row.ticket_number === "string" ? row.ticket_number : null,
+            locale: typeof row.locale === "string" ? row.locale : null,
           };
         }
       }
@@ -111,6 +115,7 @@ export async function resolveSupportReplyRecipientEmail(input: {
         reason: fromCore.reason,
         displayName: fromCore.displayName,
         ticketNumber: fromCore.ticketNumber,
+        locale: fromCore.locale,
       };
     }
   } catch {
@@ -171,6 +176,7 @@ export async function dispatchSupportReplyCustomerEmail(
       input.idempotencyKey?.trim() ||
       `support-public-reply:${input.ticketId}:${input.messageId}`,
     includeGuestReplyToken: Boolean(input.includeGuestReplyToken),
+    locale: input.locale ?? null,
   });
 
   let guestTokenPersist: SupportReplyEmailDispatchResult["guestTokenPersist"] =

@@ -20,6 +20,7 @@ import {
   AIPIFY_NEWSLETTER_TRANSPORT_ALLOWED,
 } from "@/lib/communication/aipify-newsletter";
 import { sendSupportTransactionalEmail } from "@/lib/platform-portal/support-center/email-transport";
+import { buildSupportEmailSubject } from "@/lib/platform-portal/support-center/email-copy";
 import { SUPPORT_EMAIL_SENDER_IDENTITY } from "@/lib/platform-portal/support-center/email-notify-contract";
 import { SUPPORT_INBOUND_EMAIL_ENABLED } from "@/lib/platform-portal/support-center/inbound-email-contract";
 import { persistSupportGuestReplyToken } from "@/lib/platform-portal/support-center/guest-reply-portal";
@@ -213,7 +214,11 @@ export async function POST(request: Request) {
       locale,
       ticketNumber,
       messageId,
-      subjectExpected: `Aipify Support — update on ${ticketNumber}`,
+      subjectExpected: buildSupportEmailSubject(
+        "public-reply-to-customer",
+        ticketNumber,
+        locale === "no" || locale === "en" ? locale : "en",
+      ),
     },
     safety: {
       sharedProviderSendArmed: SHARED_SYSTEM_EMAIL_PROVIDER_SEND_ARMED,

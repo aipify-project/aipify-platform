@@ -68,6 +68,7 @@ export type SalesPartnerEmailDispatchResult =
       reason:
         | "unknown_template"
         | "unsafe_cta"
+        | "missing_locale_copy"
         | "optional_disabled"
         | "missing_settlement_evidence"
         | "missing_billing_evidence"

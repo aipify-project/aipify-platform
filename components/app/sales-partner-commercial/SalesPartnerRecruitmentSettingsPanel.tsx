@@ -55,6 +55,7 @@ import {
   getCustomerActiveLocaleDefinitions,
   isCustomerActiveLocale,
 } from "@/lib/i18n/customer-active-locale-registry";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { useOptionalCompanionExperience } from "@/components/app/companion-experience";
 
@@ -62,20 +63,31 @@ type Props = {
   labels: SalesPartnerCommercialLabels;
   organizationName?: string | null;
   /** Operator UI locale — distinct from content language being edited. */
-  operatorLocale?: Locale;
+  operatorLocale?: string;
 };
 
 const ACTIVE_LOCALE_BY_CODE = Object.fromEntries(
   getCustomerActiveLocaleDefinitions().map((d) => [d.locale, d]),
 ) as Record<string, ReturnType<typeof getCustomerActiveLocaleDefinitions>[number]>;
 
-function LocaleFlagMark({ locale }: { locale: Locale }) {
+function localeDisplayName(locale: string, nativeNames: Record<string, string>): string {
+  return nativeNames[locale] || LOCALE_LABELS[locale as Locale] || locale.toUpperCase();
+}
+
+function LocaleFlagMark({
+  locale,
+  flagSrc,
+}: {
+  locale: string;
+  flagSrc?: string | null;
+}) {
   const def = ACTIVE_LOCALE_BY_CODE[locale];
-  if (!def?.flagSrc) return null;
+  const src = flagSrc || def?.flagSrc;
+  if (!src) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- small static flag SVG from public/flags
     <img
-      src={def.flagSrc}
+      src={src}
       alt=""
       width={20}
       height={14}
@@ -96,8 +108,11 @@ export function SalesPartnerRecruitmentSettingsPanel({
   );
   const [loading, setLoading] = useState(true);
   const [draft, setDraft] = useState<RecruitmentLandingDraft>(defaults);
-  const [contentLocale, setContentLocale] = useState<Locale>(operatorLocale);
-  const [enabledLocales, setEnabledLocales] = useState<Locale[]>([operatorLocale]);
+  const [contentLocale, setContentLocale] = useState<string>(operatorLocale);
+  const [enabledLocales, setEnabledLocales] = useState<string[]>([operatorLocale]);
+  const [editableLocales, setEditableLocales] = useState<string[]>([...RECRUITMENT_EDITABLE_LOCALES]);
+  const [localeNativeNames, setLocaleNativeNames] = useState<Record<string, string>>({});
+  const [localeFlagSrc, setLocaleFlagSrc] = useState<Record<string, string | null>>({});
   const [versions, setVersions] = useState<RecruitmentLocaleVersionMap>({});
   const [advancedOpen, setAdvancedOpen] = useState(false);
   const [previewMode, setPreviewMode] = useState<"desktop" | "mobile">("desktop");
@@ -181,7 +196,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
           landing?: Partial<RecruitmentLandingDraft>;
           organizationName?: string;
           localeVersions?: RecruitmentLocaleVersionMap;
-          contentLocale?: Locale;
+          contentLocale?: string;
           writesActivated?: boolean;
           publishActivated?: boolean;
           pageStudioDesign?: PageStudioDesignSettings;
@@ -220,8 +235,8 @@ export function SalesPartnerRecruitmentSettingsPanel({
         }
         setDraft(landing);
         const initialLocale =
-          data?.contentLocale && isCustomerActiveLocale(data.contentLocale)
-            ? data.contentLocale
+          data?.contentLocale && data.contentLocale.trim()
+            ? data.contentLocale.trim().toLowerCase()
             : isCustomerActiveLocale(operatorLocale)
               ? operatorLocale
               : "en";
@@ -232,7 +247,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
         };
         setVersions(map);
         setEnabledLocales(
-          RECRUITMENT_EDITABLE_LOCALES.filter((loc) => map[loc] != null || loc === initialLocale),
+          [...new Set([...Object.keys(map), initialLocale])].filter(Boolean),
         );
       } catch {
         if (!cancelled) {
@@ -277,9 +292,22 @@ export function SalesPartnerRecruitmentSettingsPanel({
     };
   }, [operatorLocale]);
 
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      setEditableLocales(locales.map((row) => row.id));
+      setLocaleNativeNames(Object.fromEntries(locales.map((row) => [row.id, row.nativeName])));
+      setLocaleFlagSrc(Object.fromEntries(locales.map((row) => [row.id, row.flagSrc])));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   function persistCurrentLocaleIntoMap(
     current: RecruitmentLandingDraft,
-    locale: Locale,
+    locale: string,
     map: RecruitmentLocaleVersionMap,
   ): RecruitmentLocaleVersionMap {
     return {
@@ -288,7 +316,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
     };
   }
 
-  function switchContentLocale(next: Locale) {
+  function switchContentLocale(next: string) {
     if (next === contentLocale) return;
     setVersions((prev) => {
       const saved = persistCurrentLocaleIntoMap(draft, contentLocale, prev);
@@ -300,7 +328,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
     setNotice(null);
   }
 
-  function addLanguage(locale: Locale) {
+  function addLanguage(locale: string) {
     if (enabledLocales.includes(locale)) {
       switchContentLocale(locale);
       return;
@@ -505,9 +533,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
     }
   }
 
-  const availableToAdd = RECRUITMENT_EDITABLE_LOCALES.filter(
-    (loc) => !enabledLocales.includes(loc),
-  );
+  const availableToAdd = editableLocales.filter((loc) => !enabledLocales.includes(loc));
   const localeStatus = versions[contentLocale]?.status ?? "draft";
 
   if (loading) {
@@ -531,7 +557,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
             <p className="text-xs text-[color:var(--aipify-text-muted)]">
               {labels.recruitmentOperatorLocaleHint.replace(
                 "{locale}",
-                LOCALE_LABELS[operatorLocale],
+                localeDisplayName(operatorLocale, {}),
               )}
             </p>
           </div>
@@ -547,7 +573,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
           />
           <AipifyStatusBadge
             kind={localeStatus === "published" ? "completed" : "waiting"}
-            label={`${LOCALE_LABELS[contentLocale]}: ${
+            label={`${localeDisplayName(contentLocale, localeNativeNames)}: ${
               localeStatus === "published"
                 ? labels.recruitmentStatusPublished
                 : labels.recruitmentStatusDraft
@@ -585,8 +611,8 @@ export function SalesPartnerRecruitmentSettingsPanel({
                 <CommissionChoiceTile
                   key={loc}
                   selected={contentLocale === loc}
-                  leading={<LocaleFlagMark locale={loc} />}
-                  label={LOCALE_LABELS[loc]}
+                  leading={<LocaleFlagMark locale={loc} flagSrc={localeFlagSrc[loc]} />}
+                  label={localeDisplayName(loc, localeNativeNames)}
                   description={
                     (versions[loc]?.status ?? "draft") === "published"
                       ? labels.recruitmentStatusPublished
@@ -613,8 +639,8 @@ export function SalesPartnerRecruitmentSettingsPanel({
                       onClick={() => addLanguage(loc)}
                       className="inline-flex min-h-9 items-center gap-2 rounded-[10px] border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium hover:border-[#16954B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-focus)]"
                     >
-                      <LocaleFlagMark locale={loc} />
-                      {LOCALE_LABELS[loc]}
+                      <LocaleFlagMark locale={loc} flagSrc={localeFlagSrc[loc]} />
+                      {localeDisplayName(loc, localeNativeNames)}
                     </button>
                   ))}
                 </div>
@@ -687,7 +713,7 @@ export function SalesPartnerRecruitmentSettingsPanel({
         <SettingsSectionCard
           title={labels.recruitmentLocalizedContent.replace(
             "{locale}",
-            LOCALE_LABELS[contentLocale],
+            localeDisplayName(contentLocale, localeNativeNames),
           )}
           icon={Megaphone}
           statusLabel={
