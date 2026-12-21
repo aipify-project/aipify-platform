@@ -3931,8 +3931,8 @@
       "needsAttention": {
         "activeUsers": "Baja participación activa del usuario",
         "teamSize": "Pantalón de equipo limitado",
-        "businessPacks": "No paquetes instalado",
-        "integrations": "No integraciones conectadas",
+        "businessPacks": "No hay paquetes instalados",
+        "integrations": "No hay integraciones conectadas",
         "openSupport": "Solicitudes de soporte abierto",
         "pendingApprovals": "Aprobaciones pendientes",
         "openFollowUps": "Seguimiento abierto"
@@ -4519,7 +4519,7 @@
       "subtitle": "Maximice el valor de su paquetes instalado a través de ideas de adopción, orientación a bordo y recomendaciones de mejores prácticas.",
       "loading": "Aipify está revisando su viaje de éxito paquete...",
       "principle": "Aipify proporciona recomendaciones y percepciones — las organizaciones siguen siendo responsables de la implementación.",
-      "emptyTitle": "No paquetes han sido instalados todavía.",
+      "emptyTitle": "Aún no se ha instalado ningún paquete.",
       "emptyBody": "Paquetes ayuda a las organizaciones a desbloquear capacidades especializadas dentro de Aipify.",
       "emptyCta": "Explorar paquetes",
       "accessDenied": "Paquete El acceso al Centro de Éxito no está disponible para su función.",
@@ -7109,7 +7109,7 @@
         "canManageNote": "Usted puede conectar, probar, reemplazar y eliminar las integraciones para su organización.",
         "viewOnlyNote": "Su función puede ver las integraciones pero no puede cambiar las credenciales.",
         "connectedTitle": "Integraciones conectadas",
-        "noConnections": "No integraciones conectadas todavía.",
+        "noConnections": "Aún no hay integraciones conectadas.",
         "providersTitle": "Plataformas disponibles",
         "connectCta": "Conectar",
         "manageCta": "Gestionar",
@@ -8875,7 +8875,7 @@
       "completedActions": "Acciones completadas",
       "newNotifications": "Nuevas notificaciones",
       "businessPackHighlights": "Paquete resalta",
-      "noBusinessPacks": "No paquetes instalado todavía.",
+      "noBusinessPacks": "Aún no hay paquetes instalados.",
       "openModule": "Ver resumen completo",
       "portalModules": "Módulos APP buscan",
       "activeMembers": "Miembros activos",
@@ -8936,7 +8936,7 @@
           "body": "Paquete Ajustes no está disponible temporalmente porque su suscripción, licencia o acceso a paquetes está suspendido. Restaurar facturación o soporte de contacto para asistencia."
         },
         "noInstalledPacks": {
-          "title": "No paquetes instalado",
+          "title": "No hay paquetes instalados",
           "body": "Explorar disponible paquetes para agregar nuevas capacidades a tu organización."
         },
         "permissionMissing": {
@@ -9432,7 +9432,7 @@
         "module": "Módulo",
         "businessPack": "Paquete de negocio"
       },
-      "emptyBusinessPacks": "No paquetes están disponibles para esta organización todavía.",
+      "emptyBusinessPacks": "Aún no hay paquetes disponibles para esta organización.",
       "packageCopy": {
         "starter": {
           "name": "Aipify Starter aumenta",
