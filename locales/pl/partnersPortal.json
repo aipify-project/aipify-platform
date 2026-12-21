@@ -640,9 +640,9 @@
       "signatureIntro": "Profesjonalny podpis ze zdjęciem, odznaką Certified Aipify Sales Partner, brandingiem Aipify i osobistym linkiem sprzedażowym, gdy certyfikacja jest aktywna.",
       "signatureLockedNote": "Odznaka, logo i twierdzenie o certyfikacji należą do systemu. Zdjęcie i link pochodzą z zatwierdzonego konta.",
       "signatureBadgeActive": "Odznaka aktywna dla Kompis Web",
-      "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
-      "signatureCopyHtml": "Copy HTML",
-      "signatureCopied": "Copied",
+      "signatureBadgeInactive": "Odznaka pojawia się po zdaniu egzaminu, gdy konto partnera pozostaje zatwierdzone.",
+      "signatureCopyHtml": "Kopiuj HTML",
+      "signatureCopied": "Skopiowano",
       "signatureCopyText": "Kopiuj tekst",
       "signatureCopyLink": "Kopiuj osobisty link sprzedażowy",
       "signatureMissing": "Zalicz certyfikację, utrzymaj zatwierdzony status partnera i utwórz aktywny link sprzedażowy, zanim użyjesz żywej sygnatury."
