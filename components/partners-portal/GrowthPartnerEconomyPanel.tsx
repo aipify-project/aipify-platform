@@ -46,14 +46,15 @@ export function GrowthPartnerEconomyPanel({ labels }: Props) {
     if (overviewRes.ok) {
       setData(parseEconomyOverview(await overviewRes.json()));
     } else {
-      setError(labels.accessDenied);
+      const denied = overviewRes.status === 401 || overviewRes.status === 403;
+      setError(denied ? labels.accessDenied : labels.loadError);
       setData(null);
     }
     if (salesRes.ok) setSales(parseEconomySales(await salesRes.json()));
     if (commRes.ok) setCommissions(parseEconomyCommissions(await commRes.json()));
     if (invRes.ok) setInvoices(parseEconomyInvoices(await invRes.json()));
     setLoading(false);
-  }, [labels.accessDenied]);
+  }, [labels.accessDenied, labels.loadError]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- data fetch
@@ -124,7 +125,16 @@ export function GrowthPartnerEconomyPanel({ labels }: Props) {
     return (
       <div className="mx-auto max-w-6xl space-y-4">
         <Link href="/partners" className="text-sm font-medium text-emerald-700 hover:underline">← Partners</Link>
-        <p className="text-slate-600">{labels.accessDenied}</p>
+        <p className="text-slate-600">{error}</p>
+        {error === labels.loadError ? (
+          <button
+            type="button"
+            onClick={() => void load()}
+            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white"
+          >
+            {labels.retry}
+          </button>
+        ) : null}
       </div>
     );
   }
