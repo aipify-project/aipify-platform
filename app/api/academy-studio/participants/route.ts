@@ -14,10 +14,7 @@ export async function GET(request: Request) {
     const listed = await supabase.rpc("list_academy_studio_participants", { p_surface: surface });
     if (listed.error) {
       const status = isMissingAcademyRpcError(listed.error.message) ? 503 : 400;
-      return NextResponse.json(
-        { error: status === 503 ? "participants_unavailable" : listed.error.message },
-        { status },
-      );
+      return NextResponse.json({ error: "participants_unavailable" }, { status });
     }
     const payload = (listed.data ?? {}) as { participants?: unknown };
     return NextResponse.json({

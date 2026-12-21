@@ -12,6 +12,9 @@ SQL_REPLAYED=false
 CANDIDATE_COMMIT=6490d83d17e74a426b3e95d03af2a2b4dce4e644
 ORDINARY_MERGE_SHA=1564b838aaf1d79ae2faa03132f53a1590542137
 ORDINARY_PR=https://github.com/aipify-project/aipify-platform/pull/1419
+ILLUSTRATION_RESTORE_PR=https://github.com/aipify-project/aipify-platform/pull/1421
+ILLUSTRATION_RESTORE_SHA=675dffb74
+CURRENT_MAIN_AT_CONTINUATION=76fc2d55d652ddcb110d15c1ff3e0b5064e13f57
 
 Baseline at work start:
   origin/main 3974bd73d, later merged through 7c3a1ac49e61ee80f192ab65ec8dafbf312e86df
@@ -109,24 +112,33 @@ L05 COURSE_COVER_PLATFORM_TO_SELLER
   on the leftover Staging draft. Authenticated seller-card journey BLOCKED.
   Production cover pack not applied. No Production cover write.
 L06 NEW_COURSE_AND_MEDIA
-  BLOCKED. No authorized Staging fixture session for a new platform or merchant course.
+  PARTIAL. Staging JWT Core isolated platform and merchant courses PASS for
+  create, product, chapter, question, 0 percent exam, publish/sync, cover save,
+  catalog artwork copy, unpublish, and archive. Probe courses remain archived.
+  Authenticated Staging browser journey BLOCKED. Production writes were not used.
 L07 MEDIA_ISOLATION_AND_ERRORS
-  PARTIAL. Ordinary authz and fail-closed upload remain. Authenticated replace/remove BLOCKED.
+  PARTIAL. Ordinary authz and fail-closed upload remain. Staging JWT non-admin
+  cover write blocked. Authenticated replace/remove BLOCKED.
 L08 GLC_DYNAMIC_NEW_LANGUAGE
   BLOCKED. Durable GLC catalog is empty. No Staging locale was activated.
   Production German was not activated.
 L09 LOCALE_VERSIONING
   BLOCKED. No authorized translation publish fixture.
 L10 NEW_COURSE_PROGRESS_STATS
-  BLOCKED. No authorized new-course Staging journey.
+  PARTIAL. Staging JWT certificates list PASS, count 8.
+  Staging JWT participants list FAIL because academy_studio_course_progress.updated_at
+  is missing. Protected Staging pack prepared, not applied.
+  Authenticated browser stats BLOCKED.
 L11 EXAM_FAIL_PASS_HISTORY
-  BLOCKED. No Production exam write. Staging fail/pass not run on this session.
+  BLOCKED. No Production exam write. Staging learner fail/pass not run in browser.
 L12 EXAM_CONFIG_0_PERCENT
-  PARTIAL. Ordinary scoring and Studio save remain. Authenticated 0 percent E2E BLOCKED.
+  PARTIAL. Staging JWT Core saved 0 percent and question count 1 on isolated
+  probe courses. Authenticated browser 0 percent E2E BLOCKED.
 L13 CERT_AND_GATE
-  BLOCKED. No certificate issue. Owner cert E2E pending.
+  BLOCKED. No certificate issue. Staging JWT certificate list PASS. Owner cert E2E pending.
 L14 EXISTING_THREE_COURSES
-  PARTIAL. Readonly counts preserved. Authenticated lesson/exam readback BLOCKED.
+  PARTIAL. Readonly counts preserved. Live three question banks remain 65.
+  Authenticated lesson/exam readback BLOCKED.
 L15 TENANT_ROLE_LICENSE_MATRIX
   BLOCKED. Current browser session is a personal workspace, not Platform Admin or seller.
 L16 SHARED_DESIGN_AND_COPY
@@ -140,28 +152,32 @@ L19 PRODUCTION_AUTHENTICATED_READBACK
   /app/academy/studio redirected to personal APP home.
   /app/sales-partner/academy showed Sales Partner license required.
 L20 RELEASE_RUNTIME
-  PASS for ordinary merge and both Production aliases Ready on 1564b838a.
+  Ordinary layout LIVE via #1419. Illustration restore LIVE via #1421.
+  Current main at continuation 76fc2d55d652ddcb110d15c1ff3e0b5064e13f57.
+  aipify-platform Ready dpl_7QmsU44jDepeM7CKfVMWsDj4f8t9 alias https://app.aipify.ai
+  aipify-platform-iz5z Ready dpl_35fhNNwiL48LZbKWb6Wqn93iX3Xq alias https://aipify.ai
   Staging cover SQL applied. Production cover SQL unapplied.
+  Progress updated_at pack prepared, not applied.
   Functional E2E remains unverified.
 
 SHARED_STUDIO_LAYOUT_PLATFORM_AND_MERCHANT=PARTIAL, ordinary code LIVE, authenticated visual unverified
 DYNAMIC_GLC_ACTIVATION_TO_STUDIO_AND_LEARNER=BLOCKED, durable GLC catalog empty; Production locale RPC missing
 COURSE_COVER_SAVE_READBACK=PARTIAL, Staging setter applied and JWT readback PASS; authenticated browser save BLOCKED
 COURSE_COVER_PLATFORM_TO_CORRECT_AIPIFY_SELLER_CARD=BLOCKED, catalog artwork remains unset; Production setter absent
-CHAPTER_MEDIA_SEPARATE_FROM_COVER=PARTIAL, ordinary UI separated; Staging cover persist available; authenticated upload unverified
+CHAPTER_MEDIA_SEPARATE_FROM_COVER=PARTIAL, Staging JWT isolated probe kept chapter media separate from cover; authenticated upload unverified
 MEDIA_AUTHZ_AND_REPLACE_REMOVE=PARTIAL, ordinary authz present; authenticated replace/remove unverified
-NEW_PLATFORM_COURSE_E2E=BLOCKED
-NEW_MERCHANT_COURSE_E2E=BLOCKED
+NEW_PLATFORM_COURSE_E2E=PARTIAL, Staging JWT Core isolated platform course PASS; authenticated browser BLOCKED
+NEW_MERCHANT_COURSE_E2E=PARTIAL, Staging JWT Core isolated merchant course PASS; authenticated browser BLOCKED
 COURSE_PROGRESS_AND_RESUME=BLOCKED
-PER_COURSE_ATTEMPT_AND_PARTICIPANT_STATS=PARTIAL, ordinary per-course counts wired; authenticated readback unverified
+PER_COURSE_ATTEMPT_AND_PARTICIPANT_STATS=PARTIAL, Staging certificates list PASS; Staging participants list FAIL on missing updated_at
 EXAM_FAIL_PASS_SCORE_AND_HISTORY=BLOCKED
-CONFIGURABLE_EXAM_RULES_ALL_ISSUERS_0_PERCENT=PARTIAL, Core persistence already applied; authenticated save/readback unverified
+CONFIGURABLE_EXAM_RULES_ALL_ISSUERS_0_PERCENT=PARTIAL, Staging JWT Core 0 percent save PASS on isolated probes; authenticated save/readback unverified
 CERTIFICATE_SIGN_AND_SALES_GATES=BLOCKED
-EXISTING_COURSES_AND_HISTORICAL_DATA_PRESERVED=PASS on readonly counts; authenticated regression unverified
+EXISTING_COURSES_AND_HISTORICAL_DATA_PRESERVED=PASS on readonly counts; Staging live questions 65, leftover probe questions 2; authenticated regression unverified
 AUTHENTICATED_STAGING_E2E=BLOCKED, no authorized Staging admin/seller fixture session
 AUTHENTICATED_PRODUCTION_READONLY=BLOCKED, current session is personal workspace
 OWNER_VISUAL_QA=pending
-PROTECTED_APPROVAL_PENDING=true for Production course-cover pack; Staging cover pack applied
+PROTECTED_APPROVAL_PENDING=true for Production course-cover pack and Staging progress updated_at pack; Staging cover pack applied
 ORDINARY_CODE_LIVE=true
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
@@ -169,3 +185,9 @@ OVERALL_COMPLETE=false
 No Production course, exam, certificate, progress, media, GLC, or seller-application write was performed.
 Owner course images were not seeded.
 The three adopted courses were not changed.
+Staging leftover after isolated JWT probes: two archived probe Studio courses,
+two unpublished probe catalog keys, and two copied probe questions.
+The leftover draft Studio course remains draft. Live covers were not seeded.
+
+See docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_YES_PACK.text
+Proposed Staging token YES_STAGING_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_V1 is unissued.

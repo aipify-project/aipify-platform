@@ -1,0 +1,71 @@
+AIPIFY — PROTECTED YES PACK
+Agent 7 Academy Studio progress updated_at V1
+21 December 2026
+
+This document is not a SQL YES and not a storage YES.
+Do not apply this pack without an exact owner YES naming this pack.
+Do not reuse earlier Academy YES tokens.
+Do not reapply completed PACK A, PACK B, PACK C V1.1, or the Staging cover pack.
+Do not apply obsolete PACK C V1.
+Do not apply Production cover SQL from this pack.
+
+Used tokens that must not be reused:
+  YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
+  YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
+  YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
+  YES_STAGING_ACADEMY_STUDIO_COURSE_COVER_V1
+
+Proposed Staging token, unissued:
+  YES_STAGING_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_V1
+
+Production progress updated_at already exists.
+No Production apply is requested for this pack.
+
+FORWARD
+  supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1.sql
+  SHA256 dc4b5a3d825fbcb6487a648864bac4cf9de2b10fa0acafac4814eb10cfc6052d
+VERIFY
+  supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_verify.sql
+  SHA256 81858aeacaa41b9044d3899a43f298571877c83cec7689ba5b919fec7ed3b674
+ROLLBACK
+  supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_rollback.sql
+  SHA256 7933cd39fb5e316f691c2461c7e04a68fefebd9bd5e449600bd761c7de24c49e
+
+Why this pack exists:
+  V7 created academy_studio_course_progress with updated_at.
+  Staging created the table earlier without that column.
+  CREATE TABLE IF NOT EXISTS did not add it.
+  PACK C V1.1 list_academy_studio_participants selects p.updated_at.
+  Staging JWT list_academy_studio_participants('platform') fails:
+    column p.updated_at does not exist
+  Production already has updated_at and does not need this apply.
+
+The pack:
+  adds academy_studio_course_progress.updated_at if missing
+  backfills null timestamps from completed_at, started_at, or now()
+  sets default now() and NOT NULL
+  does not change courses, attempts, certificates, covers, exams, or GLC
+
+Readonly pre-apply VERIFY 21.12.2026:
+  Staging: updated_at_column false, updated_at_not_null false
+    participants_rpc true, participants_reads_updated_at true
+    progress_rows 1, attempt_rows 4, certificate_rows 8
+  Production: updated_at_column true, updated_at_not_null true
+    participants_rpc true, participants_reads_updated_at true
+    progress_rows 0, attempt_rows 1, certificate_rows 1
+
+Apply Staging only after the exact token is quoted.
+Run VERIFY after apply. Do not write Production courses, exams,
+certificates, progress, media, GLC, or seller applications.
+
+Rollback is nondestructive. The restored column stays.
+History is not deleted.
+
+GitHub commit SHA
+  7d753a0a3a51e678a2b40ad98190e0d9f8ce6388
+  https://github.com/aipify-project/aipify-platform/blob/7d753a0a3a51e678a2b40ad98190e0d9f8ce6388/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/7d753a0a3a51e678a2b40ad98190e0d9f8ce6388/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/7d753a0a3a51e678a2b40ad98190e0d9f8ce6388/supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/7d753a0a3a51e678a2b40ad98190e0d9f8ce6388/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/7d753a0a3a51e678a2b40ad98190e0d9f8ce6388/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_YES_PACK.text
+  https://github.com/aipify-project/aipify-platform/blob/7d753a0a3a51e678a2b40ad98190e0d9f8ce6388/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
