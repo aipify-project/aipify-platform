@@ -124,7 +124,6 @@ export async function POST(request: Request) {
           {
             ok: false,
             error: live.error,
-            detail: live.detail ?? null,
             liveOAuth: true,
             connection_id: connectionId,
           },
