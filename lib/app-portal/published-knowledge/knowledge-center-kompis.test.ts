@@ -155,6 +155,11 @@ for (const file of [
   "app/app/sales-partner/messages/page.tsx",
   "lib/app/assistant-page-kompis.tsx",
   "app/app/profile/page.tsx",
+  "app/app/account/preferences/page.tsx",
+  "app/app/account/notifications/page.tsx",
+  "app/app/account/integrations/page.tsx",
+  "app/app/learning-center/page.tsx",
+  "app/app/settings/assistant-identity/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
