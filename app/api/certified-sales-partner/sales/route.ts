@@ -1,6 +1,26 @@
 import { NextResponse } from "next/server";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
+import {
+  createCspListClient,
+  loadCspSaleBillingIntervalsById,
+  overlayCspSaleBillingIntervals,
+} from "@/lib/certified-sales-partner/partner-scoped-read";
 import { createClient } from "@/lib/supabase/server";
+
+function saleIdsFromPayload(payload: unknown): string[] {
+  const list = Array.isArray(payload)
+    ? payload
+    : payload && typeof payload === "object" && Array.isArray((payload as { sales?: unknown }).sales)
+      ? ((payload as { sales: unknown[] }).sales)
+      : [];
+  return list
+    .map((item) =>
+      item && typeof item === "object" && typeof (item as { id?: unknown }).id === "string"
+        ? (item as { id: string }).id
+        : "",
+    )
+    .filter(Boolean);
+}
 
 /** Partner's own qualified sales — fail-closed when CSP Core is inactive. */
 export async function GET() {
@@ -16,9 +36,20 @@ export async function GET() {
       const closed = failClosedJson(result);
       return NextResponse.json(closed.body, { status: closed.status });
     }
-    return NextResponse.json(
-      Array.isArray(result.data) ? { sales: result.data } : (result.data ?? { sales: [] }),
-    );
+
+    const payload = Array.isArray(result.data) ? { sales: result.data } : (result.data ?? { sales: [] });
+    let withInterval = payload;
+    try {
+      const intervals = await loadCspSaleBillingIntervalsById(
+        createCspListClient(),
+        saleIdsFromPayload(payload),
+      );
+      withInterval = overlayCspSaleBillingIntervals(payload, intervals) as typeof payload;
+    } catch {
+      // Interval is additive. Keep the authorized RPC list when Core has not stored it yet.
+    }
+
+    return NextResponse.json(withInterval);
   } catch {
     return NextResponse.json({ error: "sales_load_failed" }, { status: 500 });
   }
