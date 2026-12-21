@@ -1638,7 +1638,7 @@
       "workspaceUnauthorizedBody": "No ha iniciado sesión o su sesión ha caducado. Inicie sesión con su cuenta de Aipify para continuar.",
       "workspaceNotRegisteredTitle": "No se encontró ninguna solicitud de vendedor",
       "workspaceNotRegisteredBody": "Esta cuenta aún no ha solicitado ser vendedor. Solicítelo para empezar. La venta solo comienza tras la aprobación y la certificación.",
-      "workspacePendingReviewBody": "Aipify ha recibido su solicitud y está pendiente de aprobación. La formación, los enlaces de venta y las comisiones se abren cuando reciba la aprobación.",
+      "workspacePendingReviewBody": "Aipify ha recibido su solicitud y está pendiente de aprobación. Tras la aprobación, puede abrirse la formación de Academy. Los enlaces de venta personales, los derechos de venta y las comisiones permanecen cerrados hasta completar la certificación requerida.",
       "workspaceSuspendedTitle": "Su cuenta de vendedor está en pausa",
       "workspaceSuspendedBody": "Su cuenta de vendedor no está activa en este momento, por lo que la formación y los enlaces de venta no están disponibles.",
       "workspaceLoading": "Cargando el espacio de vendedor…",

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { CspPendingStatus } from "@/lib/certified-sales-partner/portal-gate";
 import { buildCspLoginUrl } from "@/lib/certified-sales-partner/registration-outcome";
+import { pendingSellerSupportContentPath } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
 import {
   CspPortalSessionProvider,
   useCspPortal,
@@ -122,7 +123,7 @@ function WorkspaceBody({ labels, children }: Props) {
         </section>
       ) : null}
 
-      {state === "pending" && pendingStatus ? (
+      {state === "pending" && pendingStatus && !pendingSellerSupportContentPath(pathname) ? (
         <section className={PANEL} role="status" aria-labelledby="csp-pending-title">
           <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-companion-purple)]">
             {labels.pending.statusLabel}
@@ -161,7 +162,11 @@ function WorkspaceBody({ labels, children }: Props) {
         </section>
       ) : null}
 
-      {children && (state === "ready" || state === "error" || state === "closed") ? (
+      {children &&
+      (state === "ready" ||
+        state === "error" ||
+        state === "closed" ||
+        (state === "pending" && pendingSellerSupportContentPath(pathname))) ? (
         <div className={state === "ready" ? undefined : "opacity-90"}>{children}</div>
       ) : null}
     </div>

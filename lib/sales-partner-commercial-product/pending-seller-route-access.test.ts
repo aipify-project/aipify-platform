@@ -5,6 +5,7 @@ import {
   hidePendingSellerHelpOperationalCtas,
   isPendingSellerSupportPath,
   pendingSellerGettingStartedStepOpen,
+  pendingSellerSupportContentPath,
   pendingSellerOperationalRouteLocked,
   publicSellerAwaitingProgramDecision,
   sellerApplicationDisplayStatusLabel,
@@ -31,6 +32,11 @@ assert.equal(isPendingSellerSupportPath("/app/sales-partner"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/help/contact"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/messages"), true);
 assert.equal(isPendingSellerSupportPath("/app/sales-partner/links"), false);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner"), false);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/help"), true);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/messages"), true);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/notifications"), true);
+assert.equal(pendingSellerSupportContentPath("/app/sales-partner/academy"), false);
 assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/links", pending), true);
 assert.equal(pendingSellerGettingStartedStepOpen("identity"), true);
 assert.equal(pendingSellerGettingStartedStepOpen("payout"), true);
@@ -98,6 +104,93 @@ for (const [locale, expected] of Object.entries(pendingStatusByLocale)) {
     assert.equal(portal.portalStructure.sellerApplication.statuses.under_review, expected, locale);
     assert.equal(shell.licenseSidebar.sellerApplicationPendingStatus, expected, locale);
   }
+}
+
+const pendingHomeCopyNeedles = {
+  en: "under review",
+  no: "under behandling",
+  sv: "under behandling",
+  da: "under behandling",
+  es: "en revisión",
+  pl: "w trakcie rozpatrywania",
+  uk: "на розгляді",
+} as const;
+
+for (const [locale, needle] of Object.entries(pendingHomeCopyNeedles)) {
+  const portal = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
+  ) as {
+    portalStructure: {
+      sellerApplication: {
+        nextPending: string;
+        homeAttentionBody: string;
+        homeAttentionTitle: string;
+        homeStatus: string;
+      };
+    };
+  };
+  const copy = portal.portalStructure.sellerApplication;
+  assert.match(copy.homeStatus.toLowerCase(), new RegExp(needle), locale);
+  if (locale === "en") {
+    assert.match(copy.nextPending.toLowerCase(), /under review/);
+    assert.match(copy.homeAttentionTitle.toLowerCase(), /under review/);
+    assert.match(copy.homeAttentionBody.toLowerCase(), /under review|being reviewed/);
+  } else {
+    for (const value of [copy.nextPending, copy.homeAttentionBody, copy.homeAttentionTitle, copy.homeStatus]) {
+      assert.match(value.toLowerCase(), new RegExp(needle), locale);
+      assert.doesNotMatch(value, /til vurdering|granskas|weryfikacji|розглядають|being reviewed/);
+    }
+  }
+  const growth = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/growthPartners.json`), "utf8"),
+  ) as Record<string, unknown>;
+  const findPendingBody = (node: unknown): string | null => {
+    if (!node || typeof node !== "object") return null;
+    if ("applicationPendingBody" in (node as Record<string, unknown>)) {
+      const value = (node as Record<string, unknown>).applicationPendingBody;
+      return typeof value === "string" ? value : null;
+    }
+    for (const child of Object.values(node as Record<string, unknown>)) {
+      const found = findPendingBody(child);
+      if (found) return found;
+    }
+    return null;
+  };
+  const pendingBody = findPendingBody(growth);
+  assert.ok(pendingBody, locale);
+  assert.match(pendingBody.toLowerCase(), new RegExp(needle), locale);
+  assert.doesNotMatch(pendingBody, /being reviewed|til vurdering|granskas/);
+  const partners = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/partnersPortal.json`), "utf8"),
+  ) as {
+    certifiedSalesPartner: {
+      academyHub: { pendingApplication: string };
+      workspace: { pending: { under_review: { title: string; body: string } } };
+    };
+  };
+  const pendingApplication = partners.certifiedSalesPartner.academyHub.pendingApplication.toLowerCase();
+  assert.match(pendingApplication, new RegExp(needle), locale);
+  assert.match(pendingApplication, /academy/, locale);
+  assert.doesNotMatch(
+    pendingApplication,
+    /start training now|starte opplæringen nå|börja utbildningen nu|starte oplæringen nu|empezar la formación|rozpocząć szkolenie|розпочати навчання/,
+  );
+  const underReview = partners.certifiedSalesPartner.workspace.pending.under_review;
+  assert.match(underReview.title.toLowerCase(), new RegExp(needle), locale);
+  assert.doesNotMatch(underReview.body, /Platform|til vurdering|granskas/);
+  assert.match(underReview.body.toLowerCase(), /certif|sertif|certifier|certyfik|сертиф/);
+  const growthApproved = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/customer-app/growthPartners.json`), "utf8"),
+  ) as {
+    salesPartnerCommercial: { approvedSeller: { workspacePendingReviewBody?: string } };
+  };
+  const workspacePending = growthApproved.salesPartnerCommercial.approvedSeller.workspacePendingReviewBody;
+  assert.ok(workspacePending, locale);
+  assert.match(workspacePending.toLowerCase(), /certif|sertif|certifier|certyfik|сертиф/, locale);
+  assert.doesNotMatch(
+    workspacePending,
+    /open once you are approved|åpnes når du er godkjent|öppnas när du är godkänd|åbnes, når du er godkendt|se abren cuando reciba la aprobación|otwierają się po zatwierdzeniu|відкриваються після схвалення/,
+  );
 }
 
 const academyDeniedByLocale = {

@@ -77,7 +77,11 @@ assert.match(read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.ts
 assert.match(read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"), /CspPortalUnavailableFallback/);
 assert.match(
   read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
-  /state === "ready" \|\| state === "error" \|\| state === "closed"/,
+  /state === "ready"/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
+  /pendingSellerSupportContentPath\(pathname\)/,
 );
 assert.match(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /countCspPartnerUniqueCustomers/);
 assert.match(read("lib/sales-partner-commercial-product/load-approved-seller-overview.ts"), /paidCommissionFromEconomyPayload/);
@@ -189,6 +193,12 @@ assert.match(salesLayout, /CspSalesPartnerAppShell/);
 assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
 assert.match(salesLayout, /tryLoadPublicSellerCanonicalProfile/);
 assert.match(salesLayout, /publicSellerAwaitingProgramDecision/);
+assert.match(salesLayout, /pendingSellerSupportContentPath/);
+assert.match(salesLayout, /PendingSellerSupportLayout/);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerWorkspacePanel.tsx"),
+  /pendingSellerSupportContentPath/,
+);
 assert.match(salesLayout, /sellerApplicationVisibleStatusKey/);
 assert.match(salesLayout, /sellerApplicationDisplayStatusLabel/);
 assert.match(salesLayout, /shouldPreserveMerchantSalesPartnerSurface/);
