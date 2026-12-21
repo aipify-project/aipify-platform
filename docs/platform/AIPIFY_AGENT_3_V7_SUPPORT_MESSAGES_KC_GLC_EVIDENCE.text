@@ -140,6 +140,7 @@ Kompis Bedrift operator surfaces and APP security dashboards open Kompis with th
 APP organization surfaces open Kompis with the Organization title. Public seller referral cards and certified seller badges stay on the requested locale and omit missing translations. Public seller referral pages keep the visitor locale and fail closed when localized copy is missing.
 APP integration center and Sales Partner store page open Kompis with the visible title. Personal sales pages keep a matching visitor locale and do not default to English.
 APP Command Center, onboarding, community, customer success, feedback, memory, actions, and companion identity open Kompis with the visible center title.
+Remaining APP operations center layouts, services, inventory, and business pack settings open Kompis with the visible center title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

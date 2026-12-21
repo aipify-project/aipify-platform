@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { ServicesAreaChrome } from "@/components/app/service-network/ServicesAreaChrome";
 import { buildServiceNetworkLabels } from "@/lib/service-network-engine/labels";
 import { buildServicePaymentsLabels } from "@/lib/service-payments-engine/labels";
@@ -38,8 +39,15 @@ export default async function ServicesLayout({ children }: { children: ReactNode
     feedback: feedbackLabels.title,
     quality: qualityLabels.title,
   };
+  const askKompis = tComm("customerApp.portalStructure.knowledge.askCompanion");
   return (
     <div className="mx-auto max-w-7xl p-6">
+      <div className="mb-6 flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${networkLabels.title}`}
+        />
+      </div>
       <ServicesAreaChrome
         networkLabels={networkLabels}
         paymentsLabels={paymentsLabels}
