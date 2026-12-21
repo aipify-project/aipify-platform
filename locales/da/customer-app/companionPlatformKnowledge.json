@@ -24,12 +24,12 @@
     },
     "coverage": {
       "readiness": {
-        "productionReady": "Produktionsklar — livekilde verificeret.",
+        "productionReady": "Produktionsklar — aktiv kilde verificeret.",
         "productionReadyCandidate": "Produktionsklar kandidat — autentiseret E2E mangler.",
         "connected": "Forbundet til Kompis.",
         "connectedButPartial": "Forbundet med delvis data eller adapterhuller.",
         "adapterMissing": "Manifest registreret — live adapter er ikke forbundet endnu.",
-        "sourceMissing": "Capability defineret — godkendt livekilde er ikke forbundet endnu.",
+        "sourceMissing": "Funktionen er defineret — godkendt aktiv kilde er ikke forbundet endnu.",
         "manifestOnly": "Kun manifest — opdagelsesmetadata uden aktiv læsning.",
         "specificationOnly": "Kun specifikation — ikke koblet til kørslen.",
         "placeholder": "Pladsholder — afventer implementering.",
@@ -38,8 +38,8 @@
       },
       "gapPriority": {
         "p0": "Kritisk — forkert readiness eller manglende sikkerhedskilde.",
-        "p1": "Høj — live data findes, men adapter eller APP-kobling mangler.",
-        "p2": "Medium — delvis capability eller panelintegration.",
+        "p1": "Høj — aktive data findes, men adapter eller APP-kobling mangler.",
+        "p2": "Middel — delvis funktion eller panelintegration.",
         "p3": "Lav — specifikation eller fremtidigt adapterarbejde."
       }
     },
@@ -71,18 +71,18 @@
       "sourceLabel": "Godkendt schemaopdagelse"
     },
     "tools": {
-      "missingTool": "Intet godkendt read-værktøj er tilgængeligt for den capability i din organisation lige nu.",
-      "capabilityDenied": "Den capability er ikke aktiveret for din rolle eller organisation.",
+      "missingTool": "Intet godkendt læseværktøj er tilgængeligt for den funktion i din organisation lige nu.",
+      "capabilityDenied": "Den funktion er ikke aktiveret for din rolle eller organisation.",
       "invalidInput": "Aipify kunne ikke validere værktøjsanmodningen sikkert.",
       "invalidOutput": "Aipify modtog værktøjsoutput, der ikke kunne valideres sikkert.",
-      "unavailable": "Det anmodede read-værktøj er midlertidigt utilgængeligt.",
-      "unknownCapability": "Den capability er ikke registreret for dine godkendte integrationer.",
-      "sourceLabel": "Kompis tool register"
+      "unavailable": "Det anmodede læseværktøj er midlertidigt utilgængeligt.",
+      "unknownCapability": "Den funktion er ikke registreret for dine godkendte integrationer.",
+      "sourceLabel": "Kompis værktøjsregister"
     },
     "grounded": {
-      "defaultLead": "Aipify forberedte et read-only svar fra verificerede live-data.",
+      "defaultLead": "Aipify forberedte et svar med kun læseadgang fra verificerede aktive data.",
       "sourceLine": "Kilde: {source} · Tjekket: {checkedAt}",
-      "sourceLabel": "Verificerede live-data",
+      "sourceLabel": "Verificerede aktive data",
       "timestampUnavailable": "Ikke tilgængelig",
       "staleWarning": "Live-metadata kan være forældet — verificer integrationen hvis noget ser forkert ud.",
       "partialWarning": "Live-værktøjet returnerede kun delvis metadata.",
@@ -92,9 +92,9 @@
       "metricLine": "{label}: {value}",
       "metricList": "{label}: {items}",
       "metricGrouped": "{label}: {items}",
-      "permissionDenied": "Din rolle kan ikke læse live-data for den capability.",
+      "permissionDenied": "Din rolle kan ikke læse aktive data for den funktion.",
       "unknownEntity": "Entiteten findes ikke i din godkendte schema-kontekst.",
-      "providerFailure": "Den verificerede integration returnerede ikke brugbare read-only data."
+      "providerFailure": "Den verificerede integration returnerede ikke brugbare data med kun læseadgang."
     },
     "operational": {
       "sourceLabel": "Command Brief og aktivitetsoperationer",
@@ -165,7 +165,7 @@
       "uncertaintyMissing": "Ingen livedata blev returneret for dette spørgsmål — Aipify gætter ikke.",
       "permissionDenied": "Din rolle kan ikke læse disse organisationsdata fra den tilsluttede kilde.",
       "permissionRequired": "Din rolle har ikke tilladelse til at læse disse data fra den tilsluttede kilde.",
-      "providerMissing": "Ingen live-kilde er tilsluttet dette organisationsspørgsmål endnu.",
+      "providerMissing": "Ingen aktiv kilde er tilsluttet dette organisationsspørgsmål endnu.",
       "adapterMissing": "Ingen leverandør-adapter er registreret for denne organisationsevne endnu.",
       "sourceUnavailable": "Den tilsluttede kilde returnerede ikke livedata for dette spørgsmål.",
       "memberRegistryNotConnected": "Aipify kan ikke finde et live medlemsregister for din organisation endnu. Medlemstal kan derfor ikke oplyses — tilslut et godkendt leverandør-adapter til en verificeret live medlemskilde, før du stoler på tal her.",
@@ -1237,7 +1237,7 @@
       "clarification": {
         "bareCount": "Hvilket område skal jeg tælle — medlemmer, moderation, rapporter eller noget andet?",
         "multipleCandidates": "Dette kan forstås på flere måder. Kan du præcisere, hvad du vil tjekke?",
-        "contextHint": "En kort præcisering hjælper Aipify med at vælge den rigtige capability."
+        "contextHint": "En kort præcisering hjælper Aipify med at vælge den rigtige funktion."
       },
       "outcomes": {
         "intent_resolved_metric_missing": {
@@ -1246,11 +1246,11 @@
         },
         "intent_resolved_provider_missing": {
           "lead": "Jeg forstod emnet, men ingen tilsluttet udbyder er tilgængelig for dette.",
-          "explanation": "Installer eller aktiver relevant Business Pack-capability, før Aipify kan læse live data."
+          "explanation": "Installer eller aktiver relevant Business Pack-funktion, før Aipify kan læse aktive data."
         },
         "intent_resolved_permission_denied": {
-          "lead": "Jeg forstod anmodningen, men din rolle har ikke adgang til denne capability.",
-          "explanation": "Bed en administrator gennemgå tilladelser for relevant community- eller moderationscapability."
+          "lead": "Jeg forstod anmodningen, men din rolle har ikke adgang til denne funktion.",
+          "explanation": "Bed en administrator gennemgå tilladelser for relevant fællesskabs- eller moderationsfunktion."
         },
         "intent_resolved_activation_pending": {
           "lead": "Jeg forstod anmodningen, men leverandør-adapteren aktiveres stadig.",
@@ -1275,7 +1275,7 @@
       "activatingLead": "Aktivering af community-leverandøradapter er i gang.",
       "activatingExplanation": "Planer, tilladelser, udbyderkonfigurationer, tilladelser og read- only connection checks skal fuldføres, før der vises live community reads.",
       "emptyLead": "Ingen aktiv community-data matchede denne forespørgsel lige nu.",
-      "emptyExplanation": "Adapteren er forbundet, men den underliggende kilde returnerede ingen countable resumé for denne capability.Aipify vil ikke opfinde numre.",
+      "emptyExplanation": "Adapteren er forbundet, men den underliggende kilde returnerede ingen tællelig opsummering for denne funktion. Aipify vil ikke opfinde tal.",
       "groundedLead": "{capability}: {count} (skrivebeskyttet opsummering fra verificeret kilde).",
       "metricGapLead": "Du spørger om {metric} via {capability}.",
       "metricGapExplanation": "Community-udbyderen er tilsluttet, men Aipify har endnu ikke et præcist {metric}-måltal for denne periode. Aipify gætter ikke og bruger ikke urelaterede tal som erstatning.",
@@ -1666,7 +1666,7 @@
         "availabilityYes": "✅ Ja. {provider} rapporterer statusen {status} i {environment}.",
         "languagesIntro": "{provider} rapporterer følgende sprog:",
         "versionReported": "{provider} rapporterer platformversion {version}.",
-        "versionMissing": "ℹ️ {provider} angiver ikke en platformversion i live-data lige nu.",
+        "versionMissing": "ℹ️ {provider} angiver ikke en platformversion i de aktive data lige nu.",
         "checkedAtDirect": "Live platformmetadata for {provider} blev kontrolleret {checkedAt}.",
         "activeModulesIntro": "{provider} rapporterer disse aktive moduler:",
         "checkedAtFooter": "Kontrolleret: {checkedAt}",
@@ -2332,7 +2332,7 @@
       },
       "warnings": {
         "partialSource": "Dette signal bruger delvis kilde-metadata — gennemgå før handling.",
-        "sourceMissing": "Ingen live-kilde er tilsluttet for dette signal."
+        "sourceMissing": "Ingen aktiv kilde er tilsluttet for dette signal."
       },
       "freshness": {
         "fresh": "Frisk",
