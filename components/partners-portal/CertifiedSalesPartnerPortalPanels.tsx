@@ -821,7 +821,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
           if (existing && cert.productKey) {
             byKey.set(cert.productKey, {
               ...existing,
-              status: cert.status,
+              status: cert.status ?? existing.status,
               score: cert.score,
               passedAt: cert.passedAt,
             });
@@ -830,7 +830,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
         }
         byKey.set(cert.productKey, {
           key: cert.productKey,
-          status: cert.status,
+          status: cert.status ?? "not_started",
           score: cert.score,
           passedAt: cert.passedAt,
           productKey: cert.productKey,
