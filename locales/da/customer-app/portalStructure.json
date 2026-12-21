@@ -2448,7 +2448,7 @@
       "understandingScore": {
         "adoptionTitle": "Ibrugtagning",
         "adoptionBody": "Måler hvor bredt organisationen har konfigureret Aipify — teamdeltagelse, installerede Business Packs og tilsluttede integrationer.",
-        "engagementTitle": "Engagement",
+        "engagementTitle": "Involvering",
         "engagementBody": "Afspejler hvor aktivt teamet bruger Aipify baseret på seneste login i forhold til teamstørrelse.",
         "utilizationTitle": "Udnyttelse",
         "utilizationBody": "Viser hvor meget af den aktiverede kapabilitetsflade der bruges i daglig drift — ikke hvor mange moduler I er berettiget til.",
@@ -5235,7 +5235,7 @@
       },
       "drivers": {
         "adoption": "Ibrugtagning",
-        "engagement": "Engagement",
+        "engagement": "Involvering",
         "utilization": "Udnyttelse",
         "learning": "Læring",
         "security": "Sikkerhed",
@@ -5245,7 +5245,7 @@
         "activeUsers": "Aktive brugere",
         "teamSize": "Teamstørrelse",
         "businessPacks": "Business Packs",
-        "integrations": "Integrations",
+        "integrations": "Tilsluttede integrationer",
         "openSupport": "Support",
         "pendingApprovals": "Approvals",
         "openFollowUps": "Follow-ups"
@@ -5254,7 +5254,7 @@
         "activeUsers": "Active users",
         "teamSize": "Team size",
         "businessPacks": "Business Packs",
-        "integrations": "Integrations",
+        "integrations": "Ingen integrationer tilsluttet",
         "openSupport": "Support",
         "pendingApprovals": "Approvals",
         "openFollowUps": "Follow-ups"
@@ -5262,14 +5262,14 @@
       "risks": {
         "openSupportBacklog": "Understøttelse af efterslæb",
         "pendingApprovals": "Approvals",
-        "securityNotConfigured": "Security",
-        "lowEngagement": "Engagement"
+        "securityNotConfigured": "Hul i sikkerhedskonfiguration",
+        "lowEngagement": "Lav teaminvolvering"
       },
       "operationalSignals": {
         "teamActivity": "Team aktivitet",
         "businessPacksInstalled": "Business Packs",
         "capabilitiesEnabled": "Capabilities",
-        "operationsActivity": "Operations"
+        "operationsActivity": "Driftsaktivitet"
       },
       "trend": {
         "periodLabel": "Period",
@@ -5294,7 +5294,7 @@
           "support": "Kundeservice",
           "governance": "Styring",
           "security": "Sikkerhed",
-          "engagement": "Engagement",
+          "engagement": "Involvering",
           "adoption": "Ibrugtagning",
           "utilization": "Udnyttelse",
           "operations": "Drift"
@@ -5310,7 +5310,7 @@
           "highImpact": "Høj påvirkning",
           "medium": "Mellem",
           "important": "Vigtig",
-          "low": "Low"
+          "low": "Lav"
         }
       },
       "history": {
@@ -5340,7 +5340,7 @@
           "action": "Action"
         },
         "enableIntegrations": {
-          "title": "Integrations",
+          "title": "Aktivér integrationer",
           "reason": "Reason",
           "action": "Action"
         },
@@ -5365,7 +5365,7 @@
           "action": "Action"
         },
         "configureSecurity": {
-          "title": "Security",
+          "title": "Konfigurer sikkerhed",
           "reason": "Reason",
           "action": "Action"
         },

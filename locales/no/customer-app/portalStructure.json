@@ -5268,8 +5268,8 @@
       "risks": {
         "openSupportBacklog": "Supportkø",
         "pendingApprovals": "Godkjenninger",
-        "securityNotConfigured": "Sikkerhet",
-        "lowEngagement": "Engasjement"
+        "securityNotConfigured": "Sikkerhetskonfigurasjonen mangler",
+        "lowEngagement": "Lavt teamengasjement"
       },
       "riskDescriptions": {
         "openSupportBacklog": "{count} åpen(e) supportsak(er)",
