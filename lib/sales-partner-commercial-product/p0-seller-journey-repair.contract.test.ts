@@ -162,6 +162,16 @@ assert.match(read("lib/sales-partner-app-migration/render-marketing-host.tsx"), 
 assert.match(read("app/app/sales-partner/email-templates/page.tsx"), /templatesLocaleNote/);
 assert.match(read("app/app/sales-partner/materials/page.tsx"), /materialsUnavailable/);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /gettingStartedLinkBody/);
+assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /gettingStartedIdentityTitle/);
+assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /gettingStartedFollowBody/);
+assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /partnersPortal/);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactIntro/);
+assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionMonthlyTitle/);
+assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionPayoutTopicTitle/);
+assert.match(
+  read("components/partners-portal/CspPortalSessionProvider.tsx"),
+  /session\.state === "ready" && !session\.portal/,
+);
 assert.match(read("lib/marketing-materials/product-names.ts"), /cspProductDisplayName/);
 assert.doesNotMatch(read("lib/marketing-materials/product-names.ts"), /return productKey/);
 assert.doesNotMatch(read("app/app/sales-partner/customers/page.tsx"), /First payment confirmed/);

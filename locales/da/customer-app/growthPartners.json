@@ -2240,7 +2240,29 @@
       "commissionToSettlement": "Åbn provisionsoversigt",
       "commissionToPayout": "Rediger udbetalingsoplysninger",
       "commissionToSales": "Åbn mine salg",
-      "gettingStartedLinkBody": "Brug dit personlige salgslink, når salgsrettighederne er åbne."
+      "gettingStartedLinkBody": "Brug dit personlige salgslink, når salgsrettighederne er åbne.",
+      "gettingStartedIdentityTitle": "Fuldfør person og identitet",
+      "gettingStartedIdentityBody": "Sørg for, at profilnavn og foto er klar.",
+      "gettingStartedPayoutTitle": "Tilføj sikre udbetalingsoplysninger",
+      "gettingStartedPayoutBody": "Gem bankoplysninger under Min profil → Udbetaling.",
+      "gettingStartedAcademyTitle": "Bestå produktcertificering",
+      "gettingStartedAcademyBody": "Fuldfør Academy og hav certifikatet klar.",
+      "gettingStartedLinkTitle": "Opret et personligt salgslink",
+      "gettingStartedMaterialsTitle": "Vælg godkendt materiale",
+      "gettingStartedMaterialsBody": "Vælg det rigtige sprog og godkendte ressourcer, før du deler.",
+      "gettingStartedFollowTitle": "Følg salg og provision",
+      "gettingStartedFollowBody": "Følg salg, provisionsstatus og udbetalingshistorik.",
+      "gettingStartedDailyGoal": "Valgfri vejledning: sigt efter op til 10 relevante, tilladte opslag eller delinger om dagen. Spam aldrig, og bryd aldrig platformregler.",
+      "gettingStartedStepLabel": "Trin {n}",
+      "gettingStartedOpenStep": "Åbn",
+      "gettingStartedMotivation": "Jævn, hjælpsom kontakt bygger tillid. Aipify støtter dit salg. Du bestemmer, hvad du sender.",
+      "gettingStartedDone": "Fuldført",
+      "gettingStartedPending": "Næste trin",
+      "commissionMonthlyTitle": "Månedlige abonnementer",
+      "commissionYearlyTitle": "Årlige abonnementer",
+      "commissionOneTimeTitle": "Engangskøb",
+      "commissionRenewalsTitle": "Fornyelser",
+      "commissionPayoutTopicTitle": "Udbetalinger"
     }
   }
 }

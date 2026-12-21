@@ -35,8 +35,8 @@ export default async function SalesPartnerHelpContactPage() {
           ticketLive={gate.live}
           contactEmail={contactEmail}
           labels={{
-            title: t(`${p}.title`),
-            intro: t(`${p}.intro`),
+            title: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpContactTitle"),
+            intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpContactIntro"),
             category: t(`${p}.category`),
             priority: t(`${p}.priority`),
             subject: t(`${p}.subject`),
