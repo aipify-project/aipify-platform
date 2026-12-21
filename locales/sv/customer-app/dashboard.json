@@ -13895,7 +13895,7 @@
   },
   "executiveStrategicDecisionCockpit": {
     "title": "Strategisk beslutscockpit för ledningen",
-    "subtitle": "Realtidsöversikt över kritiska beslut, organisatorisk hälsa, strategisk utförande och nya risker som kräver ledarskaps uppmärksamhet.",
+    "subtitle": "Realtidsöversikt över kritiska beslut, organisatorisk hälsa, strategiskt utförande och nya risker som kräver ledarskapets uppmärksamhet.",
     "loading": "Förbereda verkställande beslut cockpit...",
     "humanOversight": "Aipify stöder chefer. Chefer förblir ansvariga för organisatoriska beslut. Förtroende poäng är uppskattningar - inte visshet.",
     "principle": "Aipify stöder chefer. Chefer förblir ansvariga för organisatoriska beslut.",
