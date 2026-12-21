@@ -192,9 +192,15 @@ Merge 42cdd530cc7c7335bfd9029e7bb410cca08f159e is Production-ready on both Verce
 Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; support assistant greeting 401; store and support request context 401; seller help, support requests, and knowledge 307 to login. Support email draft, triage, and website preview 401.
 Support email draft, analyze, triage, Business DNA, assistant greeting, website and Page Studio locales, product media, seller email preview, seller invite and branding, partner materials, partner communication tests, and Knowledge Evolution filters map regional tags and fail closed when a requested locale has no copy. Later Agent 1 kundeservice recovery without a paid-license path stays intact.
 
-ORDINARY CONTINUATION AFTER #1448
+#1455 LIVE
+Merge c17e4aaa12453821f3b414622852a31e9e20e735 is contained in later Production-ready main SHA 942dbee9592c2de775002c6f62354b5543d5fc4d.
+The #1455 merge deploy was superseded by that later successor. Both Vercel projects completed on the successor SHA: aipify-platform Ready dpl_9skWPdEaqLJ4nwq2UUmPJpinVr6r aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_C6w2W3LovdLEmwde29Hmxcc5WEbd aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; support assistant greeting 401; store and support request context 401; eligible products 401; Language Center 401; seller help, support requests, knowledge, and Knowledge Center 307 to login. Support email draft, triage, and website preview 401.
 Language Center bilingual support preview and customer-service eligible products map regional tags and fail closed when a requested locale has no copy. Later Agent 1 omitted-locale support customer mail English delivery, unmatched intake locale ticket create, and unmatched support/preview locale session fallback stay intact.
-#1448 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
+
+ORDINARY CONTINUATION AFTER #1455
+Knowledge Center load, save, publish, gap, and import failures stay localized. Knowledge APIs return stable codes instead of raw database or seed-import text. Article language uses the mapped locale name. Knowledge settings save does not report success when the write fails. Knowledge gap create and dismiss stay available on the gaps page.
+#1455 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

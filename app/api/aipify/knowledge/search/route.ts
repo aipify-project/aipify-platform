@@ -23,9 +23,9 @@ export async function POST(request: Request) {
       p_visibility_context: body.visibility_context ?? "authenticated",
       p_limit: body.limit ?? 10,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
     return NextResponse.json({ results: data });
   } catch {
-    return NextResponse.json({ error: "Search failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

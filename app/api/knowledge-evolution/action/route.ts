@@ -13,9 +13,9 @@ export async function POST(request: Request) {
     const { data, error } = await supabase.rpc("process_knowledge_evolution_action", {
       p_payload: payload,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "save_failed" }, { status: 400 });
     return NextResponse.json(data ?? { ok: true });
   } catch {
-    return NextResponse.json({ error: "Failed to process knowledge evolution action" }, { status: 500 });
+    return NextResponse.json({ error: "save_failed" }, { status: 500 });
   }
 }

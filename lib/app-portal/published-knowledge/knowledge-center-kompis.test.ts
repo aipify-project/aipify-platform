@@ -13,10 +13,21 @@ const knowledgeGaps = readFileSync(
 
 assert.match(knowledgeCenter, /HomeKompisHelpButton/);
 assert.match(knowledgeCenter, /query=\{`\$\{labels\.askKompis\}: \$\{labels\.title\}`\}/);
+assert.match(knowledgeCenter, /labels\.loadError/);
+assert.match(knowledgeCenter, /labels\.originalMarked/);
+assert.match(knowledgeCenter, /if \(!res\.ok\)/);
+assert.doesNotMatch(knowledgeCenter, /payload\.error/);
 assert.doesNotMatch(knowledgeCenter, />\s*Retry\s*</);
 assert.doesNotMatch(knowledgeCenter, /Knowledge Evolution/);
+assert.doesNotMatch(knowledgeCenter, /· \{article\.language\}/);
+assert.doesNotMatch(knowledgeCenter, /labels\.statuses\[article\.status\] \?\? article\.status/);
 assert.match(knowledgeGaps, /HomeKompisHelpButton/);
 assert.match(knowledgeGaps, /labels\.frequency/);
+assert.match(knowledgeGaps, /labels\.loadError/);
+assert.match(knowledgeGaps, /labels\.retry/);
+assert.match(knowledgeGaps, /labels\.createFromGap/);
+assert.match(knowledgeGaps, /labels\.dismiss/);
+assert.match(knowledgeGaps, /if \(!res\.ok\)/);
 assert.doesNotMatch(knowledgeGaps, /Asked \{gap\.frequency_count\} times/);
 
 for (const file of [
@@ -829,5 +840,57 @@ assert.doesNotMatch(supportAssistantSearchRoute, /requestedLocale \?\? appLocale
 assert.match(supportAssistantContextRoute, /matchCustomerActiveLocale/);
 assert.match(supportAssistantContextRoute, /missing_locale_copy/);
 assert.doesNotMatch(supportAssistantContextRoute, /body\.user_language \?\? locale/);
+assert.doesNotMatch(supportAssistantContextRoute, /error\.message/);
+
+const knowledgeCenterRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/route.ts"),
+  "utf8",
+);
+const organizationKnowledgeSearchRoute = readFileSync(
+  join(process.cwd(), "app/api/knowledge/search/route.ts"),
+  "utf8",
+);
+assert.match(knowledgeCenterRoute, /read_failed/);
+assert.doesNotMatch(knowledgeCenterRoute, /error: message/);
+assert.match(organizationKnowledgeSearchRoute, /matchCustomerActiveLocale/);
+assert.match(organizationKnowledgeSearchRoute, /missing_locale_copy/);
+assert.doesNotMatch(organizationKnowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeSearchRoute, /read_failed/);
+assert.doesNotMatch(knowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeAnswerRoute, /read_failed/);
+assert.doesNotMatch(knowledgeAnswerRoute, /error\.message/);
+
+const knowledgeSettingsPanel = readFileSync(
+  join(process.cwd(), "components/app/settings/KnowledgeSettingsPanel.tsx"),
+  "utf8",
+);
+const knowledgeSettingsRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/settings/route.ts"),
+  "utf8",
+);
+const organizationKnowledgeImportRoute = readFileSync(
+  join(process.cwd(), "app/api/knowledge/import/route.ts"),
+  "utf8",
+);
+const organizationKnowledgePublishRoute = readFileSync(
+  join(process.cwd(), "app/api/knowledge/articles/publish/route.ts"),
+  "utf8",
+);
+const knowledgeSeedImportRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/import-seed-content/route.ts"),
+  "utf8",
+);
+assert.match(knowledgeSettingsPanel, /labels\.saveError/);
+assert.match(knowledgeSettingsPanel, /if \(!res\.ok\)/);
+assert.match(knowledgeSettingsRoute, /save_failed/);
+assert.match(knowledgeSettingsRoute, /read_failed/);
+assert.doesNotMatch(knowledgeSettingsRoute, /error: message/);
+assert.match(organizationKnowledgeImportRoute, /import_failed/);
+assert.doesNotMatch(organizationKnowledgeImportRoute, /error\.message/);
+assert.match(organizationKnowledgePublishRoute, /publish_failed/);
+assert.doesNotMatch(organizationKnowledgePublishRoute, /error\.message/);
+assert.match(knowledgeSeedImportRoute, /import_unavailable/);
+assert.doesNotMatch(knowledgeSeedImportRoute, /temporarily unavailable/);
+assert.doesNotMatch(knowledgeSeedImportRoute, /from "@\/lib\/aipify\/knowledge\/import-seed"/);
 
 console.log("knowledge-center-kompis.test.ts: ok");
