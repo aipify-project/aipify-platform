@@ -65,3 +65,13 @@ Evidence:
 Do not reapply completed SQL packs.
 Do not approve the owner application.
 OVERALL_COMPLETE=false
+
+================================================================================
+STAGING STUDIO AND CERTIFICATE CONTROL 21.12.2026
+================================================================================
+Staging Studio publication cycle PASS, rolled back.
+Staging certificate control PASS: list authorization, exam session lock,
+client score rejected, pending/blocked complete denied.
+The pending owner application was not changed.
+Live A4/QR and approved seller Academy remain PARTIAL.
+OVERALL_COMPLETE=false

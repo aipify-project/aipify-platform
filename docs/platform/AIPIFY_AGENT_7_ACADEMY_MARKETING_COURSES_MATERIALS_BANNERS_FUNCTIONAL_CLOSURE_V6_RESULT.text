@@ -1,13 +1,15 @@
 AIPIFY — AGENT 7 — ACADEMY MARKETING COURSES MATERIALS BANNERS FUNCTIONAL CLOSURE V6 RESULT
-20 December 2026
+21 December 2026
 Assignment: AIPIFY_AGENT_7_ACADEMY_MARKETING_COURSES_MATERIALS_BANNERS_FUNCTIONAL_CLOSURE_V6
 Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
 
 ACADEMY_PLATFORM_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
 ACADEMY_COMPANY_STUDIO_WRITE_PUBLISH_PASS=PARTIAL
-ACADEMY_APP_EMPLOYEE_SELLER_DISTRIBUTION_PASS=BLOCKED
+ACADEMY_APP_EMPLOYEE_SELLER_DISTRIBUTION_PASS=PARTIAL
 ACADEMY_LEARNER_PROGRESS_AND_RETURN_PASS=PARTIAL
 ACADEMY_EXAM_LOCK_AND_CERTIFICATION_GATES_PRESERVED=PASS
+STAGING_STUDIO_PUBLICATION_PASS=PASS
+STAGING_CERTIFICATE_CONTROL_PASS=PASS
 COMPANY_A4_CERTIFICATE_PASS=PARTIAL
 COMPANY_QR_SIGNATURE_PASS=PARTIAL
 MARKETING_PLATFORM_MATERIALS_PUBLISH_PASS=BLOCKED
@@ -20,9 +22,11 @@ MARKETING_PUBLIC_EMBED_STATUS=CLOSED
 INTERNAL_PUBLICATION_NOTIFICATION_PASS=PARTIAL
 GLC_TRANSLATION_INTEGRATION_PASS=PARTIAL
 TENANT_AND_PROGRAM_ISOLATION_PASS=PARTIAL
-AUTHENTICATED_PRODUCTION_E2E=BLOCKED
-VISUAL_QA=VISUAL_QA_BLOCKED
+AUTHENTICATED_PRODUCTION_E2E=PARTIAL
+AUTHENTICATED_PRODUCTION_PENDING_READONLY=PASS
+VISUAL_QA=PARTIAL
 CODE_LIVE=PASS
+PRODUCTION_TEST_WRITES=false
 OVERALL_COMPLETE=false
 
 ================================================================================
@@ -282,20 +286,113 @@ One consolidated seller owner E2E remains Agent 1 coordinated after Agent 2
 cleanup and Agent 3 registration.
 
 ================================================================================
-7. NEXT ACTION
+7. SUPERSEDED 20.12 NEXT ACTION
 ================================================================================
-Ordinary V6 publisher/learner/materials listing and preview work is LIVE.
-OVERALL_COMPLETE remains false because Production Studio publication objects
-are unapplied, Production marketing writers/storage/embed remain closed, and
-authenticated Production E2E / visual QA are blocked.
+The 20.12 note that Production Studio publication objects were unapplied is
+stale. V7 replaced the V6 SQL pack. Staging and Production V7/CSP packs are
+applied. Do not reapply them. Do not request the V6 YES tokens.
 
-Owner next action, if Academy Studio publication/unpublish/enroll/notify/
-authoring must go LIVE:
-  1. Quote YES_STAGING_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
-  2. After Staging VERIFY, quote YES_PRODUCTION_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V6
+================================================================================
+8. STAGING STUDIO PUBLICATION AND CERTIFICATE CONTROL 21.12.2026
+================================================================================
+Owner instruction: continue Studio publication and certificate control in
+Staging without changing the real pending seller application.
 
-Marketing Production publish/download/embed remain separately gated.
-Authenticated publisher/player/A4/seller-banner proof needs a legitimate
-owner session. No further ordinary code is waiting on that session.
+No SQL pack was reapplied. No new Staging users. No Production test writes.
+The pending owner seller application was not approved, rejected, reset, or
+modified.
+
+Staging auedugihkduoaikfusqe readonly before probes:
+  V7 VERIFY PASS
+  CSP VERIFY PASS
+  questions 80, CSP courses 6, Studio 5/4
+  Studio drafts 3, published 2, archived 0
+  Studio certificates 0
+  passed seller product certificates 8
+  CSP counts active 8, suspended 1, terminated 17
+
+Rolled-back Staging Studio publication, existing identities only:
+  jwt_subject_switches PASS
+  learner_cannot_publish PASS
+  learner_cannot_unpublish_or_archive PASS
+  platform_publish_unpublish_archive_cycle PASS
+    publish made the draft eligible for learner catalog when access matched
+    notify succeeded on published and returned not_published after unpublish
+    unpublish restored draft and hid learner access
+    archive set archived and hid learner access
+  company_admin_can_publish_own_draft PASS
+  outsider_admin_cannot_publish_company_draft PASS
+  plan_pass=15 plan_fail=1 on the first combined run
+  the single fail was an exam probe that treated jsonb rejection as success
+  because csp_record_academy_attempt returns an error object instead of raising
+
+Corrected Staging exam/certificate control:
+  cert_required_complete_blocked PASS
+  client_score_cannot_certify PASS
+  noncert_complete_after_enroll PASS
+  pending_seller_cannot_complete_seller_course PASS
+  blocked_seller_cannot_complete_seller_course PASS
+  pending_aipify_keeps_merchant_membership PASS
+  learner_cannot_list_certificates PASS
+  publisher_can_list_certificates PASS
+  company_admin_certificate_list_tenant_scoped PASS
+  approved_seller_attempt_requires_session PASS
+  pending_seller_attempt_denied PASS
+  exam_probe_no_residue PASS
+
+Staging preservation after rollback:
+  questions 80, CSP courses 6, Studio 5/4
+  drafts 3, published 2, archived 0
+  Studio certificates 0
+  product certificates 8
+  attempt rows 4, none in the last 30 minutes
+  probe title residue 0
+  pending CSP residue 0
+  CSP counts unchanged: active 8, suspended 1, terminated 17
+
+Certificate builder contracts:
+  company-certificate.contract.test.ts PASS 5/5
+  interactive-learning.contract.test.ts PASS 4/4
+  v6-functional-closure.contract.test.ts PASS
+  learner-identity.contract.test.ts PASS 7/7
+  A4 landscape PDF builder and QR verification URL remain in ordinary code
+
+Production readonly after Staging probes:
+  questions 65
+  CSP counts unchanged: suspended 3, under_review 1
+  pending application remains under review
+  Studio certificates 0
+  V7 and CSP helpers still require approval
+  unauthenticated certificate download 401
+  unauthenticated Studio publish 401
+  public verify API for an invalid id returned 404 not_found and no holder
+  public verify page showed Certificate not found
+
+COMPANY_A4_CERTIFICATE_PASS remains PARTIAL:
+  Staging listed existing passed certificates and ordinary A4 builder tests
+  passed. No authenticated Staging or Production A4 print/download visual
+  proof was captured. Studio certificates remain 0, so no Studio certificate
+  PDF was issued.
+
+COMPANY_QR_SIGNATURE_PASS remains PARTIAL:
+  Public invalid-id verification is fail-closed. No live issued-certificate
+  QR page was opened, because that would require exposing a real certificate
+  identifier. The public verify page currently sends robots index,follow.
+
+Authenticated Production publisher Studio, approved seller Academy, exam,
+certificate download, and sales unlock remain unproven until a later
+legitimate approval. Marketing Production writers remain separately gated.
+
+================================================================================
+9. NEXT ACTION
+================================================================================
+Protected V7 and CSP packs remain applied on Staging and Production.
+Do not reapply them.
+Do not approve the owner application.
+Staging Studio publication and certificate-control SQL probes are complete
+and rolled back.
+Approved seller Academy, live A4/QR, marketing Production publish, and the
+owner single final E2E remain after a later legitimate approval.
+Agent 1 collects the combined V6 RESULT.
 
 OVERALL_COMPLETE=false
