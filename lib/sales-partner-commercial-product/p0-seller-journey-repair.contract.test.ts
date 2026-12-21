@@ -130,6 +130,9 @@ assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /Platform Admin
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionRefundsTitle/);
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionPayoutBody/);
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /messagesNotReadyBody/);
+assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceNotReadyBody/);
+assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceSuspendedTitle/);
+assert.doesNotMatch(read("lib/app/render-app-seller-section.tsx"), /Partner area/);
 assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactAccountCategory/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
