@@ -505,6 +505,8 @@ assert.ok(
   assert.equal(zero.rows[0]?.commissionConfigured, true);
   assert.equal(zero.rows[0]?.billingInterval, "month");
   assert.equal(zero.rows[0]?.canPromote, true);
+  assert.match(zero.rows[0]?.commissionZeroLabel ?? "", /0/);
+  assert.equal(zero.rows[0]?.commissionLabel, "");
 }
 
 {
