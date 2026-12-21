@@ -1,5 +1,5 @@
 AIPIFY — AGENT 7 — CSP ACADEMY APPROVAL GATE V1 PRODUCTION RESULT
-20 December 2026
+21 December 2026
 Assignment: CONTINUE EXISTING ASSIGNMENT — seller lifecycle V6 + V7 + CSP
 Operating rule: AIPIFY_ALL_AGENTS_COMPLETE_THE_JOB_OPERATING_RULE_V1
 
@@ -15,12 +15,13 @@ CSP_PRODUCTION_FORWARD_APPLIED=true
 CSP_PRODUCTION_VERIFY=PASS
 CSP_PRODUCTION_READONLY_SAFETY=PASS
 PRODUCTION_TEST_WRITES=false
-ACADEMY_PENDING_GATE_PASS=OPEN
+ACADEMY_PENDING_GATE_PASS=PASS
 OWNER_PRE_APPROVAL_READY=false
 REQUIRED_PROTECTED_SQL_APPLIED_IF_NEEDED=true
 OVERALL_COMPLETE=false
-AUTHENTICATED_PRODUCTION_E2E=BLOCKED
-VISUAL_QA=VISUAL_QA_BLOCKED
+AUTHENTICATED_PRODUCTION_E2E=PARTIAL
+AUTHENTICATED_PRODUCTION_PENDING_READONLY=PASS
+VISUAL_QA=PARTIAL
 
 ================================================================================
 1. PRODUCTION APPLY
@@ -131,12 +132,62 @@ SE-06 Production evidence:
   ordinary APP Academy and Sales Partner remain distinct scopes
 Agent 3 owns shared application fields, decision email, and Knowledge Center.
 Agent 7 did not rewrite those files and did not approve the owner application.
+Handoff notes:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_AGENT1_PRODUCTION_PASS_COORDINATION.text
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_AGENT2_SE06_PRODUCTION_PASS_COORDINATION.text
 
 ================================================================================
-5. NEXT ACTION
+5. AUTHENTICATED PRODUCTION READONLY AND VISUAL QA
 ================================================================================
-Protected V7 and CSP packs are applied on Staging and Production.
-Authenticated Production owner-applicant E2E remains blocked.
+21 December 2026. No SQL reapplied. No Production test writes.
+The pending owner seller application was not approved, rejected, reset,
+or otherwise modified.
+
+Readonly Production reconfirm after the UI pass:
+  CSP VERIFY PASS, training_requires_approval=true, questions 65, courses 4
+  V7 VERIFY PASS, learner catalog and access helpers present
+  CSP helper: applied=false, under_review=false, approved=true
+  V7 helper: applied=false, approved=true
+  CSP status counts unchanged: suspended 3, under_review 1
+  pending Aipify status does not disable merchant-seller membership
+
+Authenticated pending owner session, read-only:
+  Home showed the seller application under review and no Academy CTA
+  Sidebar account type remained seller applicant; status remained under review
+  Seller panel listed application status only; Academy was not a seller-panel item
+  /app/sales-partner showed Academy closed until the recruiting company approves
+  /app/sales-partner/academy redirected to the pending application status page
+  /app/academy remained reachable as ordinary APP Academy
+  ordinary Academy catalog showed no published seller courses for this identity
+  overview counts were verified 0 / 0 / 0
+  /app/dashboard showed the application under review, modules 0, and no Academy CTA
+  /platform/academy did not open Platform Academy and returned to the pending seller surface
+  after the pass, application status remained under review
+
+Visual QA:
+  Pending owner desktop home, dashboard, application status, ordinary Academy
+  overview/catalog, and seller Academy redirect were captured
+  Ordinary Academy used Light Enterprise canvas, green active tab, counts as 0
+  Pending owner mobile visual QA was not run; the legitimate session is desktop
+  A separate personal workspace session could open ordinary Academy at 375px
+  Publisher Studio, A4 certificate, and approved seller Academy remain unproven
+
+ACADEMY_PENDING_GATE_PASS=PASS
+AUTHENTICATED_PRODUCTION_PENDING_READONLY=PASS
+AUTHENTICATED_PRODUCTION_E2E=PARTIAL
+  Pending read-only journey is verified. Approved seller Academy, exam,
+  certificate, and sales unlock remain closed until a later legitimate approval.
+VISUAL_QA=PARTIAL
+OWNER_PRE_APPROVAL_READY=false
+OVERALL_COMPLETE=false
+
+================================================================================
+6. NEXT ACTION
+================================================================================
+Protected V7 and CSP packs remain applied on Staging and Production.
+Do not reapply them.
 Do not approve the owner application.
+Approved seller Academy and the owner single final E2E remain after a later
+legitimate approval. Agent 1 collects the combined V6 RESULT.
 
 OVERALL_COMPLETE=false
