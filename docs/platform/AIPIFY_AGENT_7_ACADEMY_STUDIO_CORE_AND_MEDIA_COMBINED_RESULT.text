@@ -10,7 +10,8 @@ PRODUCTION_TEST_WRITES=false
 PROTECTED_SQL_APPLIED=false
 CANDIDATE_COMMIT=dfca7316dd497eb421d9a48189c0cd8cdfcdb20e
 DOCUMENTATION_COMMIT=6d3f8ab09c1613752760622953395fb8c0fa44d4
-ORDINARY_CODE_LIVE=false
+MERGE_COMMIT=1ca3c86eef6d5b7c237cc277cebd7efaf365140e
+ORDINARY_CODE_LIVE=true
 
 Owner finding:
   Platform Academy Studio listed no administrable courses
@@ -21,7 +22,9 @@ Owner finding:
   The only remaining non-archived Studio rows were hidden starter titles
   Seller catalog RPC is present, so the seller list does not need a fallback catalog
 
-Ordinary code:
+Ordinary code merged in PR #1398 and Production LIVE on 1ca3c86eef6d5b7c237cc277cebd7efaf365140e:
+  aipify-platform Ready dpl_2xrw9wkiQMpZMYPCdv3e7D5mXfv7 alias app.aipify.ai
+  aipify-platform-iz5z Ready dpl_GoRLjCBUVG6hGyXiVVAef62Eyh6B alias aipify.ai
   seller catalog uses Core RPC only and fail-closes when Core is unavailable
   Platform Studio counters follow the visible issuer course list
   hidden starter titles no longer inflate active-course or review counts
@@ -32,6 +35,8 @@ Ordinary code:
   seller lessons prefer linked Studio modules and keep issued lessons until adoption
   lesson completion posts progress to Core and fail-closes until Studio modules exist
   chapter saves preserve lesson mapping fields used by the seller panel
+  unauthenticated Academy APIs return Unauthorized
+  Platform and seller Academy routes redirect to login without a session
 
 Protected packs prepared and not applied:
   exam rules FORWARD SHA256 e71e2afb38a818c5c817b045c7afd7b4cde7a4acd5809e0a55704378ae4f0594
@@ -43,7 +48,7 @@ Protected packs prepared and not applied:
   catalog adoption ROLLBACK SHA256 bf00a7b708fbed26f9f7db98eced27869d0665e2745a9c40113ec7dcfc711553
   combined YES pack AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
 
-Readonly Production baseline still unapplied:
+Readonly Production baseline after ordinary LIVE, packs still unapplied:
   exam-rules setter RPC absent
   product setter RPC absent
   Studio course row does not return csp_product_key
@@ -51,10 +56,13 @@ Readonly Production baseline still unapplied:
   private academy-studio-media bucket absent
   published platform seller courses 3
   Studio courses linked to those seller courses 0
+  non-archived Studio rows 2
+  Studio question upsert RPC absent
   published banks 25/20/20
   Core question rows still lack full prompt translations
   stored exam_question_count 0
   stored pass_score 80
+  catalog, Studio center, and seller sync RPCs present
 
 Until PACK C is applied:
   Platform Studio cannot administer the three seller courses
