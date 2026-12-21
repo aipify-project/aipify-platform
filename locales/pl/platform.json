@@ -12002,6 +12002,7 @@
     "requiredCorrectLabel": "Wymagane poprawne odpowiedzi: {count}",
     "examRulesInvalid": "Podaj dodatnią liczbę pytań oraz próg zaliczenia od 0 do 100 procent.",
     "examRulesBankTooSmall": "Dodaj wystarczającą liczbę pytań do banku kursu przed publikacją lub rozpoczęciem egzaminu.",
-    "examRulesStoragePending": "Reguł egzaminu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany."
+    "examRulesStoragePending": "Reguł egzaminu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany.",
+    "productStoragePending": "Wybranego produktu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany."
   }
 }

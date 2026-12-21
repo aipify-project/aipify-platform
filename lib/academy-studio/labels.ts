@@ -232,6 +232,7 @@ export function buildAcademyStudioLabels(t: Translator, namespace: string): Acad
     examRulesInvalid: t(`${namespace}.examRulesInvalid`),
     examRulesBankTooSmall: t(`${namespace}.examRulesBankTooSmall`),
     examRulesStoragePending: t(`${namespace}.examRulesStoragePending`),
+    productStoragePending: t(`${namespace}.productStoragePending`),
     openOwnProducts: t(`${namespace}.openOwnProducts`),
     noProductsForCourse: t(`${namespace}.noProductsForCourse`),
     chapterImageUpload: t(`${namespace}.chapterImageUpload`),
