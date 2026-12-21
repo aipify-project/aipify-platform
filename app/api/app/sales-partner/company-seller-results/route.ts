@@ -10,7 +10,6 @@ import {
   companySellerResultsUnavailable,
   mapCompanySellerResultsFromRpc,
 } from "@/lib/sales-partner-commercial-product/company-seller-results-contract";
-import { MERCHANT_LEDGER_RPC } from "@/lib/sales-partner-commercial-product/merchant-ledger-contracts";
 
 /**
  * Company-level seller results — thin Core client for Agent 2.
@@ -24,7 +23,7 @@ export async function GET(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -37,7 +36,7 @@ export async function GET(request: Request) {
     if (!permission.ok) return permission.response;
 
     if (!MERCHANT_LEDGER_CORE_READY) {
-      const body = companySellerResultsUnavailable("merchant_ledger_core_pending");
+      const body = companySellerResultsUnavailable("ledger_unavailable");
       return NextResponse.json({ ok: false, results: body, coreReady: false });
     }
 
@@ -60,15 +59,14 @@ export async function GET(request: Request) {
       const missing =
         /does not exist|Could not find the function|schema cache/i.test(msg);
       const body = companySellerResultsUnavailable(
-        missing ? "company_seller_results_rpc_pending" : "ledger_query_failed",
+        missing ? "ledger_unavailable" : "ledger_query_failed",
       );
       return NextResponse.json(
         {
           ok: false,
           results: body,
           coreReady: true,
-          rpc: MERCHANT_LEDGER_RPC.listCompanySellerResults,
-          error: missing ? undefined : "query_failed",
+          error: missing ? "ledger_unavailable" : "query_failed",
         },
         { status: missing ? 503 : 500 },
       );
@@ -79,7 +77,6 @@ export async function GET(request: Request) {
       ok: Boolean(results?.ok),
       results,
       coreReady: true,
-      handoff: "agent4_company_seller_results_v3",
     });
   } catch {
     return NextResponse.json(

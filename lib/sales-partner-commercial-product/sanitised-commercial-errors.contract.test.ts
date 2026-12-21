@@ -46,6 +46,15 @@ assert.match(terms, /seller_commission_terms_failed/);
 const ledger = read("app/api/app/sales-partner/ledger/route.ts");
 assert.match(ledger, /ledger_unavailable/);
 
+const companyResults = read("app/api/app/sales-partner/company-seller-results/route.ts");
+assert.match(companyResults, /ledger_unavailable/);
+assert.match(companyResults, /error: "unauthorized"/);
+assert.doesNotMatch(companyResults, /rpc:\s*MERCHANT_LEDGER_RPC/);
+assert.doesNotMatch(companyResults, /handoff:/);
+assert.doesNotMatch(companyResults, /company_seller_results_rpc_pending/);
+assert.doesNotMatch(companyResults, /merchant_ledger_core_pending/);
+assert.doesNotMatch(companyResults, /error: "Unauthorized"/);
+
 const reports = read("app/api/app/sales-partner/reports/route.ts");
 assert.match(reports, /reports_unavailable/);
 assert.match(reports, /reports_failed/);

@@ -53,6 +53,17 @@ assert.match(materialsPanel, /labels\.retry/);
 assert.match(materialsPanel, /labels\.uploadBlocked/);
 assert.match(importPanel, /labels\.cicImportBlocked/);
 assert.match(brandingPanel, /mapped \?\? labels\.retry/);
+const productCommissionPanel = read(
+  "components/app/sales-partner-commercial/SalesPartnerProductCommissionPanel.tsx",
+);
+assert.doesNotMatch(productCommissionPanel, /issues!\.join/);
+assert.doesNotMatch(productCommissionPanel, /issues\.join/);
+assert.match(productCommissionPanel, /labels\.productCommissionInvalid/);
+assert.match(productCommissionPanel, /labels\.productCommissionNeedsPriceCommission/);
+assert.match(
+  read("components/app/sales-partner-commercial/SalesPartnerProductCommissionPanel.tsx"),
+  /error: labels\.productCommissionInvalid/,
+);
 
 assert.match(read("app/api/app/sales-partner/sellers/applications/decide/route.ts"), /seller_application_decide_failed/);
 assert.match(read("app/api/app/sales-partner/branding/route.ts"), /branding_failed/);
