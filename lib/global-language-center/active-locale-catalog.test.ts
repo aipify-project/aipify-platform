@@ -134,6 +134,7 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     "utf8",
   );
   assert.match(platformEmailStudio, /fetchClientActiveLocales/);
+  assert.doesNotMatch(platformEmailStudio, /locale === "no"/);
   const platformEmailStudioSession = readFileSync(
     join(process.cwd(), "lib/email-studio/platform-workspace.ts"),
     "utf8",

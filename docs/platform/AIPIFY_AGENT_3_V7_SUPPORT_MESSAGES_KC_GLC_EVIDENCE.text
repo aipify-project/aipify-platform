@@ -89,6 +89,9 @@ Platform Email Studio loads Global Language Center active locales and keeps a re
 APP support history opens Kompis with the history page title or the selected case title.
 Getting started and Knowledge Center article pages open Kompis with the visible page or article title.
 Success Center, Customer Success, and Customer Health open Kompis with the visible page title.
+Platform Email Studio generates locale drafts for the active language list and keeps the current session locale.
+Communication translation administration accepts a well-formed Global Language Center locale list instead of only the bootstrap seven.
+APP Knowledge Center and Knowledge Gaps open Kompis with the visible page title and keep retry and gap-frequency copy localized.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

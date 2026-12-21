@@ -4,6 +4,7 @@ import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { parseKnowledgeCenter, type KnowledgeGap } from "@/lib/aipify/knowledge";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 
 type KnowledgeGapsPanelProps = {
   labels: {
@@ -14,6 +15,8 @@ type KnowledgeGapsPanelProps = {
     empty: string;
     createFromGap: string;
     dismiss: string;
+    frequency: string;
+    askKompis: string;
   };
 };
 
@@ -40,8 +43,16 @@ export function KnowledgeGapsPanel({ labels }: KnowledgeGapsPanelProps) {
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <Link href="/app/knowledge-center" className="text-sm text-indigo-600 hover:underline">{labels.back}</Link>
-      <h1 className="text-2xl font-semibold">{labels.title}</h1>
-      <p className="text-sm text-gray-600">{labels.subtitle}</p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold">{labels.title}</h1>
+          <p className="text-sm text-gray-600">{labels.subtitle}</p>
+        </div>
+        <HomeKompisHelpButton
+          label={labels.askKompis}
+          query={`${labels.askKompis}: ${labels.title}`}
+        />
+      </div>
       {gaps.length === 0 ? (
         <p className="text-sm text-gray-500">{labels.empty}</p>
       ) : (
@@ -49,7 +60,7 @@ export function KnowledgeGapsPanel({ labels }: KnowledgeGapsPanelProps) {
           {gaps.map((gap) => (
             <div key={gap.id} className="rounded-xl border bg-white p-4 shadow-sm">
               <p className="font-medium">{gap.question}</p>
-              <p className="mt-1 text-xs text-gray-500">Asked {gap.frequency_count} times</p>
+              <p className="mt-1 text-xs text-gray-500">{labels.frequency}: {gap.frequency_count}</p>
             </div>
           ))}
         </div>
