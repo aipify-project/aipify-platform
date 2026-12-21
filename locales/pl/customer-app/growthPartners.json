@@ -328,7 +328,7 @@
         "messages": "Komunikacja sprzedawców w Wiadomościach.",
         "academy": "Szkolenie i pomoc dla programu sprzedawców.",
         "email_templates": "Komunikaty produktowe — Stripe obsługuje potwierdzenia płatności.",
-        "customers": "Leady i klienci programu sprzedażowego — nigdy wymyślane liczby."
+        "customers": "Potencjalni klienci i klienci programu sprzedażowego — nigdy wymyślane liczby."
       },
       "nextActionsTitle": "Zalecane następne kroki",
       "salesUnavailable": "Sprzedaż w okresie pojawia się tutaj, gdy atrybuowana sprzedaż jest potwierdzona dla programu — brak danych oznacza niedostępność, nie zero.",
