@@ -33,11 +33,11 @@ Ordinary code in this delivery:
   Studio already treats a failed participants fetch as unavailable,
   not as a verified zero.
   PR #1431 merged 13876fe03c3a1549ff0e4e9305779e2404024b72.
-  Current main 049782c793d27775b45d6190dbbcb23772bf9198 is still deploying.
-  Production LIVE SHA 1c7d2f62918aff58d5bb021dfb96dba84882e1c6 until both projects are Ready on current main.
+  Current main c17e4aaa12453821f3b414622852a31e9e20e735 is still deploying.
+  Production LIVE SHA 049782c793d27775b45d6190dbbcb23772bf9198 until both projects are Ready on current main.
   Current Production aliases Ready:
-    aipify-platform Ready dpl_8zVHN2dMkWQQ4XgezTBNMrMhPp4n alias https://app.aipify.ai
-    aipify-platform-iz5z Ready dpl_8zsDBdgKsq4Lp3A8hZxsbCEFEUDp alias https://aipify.ai
+    aipify-platform Ready dpl_5hsRU1y7j9RWR1jEsXXiUNjnx2uF alias https://app.aipify.ai
+    aipify-platform-iz5z Ready dpl_6xKAsxNgrhBPcis888uAADxTAnN9 alias https://aipify.ai
   Unauthenticated GET remains 401. Staging updated_at is still missing.
 
 Protected pack prepared, not applied:

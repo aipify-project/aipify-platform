@@ -14,8 +14,8 @@ ORDINARY_MERGE_SHA=1564b838aaf1d79ae2faa03132f53a1590542137
 ORDINARY_PR=https://github.com/aipify-project/aipify-platform/pull/1419
 ILLUSTRATION_RESTORE_PR=https://github.com/aipify-project/aipify-platform/pull/1421
 ILLUSTRATION_RESTORE_SHA=675dffb74
-CURRENT_MAIN_AT_CONTINUATION=049782c793d27775b45d6190dbbcb23772bf9198
-PRODUCTION_LIVE_SHA=1c7d2f62918aff58d5bb021dfb96dba84882e1c6
+CURRENT_MAIN_AT_CONTINUATION=c17e4aaa12453821f3b414622852a31e9e20e735
+PRODUCTION_LIVE_SHA=049782c793d27775b45d6190dbbcb23772bf9198
 LIST_ERROR_CODE_PR=https://github.com/aipify-project/aipify-platform/pull/1431
 LIST_ERROR_CODE_MERGE_SHA=13876fe03c3a1549ff0e4e9305779e2404024b72
 
@@ -158,10 +158,10 @@ L19 PRODUCTION_AUTHENTICATED_READBACK
 L20 RELEASE_RUNTIME
   Ordinary layout LIVE via #1419. Illustration restore LIVE via #1421.
   List error-code fail-close LIVE via #1431 merge 13876fe03c3a1549ff0e4e9305779e2404024b72.
-  Current main 049782c793d27775b45d6190dbbcb23772bf9198 is still deploying.
-  Production LIVE SHA 1c7d2f62918aff58d5bb021dfb96dba84882e1c6 until both projects are Ready on current main.
-  aipify-platform Ready dpl_8zVHN2dMkWQQ4XgezTBNMrMhPp4n alias https://app.aipify.ai
-  aipify-platform-iz5z Ready dpl_8zsDBdgKsq4Lp3A8hZxsbCEFEUDp alias https://aipify.ai
+  Current main c17e4aaa12453821f3b414622852a31e9e20e735 is still deploying.
+  Production LIVE SHA 049782c793d27775b45d6190dbbcb23772bf9198 until both projects are Ready on current main.
+  aipify-platform Ready dpl_5hsRU1y7j9RWR1jEsXXiUNjnx2uF alias https://app.aipify.ai
+  aipify-platform-iz5z Ready dpl_6xKAsxNgrhBPcis888uAADxTAnN9 alias https://aipify.ai
   Unauthenticated participants and cover POST remain 401.
   Staging cover SQL applied. Production cover SQL unapplied.
   Progress updated_at pack prepared, not applied.
