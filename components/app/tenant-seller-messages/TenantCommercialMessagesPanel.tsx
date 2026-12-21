@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import type { TenantSellerMessagesPanelLabels } from "@/lib/tenant-seller-messages/panel-labels";
 
 type Folder = "inbox" | "sent" | "archive" | "trash";
@@ -725,7 +726,9 @@ export function TenantCommercialMessagesPanel({
       {!loadFailed && messages.length === 0 && !pending && !composeOpen ? (
         <div className="rounded-xl border border-dashed border-aipify-border p-6 text-center">
           <p className="font-medium text-aipify-ink">{labels.emptyTitle}</p>
-          <p className="mt-1 text-sm text-aipify-muted">{labels.emptyBody}</p>
+          <p className="mt-1 text-sm text-aipify-muted">
+            {viewerRole === "seller" ? labels.sellerEmptyBody : labels.emptyBody}
+          </p>
           {viewerRole === "admin" ? (
             <button
               type="button"
@@ -735,7 +738,15 @@ export function TenantCommercialMessagesPanel({
               <SquarePen className="h-4 w-4" aria-hidden="true" />
               {labels.newMessage}
             </button>
-          ) : null}
+          ) : (
+            <button
+              type="button"
+              className="mt-4 inline-flex min-h-[44px] items-center rounded-xl border border-aipify-border bg-white px-4 py-2 text-sm font-semibold text-aipify-text hover:border-aipify-companion/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-aipify-focus"
+              onClick={() => dispatchOpenKompis(labels.askKompis)}
+            >
+              {labels.askKompis}
+            </button>
+          )}
         </div>
       ) : null}
 
@@ -875,7 +886,9 @@ export function TenantCommercialMessagesPanel({
               )}
             </>
           ) : !composeOpen ? (
-            <p className="text-sm text-aipify-muted">{labels.emptyBody}</p>
+            <p className="text-sm text-aipify-muted">
+              {viewerRole === "seller" ? labels.sellerEmptyBody : labels.emptyBody}
+            </p>
           ) : null}
         </div>
       </div>

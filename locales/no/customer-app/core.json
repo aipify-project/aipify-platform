@@ -8170,7 +8170,8 @@
       "folderDrafts": "Utkast",
       "folderScheduled": "Planlagt",
       "sellersUnavailable": "Selgerantall åpnes med autoritativt selgerregister.",
-      "announcementsCountUnavailable": "Antall kunngjøringer vises når selskapskunngjøringer er tilgjengelige for organisasjonen."
+      "announcementsCountUnavailable": "Antall kunngjøringer vises når selskapskunngjøringer er tilgjengelige for organisasjonen.",
+      "sellerEmptyBody": "Når rekrutteringsselskapet sender deg en melding, vises den her. Du kan svare når det finnes en samtale."
     }
   }
 }

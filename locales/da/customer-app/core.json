@@ -8170,7 +8170,8 @@
       "folderDrafts": "Kladder",
       "folderScheduled": "Planlagt",
       "sellersUnavailable": "Sælgerantal åbnes med det autoritative register.",
-      "announcementsCountUnavailable": "Antal meddelelser vises, når virksomhedsmeddelelser er tilgængelige for organisationen."
+      "announcementsCountUnavailable": "Antal meddelelser vises, når virksomhedsmeddelelser er tilgængelige for organisationen.",
+      "sellerEmptyBody": "Når den rekrutterende virksomhed sender dig en besked, vises den her. Du kan svare, når der findes en samtale."
     }
   }
 }

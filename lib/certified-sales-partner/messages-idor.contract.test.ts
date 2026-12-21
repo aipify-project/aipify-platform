@@ -49,6 +49,11 @@ assert.match(PARTNER.messages, /resolveCspPartnerScope\(gate\.access\.userId\)/)
 assert.match(PARTNER.messages, /p_partner_id:\s*scope\.partnerId/);
 assert.doesNotMatch(PARTNER.messages, /p_partner_id:\s*body/);
 assert.match(PARTNER.messages, /p_direction:\s*"partner_to_admin"/);
+assert.match(PARTNER.messages, /!text \|\| !threadId/);
+assert.match(PARTNER.messages, /p_thread_id:\s*threadId/);
+assert.match(PARTNER.messages, /ownsThread/);
+assert.match(PARTNER.messages, /csp_list_partner_messages/);
+assert.match(PARTNER.messages, /partner_not_active/);
 assert.doesNotMatch(PARTNER.messages, /p_direction:\s*body/);
 assert.match(PARTNER.messages, /body\?\.partner_id[\s\S]{0,200}!==\s*scope\.partnerId[\s\S]{0,120}forbidden/);
 // Partner GET never accepts a partner_id filter (platform-only capability).

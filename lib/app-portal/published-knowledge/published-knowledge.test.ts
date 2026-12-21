@@ -7,6 +7,7 @@ import {
 } from "./eligibility";
 import { parseAppPublishedKnowledgeList } from "./parse";
 import { isMissingPublishedKnowledgeContract } from "./rpc-error";
+import { CUSTOMER_ACTIVE_LOCALE_ORDER } from "@/lib/i18n/customer-active-locale-registry";
 
 const parsed = parseAppPublishedKnowledgeList({
   found: true,
@@ -211,7 +212,7 @@ assert.match(
   /\/app\/support\/requests\?new=1/,
 );
 
-for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
+for (const locale of CUSTOMER_ACTIVE_LOCALE_ORDER) {
   const dict = JSON.parse(
     readFileSync(join(process.cwd(), `locales/${locale}/customer-app/portalStructure.json`), "utf8"),
   ) as { portalStructure: { knowledge: Record<string, unknown> } };

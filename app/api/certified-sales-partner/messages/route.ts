@@ -40,7 +40,14 @@ export async function GET(request: Request) {
       const closed = failClosedJson(result);
       return NextResponse.json(closed.body, { status: closed.status, headers: NO_STORE });
     }
-    return NextResponse.json(result.data ?? { found: true, messages: [] }, { headers: NO_STORE });
+    const payload = (result.data ?? { found: true, messages: [] }) as {
+      found?: boolean;
+      error?: string;
+    };
+    if (payload.found === false && payload.error === "partner_not_active") {
+      return NextResponse.json(payload, { status: 403, headers: NO_STORE });
+    }
+    return NextResponse.json(payload, { headers: NO_STORE });
   } catch {
     return NextResponse.json({ error: "messages_load_failed" }, { status: 500, headers: NO_STORE });
   }
@@ -90,8 +97,26 @@ export async function POST(request: Request) {
     }
 
     const text = typeof body?.body === "string" ? body.body.trim() : "";
-    if (!text) {
+    const threadId = typeof body?.thread_id === "string" ? body.thread_id.trim() : "";
+    if (!text || !threadId) {
       return NextResponse.json({ error: "invalid_payload" }, { status: 400, headers: NO_STORE });
+    }
+
+    const inbox = await callCspRpc(gate.access.supabase, "csp_list_partner_messages", {
+      p_limit: 100,
+    });
+    if (!inbox.ready) {
+      const closed = failClosedJson(inbox);
+      return NextResponse.json(closed.body, { status: closed.status, headers: NO_STORE });
+    }
+    const inboxRows = Array.isArray((inbox.data as { messages?: unknown } | null)?.messages)
+      ? ((inbox.data as { messages: Array<{ thread_id?: unknown }> }).messages)
+      : [];
+    const ownsThread = inboxRows.some(
+      (row) => typeof row.thread_id === "string" && row.thread_id === threadId,
+    );
+    if (!ownsThread) {
+      return NextResponse.json({ found: false, error: "forbidden" }, { status: 403, headers: NO_STORE });
     }
 
     const result = await callCspRpc(gate.access.supabase, "csp_send_partner_message", {
@@ -99,7 +124,7 @@ export async function POST(request: Request) {
       p_direction: "partner_to_admin",
       p_body: text,
       p_subject: typeof body?.subject === "string" ? body.subject : null,
-      p_thread_id: typeof body?.thread_id === "string" ? body.thread_id : null,
+      p_thread_id: threadId,
       p_idempotency_key: typeof body?.idempotency_key === "string" ? body.idempotency_key : null,
     });
     if (!result.ready) {

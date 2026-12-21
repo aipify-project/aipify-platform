@@ -81,6 +81,30 @@ test("HTML placeholders are escaped", () => {
   assert.equal(escapeCspEmailHtml(`a&b`), "a&amp;b");
 });
 
+test("preview resolves published templates without a personal sales link", () => {
+  const resolved = resolveCspEmailTemplate({
+    templateId: "kompis-web-product-introduction-v1",
+    locale: "no",
+    purpose: "preview",
+    values: { ...baseValues, seller_company: "", product_description: "", referral_url: "" },
+  });
+  assert.equal(resolved.ok, true);
+  if (!resolved.ok) return;
+  assert.match(resolved.subject, /Kompis Web/);
+  assert.doesNotMatch(resolved.textBody, /https:\/\//);
+});
+
+test("send still requires a personal sales link", () => {
+  const resolved = resolveCspEmailTemplate({
+    templateId: "kompis-web-product-introduction-v1",
+    locale: "no",
+    values: { ...baseValues, referral_url: "" },
+  });
+  assert.equal(resolved.ok, false);
+  if (resolved.ok) return;
+  assert.equal(resolved.reason, "missing_required_values");
+});
+
 test("unpublished bedrift template cannot resolve for send", () => {
   const resolved = resolveCspEmailTemplate({
     templateId: "kompis-bedrift-product-introduction-v1",

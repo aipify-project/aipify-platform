@@ -16,6 +16,7 @@ import {
 import { cspMarketingProductDescription } from "@/lib/certified-sales-partner/email-templates/product-copy";
 import { publicEmailAvatarUrl, buildSalesReferralUrl } from "@/lib/certified-sales-partner/email-crm/signature";
 import { LOCALE_LABELS } from "@/lib/i18n/config";
+import { mapPartnersHrefToAppHost } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
 import { AipifyAlert, AipifyCard, AipifyPageHeader, AipifyTabs } from "./design";
 import { useCspPortal } from "./CspPortalSessionProvider";
 
@@ -111,14 +112,22 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
     company_branding: "Aipify",
   };
 
-  const resolved =
-    template && values.referral_url
-      ? resolveCspEmailTemplate({
-          templateId: template.id,
-          locale: marketingLocale,
-          values,
-        })
-      : null;
+  const resolved = template
+    ? resolveCspEmailTemplate({
+        templateId: template.id,
+        locale: marketingLocale,
+        values,
+        purpose: "preview",
+      })
+    : null;
+  const sendResolved = template
+    ? resolveCspEmailTemplate({
+        templateId: template.id,
+        locale: marketingLocale,
+        values,
+        purpose: "send",
+      })
+    : null;
 
   async function copyValue(value: string) {
     try {
@@ -212,12 +221,6 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
         <AipifyAlert tone="info" title={labels.noTemplates}>
           {labels.noTemplates}
         </AipifyAlert>
-      ) : !referralUrl ? (
-        <AipifyAlert tone="info" title={labels.linkUnavailable}>
-          <Link href="/partners/referrals/links" className="font-semibold text-[#7C3AED]">
-            {labels.certRequired}
-          </Link>
-        </AipifyAlert>
       ) : resolved && !resolved.ok && resolved.reason === "locale_unavailable" ? (
         <AipifyAlert tone="warning" title={labels.localeUnavailable}>
           {labels.localeUnavailable}
@@ -235,7 +238,9 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#94A3B8]">
             {labels.personalLinkLabel}
           </p>
-          <p className="mt-1 break-all text-sm text-[#475569]">{referralUrl}</p>
+          <p className="mt-1 break-all text-sm text-[#475569]">
+            {referralUrl || labels.linkUnavailable}
+          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button
               type="button"
@@ -253,20 +258,29 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
             </button>
             <button
               type="button"
+              disabled={!referralUrl}
               onClick={() => void copyValue(`${resolved.textBody}\n\n${referralUrl}`)}
-              className="inline-flex min-h-11 items-center rounded-xl border border-[#E8E4F2] px-3 text-sm font-semibold text-[#1E293B]"
+              className="inline-flex min-h-11 items-center rounded-xl border border-[#E8E4F2] px-3 text-sm font-semibold text-[#1E293B] disabled:opacity-40"
             >
               {labels.copyWithLink}
             </button>
           </div>
         </AipifyCard>
       ) : (
-        <AipifyAlert tone="info">
-          <Link href="/partners/referrals/links" className="font-semibold text-[#7C3AED]">
+        <AipifyAlert tone="info" title={labels.localeUnavailable}>
+          {labels.localeUnavailable}
+        </AipifyAlert>
+      )}
+      {template && !referralUrl ? (
+        <AipifyAlert tone="info" title={labels.linkUnavailable}>
+          <Link
+            href={mapPartnersHrefToAppHost("/partners/referrals/links")}
+            className="font-semibold text-[#7C3AED]"
+          >
             {labels.certRequired}
           </Link>
         </AipifyAlert>
-      )}
+      ) : null}
 
       <AipifyCard>
         <label className="block text-sm font-semibold text-[#1E293B]" htmlFor="csp-email-recipient">
@@ -292,7 +306,7 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
         </label>
         <button
           type="button"
-          disabled={!sellable || !resolved || !resolved.ok || !recipient.trim() || !consent}
+          disabled={!sellable || !sendResolved || !sendResolved.ok || !recipient.trim() || !consent}
           onClick={() => void onSend()}
           className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-semibold text-white disabled:opacity-40"
         >
@@ -305,7 +319,10 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
         </div>
         {notice ? <p className="mt-3 text-sm text-[#64748B]">{notice}</p> : null}
         <p className="mt-4">
-          <Link href="/partners/marketing/email-inbox" className="text-sm font-semibold text-[#7C3AED]">
+          <Link
+            href={mapPartnersHrefToAppHost("/partners/marketing/email-inbox")}
+            className="text-sm font-semibold text-[#7C3AED]"
+          >
             {labels.inboxLink}
           </Link>
         </p>

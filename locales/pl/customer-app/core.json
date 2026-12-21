@@ -1874,7 +1874,8 @@
       "folderDrafts": "Wersje robocze",
       "folderScheduled": "Zaplanowane",
       "sellersUnavailable": "Liczba sprzedawców pojawi się wraz z oficjalnym katalogiem.",
-      "announcementsCountUnavailable": "Liczba ogłoszeń pojawi się, gdy ogłoszenia firmowe będą dostępne dla organizacji."
+      "announcementsCountUnavailable": "Liczba ogłoszeń pojawi się, gdy ogłoszenia firmowe będą dostępne dla organizacji.",
+      "sellerEmptyBody": "Gdy firma rekrutująca wyśle Ci wiadomość, pojawi się ona tutaj. Możesz odpowiedzieć, gdy istnieje rozmowa."
     }
   },
   "assistant": {

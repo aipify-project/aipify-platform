@@ -5,6 +5,7 @@ import {
   type GpSellerEmailKind,
 } from "./confirmation-email";
 import { publicSellerDecisionEmailKind } from "./decision-email-kind";
+import { loadPublicSellerDecisionEmailLocale } from "./decision-email-locale";
 
 export { publicSellerDecisionEmailKind };
 
@@ -29,10 +30,15 @@ export async function deliverPublicSellerDecisionEmail(input: {
     return { attempted: false, outcome: "no_email", kind };
   }
 
+  const locale = await loadPublicSellerDecisionEmailLocale({
+    profileId: input.profileId,
+    applicationPreferredLocale: detail.detail.preferredLocale,
+  });
+
   const receipt = await deliverGpSellerConfirmationEmail({
     kind,
     to: detail.detail.email,
-    locale: detail.detail.preferredLocale ?? "en",
+    locale,
     vars: {
       name: detail.detail.fullName,
       recruitingCompany: "Aipify Group AS",

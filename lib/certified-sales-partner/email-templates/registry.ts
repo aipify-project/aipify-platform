@@ -271,9 +271,9 @@ export const CSP_EMAIL_TEMPLATE_REGISTRY: readonly CspEmailTemplateDefinition[] 
     published: false,
     locales: L(
       {
-        subject: "A short introduction to Buddy Business",
+        subject: "A short introduction to Kompis Bedrift",
         preheader: "Internal knowledge companion — draft template.",
-        body: "Hello,\n\n{{seller_display_name}} from {{seller_company}} would like to introduce Buddy Business.\n\n{{product_description}}",
+        body: "Hello,\n\n{{seller_display_name}} from {{seller_company}} would like to introduce Kompis Bedrift.\n\n{{product_description}}",
         ctaLabel: "Learn more",
       },
       {
@@ -295,21 +295,21 @@ export const CSP_EMAIL_TEMPLATE_REGISTRY: readonly CspEmailTemplateDefinition[] 
         ctaLabel: "Læs mere",
       },
       {
-        subject: "Krótkie wprowadzenie do Buddy Business",
+        subject: "Krótkie wprowadzenie do Kompis Bedrift",
         preheader: "Wewnętrzny companion wiedzy — szkic.",
-        body: "Dzień dobry,\n\n{{seller_display_name}} z {{seller_company}} chciał(a)by przedstawić Buddy Business.\n\n{{product_description}}",
+        body: "Dzień dobry,\n\n{{seller_display_name}} z {{seller_company}} chciał(a)by przedstawić Kompis Bedrift.\n\n{{product_description}}",
         ctaLabel: "Dowiedz się więcej",
       },
       {
-        subject: "Коротке знайомство з Buddy Business",
+        subject: "Коротке знайомство з Kompis Bedrift",
         preheader: "Внутрішній companion знань — чернетка.",
-        body: "Вітаємо,\n\n{{seller_display_name}} з {{seller_company}} хоче представити Buddy Business.\n\n{{product_description}}",
+        body: "Вітаємо,\n\n{{seller_display_name}} з {{seller_company}} хоче представити Kompis Bedrift.\n\n{{product_description}}",
         ctaLabel: "Дізнатися більше",
       },
       {
-        subject: "Una breve introducción a Buddy Business",
+        subject: "Una breve introducción a Kompis Bedrift",
         preheader: "Companion de conocimiento interno — borrador.",
-        body: "Hola,\n\n{{seller_display_name}} de {{seller_company}} desea presentar Buddy Business.\n\n{{product_description}}",
+        body: "Hola,\n\n{{seller_display_name}} de {{seller_company}} desea presentar Kompis Bedrift.\n\n{{product_description}}",
         ctaLabel: "Más información",
       },
     ),

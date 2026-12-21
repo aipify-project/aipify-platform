@@ -8170,7 +8170,8 @@
       "folderDrafts": "Utkast",
       "folderScheduled": "Schemalagt",
       "sellersUnavailable": "Säljarantal öppnas med den auktoritativa katalogen.",
-      "announcementsCountUnavailable": "Antal meddelanden visas när företagsmeddelanden är tillgängliga för organisationen."
+      "announcementsCountUnavailable": "Antal meddelanden visas när företagsmeddelanden är tillgängliga för organisationen.",
+      "sellerEmptyBody": "När det rekryterande bolaget skickar ett meddelande till dig visas det här. Du kan svara när det finns en konversation."
     }
   }
 }
