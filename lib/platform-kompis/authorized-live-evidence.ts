@@ -133,9 +133,11 @@ export function isWebVsBedriftQuery(message: string): boolean {
   if (!q) return false;
   const web = /\b(kompis\s*web|buddy\s*web|website\s*kompis)\b/.test(q);
   const bedrift = /\b(kompis\s*bedrift|buddy\s*business|bedrift)\b/.test(q);
+  const inAipify = /\b(kompis i aipify|buddy in aipify|systemassistent)\b/.test(q);
+  const inPlatform = /\b(kompis i plattform|buddy in platform|plattform.?kompis)\b/.test(q);
+  const mentioned = [web, bedrift, inAipify, inPlatform].filter(Boolean).length;
   return (
-    web &&
-    bedrift &&
+    mentioned >= 2 &&
     /\b(forskjell|difference|vs|versus|eller|or|sammenlign|compare|mellom|between)\b/.test(q)
   );
 }
@@ -544,9 +546,12 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
   const web = buildCommercialPlanComparisonAnswer("kompis_web", locale);
   const bedrift = buildCommercialPlanComparisonAnswer("kompis_bedrift", locale);
   const facts = [
+    "product_role: Kompis i Aipify / Buddy in Aipify — in-app system guidance within the signed-in user's access",
     "product_role: Kompis Web / Buddy Web — website visitor companion on the customer site",
     "product_role: Kompis Bedrift / Buddy Business — internal employee companion inside the organization",
+    "product_role: Kompis i Plattform / Buddy in Platform — administrative assistant for authorized operators, not a commercial package",
     "isolation: never mix APP tenant entitlements into public marketing answers",
+    "claim_limit: Kompis Web does not grant every internal Aipify tool, unlimited translation, or human replacement",
   ];
   if (web) facts.push(`web_catalog_draft: ${web.answer.split("\n").slice(0, 6).join(" | ")}`);
   if (bedrift)
@@ -554,8 +559,11 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
 
   const draft = isNoFamily(locale)
     ? [
-        "Kompis Web hjelper besøkende på nettstedet med svar fra godkjent kunnskap — offentlig/kundeinstallasjon.",
+        "Én teknologi. Din Kompis, tilpasset oppgaven.",
+        "Kompis i Aipify hjelper deg med å bruke Aipify innen din tilgang.",
+        "Kompis Web hjelper besøkende på nettstedet med svar fra godkjent kunnskap — offentlig/kundeinstallasjon. Det er ikke en administrator og ikke hele Aipify-verktøysettet.",
         "Kompis Bedrift hjelper ansatte internt med rollebasert tilgang — ikke det samme som Web-widgeten.",
+        "Kompis i Plattform er Aipifys administrative assistent for autoriserte operatører, ikke en ekstra kommersiell pakke.",
         web?.answer ?? "",
         bedrift?.answer ?? "",
         "Velg Web for kundevendt nettstedshjelp, Bedrift for intern arbeidsstøtte. Sales Partner er et eget selgerprogram og må ikke forveksles med Bedrift-abonnement.",
@@ -563,8 +571,11 @@ export function buildWebVsBedriftEvidence(locale: string): LiveEvidencePack {
         .filter(Boolean)
         .join("\n\n")
     : [
-        "Buddy Web helps website visitors with approved knowledge — public/customer installation.",
+        "One technology. Your companion, fitted to the task.",
+        "Buddy in Aipify helps you use Aipify within your access.",
+        "Buddy Web helps website visitors with approved knowledge — public/customer installation. It is not an administrator and not the full Aipify toolkit.",
         "Buddy Business helps employees internally with role-based access — not the same as the Web widget.",
+        "Buddy in Platform is Aipify’s administrative assistant for authorized operators, not an extra commercial package.",
         web?.answer ?? "",
         bedrift?.answer ?? "",
         "Choose Web for customer-facing site help, Business for internal work support. Sales Partner is a separate seller program — do not confuse it with a Business subscription.",

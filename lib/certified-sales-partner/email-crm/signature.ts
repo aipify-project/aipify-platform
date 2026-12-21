@@ -1,5 +1,4 @@
 import { buildCspPublicLinkPath } from "../attribution-policy";
-import type { CspEmailTemplateLocale } from "../email-templates/types";
 
 const PUBLIC_AVATAR_HOSTS = new Set(["aipify.ai", "www.aipify.ai", "app.aipify.ai"]);
 
@@ -19,7 +18,7 @@ export function publicEmailAvatarUrl(value: string | null | undefined): string {
 export function buildSalesReferralUrl(input: {
   code: string | null | undefined;
   productKey: string;
-  locale: CspEmailTemplateLocale;
+  locale: string;
 }): string {
   if (!input.code) return "";
   const path = buildCspPublicLinkPath({
@@ -28,7 +27,9 @@ export function buildSalesReferralUrl(input: {
     channel: "email",
   });
   if (!path) return "";
-  return `https://aipify.ai${path}&lang=${input.locale}`;
+  const locale = input.locale.trim().toLowerCase();
+  if (!/^[a-z]{2,3}(-[a-z0-9]{2,8})*$/.test(locale)) return "";
+  return `https://aipify.ai${path}&lang=${locale}`;
 }
 
 /** CSP legal name first. Auth metadata is only a fallback. APP customer profiles are not read. */
