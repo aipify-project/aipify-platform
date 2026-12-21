@@ -166,12 +166,31 @@ for (const file of [
   "app/api/platform/communications/email-studio/route.ts",
   "app/api/platform-portal/commercial-entitlement/catalog/route.ts",
   "app/api/platform/language-center/route.ts",
+  "app/api/assistant/route.ts",
+  "app/api/support/email/draft/route.ts",
+  "app/api/support/email/analyze/route.ts",
+  "app/api/support/triage/route.ts",
+  "app/api/support-operations/triage/route.ts",
+  "app/api/aipify/assistant-identity/greeting/route.ts",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /getLocale/);
   assert.doesNotMatch(source, /\?\? "en"/);
   assert.doesNotMatch(source, /\|\| "en"/);
 }
+
+const assistantRoute = readFileSync(join(process.cwd(), "app/api/assistant/route.ts"), "utf8");
+assert.match(assistantRoute, /p_language: locale/);
+assert.doesNotMatch(assistantRoute, /p_language: "en"/);
+
+const knowledgeRetrieve = readFileSync(join(process.cwd(), "lib/aipify/knowledge/retrieve.ts"), "utf8");
+assert.doesNotMatch(knowledgeRetrieve, /\?\? "en"/);
+
+const supportEmailDraft = readFileSync(
+  join(process.cwd(), "app/api/support/email/draft/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(supportEmailDraft, /\?\? "there"/);
 
 const supportContextRoute = readFileSync(
   join(process.cwd(), "app/api/aipify/support-requests/context/route.ts"),

@@ -125,7 +125,7 @@ export async function createFaq(
     p_answer: params.answer,
     p_slug: params.slug,
     p_category_slug: params.category_slug ?? "faq",
-    p_language: params.language ?? "en",
+    p_language: params.language?.trim() || "",
     p_visibility: params.visibility ?? "internal",
   });
   if (error) throw new Error(error.message);
@@ -148,7 +148,7 @@ export async function rollbackArticleVersion(
 export async function retrieveKnowledgeForAi(
   supabase: KnowledgeRpcClient,
   query: string,
-  language = "en",
+  language = "",
   visibility: KnowledgeVisibility = "internal"
 ): Promise<Record<string, unknown>> {
   const { data, error } = await supabase.rpc("retrieve_knowledge_for_ai", {

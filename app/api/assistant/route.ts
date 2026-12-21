@@ -210,7 +210,7 @@ export async function POST(request: Request) {
         useDeveloperKnowledge ? "retrieve_developer_knowledge_answer" : "retrieve_knowledge_answer",
         {
           p_query: message,
-          p_language: "en",
+          p_language: locale,
           p_visibility_context: "authenticated",
           p_source_type: useDeveloperKnowledge ? "developer_assistant" : "admin_chat",
         }
