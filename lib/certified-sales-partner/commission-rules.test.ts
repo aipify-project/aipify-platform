@@ -14,11 +14,36 @@ import { CSP_BACKEND_PROBE_RPC, CSP_CERTIFICATION_PASS_SCORE } from "./constants
 import { isCertifiedSalesPartnerBackendReady, isCspProbeResultReady } from "./feature-gate";
 import { isKompisHelpAvailableInPartnerContext } from "./kompis-help";
 
-test("earns only after two paid periods", () => {
+test("monthly and unknown intervals earn only after two paid periods", () => {
   assert.equal(hasReachedEarnThreshold(1), false);
   assert.equal(hasReachedEarnThreshold(2), true);
+  assert.equal(hasReachedEarnThreshold(1, "monthly"), false);
   assert.equal(deriveSaleStatusFromPaidPeriods(1), "registered_awaiting_second_payment");
   assert.equal(deriveSaleStatusFromPaidPeriods(2), "earned");
+});
+
+test("annual and one-time intervals earn on the first paid period", () => {
+  assert.equal(hasReachedEarnThreshold(1, "annual"), true);
+  assert.equal(hasReachedEarnThreshold(1, "year"), true);
+  assert.equal(hasReachedEarnThreshold(1, "one_time"), true);
+  assert.equal(deriveSaleStatusFromPaidPeriods(1, "annual"), "earned");
+  assert.equal(
+    commissionAmountForSale({
+      paidPeriodsCount: 1,
+      snapshotAmount: 799,
+      status: "earned",
+      billingInterval: "annual",
+    }),
+    799,
+  );
+  assert.equal(
+    commissionAmountForSale({
+      paidPeriodsCount: 1,
+      snapshotAmount: 799,
+      status: "earned",
+    }),
+    0,
+  );
 });
 
 test("snapshots fixed commission and ignores renewals", () => {
