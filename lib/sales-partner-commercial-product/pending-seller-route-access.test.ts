@@ -234,4 +234,41 @@ for (const [locale, expected] of Object.entries(sellerRoleByLocale)) {
 const layoutLabels = readFileSync(join(process.cwd(), "lib/app/layout-shell-labels.ts"), "utf8");
 assert.match(layoutLabels, /sellerRoleGrowthPartner: t\(`\$\{p\}\.sellerProgram`\)/);
 
+const pendingCopyNeedles = [
+  /sales links and commissions open once you are approved/i,
+  /create sales links once you are approved/i,
+  /salgslenker og provisjon åpnes når du er godkjent/i,
+  /lage salgslenker når du er godkjent/i,
+  /försäljningslänkar och provision öppnas när du är godkänd/i,
+  /skapa försäljningslänkar när du är godkänd/i,
+  /salgslinks og provision åbnes, når du er godkendt/i,
+  /oprette salgslinks, når du er godkendt/i,
+  /linki sprzedażowe i prowizje zostaną odblokowane po zatwierdzeniu/i,
+  /tworzyć linki sprzedażowe/i,
+  /посилання для продажів і комісії відкриються після схвалення/i,
+  /створювати посилання для продажу/i,
+  /enlaces de venta y las comisiones se abren cuando seas aprobado/i,
+  /crear enlaces de venta cuando te aprueben/i,
+] as const;
+
+for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
+  const partners = JSON.parse(
+    readFileSync(join(process.cwd(), `locales/${locale}/partnersPortal.json`), "utf8"),
+  ) as {
+    certifiedSalesPartner: {
+      workspace: { pending: { under_review: { body: string } } };
+      overview: { nextBody: { awaiting_approval: string } };
+    };
+  };
+  const pendingBody = partners.certifiedSalesPartner.workspace.pending.under_review.body;
+  const nextBody = partners.certifiedSalesPartner.overview.nextBody.awaiting_approval;
+  const certificationWord = /certif|sertif|certyfik|сертиф/i;
+  assert.match(pendingBody, certificationWord, `${locale} pending body names certification`);
+  assert.match(nextBody, certificationWord, `${locale} next step names certification`);
+  for (const needle of pendingCopyNeedles) {
+    assert.doesNotMatch(pendingBody, needle, `${locale} pending body`);
+    assert.doesNotMatch(nextBody, needle, `${locale} next step`);
+  }
+}
+
 console.log("pending-seller-route-access.test.ts: ok");
