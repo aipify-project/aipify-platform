@@ -9117,7 +9117,7 @@
     },
     "academy": {
       "title": "Academy & tests",
-      "subtitle": "See Academy attempts and certifications. The question bank stays in the partner app."
+      "subtitle": "See Academy attempts and certifications for Aipify seller courses."
     },
     "materials": {
       "title": "Marketing materials",
@@ -9428,7 +9428,7 @@
       "academyEmptyTitle": "No test or certification figures from Core yet",
       "academyEmptyBody": "Core does not report test attempts or certifications on the platform overview yet. Nothing is shown rather than estimated figures.",
       "academyNoteTitle": "Where tests are managed",
-      "academyNoteBody": "The question bank and lessons currently live in the partner app. They move to Core once the questions are seeded there. This page stays read-only.",
+      "academyNoteBody": "Aipify seller courses, exams, and certificates are managed in Academy Studio. This overview stays read-only.",
       "partnerStatus": {
         "registered": "Registered",
         "under_review": "In review",
@@ -9492,11 +9492,11 @@
       "nextPage": "Next",
       "academyCatalogTitle": "Products and certification",
       "academyTotalsNote": "The figures above are the totals Core reported. They are not split by product.",
-      "academyWebStatus": "Existing Academy path. Question content stays in the partner app.",
-      "academyBedriftStatus": "A separate certification path is not stored on this record.",
+      "academyWebStatus": "Seller course for Kompis Web. Open Academy Studio to review publication and questions.",
+      "academyBedriftStatus": "Seller course for Kompis Bedrift. Open Academy Studio to review publication and questions.",
       "academyVoiceStatus": "Future product. No seller links or certification are active.",
       "academyVoiceTitle": "Aipify Voice",
-      "academyGenericStatus": "Certification for this product is not reported separately.",
+      "academyGenericStatus": "Open Academy Studio to review the seller course for this product.",
       "academyNotForSellers": "Not published for sellers.",
       "registerColImage": "Mark",
       "registerColName": "Product",
@@ -9555,7 +9555,9 @@
       "ratesStatNeedsSetup": "Needs commission setup",
       "filterAllStatuses": "All statuses",
       "filterConfigured": "Configured",
-      "filterNeedsSetup": "Needs setup"
+      "filterNeedsSetup": "Needs setup",
+      "academySalesPartnerStatus": "Seller course for Sales Partner. Open Academy Studio to review publication and questions.",
+      "academyOpenStudio": "Open Academy Studio"
     },
     "drawer": {
       "title": "Application details",
@@ -11940,7 +11942,7 @@
     "chapterBody": "Chapter text",
     "chapterType": "Chapter type",
     "chapterMinutes": "Minutes",
-    "chapterImageUrl": "Image URL",
+    "chapterImageUrl": "Or paste an image URL",
     "chapterImageAlt": "Image alt text",
     "chapterImageCaption": "Image caption",
     "chapterVideoUrl": "Video URL",
@@ -11982,6 +11984,27 @@
     "settingsLanguages": "Course languages",
     "settingsCertificationCourses": "Certification courses",
     "settingsIssuerReady": "Company issuer details are ready for certificates.",
-    "settingsIssuerIncomplete": "Add the missing company details before certificates can be issued."
+    "settingsIssuerIncomplete": "Add the missing company details before certificates can be issued.",
+    "selectProduct": "Product",
+    "productFirstHelp": "Choose the product first. The product must belong to the issuer of this course.",
+    "passMarkLabel": "Pass mark",
+    "questionCountLabel": "Exam questions",
+    "questionCountHelp": "Set how many questions this exam draws from the course bank. The bank size is shown separately. A draft may be saved before the bank is complete.",
+    "openOwnProducts": "Open product register",
+    "noProductsForCourse": "Add and publish a product in the product register before creating a course for it.",
+    "chapterImageUpload": "Upload image",
+    "chapterImageLibrary": "Open product images",
+    "participantsHelp": "Participants shows who is taking each course, their progress, and the current lesson. Employees and sellers stay separate according to license and role.",
+    "chapterImageUploadUnavailable": "This Studio cannot store a new image file yet. Open product images or paste an image URL you are allowed to use.",
+    "numericUnverified": "Not verified",
+    "prepareLanguageVersion": "Prepare language version",
+    "translationPlanReady": "Language version prepared for review: {count} text units.",
+    "translationPlanFailed": "The language version could not be prepared. Try again.",
+    "translationReviewRequired": "Review the text before publishing. Nothing is published automatically.",
+    "bankSizeLabel": "Questions in the bank",
+    "requiredCorrectLabel": "Required correct answers: {count}",
+    "examRulesInvalid": "Enter a positive question count and a pass mark from 0 to 100 percent.",
+    "examRulesBankTooSmall": "Add enough questions to the course bank before publishing or starting the exam.",
+    "examRulesStoragePending": "The exam rules could not be saved yet. Try again after the course storage update is available."
   }
 }

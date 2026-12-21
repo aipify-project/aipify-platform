@@ -136,7 +136,7 @@ function parseCoreCourseRow(row: unknown, locale: string): EligibleAcademyCourse
     chapterCount: typeof o.chapter_count === "number" ? o.chapter_count : 0,
     examQuestionCount: typeof o.exam_question_count === "number" ? o.exam_question_count : 0,
     passCorrect: typeof o.pass_correct === "number" ? o.pass_correct : 0,
-    passScorePct: typeof o.pass_score === "number" ? o.pass_score : 0,
+    passScorePct: typeof o.pass_score === "number" ? o.pass_score : Number.NaN,
     artworkUrl: typeof o.artwork_url === "string" ? o.artwork_url : null,
     issuer: {
       kind: issuerKind,

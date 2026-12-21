@@ -1,9 +1,10 @@
 /**
  * Per-product Academy exam configuration (client-safe — no answer keys).
  *
- * POLICY (flagged in INVENTORY RESULT — do not activate unpublished courses without owner YES):
- *  - Kompis Web: approved 15-from-25 with retake rotation (PR #356).
- *  - Bedrift + Sales Partner: 20-from-20 (all questions), 80% pass (16/20), certification live.
+ * Current published Aipify course configuration, not a fixed system rule:
+ *  - Kompis Web: 15-from-25 with retake rotation until the owner changes the stored course rules.
+ *  - Bedrift + Sales Partner: current 20-from-20 configuration, certification live.
+ * Live Core pass_score and exam_question_count win when present.
  */
 import {
   CSP_KOMPIS_BEDRIFT_COURSE_KEY,

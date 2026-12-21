@@ -86,15 +86,14 @@ Certificates page now:
 
 Seller signature fallback uses the localized Kompis product name.
 
-Catalog PR #1360 merged before this Kompis brand repair landed.
-This follow-up keeps seller Academy titles, certificates, and signatures
-on the same Kompis brands as the live Academy tabs.
+Catalog PR #1360 merged before the Kompis brand repair landed.
+Follow-up PR #1370 then landed the same Kompis brands on main.
 
-This follow-up is updated onto current main
-4e80adea6101df777e30c8bb5728e557940aadab by merge, without rebase.
+This addendum is updated onto current main
+f468ca233c4653d9c75c024e8f96f5f18e3733d4 by merge, without rebase.
 
-APP i18n against origin/main 4e80adea6101df777e30c8bb5728e557940aadab:
-  npm run validate:app-i18n:release -- --base 4e80adea6101df777e30c8bb5728e557940aadab
+APP i18n against origin/main f468ca233c4653d9c75c024e8f96f5f18e3733d4:
+  npm run validate:app-i18n:release -- --base f468ca233c4653d9c75c024e8f96f5f18e3733d4
     PASS · 0 known missing keys · 0 new · 0 resolved
     Global APP completion: PASS
   npm run validate:app-i18n
@@ -102,6 +101,7 @@ APP i18n against origin/main 4e80adea6101df777e30c8bb5728e557940aadab:
     potential hardcoded English placeholders remain outside this catalog change
     partnersPortal is a partners portal dictionary; the English file changed
     with the earlier catalog localization, so the official APP gate is recorded
+    touched Academy Studio Nordic status and materials labels are localized
 
 A4/QR:
   existing download and public verify contract unchanged
@@ -126,4 +126,81 @@ A4_QR_VERIFY_PASS=PARTIAL
 CERTIFIED_SELLER_SIGNATURE_PASS=PARTIAL until a valid cert exists
 STUDIO_AUTHZ_AND_PUBLISHED_MATERIALS_PASS=PARTIAL
 PRODUCTION_TEST_WRITES=false
+OVERALL_COMPLETE=false
+
+================================================================================
+ADDENDUM PARTIAL MATRIX FOR AGENT 1
+AIPIFY_V7_ACADEMY_STUDIO_PRODUCT_LANGUAGE_DESIGN_KOMPIS_COMPLETE_ADDENDUM_V1
+================================================================================
+Ordinary code on the Academy addendum branch, not yet Production LIVE:
+  Studio create now asks for the issuer product first
+  Platform and merchant Studio use the same Academy engine
+  Native Studio selects replaced with an accessible listbox pending Agent 2 shared Select
+  Category save fails closed and confirms the saved category by readback
+  Localized Studio principle, pass mark with percent, and participant help
+  Platform Academy overview uses localized product names and opens Academy Studio
+  Learner course and exam headers use localized catalog titles
+  Sales Partner lessons rewritten as seller training, ids preserved
+  Seller Academy lesson and exam copy uses Kompis Web and Kompis Bedrift
+  in every active locale, matching the live Academy tabs
+  File upload is offered first and posts to the authorized Studio media route
+  Until the private Studio bucket exists, upload fail-closes and product-register/URL remain available
+  The image alternative opens the issuer product register instead of a missing media library
+  Platform and company Studio create/edit now collect question count and a 0-100 pass mark
+  0 percent is accepted as an explicit configured value, not treated as missing
+  Required correct answers are shown from ceil(question count × pass mark / 100)
+  Core persistence of 0 percent and question count still needs the protected exam-rules pack
+  Product on draft create is validated; Core create still persists product at publish bind
+  Studio success, error, warning, and info notices use the shared Aipify alert
+
+AIPIFY_V7_ACADEMY_CONFIGURABLE_EXAM_RULES_ADDENDUM_V1
+  no issuer has a hardcoded 20/80 system rule
+  ordinary Studio form, validation, and scoring overlay are in this addendum
+  protected SQL candidate is prepared and not applied
+  this addendum alone does not close V7
+
+AIPIFY_ACADEMY_CERTIFICATES_HERO_V1
+  visual-only addendum on the existing seller certificates page
+  hero sits immediately before Certification status by product
+  Academy button opens /app/sales-partner/academy with the existing access gate
+  local optimized group photo, full motif, no pictured names used as user data
+  merchant company Academy pages do not receive the Aipify seller hero
+  this addendum alone does not close V7
+  OWNER_VISUAL_QA remains pending until the seller certificates page can be opened
+  APP i18n against origin/main e84dbf5733aada2dc36afdb6ae8fa76c7a0d7335: PASS
+  Academy tests reconfirmed after the main merge: Kompis Web / Kompis Bedrift copy
+  and canonical 25/20/20 exam banks remain in ordinary code
+
+CANONICAL_ACADEMY_CORE_REUSED=PASS
+PLATFORM_STUDIO_FULL_ADMIN=PARTIAL
+MERCHANT_STUDIO_FULL_ADMIN=PARTIAL
+PRODUCT_FIRST_PLATFORM_AND_MERCHANT=PARTIAL until Production LIVE
+OWN_PRODUCT_REGISTER_LINK=PASS in ordinary code
+ENTITLEMENT_AUDIENCE_MATRIX=PARTIAL with Agent 1
+TENANT_AND_ROLE_ISOLATION=PARTIAL
+CANONICAL_QUESTION_BANK_AND_COUNTERS=PARTIAL until Production LIVE catalog recheck
+CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL, ordinary form ready, Core persistence needs protected SQL
+AIPIFY_OWN_EXAM_POLICY_PRESERVED=configured values only; live 15-of-25 not auto-changed
+EXAM_SERVER_ANSWER_PROTECTION_AND_KOMPIS_PAUSE=PARTIAL
+PERSISTENCE_AND_READBACK=PARTIAL
+ALL_THREE_PRODUCT_COURSES_CONTENT_READY=PARTIAL until Production content publish YES
+A4_QR_CERT_AND_SIGNATURE=PARTIAL
+IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, ordinary upload route ready, private bucket needs protected YES
+MEDIA_STORAGE_AND_ACCESS=PARTIAL, combined Core and media YES pack prepared and not applied
+GLC_DYNAMIC_NEW_LOCALE=PARTIAL with Agent 3
+COURSE_TRANSLATION_REVIEW_VERSION=PARTIAL
+CONTEXTUAL_KOMPIS_AND_KNOWLEDGE=PARTIAL with Agent 3
+KOMPIS_PRODUCT_SCOPE_MARKETING_TRUTH=PARTIAL
+SHARED_SELECT_COMBOBOX=PARTIAL pending Agent 2 shared Select
+BOOTSTRAP_ALERT_STANDARD=PARTIAL until Production LIVE, Studio notices now use the shared Aipify alert
+FULL_APPROVED_LEGACY_NOTIFICATION_REQUIREMENTS=PARTIAL with Agent 3
+LOCALIZED_PRODUCT_NAMES_AND_COPY=PARTIAL until Production LIVE
+ALL_ACTIVE_UI_LOCALES=PASS for touched Studio and Platform Academy copy
+COMMERCIAL_THREE_PRODUCTS_ACTIVATION=Agent 1 commercial lead
+V7_MASTER_REGRESSION=PARTIAL
+OWNER_CERT_E2E=pending
+OWNER_VISUAL_QA=pending
+PROTECTED_APPROVAL_PENDING=true
+ORDINARY_CODE_LIVE=false
+PRODUCTION_RUNTIME_VERIFIED=false
 OVERALL_COMPLETE=false

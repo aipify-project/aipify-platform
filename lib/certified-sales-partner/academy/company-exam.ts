@@ -72,6 +72,9 @@ export async function startCompanyAcademyExam(input: {
   if (questions.length === 0) {
     return { ok: false as const, error: "academy_questions_not_loaded" };
   }
+  if (!Number.isFinite(resolved.core.passScore)) {
+    return { ok: false as const, error: "exam_rules_unavailable" };
+  }
   return {
     ok: true as const,
     courseKey: resolved.core.courseKey,

@@ -773,7 +773,12 @@
       "signatureCopied": "Kopieret",
       "signatureCopyText": "Kopiér tekst",
       "signatureCopyLink": "Kopiér personligt salgslink",
-      "signatureMissing": "Bestå certificeringen, behold godkendt partnerstatus og opret et aktivt salgslink, før du bruger en aktiv signatur."
+      "signatureMissing": "Bestå certificeringen, behold godkendt partnerstatus og opret et aktivt salgslink, før du bruger en aktiv signatur.",
+      "heroEyebrow": "AIPIFY ACADEMY",
+      "heroTitle": "Din kompetence. Dine muligheder.",
+      "heroDescription": "Som certificeret Aipify Sales Partner repræsenterer du Aipify med viden, kvalitet og professionalisme.",
+      "heroCta": "Gå til Aipify Academy",
+      "heroImageAlt": "Illustrationsbillede af fire personer i Aipify-T-shirts, der holder eksempler på Academy-certifikater."
     },
     "salesList": {
       "title": "Registrerede salg",

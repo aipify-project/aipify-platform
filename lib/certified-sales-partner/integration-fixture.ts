@@ -152,7 +152,7 @@ export class CspCommercialChainFixture {
       const correct = key[questionId];
       return { questionId, selectedOptionId: i < correctCount ? correct : correct === "a" ? "b" : "a" };
     });
-    const result = scoreExam(answers, key);
+    const result = scoreExam(answers, key, 80);
 
     let certificateMeta: CspCertificateMeta | null = null;
     if (result.passed) {
