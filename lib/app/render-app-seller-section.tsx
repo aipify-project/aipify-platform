@@ -34,20 +34,38 @@ export async function renderAppSellerSection(input: {
   );
   labels.title = tApp(`${APP_NS}.${input.titleKey}`);
   labels.subtitle = tApp(`${APP_NS}.${input.subtitleKey}`);
+  labels.loading = tApp(`${APP_NS}.workspaceLoading`);
   labels.notReadyTitle = tApp(`${APP_NS}.workspaceNotReadyTitle`);
   labels.notReadyBody = tApp(`${APP_NS}.workspaceNotReadyBody`);
+  labels.errorTitle = tApp(`${APP_NS}.workspaceErrorTitle`);
   labels.unauthorizedTitle = tApp(`${APP_NS}.workspaceUnauthorizedTitle`);
   labels.unauthorizedBody = tApp(`${APP_NS}.workspaceUnauthorizedBody`);
   labels.notRegisteredTitle = tApp(`${APP_NS}.workspaceNotRegisteredTitle`);
   labels.notRegisteredBody = tApp(`${APP_NS}.workspaceNotRegisteredBody`);
+  labels.applyCta = tApp(`${APP_NS}.workspaceApplyCta`);
   labels.pending.statuses.under_review = {
     ...labels.pending.statuses.under_review,
+    title: tApp(`${APP_NS}.workspacePendingReviewTitle`),
     body: tApp(`${APP_NS}.workspacePendingReviewBody`),
+    next: tApp(`${APP_NS}.workspacePendingNext`),
+  };
+  labels.pending.statuses.needs_information = {
+    ...labels.pending.statuses.needs_information,
+    title: tApp(`${APP_NS}.workspaceNeedsInfoTitle`),
+    body: tApp(`${APP_NS}.workspaceNeedsInfoBody`),
+    next: tApp(`${APP_NS}.workspaceNeedsInfoNext`),
+  };
+  labels.pending.statuses.rejected = {
+    ...labels.pending.statuses.rejected,
+    title: tApp(`${APP_NS}.workspaceRejectedTitle`),
+    body: tApp(`${APP_NS}.workspaceRejectedBody`),
+    next: tApp(`${APP_NS}.workspaceRejectedNext`),
   };
   labels.pending.statuses.suspended = {
     ...labels.pending.statuses.suspended,
     title: tApp(`${APP_NS}.workspaceSuspendedTitle`),
     body: tApp(`${APP_NS}.workspaceSuspendedBody`),
+    next: tApp(`${APP_NS}.workspaceSuspendedNext`),
   };
 
   const askKompis = tApp("customerApp.portalStructure.knowledge.askCompanion");
