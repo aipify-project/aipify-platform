@@ -17,9 +17,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "phrase_key required" }, { status: 400 });
     }
     const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
-    const language = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const language =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!language) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
@@ -28,9 +28,9 @@ export async function POST(request: Request) {
       p_language: language,
       p_variables: body.variables ?? {},
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "phrase_render_failed" }, { status: 400 });
     return NextResponse.json({ text: data });
   } catch {
-    return NextResponse.json({ error: "Failed to render phrase" }, { status: 500 });
+    return NextResponse.json({ error: "phrase_render_failed" }, { status: 500 });
   }
 }

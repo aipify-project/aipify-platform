@@ -445,20 +445,32 @@ const assistantPhraseRenderRoute = readFileSync(
 assert.doesNotMatch(supportEmailDraft, /\?\? "there"/);
 assert.match(supportEmailDraft, /matchCustomerActiveLocale/);
 assert.match(supportEmailDraft, /missing_locale_copy/);
+assert.match(supportEmailDraft, /getLocale/);
+assert.doesNotMatch(supportEmailDraft, /error\.message/);
 assert.match(supportEmailAnalyze, /matchCustomerActiveLocale/);
 assert.match(supportEmailAnalyze, /missing_locale_copy/);
+assert.match(supportEmailAnalyze, /getLocale/);
+assert.doesNotMatch(supportEmailAnalyze, /error\.message/);
 assert.match(supportTriageRoute, /matchCustomerActiveLocale/);
 assert.match(supportTriageRoute, /missing_locale_copy/);
+assert.match(supportTriageRoute, /getLocale/);
+assert.doesNotMatch(supportTriageRoute, /error\.message/);
 assert.match(supportOperationsTriageRoute, /matchCustomerActiveLocale/);
 assert.match(supportOperationsTriageRoute, /missing_locale_copy/);
+assert.match(supportOperationsTriageRoute, /getLocale/);
+assert.doesNotMatch(supportOperationsTriageRoute, /error\.message/);
 assert.match(businessDnaKnowledgeRoute, /matchCustomerActiveLocale/);
 assert.match(businessDnaKnowledgeRoute, /missing_locale_copy/);
 assert.match(businessDnaTemplatesRoute, /matchCustomerActiveLocale/);
 assert.match(businessDnaTemplatesRoute, /missing_locale_copy/);
 assert.match(assistantGreetingRoute, /matchCustomerActiveLocale/);
 assert.match(assistantGreetingRoute, /missing_locale_copy/);
+assert.match(assistantGreetingRoute, /getLocale/);
+assert.doesNotMatch(assistantGreetingRoute, /error\.message/);
 assert.match(assistantPhraseRenderRoute, /matchCustomerActiveLocale/);
 assert.match(assistantPhraseRenderRoute, /missing_locale_copy/);
+assert.match(assistantPhraseRenderRoute, /getLocale/);
+assert.doesNotMatch(assistantPhraseRenderRoute, /error\.message/);
 
 const supportContextRoute = readFileSync(
   join(process.cwd(), "app/api/aipify/support-requests/context/route.ts"),
@@ -705,10 +717,14 @@ const websiteRollbackPreviewRoute = readFileSync(
 );
 assert.doesNotMatch(websitePreviewRoute, /: "en"/);
 assert.doesNotMatch(websiteRollbackPreviewRoute, /: "en"/);
+assert.doesNotMatch(websitePreviewRoute, /Preview locale is required/);
+assert.doesNotMatch(websiteRollbackPreviewRoute, /Preview locale is required/);
 assert.match(websitePreviewRoute, /getLocale/);
 assert.match(websitePreviewRoute, /matchCustomerActiveLocale/);
+assert.match(websitePreviewRoute, /missing_locale_copy/);
 assert.match(websiteRollbackPreviewRoute, /getLocale/);
 assert.match(websiteRollbackPreviewRoute, /matchCustomerActiveLocale/);
+assert.match(websiteRollbackPreviewRoute, /missing_locale_copy/);
 
 const pageStudioGenerateRoute = readFileSync(
   join(process.cwd(), "app/api/app/website/page-studio/generate/route.ts"),
