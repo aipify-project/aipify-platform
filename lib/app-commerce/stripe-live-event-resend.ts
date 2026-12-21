@@ -10,6 +10,7 @@ import {
   isStripeSecretTestMode,
 } from "./checkout-policy";
 import { AIPIFY_STRIPE_LIVE_WEBHOOK_URL } from "./stripe-live-webhook-destination";
+import { maybeActivateKompisLicensesFromAuthorizedStripe } from "./stripe-kompis-license-webhook";
 import { maybeActivateSalesPartnerCommercialLicenseFromAuthorizedStripe } from "./stripe-sp-license-webhook";
 import {
   buildPaymentWebhookPayload,
@@ -239,6 +240,21 @@ async function fulfillEventDirect(event: StripeEvent): Promise<ResentEventResult
     });
   }
 
+  let kompisLicense: {
+    attempted: boolean;
+    applied: boolean;
+    reason?: string;
+    productKey?: string;
+    planOrVariant?: string;
+  } | null = null;
+  if (eventId) {
+    kompisLicense = await maybeActivateKompisLicensesFromAuthorizedStripe({
+      eventId,
+      eventType: type,
+      object,
+    });
+  }
+
   let paymentProfile: { ok: boolean; reason?: string } | null = null;
   if (type === "checkout.session.completed") {
     const aipifyCustomerId = resolveAipifyCustomerIdFromStripeObject(object);
@@ -255,15 +271,23 @@ async function fulfillEventDirect(event: StripeEvent): Promise<ResentEventResult
     }
   }
 
-  const applied = spLicense?.applied === true;
+  const applied = spLicense?.applied === true || kompisLicense?.applied === true;
   return {
     eventId,
     type,
-    httpStatus: applied || spLicense?.reason === undefined ? 200 : 422,
+    httpStatus:
+      applied ||
+      (spLicense?.reason === undefined &&
+        (kompisLicense == null ||
+          kompisLicense.attempted === false ||
+          kompisLicense.reason === undefined))
+        ? 200
+        : 422,
     matched: true,
     bodyPreview: JSON.stringify({
       mode: "direct_fulfillment",
       sp_license: spLicense,
+      kompis_license: kompisLicense,
       payment_profile: paymentProfile,
     }).slice(0, 240),
   };

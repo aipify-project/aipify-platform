@@ -3,6 +3,7 @@ import {
   buildPaymentWebhookPayload,
   resolveAipifyCustomerIdFromStripeObject,
 } from "@/lib/app-commerce/webhook-customer";
+import { maybeActivateKompisLicensesFromAuthorizedStripe } from "@/lib/app-commerce/stripe-kompis-license-webhook";
 import { maybeActivateSalesPartnerCommercialLicenseFromAuthorizedStripe } from "@/lib/app-commerce/stripe-sp-license-webhook";
 import { upsertStripePaymentProfileForCustomer } from "@/lib/app-commerce/stripe-payment-profile";
 import { prepareCommercialEmailEvent } from "@/lib/app-commerce/commercial-email-events";
@@ -24,6 +25,8 @@ import { createServiceRoleClient } from "@/lib/supabase/service-role";
  *
  * Lifetime Unonight subscription rows are never rewritten here — SP fulfillment uses
  * activate_sales_partner_commercial_license_from_payment + payment_profiles only.
+ * Kompis Web / Kompis Bedrift fulfillment uses the verified-payment Kompis writers
+ * after the same signature gate. Checkout flags stay closed until owner YES.
  */
 export async function POST(request: Request) {
   try {
@@ -106,6 +109,21 @@ export async function POST(request: Request) {
       });
     }
 
+    let kompisLicense: {
+      attempted: boolean;
+      applied: boolean;
+      reason?: string;
+      productKey?: string;
+      planOrVariant?: string;
+    } | null = null;
+    if (eventId) {
+      kompisLicense = await maybeActivateKompisLicensesFromAuthorizedStripe({
+        eventId,
+        eventType: event.type,
+        object,
+      });
+    }
+
     // Bind Stripe cus_* for invoice PDF / next-period reads — never touch Lifetime rows.
     let paymentProfile: { ok: boolean; reason?: string } | null = null;
     if (event.type === "checkout.session.completed") {
@@ -163,6 +181,7 @@ export async function POST(request: Request) {
         mapped_event: mappedEvent,
         guest_public_checkout: guestPublicCheckout,
         sp_license: spLicense,
+        kompis_license: kompisLicense,
         payment_profile: paymentProfile,
       })
     );
@@ -172,6 +191,7 @@ export async function POST(request: Request) {
       event_type: event.type,
       ...(guestPublicCheckout ? { guest_public_checkout: guestPublicCheckout } : {}),
       ...(spLicense ? { sp_license: spLicense } : {}),
+      ...(kompisLicense ? { kompis_license: kompisLicense } : {}),
       ...(paymentProfile ? { payment_profile: paymentProfile } : {}),
     });
   } catch {
