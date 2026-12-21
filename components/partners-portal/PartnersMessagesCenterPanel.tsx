@@ -74,7 +74,7 @@ export function PartnersMessagesCenterPanel({ labels, locale, hideHeader = false
   const loadSeqRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
   const pollPrimedRef = useRef(false);
-  const dateOptions = { locale, emptyFallback: "—", invalidFallback: "—" };
+  const dateOptions = { locale, emptyFallback: labels.unavailable, invalidFallback: labels.unavailable };
 
   const load = useCallback(async (opts?: { silent?: boolean; folderOverride?: Folder }) => {
     const activeFolder = opts?.folderOverride ?? folder;
