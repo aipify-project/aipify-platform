@@ -15,6 +15,8 @@ export function buildGrowthPartnerEconomyLabels(t: Translator): GrowthPartnerEco
     norwayGuidance: t(`${p}.norwayGuidance`),
     brregLink: t(`${p}.brregLink`),
     accessDenied: t(`${p}.accessDenied`),
+    loadError: t(`${p}.loadError`),
+    retry: t(`${p}.retry`),
     sections: {
       overview: t(`${p}.sections.overview`),
       salesHistory: t(`${p}.sections.salesHistory`),

@@ -188,7 +188,9 @@
     "createBusinessCta": "Create your business",
     "norwayGuidance": "In Norway, you may register an ENK through Brønnøysundregistrene.",
     "brregLink": "Brønnøysundregistrene — register your business",
-    "accessDenied": "Settlement portal access requires an active Growth Partner account.",
+    "accessDenied": "Розрахунки потребують активного облікового запису Growth Partner.",
+    "loadError": "Зараз не вдалося завантажити огляд розрахунків. Спробуйте ще раз.",
+    "retry": "Спробувати ще раз",
     "sections": {
       "overview": "Overview",
       "salesHistory": "Sales History",
