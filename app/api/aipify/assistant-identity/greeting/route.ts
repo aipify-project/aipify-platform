@@ -11,9 +11,9 @@ export async function GET(request: Request) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const { searchParams } = new URL(request.url);
     const requestedRaw = searchParams.get("language")?.trim() ?? "";
-    const language = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const language =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!language) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
@@ -21,9 +21,9 @@ export async function GET(request: Request) {
       p_context: searchParams.get("context") ?? "daily_greeting",
       p_language: language,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "greeting_failed" }, { status: 400 });
     return NextResponse.json(parseAssistantGreeting(data));
   } catch {
-    return NextResponse.json({ error: "Failed to load greeting" }, { status: 500 });
+    return NextResponse.json({ error: "greeting_failed" }, { status: 500 });
   }
 }

@@ -20,9 +20,9 @@ export async function POST(request: Request) {
     };
 
     const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
-    const language = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const language =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!language) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
@@ -35,9 +35,9 @@ export async function POST(request: Request) {
       p_language: language,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "support_triage_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Support triage failed" }, { status: 500 });
+    return NextResponse.json({ error: "support_triage_failed" }, { status: 500 });
   }
 }
