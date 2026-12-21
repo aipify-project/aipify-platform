@@ -12,7 +12,7 @@ export async function GET(_request: Request, { params }: Params) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const data = await getPartnerSettlement(supabase, id);
     const parsed = parsePartnerSettlementDetail(data);

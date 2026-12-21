@@ -28,6 +28,16 @@ for (const rel of routes) {
   assert.doesNotMatch(source, /error:\s*message/);
   assert.doesNotMatch(source, /Failed to /);
   assert.doesNotMatch(source, /Settlement ID and approval statement required/);
+  if (
+    !rel.startsWith("app/api/partner/academy/") &&
+    !rel.startsWith("app/api/partner/materials/") &&
+    !rel.startsWith("app/api/partner/communications/")
+  ) {
+    assert.doesNotMatch(source, /Unauthorized/);
+    if (source.includes("status: 401")) {
+      assert.match(source, /unauthorized/);
+    }
+  }
 }
 
 assert.doesNotMatch(

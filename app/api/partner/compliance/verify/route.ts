@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const body = (await request.json().catch(() => ({}))) as { verification_type?: string };
     const data = await submitPartnerComplianceVerification(

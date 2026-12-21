@@ -7,7 +7,7 @@ export async function GET() {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const data = await getPartnerPortalProfile(supabase);
     const parsed = parsePartnerPortalProfile(data);
@@ -22,7 +22,7 @@ export async function PATCH(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as Record<string, unknown>;
     const data = await import("@/lib/core/partner-portal").then((m) =>

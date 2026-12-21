@@ -32,6 +32,7 @@ for (const rel of routes) {
   assert.doesNotMatch(source, /error:\s*publish\.error\.message/);
   assert.doesNotMatch(source, /error:\s*message/);
   assert.doesNotMatch(source, /variantsNotice:\s*error\.message/);
+  assert.doesNotMatch(source, /Unauthorized/);
 }
 
 const salesLinks = read("app/api/app/sales-partner/sales-links/route.ts");
@@ -62,6 +63,20 @@ assert.match(reports, /reports_failed/);
 const publicTerms = read("app/api/public/sales-partner/seller-commission-terms/route.ts");
 assert.match(publicTerms, /seller_commission_terms_public_failed/);
 assert.doesNotMatch(publicTerms, /error:\s*message/);
+
+for (const rel of [
+  "app/api/certified-sales-partner/sales/route.ts",
+  "app/api/certified-sales-partner/customers/route.ts",
+  "app/api/certified-sales-partner/catalog/route.ts",
+  "app/api/certified-sales-partner/portal/route.ts",
+  "app/api/certified-sales-partner/bank-profile/route.ts",
+  "app/api/certified-sales-partner/settlements/route.ts",
+  "app/api/certified-sales-partner/settlements/[id]/preview/route.ts",
+]) {
+  const source = read(rel);
+  assert.doesNotMatch(source, /Unauthorized/);
+  assert.match(source, /unauthorized/);
+}
 
 const translateStart = read("app/api/app/sales-partner/seller-commission-terms/translate/start/route.ts");
 assert.doesNotMatch(translateStart, /detail:\s*translated\.detail/);
