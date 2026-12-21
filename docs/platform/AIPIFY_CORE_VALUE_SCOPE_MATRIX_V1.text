@@ -532,7 +532,10 @@ Seller product family headings keep space between the product name and the certi
 APP sidebar navigation keeps extra bottom space so the last items remain reachable.
 Leads, customers, and sales lists can filter by product. Sales lists can also search and filter by presented status.
 Recruiting-company filters are not shown on personal seller lists because Core rows do not include company identity.
-PR 1405 recorded the English store and grow-card family-name alignment after PR 1404. OVERALL_COMPLETE remains NO.
+PR 1405 recorded the English store and grow-card family-name alignment after PR 1404.
+PR 1407 added product filters on seller list pages.
+The personal sales page keeps a locked preview of the authorized seller name and published products, without a public URL or sales link, until sales rights and a published page are both present.
+OVERALL_COMPLETE remains NO.
 
 V7-SALE | Production csp_sales_products read-only 2026-12-21
 Reconfirmed read-only 2026-12-21 after PR 1372/1402:
