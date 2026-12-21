@@ -1,0 +1,47 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = process.cwd();
+
+function read(rel: string): string {
+  return readFileSync(join(root, rel), "utf8");
+}
+
+const routes = [
+  "app/api/app/sales-partner/sales-links/route.ts",
+  "app/api/app/sales-partner/seller-collections/route.ts",
+  "app/api/app/sales-partner/commission-terms/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/seller-view/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/reaccept/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/translate/start/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/translate/prepare/route.ts",
+  "app/api/app/sales-partner/seller-commission-terms/business-languages/route.ts",
+  "app/api/app/sales-partner/commission-rules/route.ts",
+  "app/api/app/sales-partner/product-commissions/route.ts",
+  "app/api/app/sales-partner/ledger/route.ts",
+];
+
+for (const rel of routes) {
+  const source = read(rel);
+  assert.doesNotMatch(source, /error:\s*error\.message/);
+  assert.doesNotMatch(source, /error:\s*upsert\.error\.message/);
+  assert.doesNotMatch(source, /error:\s*publish\.error\.message/);
+  assert.doesNotMatch(source, /error:\s*message/);
+  assert.doesNotMatch(source, /variantsNotice:\s*error\.message/);
+}
+
+const salesLinks = read("app/api/app/sales-partner/sales-links/route.ts");
+assert.match(salesLinks, /sales_links_unavailable/);
+assert.match(salesLinks, /sales_links_write_failed/);
+assert.match(salesLinks, /sales_links_revoke_failed/);
+
+const terms = read("app/api/app/sales-partner/seller-commission-terms/route.ts");
+assert.match(terms, /seller_commission_terms_unavailable/);
+assert.match(terms, /seller_commission_terms_failed/);
+
+const ledger = read("app/api/app/sales-partner/ledger/route.ts");
+assert.match(ledger, /ledger_unavailable/);
+
+console.log("sanitised-commercial-errors.contract.test.ts: ok");

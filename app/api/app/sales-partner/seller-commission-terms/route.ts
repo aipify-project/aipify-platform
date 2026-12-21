@@ -181,7 +181,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state },
+      { error: "seller_commission_terms_failed", access_state },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }
@@ -264,7 +264,7 @@ export async function PATCH(request: Request) {
             persisted: false,
             writesActivated: true,
             notice: "seller_commission_terms_core_pending",
-            error: error.message,
+            error: "seller_commission_terms_unavailable",
           },
           { headers: NO_STORE },
         );
@@ -301,7 +301,7 @@ export async function PATCH(request: Request) {
           persisted: false,
           writesActivated: true,
           notice: "seller_commission_terms_core_pending",
-          error: error.message,
+          error: "seller_commission_terms_unavailable",
         },
         { headers: NO_STORE },
       );
@@ -339,7 +339,7 @@ export async function PATCH(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, persisted: false },
+      { error: "seller_commission_terms_failed", access_state, persisted: false },
       { status: rpcErrorStatus(message, access_state), headers: NO_STORE },
     );
   }

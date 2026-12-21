@@ -106,7 +106,7 @@ export async function GET(request: Request) {
     if (error) {
       return NextResponse.json(
         {
-          error: error.message,
+          error: "sales_links_unavailable",
           ok: false,
           writes_activated: MERCHANT_SALES_LINK_WRITES_ACTIVATED,
           notice: "sales_links_unavailable",
@@ -145,7 +145,7 @@ export async function GET(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, ok: false },
+      { error: "sales_links_failed", access_state, ok: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
@@ -222,7 +222,7 @@ export async function POST(request: Request) {
       p_idempotency_key: idempotencyKey,
     });
     if (error) {
-      return NextResponse.json({ saved: false, persisted: false, error: error.message }, { status: 500 });
+      return NextResponse.json({ saved: false, persisted: false, error: "sales_links_write_failed" }, { status: 500 });
     }
 
     const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; link?: unknown; reason?: string };
@@ -239,7 +239,7 @@ export async function POST(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, saved: false },
+      { error: "sales_links_write_failed", access_state, saved: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
@@ -290,7 +290,7 @@ export async function DELETE(request: Request) {
       p_idempotency_key: idempotencyKey,
     });
     if (error) {
-      return NextResponse.json({ saved: false, persisted: false, error: error.message }, { status: 500 });
+      return NextResponse.json({ saved: false, persisted: false, error: "sales_links_revoke_failed" }, { status: 500 });
     }
 
     const payload = (data ?? {}) as { ok?: boolean; persisted?: boolean; reason?: string; link?: unknown };
@@ -306,7 +306,7 @@ export async function DELETE(request: Request) {
       ? "database_execution_error"
       : classifyAppPortalError(message);
     return NextResponse.json(
-      { error: message, access_state, saved: false },
+      { error: "sales_links_revoke_failed", access_state, saved: false },
       { status: rpcErrorStatus(message, access_state) },
     );
   }
