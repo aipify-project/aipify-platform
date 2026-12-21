@@ -1,0 +1,99 @@
+AIPIFY — AGENT 7 RESULT
+Academy Studio course cover V1 Staging apply
+21 December 2026
+
+This is an Academy partial result for Agent 1.
+It is not the combined V7 RESULT.
+FUNCTIONAL_COMPLETE=false
+OVERALL_COMPLETE=false
+PRODUCTION_TEST_WRITES=false
+SQL_REPLAYED=false
+
+OWNER YES
+YES_STAGING_ACADEMY_STUDIO_COURSE_COVER_V1
+
+TARGET
+Staging only: auedugihkduoaikfusqe
+Production qbcqoixhrvhnuwphefvw was not written.
+
+HASH CONTROL
+FORWARD
+  supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+  SHA256 fddd8cb522b0fe41cc3fbe55238149dad9bc9d8b834b5130e57097ddf44beaf0
+VERIFY
+  supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+  SHA256 95ac35e4b2bac20823db71e88a170001b2244b6c1402106487da8762149c085e
+ROLLBACK
+  supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+  SHA256 d03cc420cba3b38d3f89eac1ffcf66ec575bc671fda1575e757dcf72b0e4e55f
+Hashes matched origin/main 1564b838aaf1d79ae2faa03132f53a1590542137
+and the sealed candidate files before apply.
+Evidence commit 5b96b14a8729f7a1f5ae0b0b93eb0807631d43a4
+https://github.com/aipify-project/aipify-platform/blob/5b96b14a8729f7a1f5ae0b0b93eb0807631d43a4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_STAGING_APPLY_RESULT.text
+https://github.com/aipify-project/aipify-platform/blob/5b96b14a8729f7a1f5ae0b0b93eb0807631d43a4/supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+https://github.com/aipify-project/aipify-platform/blob/5b96b14a8729f7a1f5ae0b0b93eb0807631d43a4/supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+https://github.com/aipify-project/aipify-platform/blob/5b96b14a8729f7a1f5ae0b0b93eb0807631d43a4/supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+
+PREFLIGHT STAGING
+studio_cover_url_column false
+studio_cover_alt_column false
+studio_cover_caption_column false
+cover_setter_rpc false
+studio_row_returns_cover false
+setter_copies_catalog_artwork false
+published_linked_platform_courses 3
+attempt_rows 4
+certificate_rows 8
+
+APPLY
+FORWARD exec --file on Staging only. PASS.
+
+VERIFY STAGING
+studio_cover_url_column true
+studio_cover_alt_column true
+studio_cover_caption_column true
+cover_setter_rpc true
+studio_row_returns_cover true
+setter_copies_catalog_artwork true
+published_linked_platform_courses 3
+attempt_rows 4
+certificate_rows 8
+
+AUTHZ STAGING
+anon execute false
+public execute false
+authenticated execute true
+Unauthenticated setter call returned ok false / unauthorized.
+No cover was persisted by that call.
+
+STAGING JWT COVER PROBE
+Used an existing Staging platform admin and the leftover draft Studio course
+studio_1b24632aab3b4a728c6113827c1b10d5. The three published platform seller
+courses were not changed.
+save_ok true
+studio_readback true
+catalog artwork copy true
+row builder cover true
+non-admin blocked true
+Probe cover and catalog artwork were restored.
+After restore: studio_cover_set 0, catalog_artwork_set 0.
+
+PRODUCTION UNCHANGED
+cover columns/setter/builder remain false
+published_linked_platform_courses 3
+attempt_rows 1
+certificate_rows 1
+catalog artwork remains unset
+
+NOT DONE
+Authenticated Staging browser cover save on Platform or merchant Studio
+Authenticated seller card readback of a persisted cover
+Production cover pack apply
+German activation
+Owner course image seed
+The three live courses were not given covers.
+
+PRODUCTION TOKEN
+Not requested in this apply. Separate exact Production YES remains required:
+YES_PRODUCTION_ACADEMY_STUDIO_COURSE_COVER_V1
+Do not apply Production cover SQL without that token.
