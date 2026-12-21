@@ -48,6 +48,7 @@ import {
 } from "@/lib/certified-sales-partner/social-share";
 import {
   parseCspCustomerRows,
+  uniqueCspCurrencies,
   uniqueCspProductKeys,
   type CspCustomerRow,
 } from "@/lib/certified-sales-partner/partner-leads-customers";
@@ -172,6 +173,10 @@ export type CspSalesLabels = {
   filterAllStatuses: string;
   productFilterLabel: string;
   productFilterAll: string;
+  dateFromLabel: string;
+  dateToLabel: string;
+  currencyFilterLabel: string;
+  currencyFilterAll: string;
   resultCount: string;
   noMatchTitle: string;
   noMatchBody: string;
@@ -1113,6 +1118,9 @@ export function CertifiedSalesPartnerSalesPanel({
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<string>("all");
   const [productKey, setProductKey] = useState<string>("all");
+  const [currency, setCurrency] = useState<string>("all");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const rows = state.phase === "ready" ? state.rows : [];
   const visible = useMemo(
     () =>
@@ -1120,12 +1128,16 @@ export function CertifiedSalesPartnerSalesPanel({
         query,
         status,
         productKey,
+        currency,
+        dateFrom,
+        dateTo,
         productNames: names,
         statusLabels: labels.status,
       }),
-    [rows, query, status, productKey, names, labels.status],
+    [rows, query, status, productKey, currency, dateFrom, dateTo, names, labels.status],
   );
   const productKeys = useMemo(() => uniqueCspProductKeys(rows), [rows]);
+  const currencies = useMemo(() => uniqueCspCurrencies(rows), [rows]);
   const statusKeys = useMemo(() => {
     const keys = new Set<string>();
     for (const row of rows) {
@@ -1135,7 +1147,8 @@ export function CertifiedSalesPartnerSalesPanel({
   }, [rows]);
   if (!portal) return <CspPortalUnavailableFallback />;
 
-  const filtering = query.trim() !== "" || status !== "all" || productKey !== "all";
+  const filtering =
+    query.trim() !== "" || status !== "all" || productKey !== "all" || currency !== "all" || dateFrom !== "" || dateTo !== "";
   const inputClass =
     "mt-1 w-full rounded-xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] px-3 py-2 text-sm text-[color:var(--aipify-text-primary)] [color-scheme:light]";
 
@@ -1163,7 +1176,7 @@ export function CertifiedSalesPartnerSalesPanel({
         ) : null}
         {state.phase === "ready" && rows.length > 0 ? (
           <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
                 {labels.searchLabel}
                 <input
@@ -1204,6 +1217,39 @@ export function CertifiedSalesPartnerSalesPanel({
                   ))}
                 </select>
               </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.currencyFilterLabel}
+                <select
+                  value={currency}
+                  onChange={(event) => setCurrency(event.target.value)}
+                  className={inputClass}
+                >
+                  <option value="all">{labels.currencyFilterAll}</option>
+                  {currencies.map((key) => (
+                    <option key={key} value={key}>
+                      {key}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.dateFromLabel}
+                <input
+                  type="date"
+                  value={dateFrom}
+                  onChange={(event) => setDateFrom(event.target.value)}
+                  className={inputClass}
+                />
+              </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.dateToLabel}
+                <input
+                  type="date"
+                  value={dateTo}
+                  onChange={(event) => setDateTo(event.target.value)}
+                  className={inputClass}
+                />
+              </label>
             </div>
             <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
               {fill(labels.resultCount, { shown: visible.length, total: rows.length })}
@@ -1219,6 +1265,9 @@ export function CertifiedSalesPartnerSalesPanel({
                       setQuery("");
                       setStatus("all");
                       setProductKey("all");
+                      setCurrency("all");
+                      setDateFrom("");
+                      setDateTo("");
                     }}
                     className="mt-4 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
                   >

@@ -40,6 +40,8 @@ export type CspLeadsLabels = {
   filterAll: string;
   productFilterLabel?: string;
   productFilterAll?: string;
+  dateFromLabel?: string;
+  dateToLabel?: string;
   stage: CspStatusLabels;
   channels: CspStatusLabels;
   /** Sale status labels (reused from the sales list). */
@@ -92,6 +94,8 @@ export function CertifiedSalesPartnerLeadsPanel({
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState<CspLeadStage | "all">("all");
   const [productKey, setProductKey] = useState<string>("all");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const { state, reload } = useCspList<CspLeadRow>(
     "/api/certified-sales-partner/leads",
     parseCspLeadRows,
@@ -106,17 +110,19 @@ export function CertifiedSalesPartnerLeadsPanel({
         query,
         stage,
         productKey,
+        dateFrom,
+        dateTo,
         now,
         productNames,
         channelLabels: labels.channels,
         stageLabels: labels.stage as Partial<Record<CspLeadStage, string>>,
       }),
-    [rows, query, stage, productKey, now, productNames, labels.channels, labels.stage],
+    [rows, query, stage, productKey, dateFrom, dateTo, now, productNames, labels.channels, labels.stage],
   );
   const productKeys = useMemo(() => uniqueCspProductKeys(rows), [rows]);
   if (!portal) return <CspPortalUnavailableFallback />;
 
-  const filtering = query.trim() !== "" || stage !== "all" || productKey !== "all";
+  const filtering = query.trim() !== "" || stage !== "all" || productKey !== "all" || dateFrom !== "" || dateTo !== "";
 
   return (
     <div className="space-y-5">
@@ -145,7 +151,7 @@ export function CertifiedSalesPartnerLeadsPanel({
 
         {state.phase === "ready" && rows.length > 0 ? (
           <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
                 {labels.searchLabel}
                 <input
@@ -186,6 +192,24 @@ export function CertifiedSalesPartnerLeadsPanel({
                   ))}
                 </select>
               </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.dateFromLabel ?? labels.registeredCol}
+                <input
+                  type="date"
+                  value={dateFrom}
+                  onChange={(event) => setDateFrom(event.target.value)}
+                  className={`${INPUT} mt-1 [color-scheme:light]`}
+                />
+              </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.dateToLabel ?? labels.registeredCol}
+                <input
+                  type="date"
+                  value={dateTo}
+                  onChange={(event) => setDateTo(event.target.value)}
+                  className={`${INPUT} mt-1 [color-scheme:light]`}
+                />
+              </label>
             </div>
 
             <p className="text-xs text-[color:var(--aipify-text-muted)]" role="status">
@@ -203,6 +227,8 @@ export function CertifiedSalesPartnerLeadsPanel({
                       setQuery("");
                       setStage("all");
                       setProductKey("all");
+                      setDateFrom("");
+                      setDateTo("");
                     }}
                     className="mt-4 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
                   >

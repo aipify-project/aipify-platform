@@ -47,6 +47,10 @@ export default async function SalesPartnerCustomersPage() {
       );
       labels.productFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilter");
       labels.productFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilterAll");
+      labels.dateFromLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listDateFrom");
+      labels.dateToLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listDateTo");
+      labels.currencyFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listCurrencyFilter");
+      labels.currencyFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listCurrencyFilterAll");
       return (
         <CertifiedSalesPartnerCustomersPanel
           labels={labels}

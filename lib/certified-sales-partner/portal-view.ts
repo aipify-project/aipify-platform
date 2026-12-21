@@ -5,6 +5,7 @@
  * (or empty) so the UI never fabricates numbers or money.
  */
 import { presentSaleEarn } from "./earn-interval-gate";
+import { matchesCspDateRange } from "./partner-leads-customers";
 import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES, parsePartnerOverview, type CspParsedOverview } from "./partner-overview";
 
 export type CspPortalLink = {
@@ -147,6 +148,9 @@ export type CspSaleFilter = {
   query?: string;
   status?: string | "all";
   productKey?: string | "all";
+  currency?: string | "all";
+  dateFrom?: string;
+  dateTo?: string;
   productNames?: Record<string, string>;
   statusLabels?: Record<string, string>;
 };
@@ -171,6 +175,8 @@ export function filterCspSaleRows(rows: CspSaleRow[], filter: CspSaleFilter): Cs
     if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
     const presentedStatus = presentSaleEarn({ status: row.status, billingInterval: row.billingInterval }).status ?? "unknown";
     if (filter.status && filter.status !== "all" && presentedStatus !== filter.status) return false;
+    if (filter.currency && filter.currency !== "all" && row.snapshotCurrency !== filter.currency) return false;
+    if (!matchesCspDateRange(row.attributedAt, filter.dateFrom, filter.dateTo)) return false;
     return saleMatchesQuery(
       { ...row, status: presentedStatus },
       filter,

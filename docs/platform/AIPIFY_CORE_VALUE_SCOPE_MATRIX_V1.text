@@ -531,6 +531,7 @@ Approved seller pages keep the native host when commercial access is unread inst
 Seller product family headings keep space between the product name and the certification action.
 APP sidebar navigation keeps extra bottom space so the last items remain reachable.
 Leads, customers, and sales lists can filter by product. Sales lists can also search and filter by presented status.
+Customer and sales lists can filter by recorded currency. Leads, customers, and sales lists can filter by local date.
 Recruiting-company filters are not shown on personal seller lists because Core rows do not include company identity.
 PR 1405 recorded the English store and grow-card family-name alignment after PR 1404.
 PR 1407 added product filters on seller list pages.

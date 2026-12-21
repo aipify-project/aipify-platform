@@ -153,12 +153,40 @@ export function uniqueCspProductKeys(rows: Array<{ productKey: string | null }>)
   return [...new Set(rows.map((row) => row.productKey).filter((key): key is string => Boolean(key)))].sort();
 }
 
+export function uniqueCspCurrencies(rows: Array<{ snapshotCurrency: string | null }>): string[] {
+  return [...new Set(rows.map((row) => row.snapshotCurrency).filter((key): key is string => Boolean(key)))].sort();
+}
+
+/** Local calendar date for a stored UTC timestamp. Missing or invalid dates stay null. */
+export function cspRowLocalDate(iso: string | null): string | null {
+  if (!iso) return null;
+  const value = new Date(iso);
+  if (Number.isNaN(value.getTime())) return null;
+  const year = value.getFullYear();
+  const month = String(value.getMonth() + 1).padStart(2, "0");
+  const day = String(value.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function matchesCspDateRange(iso: string | null, from?: string, to?: string): boolean {
+  const start = from?.trim() ?? "";
+  const end = to?.trim() ?? "";
+  if (!start && !end) return true;
+  const local = cspRowLocalDate(iso);
+  if (!local) return false;
+  if (start && local < start) return false;
+  if (end && local > end) return false;
+  return true;
+}
+
 export type CspLeadFilter = {
   query?: string;
   /** `all` or empty keeps every stage. */
   stage?: CspLeadStage | "all";
   /** `all` or empty keeps every product. Rows without a product stay visible only for `all`. */
   productKey?: string | "all";
+  dateFrom?: string;
+  dateTo?: string;
   now?: Date;
   /** Localised display text that should also be searchable (product title, channel label, stage label). */
   productNames?: Record<string, string>;
@@ -172,6 +200,7 @@ export function filterCspLeadRows(rows: CspLeadRow[], filter: CspLeadFilter): Cs
     const stage = deriveCspLeadStage(row, now);
     if (filter.stage && filter.stage !== "all" && stage !== filter.stage) return false;
     if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
+    if (!matchesCspDateRange(row.registeredAt ?? row.attributedAt, filter.dateFrom, filter.dateTo)) return false;
     return matchesQuery(
       [
         row.linkCode,
@@ -191,6 +220,9 @@ export type CspCustomerFilter = {
   qualification?: CspCommissionQualification | "all";
   /** `all` or empty keeps every product. Rows without a product stay visible only for `all`. */
   productKey?: string | "all";
+  currency?: string | "all";
+  dateFrom?: string;
+  dateTo?: string;
   productNames?: Record<string, string>;
   qualificationLabels?: Partial<Record<CspCommissionQualification, string>>;
   statusLabels?: Record<string, string>;
@@ -201,6 +233,8 @@ export function filterCspCustomerRows(rows: CspCustomerRow[], filter: CspCustome
     const qualification = deriveCspCommissionQualification(row.status);
     if (filter.qualification && filter.qualification !== "all" && qualification !== filter.qualification) return false;
     if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
+    if (filter.currency && filter.currency !== "all" && row.snapshotCurrency !== filter.currency) return false;
+    if (!matchesCspDateRange(row.firstConfirmedAt ?? row.attributedAt, filter.dateFrom, filter.dateTo)) return false;
     return matchesQuery(
       [
         row.productKey,
