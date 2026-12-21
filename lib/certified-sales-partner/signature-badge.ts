@@ -20,7 +20,7 @@ export type CspSignatureBadgeInput = {
   certificationActive: boolean;
   /** Partner must not be suspended/rejected/terminated. */
   partnerActive: boolean;
-  /** Optional product label, e.g. "Buddy Web" / "Kompis Web". */
+  /** Optional product label, e.g. "Kompis Web". */
   productLabel?: string | null;
   /** platform (default) vs company merchant issuer. */
   issuerKind?: "platform" | "company";
