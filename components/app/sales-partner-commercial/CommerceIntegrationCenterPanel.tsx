@@ -34,6 +34,7 @@ import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercia
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
+  locale?: string;
 };
 
 const CATEGORY_ORDER: CicCategoryId[] = [
@@ -185,7 +186,7 @@ function categoryLabel(
   }
 }
 
-export function CommerceIntegrationCenterPanel({ labels }: Props) {
+export function CommerceIntegrationCenterPanel({ labels, locale = "" }: Props) {
   const searchParams = useSearchParams();
   const [category, setCategory] = useState<CicCategoryId>("all");
   const [query, setQuery] = useState("");
@@ -400,6 +401,7 @@ export function CommerceIntegrationCenterPanel({ labels }: Props) {
           labels={labels}
           providerId={importProvider}
           connectionId={oauthConnectionId}
+          locale={locale}
         />
       ) : null}
 

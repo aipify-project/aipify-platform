@@ -25,10 +25,10 @@ export function parsePilotProfile(raw: unknown): PilotTenantProfile | null {
     tenant_type: String(r.tenant_type ?? "customer"),
     industry: r.industry ? String(r.industry) : null,
     region: r.region ? String(r.region) : null,
-    default_language: String(r.default_language ?? "en"),
+    default_language: String(r.default_language ?? "").trim(),
     supported_languages: Array.isArray(r.supported_languages)
       ? r.supported_languages.map(String)
-      : ["en"],
+      : [],
     timezone: String(r.timezone ?? "Europe/Oslo"),
     pilot_status: String(r.pilot_status ?? "setup") as PilotTenantProfile["pilot_status"],
     pilot_stage: Number(r.pilot_stage ?? 1),

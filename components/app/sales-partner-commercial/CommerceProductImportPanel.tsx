@@ -19,11 +19,14 @@ type Props = {
   providerId: CicProviderId;
   /** Vault-backed connection after OAuth/health — enables live catalog. */
   connectionId?: string | null;
+  locale?: string;
 };
 
 function formatMoney(minor: number, currency: string, localeHint: string): string {
+  const locale = localeHint.trim();
+  if (!locale) return `${(minor / 100).toFixed(2)} ${currency}`;
   try {
-    return new Intl.NumberFormat(localeHint || "en", {
+    return new Intl.NumberFormat(locale, {
       style: "currency",
       currency,
       minimumFractionDigits: 2,
@@ -37,6 +40,7 @@ export function CommerceProductImportPanel({
   labels,
   providerId,
   connectionId = null,
+  locale = "",
 }: Props) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -243,7 +247,7 @@ export function CommerceProductImportPanel({
                       <span className="block font-medium">{p.title}</span>
                       <span className="mt-1 block text-xs text-[color:var(--aipify-text-muted)]">
                         {p.sku ?? labels.cicImportNoSku} ·{" "}
-                        {formatMoney(p.priceMinor, p.currency, "en")}
+                        {formatMoney(p.priceMinor, p.currency, locale)}
                       </span>
                     </span>
                   </button>

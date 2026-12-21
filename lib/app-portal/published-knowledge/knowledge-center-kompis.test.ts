@@ -490,4 +490,63 @@ const gpForecastPanel = readFileSync(
 assert.doesNotMatch(gpForecastPanel, /locale = "en"/);
 assert.match(gpForecastPanel, /locale: string/);
 
+const knowledgeParse = readFileSync(
+  join(process.cwd(), "lib/aipify/knowledge/parse.ts"),
+  "utf8",
+);
+assert.doesNotMatch(knowledgeParse, /asString\(data\.language, "en"\)/);
+assert.doesNotMatch(knowledgeParse, /default_language: asString\(settings\.default_language, "en"\)/);
+assert.doesNotMatch(knowledgeParse, /fallback_language: asString\(settings\.fallback_language, "en"\)/);
+
+const recruitmentSettings = readFileSync(
+  join(
+    process.cwd(),
+    "components/app/sales-partner-commercial/SalesPartnerRecruitmentSettingsPanel.tsx",
+  ),
+  "utf8",
+);
+assert.doesNotMatch(recruitmentSettings, /operatorLocale = "en"/);
+assert.doesNotMatch(recruitmentSettings, /: "en"/);
+assert.match(recruitmentSettings, /storedContentLocale \|\| operatorSessionLocale/);
+
+const settingsHub = readFileSync(
+  join(process.cwd(), "components/app/sales-partner-commercial/SalesPartnerSettingsHubPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(settingsHub, /locale\.trim\(\) \|\| "en"/);
+assert.match(settingsHub, /CommerceIntegrationCenterPanel labels=\{labels\} locale=\{locale\}/);
+
+const salesCommissionHub = readFileSync(
+  join(process.cwd(), "components/app/sales-partner-commercial/SalesPartnerSalesCommissionHubPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(salesCommissionHub, /locale = "en"/);
+assert.doesNotMatch(salesCommissionHub, /locale \|\| "en"/);
+
+const productImportPanel = readFileSync(
+  join(process.cwd(), "components/app/sales-partner-commercial/CommerceProductImportPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(productImportPanel, /formatMoney\(p\.priceMinor, p\.currency, "en"\)/);
+assert.doesNotMatch(productImportPanel, /localeHint \|\| "en"/);
+
+const globalExpansionPanel = readFileSync(
+  join(process.cwd(), "components/app/global-expansion/GlobalExpansionDashboardPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(globalExpansionPanel, /default_language \?\? "en"/);
+
+const partnerCommsParse = readFileSync(
+  join(process.cwd(), "lib/partner-communications-email/parse.ts"),
+  "utf8",
+);
+assert.doesNotMatch(partnerCommsParse, /default_language: str\(t\.default_language, "en"\)/);
+
+const partnerCommsQueue = readFileSync(
+  join(process.cwd(), "lib/core/partner-communications-email.ts"),
+  "utf8",
+);
+assert.doesNotMatch(partnerCommsQueue, /language \?\? "en"/);
+assert.match(partnerCommsQueue, /missing_locale_copy/);
+
 console.log("knowledge-center-kompis.test.ts: ok");

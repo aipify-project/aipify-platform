@@ -53,6 +53,9 @@ export async function POST(request: Request) {
     if (!body.template_key || !body.recipient_email) {
       return NextResponse.json({ error: "template_key and recipient_email required" }, { status: 400 });
     }
+    if (!body.language?.trim()) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
 
     const data = await queueSuperPartnerCommunicationTest(
       supabase,
