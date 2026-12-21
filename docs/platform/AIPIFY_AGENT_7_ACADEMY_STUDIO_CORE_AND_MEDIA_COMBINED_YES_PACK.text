@@ -86,7 +86,19 @@ PAYLOAD
   Core stored exam_question_count remains 0.
 
 GitHub SQL candidate commit SHA
-  recorded in the documentation follow-up commit
+  8829dcb40480554938cf61095ebc6db4f8264f70
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221060000_academy_studio_media_storage_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221060000_academy_studio_media_storage_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221140000_academy_studio_csp_catalog_adoption_v1_1.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221140000_academy_studio_csp_catalog_adoption_v1_1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221140000_academy_studio_csp_catalog_adoption_v1_1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/8829dcb40480554938cf61095ebc6db4f8264f70/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
 Proposed tokens, unused until the owner quotes them exactly:
   YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
   YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
