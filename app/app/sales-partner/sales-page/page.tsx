@@ -4,6 +4,11 @@ import { CopyLinkButton } from "@/components/personal-sales-page/CopyLinkButton"
 import { ShareLinkButton } from "@/components/personal-sales-page/ShareLinkButton";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
+import {
+  createCspListClient,
+  loadCspPartnerLeads,
+  resolveCspPartnerScope,
+} from "@/lib/certified-sales-partner/partner-scoped-read";
 import { evaluateSalesLinkGates } from "@/lib/certified-sales-partner/partner-overview";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { buildCspPublicLinkPath, isCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
@@ -80,6 +85,17 @@ export default async function AppSalesPartnerSalesPageAlias() {
   const personalPublicUrl = toPublicPersonalSalesUrl(personalRelative);
   const personalPublished = Boolean(personalPublicUrl);
   const approved = journey.stage === "approved_training" || journey.stage === "certified";
+  let potentialCustomers: number | null = null;
+  if (user) {
+    const scope = await resolveCspPartnerScope(user.id);
+    if (scope.ok) {
+      try {
+        potentialCustomers = (await loadCspPartnerLeads(createCspListClient(), scope.partnerId)).length;
+      } catch {
+        potentialCustomers = null;
+      }
+    }
+  }
 
   return (
     <div className={`${AppLayoutClasses.pageWidth} ${AppLayoutClasses.sectionGap} px-4 sm:px-6 lg:px-8 py-6`}>
@@ -170,7 +186,11 @@ export default async function AppSalesPartnerSalesPageAlias() {
           </div>
           <div>
             <dt className="text-sm font-semibold">{t(`${ns}.overviewPotentialCustomers`)}</dt>
-            <dd>{t(`${ns}.landingNotMeasured`)}</dd>
+            <dd>
+              {potentialCustomers == null
+                ? t("customerApp.portalStructure.sellerApplication.companyUnavailable")
+                : String(potentialCustomers)}
+            </dd>
           </div>
         </dl>
       </section>
