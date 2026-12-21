@@ -47,6 +47,34 @@ export function marketingMaterialsProductDisplayName(
   return UNKNOWN_PRODUCT_LABEL.en;
 }
 
+/** Seller-register rows keep family names for extra SKUs and commercial aliases. */
+export function sellerRegisterProductDisplayName(
+  productKey: string,
+  locale: string,
+  unknownLabel?: string,
+): string {
+  const key = productKey.trim().toLowerCase();
+  let family = key;
+  if (
+    key === "website" ||
+    key === "websites" ||
+    key === "website_kompis" ||
+    key === "buddy_web" ||
+    key.startsWith("kompis_web")
+  ) {
+    family = "kompis_web";
+  } else if (
+    key === "buddy_business" ||
+    key === "kompis_business" ||
+    key.startsWith("kompis_bedrift")
+  ) {
+    family = "kompis_bedrift";
+  } else if (key === "sales_partner" || key.startsWith("sales_partner_")) {
+    family = "sales_partner";
+  }
+  return marketingMaterialsProductDisplayName(family, locale, unknownLabel);
+}
+
 export function marketingMaterialsCatalogProductKeys(): readonly CspCatalogProductKey[] {
   return CSP_CATALOG_PRODUCTS.map((p) => p.key);
 }

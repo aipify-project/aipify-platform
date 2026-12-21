@@ -26,6 +26,7 @@ import {
 } from "@/lib/platform/product-center-views";
 import { SELLERS_ADMIN_FRAME } from "@/lib/platform/sellers-admin-nav";
 import { resolveConfiguredProductDisplayName } from "@/lib/certified-sales-partner/academy/product-labels";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { CertifiedSellersOverviewRanking } from "@/components/platform/sellers/CertifiedSellersOverviewRanking";
 import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/CertifiedSellersSectionPanel";
 import { PublicSellerApplicationsPanel } from "@/components/platform/sellers/PublicSellerApplicationsPanel";
@@ -804,7 +805,11 @@ export function CertifiedSellersLivePanel({
                       <td className="px-3 py-2">
                         <p>
                           {line.productKey
-                            ? (labels.productLabels[line.productKey] ?? labels.productLabels.unknown)
+                            ? sellerRegisterProductDisplayName(
+                                line.productKey,
+                                locale,
+                                labels.productLabels.unknown,
+                              )
                             : l.notReported}
                         </p>
                         {line.productKey ? (

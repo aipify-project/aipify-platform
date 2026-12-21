@@ -389,7 +389,7 @@ assert.doesNotMatch(
 );
 assert.match(
   read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
-  /labels\.productLabels\[line\.productKey\] \?\? labels\.productLabels\.unknown/,
+  /sellerRegisterProductDisplayName\(\s*line\.productKey/,
 );
 assert.match(
   read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
@@ -401,7 +401,7 @@ assert.doesNotMatch(
 );
 assert.match(
   read("components/platform/sellers/CertifiedSellersOpsPanel.tsx"),
-  /l\.productLabels\[str\(r\.productKey\)\] \?\? l\.productLabels\.unknown/,
+  /sellerRegisterProductDisplayName\(\s*str\(r\.productKey\)/,
 );
 assert.match(
   read("components/platform/sellers/CertifiedSellersOpsPanel.tsx"),
