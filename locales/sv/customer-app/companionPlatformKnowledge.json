@@ -13,7 +13,7 @@
       "restrictedAction": "Vissa åtgärder kräver ägare eller administratör tillgång. Kontakta din organisation administratör om du behöver hjälp."
     },
     "sources": {
-      "knowledgeCenter": "Baserat på godkänd Knowledge Center-dokumentation.",
+      "knowledgeCenter": "Baserat på godkänd dokumentation från kunskapscentret.",
       "organizationKnowledge": "Baserat på godkänd organisationskunskap.",
       "platformGuide": "Aipify plattformkunskapsguide",
       "verifiedIntegration": "Verifierad Unonight integration"
@@ -224,10 +224,10 @@
       "mediaVerificationExplanation": "Aipify kan vägleda verifieringsflöden när {capability} är aktiv och din roll tillåter det. Jag kan inte verifiera bilder enbart från samtalet.",
       "mediaVerificationUnavailable": "Ingen live bildverifieringsprovider är ansluten till denna arbetsyta ännu.",
       "mediaVerificationUnavailableExplanation": "Anslut och godkänn relevant verifieringskapacitet innan Aipify kan kontrollera väntande bilder.",
-      "knowledgeCenterSource": "Baserat på godkänd Knowledge Center-dokumentation.",
+      "knowledgeCenterSource": "Baserat på godkänd dokumentation från kunskapscentret.",
       "organizationKnowledgeSource": "Baserat på godkänd organisationskunskap.",
       "knowledgeGapLead": "Jag kunde inte hämta en godkänd FAQ- eller kunskapssektion för {provider} från anslutna källor.",
-      "knowledgeGapExplanation": "Aipify behöver en godkänd kunskapsprovider eller Knowledge Center-artikel innan den kan returnera den sektionen.",
+      "knowledgeGapExplanation": "Aipify behöver en godkänd kunskapskälla eller en artikel i kunskapscentret innan den kan visa den delen.",
       "providerFallback": "den begärda leverantören",
       "integrationCheckLead": "Jag kan kontrollera installationsstatus för {integration} endast när integrationsadaptern är ansluten och din roll tillåter läsning.",
       "integrationCheckExplanation": "Anslut integrationen i Install-inställningar och godkänn läsåtkomst. Aipify jämför då live-signaler i stället för att gissa från chatten.",
@@ -1393,7 +1393,7 @@
         "placeholder": "platshållare"
       },
       "providers": {
-        "proactive_insights_engine": "Proaktiva insikter motor",
+        "proactive_insights_engine": "Motor för proaktiva insikter",
         "companion_recommendation_engine": "Kompis rekommendationsmotor",
         "proactive_organization_center": "Proaktivt organisationscentrum",
         "command_brief_operational": "Command Brief operativ",
@@ -1477,7 +1477,7 @@
     "integrationStatus": {
       "title": "Verifierad Unonight integration",
       "successIntro": "Aipify hämtade live-anslutningsmetadata från din verifierade Unonight-integration.",
-      "explanation": "Detta svar använder den aktiva läs-bara Unonight-anslutningen för din organisation - inte allmänna Knowledge Center-artiklar.",
+      "explanation": "Detta svar använder den aktiva läs-bara Unonight-anslutningen för din organisation - inte allmänna artiklar från kunskapscentret.",
       "sourceVerifiedIntegration": "Verifierad Unonight integration",
       "sourceLine": "Datakälla",
       "accessModeReadOnly": "Begränsad till läsåtkomst",
@@ -1542,7 +1542,7 @@
           "intro": "Den verifierade Unonight-integrationen rapporterar dessa språk: {languages}."
         },
         "sourceTrust": {
-          "intro": "Aipify kontrollerade den verifierade skrivskyddade Unonight-integrationen nu ({checkedAt}). Senast verifierad: {lastVerified}. Senast använd: {lastUsed}. Åtkomsten är skrivskyddad och källan är live integration — inte Knowledge Center-artiklar."
+          "intro": "Aipify kontrollerade den verifierade skrivskyddade Unonight-integrationen nu ({checkedAt}). Senast verifierad: {lastVerified}. Senast använd: {lastUsed}. Åtkomsten är skrivskyddad och källan är live integration — inte artiklar från kunskapscentret."
         },
         "unsupported": {
           "title": "Medlemsantal finns inte i integrationen",
@@ -1876,11 +1876,11 @@
       },
       "installWebApp": {
         "title": "Installera Aipify Web App",
-        "directAnswer": "Installera Aipify Web App från din webbläsare när du uppmanas, eller följ guiden i Knowledge Center.",
+        "directAnswer": "Installera Aipify Web App från din webbläsare när du uppmanas, eller följ guiden i kunskapscentret.",
         "explanation": "Webbappen lägger till en genväg på hemskärmen och förbättrad mobilupplevelse. Supported browsers show an install prompt automatiskt.",
         "step1": "Öppna Aipify i Chrome, Edge eller Safari på din enhet.",
         "step2": "Acceptera installationsprompten, eller använd webbläsarmenyn → Installera app.",
-        "step3": "Se Knowledge Center för plattformsspecifika instruktioner.",
+        "step3": "Se kunskapscentret för plattformsspecifika instruktioner.",
         "searchTerms": "web app|install app|installer aipify|pwa|install aipify web|mobile app|svensk sökning"
       },
       "contactSupport": {
@@ -1929,9 +1929,9 @@
       },
       "knowledgeCenter": {
         "title": "Kunskapscenter",
-        "directAnswer": "Godkända guider och FAQ-artiklar lever under Support → Knowledge Center.",
-        "explanation": "Knowledge Center kompletterar Kompis med publicerad dokumentation.",
-        "step1": "Öppet stöd → Kunskapscenter.",
+        "directAnswer": "Godkända guider och FAQ-artiklar finns under Kundservice → Kunskapscenter.",
+        "explanation": "Kunskapscentret kompletterar Kompis med publicerad dokumentation.",
+        "step1": "Öppna Kundservice → Kunskapscenter.",
         "searchTerms": "knowledge center|kunnskap|faq|help articles|svensk sökning"
       },
       "notificationsPreferences": {

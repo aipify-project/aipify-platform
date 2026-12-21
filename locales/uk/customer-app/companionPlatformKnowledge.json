@@ -224,10 +224,10 @@
       "mediaVerificationExplanation": "Aipify може супроводжувати процеси верифікації, коли {capability} активна і ваша роль це дозволяє. Я не можу верифікувати зображення лише з розмови.",
       "mediaVerificationUnavailable": "До цього робочого простору ще не підключено live provider верифікації зображень.",
       "mediaVerificationUnavailableExplanation": "Підключіть і схваліть відповідну capability верифікації, перш ніж Aipify перевірить очікувані зображення.",
-      "knowledgeCenterSource": "На основі схваленої документації Knowledge Center.",
+      "knowledgeCenterSource": "На основі схваленої документації Центру знань.",
       "organizationKnowledgeSource": "На основі схвалених знань організації.",
       "knowledgeGapLead": "Не вдалося отримати схвалену секцію FAQ або знань для {provider} з підключених джерел.",
-      "knowledgeGapExplanation": "Aipify потребує схваленого provider знань або статті Knowledge Center, перш ніж повернути цю секцію.",
+      "knowledgeGapExplanation": "Aipify потребує схваленого джерела знань або статті в Центрі знань, перш ніж показати цей розділ.",
       "providerFallback": "запитаного provider",
       "integrationCheckLead": "Я можу перевірити статус інсталяції {integration} лише коли adapter інтеграції підключений і ваша роль дозволяє читання.",
       "integrationCheckExplanation": "Підключіть інтеграцію в налаштуваннях Install і схваліть доступ на читання. Тоді Aipify порівнює live-сигнали замість здогадок із чату.",
@@ -1542,7 +1542,7 @@
           "intro": "Верифікована інтеграція Unonight повідомляє про ці підтримувані мови: {languages}."
         },
         "sourceTrust": {
-          "intro": "Aipify щойно перевірив верифіковану інтеграцію Unonight лише для читання ({checkedAt}). Остання верифікація: {lastVerified}. Останнє використання: {lastUsed}. Доступ лише для читання, а джерелом є жива інтеграція — не статті Knowledge Center."
+          "intro": "Aipify щойно перевірив верифіковану інтеграцію Unonight лише для читання ({checkedAt}). Остання верифікація: {lastVerified}. Останнє використання: {lastUsed}. Доступ лише для читання, а джерелом є жива інтеграція — не статті Центру знань."
         },
         "unsupported": {
           "title": "Кількість учасників недоступна з інтеграції",
@@ -1929,8 +1929,8 @@
       },
       "knowledgeCenter": {
         "title": "Центр знань",
-        "directAnswer": "Затверджені посібники та статті FAQ, що живуть під підтримкою → Центр знань.",
-        "explanation": "Центр знань доповнює Компаніон з опублікованою документацією.",
+        "directAnswer": "Затверджені посібники та статті FAQ розміщені в Підтримка → Центр знань.",
+        "explanation": "Центр знань доповнює Buddy опублікованою документацією.",
         "step1": "Відкрити підтримку → Центр знань",
         "searchTerms": "knowledge center|kunnskap|faq|help articles|пошук українською"
       },

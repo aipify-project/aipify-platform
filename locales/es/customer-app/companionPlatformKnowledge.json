@@ -1860,7 +1860,7 @@
       },
       "installWebApp": {
         "title": "Instala Aipify Web App basada",
-        "directAnswer": "Instala la aplicación web Aipify de tu navegador cuando se le solicite, o sigue la guía en Knowledge Center.",
+        "directAnswer": "Instala la aplicación web Aipify de tu navegador cuando se le solicite, o sigue la guía en el Centro de conocimiento.",
         "explanation": "La aplicación web añade un acceso directo a la pantalla de inicio y una experiencia móvil mejorada. Los navegadores compatibles muestran un impulso de instalación automáticamente.",
         "step1": "Abrir Aipify en Chrome, Edge, o Safari en su dispositivo.",
         "step2": "Aceptar el aviso de instalación, o utilizar el menú del navegador → Instalar aplicación.",
@@ -1913,9 +1913,9 @@
       },
       "knowledgeCenter": {
         "title": "Centro de conocimiento",
-        "directAnswer": "Guías aprobadas y artículos de FAQ en vivo bajo Soporte → Knowledge Center.",
-        "explanation": "Centro de Conocimiento complementa Companion con documentación publicada.",
-        "step1": "Open Support → Centro de Conocimiento.",
+        "directAnswer": "Las guías aprobadas y los artículos de preguntas frecuentes están en Soporte → Centro de conocimiento.",
+        "explanation": "El Centro de conocimiento complementa a Buddy con documentación publicada.",
+        "step1": "Abre Soporte → Centro de conocimiento.",
         "searchTerms": "knowledge center|kunnskap|faq|help articles|búsqueda en español"
       },
       "notificationsPreferences": {

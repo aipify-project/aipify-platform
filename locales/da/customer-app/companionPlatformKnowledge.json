@@ -13,7 +13,7 @@
       "restrictedAction": "Nogle handlinger kræver ejer eller admin access.Kontakt din organisation administrator, hvis du har brug for hjælp."
     },
     "sources": {
-      "knowledgeCenter": "Baseret på godkendt Knowledge Center-dokumentation.",
+      "knowledgeCenter": "Baseret på godkendt dokumentation fra videnscentret.",
       "organizationKnowledge": "Baseret på godkendt organisationsviden.",
       "platformGuide": "Aipify platformsvidensguide",
       "verifiedIntegration": "Verificeret integration af Unonight"
@@ -224,10 +224,10 @@
       "mediaVerificationExplanation": "Aipify kan guide verificeringsflows, når {capability} er aktiv og din rolle tillader det. Jeg kan ikke verificere billeder alene fra samtalen.",
       "mediaVerificationUnavailable": "Ingen live billedverificeringsprovider er tilsluttet dette arbejdsområde endnu.",
       "mediaVerificationUnavailableExplanation": "Tilslut og godkend relevant verificeringskapacitet, før Aipify kan tjekke ventende billeder.",
-      "knowledgeCenterSource": "Baseret på godkendt Knowledge Center-dokumentation.",
+      "knowledgeCenterSource": "Baseret på godkendt dokumentation fra videnscentret.",
       "organizationKnowledgeSource": "Baseret på godkendt organisationsviden.",
       "knowledgeGapLead": "Jeg kunne ikke hente en godkendt FAQ- eller viden-sektion for {provider} fra tilsluttede kilder.",
-      "knowledgeGapExplanation": "Aipify har brug for en godkendt vidensprovider eller Knowledge Center-artikel, før den kan returnere den sektion.",
+      "knowledgeGapExplanation": "Aipify har brug for en godkendt videnskilde eller en artikel i videnscentret, før den kan vise den sektion.",
       "providerFallback": "den anmodede provider",
       "integrationCheckLead": "Jeg kan tjekke installationsstatus for {integration} kun når integrationsadapteren er tilsluttet og din rolle tillader læsning.",
       "integrationCheckExplanation": "Tilslut integrationen i Install-indstillinger og godkend læseadgang. Aipify sammenligner derefter live signaler i stedet for at gætte ud fra chat.",
@@ -1542,7 +1542,7 @@
           "intro": "Den verificerede Unonight-integration rapporterer disse understøttede sprog: {languages}."
         },
         "sourceTrust": {
-          "intro": "Aipify kontrollerede den verificerede skrivebeskyttede Unonight-integration nu ({checkedAt}). Sidst verificeret: {lastVerified}. Sidst brugt: {lastUsed}. Adgangen er skrivebeskyttet, og kilden er live integration — ikke Knowledge Center-artikler."
+          "intro": "Aipify kontrollerede den verificerede skrivebeskyttede Unonight-integration nu ({checkedAt}). Sidst verificeret: {lastVerified}. Sidst brugt: {lastUsed}. Adgangen er skrivebeskyttet, og kilden er live integration — ikke artikler fra videnscentret."
         },
         "unsupported": {
           "title": "Medlemstal er ikke tilgængeligt fra integrationen",
@@ -1876,7 +1876,7 @@
       },
       "installWebApp": {
         "title": "Installér Aipify web- app",
-        "directAnswer": "Installér Aipify Web App fra din browser, når den bliver bedt om det, eller følg vejledningen i Knowledge Centrer.",
+        "directAnswer": "Installér Aipify Web App fra din browser, når den bliver bedt om det, eller følg vejledningen i videnscentret.",
         "explanation": "Webappen tilføjer en hjemmeskærm genvej og forbedret mobil oplevelse. Understøttede browsere viser en installation prompt automatisk.",
         "step1": "Åbn Aipify i Chrome, Edgeeller Safari på din device.",
         "step2": "Acceptér installationen, eller brug browsermenuen → Installer app.",
@@ -1929,9 +1929,9 @@
       },
       "knowledgeCenter": {
         "title": "Videnscenter",
-        "directAnswer": "Godkendte guider og FAQ artikler lever under Support → Knowledge Centrer.",
-        "explanation": "Viden Center supplerer Kompis med offentliggjort dokumentation.",
-        "step1": "Open Support → Knowledge Centerer.",
+        "directAnswer": "Godkendte guider og FAQ-artikler findes under Kundeservice → Videnscenter.",
+        "explanation": "Videnscentret supplerer Kompis med offentliggjort dokumentation.",
+        "step1": "Åbn Kundeservice → Videnscenter.",
         "searchTerms": "knowledge center|kunnskap|faq|help articles|dansk søgning"
       },
       "notificationsPreferences": {

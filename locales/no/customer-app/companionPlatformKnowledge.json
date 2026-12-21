@@ -13,7 +13,7 @@
       "restrictedAction": "Noen handlinger krever eier- eller admin-tilgang. Kontakt organisasjonens administrator hvis du trenger hjelp."
     },
     "sources": {
-      "knowledgeCenter": "Basert på godkjent Knowledge Center-dokumentasjon.",
+      "knowledgeCenter": "Basert på godkjent dokumentasjon fra kunnskapssenteret.",
       "organizationKnowledge": "Basert på godkjent organisasjonskunnskap.",
       "platformGuide": "Aipify plattformkunnskapsguide",
       "verifiedIntegration": "Verifisert Unonight-integrasjon"
@@ -386,10 +386,10 @@
       "mediaVerificationExplanation": "Aipify kan veilede verifiseringsflyter når {capability} er aktiv og rollen din tillater det. Jeg kan ikke verifisere bilder fra samtalen alene.",
       "mediaVerificationUnavailable": "Ingen live bildeverifiseringsprovider er koblet til dette arbeidsområdet ennå.",
       "mediaVerificationUnavailableExplanation": "Koble til og godkjenn relevant verifiseringskapabilitet før Aipify kan sjekke ventende bilder.",
-      "knowledgeCenterSource": "Basert på godkjent Knowledge Center-dokumentasjon.",
+      "knowledgeCenterSource": "Basert på godkjent dokumentasjon fra kunnskapssenteret.",
       "organizationKnowledgeSource": "Basert på godkjent organisasjonskunnskap.",
       "knowledgeGapLead": "Jeg fant ingen godkjent FAQ- eller kunnskapsseksjon for {provider} fra tilkoblede kilder.",
-      "knowledgeGapExplanation": "Aipify trenger en godkjent kunnskapsprovider eller Knowledge Center-artikkel før den kan returnere den seksjonen.",
+      "knowledgeGapExplanation": "Aipify trenger en godkjent kunnskapskilde eller en artikkel i kunnskapssenteret før den kan vise den delen.",
       "providerFallback": "den forespurte leverandøren",
       "integrationCheckLead": "Jeg kan sjekke installasjonsstatus for {integration} bare når integrasjonsadapteren er koblet til og rollen din tillater lesing.",
       "integrationCheckExplanation": "Koble integrasjonen i Install-innstillinger og godkjenn lesetilgang. Aipify sammenligner da live signaler i stedet for å gjette fra chat.",
@@ -1639,7 +1639,7 @@
     "integrationStatus": {
       "title": "Verifisert Unonight-integrasjon",
       "successIntro": "Aipify hentet live tilkoblingsmetadata fra den verifiserte Unonight-integrasjonen.",
-      "explanation": "Dette svaret bruker den aktive skrivebeskyttede Unonight-tilkoblingen for organisasjonen din — ikke generelle Knowledge Center-artikler.",
+      "explanation": "Dette svaret bruker den aktive skrivebeskyttede Unonight-tilkoblingen for organisasjonen din — ikke generelle artikler fra kunnskapssenteret.",
       "sourceVerifiedIntegration": "Verifisert Unonight-integrasjon",
       "sourceLine": "Datakilde",
       "accessModeReadOnly": "Skrivebeskyttet tilgang",
@@ -1704,7 +1704,7 @@
           "intro": "Den verifiserte Unonight-integrasjonen rapporterer disse støttede språkene: {languages}."
         },
         "sourceTrust": {
-          "intro": "Aipify kontrollerte den verifiserte skrivebeskyttede Unonight-integrasjonen nå ({checkedAt}). Sist verifisert: {lastVerified}. Sist brukt: {lastUsed}. Tilgangen er skrivebeskyttet, og datakilden er live integrasjon — ikke Knowledge Center-artikler."
+          "intro": "Aipify kontrollerte den verifiserte skrivebeskyttede Unonight-integrasjonen nå ({checkedAt}). Sist verifisert: {lastVerified}. Sist brukt: {lastUsed}. Tilgangen er skrivebeskyttet, og datakilden er live integrasjon — ikke artikler fra kunnskapssenteret."
         },
         "unsupported": {
           "title": "Medlemstall er ikke tilgjengelig fra integrasjonen",
@@ -2107,9 +2107,9 @@
       },
       "knowledgeCenter": {
         "title": "Kunnskapssenter",
-        "directAnswer": "Godkjente guider og FAQ-artikler finnes under Support → Kunnskapssenter.",
-        "explanation": "Kunnskapssenteret utfyller Companion med publisert dokumentasjon.",
-        "step1": "Åpne Support → Kunnskapssenter.",
+        "directAnswer": "Godkjente guider og FAQ-artikler finnes under Kundeservice → Kunnskapssenter.",
+        "explanation": "Kunnskapssenteret utfyller Kompis med publisert dokumentasjon.",
+        "step1": "Åpne Kundeservice → Kunnskapssenter.",
         "searchTerms": "knowledge center|kunnskap|faq|help articles|norsk søk"
       },
       "notificationsPreferences": {
