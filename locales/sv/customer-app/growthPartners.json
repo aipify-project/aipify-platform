@@ -745,8 +745,8 @@
       "noHardcodedRates": "Belopp kommer från publicerade programregler och verifierade ordrar — den här skärmen hittar aldrig på priser eller procent.",
       "ledgerWaiting": "Provisionsposter visas här när bekräftad försäljning finns för ditt program.",
       "rules": {
-        "monthly_first": "Månadsplaner: första bekräftade betalningen registrerar väntande provision till den andra betalda perioden.",
-        "monthly_second": "Månadsplaner: provision intjänas efter den andra bekräftade betalda perioden.",
+        "monthly_first": "Månadsplaner: första bekräftade betalningen registrerar väntande provision tills de publicerade produktvillkoren är uppfyllda.",
+        "monthly_second": "När de publicerade månadsvillkoren använder en andra betald period håller den första bekräftade betalningen provisionen väntande till den senare perioden.",
         "annual_first": "Års- och engångsplaner: provision intjänas vid den första bekräftade betalda perioden.",
         "no_renewal": "Förnyelser ger aldrig extra provision.",
         "refund_reversal": "Återbetalningar och chargebacks vänder provision medan historiken behålls.",
@@ -1481,7 +1481,7 @@
       "advancedMappingHint": "Tekniska butiks-ID:n finns här. Mappning krävs fortfarande för verifierad attribuering.",
       "colActions": "Åtgärder",
       "percentBlocked": "Procentprovision är inte tillgänglig. Använd ett fast belopp.",
-      "billingIntervalHint": "Månadsprodukter kvalificeras efter den andra betalda perioden. Års- och engångsprodukter efter första bekräftade betalningen. Förnyelser ger ingen extra provision.",
+      "billingIntervalHint": "Kvalificering följer de publicerade provisionsvillkoren för varje produkt och faktureringsintervall. Förnyelser ger ingen extra provision.",
       "sectionVariants": "Produktval",
       "variantsHint": "Lägg till dimensioner som storlek, färg eller förpackningsstorlek. Kombinationer skapas bara när du genererar dem — ingenting hittas på vid sparning.",
       "variantsOptionPlaceholder": "Val (till exempel Storlek)",
@@ -1851,11 +1851,11 @@
         "storageBenefit": "Lägg till delad dokumentkapacitet när arbetsytan behöver mer än ingående kvot.",
         "storagePriceHint": "Från 49 kr/mån — 25 GB är det utvalda nivået.",
         "sellerProductsTitle": "Dina säljprodukter",
-        "sellerProductsBenefit": "Dela godkända produktlänkar med tilldelningen intakt.",
+        "sellerProductsBenefit": "Dela godkända produktlänkar när säljrättigheterna är öppna.",
         "sellerMaterialsTitle": "Säljmaterial",
         "sellerMaterialsBenefit": "Använd företagsgodkänd text och material — hitta aldrig på påståenden.",
         "sellerAcademyTitle": "Akademi och certifiering",
-        "sellerAcademyBenefit": "Slutför certifieringar så att din säljarsignatur förblir giltig."
+        "sellerAcademyBenefit": "Slutför certifiering innan säljlänkar och säljarsignatur öppnas."
       }
     },
     "productActions": {

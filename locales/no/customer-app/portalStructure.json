@@ -9313,7 +9313,11 @@
       "surfaceSwitchCommercial": "Sales Partner-administrasjon",
       "profileBody": "Se over og fullfør personlige opplysninger, firma og selgerforhold mens søknaden behandles.",
       "profileCta": "Åpne profil",
-      "profileTitle": "Fullfør profilen"
+      "profileTitle": "Fullfør profilen",
+      "introApproved": "Selgersøknaden din er godkjent. Fullfør Academy-sertifisering før salgslenker åpnes. Kompis hjelper deg videre.",
+      "statusLabelApproved": "Selgerstatus",
+      "profileBodyApproved": "Se over og hold personlige opplysninger, firma og selgerforhold oppdatert.",
+      "salesClosedAfterApproval": "Salgslenker forblir stengt til sertifisering og produktrettigheter er fullført."
     }
   }
 }

@@ -745,8 +745,8 @@
       "noHardcodedRates": "Beløb kommer fra offentliggjorte programregler og verificerede ordrer — denne skærm opfinder aldrig priser eller procenter.",
       "ledgerWaiting": "Provisionsposter vises her, når bekræftede salg findes for dit program.",
       "rules": {
-        "monthly_first": "Månedsplaner: første bekræftede betaling registrerer afventende provision indtil anden betalte periode.",
-        "monthly_second": "Månedsplaner: provision optjenes efter anden bekræftede betalte periode.",
+        "monthly_first": "Månedsplaner: første bekræftede betaling registrerer afventende provision, indtil de offentliggjorte produktvilkår er opfyldt.",
+        "monthly_second": "Når de offentliggjorte månedsvilkår bruger en anden betalt periode, holder den første bekræftede betaling provisionen afventende indtil den senere periode.",
         "annual_first": "Årlige og engangsplaner: provision optjenes ved første bekræftede betalte periode.",
         "no_renewal": "Fornyelser giver aldrig ekstra provision.",
         "refund_reversal": "Refusioner og chargebacks reverserer provision, mens historikken bevares.",
@@ -1481,7 +1481,7 @@
       "advancedMappingHint": "Tekniske butiks-id'er ligger her. Mapping kræves stadig for verificeret attribution.",
       "colActions": "Handlinger",
       "percentBlocked": "Procentprovision er ikke tilgængelig. Brug et fast beløb.",
-      "billingIntervalHint": "Månedsprodukter kvalificerer efter den anden betalte periode. Årlige og engangsprodukter efter første bekræftede betaling. Fornyelser giver ikke ekstra provision.",
+      "billingIntervalHint": "Kvalificering følger de offentliggjorte provisionsvilkår for hvert produkt og faktureringsinterval. Fornyelser giver ikke ekstra provision.",
       "sectionVariants": "Produktvalg",
       "variantsHint": "Tilføj dimensioner som størrelse, farve eller pakkestørrelse. Kombinationer oprettes kun, når du genererer dem — intet opfindes ved gemning.",
       "variantsOptionPlaceholder": "Valg (for eksempel Størrelse)",
@@ -1851,11 +1851,11 @@
         "storageBenefit": "Tilføj delt dokumentkapacitet, når arbejdsområdet har brug for mere end den inkluderede kvote.",
         "storagePriceHint": "Fra 49 kr/md. — 25 GB er det fremhævede niveau.",
         "sellerProductsTitle": "Dine salgsprodukter",
-        "sellerProductsBenefit": "Del godkendte produktlinks med tildelingen intakt.",
+        "sellerProductsBenefit": "Del godkendte produktlinks, når salgsrettighederne er åbne.",
         "sellerMaterialsTitle": "Salgsmaterialer",
         "sellerMaterialsBenefit": "Brug virksomhedsgodkendt tekst og materiale — opfind aldrig påstande.",
         "sellerAcademyTitle": "Akademi og certificering",
-        "sellerAcademyBenefit": "Fuldfør certificeringer, så din sælgersignatur forbliver gyldig."
+        "sellerAcademyBenefit": "Fuldfør certificering, før salgslinks og sælgersignatur åbnes."
       }
     },
     "productActions": {

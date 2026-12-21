@@ -468,12 +468,12 @@
       },
       "links": {
         "title": "Mine salgslenker",
-        "subtitle": "Lag personlige produktlenker per kanal. Første gyldige kontakt teller i 90 dager."
+        "subtitle": "Lag personlige produktlenker per kanal. Tilordning følger den publiserte produktavtalen."
       },
       "sales": {
         "title": "Mine salg",
-        "subtitle": "Registrerte salg er nøytrale til kundens andre vellykkede betalte periode.",
-        "awaitingHint": "Betaling nr. 1 vises som registrert / venter på måned 2 — provisjonen er ikke opptjent ennå."
+        "subtitle": "Registrerte salg venter til vilkårene i den publiserte produktprovisjonen er oppfylt.",
+        "awaitingHint": "Første betaling er registrert. Provisjon opptjenes først når de publiserte produktvilkårene er oppfylt."
       },
       "settlement": {
         "title": "Provisjon og utbetalinger",
@@ -494,11 +494,11 @@
       },
       "leads": {
         "title": "Leads",
-        "subtitle": "Registreringer som kom via dine personlige salgslenker innenfor attribusjonsvinduet på 90 dager."
+        "subtitle": "Registreringer som kom via dine personlige salgslenker i den publiserte tilordningsperioden."
       },
       "customers": {
         "title": "Mine kunder",
-        "subtitle": "Kunder som er tilskrevet deg, med salgsstatus og kvalifisering for provisjon."
+        "subtitle": "Kunder som er tilskrevet deg, med salgsstatus og kvalifisering etter de publiserte produktvilkårene."
       }
     },
     "links": {
@@ -506,7 +506,7 @@
       "productId": "Produkt (nøkkel eller id)",
       "channel": "Kanal",
       "submit": "Lag lenke",
-      "howItWorks": "Tilordning bruker første gyldige kontakt innen 90 dager. Provisjon opptjenes først etter to vellykkede betalte perioder – aldri på fornyelser.",
+      "howItWorks": "Tilordning følger den publiserte produktavtalen. Provisjon opptjenes bare når de produktvilkårene er oppfylt, aldri som en universell regel for alle salg.",
       "success": "Salgslenken din er klar: {url}",
       "gatesHint": "Aipify kontrollerer godkjenningen din, det publiserte produktet, sertifiseringen og avtalen før en aktiv lenke utstedes.",
       "product": "Produkt",
@@ -779,7 +779,7 @@
       "commissionCol": "Provisjon",
       "registeredCol": "Registrert",
       "status": {
-        "registered_awaiting_second_payment": "Registrert — venter på måned 2",
+        "registered_awaiting_second_payment": "Registrert — venter på kvalifisering",
         "pending_possible": "Under verifisering",
         "earned": "Provisjon opptjent",
         "approved_for_payout": "Godkjent for utbetaling",
@@ -787,13 +787,20 @@
         "paid": "Utbetalt",
         "reversed": "Reversert",
         "rejected": "Ikke kvalifisert",
-        "unknown": "Status ikke tilgjengelig"
+        "unknown": "Status ikke tilgjengelig",
+        "core_pending": "Venter på publiserte vilkår"
       },
       "commissionPending": "Ikke opptjent ennå",
       "emptyTitle": "Ingen registrerte salg ennå",
       "emptyBody": "Når en kunde du har henvist starter et betalt abonnement, vises salget her. Del salgslenken din for å komme i gang.",
       "emptyCta": "Lag en salgslenke",
-      "loadError": "Salgene dine kunne ikke lastes akkurat nå. Prøv igjen."
+      "loadError": "Salgene dine kunne ikke lastes akkurat nå. Prøv igjen.",
+      "intervalCol": "Faktureringsintervall",
+      "intervalMonthly": "Månedlig",
+      "intervalAnnual": "Årlig",
+      "intervalOneTime": "Engangs",
+      "intervalUnknown": "Intervall ikke registrert",
+      "periodsUnknown": "Ikke rapportert"
     },
     "settlements": {
       "title": "Månedlige oppgjør",
@@ -1039,7 +1046,7 @@
         },
         "commission": {
           "title": "Slik fungerer provisjon",
-          "body": "Månedsabonnement opptjenes etter andre vellykkede betalingsperiode. Årsabonnement opptjenes etter første bekreftede betalte årsperiode. Én fast provisjon per kvalifisert salg — aldri på fornyelser.",
+          "body": "Provisjonskvalifisering følger de publiserte vilkårene for hvert produkt og faktureringsintervall. Én provisjon per kvalifisert salg — aldri på fornyelser.",
           "cta": "Åpne provisjonsguide"
         },
         "payouts": {
@@ -1164,12 +1171,12 @@
       "dateEmpty": "—",
       "dateInvalid": "Ugyldig dato",
       "statusAttributed": "Attribuert",
-      "qualificationNote": "Provisjon opptjenes én gang per kvalifisert salg, etter kundens andre vellykkede betalte periode. Aipify setter statusen; den kan ikke endres her.",
+      "qualificationNote": "Provisjon opptjenes én gang per kvalifisert salg når de publiserte produktvilkårene er oppfylt. Aipify setter statusen; den kan ikke endres her.",
       "searchLabel": "Søk i kunder",
       "filterLabel": "Provisjon",
       "filterAll": "Alle statuser",
       "qualification": {
-        "awaiting_second_payment": "Venter på andre betaling",
+        "awaiting_second_payment": "Venter på kvalifisering",
         "being_verified": "Under kontroll",
         "qualified": "Kvalifisert for provisjon",
         "not_qualified": "Ikke kvalifisert",
@@ -1688,7 +1695,7 @@
         "ledgerNote": "Beløp på hvert salg kommer fra partnerregnskapet. Denne forklaringen oppretter ikke en utbetaling.",
         "timelineTitle": "Salgsflyten",
         "unavailableNote": "Mangler et tall, vises det som ikke tilgjengelig — ikke som null.",
-        "intervalGap": "Partneroversikten registrerer kvalifisering etter andre vellykkede betalte periode for alle intervaller. Provisjon etter første årsbetaling og etter første engangsbetaling er ønsket regel. Den beregnes ikke per intervall her.",
+        "intervalGap": "Denne listen viser ennå ikke faktureringsintervallet for hvert salg. Kvalifisering følger de publiserte produktvilkårene for provisjon til hver rad har intervallet.",
         "rules": {
           "yearlyTitle": "Årlige abonnement",
           "yearlyBody": "Ønsket regel er provisjon ved første bekreftede årsbetaling. Denne oversikten beregner ikke årsintervall separat.",
@@ -1788,15 +1795,15 @@
           },
           "monthly": {
             "title": "Månedlige abonnement",
-            "body": "Provisjon opptjenes etter andre vellykkede betalte periode. Første betalte periode registrerer salget."
+            "body": "Månedlig kvalifisering følger de publiserte produktvilkårene. Første betalte periode registrerer salget."
           },
           "yearly": {
             "title": "Årlige abonnement",
-            "body": "Provisjon opptjenes ved første vellykkede årsbetaling."
+            "body": "Årlig kvalifisering følger de publiserte produktvilkårene."
           },
           "oneTime": {
             "title": "Engangskjøp",
-            "body": "Provisjon opptjenes ved første vellykkede betaling."
+            "body": "Kvalifisering for engangskjøp følger de publiserte produktvilkårene."
           },
           "trial": {
             "title": "Prøveperioder",

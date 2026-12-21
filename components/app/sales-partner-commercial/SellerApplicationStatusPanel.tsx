@@ -17,6 +17,8 @@ import { SellerWelcomeKompisButton } from "./SellerWelcomeKompisButton";
 export type SellerApplicationStatusLabels = {
   title: string;
   intro: string;
+  introApproved: string;
+  statusLabelApproved: string;
   greeting: string;
   greetingFallback: string;
   statusLabel: string;
@@ -43,6 +45,7 @@ export type SellerApplicationStatusLabels = {
   payoutCta: string;
   profileTitle: string;
   profileBody: string;
+  profileBodyApproved: string;
   profileCta: string;
   academyTitle: string;
   academyBody: string;
@@ -51,6 +54,7 @@ export type SellerApplicationStatusLabels = {
   academyCta: string;
   salesTitle: string;
   salesClosed: string;
+  salesClosedAfterApproval: string;
   nextTitle: string;
   nextPending: string;
   nextNeedsInformation: string;
@@ -228,12 +232,14 @@ export function SellerApplicationStatusPanel({
     <div className="space-y-5">
       <section className={AppLayoutClasses.card}>
         <p className="text-xs font-semibold uppercase tracking-wide text-[color:var(--aipify-companion-purple)]">
-          {labels.statusLabel}
+          {approved ? labels.statusLabelApproved : labels.statusLabel}
         </p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
           {greeting}
         </h1>
-        <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+          {approved ? labels.introApproved : labels.intro}
+        </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <AipifyStatusBadge kind={statusKind(visibleStatusKey === "pending" ? "pending" : partnerStatus)} label={badgeLabel} />
           {applicationReference ? (
@@ -288,7 +294,9 @@ export function SellerApplicationStatusPanel({
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={AppLayoutClasses.card}>
           <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.profileTitle}</h2>
-          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.profileBody}</p>
+          <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
+            {approved ? labels.profileBodyApproved : labels.profileBody}
+          </p>
           <Link
             href="/app/profile"
             className="mt-4 inline-flex min-h-10 items-center rounded-xl border border-[color:var(--aipify-border)] bg-white px-4 text-sm font-medium text-[color:var(--aipify-text-primary)]"
@@ -330,7 +338,11 @@ export function SellerApplicationStatusPanel({
       <section className={AppLayoutClasses.card}>
         <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.salesTitle}</h2>
         <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">
-          {salesRightsOpen ? labels.nextProducts : labels.salesClosed}
+          {salesRightsOpen
+            ? labels.nextProducts
+            : approved
+              ? labels.salesClosedAfterApproval
+              : labels.salesClosed}
         </p>
       </section>
 

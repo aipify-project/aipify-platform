@@ -9317,7 +9317,11 @@
       "surfaceSwitchCommercial": "Sales Partner-administration",
       "profileBody": "Granska och slutför personuppgifter, företag och säljarrelation medan ansökan behandlas.",
       "profileCta": "Öppna profil",
-      "profileTitle": "Slutför profilen"
+      "profileTitle": "Slutför profilen",
+      "introApproved": "Din säljaransökan är godkänd. Slutför Academy-certifiering innan säljlänkar öppnas. Kompis hjälper dig vidare.",
+      "statusLabelApproved": "Säljarstatus",
+      "profileBodyApproved": "Granska och håll personliga uppgifter, företag och säljarrelation uppdaterade.",
+      "salesClosedAfterApproval": "Säljlänkar förblir stängda tills certifiering och produkträttigheter är klara."
     }
   }
 }

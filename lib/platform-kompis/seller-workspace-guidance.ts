@@ -15,9 +15,9 @@ export type SellerGuidanceAnswer = {
   actionKeys: string[];
 };
 
-/** Sealed Agent 1 own-seller commission timing — rule text only, not a balance claim. */
+/** Own-seller commission copy — never presents hardcoded timing as a universal Aipify rule. */
 export const AIPIFY_OWN_SELLER_COMMISSION_RULES_EN =
-  "Aipify own-seller commission timing (Core contract): monthly plans earn after the second paid period; annual and one-time earn on the first confirmed payment; renewals do not create new commission. Open Commission / Settlement in your seller portal for live pending, earned, and settled status — never rely on chat estimates.";
+  "Commission qualification follows the published terms for each product and billing interval. Open Commission / Settlement in your seller portal for live pending, earned, and settled status — never rely on chat estimates.";
 
 export function isSellerOperationsQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
@@ -88,11 +88,11 @@ export function buildSellerWorkspaceGuidanceAnswer(input: {
 
   if (own) {
     const answer = isNo
-      ? "I Aipify Seller-portalen finner du produkter, salgslenker, materiell og provisjonsstatus for ditt Aipify-selgerprogram.\n\nProvisjonsregler (kontrakt, ikke saldo): månedlige planer tjenes etter andre betalte periode; årlig/engangs ved første bekreftede betaling; fornyelser gir ikke ny provisjon.\n\nÅpne Produkter, Salgslenker og Provisjon/Oppgjør i portalen for pending/earned/settled — jeg oppgir ikke beløp uten Core-bevis. Eksamen/svar nøkler deles aldri."
+      ? "I Aipify Seller-portalen finner du produkter, salgslenker, materiell og provisjonsstatus for ditt Aipify-selgerprogram.\n\nProvisjonskvalifisering følger de publiserte vilkårene for hvert produkt og faktureringsintervall. Åpne Produkter, Salgslenker og Provisjon/Oppgjør i portalen for pending/earned/settled — jeg oppgir ikke beløp uten Core-bevis. Eksamen/svar nøkler deles aldri."
       : isSv
-        ? "I Aipify Seller-portalen hittar du produkter, säljlänkar, material och provisionsstatus för ditt Aipify-säljarprogram.\n\nProvisionsregler (kontrakt, inte saldo): månadsplaner tjänas efter andra betalda perioden; årlig/engång vid första bekräftade betalningen; förnyelser ger ingen ny provision.\n\nÖppna Produkter, Säljlänkar och Provision/Avräkning för pending/earned/settled — jag anger inga belopp utan Core-bevis. Examenssvar delas aldrig."
+        ? "I Aipify Seller-portalen hittar du produkter, säljlänkar, material och provisionsstatus för ditt Aipify-säljarprogram.\n\nProvisionskvalificering följer de publicerade villkoren för varje produkt och faktureringsintervall. Öppna Produkter, Säljlänkar och Provision/Avräkning för pending/earned/settled — jag anger inga belopp utan Core-bevis. Examenssvar delas aldrig."
         : isDa
-          ? "I Aipify Seller-portalen finder du produkter, salgslinks, materiale og provisionsstatus for dit Aipify-sælgerprogram.\n\nProvisionsregler (kontrakt, ikke saldo): månedsplaner tjenes efter anden betalte periode; årlig/engangs ved første bekræftede betaling; fornyelser giver ikke ny provision.\n\nÅbn Produkter, Salgslinks og Provision/Afregning for pending/earned/settled — jeg angiver ikke beløb uden Core-bevis. Eksamenssvar deles aldrig."
+          ? "I Aipify Seller-portalen finder du produkter, salgslinks, materiale og provisionsstatus for dit Aipify-sælgerprogram.\n\nProvisionskvalificering følger de offentliggjorte vilkår for hvert produkt og faktureringsinterval. Åbn Produkter, Salgslinks og Provision/Afregning for pending/earned/settled — jeg angiver ikke beløb uden Core-bevis. Eksamenssvar deles aldrig."
           : `In the Aipify Seller portal you can open products, sales links, materials, and commission status for your Aipify seller program.\n\n${AIPIFY_OWN_SELLER_COMMISSION_RULES_EN}\n\nExam answer keys are never shared here.`;
 
     return {

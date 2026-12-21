@@ -468,12 +468,12 @@
       },
       "links": {
         "title": "Mina försäljningslänkar",
-        "subtitle": "Skapa personliga produktlänkar per kanal. Första giltiga kontakten gäller i 90 dagar."
+        "subtitle": "Skapa personliga produktlänkar per kanal. Tilldelningen följer det publicerade produktavtalet."
       },
       "sales": {
         "title": "Min försäljning",
-        "subtitle": "Registrerad försäljning är neutral tills kundens andra lyckade betalda period.",
-        "awaitingHint": "Betalning nr 1 visas som registrerad / väntar på månad 2 — provisionen är inte intjänad ännu."
+        "subtitle": "Registrerade försäljningar väntar tills villkoren i den publicerade produktprovisionen är uppfyllda.",
+        "awaitingHint": "Den första betalningen är registrerad. Provision tjänas först när de publicerade produktvillkoren är uppfyllda."
       },
       "settlement": {
         "title": "Provision och utbetalningar",
@@ -494,11 +494,11 @@
       },
       "leads": {
         "title": "Leads",
-        "subtitle": "Registreringar som kom via dina personliga försäljningslänkar inom attributionsfönstret på 90 dagar."
+        "subtitle": "Registreringar som kom via dina personliga säljlänkar under den publicerade tilldelningsperioden."
       },
       "customers": {
         "title": "Mina kunder",
-        "subtitle": "Kunder som tillskrivits dig, med försäljningsstatus och provisionskvalificering."
+        "subtitle": "Kunder som tilldelats dig, med försäljningsstatus och kvalificering enligt de publicerade produktvillkoren."
       }
     },
     "links": {
@@ -506,7 +506,7 @@
       "productId": "Produkt (nyckel eller id)",
       "channel": "Kanal",
       "submit": "Skapa länk",
-      "howItWorks": "Tillskrivning använder första giltiga kontakt inom 90 dagar. Provision intjänas först efter två lyckade betalda perioder – aldrig på förnyelser.",
+      "howItWorks": "Tilldelning följer det publicerade produktavtalet. Provision tjänas bara när de produktvillkoren är uppfyllda, aldrig som en universell regel för alla försäljningar.",
       "success": "Din försäljningslänk är klar: {url}",
       "gatesHint": "Aipify kontrollerar ditt godkännande, den publicerade produkten, din certifiering och avtalet innan en aktiv länk utfärdas.",
       "product": "Produkt",
@@ -779,7 +779,7 @@
       "commissionCol": "Provision",
       "registeredCol": "Registrerad",
       "status": {
-        "registered_awaiting_second_payment": "Registrerad — väntar på månad 2",
+        "registered_awaiting_second_payment": "Registrerad — väntar på kvalificering",
         "pending_possible": "Under verifiering",
         "earned": "Provision intjänad",
         "approved_for_payout": "Godkänd för utbetalning",
@@ -787,13 +787,20 @@
         "paid": "Utbetald",
         "reversed": "Återförd",
         "rejected": "Inte kvalificerad",
-        "unknown": "Status inte tillgänglig"
+        "unknown": "Status inte tillgänglig",
+        "core_pending": "Väntar på publicerade villkor"
       },
       "commissionPending": "Inte intjänad ännu",
       "emptyTitle": "Ingen registrerad försäljning ännu",
       "emptyBody": "När en kund som du har hänvisat startar ett betalt abonnemang visas försäljningen här. Dela din försäljningslänk för att komma igång.",
       "emptyCta": "Skapa en försäljningslänk",
-      "loadError": "Din försäljning kunde inte läsas in just nu. Försök igen."
+      "loadError": "Din försäljning kunde inte läsas in just nu. Försök igen.",
+      "intervalCol": "Faktureringsintervall",
+      "intervalMonthly": "Månadsvis",
+      "intervalAnnual": "Årsvis",
+      "intervalOneTime": "Engångs",
+      "intervalUnknown": "Intervall saknas",
+      "periodsUnknown": "Inte rapporterat"
     },
     "settlements": {
       "title": "Månatliga avräkningar",
@@ -1039,7 +1046,7 @@
         },
         "commission": {
           "title": "How commission works",
-          "body": "Monthly plans earn after the second successful paid period. Annual plans earn after the first confirmed paid year. One fixed commission per qualified sale — never on renewals.",
+          "body": "Provisionskvalificering följer de publicerade villkoren för varje produkt och faktureringsintervall. En provision per kvalificerad försäljning — aldrig vid förnyelser.",
           "cta": "Öppna provisionsguide"
         },
         "payouts": {
@@ -1164,12 +1171,12 @@
       "dateEmpty": "—",
       "dateInvalid": "Ogiltigt datum",
       "statusAttributed": "Attributed",
-      "qualificationNote": "Provision intjänas en gång per kvalificerad försäljning, efter kundens andra lyckade betalda period. Aipify sätter statusen; den kan inte ändras här.",
+      "qualificationNote": "Provision intjänas en gång per kvalificerad försäljning när de publicerade produktvillkoren är uppfyllda. Aipify sätter statusen; den kan inte ändras här.",
       "searchLabel": "Sök bland kunder",
       "filterLabel": "Provision",
       "filterAll": "Alla statusar",
       "qualification": {
-        "awaiting_second_payment": "Väntar på andra betalningen",
+        "awaiting_second_payment": "Väntar på kvalificering",
         "being_verified": "Granskas",
         "qualified": "Kvalificerad för provision",
         "not_qualified": "Inte kvalificerad",
@@ -1688,7 +1695,7 @@
         "ledgerNote": "Belopp på varje försäljning kommer från partnerreskontran. Den här förklaringen skapar ingen utbetalning.",
         "timelineTitle": "Så flyttas en försäljning",
         "unavailableNote": "Saknas en siffra visas den som inte tillgänglig — inte som noll.",
-        "intervalGap": "Partneröversikten registrerar kvalificering efter den andra lyckade betalda perioden för alla intervall. Provision efter första årsbetalningen och efter första engångsbetalningen är den avsedda regeln. Den beräknas inte per intervall här.",
+        "intervalGap": "Den här listan visar ännu inte faktureringsintervallet för varje försäljning. Kvalificering följer de publicerade produktvillkoren för provision tills varje rad har intervallet.",
         "rules": {
           "yearlyTitle": "Årsabonnemang",
           "yearlyBody": "Den avsedda regeln är provision vid första bekräftade årsbetalningen. Den här översikten beräknar inte årsintervall separat.",
@@ -1788,15 +1795,15 @@
           },
           "monthly": {
             "title": "Månadsabonnemang",
-            "body": "Provision intjänas efter den andra lyckade betalda perioden. Den första betalda perioden registrerar försäljningen."
+            "body": "Månatlig kvalificering följer de publicerade produktvillkoren. Den första betalda perioden registrerar försäljningen."
           },
           "yearly": {
             "title": "Årsabonnemang",
-            "body": "Provision intjänas vid första lyckade årsbetalningen."
+            "body": "Årlig kvalificering följer de publicerade produktvillkoren."
           },
           "oneTime": {
             "title": "Engångsköp",
-            "body": "Provision intjänas vid första lyckade betalningen."
+            "body": "Kvalificering för engångsköp följer de publicerade produktvillkoren."
           },
           "trial": {
             "title": "Provperioder",

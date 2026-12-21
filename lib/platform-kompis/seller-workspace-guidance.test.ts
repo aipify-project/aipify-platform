@@ -16,7 +16,7 @@ test("seller operations detector covers commission and sales-link phrasing", () 
   assert.equal(isSellerOperationsQuery("Hvordan starter jeg Academy som sertifisert selger?"), true);
 });
 
-test("Aipify own seller guidance states sealed timing rules without inventing balances", () => {
+test("Aipify own seller guidance points to published product terms without inventing balances", () => {
   const answer = buildSellerWorkspaceGuidanceAnswer({
     workspace: "growth_partner",
     locale: "en",
@@ -24,12 +24,11 @@ test("Aipify own seller guidance states sealed timing rules without inventing ba
   });
   assert.ok(answer);
   assert.equal(answer!.sourceId, "aipify-own-seller-guidance");
-  assert.match(answer!.answer, /second paid period/i);
-  assert.match(answer!.answer, /first confirmed payment/i);
-  assert.match(answer!.answer, /renewals do not create new commission/i);
+  assert.match(answer!.answer, /published terms for each product and billing interval/i);
+  assert.doesNotMatch(answer!.answer, /second paid period/i);
   assert.doesNotMatch(answer!.answer, /\bNOK\b|\bUSD\b|\d+[,.]?\d*\s*%/);
   assert.match(answer!.answer, /Exam answer keys are never shared/i);
-  assert.match(AIPIFY_OWN_SELLER_COMMISSION_RULES_EN, /monthly plans earn after the second paid period/i);
+  assert.match(AIPIFY_OWN_SELLER_COMMISSION_RULES_EN, /published terms for each product and billing interval/i);
 });
 
 test("merchant seller guidance stays tenant-scoped and never claims Aipify own program", () => {
@@ -53,6 +52,7 @@ test("Norwegian own-seller guidance keeps contract language without amounts", ()
     message: "Hvordan fungerer provisjon?",
   });
   assert.ok(answer);
-  assert.match(answer!.answer, /andre betalte periode/i);
+  assert.match(answer!.answer, /publiserte vilkårene for hvert produkt og faktureringsintervall/i);
+  assert.doesNotMatch(answer!.answer, /andre betalte periode/i);
   assert.doesNotMatch(answer!.answer, /\b\d+\s*kr\b/i);
 });

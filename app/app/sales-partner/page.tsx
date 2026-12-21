@@ -74,8 +74,13 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
     const t = createTranslator(dict);
     const labels = buildSalesPartnerCommercialLabels(t);
-    const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
     if (profile) {
+      const view = sellerApplicationPanelView(profile);
+      const growModel = buildGrowWithAipifyModel({
+        audience: "seller",
+        access: null,
+        salesRightsOpen: view.salesRightsOpen,
+      });
       const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
       const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
       return (
@@ -84,12 +89,13 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
             labels={buildSellerApplicationLabels(t)}
             statusLabel={statusLabel}
             locale={locale}
-            {...sellerApplicationPanelView(profile)}
+            {...view}
           />
           <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
         </div>
       );
     }
+    const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
     return <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />;
   }
   if (ctx.mode !== "tenant_commercial") {

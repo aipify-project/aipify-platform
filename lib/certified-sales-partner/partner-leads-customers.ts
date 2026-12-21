@@ -5,7 +5,6 @@
  * organisation id, payment method or invoice data, and these parsers never read them either.
  * Anything absent stays `null` so the UI never fabricates sales, money or dates.
  */
-import { CSP_REQUIRED_PAID_PERIODS } from "./constants";
 
 export type CspLeadRow = {
   id: string | null;
@@ -134,10 +133,10 @@ export function deriveCspCommissionQualification(status: string | null): CspComm
   }
 }
 
-/** Paid-period progress toward the qualifying payment (never above the requirement). */
-export function cspPaidPeriodProgress(paidPeriodsCount: number | null): { paid: number; required: number } | null {
+/** Paid periods recorded by Core. Qualification itself still comes from sale status. */
+export function cspPaidPeriodProgress(paidPeriodsCount: number | null): { paid: number } | null {
   if (paidPeriodsCount === null || paidPeriodsCount < 0) return null;
-  return { paid: Math.min(Math.floor(paidPeriodsCount), CSP_REQUIRED_PAID_PERIODS), required: CSP_REQUIRED_PAID_PERIODS };
+  return { paid: Math.floor(paidPeriodsCount) };
 }
 
 function norm(v: string): string {

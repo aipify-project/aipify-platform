@@ -55,10 +55,11 @@ test("next action: approval → train → create link → view sales", () => {
 test("rows: sales and settlements parse partner-safe columns; empty/garbage → []", () => {
   const sales = parseCspSaleRows({
     found: true,
-    sales: [{ id: "s1", product_key: "kompis_web", status: "earned", paid_periods_count: 2, snapshot_amount: "100", snapshot_currency: "NOK", customer_org_id: "secret" }],
+    sales: [{ id: "s1", product_key: "kompis_web", status: "earned", paid_periods_count: 2, snapshot_amount: "100", snapshot_currency: "NOK", billing_interval: "annual", customer_org_id: "secret" }],
   });
   assert.equal(sales.length, 1);
   assert.equal(sales[0].snapshotAmount, 100);
+  assert.equal(sales[0].billingInterval, "annual");
   assert.equal("customer_org_id" in sales[0], false);
   assert.deepEqual(parseCspSaleRows(null), []);
   assert.deepEqual(parseCspSettlementRows({ settlements: "x" }), []);

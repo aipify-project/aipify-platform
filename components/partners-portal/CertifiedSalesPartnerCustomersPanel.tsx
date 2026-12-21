@@ -42,8 +42,9 @@ export type CspCustomersLabels = {
   statusCol: string;
   qualificationCol: string;
   periodsCol: string;
-  /** Template with {paid} and {required}. */
+  /** Template with {paid} and {required}. Kept for older label bundles. */
   periodsValue: string;
+  periodsUnknown: string;
   commissionCol: string;
   commissionPending: string;
   registeredCol: string;
@@ -212,7 +213,7 @@ export function CertifiedSalesPartnerCustomersPanel({
                             </Pill>
                           </td>
                           <td className={TD}>
-                            {progress ? fill(labels.periodsValue, { paid: progress.paid, required: progress.required }) : "—"}
+                            {progress ? String(progress.paid) : labels.periodsUnknown}
                           </td>
                           <td className={TD}>
                             {showAmount

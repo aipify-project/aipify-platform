@@ -344,12 +344,12 @@
       },
       "links": {
         "title": "Mis enlaces de venta",
-        "subtitle": "Crea enlaces personales de producto por canal. El primer contacto válido cuenta durante 90 días."
+        "subtitle": "Crea enlaces personales de producto por canal. La atribución sigue el acuerdo de producto publicado."
       },
       "sales": {
         "title": "Mis ventas",
-        "subtitle": "Las ventas registradas son neutrales hasta el segundo periodo de pago correcto del cliente.",
-        "awaitingHint": "El pago n.º 1 aparece como registrado / a la espera del mes 2: la comisión aún no se ha ganado."
+        "subtitle": "Las ventas registradas permanecen pendientes hasta cumplir los términos de comisión del producto publicado.",
+        "awaitingHint": "El primer pago está registrado. La comisión no se devenga hasta cumplir los términos publicados del producto."
       },
       "settlement": {
         "title": "Comisión y pagos",
@@ -370,11 +370,11 @@
       },
       "leads": {
         "title": "Leads",
-        "subtitle": "Registros que llegaron a través de tus enlaces de venta personales dentro de la ventana de atribución de 90 días."
+        "subtitle": "Registros que llegaron a través de tus enlaces de venta personales durante el periodo de atribución publicado."
       },
       "customers": {
         "title": "Mis clientes",
-        "subtitle": "Clientes atribuidos a ti, con el estado de la venta y la cualificación de la comisión."
+        "subtitle": "Clientes atribuidos a ti, con estado de venta y cualificación según los términos publicados del producto."
       }
     },
     "links": {
@@ -382,7 +382,7 @@
       "productId": "Producto (clave o id)",
       "channel": "Canal",
       "submit": "Crear enlace",
-      "howItWorks": "La atribución usa el primer contacto válido dentro de 90 días. La comisión solo se devenga tras dos periodos de pago correctos, nunca en renovaciones.",
+      "howItWorks": "La atribución sigue el acuerdo de producto publicado. La comisión solo se devenga cuando se cumplen esos términos, nunca como una regla universal para todas las ventas.",
       "success": "Tu enlace de venta está listo: {url}",
       "gatesHint": "Aipify verifica su aprobación, el producto publicado, su certificación y el acuerdo antes de emitir un enlace activo.",
       "product": "Producto",
@@ -655,7 +655,7 @@
       "commissionCol": "Comisión",
       "registeredCol": "Registrada",
       "status": {
-        "registered_awaiting_second_payment": "Registrada — a la espera del mes 2",
+        "registered_awaiting_second_payment": "Registrada — a la espera de cualificación",
         "pending_possible": "En verificación",
         "earned": "Comisión ganada",
         "approved_for_payout": "Aprobada para el pago",
@@ -663,13 +663,20 @@
         "paid": "Pagada",
         "reversed": "Revertida",
         "rejected": "No válida",
-        "unknown": "Estado no disponible"
+        "unknown": "Estado no disponible",
+        "core_pending": "A la espera de los términos publicados"
       },
       "commissionPending": "Aún no ganada",
       "emptyTitle": "Aún no hay ventas registradas",
       "emptyBody": "Cuando un cliente que hayas recomendado inicie una suscripción de pago, la venta aparecerá aquí. Comparte tu enlace de venta para empezar.",
       "emptyCta": "Crear un enlace de venta",
-      "loadError": "No se han podido cargar tus ventas ahora mismo. Inténtalo de nuevo."
+      "loadError": "No se han podido cargar tus ventas ahora mismo. Inténtalo de nuevo.",
+      "intervalCol": "Intervalo de facturación",
+      "intervalMonthly": "Mensual",
+      "intervalAnnual": "Anual",
+      "intervalOneTime": "Pago único",
+      "intervalUnknown": "Intervalo no registrado",
+      "periodsUnknown": "No informado"
     },
     "settlements": {
       "title": "Liquidaciones mensuales",
@@ -913,7 +920,7 @@
         },
         "commission": {
           "title": "How commission works",
-          "body": "Monthly plans earn after the second successful paid period. Annual plans earn after the first confirmed paid year. One fixed commission per qualified sale — never on renewals.",
+          "body": "La cualificación de la comisión sigue los términos publicados de cada producto e intervalo de facturación. Una comisión por venta cualificada — nunca en renovaciones.",
           "cta": "Abrir guía de comisión"
         },
         "payouts": {
@@ -1015,12 +1022,12 @@
       "dateEmpty": "—",
       "dateInvalid": "Fecha no válida",
       "statusAttributed": "Attributed",
-      "qualificationNote": "La comisión se devenga una vez por cada venta cualificada, tras el segundo periodo de pago correcto del cliente. Aipify establece el estado; no se puede cambiar aquí.",
+      "qualificationNote": "La comisión se devenga una vez por cada venta cualificada cuando se cumplen los términos publicados del producto. Aipify establece el estado; no se puede cambiar aquí.",
       "searchLabel": "Buscar clientes",
       "filterLabel": "Comisión",
       "filterAll": "Todos los estados",
       "qualification": {
-        "awaiting_second_payment": "A la espera del segundo pago",
+        "awaiting_second_payment": "A la espera de cualificación",
         "being_verified": "En verificación",
         "qualified": "Cualificada para comisión",
         "not_qualified": "No cualificada",
@@ -1539,7 +1546,7 @@
         "ledgerNote": "Los importes de cada venta vienen del libro del socio. Esta explicación no crea un pago.",
         "timelineTitle": "Cómo avanza una venta",
         "unavailableNote": "Si falta una cifra, se muestra como no disponible, no como cero.",
-        "intervalGap": "Esta vista del partner registra la cualificación tras el segundo periodo de pago correcto para todos los intervalos. La comisión tras el primer pago anual y tras el primer pago único es la regla prevista. Aquí no se calcula por intervalo.",
+        "intervalGap": "Esta lista aún no incluye el intervalo de facturación de cada venta. La cualificación sigue los términos publicados de comisión del producto hasta que cada fila incluya ese intervalo.",
         "rules": {
           "yearlyTitle": "Suscripciones anuales",
           "yearlyBody": "La regla prevista es comisión en el primer pago anual confirmado. Esta vista no calcula el intervalo anual por separado.",
@@ -1639,15 +1646,15 @@
           },
           "monthly": {
             "title": "Suscripciones mensuales",
-            "body": "La comisión se acredita tras el segundo periodo de pago correcto. El primer periodo pagado registra la venta."
+            "body": "La cualificación mensual sigue los términos publicados del producto. El primer periodo pagado registra la venta."
           },
           "yearly": {
             "title": "Suscripciones anuales",
-            "body": "La comisión se acredita con el primer pago anual correcto."
+            "body": "La cualificación anual sigue los términos publicados del producto."
           },
           "oneTime": {
             "title": "Compras únicas",
-            "body": "La comisión se acredita con el primer pago correcto."
+            "body": "La cualificación de pago único sigue los términos publicados del producto."
           },
           "trial": {
             "title": "Periodos de prueba",

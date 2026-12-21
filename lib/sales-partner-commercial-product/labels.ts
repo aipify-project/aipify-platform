@@ -9,6 +9,25 @@ import {
 
 const NS = "customerApp.salesPartnerCommercial";
 
+const PUBLISHED_COMMISSION_COPY: Record<string, string> = {
+  "Share approved product links with attribution intact.":
+    "Share approved product links when sales rights are open.",
+  "Complete certifications so your seller signature stays valid.":
+    "Complete certification before sales links and the seller signature open.",
+  "Monthly plans: first confirmed payment registers pending commission until the second paid period.":
+    "Monthly plans: the first confirmed payment registers pending commission until the published product terms are met.",
+  "Monthly plans: commission accrues after the second confirmed paid period.":
+    "When the published monthly terms use a second paid period, the first confirmed payment keeps commission pending until that later period.",
+  "Annual and one-time plans: commission accrues on the first confirmed paid period.":
+    "Annual and one-time qualification follows the published product terms.",
+  "Monthly products qualify after the second paid period. Annual and one-time products qualify after the first confirmed payment. Renewals do not earn additional commission.":
+    "Qualification follows the published commission terms for each product and billing interval. Renewals do not earn additional commission.",
+};
+
+function alignPublishedCommissionCopy(value: string, englishFallback: string): string {
+  return PUBLISHED_COMMISSION_COPY[value] ?? (value.trim() ? value : englishFallback);
+}
+
 export type SalesPartnerCommercialLabels = {
   emailStudio: EmailStudioLabels;
   salesTitle: string;
@@ -1402,9 +1421,18 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     commissionNoHardcodedRates: t(`${NS}.commission.noHardcodedRates`),
     commissionLedgerWaiting: t(`${NS}.commission.ledgerWaiting`),
     commissionPolicyRules: {
-      monthly_first: t(`${NS}.commission.rules.monthly_first`),
-      monthly_second: t(`${NS}.commission.rules.monthly_second`),
-      annual_first: t(`${NS}.commission.rules.annual_first`),
+      monthly_first: alignPublishedCommissionCopy(
+        t(`${NS}.commission.rules.monthly_first`),
+        "Monthly plans: the first confirmed payment registers pending commission until the published product terms are met.",
+      ),
+      monthly_second: alignPublishedCommissionCopy(
+        t(`${NS}.commission.rules.monthly_second`),
+        "When the published monthly terms use a second paid period, the first confirmed payment keeps commission pending until that later period.",
+      ),
+      annual_first: alignPublishedCommissionCopy(
+        t(`${NS}.commission.rules.annual_first`),
+        "Annual and one-time qualification follows the published product terms.",
+      ),
       no_renewal: t(`${NS}.commission.rules.no_renewal`),
       refund_reversal: t(`${NS}.commission.rules.refund_reversal`),
       percent_blocked: t(`${NS}.commission.rules.percent_blocked`),
@@ -1635,7 +1663,10 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     productActionChannelUnavailable: t(`${NS}.productActions.channelUnavailable`),
     productCommissionColActions: t(`${NS}.productCommission.colActions`),
     productCommissionPercentBlocked: t(`${NS}.productCommission.percentBlocked`),
-    productCommissionBillingIntervalHint: t(`${NS}.productCommission.billingIntervalHint`),
+    productCommissionBillingIntervalHint: alignPublishedCommissionCopy(
+      t(`${NS}.productCommission.billingIntervalHint`),
+      "Qualification follows the published commission terms for each product and billing interval. Renewals do not earn additional commission.",
+    ),
     productCommissionSectionVariants: t(`${NS}.productCommission.sectionVariants`),
     productCommissionVariantsHint: t(`${NS}.productCommission.variantsHint`),
     productCommissionVariantsOptionPlaceholder: t(
@@ -2410,11 +2441,17 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       storageBenefit: t(`${NS}.grow.items.storageBenefit`),
       storagePriceHint: t(`${NS}.grow.items.storagePriceHint`),
       sellerProductsTitle: t(`${NS}.grow.items.sellerProductsTitle`),
-      sellerProductsBenefit: t(`${NS}.grow.items.sellerProductsBenefit`),
+      sellerProductsBenefit: alignPublishedCommissionCopy(
+        t(`${NS}.grow.items.sellerProductsBenefit`),
+        "Share approved product links when sales rights are open.",
+      ),
       sellerMaterialsTitle: t(`${NS}.grow.items.sellerMaterialsTitle`),
       sellerMaterialsBenefit: t(`${NS}.grow.items.sellerMaterialsBenefit`),
       sellerAcademyTitle: t(`${NS}.grow.items.sellerAcademyTitle`),
-      sellerAcademyBenefit: t(`${NS}.grow.items.sellerAcademyBenefit`),
+      sellerAcademyBenefit: alignPublishedCommissionCopy(
+        t(`${NS}.grow.items.sellerAcademyBenefit`),
+        "Complete certification before sales links and the seller signature open.",
+      ),
     },
     activityTitle: t(`${NS}.overview.activityTitle`),
     activitySubtitle: t(`${NS}.overview.activitySubtitle`),

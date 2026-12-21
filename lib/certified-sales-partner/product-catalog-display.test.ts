@@ -30,7 +30,10 @@ test("catalog: every product has text for every locale and no commission data", 
     }
     assert.equal("commission" in product, false);
   }
-  assert.equal(getLocalizedCspCatalogProducts("no")[0].description.includes("Nettstedskompisen"), true);
+  assert.equal(getLocalizedCspCatalogProducts("no")[0].description.includes("Kompis hjelper kundene"), true);
+  assert.equal(getLocalizedCspCatalogProducts("en").find((p) => p.key === "kompis_web")?.title, "Kompis Web");
+  assert.equal(getLocalizedCspCatalogProducts("en").find((p) => p.key === "kompis_bedrift")?.title, "Kompis Bedrift");
+  assert.equal(getLocalizedCspCatalogProducts("es").find((p) => p.key === "kompis_bedrift")?.title, "Kompis Bedrift");
 });
 
 test("catalog: planned price is marked planned_not_stripe_live", () => {

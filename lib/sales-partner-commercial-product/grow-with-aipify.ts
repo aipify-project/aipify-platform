@@ -75,6 +75,8 @@ export function buildGrowWithAipifyModel(input: {
   /** Explicit feature flags for products that must not show a buy CTA yet. */
   bookingConnectAvailable?: boolean;
   designPackAvailable?: boolean;
+  /** Seller product-link and signature claims stay closed until certification opens sales rights. */
+  salesRightsOpen?: boolean;
 }): GrowWithAipifyModel {
   const audience = input.audience;
   const access = input.access;
@@ -232,17 +234,19 @@ export function buildGrowWithAipifyModel(input: {
     });
   } else {
     // Seller: sales opportunities + training — never unauthorized org purchasing.
-    items.push({
-      id: "seller_products",
-      kind: "sales_opportunity",
-      productKey: null,
-      titleKey: "sellerProductsTitle",
-      benefitKey: "sellerProductsBenefit",
-      priceHintKey: null,
-      href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/my-products`,
-      action: "open",
-      comingSoon: false,
-    });
+    if (input.salesRightsOpen !== false) {
+      items.push({
+        id: "seller_products",
+        kind: "sales_opportunity",
+        productKey: null,
+        titleKey: "sellerProductsTitle",
+        benefitKey: "sellerProductsBenefit",
+        priceHintKey: null,
+        href: `${SALES_PARTNER_COMMERCIAL_SURFACE_BASE}/my-products`,
+        action: "open",
+        comingSoon: false,
+      });
+    }
     items.push({
       id: "seller_materials",
       kind: "sales_opportunity",

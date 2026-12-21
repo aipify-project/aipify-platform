@@ -119,6 +119,7 @@ export type CspSaleRow = {
   paidPeriodsCount: number | null;
   snapshotAmount: number | null;
   snapshotCurrency: string | null;
+  billingInterval: string | null;
   attributedAt: string | null;
 };
 
@@ -153,6 +154,7 @@ export function parseCspSaleRows(payload: unknown): CspSaleRow[] {
       paidPeriodsCount: n(r.paid_periods_count),
       snapshotAmount: n(r.snapshot_amount),
       snapshotCurrency: s(r.snapshot_currency),
+      billingInterval: s(r.billing_interval) ?? s(r.billingInterval),
       attributedAt: s(r.attributed_at),
     };
   });

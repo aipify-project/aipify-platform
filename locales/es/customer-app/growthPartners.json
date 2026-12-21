@@ -225,8 +225,8 @@
       "noHardcodedRates": "Los importes provienen de los registros de liquidación de Core: esta pantalla no inventa precios ni porcentajes.",
       "ledgerWaiting": "Los asientos de comisión aparecen aquí cuando Core confirma ventas para su programa.",
       "rules": {
-        "monthly_first": "Planes mensuales: el primer pago confirmado registra comisión pendiente hasta el segundo periodo pagado.",
-        "monthly_second": "Planes mensuales: la comisión se acumula tras el segundo periodo pagado confirmado.",
+        "monthly_first": "Planes mensuales: el primer pago confirmado registra comisión pendiente hasta que se cumplen los términos publicados del producto.",
+        "monthly_second": "Cuando los términos mensuales publicados usan un segundo periodo pagado, el primer pago confirmado mantiene la comisión pendiente hasta ese periodo posterior.",
         "annual_first": "Planes anuales y de pago único: la comisión se acumula en el primer periodo pagado confirmado.",
         "no_renewal": "Las renovaciones nunca generan comisión adicional.",
         "refund_reversal": "Los reembolsos y contracargos revierten la comisión y conservan el historial.",
@@ -961,7 +961,7 @@
       "advancedMappingHint": "Los identificadores técnicos de tienda están aquí. La asignación sigue siendo necesaria para la atribución verificada.",
       "colActions": "Acciones",
       "percentBlocked": "La comisión porcentual no está disponible. Use un importe fijo.",
-      "billingIntervalHint": "Los productos mensuales califican tras el segundo periodo pagado. Anuales y únicos tras el primer pago confirmado. Las renovaciones no generan comisión adicional.",
+      "billingIntervalHint": "La cualificación sigue los términos publicados de comisión de cada producto e intervalo de facturación. Las renovaciones no generan comisión adicional.",
       "sectionVariants": "Opciones del producto",
       "variantsHint": "Añade dimensiones como talla, color o tamaño de pack. Las combinaciones solo se crean al generarlas — no se inventa nada al guardar.",
       "variantsOptionPlaceholder": "Opción (por ejemplo Talla)",
@@ -1316,11 +1316,11 @@
         "storageBenefit": "Añade capacidad compartida de documentos cuando tu espacio necesite más que la cuota incluida.",
         "storagePriceHint": "Desde 49 kr/mes — 25 GB es el nivel destacado.",
         "sellerProductsTitle": "Sus productos de venta",
-        "sellerProductsBenefit": "Comparta enlaces de producto aprobados con la atribución intacta.",
+        "sellerProductsBenefit": "Comparta enlaces de producto aprobados cuando los derechos de venta estén abiertos.",
         "sellerMaterialsTitle": "Materiales de venta",
         "sellerMaterialsBenefit": "Use textos y materiales aprobados por la empresa; nunca invente afirmaciones.",
         "sellerAcademyTitle": "Academia y certificación",
-        "sellerAcademyBenefit": "Complete las certificaciones para que la firma de vendedor siga siendo válida."
+        "sellerAcademyBenefit": "Complete la certificación antes de que se abran los enlaces de venta y la firma de vendedor."
       }
     },
     "productActions": {

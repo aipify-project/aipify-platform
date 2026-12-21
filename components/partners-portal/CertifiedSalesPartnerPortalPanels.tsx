@@ -46,6 +46,7 @@ import {
   type CspSettlementRow,
 } from "@/lib/certified-sales-partner/portal-view";
 import { readCspResponse } from "@/lib/certified-sales-partner/ui-support";
+import { classifyBillingInterval, presentSaleEarn } from "@/lib/certified-sales-partner/earn-interval-gate";
 import { AipifyCard, AipifyStatCard, AipifyStatusBadge } from "./design";
 import { CertifiedSalesPartnerSignaturePreview } from "./CertifiedSalesPartnerSignaturePreview";
 import { CspSocialPlatformPicker } from "./CspSocialPlatformPicker";
@@ -124,7 +125,13 @@ export type CspSalesLabels = {
   intro: string;
   productCol: string;
   statusCol: string;
+  intervalCol: string;
+  intervalMonthly: string;
+  intervalAnnual: string;
+  intervalOneTime: string;
+  intervalUnknown: string;
   periodsCol: string;
+  periodsUnknown: string;
   commissionCol: string;
   registeredCol: string;
   status: CspStatusLabels;
@@ -978,6 +985,7 @@ export function CertifiedSalesPartnerSalesPanel({
                 <tr>
                   <th className={TH}>{labels.productCol}</th>
                   <th className={TH}>{labels.statusCol}</th>
+                  <th className={TH}>{labels.intervalCol}</th>
                   <th className={TH}>{labels.periodsCol}</th>
                   <th className={TH}>{labels.commissionCol}</th>
                   <th className={TH}>{labels.registeredCol}</th>
@@ -985,15 +993,26 @@ export function CertifiedSalesPartnerSalesPanel({
               </thead>
               <tbody className="divide-y divide-[color:var(--aipify-border)]">
                 {state.rows.map((row, index) => {
-                  const earned = row.status !== null && EARNED_STATUSES.has(row.status);
-                  const bad = row.status === "reversed" || row.status === "rejected";
+                  const presented = presentSaleEarn({ status: row.status, billingInterval: row.billingInterval });
+                  const earned = presented.status !== null && EARNED_STATUSES.has(presented.status);
+                  const bad = presented.status === "reversed" || presented.status === "rejected";
+                  const interval = classifyBillingInterval(row.billingInterval);
+                  const intervalLabel =
+                    interval === "monthly"
+                      ? labels.intervalMonthly
+                      : interval === "annual"
+                        ? labels.intervalAnnual
+                        : interval === "one_time"
+                          ? labels.intervalOneTime
+                          : labels.intervalUnknown;
                   return (
                     <tr key={row.id ?? index}>
                       <td className={TD}>{(row.productKey && names[row.productKey]) || row.productKey || "—"}</td>
                       <td className={TD}>
-                        <Pill kind={earned ? "ok" : bad ? "warn" : "info"}>{lookup(labels.status, row.status)}</Pill>
+                        <Pill kind={earned ? "ok" : bad ? "warn" : "info"}>{lookup(labels.status, presented.status)}</Pill>
                       </td>
-                      <td className={TD}>{row.paidPeriodsCount ?? "—"}</td>
+                      <td className={TD}>{intervalLabel}</td>
+                      <td className={TD}>{row.paidPeriodsCount === null ? labels.periodsUnknown : row.paidPeriodsCount}</td>
                       <td className={TD}>
                         {earned && row.snapshotAmount !== null && row.snapshotCurrency
                           ? formatMoney(row.snapshotAmount, row.snapshotCurrency, locale)
