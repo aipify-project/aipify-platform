@@ -3,6 +3,7 @@
  * `ready: false`, never thrown and never faked as data.
  */
 import { CSP_BACKEND_NOT_APPLIED_ERROR } from "./constants";
+import { sanitizeCustomerErrorDetail } from "./sanitize-customer-error-detail";
 
 export type CspRpcClient = {
   rpc: (
@@ -58,15 +59,23 @@ export async function callCspRpc<T = unknown>(
     if (error) {
       const message = error.message ?? "";
       if (message.includes(CSP_BACKEND_NOT_APPLIED_ERROR)) {
-        return { ready: false, error: "csp_backend_not_applied", detail: message };
+        return { ready: false, error: "csp_backend_not_applied", detail: sanitizeCustomerErrorDetail(message) ?? undefined };
       }
       if (isMissingRpc(error.code, message)) {
-        return { ready: false, error: "rpc_missing", detail: message || error.code };
+        return {
+          ready: false,
+          error: "rpc_missing",
+          detail: sanitizeCustomerErrorDetail(message || error.code) ?? undefined,
+        };
       }
       if (UNAUTHORIZED_RPC_CODES.includes(message.trim().toLowerCase())) {
-        return { ready: false, error: "unauthorized", detail: message };
+        return { ready: false, error: "unauthorized", detail: sanitizeCustomerErrorDetail(message) ?? undefined };
       }
-      return { ready: false, error: "rpc_error", detail: message || error.code };
+      return {
+        ready: false,
+        error: "rpc_error",
+        detail: sanitizeCustomerErrorDetail(message || error.code) ?? undefined,
+      };
     }
     if (data && typeof data === "object") {
       const payload = data as { error?: unknown; found?: unknown; ready?: unknown };
@@ -96,7 +105,11 @@ export async function callCspRpc<T = unknown>(
       }
       if (payload.found === false && typeof payload.error === "string" && payload.ready !== true) {
         // Known Core denial — never mislabel as "backend not applied".
-        return { ready: false, error: "rpc_error", detail: payload.error };
+        return {
+        ready: false,
+        error: "rpc_error",
+        detail: sanitizeCustomerErrorDetail(payload.error) ?? undefined,
+      };
       }
       if (payload.found === false && payload.ready !== true) {
         return { ready: false, error: "csp_backend_not_applied" };
@@ -108,7 +121,11 @@ export async function callCspRpc<T = unknown>(
     if (message.includes(CSP_BACKEND_NOT_APPLIED_ERROR)) {
       return { ready: false, error: "csp_backend_not_applied", detail: message };
     }
-    return { ready: false, error: isMissingRpc(undefined, message) ? "rpc_missing" : "rpc_error", detail: message };
+    return {
+      ready: false,
+      error: isMissingRpc(undefined, message) ? "rpc_missing" : "rpc_error",
+      detail: sanitizeCustomerErrorDetail(message) ?? undefined,
+    };
   }
 }
 

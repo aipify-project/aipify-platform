@@ -15,6 +15,7 @@ export type AccountProfileFieldSource =
   | "get_app_organization_context.license_status"
   | "get_app_organization_context.customer_id"
   | "customers.customer_number"
+  | "customers.company_name"
   | "organization_registration_profiles"
   | "payment_profiles"
   | "auth.user_metadata.avatar_url"
@@ -94,6 +95,8 @@ export type AccountProfileView = {
     officialCustomerNumber: AccountProfileField;
     applicationReference: AccountProfileField;
     sellerStatus: AccountProfileField;
+    sellerCertification: AccountProfileField;
+    recruiterName: AccountProfileField;
     registeredAt: AccountProfileField;
     updatedAt: AccountProfileField;
   };

@@ -14,20 +14,67 @@ import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { SellerApplicationStatusPanel } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
+import { ApprovedSellerOverviewPanel } from "@/components/app/sales-partner-commercial/ApprovedSellerOverviewPanel";
 import { tryLoadPublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-product/seller-application-labels";
+import { buildApprovedSellerOverviewLabels } from "@/lib/sales-partner-commercial-product/approved-seller-overview-labels";
 import { sellerApplicationPanelView } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
+import { loadApprovedSellerOverview } from "@/lib/sales-partner-commercial-product/load-approved-seller-overview";
+import { resolvePersonalSellerJourney } from "@/lib/app/personal-seller-journey";
 import {
   sellerApplicationDisplayStatusLabel,
   sellerApplicationVisibleStatusKey,
 } from "@/lib/sales-partner-commercial-product/pending-seller-route-access";
+import type { PublicSellerCanonicalProfile } from "@/lib/platform/public-seller-canonical-csp";
 
 type PageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
+
+async function renderSellerOverview(profile: PublicSellerCanonicalProfile, authUserId: string) {
+  const locale = await getLocale();
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
+  const t = createTranslator(dict);
+  const journey = resolvePersonalSellerJourney(profile);
+  const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
+  const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
+
+  if (journey.stage === "approved_training" || journey.stage === "certified") {
+    const overview = await loadApprovedSellerOverview({ authUserId, profile });
+    const labels = buildSalesPartnerCommercialLabels(t);
+    const growModel = buildGrowWithAipifyModel({
+      audience: "seller",
+      access: null,
+      salesRightsOpen: journey.salesRightsOpen,
+    });
+    return (
+      <div className="space-y-6">
+        <ApprovedSellerOverviewPanel
+          labels={buildApprovedSellerOverviewLabels(t)}
+          statusLabel={statusLabel}
+          fullName={profile.fullName}
+          locale={locale}
+          trainingProgressPct={profile.trainingProgressPct}
+          salesRightsOpen={journey.salesRightsOpen}
+          kpis={overview.kpis}
+        />
+        <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
+      </div>
+    );
+  }
+
+  return (
+    <SellerApplicationStatusPanel
+      labels={buildSellerApplicationLabels(t)}
+      statusLabel={statusLabel}
+      locale={locale}
+      {...sellerApplicationPanelView(profile)}
+    />
+  );
+}
 
 export default async function SalesPartnerOverviewPage({ searchParams }: PageProps) {
   const ctx = await loadCommercialSalesPartnerPage();
@@ -39,23 +86,13 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     }
     const profile = (await tryLoadPublicSellerCanonicalProfile(user.id)).profile;
     if (profile) {
-      const locale = await getLocale();
-      const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
-      const t = createTranslator(dict);
-      const view = sellerApplicationPanelView(profile);
-      const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
-      const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
-      return (
-        <SellerApplicationStatusPanel
-          labels={buildSellerApplicationLabels(t)}
-          statusLabel={statusLabel}
-          locale={locale}
-          {...view}
-        />
-      );
+      return renderSellerOverview(profile, user.id);
     }
     if (ctx.mode === "temporarily_unavailable") {
-      return null;
+      const { renderSellerPageUnavailable } = await import(
+        "@/lib/app/approved-seller-native-host"
+      );
+      return renderSellerPageUnavailable();
     }
     const learner = await resolveAcademyLearnerAccess({ supabase, authUserId: user.id });
     if (learner.allowed) {
@@ -67,39 +104,24 @@ export default async function SalesPartnerOverviewPage({ searchParams }: PagePro
     redirect("/app/sales-partner/products");
   }
   if (ctx.mode === "csp") {
-    const locale = await getLocale();
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     const profile = user ? (await tryLoadPublicSellerCanonicalProfile(user.id)).profile : null;
+    const locale = await getLocale();
     const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
     const t = createTranslator(dict);
     const labels = buildSalesPartnerCommercialLabels(t);
-    if (profile) {
-      const view = sellerApplicationPanelView(profile);
-      const growModel = buildGrowWithAipifyModel({
-        audience: "seller",
-        access: null,
-        salesRightsOpen: view.salesRightsOpen,
-      });
-      const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
-      const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);
-      return (
-        <div className="space-y-6">
-          <SellerApplicationStatusPanel
-            labels={buildSellerApplicationLabels(t)}
-            statusLabel={statusLabel}
-            locale={locale}
-            {...view}
-          />
-          <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
-        </div>
-      );
+    if (profile && user) {
+      return renderSellerOverview(profile, user.id);
     }
     const growModel = buildGrowWithAipifyModel({ audience: "seller", access: null });
     return <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />;
   }
   if (ctx.mode !== "tenant_commercial") {
-    return null;
+    const { renderSellerPageUnavailable } = await import(
+      "@/lib/app/approved-seller-native-host"
+    );
+    return renderSellerPageUnavailable();
   }
 
   const params = (await searchParams) ?? {};

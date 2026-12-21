@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import type { CspPendingStatus } from "@/lib/certified-sales-partner/portal-gate";
 import { buildCspLoginUrl } from "@/lib/certified-sales-partner/registration-outcome";
 import {
@@ -68,13 +70,20 @@ export function CertifiedSalesPartnerWorkspacePanel({ labels, children }: Props)
 
 function WorkspaceBody({ labels, children }: Props) {
   const session = useOptionalCspPortalSession();
+  const pathname = usePathname();
+  const loginNext = pathname?.startsWith("/app/") ? pathname : "/partners";
   if (!session) return null;
 
   const { state, pendingStatus, reload } = session;
 
   return (
     <div className="space-y-5">
-      {state === "loading" ? <p className="sr-only">{labels.loading}</p> : null}
+      {state === "loading" ? (
+        <>
+          <p className="sr-only">{labels.loading}</p>
+          <AipifyLoader centered />
+        </>
+      ) : null}
 
       {state === "closed" ? (
         <section
@@ -97,7 +106,7 @@ function WorkspaceBody({ labels, children }: Props) {
         <section className={PANEL} role="status">
           <h2 className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">{labels.unauthorizedTitle}</h2>
           <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{labels.unauthorizedBody}</p>
-          <Link href={buildCspLoginUrl("/partners")} className={`mt-4 ${PRIMARY_LINK}`}>
+          <Link href={buildCspLoginUrl(loginNext)} className={`mt-4 ${PRIMARY_LINK}`}>
             {labels.signIn}
           </Link>
         </section>
@@ -152,7 +161,7 @@ function WorkspaceBody({ labels, children }: Props) {
         </section>
       ) : null}
 
-      {children && state !== "pending" && state !== "unauthorized" && state !== "not_registered" ? (
+      {children && (state === "ready" || state === "error" || state === "closed") ? (
         <div className={state === "ready" ? undefined : "opacity-90"}>{children}</div>
       ) : null}
     </div>

@@ -116,9 +116,11 @@ const panel = readFileSync(
   "utf8"
 );
 assert.match(panel, /shouldShowPartnerSection/);
+assert.match(panel, /bundle\.personalSellerContext/);
+assert.match(panel, /openSellerPanel/);
 assert.match(panel, /workspaceModulesAreEmpty/);
 assert.match(panel, /CUSTOMER_CATALOG_ROUTE/);
-assert.match(panel, /pendingSellerApplication \? null/);
+assert.match(panel, /pendingSellerApplication \|\| bundle\.personalSellerContext \? null/);
 assert.match(panel, /ticketsCountsPartial/);
 assert.match(panel, /AppEmptyState/);
 assert.match(panel, /variant="compact"/);
@@ -138,11 +140,18 @@ assert.match(home, /foundation-products-heading[\s\S]*md:grid-cols-3/);
 const homePage = readFileSync(join(root, "app/app/page.tsx"), "utf8");
 assert.match(homePage, /AppErrorState/);
 assert.match(homePage, /criticalFailure/);
+assert.match(homePage, /sellerOnlyHomeEntitlement/);
+assert.match(homePage, /sellerWorkspaceName/);
+assert.doesNotMatch(homePage, /getUTCHours/);
+assert.match(home, /LocalHomeWelcome/);
+assert.match(panel, /LocalLastUpdated/);
 
 const dashPage = readFileSync(join(root, "app/app/dashboard/page.tsx"), "utf8");
 assert.match(dashPage, /AppErrorState/);
 assert.match(dashPage, /countsPartial: false/);
 assert.match(dashPage, /presentWorkspaceLicenseStatusLabel/);
+assert.match(dashPage, /sellerOnlyWithoutPaidPlan/);
+assert.match(dashPage, /personalSellerContext/);
 assert.doesNotMatch(dashPage, /licenseStatusLabel = context\.license_status/);
 
 const homeLoading = readFileSync(join(root, "app/app/loading.tsx"), "utf8");

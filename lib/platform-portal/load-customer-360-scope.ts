@@ -2,15 +2,18 @@ import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { readTenantCommercialLicenseForOwner } from "@/lib/sales-partner-commercial-product/commercial-license-read";
+import { derivedPublicSellerApplicationRef } from "@/lib/platform/public-seller-application-review";
 import { uniqueProductFilterKeys } from "./customer-product-filter";
 import {
   isOpenSupportStatus,
   unavailableMembershipSummary,
   unavailableProductScope,
+  unavailablePersonalSellerScope,
   unavailableSalesPartnerScope,
   unavailableSupportScope,
   type CustomerMembershipRow,
   type CustomerMembershipSummary,
+  type CustomerPersonalSellerScope,
   type CustomerProductScope,
   type CustomerSalesPartnerScope,
   type CustomerSalesRow,
@@ -243,6 +246,38 @@ export async function loadCustomerProductScopesForCustomers(
     result.set(customer.customerId, keys);
   }
   return result;
+}
+
+export async function loadCustomerPersonalSellerScope(
+  admin: SupabaseClient,
+  customerId: string,
+): Promise<CustomerPersonalSellerScope> {
+  const ids = await resolveCustomerIds(admin, customerId);
+  if (!ids) return unavailablePersonalSellerScope();
+
+  const { data, error } = await admin
+    .from("growth_partner_app_profiles")
+    .select("id, partner_status, certification_status")
+    .eq("organization_id", ids.customerId)
+    .maybeSingle();
+  if (error) return unavailablePersonalSellerScope();
+  if (!data?.id) {
+    return {
+      readState: "none",
+      profileId: null,
+      applicationReference: null,
+      partnerStatus: null,
+      certificationStatus: null,
+    };
+  }
+  const profileId = String(data.id);
+  return {
+    readState: "ready",
+    profileId,
+    applicationReference: derivedPublicSellerApplicationRef(profileId),
+    partnerStatus: text(data.partner_status),
+    certificationStatus: text(data.certification_status),
+  };
 }
 
 export async function loadCustomerSalesPartnerScope(

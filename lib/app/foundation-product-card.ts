@@ -17,6 +17,19 @@ export function webHomeCardState(available: boolean | null): "open" | "unavailab
   return "unknown";
 }
 
+/**
+ * Seller-only accounts without a paid APP plan do not own Kompis products.
+ * Keep a verified owned entitlement open; otherwise show unavailable rather than unread.
+ */
+export function sellerOnlyHomeEntitlement(
+  available: boolean | null,
+  sellerOnlyWithoutPaidPlan: boolean,
+): boolean | null {
+  if (!sellerOnlyWithoutPaidPlan) return available;
+  if (available === true) return true;
+  return false;
+}
+
 /** Hide raw status enums. Real plan names with spaces or capitals stay visible. */
 export function customerFacingPlanLabel(value: string | null): string | null {
   const text = value?.trim() ?? "";

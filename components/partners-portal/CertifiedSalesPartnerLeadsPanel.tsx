@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import {
+  cspProductDisplayName,
+  cspProductDisplayNameMap,
+} from "@/lib/certified-sales-partner/product-catalog-display";
 import {
   CSP_LEAD_STAGES,
   deriveCspLeadStage,
@@ -22,8 +25,10 @@ import {
   useCspList,
   type CspStatusLabels,
 } from "./CertifiedSalesPartnerPortalPanels";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
+import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 
 export type CspLeadsLabels = {
   title: string;
@@ -40,6 +45,7 @@ export type CspLeadsLabels = {
   channelCol: string;
   stageCol: string;
   productCol: string;
+  unknownProduct: string;
   registeredCol: string;
   expiresCol: string;
   noSaleYet: string;
@@ -54,6 +60,7 @@ export type CspLeadsLabels = {
   loadError: string;
   retry: string;
   privacyNote: string;
+  unavailable: string;
 };
 
 function fill(template: string, values: Record<string, string | number>): string {
@@ -69,18 +76,16 @@ export function CertifiedSalesPartnerLeadsPanel({
   locale,
   guide,
   emptyModel,
+  hideHeader = false,
 }: {
   labels: CspLeadsLabels;
   locale: string;
   guide?: import("./sales-experience").SalesHeroModel;
   emptyModel?: import("./sales-experience").EmptyStateModel;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
-  const productNames = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
-    return map;
-  }, [locale]);
+  const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState<CspLeadStage | "all">("all");
   const { state, reload } = useCspList<CspLeadRow>(
@@ -103,27 +108,32 @@ export function CertifiedSalesPartnerLeadsPanel({
       }),
     [rows, query, stage, now, productNames, labels.channels, labels.stage],
   );
-  if (!portal) return null;
+  if (!portal) return <CspPortalUnavailableFallback />;
 
   const filtering = query.trim() !== "" || stage !== "all";
 
   return (
     <div className="space-y-5">
       {guide ? <SalesExperienceHero hero={guide} /> : null}
-    <section className={CARD} aria-labelledby="csp-leads-title">
-      <h2 id="csp-leads-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
-        {labels.title}
-      </h2>
-      <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+    <section className={CARD} aria-labelledby={hideHeader ? undefined : "csp-leads-title"}>
+      {hideHeader ? null : (
+        <>
+          <h2 id="csp-leads-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.intro}</p>
+        </>
+      )}
 
       <div className="mt-4">
+        {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
 
         {state.phase === "ready" && rows.length === 0 ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
-            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/partners/referrals/links" />
+            <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/links" />
           )
         ) : null}
 
@@ -205,7 +215,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                           <td className={TD}>
                             {row.productKey ? (
                               <>
-                                {productNames[row.productKey] ?? row.productKey}
+                                {productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale) ?? labels.unknownProduct}
                                 {row.saleStatus ? (
                                   <span className="block text-xs text-[color:var(--aipify-text-muted)]">
                                     {lookup(labels.saleStatus, row.saleStatus)}
@@ -216,8 +226,8 @@ export function CertifiedSalesPartnerLeadsPanel({
                               labels.noSaleYet
                             )}
                           </td>
-                          <td className={`${TD} font-mono`}>{row.linkCode ?? "—"}</td>
-                          <td className={TD}>{row.channel ? lookup(labels.channels, row.channel) : "—"}</td>
+                          <td className={`${TD} font-mono`}>{row.linkCode ?? labels.unavailable}</td>
+                          <td className={TD}>{row.channel ? lookup(labels.channels, row.channel) : labels.unavailable}</td>
                           <td className={TD}>{formatDate(row.windowExpiresAt, locale)}</td>
                         </tr>
                       );

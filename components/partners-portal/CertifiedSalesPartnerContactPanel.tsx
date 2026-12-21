@@ -43,11 +43,13 @@ export function CertifiedSalesPartnerContactPanel({
   labels,
   ticketLive,
   contactEmail = null,
+  hideHeader = false,
 }: {
   labels: CspContactLabels;
   ticketLive: boolean;
   /** Server-derived session email — display only; never trusted as tenant authority. */
   contactEmail?: string | null;
+  hideHeader?: boolean;
 }) {
   const portal = useCspPortal();
   const displayName = portal?.overview.displayName?.trim() || null;
@@ -125,10 +127,12 @@ export function CertifiedSalesPartnerContactPanel({
 
   return (
     <div className="space-y-5">
-      <AipifyCard>
-        <h1 className="text-2xl font-semibold text-[#1E293B]">{labels.title}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-[#64748B]">{labels.intro}</p>
-      </AipifyCard>
+      {hideHeader ? null : (
+        <AipifyCard>
+          <h1 className="text-2xl font-semibold text-[#1E293B]">{labels.title}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-[#64748B]">{labels.intro}</p>
+        </AipifyCard>
+      )}
 
       {!ticketLive ? (
         <section className="rounded-2xl border border-[#E8E4F2] bg-white p-5 shadow-sm">

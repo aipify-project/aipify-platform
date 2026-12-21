@@ -1,12 +1,74 @@
+import { CertifiedSalesPartnerContactPanel } from "@/components/partners-portal/CertifiedSalesPartnerContactPanel";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
+import { getSupportIntakeGateState } from "@/lib/support-intake";
+import { createClient } from "@/lib/supabase/server";
 
 /**
- * Feature owner: CUSTOMER APP
- * Aipify seller contact host. Reuses the existing partner support form.
- * Company sellers stay on the merchant panel.
+ * Personal Aipify seller contact — native APP host.
+ * Reuses the existing partner support form without a partners-page bounce.
+ * Merchant sellers are redirected off this Aipify-program surface.
  */
 export default async function SalesPartnerHelpContactPage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/help/contact");
-  const PartnersContact = (await import("@/app/partners/account/help/contact/page")).default;
-  return <PartnersContact />;
+  const gate = getSupportIntakeGateState();
+
+  let contactEmail: string | null = null;
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    contactEmail = user?.email?.trim() || null;
+  } catch {
+    contactEmail = null;
+  }
+
+  return renderAppSellerSection({
+    titleKey: "helpContactTitle",
+    subtitleKey: "helpContactIntro",
+    children: ({ t }) => {
+      const p = "partnersPortal.certifiedSalesPartner.guides.contact";
+      return (
+        <CertifiedSalesPartnerContactPanel
+          hideHeader
+          ticketLive={gate.live}
+          contactEmail={contactEmail}
+          labels={{
+            title: t(`${p}.title`),
+            intro: t(`${p}.intro`),
+            category: t(`${p}.category`),
+            priority: t(`${p}.priority`),
+            subject: t(`${p}.subject`),
+            description: t(`${p}.description`),
+            submit: t(`${p}.submit`),
+            submitting: t(`${p}.submitting`),
+            blockedTitle: t(`${p}.blockedTitle`),
+            blockedBody: t(`${p}.blockedBody`),
+            mailtoCta: t(`${p}.mailtoCta`),
+            messagesCta: t(`${p}.messagesCta`),
+            appSupportCta: t(`${p}.appSupportCta`),
+            success: t(`${p}.success`),
+            error: t(`${p}.error`),
+            senderTitle: t(`${p}.senderTitle`),
+            senderName: t(`${p}.senderName`),
+            senderEmail: t(`${p}.senderEmail`),
+            categories: {
+              billing: t(`${p}.categories.billing`),
+              product: t(`${p}.categories.product`),
+              account: t(`${p}.categories.account`),
+              technical: t(`${p}.categories.technical`),
+              other: t(`${p}.categories.other`),
+              partner_commission: t(`${p}.categories.partner_commission`),
+            },
+            priorities: {
+              normal: t(`${p}.priorities.normal`),
+              urgent: t(`${p}.priorities.urgent`),
+              critical: t(`${p}.priorities.critical`),
+            },
+          }}
+        />
+      );
+    },
+  });
 }

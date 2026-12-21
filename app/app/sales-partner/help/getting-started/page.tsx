@@ -1,9 +1,45 @@
+import { CertifiedSalesPartnerGettingStartedPanel } from "@/components/partners-portal/CertifiedSalesPartnerGettingStartedPanel";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
+
+const STEP_IDS = ["identity", "payout", "academy", "link", "materials", "share", "follow"] as const;
 
 export default async function SalesPartnerHelpGettingStartedPage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/help/getting-started");
-  const PartnersGettingStarted = (
-    await import("@/app/partners/account/help/getting-started/page")
-  ).default;
-  return <PartnersGettingStarted />;
+  return renderAppSellerSection({
+    titleKey: "helpGettingStartedTitle",
+    subtitleKey: "helpGettingStartedIntro",
+    children: ({ t, tApp }) => {
+      const p = "partnersPortal.certifiedSalesPartner.guides.gettingStarted";
+      const steps = Object.fromEntries(
+        STEP_IDS.map((id) => [
+          id,
+          {
+            title: t(`${p}.steps.${id}.title`),
+            body: t(`${p}.steps.${id}.body`),
+          },
+        ]),
+      ) as Record<(typeof STEP_IDS)[number], { title: string; body: string }>;
+      steps.share = {
+        title: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareTitle"),
+        body: tApp("customerApp.salesPartnerCommercial.approvedSeller.gettingStartedShareBody"),
+      };
+      return (
+        <CertifiedSalesPartnerGettingStartedPanel
+          hideHeader
+          labels={{
+            title: t(`${p}.title`),
+            intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpGettingStartedIntro"),
+            dailyGoalNote: t(`${p}.dailyGoalNote`),
+            stepLabel: t(`${p}.stepLabel`),
+            openStep: t(`${p}.openStep`),
+            motivation: t(`${p}.motivation`),
+            done: t(`${p}.done`),
+            pending: t(`${p}.pending`),
+            steps,
+          }}
+        />
+      );
+    },
+  });
 }

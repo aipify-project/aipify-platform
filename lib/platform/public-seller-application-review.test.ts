@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  countDedupedApprovedSellers,
   countDedupedSellerApplicationsToReview,
   countPublicSellerApplicationsToReview,
   publicSellerApplicationNeedsReview,
@@ -38,6 +39,39 @@ test("pending review count does not add the same public application and CSP row 
       cspPendingCount: 1,
     }),
     2,
+  );
+});
+
+test("approved seller count includes approved noncertified and does not double-count CSP mirrors", () => {
+  assert.equal(
+    countDedupedApprovedSellers({
+      publicApplications: [
+        { partnerStatus: "approved", email: "seller@example.com" },
+        { partnerStatus: "suspended", email: "other@example.com" },
+      ],
+      cspPartners: [
+        { status: "approved", email: "seller@example.com" },
+        { status: "under_review", email: "third@example.com" },
+      ],
+      cspApprovedCount: 0,
+    }),
+    1,
+  );
+  assert.equal(
+    countDedupedApprovedSellers({
+      publicApplications: [{ partnerStatus: "approved", email: "seller@example.com" }],
+      cspPartners: null,
+      cspApprovedCount: 0,
+    }),
+    1,
+  );
+  assert.equal(
+    countDedupedApprovedSellers({
+      publicApplications: null,
+      cspPartners: null,
+      cspApprovedCount: null,
+    }),
+    null,
   );
 });
 

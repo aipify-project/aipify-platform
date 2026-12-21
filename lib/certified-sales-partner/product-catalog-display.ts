@@ -262,3 +262,34 @@ export function getLocalizedCspCatalogProducts(
 ): CspLocalizedCatalogProduct[] {
   return filterCspCatalogProducts(filter).map((product) => localizeCspCatalogProduct(product, locale));
 }
+
+const SALES_PARTNER_DISPLAY_TITLE = L(
+  "Sales Partner",
+  "Sales Partner",
+  "Sales Partner",
+  "Sales Partner",
+  "Sales Partner",
+  "Sales Partner",
+  "Sales Partner",
+);
+
+/** Customer-facing product name. Unknown keys stay unnamed rather than showing a raw slug. */
+export function cspProductDisplayName(key: string | null | undefined, locale: string): string | null {
+  const productKey = key?.trim() ?? "";
+  if (!productKey) return null;
+  const catalog = CSP_CATALOG_PRODUCTS.find((product) => product.key === productKey);
+  if (catalog) return pickLocale(catalog.title, locale);
+  if (productKey === "sales_partner" || productKey === "sales_partner_commercial") {
+    return pickLocale(SALES_PARTNER_DISPLAY_TITLE, locale);
+  }
+  return null;
+}
+
+export function cspProductDisplayNameMap(locale: string): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const key of [...CSP_CATALOG_PRODUCT_KEYS, "sales_partner", "sales_partner_commercial"]) {
+    const title = cspProductDisplayName(key, locale);
+    if (title) map[key] = title;
+  }
+  return map;
+}

@@ -265,10 +265,14 @@ export function SalesPartnerSellerSalesProductsPanel({
         label: only.displayName,
       };
     }
+    const multiplePrograms =
+      Boolean(aipifyToken) && othersWithToken.length > 0
+        ? true
+        : othersWithToken.length > 1;
     return {
       token: null as string | null,
       channel: null as string | null,
-      ambiguous: true,
+      ambiguous: multiplePrograms,
       label: null as string | null,
     };
   }, [
@@ -559,6 +563,9 @@ export function SalesPartnerSellerSalesProductsPanel({
           <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
             {labels.sellerProductsSubtitle}
           </p>
+          <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">
+            {labels.sellerProductsKompisHint}
+          </p>
         </div>
         {showSellerIntervalToggle && model.rows.length > 0 && !showRecruitment ? (
           <div
@@ -847,7 +854,7 @@ export function SalesPartnerSellerSalesProductsPanel({
                 data-seller-family={productKey}
                 data-seller-company={companyId}
               >
-                <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex min-w-0 items-center gap-3">
                     <AipifyIconTile icon={icon} size={20} variant="compact" />
                     <div className="min-w-0">

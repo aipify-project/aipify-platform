@@ -72,7 +72,7 @@ export default async function SalesPartnerPendingRouteTemplate({ children }: { c
   }
 
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "growthPartners"]);
   const t = createTranslator(dict);
   const statusKey = sellerApplicationVisibleStatusKey(profile.partnerStatus);
   const statusLabel = sellerApplicationDisplayStatusLabel(statusKey, t);

@@ -133,8 +133,8 @@ export function AppCustomerProfilePanel({
     ? { label: labels.applicationUnderReview, tone: "attention" as const, icon: <Hourglass aria-hidden className="h-3.5 w-3.5" /> }
     : view.sellerApplicant && !view.customerBillingLinksVisible
       ? {
-          label: labels.approvedCertificationRequired,
-          tone: "attention" as const,
+          label: labels.unavailable,
+          tone: "neutral" as const,
           icon: <CircleAlert aria-hidden className="h-3.5 w-3.5" />,
         }
       : licenseStatus(view.relationship.license, labels);
@@ -368,11 +368,18 @@ export function AppCustomerProfilePanel({
           >
             <div className="space-y-5">
               <div className={ACCOUNT_PROFILE_FIELD_GRID_CLASS}>
-                <AccountProfileFormField label={labels.workspace} lockReason={labels.readOnlyReason}>
+                  <AccountProfileFormField label={labels.workspace} lockReason={labels.readOnlyReason}>
                   <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
                     {fieldText(view.relationship.workspaceName, labels)}
                   </div>
                 </AccountProfileFormField>
+                {view.sellerApplicant ? (
+                  <AccountProfileFormField label={labels.recruiter} lockReason={labels.readOnlyReason}>
+                    <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
+                      {fieldText(view.relationship.recruiterName, labels)}
+                    </div>
+                  </AccountProfileFormField>
+                ) : null}
                 <AccountProfileFormField label={labels.license} lockReason={labels.readOnlyReason}>
                   <div className="mt-2">
                     <StatusPill label={license.label} icon={license.icon} tone={license.tone} />
@@ -380,7 +387,7 @@ export function AppCustomerProfilePanel({
                 </AccountProfileFormField>
               </div>
               <AccountProfileFormField
-                label={view.sellerApplicant ? labels.registryReference : labels.officialCustomerNumber}
+                label={labels.officialCustomerNumber}
                 lockReason={labels.readOnlyReason}
               >
                 <OfficialCustomerNumberValue
@@ -407,6 +414,13 @@ export function AppCustomerProfilePanel({
                         : labels.unavailable}
                     </div>
                   </AccountProfileFormField>
+                  <AccountProfileFormField label={labels.certification} lockReason={labels.readOnlyReason}>
+                    <div className={ACCOUNT_PROFILE_READONLY_VALUE_CLASS}>
+                      {view.relationship.sellerCertification.value
+                        ? view.relationship.sellerCertification.value
+                        : labels.unavailable}
+                    </div>
+                  </AccountProfileFormField>
                 </>
               ) : null}
               <AccountProfileFormField label={labels.plan} lockReason={labels.readOnlyReason}>
@@ -414,7 +428,9 @@ export function AppCustomerProfilePanel({
                   {view.sellerPendingReview
                     ? labels.applicationUnderReview
                     : view.sellerApplicant && !view.customerBillingLinksVisible
-                      ? labels.approvedCertificationRequired
+                      ? view.relationship.planName.value
+                        ? fieldText(view.relationship.planName, labels)
+                        : labels.unavailable
                       : fieldText(view.relationship.planName, labels)}
                 </div>
               </AccountProfileFormField>

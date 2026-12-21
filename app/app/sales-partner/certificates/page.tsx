@@ -5,13 +5,11 @@ import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-pane
 import { listCallerAcademyCertificates } from "@/lib/certified-sales-partner/academy/caller-certificate";
 import { resolveAcademyLearnerAccess } from "@/lib/certified-sales-partner/academy/learner-access";
 import { buildCspCertificationsLabels } from "@/lib/partners-portal/csp-workspace-labels";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import {
   isMerchantSellerAccess,
   MERCHANT_SELLER_HOME_PATH,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
-import { getDictionary } from "@/lib/i18n/get-dictionary";
-import { getLocale } from "@/lib/i18n/get-locale";
-import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 
@@ -51,13 +49,15 @@ export default async function SalesPartnerCertificatesPage() {
     }
   }
 
-  const locale = await getLocale();
-  const dict = await getDictionary(locale, ["partnersPortal"]);
-  const t = createTranslator(dict);
-  return (
-    <CertifiedSalesPartnerCertificationsPanel
-      labels={buildCspCertificationsLabels(t)}
-      locale={locale}
-    />
-  );
+  return renderAppSellerSection({
+    titleKey: "certificatesTitle",
+    subtitleKey: "certificatesIntro",
+    children: ({ locale, t }) => (
+      <CertifiedSalesPartnerCertificationsPanel
+        labels={buildCspCertificationsLabels(t)}
+        locale={locale}
+        hideHeader
+      />
+    ),
+  });
 }

@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { CertifiedSalesPartnerLinkPanel } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
+import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { SalesPartnerSellerMerchantLinksPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSellerMerchantLinksPanel";
 import {
   isMerchantSellerAccess,
@@ -10,15 +12,22 @@ import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-comme
 import { loadSellerMerchantCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-merchant-catalog-load";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
+import { buildCspLinkLabels } from "@/lib/partners-portal/csp-workspace-labels";
+import { buildLinkGuide } from "@/lib/partners-portal/sales-experience-content";
+import {
+  hasApprovedPersonalSellerHost,
+  renderSellerPageUnavailable,
+} from "@/lib/app/approved-seller-native-host";
 
-/** Personal attribution links — CSP thin-host; commercial uses marketing hub. */
 export default async function SalesPartnerLinksPage() {
   const access = await resolveCommercialPanelAccess();
   if (access.kind === "unauthorized") {
     redirect("/login?next=/app/sales-partner/links");
   }
   if (access.kind === "unavailable" || access.kind === "denied") {
-    return null;
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
 
   if (shouldUseTenantCommercialOwnerSurface(access)) {
@@ -84,6 +93,32 @@ export default async function SalesPartnerLinksPage() {
     );
   }
 
-  const PartnersLinks = (await import("@/app/partners/referrals/links/page")).default;
-  return <PartnersLinks />;
+  return renderAppSellerSection({
+    titleKey: "linksTitle",
+    subtitleKey: "linksIntro",
+    children: ({ locale, t, tApp }) => {
+      const labels = buildCspLinkLabels(t);
+      labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksCreateTitle");
+      labels.howItWorks = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksHowItWorks");
+      labels.existingTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksTitle");
+      labels.existingEmpty = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksEmpty");
+      const guide = buildLinkGuide(t);
+      return (
+        <CertifiedSalesPartnerLinkPanel
+          labels={labels}
+          locale={locale}
+          attribution={{
+            ...guide,
+            title: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksGuideTitle"),
+            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksGuideBody"),
+            recordedTitle: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksRecordedTitle"),
+            recordedBody: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksRecordedBody"),
+            visitsNote: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksVisitsNote"),
+            flowTitle: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksFlowTitle"),
+            flowBody: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksFlowBody"),
+          }}
+        />
+      );
+    },
+  });
 }

@@ -62,7 +62,15 @@
     "sellerApplicationPendingProgram": "Wniosek sprzedawcy",
     "sellerApplicationPendingStatus": "W trakcie rozpatrywania",
     "accountType": "Typ konta:",
-    "sellerApplicantAccountType": "Kandydat na sprzedawcę"
+    "sellerApplicantAccountType": "Kandydat na sprzedawcę",
+    "sellerAccountType": "Sprzedawca",
+    "sellerStatusApproved": "Zatwierdzony",
+    "sellerStatusCertificationRequired": "Zatwierdzony – wymagana certyfikacja",
+    "sellerStatus": "Status sprzedawcy:",
+    "sellerCertification": "Certyfikacja:",
+    "sellerCertificationRemaining": "Pozostało",
+    "sellerCertificationComplete": "Ukończona",
+    "sellerStatusBlocked": "Zablokowany"
   },
   "branding": {
     "pulseLabel": "Symbol platformy Aipify"
@@ -328,6 +336,21 @@
     "saveFailed": "Nie udało się zapisać kraju. Spróbuj ponownie.",
     "legalCountryNote": "Wybór kraju służy do przekazania odpowiednich wskazówek. Aipify nie rejestruje firmy w Twoim imieniu.",
     "disclaimer": "To są informacje ogólne. Podejmujesz własne decyzje i możesz skorzystać z kwalifikowanej pomocy. Aipify nie rejestruje firm i nie składa wniosków do urzędów.",
-    "norwayHint": "W Norwegii możesz sprawdzić jednoosobową działalność i inne odpowiednie formy działalności w oficjalnych serwisach, takich jak Altinn i Brønnøysund Register Centre."
+    "norwayHint": "W Norwegii możesz sprawdzić jednoosobową działalność i inne odpowiednie formy działalności w oficjalnych serwisach, takich jak Altinn i Brønnøysund Register Centre.",
+    "sellerApprovedTitle": "Zostałeś zatwierdzony jako sprzedawca",
+    "sellerApprovedBody": "Ukończ wymagane szkolenie Academy i certyfikację, aby otworzyć prawa sprzedaży.",
+    "sellerApprovedCta": "Otwórz Academy",
+    "homeApprovedTitle": "Gratulacje, {name}!",
+    "homeApprovedTitleFallback": "Gratulacje!",
+    "homeApprovedBody": "Zostałeś zatwierdzony jako sprzedawca w {company}. Ukończ wymagane szkolenie sprzedażowe i certyfikację, aby móc rozpocząć sprzedaż.",
+    "homeApprovedCta": "Otwórz Academy",
+    "homeApprovedContext": "Zatwierdzony sprzedawca",
+    "sellerPanelTitle": "Panel sprzedawcy",
+    "sellerPanelDescription": "Podsumowanie zarejestrowanej sprzedaży i prowizji z panelu sprzedawcy.",
+    "openSellerPanel": "Otwórz panel sprzedawcy",
+    "recruiter": "Firma rekrutująca",
+    "certification": "Certyfikacja",
+    "certificationComplete": "Ukończona",
+    "certificationRemaining": "Pozostało"
   }
 }

@@ -75,7 +75,15 @@
     "sellerApplicationPendingProgram": "Solicitud de vendedor",
     "sellerApplicationPendingStatus": "En revisión",
     "accountType": "Tipo de cuenta:",
-    "sellerApplicantAccountType": "Solicitante de vendedor"
+    "sellerApplicantAccountType": "Solicitante de vendedor",
+    "sellerAccountType": "Vendedor",
+    "sellerStatusApproved": "Aprobado",
+    "sellerStatusCertificationRequired": "Aprobado – se requiere certificación",
+    "sellerStatus": "Estado de vendedor:",
+    "sellerCertification": "Certificación:",
+    "sellerCertificationRemaining": "Pendiente",
+    "sellerCertificationComplete": "Completada",
+    "sellerStatusBlocked": "Bloqueado"
   },
   "branding": {
     "pulseLabel": "Símbolo de la plataforma Aipify"
@@ -328,6 +336,21 @@
     "saveFailed": "No se pudo guardar el país. Inténtelo de nuevo.",
     "legalCountryNote": "La elección de país se usa para ofrecerte orientación relevante. Aipify no registra la empresa en tu nombre.",
     "disclaimer": "Esta es información general. Usted toma sus propias decisiones y puede buscar ayuda cualificada. Aipify no registra empresas ni envía solicitudes a las autoridades.",
-    "norwayHint": "En Noruega puede consultar la empresa unipersonal y otras formas empresariales pertinentes a través de servicios oficiales como Altinn y el Registro de Brønnøysund."
+    "norwayHint": "En Noruega puede consultar la empresa unipersonal y otras formas empresariales pertinentes a través de servicios oficiales como Altinn y el Registro de Brønnøysund.",
+    "sellerApprovedTitle": "Estás aprobado como vendedor",
+    "sellerApprovedBody": "Completa la formación y la certificación de Academy necesarias para abrir los derechos de venta.",
+    "sellerApprovedCta": "Abrir Academy",
+    "homeApprovedTitle": "Enhorabuena, {name}!",
+    "homeApprovedTitleFallback": "Enhorabuena!",
+    "homeApprovedBody": "Ya estás aprobado como vendedor de {company}. Completa la formación comercial y la certificación necesarias para poder empezar a vender.",
+    "homeApprovedCta": "Abrir Academy",
+    "homeApprovedContext": "Vendedor aprobado",
+    "sellerPanelTitle": "Panel de vendedor",
+    "sellerPanelDescription": "Resumen de ventas registradas y comisiones del panel de vendedor.",
+    "openSellerPanel": "Abrir panel de vendedor",
+    "recruiter": "Empresa reclutadora",
+    "certification": "Certificación",
+    "certificationComplete": "Completada",
+    "certificationRemaining": "Pendiente"
   }
 }

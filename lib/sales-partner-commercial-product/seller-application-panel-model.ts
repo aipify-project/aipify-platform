@@ -20,7 +20,7 @@ export function publicSellerPendingReview(profile: PublicSellerCanonicalProfile)
   if (publicSellerRegistryCancelled(profile)) return false;
   const status = (profile.partnerStatus ?? "").toLowerCase();
   if (BLOCKED.has(status)) return false;
-  return !["approved", "active", "certified"].includes(status);
+  return !["approved", "active", "certified", "in_academy"].includes(status);
 }
 
 export function sellerApplicationPanelView(profile: PublicSellerCanonicalProfile) {

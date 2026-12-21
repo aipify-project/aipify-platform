@@ -5,6 +5,7 @@ import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import {
   mapScopeStatusLabel,
   type CustomerMembershipSummary,
+  type CustomerPersonalSellerScope,
   type CustomerSalesPartnerScope,
   type CustomerSalesScope,
   type CustomerSupportScope,
@@ -23,6 +24,16 @@ export type Customer360ScopeLabels = {
   memberNeverLoggedIn: string;
   membersUnavailable: string;
   membersEmpty: string;
+  personalSellerTitle: string;
+  personalSellerIntro: string;
+  personalSellerNone: string;
+  personalSellerUnavailable: string;
+  personalSellerReference: string;
+  personalSellerStatus: string;
+  personalSellerCertification: string;
+  personalSellerOpen: string;
+  personalSellerStatuses: Record<string, string>;
+  personalSellerCertifications: Record<string, string>;
   salesMerchantTitle: string;
   salesMerchantIntro: string;
   salesPlan: string;
@@ -129,6 +140,65 @@ export function Customer360MembersPanel({
           </table>
         </div>
       )}
+    </div>
+  );
+}
+
+export function Customer360PersonalSellerPanel({
+  scope,
+  labels,
+}: {
+  scope: CustomerPersonalSellerScope | null;
+  labels: Customer360ScopeLabels;
+}) {
+  if (!scope || scope.readState === "unavailable") {
+    return <p className="text-sm text-slate-600 dark:text-slate-300">{labels.personalSellerUnavailable}</p>;
+  }
+  if (scope.readState === "none") {
+    return <p className="text-sm text-slate-600 dark:text-slate-300">{labels.personalSellerNone}</p>;
+  }
+  return (
+    <div className="space-y-2">
+      <p className="text-sm text-slate-600 dark:text-slate-300">{labels.personalSellerIntro}</p>
+      <dl className="grid gap-2 sm:grid-cols-2">
+        <div>
+          <dt className="text-xs uppercase tracking-wide text-slate-500">{labels.personalSellerReference}</dt>
+          <dd className="font-medium text-slate-900 dark:text-slate-100">
+            {scope.applicationReference ?? labels.notAvailable}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs uppercase tracking-wide text-slate-500">{labels.personalSellerStatus}</dt>
+          <dd>
+            <AipifyStatusBadge
+              label={mapScopeStatusLabel(
+                scope.partnerStatus,
+                labels.personalSellerStatuses,
+                labels.notAvailable,
+              )}
+              kind={scope.partnerStatus === "approved" || scope.partnerStatus === "certified" || scope.partnerStatus === "active" ? "verified" : "waiting"}
+            />
+          </dd>
+        </div>
+        <div>
+          <dt className="text-xs uppercase tracking-wide text-slate-500">{labels.personalSellerCertification}</dt>
+          <dd className="font-medium text-slate-900 dark:text-slate-100">
+            {mapScopeStatusLabel(
+              scope.certificationStatus,
+              labels.personalSellerCertifications,
+              labels.notAvailable,
+            )}
+          </dd>
+        </div>
+      </dl>
+      {scope.profileId ? (
+        <a
+          href={`/platform/sellers/applications/${encodeURIComponent(scope.profileId)}`}
+          className="inline-flex text-sm font-semibold text-violet-700 hover:underline"
+        >
+          {labels.personalSellerOpen}
+        </a>
+      ) : null}
     </div>
   );
 }

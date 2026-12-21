@@ -19,7 +19,7 @@ import {
 } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
 import { AipifyAlert, AipifyCard, AipifyTabs } from "./design";
 
-type Props = { labels: PartnersPortalMessagesLabels; locale: string };
+type Props = { labels: PartnersPortalMessagesLabels; locale: string; hideHeader?: boolean };
 
 type MessageRow = {
   id: string;
@@ -59,7 +59,7 @@ function initialsFor(direction: string, labels: PartnersPortalMessagesLabels): s
  * Own sent messages are never counted as unread.
  * Support tickets are a separate surface — never mixed into this inbox.
  */
-export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
+export function PartnersMessagesCenterPanel({ labels, locale, hideHeader = false }: Props) {
   const [phase, setPhase] = useState<Phase>("loading");
   const [messages, setMessages] = useState<MessageRow[]>([]);
   const [folder, setFolder] = useState<Folder>("inbox");
@@ -339,10 +339,12 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#1E293B]">{labels.title}</h1>
-        <p className="mt-2 max-w-3xl text-sm text-[#64748B]">{labels.subtitle}</p>
-      </div>
+      {hideHeader ? null : (
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1E293B]">{labels.title}</h1>
+          <p className="mt-2 max-w-3xl text-sm text-[#64748B]">{labels.subtitle}</p>
+        </div>
+      )}
 
       {phase === "loading" ? <AipifyLoader centered size="sm" /> : null}
 

@@ -14,6 +14,7 @@ import type { FoundationAttentionItem } from "@/lib/app/foundation-home-attentio
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
 import { catalogHref } from "@/lib/app-portal/customer-catalog/presentation";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
+import { LocalHomeWelcome } from "@/components/app/foundation/LocalHomeWelcome";
 
 export type AppFoundationDashboardLabels = {
   eyebrow: string;
@@ -90,7 +91,6 @@ export type AppFoundationDashboardProps = {
   labels: AppFoundationDashboardLabels;
   organizationName: string | null;
   profileName: string | null;
-  greetingPeriod: "morning" | "afternoon" | "evening";
   websiteKompisAvailable: boolean | null;
   kompisBedriftAvailable: boolean | null;
   planLabel: string | null;
@@ -100,6 +100,13 @@ export type AppFoundationDashboardProps = {
   helpHref: string;
   hideCustomerBillingActions?: boolean;
   pendingSellerApplication?: {
+    title: string;
+    body: string;
+    cta: string;
+    href: string;
+    contextLabel: string;
+  } | null;
+  approvedSellerHome?: {
     title: string;
     body: string;
     cta: string;
@@ -129,7 +136,6 @@ export function AppFoundationDashboard({
   labels,
   organizationName,
   profileName,
-  greetingPeriod,
   websiteKompisAvailable,
   kompisBedriftAvailable,
   planLabel,
@@ -139,22 +145,8 @@ export function AppFoundationDashboard({
   helpHref,
   hideCustomerBillingActions = false,
   pendingSellerApplication = null,
+  approvedSellerHome = null,
 }: AppFoundationDashboardProps) {
-  const greeting =
-    greetingPeriod === "morning"
-      ? labels.greetingMorning
-      : greetingPeriod === "afternoon"
-        ? labels.greetingAfternoon
-        : labels.greetingEvening;
-
-  const person = profileName?.trim() || null;
-  const org = organizationName?.trim() || null;
-  const welcome = person
-    ? labels.welcomePersonNamed.replace("{name}", person).replace("{greeting}", greeting)
-    : org
-      ? labels.welcomeNamed.replace("{organization}", org)
-      : labels.welcomeGeneric;
-
   const webCard = webHomeCardState(websiteKompisAvailable);
   const bedriftCard = bedriftHomeCardState(kompisBedriftAvailable);
   const webStatus =
@@ -170,8 +162,10 @@ export function AppFoundationDashboard({
         ? { label: labels.statusUnavailable, tone: "slate" as const }
         : { label: labels.dataUnavailable, tone: "slate" as const };
 
-  const contextBits = pendingSellerApplication
-    ? [pendingSellerApplication.contextLabel]
+  const org = organizationName?.trim() || null;
+  const sellerHomeCard = pendingSellerApplication ?? approvedSellerHome;
+  const contextBits = sellerHomeCard
+    ? [sellerHomeCard.contextLabel]
     : [org || labels.orgFallback, planLabel].filter(Boolean);
   const attentionCtaHref =
     webCard === "open"
@@ -184,7 +178,13 @@ export function AppFoundationDashboard({
         <AppWorkspaceHero
           eyebrow={labels.eyebrow}
           title={labels.title}
-          description={welcome}
+          description={
+            <LocalHomeWelcome
+              profileName={profileName}
+              organizationName={organizationName}
+              labels={labels}
+            />
+          }
           contextLabel={contextBits.join(" · ")}
           status={
             licenseStatusLabel
@@ -193,15 +193,34 @@ export function AppFoundationDashboard({
           }
         />
 
-        {pendingSellerApplication ? (
-          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5" role="status">
-            <h2 className="text-base font-semibold text-amber-950">{pendingSellerApplication.title}</h2>
-            <p className="mt-2 text-sm text-amber-900">{pendingSellerApplication.body}</p>
+        {sellerHomeCard ? (
+          <section
+            className={`rounded-2xl border p-5 ${
+              pendingSellerApplication
+                ? "border-amber-200 bg-amber-50"
+                : "border-[color:var(--aipify-border)] bg-white"
+            }`}
+            role="status"
+          >
+            <h2
+              className={`text-base font-semibold ${
+                pendingSellerApplication ? "text-amber-950" : "text-[color:var(--aipify-text-primary)]"
+              }`}
+            >
+              {sellerHomeCard.title}
+            </h2>
+            <p
+              className={`mt-2 text-sm ${
+                pendingSellerApplication ? "text-amber-900" : "text-[color:var(--aipify-text-secondary)]"
+              }`}
+            >
+              {sellerHomeCard.body}
+            </p>
             <Link
-              href={pendingSellerApplication.href}
+              href={sellerHomeCard.href}
               className="mt-4 inline-flex rounded-[var(--app-radius-md)] bg-[image:var(--app-primary-gradient)] px-4 py-2 text-sm font-medium text-white"
             >
-              {pendingSellerApplication.cta}
+              {sellerHomeCard.cta}
             </Link>
           </section>
         ) : null}
@@ -297,7 +316,7 @@ export function AppFoundationDashboard({
                 </li>
               ))}
             </ul>
-          ) : pendingSellerApplication ? null : (
+          ) : sellerHomeCard || webCard === "unknown" || bedriftCard === "unknown" ? null : (
             <AppEmptyState
               variant="compact"
               title={labels.attentionEmptyTitle}

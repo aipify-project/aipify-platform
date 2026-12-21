@@ -20,7 +20,7 @@ import {
 } from "@/lib/app-workspace-dashboard/ticket-summary";
 import { StatusGlyph } from "@/components/app/design/StatusGlyph";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
-import { formatPlatformDateTimeClock } from "@/lib/platform-presentation-quality";
+import { LocalLastUpdated } from "@/components/app/workspace-dashboard/LocalLastUpdated";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
 
 export type WorkspaceDashboardPanelProps = {
@@ -141,14 +141,14 @@ export function WorkspaceDashboardPanel({
 }: WorkspaceDashboardPanelProps) {
   const contextBits = bundle.pendingSellerApplication
     ? [labels.pendingOrgLabel]
-    : [bundle.organizationName, bundle.planLabel].filter(Boolean);
-  const generatedLabel = formatPlatformDateTimeClock(bundle.generatedAt, {
-    locale,
-    emptyFallback: labels.notAvailable,
-    invalidFallback: labels.notAvailable,
-  });
+    : bundle.personalSellerContext
+      ? [bundle.organizationName, labels.approvedSellerContext].filter(Boolean)
+      : [bundle.organizationName, bundle.planLabel].filter(Boolean);
   const modulesEmpty = workspaceModulesAreEmpty(bundle.modules);
-  const showPartner = shouldShowPartnerSection(bundle.partner.availability);
+  const showPartner =
+    shouldShowPartnerSection(bundle.partner.availability) || bundle.personalSellerContext;
+  const sellerPanelHref =
+    bundle.partner.partnerHref ?? (bundle.personalSellerContext ? "/app/sales-partner" : null);
   const ticketsPartial = ticketCountsArePartial(bundle.tickets);
 
   return (
@@ -162,6 +162,10 @@ export function WorkspaceDashboardPanel({
           status={
             bundle.pendingSellerApplication
               ? { label: labels.pendingSellerTitle, tone: "amber" }
+              : bundle.approvedSellerTraining
+                ? { label: labels.approvedSellerStatus, tone: "amber" }
+              : bundle.personalSellerContext && bundle.licenseStatusLabel
+                ? { label: bundle.licenseStatusLabel, tone: bundle.licenseStatusTone }
               : bundle.licenseStatusLabel
                 ? { label: bundle.licenseStatusLabel, tone: bundle.licenseStatusTone }
                 : undefined
@@ -179,7 +183,12 @@ export function WorkspaceDashboardPanel({
         ) : null}
 
         <p className="text-sm text-[var(--app-text-muted)]">
-          {labels.lastUpdated}: {generatedLabel}
+          {labels.lastUpdated}:{" "}
+          <LocalLastUpdated
+            value={bundle.generatedAt}
+            locale={locale}
+            emptyFallback={labels.notAvailable}
+          />
         </p>
 
         <section className="space-y-3" aria-labelledby="workspace-summary-heading">
@@ -251,7 +260,7 @@ export function WorkspaceDashboardPanel({
                 );
               })}
             </ul>
-          ) : bundle.pendingSellerApplication ? null : (
+          ) : bundle.pendingSellerApplication || bundle.personalSellerContext ? null : (
             <AppEmptyState
               variant="compact"
               title={labels.attentionEmptyTitle}
@@ -413,11 +422,11 @@ export function WorkspaceDashboardPanel({
                             </span>
                           </span>
                           <span className="shrink-0 text-xs text-[var(--app-text-muted)]">
-                            {formatPlatformDateTimeClock(ticket.updatedAt, {
-                              locale,
-                              emptyFallback: labels.notAvailable,
-                              invalidFallback: labels.notAvailable,
-                            })}
+                            <LocalLastUpdated
+                              value={ticket.updatedAt}
+                              locale={locale}
+                              emptyFallback={labels.notAvailable}
+                            />
                           </span>
                         </Link>
                       </li>
@@ -434,10 +443,10 @@ export function WorkspaceDashboardPanel({
           <section className="space-y-3" aria-labelledby="workspace-partner-heading">
             <div>
               <h2 id="workspace-partner-heading" className="text-lg font-semibold text-[var(--app-text)]">
-                {labels.partnerTitle}
+                {bundle.personalSellerContext ? labels.sellerPanelTitle : labels.partnerTitle}
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-[var(--app-text-muted)]">
-                {labels.partnerDescription}
+                {bundle.personalSellerContext ? labels.sellerPanelDescription : labels.partnerDescription}
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -466,9 +475,9 @@ export function WorkspaceDashboardPanel({
                 iconPath="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
               />
             </div>
-            {bundle.partner.partnerHref ? (
-              <Link href={bundle.partner.partnerHref} className={BTN_PRIMARY}>
-                {labels.openPartner}
+            {sellerPanelHref ? (
+              <Link href={sellerPanelHref} className={BTN_PRIMARY}>
+                {bundle.personalSellerContext ? labels.openSellerPanel : labels.openPartner}
               </Link>
             ) : null}
           </section>

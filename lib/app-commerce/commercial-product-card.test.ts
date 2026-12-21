@@ -47,6 +47,8 @@ const plans = read("components/app/catalog/ProductStorePlans.tsx");
 assert.match(plans, /sellerView/);
 assert.match(plans, /sellerPricingNote/);
 assert.match(plans, /if \(sellerView\) return/);
+assert.match(plans, /planSavingsText && activeInterval === "year"/);
+assert.doesNotMatch(plans, /activeInterval === "month" \|\| activeInterval === "year"/);
 
 const marketplace = read("lib/product-catalog/marketplace-readiness-contract.ts");
 assert.match(marketplace, /aipify\.catalog\.provider_scoped\.read\.v1/);

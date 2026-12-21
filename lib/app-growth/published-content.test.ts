@@ -108,7 +108,7 @@ assert.equal(
 );
 assert.equal(
   resolveAppGrowthSellerState({ found: true, partnerStatus: "certified", certificationStatus: "pending" }),
-  "pending",
+  "approved",
 );
 assert.equal(
   resolveAppGrowthSellerState({ found: true, partnerStatus: "approved", certificationStatus: "certified" }),
@@ -120,7 +120,11 @@ assert.equal(
 );
 assert.equal(
   resolveAppGrowthSellerState({ found: true, partnerStatus: "approved", certificationStatus: "expired" }),
-  "pending",
+  "approved",
+);
+assert.equal(
+  resolveAppGrowthSellerState({ found: true, partnerStatus: "approved", certificationStatus: "pending" }),
+  "approved",
 );
 assert.equal(resolveAppGrowthSellerState({ found: true, partnerStatus: "suspended" }), "blocked");
 assert.equal(sellerAcademyCtaOpen({ found: true, partnerStatus: "certification_required" }), false);
@@ -136,6 +140,7 @@ const growthKeys = [
   "sellerBody",
   "sellerCta",
   "sellerPendingTitle",
+  "sellerApprovedTitle",
   "productTitle",
   "productCta",
   "countryTitle",

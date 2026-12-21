@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { loadCommercialSalesPartnerPage } from "@/lib/sales-partner-commercial-product/load-commercial-page";
 import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { createClient } from "@/lib/supabase/server";
+import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
 import { getTenantSellerMessagesPanelLabels } from "@/lib/tenant-seller-messages/panel-labels";
 import { resolveTenantSellerMessagesContext } from "@/lib/tenant-seller-messages/resolve-context";
 
@@ -17,8 +18,25 @@ import { resolveTenantSellerMessagesContext } from "@/lib/tenant-seller-messages
  */
 export default async function SalesPartnerMessagesPage() {
   const ctx = await loadCommercialSalesPartnerPage();
+  const { hasApprovedPersonalSellerHost, renderSellerPageUnavailable } = await import(
+    "@/lib/app/approved-seller-native-host"
+  );
   if (ctx.mode === "unauthorized") {
-    redirect("/login?next=/app/sales-partner/messages");
+    const supabase = await createClient();
+    const user = await getAuthenticatedUserFromSession(supabase);
+    if (!user) {
+      redirect("/login?next=/app/sales-partner/messages");
+    }
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
+  } else if (
+    ctx.mode === "temporarily_unavailable" ||
+    ctx.mode === "activation_pending"
+  ) {
+    if (!(await hasApprovedPersonalSellerHost())) {
+      return renderSellerPageUnavailable();
+    }
   }
   if (ctx.mode === "tenant_seller") {
     const locale = await getLocale();
@@ -39,12 +57,31 @@ export default async function SalesPartnerMessagesPage() {
       </div>
     );
   }
-  if (ctx.mode === "csp") {
-    const PartnersMessages = (await import("@/app/partners/account/messages/page")).default;
-    return <PartnersMessages />;
+  if (
+    ctx.mode === "csp" ||
+    ctx.mode === "unauthorized" ||
+    ctx.mode === "temporarily_unavailable" ||
+    ctx.mode === "activation_pending"
+  ) {
+    const { PartnersMessagesCenterPanel } = await import(
+      "@/components/partners-portal/PartnersMessagesCenterPanel"
+    );
+    const { renderAppSellerSection } = await import("@/lib/app/render-app-seller-section");
+    const { buildPartnersPortalMessagesLabels } = await import("@/lib/partners-portal/shell-labels");
+    return renderAppSellerSection({
+      titleKey: "messagesTitle",
+      subtitleKey: "messagesIntro",
+      children: ({ locale, t }) => (
+        <PartnersMessagesCenterPanel
+          locale={locale}
+          labels={buildPartnersPortalMessagesLabels(t)}
+          hideHeader
+        />
+      ),
+    });
   }
   if (ctx.mode !== "tenant_commercial") {
-    return null;
+    return renderSellerPageUnavailable();
   }
 
   const locale = await getLocale();

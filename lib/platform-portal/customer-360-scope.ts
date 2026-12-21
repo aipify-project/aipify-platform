@@ -22,6 +22,14 @@ export type CustomerMembershipSummary = {
   members: CustomerMembershipRow[];
 };
 
+export type CustomerPersonalSellerScope = {
+  readState: "ready" | "unavailable" | "none";
+  profileId: string | null;
+  applicationReference: string | null;
+  partnerStatus: string | null;
+  certificationStatus: string | null;
+};
+
 export type CustomerSalesPartnerScope = {
   readState: "ready" | "unavailable" | "not_licensed";
   status: string | null;
@@ -121,6 +129,16 @@ export function mapScopeStatusLabel(
 
 export function unavailableMembershipSummary(): CustomerMembershipSummary {
   return { readState: "unavailable", registeredCount: null, activeCount: null, members: [] };
+}
+
+export function unavailablePersonalSellerScope(): CustomerPersonalSellerScope {
+  return {
+    readState: "unavailable",
+    profileId: null,
+    applicationReference: null,
+    partnerStatus: null,
+    certificationStatus: null,
+  };
 }
 
 export function unavailableSalesPartnerScope(): CustomerSalesPartnerScope {

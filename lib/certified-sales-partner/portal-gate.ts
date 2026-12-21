@@ -9,6 +9,8 @@
  *  - `ready`           — approved partner workspace
  */
 
+import { looksLikeUpstreamGatewayFailure } from "./sanitize-customer-error-detail";
+
 export type CspPendingStatus = "under_review" | "needs_information" | "rejected" | "suspended";
 
 export type CspPortalGate =
@@ -45,10 +47,15 @@ const NOT_REGISTERED_CODES = new Set(["partner_not_found", "no_partner", "not_re
 export function classifyCspPortalResponse(httpStatus: number, body: unknown): CspPortalGate {
   const b = rec(body);
   const error = typeof b.error === "string" ? b.error.trim().toLowerCase() : "";
-  const detail = typeof b.detail === "string" && b.detail ? b.detail : error || null;
+  const rawDetail = typeof b.detail === "string" && b.detail ? b.detail : error || null;
+  const gatewayFailure = looksLikeUpstreamGatewayFailure({
+    status: httpStatus,
+    detail: rawDetail,
+  });
 
   if (httpStatus === 401 || error === "unauthorized") return { kind: "unauthorized" };
   if (NOT_REGISTERED_CODES.has(error) && b.backend_ready !== false) return { kind: "not_registered" };
+  if (gatewayFailure) return { kind: "error", detail: null };
   if (httpStatus === 503 || b.backend_ready === false) {
     return { kind: "backend_closed", detail: null };
   }
