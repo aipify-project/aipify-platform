@@ -160,6 +160,11 @@ for (const file of [
   "app/app/account/integrations/page.tsx",
   "app/app/learning-center/page.tsx",
   "app/app/settings/assistant-identity/page.tsx",
+  "app/app/dashboard/page.tsx",
+  "app/app/website-kompis/layout.tsx",
+  "app/app/settings/page.tsx",
+  "app/app/settings/security/page.tsx",
+  "app/app/settings/two-factor/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);

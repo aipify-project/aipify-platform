@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { CustomerSettingsCenterPanel } from "@/components/app/settings/CustomerSettingsCenterPanel";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { buildOperativeSettingsCategories } from "@/lib/app/settings/build-operative-settings-categories";
@@ -21,7 +22,7 @@ export const dynamic = "force-dynamic";
 export default async function SettingsPage() {
   const locale = await getLocale();
   const dict = {
-    ...(await getCustomerAppDictionaryForSplits(locale, ["settings"])),
+    ...(await getCustomerAppDictionaryForSplits(locale, ["settings", "portalStructure"])),
     ...(await getDictionary(locale, ["presence", "shell"])),
   };
   const t = createTranslator(dict, { locale });
@@ -34,8 +35,15 @@ export default async function SettingsPage() {
       redirect("/login?next=/app/settings");
     }
     // Deny before panel render — no protected content flash.
+    const deniedAskKompis = t("customerApp.portalStructure.knowledge.askCompanion");
     return (
       <div className={AppLayoutClasses.page}>
+        <div className="mb-4 flex justify-end">
+          <HomeKompisHelpButton
+            label={deniedAskKompis}
+            query={`${deniedAskKompis}: ${t(`${p}.organizationSettingsAccess.deniedTitle`)}`}
+          />
+        </div>
         <PlatformEmptyState
           title={t(`${p}.organizationSettingsAccess.deniedTitle`)}
           message={t(`${p}.organizationSettingsAccess.deniedBody`)}
@@ -71,7 +79,16 @@ export default async function SettingsPage() {
     lookupDictionaryString(dict, `${p}.subtitle`) ??
     t(`${p}.subtitle`);
 
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
+
   return (
+    <div className="space-y-4">
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${title}`}
+        />
+      </div>
     <CustomerSettingsCenterPanel
       labels={{
         title,
@@ -104,5 +121,6 @@ export default async function SettingsPage() {
         openMenu: t("shell.languageSelector.openMenu"),
       }}
     />
+    </div>
   );
 }

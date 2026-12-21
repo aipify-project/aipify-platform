@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { TwoFactorSetupPanel } from "@/components/app/two-factor";
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
@@ -10,9 +11,10 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function TwoFactorSettingsPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "twoFactor");
+  const dict = await getCustomerAppDictionaryForModule(locale, "twoFactor", ["portalStructure"]);
   const authDict = await getDictionary(locale, ["auth"]);
   const t = createTranslator(dict);
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
   const tAuth = createTranslator(authDict);
   const p = "customerApp.twoFactor";
   const settingsLabel =
@@ -23,6 +25,12 @@ export default async function TwoFactorSettingsPage() {
 
   return (
     <div className={`${AppLayoutClasses.page} space-y-6`}>
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t(`${p}.title`)}`}
+        />
+      </div>
       <div>
         <p className="text-sm font-medium text-aipify-text-secondary">
           <Link href="/app/settings" className="hover:text-violet-700">

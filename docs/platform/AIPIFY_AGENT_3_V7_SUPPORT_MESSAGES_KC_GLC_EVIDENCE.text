@@ -135,6 +135,7 @@ Assistant confirmation replies use the session locale. Platform Email Studio and
 Production YES pack hashes were reconfirmed: 27 candidate files matched, none missing. Production SQL remains unapplied.
 APP profile opens Kompis with the visible profile title.
 APP account preferences, notifications, and integrations, Learning Center, and assistant identity settings open Kompis with the visible page title.
+APP workspace dashboard, settings, security, two-factor, and Kompis Web operator surfaces open Kompis with the visible page or product title. Public Website Kompis visitor files stay frozen.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
