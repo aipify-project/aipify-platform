@@ -37,6 +37,11 @@ test("training client loads eligible catalog and certificate share", () => {
   assert.match(hub, /certifiedSalesPendingAccess/);
   assert.match(hub, /dispatchOpenKompis/);
   assert.match(hub, /sanitizeSellerAcademyReturnTo/);
+  assert.match(hub, /kompis_web\.svg/);
+  assert.match(hub, /kompis_bedrift\.svg/);
+  assert.match(hub, /sales_partner\.svg/);
+  assert.match(hub, /course\.artworkUrl \|\|/);
+  assert.doesNotMatch(hub, /const art = course\.artworkUrl \|\| null/);
   assert.match(
     read("components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx"),
     /buildSellerAcademyHref/,
