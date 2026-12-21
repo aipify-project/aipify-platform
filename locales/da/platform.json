@@ -8632,7 +8632,7 @@
     },
     "academy": {
       "title": "Academy og tests",
-      "subtitle": "Se Akademiforsøg og certificeringer. Spørgsmålsbanken ligger i partnerappen."
+      "subtitle": "Se Akademiforsøg og certificeringer for Aipifys sælgerkurser."
     },
     "materials": {
       "title": "Markedsføringsmateriale",
@@ -8943,7 +8943,7 @@
       "academyEmptyTitle": "Ingen tal for tests eller certificeringer fra Core endnu",
       "academyEmptyBody": "Core rapporterer ikke testforsøg eller certificeringer i platformsoversigten endnu. Vi viser hellere ingenting end skønnede tal.",
       "academyNoteTitle": "Hvor testene administreres",
-      "academyNoteBody": "Spørgsmålsbanken og lektionerne ligger indtil videre i partnerappen. De flyttes til Core, når spørgsmålene er lagt ind der. Denne side er skrivebeskyttet.",
+      "academyNoteBody": "Aipifys sælgerkurser, eksamener og certifikater administreres i Academy Studio. Denne oversigt er skrivebeskyttet.",
       "partnerStatus": {
         "registered": "Registreret",
         "under_review": "Under gennemgang",
@@ -9007,11 +9007,11 @@
       "nextPage": "Næste",
       "academyCatalogTitle": "Produkter og certificering",
       "academyTotalsNote": "Tallene ovenfor er de totaler, Core rapporterede. De er ikke opdelt pr. produkt.",
-      "academyWebStatus": "Eksisterende Academy-forløb. Spørgsmålene ligger i partnerappen.",
-      "academyBedriftStatus": "Et separat certificeringsforløb er ikke gemt på denne post.",
+      "academyWebStatus": "Sælgerkursus for Kompis Web. Åbn Academy Studio for at gennemgå offentliggørelse og spørgsmål.",
+      "academyBedriftStatus": "Sælgerkursus for Kompis Bedrift. Åbn Academy Studio for at gennemgå offentliggørelse og spørgsmål.",
       "academyVoiceStatus": "Fremtidigt produkt. Ingen salgslinks eller certificering er aktiv.",
       "academyVoiceTitle": "Aipify Voice",
-      "academyGenericStatus": "Certificering for dette produkt rapporteres ikke separat.",
+      "academyGenericStatus": "Åbn Academy Studio for at gennemgå sælgerkurset for dette produkt.",
       "academyNotForSellers": "Ikke offentliggjort for sælgere.",
       "registerColImage": "Mark",
       "registerColName": "Product",
@@ -9070,7 +9070,9 @@
       "ratesStatNeedsSetup": "Mangler provisionsopsætning",
       "filterAllStatuses": "Alle statusser",
       "filterConfigured": "Konfigureret",
-      "filterNeedsSetup": "Mangler opsætning"
+      "filterNeedsSetup": "Mangler opsætning",
+      "academySalesPartnerStatus": "Sælgerkursus for Sales Partner. Åbn Academy Studio for at gennemgå offentliggørelse og spørgsmål.",
+      "academyOpenStudio": "Åbn Academy Studio"
     },
     "drawer": {
       "title": "Ansøgningsdetaljer",
@@ -11472,7 +11474,7 @@
     "chapterBody": "Kapiteltekst",
     "chapterType": "Kapiteltype",
     "chapterMinutes": "Minutter",
-    "chapterImageUrl": "Billede-URL",
+    "chapterImageUrl": "Eller indsæt en billed-URL",
     "chapterImageAlt": "Alternativ billedtekst",
     "chapterImageCaption": "Billedtekst",
     "chapterVideoUrl": "Video-URL",
@@ -11514,6 +11516,27 @@
     "settingsLanguages": "Kursussprog",
     "settingsCertificationCourses": "Certificeringskurser",
     "settingsIssuerReady": "Virksomhedsoplysningerne er klar til certifikater.",
-    "settingsIssuerIncomplete": "Tilføj de manglende virksomhedsoplysninger, før certifikater kan udstedes."
+    "settingsIssuerIncomplete": "Tilføj de manglende virksomhedsoplysninger, før certifikater kan udstedes.",
+    "selectProduct": "Produkt",
+    "productFirstHelp": "Vælg produktet først. Produktet skal tilhøre udstederen af dette kursus.",
+    "passMarkLabel": "Beståetgrænse",
+    "questionCountLabel": "Eksamensspørgsmål",
+    "questionCountHelp": "Angiv hvor mange spørgsmål eksamen skal trække fra kursbanken. Bankstørrelsen vises separat. Et udkast kan gemmes, før banken er færdig.",
+    "openOwnProducts": "Åbn produktregister",
+    "noProductsForCourse": "Tilføj og offentliggør et produkt i produktregisteret, før du opretter et kursus til det.",
+    "chapterImageUpload": "Upload billede",
+    "chapterImageLibrary": "Åbn produktbilleder",
+    "participantsHelp": "Deltagere viser, hvem der tager hvert kursus, fremdriften og den aktuelle lektion. Medarbejdere og sælgere holdes adskilt efter licens og rolle.",
+    "chapterImageUploadUnavailable": "Studioet kan ikke gemme en ny billedfil endnu. Åbn produktbilleder eller indsæt en billed-URL, du må bruge.",
+    "numericUnverified": "Ikke verificeret",
+    "prepareLanguageVersion": "Forbered sprogversion",
+    "translationPlanReady": "Sprogversionen er klar til gennemgang: {count} tekstenheder.",
+    "translationPlanFailed": "Sprogversionen kunne ikke forberedes. Prøv igen.",
+    "translationReviewRequired": "Gennemgå teksten før offentliggørelse. Intet offentliggøres automatisk.",
+    "bankSizeLabel": "Spørgsmål i banken",
+    "requiredCorrectLabel": "Påkrævede rigtige svar: {count}",
+    "examRulesInvalid": "Angiv et positivt antal spørgsmål og en beståelsesgrænse fra 0 til 100 procent.",
+    "examRulesBankTooSmall": "Tilføj nok spørgsmål til kursbanken før publicering eller eksamensstart.",
+    "examRulesStoragePending": "Eksamensreglerne kunne ikke gemmes endnu. Prøv igen, når kurslageret er opdateret."
   }
 }

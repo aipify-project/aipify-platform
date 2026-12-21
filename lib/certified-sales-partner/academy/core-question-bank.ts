@@ -13,6 +13,7 @@ import {
   publicQuestionFromCoreRow,
   type CorePublicExamQuestion,
 } from "./core-question-parse";
+import { resolveAcademyCatalogTitle } from "./product-labels";
 
 export type { CorePublicExamQuestion };
 export {
@@ -23,11 +24,25 @@ export {
 
 const OPTION_IDS: readonly CspExamOptionId[] = ["a", "b", "c", "d"];
 
-function courseTitleFromBlocks(blocks: unknown, fallback: string): string {
-  if (!blocks || typeof blocks !== "object" || Array.isArray(blocks)) return fallback;
-  const map = blocks as Record<string, unknown>;
-  const localized = map.en ?? map.no;
-  return typeof localized === "string" && localized.trim() ? localized.trim() : fallback;
+function courseTitleFromBlocks(blocks: unknown, productKey: string, courseKey?: string | null): string {
+  if (blocks && typeof blocks === "object" && !Array.isArray(blocks)) {
+    const map = blocks as Record<string, unknown>;
+    const localized = map.en ?? map.no;
+    if (typeof localized === "string" && localized.trim()) {
+      return resolveAcademyCatalogTitle({
+        title: localized.trim(),
+        productKey,
+        courseKey,
+        locale: "en",
+      });
+    }
+  }
+  return resolveAcademyCatalogTitle({
+    title: productKey,
+    productKey,
+    courseKey,
+    locale: "en",
+  });
 }
 
 export async function loadPublishedCoreCourse(input: {
@@ -86,8 +101,12 @@ export async function loadPublishedCoreCourse(input: {
           typeof byProduct.issuer_organization_id === "string"
             ? byProduct.issuer_organization_id
             : null,
-        passScore: typeof byProduct.pass_score === "number" ? byProduct.pass_score : 80,
-        title: courseTitleFromBlocks(byProduct.title_blocks, String(product.product_key)),
+        passScore: typeof byProduct.pass_score === "number" ? byProduct.pass_score : Number.NaN,
+        title: courseTitleFromBlocks(
+          byProduct.title_blocks,
+          String(product.product_key),
+          String(byProduct.course_key),
+        ),
       };
     }
 
@@ -109,8 +128,8 @@ export async function loadPublishedCoreCourse(input: {
       issuerKind: String(course.issuer_kind ?? "platform"),
       issuerOrganizationId:
         typeof course.issuer_organization_id === "string" ? course.issuer_organization_id : null,
-      passScore: typeof course.pass_score === "number" ? course.pass_score : 80,
-      title: courseTitleFromBlocks(course.title_blocks, productKey),
+      passScore: typeof course.pass_score === "number" ? course.pass_score : Number.NaN,
+      title: courseTitleFromBlocks(course.title_blocks, productKey, String(course.course_key)),
     };
   } catch {
     return null;

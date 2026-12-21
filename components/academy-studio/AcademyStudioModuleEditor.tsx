@@ -4,6 +4,7 @@ import { useState } from "react";
 import { MODULE_TYPES, type AcademyCourse, type AcademyModule, type AcademyStudioLabels } from "@/lib/academy-studio";
 import { parseAcademyModuleContent } from "@/lib/academy-studio/module-content";
 import { AcademyModuleContentView } from "@/components/app/academy/AcademyModuleContentView";
+import { AcademyStudioSelect } from "@/components/academy-studio/AcademyStudioSelect";
 
 type Props = {
   course: AcademyCourse;
@@ -11,7 +12,7 @@ type Props = {
   surface: string;
   busy: boolean;
   onCenter: (center: unknown) => void;
-  onNotice: (notice: string) => void;
+  onNotice: (notice: string, tone?: "success" | "error" | "warning" | "info") => void;
 };
 
 function emptyDraft() {
@@ -71,6 +72,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
           data.error === "chapters_unavailable"
             ? labels.chaptersUnavailable ?? labels.saveFailed ?? labels.youDecide
             : labels.saveFailed ?? labels.youDecide,
+          "error",
         );
         return false;
       }
@@ -136,7 +138,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
                     className="text-xs font-medium text-amber-800 disabled:opacity-50"
                     onClick={() => {
                       void post({ action: "delete", module_id: module.id }).then((ok) => {
-                        if (ok) onNotice(labels.chapterRemoved ?? labels.saved ?? labels.youDecide);
+                        if (ok) onNotice(labels.chapterRemoved ?? labels.saved ?? labels.youDecide, "success");
                       });
                     }}
                   >
@@ -160,17 +162,15 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
           className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
         />
         <div className="flex flex-wrap gap-2">
-          <select
+          <AcademyStudioSelect
             value={draft.moduleType}
-            onChange={(event) => setDraft((current) => ({ ...current, moduleType: event.target.value }))}
-            className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
-          >
-            {MODULE_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {labels.moduleTypes[type]}
-              </option>
-            ))}
-          </select>
+            onChange={(value) => setDraft((current) => ({ ...current, moduleType: value }))}
+            label={labels.chapterType ?? labels.table.title}
+            options={MODULE_TYPES.map((type) => ({
+              value: type,
+              label: labels.moduleTypes[type],
+            }))}
+          />
           <input
             value={draft.minutes}
             onChange={(event) => setDraft((current) => ({ ...current, minutes: event.target.value }))}
@@ -184,6 +184,68 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
           placeholder={labels.chapterBody ?? labels.descriptionLabel}
           className="min-h-[96px] rounded-lg border border-gray-200 px-3 py-2 text-sm"
         />
+        <label className="flex flex-col gap-1 text-sm text-gray-700">
+          <span>{labels.chapterImageUpload ?? labels.chapterImageUrl}</span>
+          <input
+            type="file"
+            accept="image/*"
+            className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              event.target.value = "";
+              if (!file) return;
+              const form = new FormData();
+              form.set("surface", surface);
+              form.set("course_id", course.id);
+              form.set("file", file);
+              void fetch("/api/academy-studio/media/upload", {
+                method: "POST",
+                body: form,
+              })
+                .then(async (res) => {
+                  const data = (await res.json().catch(() => ({}))) as {
+                    ok?: boolean;
+                    image_url?: string;
+                    error?: string;
+                  };
+                  if (!res.ok || !data.image_url) {
+                    onNotice(
+                      labels.chapterImageUploadUnavailable ??
+                        labels.chapterImageLibrary ??
+                        labels.materialsHelp ??
+                        labels.youDecide,
+                      "warning",
+                    );
+                    setDraft((current) => ({
+                      ...current,
+                      imageAlt: current.imageAlt || file.name,
+                    }));
+                    return;
+                  }
+                  setDraft((current) => ({
+                    ...current,
+                    imageUrl: data.image_url ?? current.imageUrl,
+                    imageAlt: current.imageAlt || file.name,
+                  }));
+                  onNotice(labels.chapterSaved ?? labels.saved ?? labels.youDecide, "success");
+                })
+                .catch(() => {
+                  onNotice(
+                    labels.chapterImageUploadUnavailable ??
+                      labels.chapterImageLibrary ??
+                      labels.youDecide,
+                    "warning",
+                  );
+                });
+            }}
+          />
+        </label>
+        <a
+          href={surface === "app" ? "/app/sales-partner/products" : "/platform/sellers/products"}
+          className="text-xs font-medium text-[#7C3AED]"
+        >
+          {labels.chapterImageLibrary ?? labels.openMaterials}
+        </a>
         <input
           value={draft.imageUrl}
           onChange={(event) => setDraft((current) => ({ ...current, imageUrl: event.target.value }))}
@@ -258,7 +320,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
                   : [],
               }).then((ok) => {
                 if (ok) {
-                  onNotice(labels.chapterSaved ?? labels.saved ?? labels.youDecide);
+                  onNotice(labels.chapterSaved ?? labels.saved ?? labels.youDecide, "success");
                   setDraft(emptyDraft());
                 }
               });

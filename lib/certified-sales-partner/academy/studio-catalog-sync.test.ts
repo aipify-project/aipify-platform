@@ -33,8 +33,9 @@ test("academy studio panel surfaces seller catalog sync notice", () => {
   assert.match(src, /seller_catalog/);
   assert.match(src, /sellerCatalog\.synced/);
   assert.match(src, /sellerCatalog\.syncPending/);
-  assert.match(src, /audience:\s*"aipify_sellers"/);
-  assert.match(src, /audience:\s*"company_sellers"/);
+  assert.match(src, /"aipify_sellers"/);
+  assert.match(src, /"company_sellers"/);
+  assert.match(src, /"growth_partners"/);
   assert.match(src, /canPublish/);
   assert.match(src, /isCompanyPublisher/);
 });

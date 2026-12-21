@@ -7,10 +7,14 @@ import {
   unpublishSellerCatalogCourse,
 } from "@/lib/certified-sales-partner/academy/studio-catalog-sync";
 import { notifyAcademyCoursePublished } from "@/lib/certified-sales-partner/academy/publish-notification";
-import { resolveCompanyCourseProductBinding } from "@/lib/sales-partner-commercial-product/company-course-product-bind";
+import {
+  listPublishedCompanyCourseProductFamilies,
+  resolveCompanyCourseProductBinding,
+} from "@/lib/sales-partner-commercial-product/company-course-product-bind";
 import { loadAuthoritativeActiveLocales } from "@/lib/global-language-center/load-active-locales";
 import { assertLocaleAllowedForFaq } from "@/lib/platform-kompis/locale-contract";
 import { createClient } from "@/lib/supabase/server";
+import { validateAcademyExamRules } from "@/lib/academy-studio/exam-rules";
 
 function asString(value: unknown): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
@@ -34,6 +38,32 @@ async function assignStudioCourseCategory(
   const row = (assigned.data ?? {}) as { ok?: boolean; error?: string };
   if (row.ok === false) {
     return NextResponse.json({ error: row.error ?? "category_unavailable" }, { status: 400 });
+  }
+  return null;
+}
+
+async function persistStudioExamRules(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  courseId: string,
+  questionCount: number,
+  passMark: number,
+  options?: { allowMissingOnCreate?: boolean },
+) {
+  const saved = await supabase.rpc("set_academy_studio_exam_rules", {
+    p_course_id: courseId,
+    p_exam_question_count: questionCount,
+    p_passing_threshold: passMark,
+  });
+  if (saved.error) {
+    if (isMissingAcademyRpcError(saved.error.message)) {
+      if (options?.allowMissingOnCreate && passMark >= 1) return null;
+      return NextResponse.json({ error: "exam_rules_storage_pending" }, { status: 503 });
+    }
+    return NextResponse.json({ error: saved.error.message }, { status: 400 });
+  }
+  const row = (saved.data ?? {}) as { ok?: boolean; error?: string };
+  if (row.ok === false) {
+    return NextResponse.json({ error: row.error ?? "exam_rules_invalid" }, { status: 400 });
   }
   return null;
 }
@@ -70,7 +100,65 @@ export async function POST(request: Request) {
     }
     let boundCompanyProductKey: string | undefined;
     const certificationRequired = payload.certification_required === true;
+    if (body.action === "create_course" || body.action === "update_course") {
+      const hasExamRules =
+        payload.exam_question_count != null || payload.passing_threshold != null;
+      if (hasExamRules || body.action === "create_course") {
+        const rules = validateAcademyExamRules({
+          questionCount: payload.exam_question_count,
+          passMark: payload.passing_threshold,
+        });
+        if (!rules.ok) {
+          return NextResponse.json({ error: rules.error }, { status: 400 });
+        }
+      }
+    }
     const generalLearning = payload.certification_required === false || payload.learning_kind === "general";
+    if (body.action === "create_course") {
+      const companyCreate =
+        surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company";
+      if (companyCreate) {
+        const organizationId = await resolveCallerCompanyOrganizationId(supabase, user.id);
+        const productId = asString(payload.product_id);
+        const audience = asString(payload.audience);
+        const needsProduct =
+          certificationRequired ||
+          audience === "growth_partners" ||
+          audience === "both" ||
+          audience === "company_sellers";
+        if (!organizationId) {
+          return NextResponse.json({ error: "company_unavailable" }, { status: 403 });
+        }
+        if (needsProduct && !productId) {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+        if (productId) {
+          const families = await listPublishedCompanyCourseProductFamilies(supabase);
+          if (!families.some((row) => row.productId === productId)) {
+            return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+          }
+        }
+      } else {
+        const productKey = asString(payload.product_key) ?? asString(payload.product_id);
+        if (!productKey) {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+        try {
+          const { createServiceRoleClient } = await import("@/lib/supabase/service-role");
+          const admin = createServiceRoleClient();
+          const { data: product } = await admin
+            .from("csp_sales_products")
+            .select("id, product_key")
+            .eq("product_key", productKey)
+            .maybeSingle();
+          if (!product?.id) {
+            return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+          }
+        } catch {
+          return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+        }
+      }
+    }
     if (
       body.action === "publish_course" &&
       (surface === "app" || surface === "partner" || asString(payload.issuer_kind) === "company") &&
@@ -100,6 +188,18 @@ export async function POST(request: Request) {
     if (body.action === "publish_course" && generalLearning && certificationRequired) {
       return NextResponse.json({ error: "product_family_required" }, { status: 400 });
     }
+    if (
+      body.action === "publish_course" &&
+      surface !== "app" &&
+      surface !== "partner" &&
+      asString(payload.issuer_kind) !== "company" &&
+      !generalLearning
+    ) {
+      const productKey = asString(payload.product_key) ?? asString(payload.product_id);
+      if (!productKey) {
+        return NextResponse.json({ error: "product_family_required" }, { status: 400 });
+      }
+    }
     if (body.action === "unpublish_course" || body.action === "archive_course") {
       const studioCourseId = asString(payload.course_id);
       if (!studioCourseId) return NextResponse.json({ error: "course_id required" }, { status: 400 });
@@ -122,6 +222,24 @@ export async function POST(request: Request) {
         center: refreshUnpublish.error ? undefined : parseAcademyStudioCenter(refreshUnpublish.data),
       });
     }
+    if (body.action === "publish_course") {
+      const studioCourseId = asString(payload.course_id);
+      if (studioCourseId) {
+        const refreshPublish = await supabase.rpc("get_academy_studio_center", { p_surface: surface });
+        if (!refreshPublish.error) {
+          const center = parseAcademyStudioCenter(refreshPublish.data);
+          const course = (center.courses ?? []).find((row) => row.id === studioCourseId);
+          if (
+            course &&
+            typeof course.exam_question_count === "number" &&
+            course.exam_question_count > 0 &&
+            course.questions.length < course.exam_question_count
+          ) {
+            return NextResponse.json({ error: "bank_too_small" }, { status: 400 });
+          }
+        }
+      }
+    }
     const { data, error } = await supabase.rpc("record_academy_studio_action", {
       p_action: body.action,
       p_payload: payload,
@@ -136,6 +254,20 @@ export async function POST(request: Request) {
         const assigned = await assignStudioCourseCategory(supabase, createdId, categoryId);
         if (assigned) return assigned;
       }
+      const rules = validateAcademyExamRules({
+        questionCount: payload.exam_question_count,
+        passMark: payload.passing_threshold,
+      });
+      if (createdId && rules.ok) {
+        const persisted = await persistStudioExamRules(
+          supabase,
+          createdId,
+          rules.rules.questionCount,
+          rules.rules.passMark,
+          { allowMissingOnCreate: true },
+        );
+        if (persisted) return persisted;
+      }
     }
 
     if (body.action === "update_course") {
@@ -144,6 +276,25 @@ export async function POST(request: Request) {
       if (studioCourseId && categoryId) {
         const assigned = await assignStudioCourseCategory(supabase, studioCourseId, categoryId);
         if (assigned) return assigned;
+      }
+      if (
+        studioCourseId &&
+        (payload.exam_question_count != null || payload.passing_threshold != null)
+      ) {
+        const rules = validateAcademyExamRules({
+          questionCount: payload.exam_question_count,
+          passMark: payload.passing_threshold,
+        });
+        if (!rules.ok) {
+          return NextResponse.json({ error: rules.error }, { status: 400 });
+        }
+        const persisted = await persistStudioExamRules(
+          supabase,
+          studioCourseId,
+          rules.rules.questionCount,
+          rules.rules.passMark,
+        );
+        if (persisted) return persisted;
       }
     }
 

@@ -59,6 +59,7 @@ import {
 import { readCspResponse } from "@/lib/certified-sales-partner/ui-support";
 import { classifyBillingInterval, presentSaleEarn } from "@/lib/certified-sales-partner/earn-interval-gate";
 import { AipifyCard, AipifyStatCard, AipifyStatusBadge } from "./design";
+import { AcademyCertificatesHero } from "@/components/app/sales-partner/AcademyCertificatesHero";
 import { CertifiedSalesPartnerSignaturePreview } from "./CertifiedSalesPartnerSignaturePreview";
 import { CspSocialPlatformPicker } from "./CspSocialPlatformPicker";
 import { writeClipboard } from "./csp-sales-links-client";
@@ -110,6 +111,11 @@ export type CspOverviewLabels = {
 export type CspCertificationsLabels = {
   title: string;
   intro: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroDescription: string;
+  heroCta: string;
+  heroImageAlt: string;
   productCol: string;
   statusCol: string;
   scoreCol: string;
@@ -696,9 +702,10 @@ export function CertifiedSalesPartnerCertificationsPanel({
             typeof course.examQuestionCount === "number" &&
             course.examQuestionCount > 0 &&
             typeof course.passCorrect === "number" &&
-            course.passCorrect > 0 &&
+            course.passCorrect >= 0 &&
             typeof course.passScorePct === "number" &&
-            course.passScorePct > 0
+            Number.isFinite(course.passScorePct) &&
+            course.passScorePct >= 0
           ) {
             requirements[course.productKey] = {
               passCorrect: course.passCorrect,
@@ -828,14 +835,15 @@ export function CertifiedSalesPartnerCertificationsPanel({
           status: cert?.status ?? product.certificationStatus ?? "not_started",
           score: cert?.score ?? null,
           passedAt: cert?.passedAt ?? null,
-          productKey: product.productKey,
+          productKey: product.productKey ?? key,
         });
       }
       for (const cert of portal.overview.certifications) {
-        if (!cert.productKey || publishedKeys.has(cert.productKey) || byKey.has(cert.productKey)) {
-          const existing = cert.productKey ? byKey.get(cert.productKey) : null;
-          if (existing && cert.productKey) {
-            byKey.set(cert.productKey, {
+        const certProductKey = cert.productKey;
+        if (!certProductKey || publishedKeys.has(certProductKey) || byKey.has(certProductKey)) {
+          const existing = certProductKey ? byKey.get(certProductKey) : null;
+          if (existing && certProductKey) {
+            byKey.set(certProductKey, {
               ...existing,
               status: cert.status ?? existing.status,
               score: cert.score,
@@ -844,12 +852,12 @@ export function CertifiedSalesPartnerCertificationsPanel({
           }
           continue;
         }
-        byKey.set(cert.productKey, {
-          key: cert.productKey,
+        byKey.set(certProductKey, {
+          key: certProductKey,
           status: cert.status ?? "not_started",
           score: cert.score,
           passedAt: cert.passedAt,
-          productKey: cert.productKey,
+          productKey: certProductKey,
         });
       }
     }
@@ -904,8 +912,21 @@ export function CertifiedSalesPartnerCertificationsPanel({
 
   return (
     <div className="space-y-6">
-      <section className={CARD} aria-labelledby={hideHeader ? undefined : "csp-certs-title"}>
-        {hideHeader ? null : (
+      <AcademyCertificatesHero
+        labels={{
+          heroEyebrow: labels.heroEyebrow,
+          heroTitle: labels.heroTitle,
+          heroDescription: labels.heroDescription,
+          heroCta: labels.heroCta,
+          heroImageAlt: labels.heroImageAlt,
+        }}
+      />
+      <section className={CARD} aria-labelledby="csp-certs-title">
+        {hideHeader ? (
+          <h2 id="csp-certs-title" className="sr-only">
+            {labels.title}
+          </h2>
+        ) : (
           <>
             <h2 id="csp-certs-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
               {labels.title}

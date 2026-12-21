@@ -9151,7 +9151,7 @@
     },
     "academy": {
       "title": "Akademia i testy",
-      "subtitle": "Zobacz próby Akademii i certyfikacje. Bank pytań pozostaje w aplikacji partnera."
+      "subtitle": "Zobacz próby Akademii i certyfikacje kursów sprzedawców Aipify."
     },
     "materials": {
       "title": "Materiały marketingowe",
@@ -9462,7 +9462,7 @@
       "academyEmptyTitle": "Brak danych o testach i certyfikatach z Core",
       "academyEmptyBody": "Core nie raportuje jeszcze podejść do testów ani certyfikatów w przeglądzie platformy. Nie pokazujemy niczego zamiast szacunków.",
       "academyNoteTitle": "Gdzie zarządza się testami",
-      "academyNoteBody": "Bank pytań i lekcje znajdują się obecnie w aplikacji partnera. Przejdą do Core po zaimportowaniu tam pytań. Ta strona jest tylko do odczytu.",
+      "academyNoteBody": "Kursy sprzedawców Aipify, egzaminy i certyfikaty są zarządzane w Academy Studio. Ten przegląd pozostaje tylko do odczytu.",
       "partnerStatus": {
         "registered": "Zarejestrowany",
         "under_review": "W przeglądzie",
@@ -9526,11 +9526,11 @@
       "nextPage": "Następna",
       "academyCatalogTitle": "Produkty i certyfikacja",
       "academyTotalsNote": "Liczby powyżej to sumy zwrócone przez Core. Nie są podzielone na produkty.",
-      "academyWebStatus": "Istniejąca ścieżka akademii. Pytania pozostają w aplikacji partnera.",
-      "academyBedriftStatus": "Osobna ścieżka certyfikacji nie jest zapisana w tym rekordzie.",
+      "academyWebStatus": "Kurs sprzedawcy dla Kompis Web. Otwórz Academy Studio, aby sprawdzić publikację i pytania.",
+      "academyBedriftStatus": "Kurs sprzedawcy dla Kompis Bedrift. Otwórz Academy Studio, aby sprawdzić publikację i pytania.",
       "academyVoiceStatus": "Przyszły produkt. Linki sprzedażowe i certyfikacja nie są aktywne.",
       "academyVoiceTitle": "Aipify Voice",
-      "academyGenericStatus": "Certyfikacja tego produktu nie jest raportowana osobno.",
+      "academyGenericStatus": "Otwórz Academy Studio, aby sprawdzić kurs sprzedawcy dla tego produktu.",
       "academyNotForSellers": "Nieopublikowany dla sprzedawców.",
       "registerColImage": "Mark",
       "registerColName": "Product",
@@ -9589,7 +9589,9 @@
       "ratesStatNeedsSetup": "Brak konfiguracji prowizji",
       "filterAllStatuses": "Wszystkie statusy",
       "filterConfigured": "Skonfigurowane",
-      "filterNeedsSetup": "Wymaga konfiguracji"
+      "filterNeedsSetup": "Wymaga konfiguracji",
+      "academySalesPartnerStatus": "Kurs sprzedawcy dla Sales Partner. Otwórz Academy Studio, aby sprawdzić publikację i pytania.",
+      "academyOpenStudio": "Otwórz Academy Studio"
     },
     "drawer": {
       "title": "Szczegóły wniosku",
@@ -11968,7 +11970,7 @@
     "chapterBody": "Treść rozdziału",
     "chapterType": "Typ rozdziału",
     "chapterMinutes": "Minuty",
-    "chapterImageUrl": "Adres URL obrazu",
+    "chapterImageUrl": "Albo wklej adres URL obrazu",
     "chapterImageAlt": "Tekst alternatywny obrazu",
     "chapterImageCaption": "Podpis obrazu",
     "chapterVideoUrl": "Adres URL wideo",
@@ -12010,6 +12012,27 @@
     "settingsLanguages": "Języki kursu",
     "settingsCertificationCourses": "Kursy certyfikacyjne",
     "settingsIssuerReady": "Dane firmy są gotowe do wystawiania certyfikatów.",
-    "settingsIssuerIncomplete": "Uzupełnij brakujące dane firmy, zanim będzie można wystawić certyfikaty."
+    "settingsIssuerIncomplete": "Uzupełnij brakujące dane firmy, zanim będzie można wystawić certyfikaty.",
+    "selectProduct": "Produkt",
+    "productFirstHelp": "Najpierw wybierz produkt. Produkt musi należeć do wystawcy tego kursu.",
+    "passMarkLabel": "Próg zaliczenia",
+    "questionCountLabel": "Pytania egzaminacyjne",
+    "questionCountHelp": "Ustaw, ile pytań egzamin ma wylosować z banku kursu. Wielkość banku jest pokazana osobno. Szkic można zapisać, zanim bank będzie kompletny.",
+    "openOwnProducts": "Otwórz rejestr produktów",
+    "noProductsForCourse": "Dodaj i opublikuj produkt w rejestrze produktów, zanim utworzysz dla niego kurs.",
+    "chapterImageUpload": "Prześlij obraz",
+    "chapterImageLibrary": "Otwórz zdjęcia produktu",
+    "participantsHelp": "Uczestnicy pokazują, kto przechodzi każdy kurs, postęp i bieżącą lekcję. Pracownicy i sprzedawcy pozostają rozdzieleni według licencji i roli.",
+    "chapterImageUploadUnavailable": "Studio nie może jeszcze zapisać nowego pliku obrazu. Otwórz zdjęcia produktu albo wklej adres URL obrazu, którego wolno Ci użyć.",
+    "numericUnverified": "Niezweryfikowane",
+    "prepareLanguageVersion": "Przygotuj wersję językową",
+    "translationPlanReady": "Wersja językowa jest gotowa do przeglądu: {count} jednostek tekstu.",
+    "translationPlanFailed": "Nie udało się przygotować wersji językowej. Spróbuj ponownie.",
+    "translationReviewRequired": "Przejrzyj tekst przed publikacją. Nic nie jest publikowane automatycznie.",
+    "bankSizeLabel": "Pytania w banku",
+    "requiredCorrectLabel": "Wymagane poprawne odpowiedzi: {count}",
+    "examRulesInvalid": "Podaj dodatnią liczbę pytań oraz próg zaliczenia od 0 do 100 procent.",
+    "examRulesBankTooSmall": "Dodaj wystarczającą liczbę pytań do banku kursu przed publikacją lub rozpoczęciem egzaminu.",
+    "examRulesStoragePending": "Reguł egzaminu nie można jeszcze zapisać. Spróbuj ponownie, gdy magazyn kursu zostanie zaktualizowany."
   }
 }

@@ -649,7 +649,12 @@
       "signatureCopied": "Skopiowano",
       "signatureCopyText": "Kopiuj tekst",
       "signatureCopyLink": "Kopiuj osobisty link sprzedażowy",
-      "signatureMissing": "Zalicz certyfikację, utrzymaj zatwierdzony status partnera i utwórz aktywny link sprzedażowy, zanim użyjesz aktywnego podpisu."
+      "signatureMissing": "Zalicz certyfikację, utrzymaj zatwierdzony status partnera i utwórz aktywny link sprzedażowy, zanim użyjesz aktywnego podpisu.",
+      "heroEyebrow": "AIPIFY ACADEMY",
+      "heroTitle": "Twoje kompetencje. Twoje możliwości.",
+      "heroDescription": "Jako certyfikowany Aipify Sales Partner reprezentujesz Aipify wiedzą, jakością i profesjonalizmem.",
+      "heroCta": "Przejdź do Aipify Academy",
+      "heroImageAlt": "Ilustracja czterech osób w koszulkach Aipify trzymających przykładowe certyfikaty Academy."
     },
     "salesList": {
       "title": "Zarejestrowana sprzedaż",

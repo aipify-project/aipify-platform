@@ -308,13 +308,13 @@ export const SALES_PARTNER_QUESTION_BANK: readonly CspAcademyExamQuestion[] = [
       "Med invitación al acceso de vendedor del comerciante bajo el programa del cliente",
     ),
     L(
-      "By installing Buddy Web on their personal blog only",
+      "By installing Kompis Web on their personal blog only",
       "Ved kun å installere Kompis Web på den personlige bloggen",
       "Genom att endast installera Kompis Web på sin personliga blogg",
       "Ved kun at installere Kompis Web på den personlige blog",
-      "Wyłącznie przez instalację Buddy Web na osobistym blogu",
-      "Лише встановленням Buddy Web на особистому блозі",
-      "Solo instalando Buddy Web en su blog personal",
+      "Wyłącznie przez instalację Kompis Web na osobistym blogu",
+      "Лише встановленням Kompis Web на особистому блозі",
+      "Solo instalando Kompis Web en su blog personal",
     ),
     L(
       "Access is never granted — sellers only receive marketing PDFs",

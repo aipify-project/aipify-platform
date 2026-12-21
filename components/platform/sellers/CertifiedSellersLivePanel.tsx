@@ -25,6 +25,7 @@ import {
   type ProductCenterView,
 } from "@/lib/platform/product-center-views";
 import { SELLERS_ADMIN_FRAME } from "@/lib/platform/sellers-admin-nav";
+import { resolveConfiguredProductDisplayName } from "@/lib/certified-sales-partner/academy/product-labels";
 import { CertifiedSellersOverviewRanking } from "@/components/platform/sellers/CertifiedSellersOverviewRanking";
 import { CertifiedSellersSectionPanel } from "@/components/platform/sellers/CertifiedSellersSectionPanel";
 import { PublicSellerApplicationsPanel } from "@/components/platform/sellers/PublicSellerApplicationsPanel";
@@ -976,7 +977,7 @@ export function CertifiedSellersLivePanel({
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]">{l.productsListMissingBody}</p>
               ) : (
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                  {academyCatalog(overview.products, l).map((item) => (
+                  {academyCatalog(overview.products, l, locale).map((item) => (
                     <article key={item.key} className="rounded-xl border border-[color:var(--aipify-border)] p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h3 className="font-semibold text-[color:var(--aipify-text-primary)]">{item.title}</h3>
@@ -995,6 +996,9 @@ export function CertifiedSellersLivePanel({
             </Card>
             <Card title={l.academyNoteTitle}>
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">{l.academyNoteBody}</p>
+              <a href="/platform/academy" className={`${LINK_BUTTON} mt-3 inline-flex`}>
+                {l.academyOpenStudio}
+              </a>
             </Card>
           </>
         ) : null}
@@ -1009,10 +1013,11 @@ const SECONDARY_BUTTON =
 const LINK_BUTTON =
   "text-sm font-semibold text-[color:var(--aipify-companion-purple)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--aipify-focus-ring)]";
 
-function academyKind(productKey: string): "web" | "bedrift" | "voice" | "other" {
+function academyKind(productKey: string): "web" | "bedrift" | "sales_partner" | "voice" | "other" {
   const key = productKey.toLowerCase();
   if (key.includes("voice")) return "voice";
   if (key.includes("bedrift")) return "bedrift";
+  if (key.includes("sales_partner") && !key.includes("commercial")) return "sales_partner";
   if (key.includes("kompis_web") || key === "web") return "web";
   return "other";
 }
@@ -1020,6 +1025,7 @@ function academyKind(productKey: string): "web" | "bedrift" | "voice" | "other" 
 function academyCatalog(
   products: SellersProductRow[],
   l: SellersLiveLabels["text"],
+  locale: string,
 ): Array<{ key: string; title: string; body: string; published: boolean | null }> {
   const cards: Array<{ key: string; title: string; body: string; published: boolean | null }> = products.map((product) => {
     const kind = academyKind(product.productKey);
@@ -1028,12 +1034,16 @@ function academyCatalog(
         ? l.academyWebStatus
         : kind === "voice"
           ? l.academyVoiceStatus
-          : kind === "bedrift"
-            ? product.published
-              ? l.academyBedriftStatus
-              : l.academyNotForSellers
-            : l.academyGenericStatus;
-    return { key: product.id, title: product.title, body, published: product.published };
+          : kind === "sales_partner"
+            ? l.academySalesPartnerStatus
+            : kind === "bedrift"
+              ? product.published
+                ? l.academyBedriftStatus
+                : l.academyNotForSellers
+              : l.academyGenericStatus;
+    const localized = resolveConfiguredProductDisplayName(product.productKey, locale);
+    const title = localized || product.title;
+    return { key: product.id, title, body, published: product.published };
   });
   if (!products.some((product) => academyKind(product.productKey) === "voice")) {
     cards.push({

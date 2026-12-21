@@ -14,6 +14,7 @@ test("scoreExam passes at exactly 80%", () => {
       { questionId: "q5", selectedOptionId: "x" },
     ],
     key,
+    80,
   );
   assert.deepEqual(r, { scorePct: 80, correct: 4, total: 5, passed: true });
 });
@@ -27,6 +28,7 @@ test("scoreExam fails below 80%, ignores unknown questions, counts unanswered wr
       { questionId: "zzz", selectedOptionId: "a" },
     ],
     key,
+    80,
   );
   assert.equal(r.correct, 3);
   assert.equal(r.total, 5);
@@ -35,7 +37,42 @@ test("scoreExam fails below 80%, ignores unknown questions, counts unanswered wr
 });
 
 test("scoreExam with empty key never passes", () => {
-  assert.equal(scoreExam([], {}).passed, false);
+  assert.equal(scoreExam([], {}, 80).passed, false);
+});
+
+test("scoreExam at 0 percent passes only after every question is answered", () => {
+  const complete = scoreExam(
+    [
+      { questionId: "q1", selectedOptionId: "x" },
+      { questionId: "q2", selectedOptionId: "x" },
+      { questionId: "q3", selectedOptionId: "x" },
+      { questionId: "q4", selectedOptionId: "x" },
+      { questionId: "q5", selectedOptionId: "x" },
+    ],
+    key,
+    0,
+  );
+  assert.equal(complete.correct, 0);
+  assert.equal(complete.passed, true);
+  assert.equal(scoreExam([], key, 0).passed, false);
+  assert.equal(scoreExam([{ questionId: "q1", selectedOptionId: "a" }], key, 0).passed, false);
+});
+
+test("scoreExam fails closed when the pass mark is missing", () => {
+  assert.equal(
+    scoreExam(
+      [
+        { questionId: "q1", selectedOptionId: "a" },
+        { questionId: "q2", selectedOptionId: "b" },
+        { questionId: "q3", selectedOptionId: "c" },
+        { questionId: "q4", selectedOptionId: "d" },
+        { questionId: "q5", selectedOptionId: "a" },
+      ],
+      key,
+      Number.NaN,
+    ).passed,
+    false,
+  );
 });
 
 test("kompis is blocked during exam", () => {

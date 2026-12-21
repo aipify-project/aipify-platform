@@ -115,18 +115,18 @@ test("scoreExam with the key: 11/15 fails, 12/15 passes (pass score 80)", () => 
   const key = getAnswerKeyForQuestions(questionIds);
   assert.equal(Object.keys(key).length, 15);
 
-  const fail = scoreExam(answersWithCorrect(questionIds, 11), key);
+  const fail = scoreExam(answersWithCorrect(questionIds, 11), key, 80);
   assert.equal(fail.correct, 11);
   assert.equal(fail.total, 15);
   assert.equal(fail.passed, false);
 
-  const pass = scoreExam(answersWithCorrect(questionIds, 12), key);
+  const pass = scoreExam(answersWithCorrect(questionIds, 12), key, 80);
   assert.equal(pass.correct, 12);
   assert.equal(pass.scorePct, 80);
   assert.equal(pass.passed, true);
 
-  assert.equal(scoreExam(answersWithCorrect(questionIds, 15), key).passed, true);
-  assert.equal(scoreExam([], key).passed, false);
+  assert.equal(scoreExam(answersWithCorrect(questionIds, 15), key, 80).passed, true);
+  assert.equal(scoreExam([], key, 80).passed, false);
 });
 
 test("public questions never expose the answer and resolve every locale", () => {

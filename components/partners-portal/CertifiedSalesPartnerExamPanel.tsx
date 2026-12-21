@@ -189,7 +189,7 @@ export function CertifiedSalesPartnerExamPanel({
       productId: "kompis_web" as CspAcademyProductId,
       productName: productName?.trim() || productKey,
       questionsPerAttempt: 0,
-      passScorePct: 80,
+      passScorePct: Number.NaN,
       passCorrect: 0,
       certificationLive: true,
       practiceAllowed: true,
@@ -782,7 +782,7 @@ export function CertifiedSalesPartnerExamPanel({
                 {typeof result.scorePct === "number" ? (
                   <>
                     {" · "}
-                    {fill(labels.passMark, { pass: result.pass_score_pct ?? 80 })}
+                    {fill(labels.passMark, { pass: result.pass_score_pct ?? copyValues.pass })}
                   </>
                 ) : null}
               </p>

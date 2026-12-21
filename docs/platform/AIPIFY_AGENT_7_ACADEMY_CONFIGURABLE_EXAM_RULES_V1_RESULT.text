@@ -1,0 +1,46 @@
+AIPIFY — AGENT 7 RESULT
+AIPIFY_V7_ACADEMY_CONFIGURABLE_EXAM_RULES_ADDENDUM_V1
+21 December 2026
+
+This is an Academy partial result for Agent 1.
+It is not the combined V7 RESULT.
+OVERALL_COMPLETE=false
+PRODUCTION_TEST_WRITES=false
+PROTECTED_SQL_APPLIED=false
+CANDIDATE_COMMIT=ed33fa7225a921ef1d3b1da748915a594cb9132b
+
+Owner decision:
+  No issuer has a fixed question count or pass mark.
+  20 questions and 80 percent may be configured values only.
+  0 percent is an explicit valid pass mark.
+  A completed test is still required at 0 percent.
+
+Ordinary code on the existing Academy addendum:
+  Platform and company Studio create/edit collect question count and pass mark.
+  Server validation rejects missing, negative, over-100, and invalid counts.
+  0 percent is accepted and is not treated as missing.
+  Required correct answers use ceil(questionCount * passMark / 100).
+  Empty exam submissions do not pass at 0 percent.
+  Catalog and certificate requirement display accept 0 percent.
+  Live Kompis Web 15-of-25 is not auto-changed while stored count remains 0.
+  Published Core pass_score is used when present, including 0.
+
+Protected Core persistence is prepared and not applied:
+  FORWARD supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
+    SHA256 efea1bc37384ac198463f1e93b5770abb84adc412279b883bfa1bf6318a4b2b1
+  VERIFY supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
+    SHA256 37ffdf311a8e2a1bebd59a756140c21d7ebd50124cac62c1276996898bb0e943
+  ROLLBACK supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
+    SHA256 f4aa8203a48eeb83da8e01320649c3f74676f8ec781e89282c2319c3ce445f82
+
+Until the protected pack is applied:
+  Core checks still reject 0 percent.
+  Studio question-count persistence remains pending.
+  Edit of pass mark remains pending.
+  Create of 1-100 pass mark can still use the existing create payload.
+
+CONFIGURABLE_MERCHANT_EXAM_RULES=PARTIAL
+AIPIFY_OWN_EXAM_POLICY_PRESERVED=configured values, not a hardcoded system rule
+PROTECTED_APPROVAL_PENDING=true
+ORDINARY_CODE_LIVE=false
+OVERALL_COMPLETE=false

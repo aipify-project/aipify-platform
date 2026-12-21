@@ -97,7 +97,9 @@ function parseCourse(raw: unknown): AcademyCourse | null {
     estimated_duration_minutes: asNumber(row.estimated_duration_minutes, 60),
     certification_required: asBool(row.certification_required, true),
     renewal_period_days: row.renewal_period_days == null ? null : asNumber(row.renewal_period_days),
-    passing_threshold: asNumber(row.passing_threshold, 75),
+    passing_threshold: asNumber(row.passing_threshold, Number.NaN),
+    exam_question_count:
+      row.exam_question_count == null ? null : asNumber(row.exam_question_count, Number.NaN),
     status: parseEnum(row.status, COURSE_STATUSES, "draft"),
     workflow_step: parseEnum(row.workflow_step, WORKFLOW_STEPS, "define_audience"),
     objective: asString(row.objective),
@@ -188,7 +190,10 @@ export function parseAcademyStudioCenter(raw: unknown): AcademyStudioCenter {
       ? row.audit.map(parseAudit).filter((a): a is AcademyAuditEntry => a != null)
       : [],
     workflow: parseWorkflow(row.workflow),
-    default_passing_threshold: asNumber(row.default_passing_threshold, 75),
+    default_passing_threshold:
+      row.default_passing_threshold == null
+        ? undefined
+        : asNumber(row.default_passing_threshold, Number.NaN),
     principle: asString(row.principle),
     supported_languages: Array.isArray(row.supported_languages)
       ? row.supported_languages.map((l) => asString(l))

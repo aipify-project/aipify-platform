@@ -60,7 +60,7 @@ async function loadLiveCourseMeta(): Promise<Map<string, LiveCourseMeta>> {
       productKey,
       storedCount: typeof course.exam_question_count === "number" ? course.exam_question_count : 0,
       bankCount: bankByCourseId.get(course.id) ?? 0,
-      passScorePct: typeof course.pass_score === "number" ? course.pass_score : 0,
+      passScorePct: typeof course.pass_score === "number" ? course.pass_score : Number.NaN,
       titleBlocks: course.title_blocks,
     });
   }
@@ -86,9 +86,10 @@ function applyLiveMeta(
         bankCount: live.bankCount,
       })
     : course.examQuestionCount;
-  const passScorePct = live && live.passScorePct > 0 ? live.passScorePct : course.passScorePct;
+  const passScorePct =
+    live && Number.isFinite(live.passScorePct) ? live.passScorePct : course.passScorePct;
   const passCorrect =
-    examQuestionCount > 0 && passScorePct > 0
+    examQuestionCount > 0 && Number.isFinite(passScorePct)
       ? academyPassCorrectCount(examQuestionCount, passScorePct)
       : course.passCorrect;
 

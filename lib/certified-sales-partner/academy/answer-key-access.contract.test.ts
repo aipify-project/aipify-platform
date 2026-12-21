@@ -80,13 +80,13 @@ test("11/15 fails and 12/15 passes; variant rotation changes 4–5 questions", (
   const correctAnswers = v0.questionIds.map((id) => ({ questionId: id, selectedOptionId: key[id] }));
   const pass12 = scoreExam(correctAnswers.slice(0, 12).concat(
     v0.questionIds.slice(12).map((id) => ({ questionId: id, selectedOptionId: "z" })),
-  ), key);
+  ), key, 80);
   assert.equal(pass12.correct, 12);
   assert.equal(pass12.passed, true);
 
   const fail11 = scoreExam(correctAnswers.slice(0, 11).concat(
     v0.questionIds.slice(11).map((id) => ({ questionId: id, selectedOptionId: "z" })),
-  ), key);
+  ), key, 80);
   assert.equal(fail11.correct, 11);
   assert.equal(fail11.passed, false);
 });

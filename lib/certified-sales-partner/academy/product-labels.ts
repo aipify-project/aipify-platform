@@ -145,6 +145,16 @@ export function isAcademyProductId(value: string): value is CspAcademyProductId 
   return value === "kompis_web" || value === "kompis_bedrift" || value === "sales_partner";
 }
 
+/** Localized product name from Academy families. Empty when the key has no official display name here. */
+export function resolveConfiguredProductDisplayName(productKey: string, locale: string): string {
+  const key = productKey.trim();
+  if (!key) return "";
+  if (isAcademyProductId(key) || key === "sales_partner_commercial") {
+    return academyProductDisplayName(key === "sales_partner_commercial" ? "sales_partner" : key, locale);
+  }
+  return "";
+}
+
 /** Localized company certificate title. Never uses the Aipify Sales Partner qualification. */
 export function companyCertificateTitle(
   productName: string,
