@@ -394,6 +394,7 @@ application. Do not reapply completed SQL packs.
 
 PR #1336 merged at ef628d1ef3b2a3876ea9d893bc64b837dbe9fc95.
 PR #1341 merged at e801b8e8a2ea63583252580e49257aa3bf2fb092.
+PR #1343 merged at 22d6f766e4ea8f9ed197480705021b75def1ec01.
 
 No SQL pack was reapplied. No Production certificate was issued. No new
 Staging users. Agent 7 did not approve, reject, reset, or modify the owner
@@ -459,6 +460,37 @@ Authenticated approved-seller access, later read-only pass:
   both listed products remained not started and showed no PDF download
   seller signature copy stayed disabled
   no course was started, no exam was taken, and no certificate was issued
+
+Authenticated approved-seller recheck after later Production deploys:
+  partners portal access true
+  Academy showed 0 completed certifications and 3 available courses
+  courses remained not started and were not opened
+  certificate list remained empty with certification pending
+  certificate download for no and en returned 403 certification_not_passed
+  Production preview=1 returned 403 preview_not_available
+  /app/sales-partner/certificates remained Norwegian with no PDF download
+  seller signature copy stayed disabled
+  no course was started, no exam was taken, and no certificate was issued
+
+Public authenticity recheck on the live aliases:
+  Production verify API remained 410 revoked
+  product label, issuer, organization number, country, and issue date present
+  holder initials omitted
+  locales en/no/sv/da/pl/uk/es showed the localized revoked title
+  verify API remained noindex, nofollow
+  public verify page remained index, follow
+  invalid id remained 404 not_found
+  unauthenticated Academy and certificates routes redirected to login
+  unauthenticated download/list/preview remained 401
+  Staging company id on Production public verify remained unavailable
+  Staging platform id on Production public verify remained not_found
+
+Staging and Production readonly recheck:
+  Staging questions 80, passed certificates 8
+  Staging company issuer still missing organization number
+  Production questions 65, active 1, suspended 3, under_review 0
+  Production passed certificates 1, active-partner passed certificates 0
+  Production company product count remained 0
 
 COMPANY_A4_CERTIFICATE_PASS remains PARTIAL:
   Print layout, language, public authenticity, unauthenticated denial, and
