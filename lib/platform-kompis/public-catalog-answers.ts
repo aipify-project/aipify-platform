@@ -111,7 +111,7 @@ export function buildPublicKompisWebPricingAnswer(locale: string): PublicCatalog
   try {
     const truth = getKompisWebSalesPlanTruth();
     const group = localeGroup(locale);
-    const productName = group === "no" || group === "sv" || group === "da" ? "Kompis Web" : "Buddy Web";
+    const productName = "Kompis Web";
     const quota = {
       no: truth.paidAnswerQuota.toLocaleString("nb-NO"),
       sv: truth.paidAnswerQuota.toLocaleString("sv-SE"),

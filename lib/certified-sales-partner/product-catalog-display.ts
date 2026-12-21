@@ -8,6 +8,7 @@
  *    status `planned_not_stripe_live`) and must always be labelled as planned / reference.
  *  - Partners never purchase; there is no checkout concept in this module.
  */
+import { remapKompisFamilyProductNames } from "@/lib/brand/kompis-buddy-display";
 import { KOMPIS_WEB_PLANNED_CATALOG } from "./academy/kompis-web-lessons";
 import { localeBlock as L, pickLocale, type CspLocaleBlock } from "./academy/types";
 
@@ -56,7 +57,7 @@ export const CSP_CATALOG_PRODUCTS: readonly CspCatalogProduct[] = [
     future: false,
     sellable: true,
     hasTraining: true,
-    title: L("Buddy Web", "Kompis Web", "Kompis Web", "Kompis Web", "Buddy Web", "Buddy Web", "Buddy Web"),
+    title: L("Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web", "Kompis Web"),
     description: L(
       "Give visitors faster access to information from the company's own website. Buddy helps customers find relevant answers based on approved and available content.",
       "Gi besøkende rask tilgang til informasjon fra bedriftens eget nettsted. Kompis hjelper kundene med å finne relevante svar basert på godkjent og tilgjengelig innhold.",
@@ -118,13 +119,13 @@ export const CSP_CATALOG_PRODUCTS: readonly CspCatalogProduct[] = [
     sellable: true,
     hasTraining: false,
     title: L(
-      "Buddy Business",
       "Kompis Bedrift",
       "Kompis Bedrift",
       "Kompis Bedrift",
-      "Buddy Business",
-      "Buddy Business",
-      "Buddy Business",
+      "Kompis Bedrift",
+      "Kompis Bedrift",
+      "Kompis Bedrift",
+      "Kompis Bedrift",
     ),
     description: L(
       "A digital companion for businesses that want better access to approved internal knowledge, clearer workflows and more effective information sharing. Training for this product is not published yet.",
@@ -247,7 +248,7 @@ export function localizeCspCatalogProduct(product: CspCatalogProduct, locale: st
     future: product.future,
     sellable: product.sellable,
     hasTraining: product.hasTraining,
-    title: pickLocale(product.title, locale),
+    title: remapKompisFamilyProductNames(pickLocale(product.title, locale)),
     description: pickLocale(product.description, locale),
     audience: pickLocale(product.audience, locale),
     benefits: product.benefits.map((b) => pickLocale(b, locale)),
@@ -278,7 +279,7 @@ export function cspProductDisplayName(key: string | null | undefined, locale: st
   const productKey = key?.trim() ?? "";
   if (!productKey) return null;
   const catalog = CSP_CATALOG_PRODUCTS.find((product) => product.key === productKey);
-  if (catalog) return pickLocale(catalog.title, locale);
+  if (catalog) return remapKompisFamilyProductNames(pickLocale(catalog.title, locale));
   if (productKey === "sales_partner" || productKey === "sales_partner_commercial") {
     return pickLocale(SALES_PARTNER_DISPLAY_TITLE, locale);
   }

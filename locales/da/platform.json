@@ -9996,11 +9996,11 @@
       },
       "services": {
         "kompisWebStandard": {
-          "name": "Buddy Web — standard (one compatible site)",
+          "name": "Kompis Web — standard (one compatible site)",
           "description": "Bounded install and verification on one authorized domain."
         },
         "kompisWebExtended": {
-          "name": "Buddy Web — extended",
+          "name": "Kompis Web — extended",
           "description": "Extended scoped work after approved quote."
         },
         "consultingHourly": {
@@ -10022,7 +10022,7 @@
       }
     },
     "productLabels": {
-      "kompis_web": "Buddy Web",
+      "kompis_web": "Kompis Web",
       "kompis_bedrift": "Buddy Virksomhed",
       "kompis_bedrift_app": "Buddy Virksomhed",
       "sales_partner": "Sales Partner",
@@ -10517,8 +10517,8 @@
     "catalogUnavailable": "Produktregisteret er utilgængeligt. Prøv igen.",
     "selectPlan": "Vælg en plan",
     "dependsOn": "Afhænger af",
-    "productKompisWeb": "Buddy Web",
-    "productKompisBedrift": "Buddy Business",
+    "productKompisWeb": "Kompis Web",
+    "productKompisBedrift": "Kompis Bedrift",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack"
   },

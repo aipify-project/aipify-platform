@@ -18,7 +18,7 @@ assert.equal(isPublicSellerProgramQuery("Hvordan blir jeg Aipify Seller?"), true
 const pricingEn = buildPublicKompisWebPricingAnswer("en");
 assert.ok(pricingEn);
 assert.match(pricingEn.answer, /150/);
-assert.match(pricingEn.answer, /Buddy Web|Free/i);
+assert.match(pricingEn.answer, /Kompis Web|Free/i);
 assert.equal(containsUnresolvedTemplatePlaceholders(pricingEn.answer), false);
 assert.doesNotMatch(pricingEn.answer, /\{planLabel\}/);
 

@@ -118,8 +118,8 @@
       "unknownProduct": "Nieznany produkt",
       "saleProducts": {
         "sales_partner": "Sales Partner",
-        "kompis_web": "Buddy Web",
-        "kompis_bedrift": "Buddy Business",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
         "design_pack": "Pakiet Design",
         "app_subscription": "Subskrypcja APP"
       },
@@ -363,7 +363,7 @@
     "kompisAi": "Buddy",
     "websiteReleaseVerification": "Weryfikacja strony",
     "providerOnboarding": "Onboarding dostawców",
-    "websiteKompisPlans": "Plany Buddy Web",
+    "websiteKompisPlans": "Plany Kompis Web",
     "growthPartnerAttribution": "Linki sprzedażowe i atrybucja",
     "commissions": "Prowizje sprzedawców",
     "communications": "Komunikacja",
@@ -948,8 +948,8 @@
         "sectionControlPlane": "Przegląd dostępu",
         "overallStatus": "Status ogólny",
         "products": "Produkty",
-        "web": "Buddy Web",
-        "bedrift": "Buddy Business",
+        "web": "Kompis Web",
+        "bedrift": "Kompis Bedrift",
         "websiteKompis": "Website Buddy",
         "modules": "Moduły",
         "provisioning": "Gotowość konfiguracji",
@@ -993,7 +993,7 @@
       "notRegistered": "Nie zarejestrowano",
       "dataUnavailable": "Nie można teraz pobrać danych",
       "wkSetupSignalNote": "Sygnał konfiguracji z przygotowania licencji — otwórz kartę klienta dla prawdy aktywacji Website Buddy.",
-      "productTruthNote": "Licencja APP jest oddzielona od uprawnień Website Buddy i Buddy Business.",
+      "productTruthNote": "Licencja APP jest oddzielona od uprawnień Website Buddy i Kompis Bedrift.",
       "openSupportCases": "Otwarte zgłoszenia",
       "viewSupportInbox": "Otwórz skrzynkę wsparcia",
       "tabs": {
@@ -1008,7 +1008,7 @@
         "openSupportCenter": "Otwórz centrum supportu",
         "supportEmpty": "Brak otwartych zgłoszeń dla tego klienta.",
         "notRegistered": "Nie zarejestrowano",
-        "productTruthNote": "Licencja APP, Website Buddy i Buddy Business są osobne. Zielona licencja APP nie oznacza aktywnego Website Buddy.",
+        "productTruthNote": "Licencja APP, Website Buddy i Kompis Bedrift są osobne. Zielona licencja APP nie oznacza aktywnego Website Buddy.",
         "modulesUnavailableHint": "Liczba modułów pojawia się tylko, gdy dostępne są wiersze uprawnień — nigdy jako fałszywe 0/0."
       },
       "contactEdit": {
@@ -1122,7 +1122,7 @@
       "productTruthLayersNote": "Umowa, licencja, uprawnienie, witryna i runtime są osobne. Jedna zielona warstwa nie aktywuje pozostałych.",
       "truthProductApp": "Licencja APP",
       "truthProductWebsiteKompis": "Website Buddy",
-      "truthProductBedrift": "Buddy Business",
+      "truthProductBedrift": "Kompis Bedrift",
       "truthProductSalesPartner": "Sales Partner",
       "truthLayerAgreement": "Umowa",
       "truthLayerEntitlement": "Uprawnienie",
@@ -1379,7 +1379,7 @@
       "prepareDuplicateAdvisory": "Skan rejestru znalazł możliwy duplikat. Unikalność Core jest nadal egzekwowana tylko przy tworzeniu Production.",
       "prepareCoreDeferred": "Autorytatywne odrzucenie duplikatu następuje dopiero przy późniejszej autoryzacji właściciela.",
       "prepareExecuteLocked": "Tworzenie Production jest poza tą pracą D1. Execute na /customers/prepare pozostaje fail-closed.",
-      "prepareProductSeparation": "Przygotowanie nigdy nie przypisuje admina, nie używa e-maila do auto-powiązania tenanta i nie przyznaje Buddy Business ani nie zmienia innego klienta.",
+      "prepareProductSeparation": "Przygotowanie nigdy nie przypisuje admina, nie używa e-maila do auto-powiązania tenanta i nie przyznaje Kompis Bedrift ani nie zmienia innego klienta.",
       "agreementSectionTitle": "Umowa i zatwierdzenie właściciela — przygotowanie (D2)",
       "agreementSectionBody": "Tylko do odczytu — gotowość dla przyszłego klienta testowego Bedrift. Akceptacji prawnej nie można zweryfikować, dopóki nie istnieje źródło akceptacji Platform. Nie zapisujemy klienta, umowy ani planu komercyjnego.",
       "agreementPrepareAction": "Przygotuj gotowość umowy (D2)",
@@ -1694,16 +1694,16 @@
       }
     },
     "kompisBedrift": {
-      "title": "Buddy Business",
-      "serviceName": "Buddy Business",
-      "sectionTitle": "Licencja Buddy Business",
-      "statusLabel": "Status Buddy Business",
+      "title": "Kompis Bedrift",
+      "serviceName": "Kompis Bedrift",
+      "sectionTitle": "Licencja Kompis Bedrift",
+      "statusLabel": "Status Kompis Bedrift",
       "sourceCore": "Status z Aipify Core (kompis_bedrift). Nie członkostwo. Nie wiedza pracownicza.",
       "active": "Aktywna",
       "eligible": "Gotowa do aktywacji",
       "inactive": "Nieaktywna",
       "unknown": "Nieznany",
-      "noGrant": "Brak nadania Buddy Business",
+      "noGrant": "Brak nadania Kompis Bedrift",
       "moduleKey": "Klucz produktu",
       "agreement": "Umowa klienta",
       "subscriptionStatus": "Status umowy",
@@ -1711,15 +1711,15 @@
       "prerequisites": "Wymagania wstępne",
       "productDistinctionTitle": "Rozdzielenie produktów",
       "productWebsiteKompis": "Website Buddy (website_kompis) — osobny produkt witryny",
-      "productKompisBedrift": "Buddy Business (kompis_bedrift) — ten status licencji",
+      "productKompisBedrift": "Kompis Bedrift (kompis_bedrift) — ten status licencji",
       "productEmployeeKnowledge": "Wiedza pracownicza",
-      "productEmployeeKnowledgeNote": "nie jest licencją Buddy Business",
+      "productEmployeeKnowledgeNote": "nie jest licencją Kompis Bedrift",
       "activateLockedTitle": "Przypisz licencję",
       "activateLockedBody": "Aktywacja produkcyjna jest wyłączona, dopóki właściciel nie autoryzuje wskazanego klienta. Platforma nie tworzy nadań z członkostwa.",
       "activateUnavailable": "Aktywuj (wymagana autoryzacja właściciela)",
-      "alreadyActive": "Buddy Business jest już aktywny dla tego klienta",
-      "loading": "Ładowanie statusu Buddy Business",
-      "error": "Nie udało się załadować statusu Buddy Business",
+      "alreadyActive": "Kompis Bedrift jest już aktywny dla tego klienta",
+      "loading": "Ładowanie statusu Kompis Bedrift",
+      "error": "Nie udało się załadować statusu Kompis Bedrift",
       "unauthorized": "Nie jesteś zalogowany",
       "forbidden": "Nie masz dostępu platformowego do tego klienta",
       "retry": "Spróbuj ponownie",
@@ -1732,7 +1732,7 @@
     },
     "internalSandboxEnablement": {
       "title": "Włączenie wewnętrznej piaskownicy",
-      "summary": "Kontrakt Platformy dla przyszłej wewnętrznej piaskownicy Buddy Business. Nie jest aktywny. Nie utworzono klienta, zaproszenia ani uprawnienia.",
+      "summary": "Kontrakt Platformy dla przyszłej wewnętrznej piaskownicy Kompis Bedrift. Nie jest aktywny. Nie utworzono klienta, zaproszenia ani uprawnienia.",
       "notLive": "Wewnętrzna piaskownica nie jest używalna. Helper Core i flagi Platform pozostają wyłączone.",
       "orgnrCollisionUnoNight": "Podany numer organizacji jest już używany przez innego klienta. Nie konwertuj tego klienta na piaskownicę.",
       "entitlementExceptionPending": "Niefakturowane uprawnienie demo Bedrift wymaga osobnego apply SQL w Core. Subskrypcje komercyjne pozostają zablokowane dla klientów wewnętrznych.",
@@ -2229,7 +2229,7 @@
       "executeLockedBody": "Upoważniony administrator platformy może utworzyć zaproszenie. Dostawa e-mail pozostaje odłączona do aktywacji chronionej bramki poczty. Członkostwo jest zapisywane dopiero po akceptacji zaproszonej osoby.",
       "executeUnavailable": "Utwórz zaproszenie",
       "deliveryNotConnected": "E-mail z zaproszeniem nie jest jeszcze podłączony. Utworzenie zaproszenia nie wysyła poczty.",
-      "noBedriftFromMembership": "Członkostwo lub rola administratora nigdy nie przyznaje Buddy Business. Dostęp do produktu pozostaje osobnym krokiem licencji.",
+      "noBedriftFromMembership": "Członkostwo lub rola administratora nigdy nie przyznaje Kompis Bedrift. Dostęp do produktu pozostaje osobnym krokiem licencji.",
       "existingEmailAcceptNote": "Istniejący e-mail może być powiązany tylko przez wyraźną akceptację — nigdy przez ciche auto-powiązanie między tenantami.",
       "loading": "Ładowanie gotowości provisionowania administratora",
       "error": "Nie można załadować ani przygotować provisionowania administratora",
@@ -2245,7 +2245,7 @@
       "checklistNamedCustomer": "Potwierdzenie uprawnionego administratora platformy",
       "checklistInviteContract": "Podłączona realna umowa invite/accept Core (nie stub)",
       "checklistExplicitAccept": "Ścieżka wyraźnej akceptacji dla istniejących tożsamości",
-      "checklistNoBedriftGrant": "Brak przyznania Buddy Business w tej akcji",
+      "checklistNoBedriftGrant": "Brak przyznania Kompis Bedrift w tej akcji",
       "checklistAuditIdempotency": "Audyt + idempotencja apk- + bezpieczna kompensacja przy błędzie",
       "checks": {
         "customerPresentOk": "Identyfikator klienta jest obecny",
@@ -8600,7 +8600,7 @@
     "circuitBreaker": "Zabezpieczenie techniczne",
     "open": "Otwarte",
     "closed": "Zamknięte",
-    "scopeNote": "Ta strona pokazuje tylko zdrowie planera/providera. Nie oznacza, że Buddy Web, Buddy Business lub wspólny Buddy Core jest licencjonowany lub w pełni zintegrowany.",
+    "scopeNote": "Ta strona pokazuje tylko zdrowie planera/providera. Nie oznacza, że Kompis Web, Kompis Bedrift lub wspólny Buddy Core jest licencjonowany lub w pełni zintegrowany.",
     "unverified": "Niesprawdzone",
     "circuitBreakerHelp": "Techniczny wyłącznik wywołań providera — nie ogólna gwarancja bezpieczeństwa."
   },
@@ -8937,7 +8937,7 @@
     }
   },
   "websiteKompisPlans": {
-    "title": "Szkice wiadomości planów Buddy Web",
+    "title": "Szkice wiadomości planów Kompis Web",
     "subtitle": "Planowany katalog planów i szkice wiadomości do klientów. Dostarczanie nie jest aktywne.",
     "catalogSection": "Planowany katalog planów",
     "templatesSection": "Szkice szablonów e-mail",
@@ -8964,10 +8964,10 @@
     },
     "preview": {
       "welcome_free": {
-        "subject": "Witamy w Buddy Web Free",
+        "subject": "Witamy w Kompis Web Free",
         "title": "Plan Free jest gotowy do poznania",
         "body": "Możesz zacząć od 150 odpowiedzi na czas życia na licencję witryny. Karta nie jest wymagana. Po wykorzystaniu limitu potrzebna jest aktualizacja.",
-        "cta": "Otwórz plany Buddy Web"
+        "cta": "Otwórz plany Kompis Web"
       },
       "quota_remaining_30": {
         "subject": "Pozostało 30 odpowiedzi Free",
@@ -8988,7 +8988,7 @@
         "cta": "Zobacz planowane plany"
       },
       "upgrade_confirmed": {
-        "subject": "Aktualizacja Buddy Web potwierdzona",
+        "subject": "Aktualizacja Kompis Web potwierdzona",
         "title": "Nowy plan jest przygotowywany",
         "body": "Kontrole płatności i aktywacji zakończyły się powodzeniem. Limit licencji witryny będzie zgodny ze zweryfikowanym płatnym pakietem po zakończeniu provisioningu.",
         "cta": "Otwórz status połączenia"
@@ -9012,7 +9012,7 @@
         "cta": "Otwórz Subskrypcję"
       },
       "reactivated": {
-        "subject": "Buddy Web ponownie aktywowany",
+        "subject": "Kompis Web ponownie aktywowany",
         "title": "Dostęp przywrócony",
         "body": "Kontrole rozliczeń i licencji wyglądają zdrowo. Odpowiedzi dla odwiedzających mogą być kontynuowane w zweryfikowanych limitach pakietu.",
         "cta": "Otwórz status połączenia"
@@ -9056,7 +9056,7 @@
         "cta": "Otwórz centrum ogłoszeń"
       },
       "planMessages": {
-        "title": "Szkice wiadomości planów Buddy Web",
+        "title": "Szkice wiadomości planów Kompis Web",
         "description": "Podgląd planowanego katalogu planów i szkiców e-mail do klientów. Tylko podgląd — wiadomości nie są wysyłane.",
         "cta": "Otwórz szkice wiadomości planów"
       },
@@ -9649,7 +9649,7 @@
       "fieldPassedAt": "Zdane",
       "fieldCertificateId": "ID certyfikatu",
       "productLabels": {
-        "kompis_web": "Buddy Web",
+        "kompis_web": "Kompis Web",
         "unknown": "Produkt"
       },
       "certStatusLabels": {
@@ -10381,7 +10381,7 @@
       "web": "Strona aipify.ai",
       "webNote": "Formularz na publicznej stronie jest przygotowany. Bramki przyjmowania ze strony nie są włączone dla Produkcji.",
       "webNoteLive": "Konfiguracja przyjmowania ze strony jest włączona. Stan runtime nie jest potwierdzany z Admin — potwierdź udanym publicznym wysłaniem. Odpowiedzi e-mail pozostają wyłączone.",
-      "app": "Aplikacja / Buddy Business",
+      "app": "Aplikacja / Kompis Bedrift",
       "appNote": "Przychodzące sprawy z obszaru klienta są w tej skrzynce. Odpowiedzi e-mail nie są wysyłane.",
       "partner": "Partner sprzedażowy",
       "partnerNote": "Bramki przyjmowania Sales Partner nie są włączone dla Produkcji. E-mail sprzedaży pozostaje osobno.",
@@ -10515,11 +10515,11 @@
       },
       "services": {
         "kompisWebStandard": {
-          "name": "Buddy Web — standard (one compatible site)",
+          "name": "Kompis Web — standard (one compatible site)",
           "description": "Bounded install and verification on one authorized domain."
         },
         "kompisWebExtended": {
-          "name": "Buddy Web — extended",
+          "name": "Kompis Web — extended",
           "description": "Extended scoped work after approved quote."
         },
         "consultingHourly": {
@@ -10541,9 +10541,9 @@
       }
     },
     "productLabels": {
-      "kompis_web": "Buddy Web",
-      "kompis_bedrift": "Buddy Firma",
-      "kompis_bedrift_app": "Buddy Firma",
+      "kompis_web": "Kompis Web",
+      "kompis_bedrift": "Kompis Bedrift",
+      "kompis_bedrift_app": "Kompis Bedrift",
       "sales_partner": "Sales Partner",
       "sales_partner_merchant": "Merchant Sales Partner",
       "general": "Wsparcie konta",
@@ -11013,8 +11013,8 @@
     "catalogUnavailable": "Rejestr produktów jest niedostępny. Spróbuj ponownie.",
     "selectPlan": "Wybierz plan",
     "dependsOn": "Zależy od",
-    "productKompisWeb": "Buddy Web",
-    "productKompisBedrift": "Buddy Business",
+    "productKompisWeb": "Kompis Web",
+    "productKompisBedrift": "Kompis Bedrift",
     "productSalesPartner": "Sales Partner",
     "productDesignPack": "Design Pack"
   },
@@ -11160,7 +11160,7 @@
       "welcomeBodyPublic": "Pomagam znaleźć rozwiązanie, które do Ciebie pasuje. W czym mogę pomóc?",
       "actionPublicAipifySeller": "Złóż wniosek o zostanie sprzedawcą",
       "actionPublicStart": "Zacznij bezpłatnie",
-      "actionPublicKompisWeb": "Strona produktu Buddy Web",
+      "actionPublicKompisWeb": "Strona produktu Kompis Web",
       "actionPublicSalesPartner": "Strona Sales Partner",
       "actionPublicContact": "Skontaktuj się z nami",
       "poweredByAipify": "Napędzane przez Aipify",
