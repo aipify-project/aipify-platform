@@ -6,7 +6,9 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function KnowledgeNetworkPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForModule(locale, "knowledgeNetworkOperations");
+  const dict = await getCustomerAppDictionaryForModule(locale, "knowledgeNetworkOperations", [
+    "portalStructure",
+  ]);
   return (
     <KnowledgeNetworkPanel
       backHref="/app"

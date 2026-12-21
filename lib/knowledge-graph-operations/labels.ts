@@ -5,6 +5,7 @@ export function buildKnowledgeGraphLabels(t: Translator) {
   return {
     title: t(`${p}.title`),
     subtitle: t(`${p}.subtitle`),
+    askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
     principle: t(`${p}.principle`),
     accessDenied: t(`${p}.accessDenied`),
     overview: t(`${p}.overview`),

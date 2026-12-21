@@ -6,7 +6,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function KnowledgeGraphPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings", "portalStructure"]);
   const t = createTranslator(dict);
   const labels = buildKnowledgeGraphLabels(t);
   return <KnowledgeGraphPanel labels={labels} />;

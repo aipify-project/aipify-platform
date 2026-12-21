@@ -37,6 +37,8 @@ for (const file of [
   "components/app/learning-engine/LearningEngineRulesPanel.tsx",
   "components/app/learning-engine/LearningEngineEventsPanel.tsx",
   "components/app/learning-engine/LearningEngineAuditPanel.tsx",
+  "components/app/knowledge-network-operations/KnowledgeNetworkPanel.tsx",
+  "components/app/knowledge-graph-operations/KnowledgeGraphPanel.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
