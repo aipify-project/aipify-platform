@@ -75,7 +75,7 @@
     "paidConfirmRequired": "Confirm the completed bank payout before registering Paid.",
     "filterAll": "All statuses",
     "currencyNote": "Amounts stay in their own currency.",
-    "earnIntervalNote": "Yearly and one-time sales are not treated as earned when the billing interval is known. This list does not include the interval, and Core still applies two paid periods to every interval.",
+    "earnIntervalNote": "Qualification follows the published product commission terms. Billing interval is shown for each sale when it is recorded. When the interval is missing, yearly and one-time sales are not treated as earned from this list.",
     "downloadPreview": "Download preview",
     "generateDisabled": "Generate document",
     "recipientPending": "The partner's registered legal details are not on this settlement record.",

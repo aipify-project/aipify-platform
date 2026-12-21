@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   CSP_EMAIL_TEMPLATE_LOCALES,
@@ -9,7 +9,6 @@ import {
   listPublishedCspEmailTemplates,
   resolveCspEmailTemplate,
   type CspEmailPlaceholderValues,
-  type CspEmailTemplateLocale,
   type CspEmailTemplateProduct,
   type CspEmailTemplateType,
 } from "@/lib/certified-sales-partner/email-templates";
@@ -79,14 +78,49 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
   const portal = useCspPortal();
   const [product, setProduct] = useState<CspEmailTemplateProduct>("kompis_web");
   const [type, setType] = useState<CspEmailTemplateType>("product_introduction");
-  const [marketingLocale, setMarketingLocale] = useState<CspEmailTemplateLocale>(
-    (CSP_EMAIL_TEMPLATE_LOCALES as readonly string[]).includes(portalLocale)
-      ? (portalLocale as CspEmailTemplateLocale)
-      : "en",
+  const [availableLocales, setAvailableLocales] = useState<
+    Array<{ id: string; nativeName: string }>
+  >(
+    CSP_EMAIL_TEMPLATE_LOCALES.map((id) => ({
+      id,
+      nativeName: LOCALE_LABELS[id] ?? id.toUpperCase(),
+    })),
+  );
+  const [marketingLocale, setMarketingLocale] = useState<string>(
+    (CSP_EMAIL_TEMPLATE_LOCALES as readonly string[]).includes(portalLocale) ? portalLocale : "en",
   );
   const [recipient, setRecipient] = useState("");
   const [consent, setConsent] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetch("/api/global-language-center/active-locales")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload: { locales?: Array<{ id?: string; nativeName?: string }> } | null) => {
+        if (cancelled || !payload || !Array.isArray(payload.locales) || payload.locales.length === 0) {
+          return;
+        }
+        const next = payload.locales
+          .filter((row) => typeof row.id === "string" && row.id.trim())
+          .map((row) => ({
+            id: row.id!.trim().toLowerCase(),
+            nativeName:
+              (typeof row.nativeName === "string" && row.nativeName.trim()) ||
+              LOCALE_LABELS[row.id as keyof typeof LOCALE_LABELS] ||
+              row.id!.toUpperCase(),
+          }));
+        if (next.length === 0) return;
+        setAvailableLocales(next);
+        setMarketingLocale((current) =>
+          next.some((row) => row.id === current) ? current : next[0]!.id,
+        );
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const templates = useMemo(
     () => listPublishedCspEmailTemplates({ productKey: product, type }),
@@ -200,18 +234,18 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
         <p className="text-xs font-semibold uppercase tracking-wide text-[#94A3B8]">{labels.localeLabel}</p>
         <p className="mt-1 text-xs text-[#64748B]">{labels.localeNote}</p>
         <div className="mt-2 flex flex-wrap gap-2">
-          {CSP_EMAIL_TEMPLATE_LOCALES.map((code) => (
+          {availableLocales.map((locale) => (
             <button
-              key={code}
+              key={locale.id}
               type="button"
-              onClick={() => setMarketingLocale(code)}
+              onClick={() => setMarketingLocale(locale.id)}
               className={`inline-flex min-h-10 items-center rounded-xl px-3 text-sm font-semibold ${
-                marketingLocale === code
+                marketingLocale === locale.id
                   ? "bg-[#F3EDFF] text-[#7C3AED] ring-1 ring-[#D3C7FF]"
                   : "border border-[#E8E4F2] text-[#475569]"
               }`}
             >
-              {LOCALE_LABELS[code] ?? code.toUpperCase()}
+              {locale.nativeName}
             </button>
           ))}
         </div>

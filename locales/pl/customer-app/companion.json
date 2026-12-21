@@ -446,9 +446,9 @@
       "communicationPatterns": "Wzory komunikacji"
     },
     "faq": {
-      "title": "Proactive Insights",
-      "whatAre": "Co to są Proactive Invisions?",
-      "whatAreAnswer": "Proactive Insights pomaga Aipify zidentyfikować ważne obserwacje i wzorce przed użytkownicy wyraźnie zapytać.",
+      "title": "Proaktywne wnioski",
+      "whatAre": "Czym są proaktywne wnioski?",
+      "whatAreAnswer": "Proaktywne wnioski pomagają Aipify wskazać ważne obserwacje i wzorce, zanim użytkownicy wyraźnie o nie zapytają.",
       "autoAction": "Czy Aipify podejmuje działania automatycznie?",
       "autoActionAnswer": "Nie. Insights są informacyjne i doradcze. Użytkownicy pozostają odpowiedzialni za decyzje i działania.",
       "howGenerated": "Jak to możliwe?",

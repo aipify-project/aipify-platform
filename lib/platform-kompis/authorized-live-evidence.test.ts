@@ -49,6 +49,10 @@ assert.equal(
   true,
 );
 assert.equal(
+  isWebVsBedriftQuery("Hva er forskjellen mellom Kompis i Aipify og Kompis Web?"),
+  true,
+);
+assert.equal(
   isEcommerceHelpQuery("Jeg driver en nettbutikk. Hvordan kan Aipify hjelpe meg?"),
   true,
 );
@@ -114,6 +118,8 @@ assert.ok(domains.productCards.some((c) => c.id === "kompis_web_extra_domain"));
 const compare = buildWebVsBedriftEvidence("no");
 assert.match(compare.naturalDraft ?? "", /besøkende|Web/i);
 assert.match(compare.naturalDraft ?? "", /Bedrift|ansatte/i);
+assert.match(compare.naturalDraft ?? "", /Kompis i Aipify/);
+assert.match(compare.naturalDraft ?? "", /Kompis i Plattform/);
 
 const askSource = readFileSync(join(process.cwd(), "lib/platform-kompis/ask.ts"), "utf8");
 assert.match(askSource, /input\.scope\.workspace === "app"[\s\S]{0,180}isWebVsBedriftQuery/);

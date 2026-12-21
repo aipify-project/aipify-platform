@@ -745,8 +745,8 @@
       "noHardcodedRates": "Beløp kommer fra publiserte programregler og verifiserte ordrer — denne skjermen finner ikke på priser eller prosenter.",
       "ledgerWaiting": "Provisjonsposter vises her når bekreftede salg finnes for programmet ditt.",
       "rules": {
-        "monthly_first": "Månedlige planer: første bekreftede betaling registrerer ventende provisjon til andre betalte periode.",
-        "monthly_second": "Månedlige planer: provisjon opptjenes etter andre bekreftede betalte periode.",
+        "monthly_first": "Månedlige planer: første bekreftede betaling registrerer ventende provisjon til de publiserte produktvilkårene er oppfylt.",
+        "monthly_second": "Når de publiserte månedsvilkårene bruker en andre betalte periode, holder første bekreftede betaling provisjonen ventende til den senere perioden.",
         "annual_first": "Årlige og engangsplaner: provisjon opptjenes ved første bekreftede betalte periode.",
         "no_renewal": "Fornyelser gir aldri ekstra provisjon.",
         "refund_reversal": "Refusjoner og chargebacks reverserer provisjon, mens historikk beholdes.",
@@ -1481,7 +1481,7 @@
       "advancedMappingHint": "Tekniske butikk-ID-er ligger her. Mapping kreves fortsatt for verifisert attribusjon.",
       "colActions": "Handlinger",
       "percentBlocked": "Prosentprovisjon er ikke tilgjengelig. Bruk et fast beløp.",
-      "billingIntervalHint": "Månedsprodukter kvalifiserer etter andre betalte periode. Årlige og engangsprodukter kvalifiserer etter første bekreftede betaling. Fornyelser gir ikke ekstra provisjon.",
+      "billingIntervalHint": "Kvalifisering følger de publiserte provisjonsvilkårene for hvert produkt og faktureringsintervall. Fornyelser gir ikke ekstra provisjon.",
       "sectionVariants": "Produktvalg",
       "variantsHint": "Legg til dimensjoner som størrelse, farge eller pakkestørrelse. Kombinasjoner opprettes bare når du genererer dem — ingenting oppfinnes ved lagring.",
       "variantsOptionPlaceholder": "Valg (for eksempel Størrelse)",
@@ -1851,11 +1851,11 @@
         "storageBenefit": "Legg til delt dokumentkapasitet når arbeidsområdet trenger mer enn inkludert kvote.",
         "storagePriceHint": "Fra 49 kr/mnd — 25 GB er det fremhevede nivået.",
         "sellerProductsTitle": "Dine salgsprodukter",
-        "sellerProductsBenefit": "Del godkjente produktlenker med attributt intakt.",
+        "sellerProductsBenefit": "Del godkjente produktlenker når salgsrettighetene er åpne.",
         "sellerMaterialsTitle": "Salgsmateriell",
         "sellerMaterialsBenefit": "Bruk selskapsgodkjent tekst og materiell — aldri finn på påstander.",
         "sellerAcademyTitle": "Academy og sertifisering",
-        "sellerAcademyBenefit": "Fullfør sertifiseringer slik at selgersignaturen forblir gyldig."
+        "sellerAcademyBenefit": "Fullfør sertifisering før salgslenker og selgersignatur åpnes."
       }
     },
     "productActions": {

@@ -410,7 +410,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Sælgerområdet er ikke aktiveret",
       "notReadyBody": "Sælgerregnskab og afregning er endnu ikke aktive i dette miljø. Funktionerne forbliver utilgængelige, indtil Aipify aktiverer dem."
     },
     "kompis": {
@@ -419,7 +419,7 @@
     },
     "workspace": {
       "loading": "Indlæser partnerarbejdsområde…",
-      "notReadyTitle": "Partner-backend er ikke aktiv endnu",
+      "notReadyTitle": "Partnerområdet er ikke aktivt endnu",
       "notReadyBody": "Partnerområdet er ikke tilgængeligt endnu. Der vises ingen salg eller provisioner, før tjenesten er klar.",
       "retry": "Prøv igen",
       "errorTitle": "Noget uventet skete. Prøv igen.",
@@ -459,7 +459,7 @@
       "home": {
         "title": "Partneroversigt",
         "subtitle": "Din status, dine certificeringer og næste skridt som Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "Når sælgerområdet er aktivt, vises oversigtstal for produkter, salg og udbetalinger her."
       },
       "products": {
         "title": "Produkter til salg",
@@ -468,12 +468,12 @@
       },
       "links": {
         "title": "Mine salgslinks",
-        "subtitle": "Opret personlige produktlinks pr. kanal. Første gyldige kontakt tæller i 90 dage."
+        "subtitle": "Opret personlige produktlinks pr. kanal. Tildelingen følger den offentliggjorte produktaftale."
       },
       "sales": {
         "title": "Mit salg",
-        "subtitle": "Registrerede salg er neutrale, indtil kundens anden vellykkede betalte periode.",
-        "awaitingHint": "Betaling nr. 1 vises som registreret / afventer måned 2 — provisionen er endnu ikke optjent."
+        "subtitle": "Registrerede salg venter, indtil vilkårene i den offentliggjorte produktprovision er opfyldt.",
+        "awaitingHint": "Den første betaling er registreret. Provision optjenes først, når de offentliggjorte produktvilkår er opfyldt."
       },
       "settlement": {
         "title": "Provision og udbetalinger",
@@ -494,11 +494,11 @@
       },
       "leads": {
         "title": "Leads",
-        "subtitle": "Registreringer, der kom via dine personlige salgslinks inden for attributionsvinduet på 90 dage."
+        "subtitle": "Registreringer, der kom via dine personlige salgslinks i den offentliggjorte tildelingsperiode."
       },
       "customers": {
         "title": "Mine kunder",
-        "subtitle": "Kunder, der er tilskrevet dig, med salgsstatus og kvalificering til provision."
+        "subtitle": "Kunder, der er tildelt dig, med salgsstatus og kvalificering efter de offentliggjorte produktvilkår."
       }
     },
     "links": {
@@ -506,7 +506,7 @@
       "productId": "Produkt (nøgle eller id)",
       "channel": "Kanal",
       "submit": "Opret link",
-      "howItWorks": "Tilskrivning bruger den første gyldige kontakt inden for 90 dage. Provision optjenes først efter to vellykkede betalte perioder – aldrig på fornyelser.",
+      "howItWorks": "Tildeling følger den offentliggjorte produktaftale. Provision optjenes kun, når de produktvilkår er opfyldt, aldrig som en universel regel for alle salg.",
       "success": "Dit salgslink er klar: {url}",
       "gatesHint": "Aipify kontrollerer din godkendelse, det publicerede produkt, din certificering og aftalen, før et aktivt link udstedes.",
       "product": "Produkt",
@@ -682,7 +682,7 @@
       "closeDetails": "Luk",
       "featuresHeading": "Godt at vide",
       "vatUnknown": "Moms følger den publicerede kundepris.",
-      "catalogLoadError": "Aipify kunne ikke hente variantprovision. Produktlisten viser stadig publicerede Core-produkter."
+      "catalogLoadError": "Aipify kunne ikke hente variantprovision. Produktlisten viser stadig publicerede produkter."
     },
     "overview": {
       "title": "Din partneroversigt",
@@ -764,15 +764,15 @@
       "emptyCta": "Gå til Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Sælgersignatur",
-      "signatureIntro": "Professionel signatur med profilfoto, Certified Aipify Sales Partner-badge, Aipify-branding og personligt salgslink, når certificering er aktiv.",
-      "signatureLockedNote": "Badge, logo og certificeringspåstand ejes af systemet. Profilfoto og salgslink kommer fra din godkendte konto.",
-      "signatureBadgeActive": "Badge aktiv for Kompis Web",
-      "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
-      "signatureCopyHtml": "Copy HTML",
-      "signatureCopied": "Copied",
+      "signatureIntro": "Professionel signatur med profilfoto, Certified Aipify Sales Partner-mærke, Aipifys mærke og personligt salgslink, når certificeringen er aktiv.",
+      "signatureLockedNote": "Mærke, logo og certificeringspåstand ejes af systemet. Profilfoto og salgslink kommer fra din godkendte konto.",
+      "signatureBadgeActive": "Mærke aktivt for Kompis Web",
+      "signatureBadgeInactive": "Mærket vises, når du har bestået, og partnerkontoen stadig er godkendt.",
+      "signatureCopyHtml": "Kopiér HTML",
+      "signatureCopied": "Kopieret",
       "signatureCopyText": "Kopiér tekst",
       "signatureCopyLink": "Kopiér personligt salgslink",
-      "signatureMissing": "Bestå certificering, behold godkendt partnerstatus og opret et aktivt salgslink, før du bruger en live-signatur."
+      "signatureMissing": "Bestå certificeringen, behold godkendt partnerstatus og opret et aktivt salgslink, før du bruger en aktiv signatur."
     },
     "salesList": {
       "title": "Registrerede salg",
@@ -782,7 +782,7 @@
       "commissionCol": "Provision",
       "registeredCol": "Registreret",
       "status": {
-        "registered_awaiting_second_payment": "Registreret — afventer måned 2",
+        "registered_awaiting_second_payment": "Registreret — afventer kvalificering",
         "pending_possible": "Under verificering",
         "earned": "Provision optjent",
         "approved_for_payout": "Godkendt til udbetaling",
@@ -790,13 +790,20 @@
         "paid": "Udbetalt",
         "reversed": "Tilbageført",
         "rejected": "Ikke kvalificeret",
-        "unknown": "Status ikke tilgængelig"
+        "unknown": "Status ikke tilgængelig",
+        "core_pending": "Afventer offentliggjorte vilkår"
       },
       "commissionPending": "Ikke optjent endnu",
       "emptyTitle": "Ingen registrerede salg endnu",
       "emptyBody": "Når en kunde, du har henvist, starter et betalt abonnement, vises salget her. Del dit salgslink for at komme i gang.",
       "emptyCta": "Opret et salgslink",
-      "loadError": "Dine salg kunne ikke indlæses lige nu. Prøv igen."
+      "loadError": "Dine salg kunne ikke indlæses lige nu. Prøv igen.",
+      "intervalCol": "Faktureringsinterval",
+      "intervalMonthly": "Månedlig",
+      "intervalAnnual": "Årlig",
+      "intervalOneTime": "Engangs",
+      "intervalUnknown": "Interval ikke registreret",
+      "periodsUnknown": "Ikke rapporteret"
     },
     "settlements": {
       "title": "Månedlige afregninger",
@@ -1042,7 +1049,7 @@
         },
         "commission": {
           "title": "How commission works",
-          "body": "Monthly plans earn after the second successful paid period. Annual plans earn after the first confirmed paid year. One fixed commission per qualified sale — never on renewals.",
+          "body": "Provisionskvalificering følger de offentliggjorte vilkår for hvert produkt og faktureringsinterval. Én provision pr. kvalificeret salg — aldrig ved fornyelser.",
           "cta": "Åbn provisionsguide"
         },
         "payouts": {
@@ -1093,7 +1100,7 @@
       "messagesCta": "Åbn beskeder",
       "homeCta": "Tilbage til start",
       "unreadTitle": "Ulæste beskeder fra Platform",
-      "unreadBody": "Åbn Beskeder for at læse og svare. Kun hændelser med reel Core-kilde vises her."
+      "unreadBody": "Åbn Beskeder for at læse og svare. Kun hændelser med reel kilde vises her."
     },
     "leads": {
       "title": "Dine attribuerede registreringer",
@@ -1167,12 +1174,12 @@
       "dateEmpty": "—",
       "dateInvalid": "Ugyldig dato",
       "statusAttributed": "Attributed",
-      "qualificationNote": "Provision optjenes én gang pr. kvalificeret salg, efter kundens anden vellykkede betalte periode. Aipify angiver status; den kan ikke ændres her.",
+      "qualificationNote": "Provision optjenes én gang pr. kvalificeret salg, når de offentliggjorte produktvilkår er opfyldt. Aipify angiver status; den kan ikke ændres her.",
       "searchLabel": "Søg i kunder",
       "filterLabel": "Provision",
       "filterAll": "Alle statusser",
       "qualification": {
-        "awaiting_second_payment": "Afventer anden betaling",
+        "awaiting_second_payment": "Afventer kvalificering",
         "being_verified": "Under kontrol",
         "qualified": "Kvalificeret til provision",
         "not_qualified": "Ikke kvalificeret",
@@ -1310,7 +1317,7 @@
       "readOnlyHint": "Værdien kommer fra partnerprofilen og kan ikke ændres her.",
       "coreBlockedHint": "Oplysningen findes ikke på partnerprofilen. Feltet gemmer ingenting.",
       "formIntroPerson": "Navn, login-e-mail og land vises fra partnerprofilen. Her kan du kun ændre profilbilledet.",
-      "formIntroCompany": "Virksomhedsidentiteten holdes adskilt fra personnavnet. Felterne er skrivebeskyttede, indtil en partneropdatering findes i Core.",
+      "formIntroCompany": "Virksomhedsidentiteten holdes adskilt fra personnavnet. Felterne er skrivebeskyttede, indtil partneroplysningerne opdateres.",
       "companyContact": "Firmakontakt",
       "organizationNumber": "Organisationsnummer",
       "address": "Adresse",
@@ -1397,7 +1404,7 @@
       "previewSubject": "Emne",
       "sendCta": "Send",
       "sendLockedTitle": "Afsendelse er låst",
-      "sendLockedBody": "Forhåndsvisning er altid tilgængelig for godkendte skabeloner. Rigtig marketingudsendelse kræver verificeret Aipify-afsender, ejeropåsning, certificering, samtykkebekræftelse og Core-klarhed. Provideraccept er ikke leveringsbevis.",
+      "sendLockedBody": "Forhåndsvisning er altid tilgængelig for godkendte skabeloner. Rigtig marketingudsendelse kræver verificeret Aipify-afsender, ejeroplåsning, certificering, samtykkebekræftelse og at udsendelsen er klar. Godkendelse hos leverandøren er ikke leveringsbevis.",
       "consentLabel": "Jeg bekræfter et lovligt grundlag for at kontakte denne modtager om dette produkt (f.eks. eksisterende kundeforhold eller dokumenteret samtykke). Marketing antages ikke blot fordi e-mailadressen er kendt.",
       "certRequired": "Fuldfør produktcertificering og opret et aktivt personligt salgslink før afsendelse.",
       "noTemplates": "Ingen offentliggjorte skabeloner for dette produkt og denne type endnu.",
@@ -1691,7 +1698,7 @@
         "ledgerNote": "Beløb på hvert salg kommer fra partnerregnskabet. Denne forklaring opretter ikke en udbetaling.",
         "timelineTitle": "Sådan flytter et salg sig",
         "unavailableNote": "Mangler et tal, vises det som ikke tilgængeligt — ikke som nul.",
-        "intervalGap": "Partneroversigten registrerer kvalificering efter den anden gennemførte betalte periode for alle intervaller. Provision efter første årsbetaling og efter første engangsbetaling er den tilsigtede regel. Den beregnes ikke pr. interval her.",
+        "intervalGap": "Denne liste viser endnu ikke faktureringsintervallet for hvert salg. Kvalificering følger de offentliggjorte produktvilkår for provision, indtil hver række har intervallet.",
         "rules": {
           "yearlyTitle": "Årsabonnementer",
           "yearlyBody": "Den tilsigtede regel er provision ved første bekræftede årsbetaling. Denne oversigt beregner ikke årsinterval separat.",
@@ -1791,15 +1798,15 @@
           },
           "monthly": {
             "title": "Månedlige abonnementer",
-            "body": "Provision optjenes efter den anden vellykkede betalte periode. Den første betalte periode registrerer salget."
+            "body": "Månedlig kvalificering følger de offentliggjorte produktvilkår. Den første betalte periode registrerer salget."
           },
           "yearly": {
             "title": "Årlige abonnementer",
-            "body": "Provision optjenes ved første vellykkede årsbetaling."
+            "body": "Årlig kvalificering følger de offentliggjorte produktvilkår."
           },
           "oneTime": {
             "title": "Engangskøb",
-            "body": "Provision optjenes ved første vellykkede betaling."
+            "body": "Kvalificering for engangskøb følger de offentliggjorte produktvilkår."
           },
           "trial": {
             "title": "Prøveperioder",

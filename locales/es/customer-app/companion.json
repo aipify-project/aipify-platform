@@ -305,7 +305,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Companion Proactive Insights Engine interino",
+    "title": "Motor de Buddy para perspectivas proactivas",
     "subtitle": "Las observaciones y patrones significativos surgieron antes de preguntar: Aipify observa, los humanos deciden.",
     "loading": "Aipify está analizando patrones de actividad...",
     "principle": "Superficie observaciones significativas. Explicar razonamiento. Alta señal, bajo ruido.",
@@ -428,9 +428,9 @@
       "communicationPatterns": "Patrones de comunicación"
     },
     "faq": {
-      "title": "Proactive Insights Preguntas frecuentes",
+      "title": "Preguntas frecuentes sobre perspectivas proactivas",
       "whatAre": "¿Qué son las visiones proactivas?",
-      "whatAreAnswer": "Proactive Insights ayuda a Aipify a identificar importantes observaciones y patrones antes de que los usuarios pregunten explícitamente.",
+      "whatAreAnswer": "Las perspectivas proactivas ayudan a Aipify a identificar observaciones y patrones importantes antes de que los usuarios pregunten explícitamente.",
       "autoAction": "¿ Aipify toma acción automáticamente?",
       "autoActionAnswer": "No. Las visiones son informativas y asesoras. Los usuarios siguen siendo responsables de las decisiones y acciones.",
       "howGenerated": "¿Cómo se generan las ideas?",

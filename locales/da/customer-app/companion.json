@@ -1045,7 +1045,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Kompis Proactive Insights Engine",
+    "title": "Kompis motor for proaktive indsigter",
     "subtitle": "Meningsfulde observationer og mønstre dukkede op, før du spørger Aipify observationer, mennesker beslutter.",
     "loading": "Aipify analyserer aktivitetsmønstre...",
     "principle": "Overflade meningsfulde observationer. Forklar begrundelse.",
@@ -1168,9 +1168,9 @@
       "communicationPatterns": "Kommunikationsmønstre"
     },
     "faq": {
-      "title": "Proactive Insights FAQ",
+      "title": "Ofte stillede spørgsmål om proaktive indsigter",
       "whatAre": "Hvad er Proaktive Insights?",
-      "whatAreAnswer": "Proactive Insights hjælper Aipify identificere vigtige observationer og mønstre, før brugerne udtrykkeligt spørge.",
+      "whatAreAnswer": "Proaktive indsigter hjælper Aipify med at identificere vigtige observationer og mønstre, før brugerne spørger udtrykkeligt.",
       "autoAction": "Handler Aipify automatisk?",
       "autoActionAnswer": "No Insights er informativ og rådgiver. Brugerne er fortsat ansvarlige for beslutninger og handlinger.",
       "howGenerated": "Hvordan genereres indsigter?",

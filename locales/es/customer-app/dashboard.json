@@ -1,153 +1,153 @@
 {
   "executiveStrategicDecisionCockpit": {
-    "title": "Cockpit de decisiones estratégicas ejecutivas",
-    "subtitle": "Panorama general en tiempo real de decisiones críticas, salud organizativa, ejecución estratégica y riesgos emergentes que requieren atención de liderazgo.",
-    "loading": "Preparación de la decisión ejecutiva cabina...",
-    "humanOversight": "Aipify apoya a los ejecutivos. Los ejecutivos siguen siendo responsables de las decisiones organizativas.",
-    "principle": "Aipify apoya a los ejecutivos. Los ejecutivos siguen siendo responsables de las decisiones organizativas.",
-    "executiveLink": "Centro ejecutivo",
+    "title": "Cabina de decisiones estratégicas de dirección",
+    "subtitle": "Panorama en tiempo real de decisiones críticas, salud organizativa, ejecución estratégica y riesgos emergentes que requieren atención de la dirección.",
+    "loading": "Preparando la cabina de decisiones de dirección…",
+    "humanOversight": "Aipify apoya a la dirección. La dirección sigue siendo responsable de las decisiones de la organización. Las puntuaciones de confianza son estimaciones, no certezas.",
+    "principle": "Aipify apoya a la dirección. La dirección sigue siendo responsable de las decisiones de la organización.",
+    "executiveLink": "Centro de dirección",
     "actionCenterLink": "Centro de acciones",
     "portfolioLink": "Cartera de iniciativas estratégicas",
-    "empty": "No hay decisiones ejecutivas que surjan ahora mismo.",
+    "earlyWarningLink": "Centro de alerta temprana",
+    "boardInvestorIntelligenceLink": "Inteligencia del consejo e inversores",
+    "transformationChangeCenterLink": "Centro de transformación y cambio",
+    "empty": "No hay decisiones de dirección que mostrar ahora mismo.",
     "upgrade": {
-      "title": "Actualización para la decisión ejecutiva Cockpit",
-      "body": "La Cockpit de Decisión Estratégica está disponible en planes de Negocios y Empresa.",
-      "cta": "Ver licencia & planes"
+      "title": "Mejorar el plan para la cabina de decisiones de dirección",
+      "body": "La cabina de decisiones estratégicas está disponible en los planes Business y Enterprise.",
+      "cta": "Ver licencia y planes"
     },
     "tabs": {
-      "overview": "Información general",
-      "decisions": "Decisión queue",
-      "health": "Organización salud",
-      "alerts": "Alertas ejecutivas",
+      "overview": "Resumen",
+      "decisions": "Cola de decisiones",
+      "health": "Salud de la organización",
+      "alerts": "Alertas de dirección",
       "opportunities": "Oportunidades",
-      "meeting": "Modo de reunión",
-      "insights": "Cross-org insights inseparables"
+      "meeting": "Modo reunión",
+      "insights": "Perspectivas entre organizaciones"
     },
     "overview": {
-      "title": "Panorama general",
-      "onTrack": "Iniciativas sobre el camino",
-      "atRisk": "Iniciativas en peligro",
+      "title": "Resumen de dirección",
+      "onTrack": "Iniciativas según lo previsto",
+      "atRisk": "Iniciativas en riesgo",
       "criticalDecisions": "Decisiones críticas pendientes",
       "highImpactOpportunities": "Oportunidades de alto impacto",
-      "escalatedApprovals": "Aprobaciones intensificadas",
-      "orgHealth": "Organización salud",
-      "actionQueue": "Acción ejecutiva queue"
+      "escalatedApprovals": "Aprobaciones escaladas",
+      "orgHealth": "Salud de la organización",
+      "actionQueue": "Cola de acciones de dirección"
     },
     "decisions": {
-      "title": "Decisión queue",
+      "title": "Cola de decisiones",
       "critical": "Crítica",
-      "highPriority": "Alta prioridad",
+      "highPriority": "Prioridad alta",
       "mediumPriority": "Prioridad media",
-      "informational": "Informativo",
-      "owner": "El titular de la decisión",
-      "approvers": "Aprobadores obligatorios",
+      "informational": "Informativa",
+      "owner": "Responsable de la decisión",
+      "approvers": "Aprobadores necesarios",
       "strategicImpact": "Impacto estratégico",
       "riskLevel": "Nivel de riesgo",
       "deadline": "Fecha límite",
-      "nextStep": "Próximo paso recomendado",
-      "viewBriefing": "Ver información",
+      "nextStep": "Siguiente paso recomendado",
+      "viewBriefing": "Ver informe de decisión",
       "empty": "No hay decisiones en esta categoría."
     },
     "health": {
-      "title": "Organización salud resumen",
-      "operationalEfficiency": "Eficiencia operacional",
-      "employeeEngagement": "Empleado compromiso interino",
+      "title": "Resumen de la salud de la organización",
+      "operationalEfficiency": "Eficiencia operativa",
+      "employeeEngagement": "Compromiso de los empleados",
       "customerSatisfaction": "Satisfacción del cliente",
-      "revenueMomentum": "Ingresos impulso",
-      "riskExposure": "Riesgo de exposición",
+      "revenueMomentum": "Evolución de los ingresos",
+      "riskExposure": "Exposición al riesgo",
       "complianceStatus": "Estado de cumplimiento",
       "strategicExecution": "Ejecución estratégica",
       "statuses": {
         "excellent": "Excelente",
         "healthy": "Saludable",
-        "monitorClosely": "Monitor de cerca",
-        "needsAttention": "Necesidades de atención",
+        "monitorClosely": "Supervisar de cerca",
+        "needsAttention": "Requiere atención",
         "critical": "Crítica"
       }
     },
     "alerts": {
-      "title": "Alertas ejecutivas",
-      "empty": "No hay alertas que requieran conciencia de liderazgo ahora mismo.",
+      "title": "Alertas de dirección",
+      "empty": "No hay alertas que requieran atención de la dirección ahora mismo.",
       "viewAction": "Revisar"
     },
     "opportunities": {
       "title": "Centro de oportunidades estratégicas",
-      "expectedBenefit": "Beneficios previstos",
-      "estimatedEffort": "Estimado esfuerzo",
+      "expectedBenefit": "Beneficio previsto",
+      "estimatedEffort": "Esfuerzo estimado",
       "riskAssessment": "Evaluación del riesgo",
       "confidence": "Confianza",
       "types": {
-        "revenue": "Ingresos oportunidad",
+        "revenue": "Oportunidad de ingresos",
         "costOptimization": "Optimización de costes",
-        "partnership": "Oportunidades de asociación",
-        "processImprovement": "Mejora del proceso",
-        "expansion": "Ampliación oportunidad",
-        "innovation": "Innovación oportunidad"
+        "partnership": "Oportunidad de colaboración",
+        "processImprovement": "Mejora de procesos",
+        "expansion": "Oportunidad de expansión",
+        "innovation": "Oportunidad de innovación"
       },
       "empty": "No se han identificado oportunidades estratégicas en este momento."
     },
     "briefing": {
-      "title": "Decisión ejecutiva",
+      "title": "Informe de decisión de dirección",
       "situation": "Situación",
       "context": "Contexto",
       "recommendation": "Recomendación",
       "benefits": "Beneficios",
       "risks": "Riesgos",
       "alternatives": "Alternativas",
-      "recommendedActions": "Próximos acciones recomendadas",
-      "confidence": "Marcación de confianza",
-      "urgency": "Decisión urgente",
-      "disclaimer": "Estimar sólo — no una garantía.",
+      "recommendedActions": "Siguientes acciones recomendadas",
+      "confidence": "Puntuación de confianza",
+      "urgency": "Urgencia de la decisión",
+      "disclaimer": "Solo una estimación, no una garantía.",
       "back": "Volver a la cabina",
       "urgencies": {
         "critical": "Crítica",
-        "highPriority": "Alta prioridad",
+        "highPriority": "Prioridad alta",
         "mediumPriority": "Prioridad media",
-        "informational": "Informativo"
+        "informational": "Informativa"
       }
     },
     "meeting": {
-      "title": "Modo de reunión ejecutiva",
-      "topics": "Temas que requieren discusión",
+      "title": "Modo reunión de dirección",
+      "topics": "Temas que requieren debate",
       "pendingApprovals": "Aprobaciones pendientes",
       "blocked": "Iniciativas bloqueadas",
       "achievements": "Logros recientes",
       "criticalRisks": "Riesgos críticos",
-      "agenda": "Agenda sugerida",
+      "agenda": "Orden del día sugerido",
       "followUps": "Seguimiento de la reunión"
     },
     "insights": {
-      "title": "Perspicacias transversales",
+      "title": "Perspectivas entre organizaciones",
       "departments": "Departamentos",
       "strategicInitiatives": "Iniciativas estratégicas",
       "trends": "Tendencias",
-      "emergingIssues": "Nuevas cuestiones pendientes",
-      "decisionHistory": "Historial de la decisión",
-      "learningTitle": "Aprendizaje motor",
-      "decisionAccuracy": "Determinación de la precisión de la decisión",
-      "bottlenecks": "Botellas repetidos",
-      "interventionEffectiveness": "Intervención ejecutiva efectiva",
+      "emergingIssues": "Cuestiones emergentes",
+      "decisionHistory": "Historial de decisiones",
+      "learningTitle": "Motor de aprendizaje",
+      "decisionAccuracy": "Estimación de la precisión de las decisiones",
+      "bottlenecks": "Cuellos de botella repetidos",
+      "interventionEffectiveness": "Eficacia de la intervención de dirección",
       "successPatterns": "Patrones de éxito estratégico"
     },
     "faq": {
-      "title": "Decisión ejecutiva Cockpit Preguntas frecuentes",
-      "whatIsCockpit": "¿Cuál es la Cockpit de Decisión Estratégica Ejecutiva?",
-      "whatIsCockpitAnswer": "Una visión de liderazgo que surfea decisiones críticas, salud de cartera, alertas, oportunidades y reuniones informativas, integradas con datos de ejecución del Centro de Acción.",
-      "howPrioritize": "¿Cómo prioriza Aipify la atención ejecutiva?",
-      "howPrioritizeAnswer": "Por urgencia, nivel de riesgo, impacto estratégico, plazos y escaladas, siempre como orientación para ejecutivos que conservan la autoridad final.",
+      "title": "Preguntas frecuentes de la cabina de decisiones",
+      "whatIsCockpit": "¿Qué es la cabina de decisiones estratégicas de dirección?",
+      "whatIsCockpitAnswer": "Una vista de dirección que muestra decisiones críticas, salud de la cartera, alertas, oportunidades e informes, integrada con los datos de ejecución del centro de acciones.",
+      "howPrioritize": "¿Cómo prioriza Aipify la atención de la dirección?",
+      "howPrioritizeAnswer": "Por urgencia, nivel de riesgo, impacto estratégico, plazos y escalados, siempre como orientación para la dirección, que conserva la autoridad final.",
       "howOpportunities": "¿Cómo se identifican las oportunidades estratégicas?",
-      "howOpportunitiesAnswer": "A partir de acciones aprobadas, alineación de carteras, análisis de impactos y patrones operativos, presentados con beneficios, esfuerzos y estimaciones de confianza.",
-      "canAipifyDecide": "¿Puede Aipify tomar decisiones ejecutivas?",
-      "canAipifyDecideAnswer": "No. Aipify prepara reuniones informativas y prioridades de superficies. Los ejecutivos siguen siendo responsables de las decisiones de organización.",
+      "howOpportunitiesAnswer": "A partir de acciones aprobadas, alineación de la cartera, análisis de impacto y patrones operativos, presentadas con estimaciones de beneficio, esfuerzo y confianza.",
+      "canAipifyDecide": "¿Puede Aipify tomar decisiones de dirección?",
+      "canAipifyDecideAnswer": "No. Aipify prepara informes y muestra prioridades. La dirección sigue siendo responsable de las decisiones de la organización.",
       "confidenceScores": "¿Cómo se generan las puntuaciones de confianza?",
-      "confidenceScoresAnswer": "De riesgo, estabilidad de dependencia, pautas históricas e indicadores de volumen de trabajo, siempre como estimaciones, nunca certeza."
-    },
-    "earlyWarningLink": "Centro de Alerta Temprana",
-    "boardInvestorIntelligenceLink": "Board & Investor Intelligence Center",
-    "transformationChangeCenterLink": "Transformation & Change Centro"
+      "confidenceScoresAnswer": "A partir del riesgo, la estabilidad de las dependencias, los patrones históricos y la carga de trabajo, siempre como estimaciones y nunca como certeza."
+    }
   },
   "executive": {
-    "strategicDecisionCockpitLink": "Executive Strategic Decision Cockpit",
+    "strategicDecisionCockpitLink": "Cabina de decisiones estratégicas",
     "earlyWarningCenterLink": "Centro de Alerta Temprana",
     "boardInvestorIntelligenceLink": "Board & Investor Intelligence Center",
     "transformationChangeCenterLink": "Transformation & Change Centro",
@@ -1265,7 +1265,7 @@
     }
   },
   "insights": {
-    "title": "Aipify Iluminación",
+    "title": "Perspectivas de Aipify",
     "subtitle": "Entender lo que está sucediendo a través de su negocio y donde se necesita atención.",
     "loading": "Preparación de visión general...",
     "back": "Volver a la vista general",
@@ -1283,7 +1283,7 @@
       "cta": "Configuración de inteligencia abierta"
     },
     "upgrade": {
-      "title": "Aipify Insights requiere Business Pro o Enterprise genes",
+      "title": "Perspectivas de Aipify requiere Business Pro o Enterprise",
       "body": "Inteligencia Organizacional está disponible en Aipify Business Pro y Enterprise porque proporciona información operativa a través de su actividad empresarial conectada.",
       "cta": "Ver paquetes"
     },
@@ -1337,7 +1337,7 @@
     "addUnit": "Agregar unidad",
     "addResponsibility": "Agregar responsabilidad",
     "save": "Guardar",
-    "insightsLink": "← Volver a Aipify Insights"
+    "insightsLink": "← Volver a Perspectivas de Aipify"
   },
   "workflows": {
     "title": "Flujos de trabajo",
@@ -1351,7 +1351,7 @@
     "category": "Adoption category",
     "responseTime": "Tiempo de respuesta previsto",
     "openItems": "Artículos abiertos",
-    "insightsLink": "← Volver a Aipify Insights"
+    "insightsLink": "← Volver a Perspectivas de Aipify"
   },
   "predictions": {
     "title": "Predicciones superiores",
@@ -1506,8 +1506,8 @@
     "back": "Volver a la vista general",
     "privacy": "Buscar Centro de Conocimiento primero.Responde sólo de contenido conocido. Crear un Gap de Conocimiento cuando la confianza es baja.",
     "upgrade": {
-      "title": "El Centro de Conocimiento requiere Crecimiento o Sobresaliente",
-      "body": "El Centro de Conocimiento está disponible en Aipify Growth y arriba porque permite que Aipify se apoye con documentación confiable y editable.",
+      "title": "El Centro de conocimiento requiere Growth o superior",
+      "body": "El Centro de conocimiento está disponible en Aipify Growth y superiores porque permite que Aipify se apoye en documentación fiable y editable.",
       "cta": "Ver paquetes"
     },
     "metrics": {
@@ -3031,7 +3031,7 @@
     "pendingApprovals": "Pendientes de aprobación",
     "supportOverview": "Resúmenes de apoyo",
     "recentNotifications": "Notificaciones recientes",
-    "aiRecommendations": "Aipify Iluminación",
+    "aiRecommendations": "Perspectivas de Aipify",
     "integrationHealth": "Integración Salud",
     "knowledgeCenterStatus": "Centro de conocimiento Estado",
     "auditActivity": "Actividad de auditoría</g>.",
@@ -3418,7 +3418,7 @@
     "newUsers": "Nuevos usuarios",
     "failedIntegrations": "Inserciones fallidas",
     "knowledgeUpdates": "Actualizaciones de conocimiento",
-    "aiRecommendations": "Aipify Iluminación",
+    "aiRecommendations": "Perspectivas de Aipify",
     "dailyBriefing": "Daily Breve",
     "pendingTasks": "Tareas pendientes",
     "recommendedActions": "Medidas recomendadas",
@@ -5048,10 +5048,10 @@
     }
   },
   "predictiveInsightsEngine": {
-    "title": "Predictive Insights tienden",
+    "title": "Perspectivas predictivas",
     "subtitle": "Predicciones operacionales orientadas hacia el futuro con confianza y puntuación de riesgos — metadatos solamente, los humanos deciden.",
     "loading": "Preparación de visión de visión predictiva...",
-    "engineTitle": "Predictive Insights Engine inminente",
+    "engineTitle": "Motor de perspectivas predictivas",
     "distinctionNote": "Predicciones informan decisiones — Aipify nunca auto-executes basado en resultados previstos.",
     "summary": "Resumen",
     "principles": "Principios",

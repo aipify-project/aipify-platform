@@ -339,8 +339,8 @@
       "noHardcodedRates": "Kwoty pochodzą z opublikowanych reguł programu i zweryfikowanych zamówień — ten ekran nigdy nie wymyśla cen ani procentów.",
       "ledgerWaiting": "Wpisy prowizji pojawiają się tutaj, gdy dla programu istnieją potwierdzone sprzedaże.",
       "rules": {
-        "monthly_first": "Plany miesięczne: pierwsza potwierdzona płatność rejestruje oczekującą prowizję do drugiego opłaconego okresu.",
-        "monthly_second": "Plany miesięczne: prowizja narasta po drugim potwierdzonym opłaconym okresie.",
+        "monthly_first": "Plany miesięczne: pierwsza potwierdzona płatność rejestruje oczekującą prowizję do spełnienia opublikowanych warunków produktu.",
+        "monthly_second": "Gdy opublikowane warunki miesięczne używają drugiego opłaconego okresu, pierwsza potwierdzona płatność utrzymuje prowizję jako oczekującą do tego późniejszego okresu.",
         "annual_first": "Plany roczne i jednorazowe: prowizja narasta przy pierwszym potwierdzonym opłaconym okresie.",
         "no_renewal": "Odnowienia nigdy nie dają dodatkowej prowizji.",
         "refund_reversal": "Zwroty i chargebacki odwracają prowizję, zachowując historię.",
@@ -1075,7 +1075,7 @@
       "advancedMappingHint": "Techniczne identyfikatory sklepu są tutaj. Mapowanie nadal jest wymagane do zweryfikowanej atrybucji.",
       "colActions": "Akcje",
       "percentBlocked": "Prowizja procentowa jest niedostępna. Użyj stałej kwoty.",
-      "billingIntervalHint": "Produkty miesięczne kwalifikują się po drugim opłaconym okresie. Rocznie i jednorazowo — po pierwszej potwierdzonej płatności. Odnowienia nie dają dodatkowej prowizji.",
+      "billingIntervalHint": "Kwalifikacja wynika z opublikowanych warunków prowizji każdego produktu i interwału rozliczenia. Odnowienia nie dają dodatkowej prowizji.",
       "sectionVariants": "Opcje produktu",
       "variantsHint": "Dodaj wymiary, takie jak rozmiar, kolor lub wielkość opakowania. Kombinacje powstają tylko po wygenerowaniu — nic nie jest wymyślane przy zapisie.",
       "variantsOptionPlaceholder": "Opcja (na przykład Rozmiar)",
@@ -1445,11 +1445,11 @@
         "storageBenefit": "Dodaj wspólną pojemność dokumentów, gdy przestrzeń robocza potrzebuje więcej niż wliczony limit.",
         "storagePriceHint": "Od 49 kr/mies. — 25 GB to wyróżniony poziom.",
         "sellerProductsTitle": "Twoje produkty sprzedażowe",
-        "sellerProductsBenefit": "Udostępniaj zatwierdzone łącza produktów z zachowaną atrybucją.",
+        "sellerProductsBenefit": "Udostępniaj zatwierdzone łącza produktów, gdy prawa sprzedaży są otwarte.",
         "sellerMaterialsTitle": "Materiały sprzedażowe",
         "sellerMaterialsBenefit": "Używaj tekstów i zasobów zatwierdzonych przez firmę — nigdy nie wymyślaj twierdzeń.",
         "sellerAcademyTitle": "Akademia i certyfikacja",
-        "sellerAcademyBenefit": "Ukończ certyfikacje, aby podpis sprzedawcy pozostał ważny."
+        "sellerAcademyBenefit": "Ukończ certyfikację, zanim otworzą się linki sprzedażowe i podpis sprzedawcy."
       }
     },
     "productActions": {

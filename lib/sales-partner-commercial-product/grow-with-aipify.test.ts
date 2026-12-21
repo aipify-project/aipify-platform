@@ -62,6 +62,16 @@ const baseAccess = (over: Partial<KompisProductAccessRead> = {}): KompisProductA
 }
 
 {
+  const locked = buildGrowWithAipifyModel({
+    audience: "seller",
+    access: null,
+    salesRightsOpen: false,
+  });
+  assert.ok(!locked.recommendations.some((r) => r.id === "seller_products"));
+  assert.ok(locked.recommendations.some((r) => r.id === "seller_academy"));
+}
+
+{
   // Never invent buy CTA for unavailable Design Pack / Booking.
   const model = buildGrowWithAipifyModel({
     audience: "owner_admin",
