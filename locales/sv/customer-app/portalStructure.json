@@ -3,7 +3,7 @@
     "navGroups": {
       "home": "Hem",
       "organization": "Organisation",
-      "businessPacks": "paket",
+      "businessPacks": "Paket",
       "operations": "Drift",
       "billing": "Fakturering",
       "support": "Kundservice",
@@ -209,9 +209,9 @@
     },
     "businessPackSettings": {
       "eyebrow": "BUSINESS PACK-HANTERING",
-      "title": "paket-inställningar",
+      "title": "Paket-inställningar",
       "description": "Hantera konfiguration, åtkomst och aktivering för dina installerade paket.",
-      "breadcrumbBusinessPacks": "paket",
+      "breadcrumbBusinessPacks": "Paket",
       "breadcrumbSettings": "Inställningar",
       "backToBusinessPacks": "Tillbaka till paket",
       "exploreAvailable": "Utforska tillgängliga paket",
@@ -233,7 +233,7 @@
       "states": {
         "planRequired": {
           "title": "Uppgradering krävs",
-          "body": "paket-inställningar är tillgängliga från Business-planen."
+          "body": "Paket-inställningar är tillgängliga från Business-planen."
         },
         "pendingActivation": {
           "title": "Aktivering pågår",
@@ -245,7 +245,7 @@
         },
         "suspended": {
           "title": "Åtkomst suspenderad",
-          "body": "paket-inställningar är tillfälligt otillgängliga eftersom prenumeration, licens eller paketåtkomst är suspenderad."
+          "body": "Paket-inställningar är tillfälligt otillgängliga eftersom prenumeration, licens eller paketåtkomst är suspenderad."
         },
         "noInstalledPacks": {
           "title": "Inga paket installerade",
@@ -261,7 +261,7 @@
         },
         "subscriptionInactive": {
           "title": "Prenumeration inaktiv",
-          "body": "paket-inställningar kräver en aktiv prenumeration."
+          "body": "Paket-inställningar kräver en aktiv prenumeration."
         },
         "licenseInactive": {
           "title": "Licens inaktiv",
@@ -303,7 +303,7 @@
         "updateAvailable": "Uppdatering tillgänglig"
       },
       "loadError": {
-        "title": "paket-inställningar kunde inte laddas",
+        "title": "Paket-inställningar kunde inte laddas",
         "body": "Aipify kunde inte hämta aktuell paketkonfiguration. Försök igen om en stund.",
         "retry": "Försök igen"
       },
@@ -370,7 +370,7 @@
       },
       "installedBusinessPacks": {
         "title": "Installerade paket",
-        "subtitle": "paket som är licensierade och aktiva för organisationen."
+        "subtitle": "Paket som är licensierade och aktiva för organisationen."
       },
       "availableBusinessPacks": {
         "title": "Tillgängliga paket",
@@ -465,7 +465,7 @@
       "invite-team-members": "Öppna Organisation → Teammedlemmar för att se teamet. Ägare och administratörer kan hantera teamåtkomst.",
       "change-subscriptions": "Öppna Fakturering → Prenumeration för att se aktuell plan. Planändringar hanteras i prenumerationsinställningarna och kan kräva godkännande från ägare eller administratör.",
       "upgrade-plan": "Öppna Fakturering → Uppgraderingsalternativ för att jämföra planer. Uppgradering kan öppna fler moduler och funktioner på högre nivåer.",
-      "what-are-business-packs": "paket är licensierade modulära funktioner som organisationen kan aktivera utöver prenumerationen. Se installerade och tillgängliga paket under paket i APP-navigeringen.",
+      "what-are-business-packs": "Paket är licensierade modulära funktioner som organisationen kan aktivera utöver prenumerationen. Se installerade och tillgängliga paket under paket i APP-navigeringen.",
       "view-invoices": "Öppna Fakturering → Fakturor för att se och ladda ned fakturor för organisationens prenumeration.",
       "contact-support": "Öppna Kundservice för att kontakta Aipify. Ange organisationsnamn och en tydlig sammanfattning av frågan. Du kan också få hjälp av Kompis.",
       "role-management": "Organisationsroller styr åtkomst i arbetsytan: ägare, administratör, chef och medlem. Roller och behörigheter under Organisation visar åtkomstramen.",
@@ -1611,7 +1611,7 @@
       "sinceLastLogin": {
         "newTeamMembers": "Nya teammedlemmar",
         "integrationsConnected": "Anslutna integrationer",
-        "businessPacksInstalled": "paket installerade",
+        "businessPacksInstalled": "Paket installerade",
         "tasksCompleted": "Slutförda uppgifter",
         "majorEvents": "Viktiga driftshändelser",
         "billingEvents": "Faktureringshändelser"
@@ -1770,7 +1770,7 @@
         "outcomeEvaluation": "Utfallsutvärdering",
         "auditHistory": "Revisionshistorik",
         "expectedOutcome": "Förväntat utfall",
-        "businessPacks": "Relaterad paket",
+        "businessPacks": "Relaterade paket",
         "save": "Spara ändringar",
         "saved": "Förändringar sparade.",
         "evaluate": "Rädda utvärderingen",
@@ -1878,7 +1878,7 @@
         "approvalCompleted": "Godkännande slutfört",
         "taskUpdated": "Uppgift uppdaterad",
         "integrationConnected": "Integration ansluten |",
-        "businessPackInstalled": "paket installerad",
+        "businessPackInstalled": "Paket installerad",
         "billingEvent": "Billing Event",
         "securityEvent": "Säkerhetsevenemanget",
         "supportEvent": "Stöd händelse",
@@ -1896,7 +1896,7 @@
         "approvals": "Godkännanden",
         "tasks": "Uppgifter",
         "integrations": "Integrationer",
-        "businessPacks": "paket",
+        "businessPacks": "Paket",
         "billing": "Fakturering",
         "security": "Säkerhet",
         "support": "Kundservice",
@@ -2227,7 +2227,7 @@
         },
         "installBusinessPack": {
           "title": "Hur installerar jag ett paket?",
-          "summary": "paket är licensierade moduler som organisationen kan aktivera utöver abonnemanget.",
+          "summary": "Paket är licensierade moduler som organisationen kan aktivera utöver abonnemanget.",
           "step1": "Öppna Produktbutik eller tillgängliga paket.",
           "step2": "Granska vilka paket som ingår i abonnemanget.",
           "step3": "Installera eller aktivera paket — ägare och administratörer hanterar licenserna."
@@ -2504,7 +2504,7 @@
         "team": "Teamuppsättning",
         "security": "Säkerhetsuppsättning",
         "integrations": "Integrationer",
-        "businessPacks": "paket",
+        "businessPacks": "Paket",
         "knowledgeSupport": "Kunskap och kundservice"
       },
       "tasks": {
@@ -2671,7 +2671,7 @@
         "customerSuccessAdoption": "Antagandesignaler indikerar ökat värde från Aipify.",
         "securityAwareness": "Säkerhetspraxis börjar ta form.",
         "integrationsConnected": "Integrationer ansluter Aipify med din operativa miljö.",
-        "packsActive": "paket utökar operativa möjligheter.",
+        "packsActive": "Paket utökar operativa möjligheter.",
         "decisionsTracked": "Beslutsaktivitet stöder organisatorisk redovisningsskyldighet.",
         "memoryActivity": "Organisationsaktivitet skapar en användbar operativ post."
       },
@@ -2707,7 +2707,7 @@
         "successCenter": "Framgångscenter",
         "accountSecurity": "Kontrollera säkerhet",
         "integrationsHub": "Integrationer Hub",
-        "businessPacks": "paket",
+        "businessPacks": "Paket",
         "decisionCenter": "Beslutscenter",
         "activityHistory": "Aktivitetshistorik"
       },
@@ -2719,7 +2719,7 @@
         "knowledgeCustomerSuccess": "Kundens framgång och adoption guider",
         "knowledgeSecurity": "Säkerhetskonfigurationsartiklar",
         "knowledgeIntegrations": "Integration setup guider",
-        "knowledgeBusinessPacks": "paket dokumentation",
+        "knowledgeBusinessPacks": "Paket dokumentation",
         "knowledgeDecisions": "Beslutsspårning vägledning",
         "knowledgeMemory": "Aktivitet och historia bästa praxis"
       },
@@ -2945,7 +2945,7 @@
         "approvals": "Godkännanden",
         "supportRequests": "Stödförfrågningar →",
         "integrations": "Integrationer",
-        "businessPacks": "paket",
+        "businessPacks": "Paket",
         "billing": "Fakturering",
         "security": "Säkerhet",
         "operations": "Drift"
@@ -5002,7 +5002,7 @@
         "securityCompletion": "Säkerhetsslutförande",
         "integrationUsage": "Integrationanvändning",
         "teamCount": "Teammedlemmar",
-        "businessPacks": "paket",
+        "businessPacks": "Paket",
         "integrationsConnected": "Anslutna integrationer",
         "twoFaAdoption": "2FA-adoption"
       },
@@ -5244,7 +5244,7 @@
       "strengths": {
         "activeUsers": "Aktiva användare",
         "teamSize": "Teamstorlek",
-        "businessPacks": "paket",
+        "businessPacks": "Paket",
         "integrations": "Anslutna integrationer",
         "openSupport": "Kundservice",
         "pendingApprovals": "Godkännanden",
@@ -5253,7 +5253,7 @@
       "needsAttention": {
         "activeUsers": "Active users",
         "teamSize": "Team size",
-        "businessPacks": "paket",
+        "businessPacks": "Paket",
         "integrations": "Inga integrationer anslutna",
         "openSupport": "Kundservice",
         "pendingApprovals": "Godkännanden",
@@ -5267,7 +5267,7 @@
       },
       "operationalSignals": {
         "teamActivity": "Team aktivitet",
-        "businessPacksInstalled": "paket",
+        "businessPacksInstalled": "Paket",
         "capabilitiesEnabled": "Capabilities",
         "operationsActivity": "Driftaktivitet"
       },
@@ -5335,7 +5335,7 @@
           "action": "Åtgärd"
         },
         "explorePacks": {
-          "title": "paket",
+          "title": "Paket",
           "reason": "Reason",
           "action": "Åtgärd"
         },
@@ -5378,7 +5378,7 @@
       "strengthValues": {
         "activeUsers": "{count} aktiva medlemmar (er) under de senaste 14 dagarna",
         "teamSize": "{count} Teammedlem(s)",
-        "businessPacks": "{count} paket (s) installerad",
+        "businessPacks": "{count} installerade paket",
         "integrations": "{count} Integrering(s) ansluten",
         "openSupport": "Inga öppna stödförfrågningar",
         "pendingApprovals": "Inga väntande godkännanden",
@@ -5393,7 +5393,7 @@
       },
       "signalDescriptions": {
         "teamActivity": "{count} aktiva medlemmar (er) under de senaste 14 dagarna",
-        "businessPacksInstalled": "{count} paket (s) installerad",
+        "businessPacksInstalled": "{count} installerade paket",
         "capabilitiesEnabled": "{count} aktiv kapacitetsmodul(s)",
         "operationsActivity": "{count} operationell aktivitetsrekord(s)"
       },
@@ -5903,17 +5903,17 @@
       }
     },
     "businessPackSuccess": {
-      "title": "paket Framgång Center",
+      "title": "Paket Framgång Center",
       "subtitle": "Maximera värdet av dina installerade paket genom antagandeinsikter, ombordstigningsvägledning och bästa praxis rekommendationer.",
       "loading": "Aipify granskar din framgångsresa för paket...",
       "principle": "Aipify ger rekommendationer och insikter – organisationer är fortfarande ansvariga för implementeringen.",
       "emptyTitle": "Inga paket har installerats ännu.",
-      "emptyBody": "paket hjälper organisationer att låsa upp specialiserade funktioner inom Aipify.",
+      "emptyBody": "Paket hjälper organisationer att låsa upp specialiserade funktioner inom Aipify.",
       "emptyCta": "Utforska paket",
-      "accessDenied": "paket Success Center är inte tillgänglig för din roll.",
+      "accessDenied": "Paket Success Center är inte tillgänglig för din roll.",
       "filters": {
         "search": "Sök framgångsinsikter för paket...",
-        "pack": "paket",
+        "pack": "Paket",
         "adoptionStatus": "Användningsstatus",
         "priority": "Prioritet",
         "successStatus": "Framgångsstatus",
@@ -5996,7 +5996,7 @@
       "faq": {
         "title": "Vanliga frågor om framgångscenter för paket",
         "whatIs": "Vad är paket Success Center?",
-        "whatIsAnswer": "paket Success Center hjälper organisationer att maximera värdet av sina installerade paket genom ombordstigningsvägledning, antagandeinsikter och bästa praxis rekommendationer.",
+        "whatIsAnswer": "Paket Success Center hjälper organisationer att maximera värdet av sina installerade paket genom ombordstigningsvägledning, antagandeinsikter och bästa praxis rekommendationer.",
         "improveAutomatically": "Kan Aipify förbättra antagandet av paket automatiskt?",
         "improveAutomaticallyAnswer": "Nej. Aipify ger rekommendationer och insikter medan organisationer fortfarande ansvarar för implementeringen.",
         "whyImportant": "Varför är adoptionsinsikter viktiga?",
@@ -6004,14 +6004,14 @@
       }
     },
     "businessPackRecommendations": {
-      "title": "paketrekommendationer",
+      "title": "Paketrekommendationer",
       "subtitle": "Upptäck paket som kan ge värde baserat på din organisations bransch, mognad och operativa mönster.",
       "loading": "Aipify identifierar relevanta paket för din organisation...",
       "principle": "Aipify ger rådgivande rekommendationer - organisationer bestämmer alltid vad man ska installera.",
       "emptyTitle": "Inga rekommendationer finns tillgängliga vid denna tidpunkt.",
       "emptyBody": "Aipify identifierar kontinuerligt möjligheter som kan hjälpa din organisation att växa.",
       "emptyCta": "Utforska paket Marketplace",
-      "accessDenied": "paket-rekommendationer är inte tillgängliga för din roll.",
+      "accessDenied": "Paket-rekommendationer är inte tillgängliga för din roll.",
       "filters": {
         "search": "Sök rekommendationer...",
         "industry": "Bransch",
@@ -6039,7 +6039,7 @@
         "benefits": "Potentiell nytta",
         "complexity": "Estimated complexity",
         "suggestedUsers": "Föreslagna användare",
-        "relatedPacks": "Relaterad paket",
+        "relatedPacks": "Relaterade paket",
         "learnMore": "Läs mer",
         "saveRecommendation": "Rädda Rekommendation",
         "dismiss": "Avfärda",
@@ -6056,7 +6056,7 @@
         "complexity": "Komplexitet",
         "impact": "Uppskattad påverkan",
         "audience": "Rekommenderad publik",
-        "related": "Relaterad paket",
+        "related": "Relaterade paket",
         "runCompare": "Jämför valda",
         "selectTwo": "Välj två eller flera rekommendationer att jämföra."
       },
@@ -6129,7 +6129,7 @@
       "emptyTitle": "Ingen paket-livscykelinformation är tillgänglig ännu.",
       "emptyBody": "Aipify hjälper organisationer att hantera paket under hela sin livscykel.",
       "emptyCta": "Utforska paket",
-      "accessDenied": "paket livscykelinformation är inte tillgänglig för din roll.",
+      "accessDenied": "Paket livscykelinformation är inte tillgänglig för din roll.",
       "filters": {
         "search": "Sök paket...",
         "lifecycleStage": "Livscykelstadium",
@@ -6146,7 +6146,7 @@
       "dashboard": {
         "totalInstalled": "Totalt installerat paket",
         "lifecycleDistribution": "Livcykeldistribution",
-        "packsRequiringReview": "paket kräver granskning",
+        "packsRequiringReview": "Paket kräver granskning",
         "recentlyActivated": "Nyligen aktiverad 🙂",
         "recentlyRetired": "Nyligen pensionerad",
         "recommendedActions": "Rekommenderade livscykelhandlingar",
@@ -6154,7 +6154,7 @@
         "installedPacks": "Installerade paket",
         "lifecycleTimeline": "Livscykel tidslinje",
         "reviewCenter": "Recension Center",
-        "governance": "paket styrning"
+        "governance": "Paket styrning"
       },
       "card": {
         "lifecycleStage": "Nuvarande livscykelstadiet",
@@ -6164,7 +6164,7 @@
         "usersAssigned": "Användare tilldelade",
         "reviewFrequency": "Granskningsfrekvens",
         "reviewOwner": "Granska ägaren",
-        "relatedPacks": "Relaterad paket",
+        "relatedPacks": "Relaterade paket",
         "upcomingMilestones": "Kommande milstolpar",
         "viewDetails": "Visa detaljer"
       },
@@ -6249,10 +6249,10 @@
       "emptyTitle": "Inga värdeinsikter finns ännu.",
       "emptyBody": "Aipify hjälper organisationer att förstå den påverkan som genereras av deras paket-investeringar.",
       "emptyCta": "Granska paket",
-      "accessDenied": "paket värde insikter är inte tillgängliga för din roll.",
+      "accessDenied": "Paket värde insikter är inte tillgängliga för din roll.",
       "filters": {
         "search": "Sök paket...",
-        "packKey": "paket",
+        "packKey": "Paket",
         "valueCategory": "Värdekategori Õ",
         "department": "Avdelning",
         "periodFrom": "Aktivitet sedan",
@@ -6266,12 +6266,12 @@
       "dashboard": {
         "totalEstimatedValue": "Totalt uppskattat värde genererat",
         "totalTimeSaved": "Uppskattad tid sparad",
-        "highestValuePacks": "paket levererar högsta värde",
+        "highestValuePacks": "Paket levererar högsta värde",
         "valueTrends": "Värdetrender",
         "realizedVsPotential": "Realiserat vs potential värde",
         "recommendedActions": "Rekommendationer",
         "executiveSummary": "Ledningssammanfattning",
-        "installedPacks": "paket-värdet överblick",
+        "installedPacks": "Paket-värdet överblick",
         "valueTimeline": "Värde-tidslinje",
         "executiveReport": "Verkställande värderapport",
         "exportReport": "Exportrapport"
@@ -6352,10 +6352,10 @@
       "emptyTitle": "Inga paket-insikter är tillgängliga än.",
       "emptyBody": "Aipify Command Center samlar ditt paket-ekosystem tillsammans i en enhetlig upplevelse.",
       "emptyCta": "Utforska paket",
-      "accessDenied": "paket Command Center är inte tillgängligt för din roll.",
+      "accessDenied": "Paket Command Center är inte tillgängligt för din roll.",
       "filters": {
         "search": "Sök paket...",
-        "packKey": "paket",
+        "packKey": "Paket",
         "healthStatus": "Hälsostatus",
         "adoptionLevel": "Adoptionsnivå",
         "valueCategory": "Värdekategori Õ",
@@ -6372,14 +6372,14 @@
         "activePacks": "Aktiva paket",
         "adoptionOverview": "Översikt över användning",
         "valueOverview": "Värdeöversikt",
-        "packsRequiringAttention": "paket kräver uppmärksamhet",
+        "packsRequiringAttention": "Paket kräver uppmärksamhet",
         "optimizationOpportunities": "Optimering möjligheter",
         "executiveSummary": "Ledningssammanfattning",
         "recommendedActions": "Rekommenderade åtgärder",
         "ecosystemStatus": "Ekosystemstatus",
-        "healthOverview": "paket hälsoöversikt",
+        "healthOverview": "Paket hälsoöversikt",
         "commandInsights": "Command Center insikter",
-        "timeline": "paket tidslinje"
+        "timeline": "Paket tidslinje"
       },
       "card": {
         "healthStatus": "Hälsostatus",
@@ -6438,7 +6438,7 @@
         "mostValuable": "Mest värdefulla paket",
         "leastAdopted": "Minst antagna paket",
         "fastestGrowing": "Snabbast växande paket",
-        "requiringReview": "paket kräver granskning",
+        "requiringReview": "Paket kräver granskning",
         "trainingOpportunities": "Utbildningsmöjligheterna",
         "governanceObservations": "Styrelseobservationer"
       },
@@ -6453,7 +6453,7 @@
       "faq": {
         "title": "Vanliga frågor om kommandocenter för paket",
         "whatIs": "Vad är paket Command Center?",
-        "whatIsAnswer": "paket Command Center ger en enhetlig översikt över paket-prestanda, adoption, värdeförverkligande och optimeringsmöjligheter.",
+        "whatIsAnswer": "Paket Command Center ger en enhetlig översikt över paket-prestanda, adoption, värdeförverkligande och optimeringsmöjligheter.",
         "replacePages": "Ersätter Command Center enskilda paket-sidor?",
         "replacePagesAnswer": "Nej. Kommandocentret sammanfattar ekosystemet samtidigt som användarna kan borra ner i enskilda paket när det behövs.",
         "autoManage": "Kan Aipify hantera paket automatiskt?",
@@ -6471,7 +6471,7 @@
       "accessDenied": "Ekosystem Intelligence är inte tillgänglig för din roll.",
       "filters": {
         "search": "Sök paket...",
-        "packKey": "paket",
+        "packKey": "Paket",
         "coverageCategory": "Täckningskategori",
         "ecosystemStatus": "Ekosystemstatus",
         "relationshipStrength": "Relationsstyrka",
@@ -6481,7 +6481,7 @@
       },
       "dashboard": {
         "healthScore": "Ekosystem hälsa poäng",
-        "relationshipMap": "paket relation kart",
+        "relationshipMap": "Paket relation kart",
         "coverageOverview": "Ekosystem täckning överview",
         "crossUtilization": "Cross-pack utnyttjande poäng",
         "opportunities": "Ekosystem möjligheter |",
@@ -6587,7 +6587,7 @@
         "category": "Kategori",
         "status": "Status",
         "owner": "Ägare",
-        "packKey": "paket",
+        "packKey": "Paket",
         "healthStatus": "Hälsostatus",
         "periodFrom": "Aktivitet sedan",
         "all": "Alla"
@@ -6641,7 +6641,7 @@
         "governance": "Styrning automationer",
         "executive": "Ledningsautomationer",
         "notification": "Anmälan automations",
-        "businessPack": "paket automationer",
+        "businessPack": "Paket automationer",
         "customerSuccess": "Kundsucces automations",
         "custom": "Anpassade automationer"
       },
@@ -6706,8 +6706,8 @@
       },
       "dashboard": {
         "totalPacks": "Totalt antal paket",
-        "packsWithOwners": "paket med egna",
-        "packsMissingOwners": "paket som saknar ägarna",
+        "packsWithOwners": "Paket med egna",
+        "packsMissingOwners": "Paket som saknar ägarna",
         "governanceHealthScore": "Styrningshälsa",
         "upcomingReviews": "Kommande recensioner",
         "ownershipChanges": "Ägarskapet förändras",
@@ -6805,7 +6805,7 @@
       "filters": {
         "search": "Sök paket...",
         "complianceStatus": "Överensstämmelsestatus",
-        "packKey": "paket",
+        "packKey": "Paket",
         "policyCategory": "Policy kategori",
         "reviewer": "Granskare",
         "reviewPeriod": "Granskningsperioden",
@@ -6814,8 +6814,8 @@
       },
       "dashboard": {
         "complianceHealthScore": "Överensstämmelse hälsopoäng",
-        "packsUnderReview": "paket under översyn",
-        "packsMissingReviews": "paket saknas recensioner",
+        "packsUnderReview": "Paket under översyn",
+        "packsMissingReviews": "Paket saknas recensioner",
         "upcomingReviews": "Kommande överensstämmelse recensioner",
         "recentlyCompleted": "Nyligen genomförd recensioner",
         "openRecommendations": "Öppna efterlevnadsrekommendationer",
@@ -6892,7 +6892,7 @@
         "celebrateStrongCompliance": "Fira starka efterlevnadspraxis"
       },
       "insights": {
-        "approachingDeadlines": "paket närmar sig granskningsfrister",
+        "approachingDeadlines": "Paket närmar sig granskningsfrister",
         "missingAcknowledgements": "Saknar politiken erkännanden",
         "governanceGaps": "Styrningsluckor",
         "strongPractices": "Starka efterlevnadspraxis",
@@ -6928,7 +6928,7 @@
       "filters": {
         "search": "Sök paket...",
         "portfolioStatus": "Portföljstatus",
-        "packKey": "paket",
+        "packKey": "Paket",
         "maturityLevel": "Maturitetsnivå |",
         "executiveSponsor": "Verkställande sponsor",
         "priorityLevel": "Prioriterad nivå |",
@@ -6940,7 +6940,7 @@
         "totalInstalled": "Total paket installerade",
         "totalActive": "Totalt aktivt paket",
         "totalValueRealized": "Totalt uppskattat värde realiserat",
-        "packsRequiringAttention": "paket kräver verkställande uppmärksamhet",
+        "packsRequiringAttention": "Paket kräver verkställande uppmärksamhet",
         "portfolioGrowthTrend": "Portfolio tillväxt trend",
         "executiveSummary": "Ledningssammanfattning",
         "portfolioOverview": "Portföljöversikt",
@@ -7029,8 +7029,8 @@
       "insights": {
         "highestPerforming": "Högst fungerande paket",
         "underutilized": "Underutnyttjad paket",
-        "strongestRoi": "paket med starkast ROI",
-        "governanceAttention": "paket som kräver styrning uppmärksamhet",
+        "strongestRoi": "Paket med starkast ROI",
+        "governanceAttention": "Paket som kräver styrning uppmärksamhet",
         "optimizationOpportunities": "Framväxande optimeringsmöjligheter",
         "maturityObservations": "Portfolio mognad observationer"
       },
@@ -8480,7 +8480,7 @@
       "insights": "Insights"
     },
     "businessPackDetail": {
-      "breadcrumbBusinessPacks": "paket",
+      "breadcrumbBusinessPacks": "Paket",
       "breadcrumbDetail": "Detalj",
       "backToAvailable": "Tillbaka till tillgängliga paket",
       "backToRecommendations": "Tillbaka till rekommendationer",
@@ -8492,7 +8492,7 @@
       "comingLaterTitle": "Kommer senare",
       "comingLaterBody": "Detta paket är synligt för planering. Kontakta Aipify när organisationen är redo för enterprise-lansering.",
       "contactAipify": "Kontakta Aipify",
-      "unavailableTitle": "paket otillgänglig",
+      "unavailableTitle": "Paket otillgänglig",
       "unavailableBody": "Aipify kunde inte hitta detta paket i katalogen. Utforska tillgängliga paket eller kontakta Aipify för vägledning.",
       "viewAvailable": "Tillbaka till tillgängliga",
       "viewRecommendations": "Visa rekommendationer",
@@ -8650,9 +8650,9 @@
       }
     },
     "softwareCatalog": {
-      "title": "Programvara",
+      "title": "Produktkatalog",
       "subtitle": "Se ditt aktiva paket, moduler och paket från Aipify — utan att lämna arbetsytan.",
-      "loading": "Laddar programvarukatalog",
+      "loading": "Laddar produktkatalog",
       "empty": "Inga programvaruobjekt är tillgängliga för den här organisationen ännu.",
       "error": "Programvaruinformation är tillfälligt otillgänglig. Försök igen.",
       "retry": "Försök igen",
@@ -8660,7 +8660,7 @@
       "currentPackage": "Ditt paket",
       "packages": "Paket",
       "modules": "Moduler",
-      "businessPacks": "paket",
+      "businessPacks": "Paket",
       "activeModules": "Aktiva moduler",
       "availableModules": "Tillgängliga moduler",
       "seeDetails": "Visa detaljer",
@@ -8676,7 +8676,7 @@
       "sourceTypes": {
         "package": "Paket",
         "module": "Modul",
-        "businessPack": "paket"
+        "businessPack": "Paket"
       },
       "emptyBusinessPacks": "Inga paket är tillgängliga för den här organisationen ännu.",
       "packageCopy": {

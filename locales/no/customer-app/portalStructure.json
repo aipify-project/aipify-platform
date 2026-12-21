@@ -3,7 +3,7 @@
     "navGroups": {
       "home": "Hjem",
       "organization": "Organisasjon",
-      "businessPacks": "pakker",
+      "businessPacks": "Pakker",
       "operations": "Drift",
       "billing": "Fakturering",
       "support": "Kundeservice",
@@ -209,9 +209,9 @@
     },
     "businessPackSettings": {
       "eyebrow": "BUSINESS PACK-ADMINISTRASJON",
-      "title": "pakke-innstillinger",
+      "title": "Pakkeinnstillinger",
       "description": "Administrer konfigurasjon, tilgang og aktivering for installerte pakker.",
-      "breadcrumbBusinessPacks": "pakker",
+      "breadcrumbBusinessPacks": "Pakker",
       "breadcrumbSettings": "Innstillinger",
       "backToBusinessPacks": "Tilbake til pakker",
       "exploreAvailable": "Utforsk tilgjengelige pakker",
@@ -221,7 +221,7 @@
       "currentPlan": "Nåværende plan",
       "requiredPlan": "Tilgjengelig fra",
       "requiredPlanValue": "Business",
-      "capabilitySummary": "Oppgrader for å administrere pakke-konfigurasjon, aktivering, avhengigheter, tilgang og validering sentralt.",
+      "capabilitySummary": "Oppgrader for å administrere pakkekonfigurasjon, aktivering, avhengigheter, tilgang og validering sentralt.",
       "configure": "Konfigurer",
       "openWorkspace": "Åpne arbeidsområde",
       "version": "Versjon",
@@ -233,7 +233,7 @@
       "states": {
         "planRequired": {
           "title": "Oppgradering kreves",
-          "body": "pakke-innstillinger er tilgjengelig fra Business-planen."
+          "body": "Pakkeinnstillinger er tilgjengelig fra Business-planen."
         },
         "pendingActivation": {
           "title": "Aktivering pågår",
@@ -245,7 +245,7 @@
         },
         "suspended": {
           "title": "Tilgang suspendert",
-          "body": "pakke-innstillinger er midlertidig utilgjengelig fordi abonnement, lisens eller pakke-tilgang er suspendert. Gjenopprett fakturering eller kontakt support."
+          "body": "Pakkeinnstillinger er midlertidig utilgjengelig fordi abonnement, lisens eller pakketilgang er suspendert. Gjenopprett fakturering eller kontakt support."
         },
         "noInstalledPacks": {
           "title": "Ingen pakker installert",
@@ -253,7 +253,7 @@
         },
         "permissionMissing": {
           "title": "Tillatelse kreves",
-          "body": "Organisasjonsrollen din inkluderer ikke tillatelse til å administrere pakke-innstillinger. Kontakt en administrator hvis du trenger tilgang."
+          "body": "Organisasjonsrollen din inkluderer ikke tillatelse til å administrere pakkeinnstillinger. Kontakt en administrator hvis du trenger tilgang."
         },
         "organizationContextMissing": {
           "title": "Organisasjonskontekst kreves",
@@ -261,7 +261,7 @@
         },
         "subscriptionInactive": {
           "title": "Abonnement inaktivt",
-          "body": "pakke-innstillinger krever et aktivt abonnement. Gjennomgå fakturering for å gjenopprette tilgang."
+          "body": "Pakkeinnstillinger krever et aktivt abonnement. Gjennomgå fakturering for å gjenopprette tilgang."
         },
         "licenseInactive": {
           "title": "Lisens inaktiv",
@@ -269,7 +269,7 @@
         },
         "entitlementMissing": {
           "title": "Rettighet kreves",
-          "body": "Organisasjonen inkluderer ikke pakke-administrasjon. Oppgrader eller legg til nødvendig pakke."
+          "body": "Organisasjonen inkluderer ikke pakkeadministrasjon. Oppgrader eller legg til nødvendig pakke."
         }
       },
       "valueCards": {
@@ -303,7 +303,7 @@
         "updateAvailable": "Oppdatering tilgjengelig"
       },
       "loadError": {
-        "title": "pakke-innstillinger kunne ikke lastes",
+        "title": "Pakkeinnstillinger kunne ikke lastes",
         "body": "Aipify kunne ikke hente gjeldende pakkekonfigurasjon. Prøv igjen om litt.",
         "retry": "Prøv igjen"
       },
@@ -370,7 +370,7 @@
       },
       "installedBusinessPacks": {
         "title": "Installerte pakker",
-        "subtitle": "pakker lisensiert og aktive for organisasjonen."
+        "subtitle": "Pakker lisensiert og aktive for organisasjonen."
       },
       "availableBusinessPacks": {
         "title": "Tilgjengelige pakker",
@@ -378,7 +378,7 @@
       },
       "businessPackSettings": {
         "title": "Innstillinger for pakker",
-        "subtitle": "Konfigurer installerte pakke-moduler."
+        "subtitle": "Konfigurer installerte pakkemoduler."
       },
       "tasks": {
         "title": "Oppgaver",
@@ -461,11 +461,11 @@
       "invite-team-members": "Åpne Organisasjon → Teammedlemmer for å se teamet. Eiere og administratorer kan styre teamtilgang.",
       "change-subscriptions": "Åpne Fakturering → Abonnement for å se gjeldende plan. Planendringer styres i abonnementsinnstillingene og kan kreve godkjenning fra eier eller administrator.",
       "upgrade-plan": "Åpne Fakturering → Oppgraderingsvalg for å sammenligne planer. Oppgradering kan åpne flere moduler og funksjoner i høyere nivåer.",
-      "what-are-business-packs": "pakker er lisensierte modulære funksjoner organisasjonen kan aktivere i tillegg til abonnementet. Se installerte og tilgjengelige pakker under pakker i APP-navigasjonen.",
+      "what-are-business-packs": "Pakker er lisensierte modulære funksjoner organisasjonen kan aktivere i tillegg til abonnementet. Se installerte og tilgjengelige pakker under pakker i APP-navigasjonen.",
       "view-invoices": "Åpne Fakturering → Fakturaer for å se og laste ned fakturaer for organisasjonens abonnement.",
       "contact-support": "Åpne Kundeservice for å kontakte Aipify. Oppgi organisasjonsnavn og et tydelig sammendrag av spørsmålet. Du kan også få hjelp av Kompis.",
       "role-management": "Organisasjonsroller styrer tilgang i arbeidsområdet: eier, administrator, leder og medlem. Roller og rettigheter under Organisasjon viser tilgangsrammen.",
-      "since-last-login": "Siden sist innlogging oppsummerer viktige oppdateringer, fullførte handlinger, nye varsler, anbefalte neste steg og pakke-høydepunkter siden forrige besøk. Åpne Hjem → Siden sist innlogging for hele oversikten.",
+      "since-last-login": "Siden sist innlogging oppsummerer viktige oppdateringer, fullførte handlinger, nye varsler, anbefalte neste steg og pakkehøydepunkter siden forrige besøk. Åpne Hjem → Siden sist innlogging for hele oversikten.",
       "feature-access": "Funksjoner styres av aktivt abonnement og lisensierte moduler. Utilgjengelige områder viser oppgraderingsmuligheter. Direkte URL-er kan ikke omgå lisenskontroll.",
       "upgrade-permissions": "Oppgradering av planen kan åpne flere moduler og rollefunksjoner. Eksisterende teamrettigheter gjelder til en administrator oppdaterer roller.",
       "notification-preferences": "Åpne Konto → Varslingsinnstillinger for å styre varsler. Driftsvarsler følger organisasjonens abonnement og rolle."
@@ -1607,7 +1607,7 @@
       "sinceLastLogin": {
         "newTeamMembers": "Nye teammedlemmer",
         "integrationsConnected": "Tilkoblede integrasjoner",
-        "businessPacksInstalled": "pakker installert",
+        "businessPacksInstalled": "Pakker installert",
         "tasksCompleted": "Fullførte oppgaver",
         "majorEvents": "Viktige driftshendelser",
         "billingEvents": "Faktureringshendelser"
@@ -1892,7 +1892,7 @@
         "approvals": "Godkjenninger",
         "tasks": "Oppgaver",
         "integrations": "Integrasjoner",
-        "businessPacks": "pakker",
+        "businessPacks": "Pakker",
         "billing": "Fakturering",
         "security": "Sikkerhet",
         "support": "Kundeservice",
@@ -2223,7 +2223,7 @@
         },
         "installBusinessPack": {
           "title": "Hvordan installerer jeg en pakke?",
-          "summary": "pakker er lisensierte moduler organisasjonen kan aktivere i tillegg til abonnementet.",
+          "summary": "Pakker er lisensierte moduler organisasjonen kan aktivere i tillegg til abonnementet.",
           "step1": "Åpne Produktbutikk eller tilgjengelige pakker.",
           "step2": "Se hvilke pakker som inngår i abonnementet.",
           "step3": "Installer eller aktiver pakker — eiere og administratorer styrer lisensene."
@@ -2500,7 +2500,7 @@
         "team": "Teamoppsett",
         "security": "Sikkerhetsoppsett",
         "integrations": "Integrasjoner",
-        "businessPacks": "pakker",
+        "businessPacks": "Pakker",
         "knowledgeSupport": "Kunnskap og kundeservice"
       },
       "tasks": {
@@ -2518,7 +2518,7 @@
         "integrationSync": "Gjennomgå synkroniseringsstatus",
         "packInstall": "Installer første pakke",
         "packReview": "Gjennomgå pakke-muligheter",
-        "packConfigure": "Konfigurer pakke-innstillinger",
+        "packConfigure": "Konfigurer pakkeinnstillinger",
         "knowledgeExplore": "Utforsk kunnskapssenteret",
         "supportAssistant": "Se hvordan Kompis kan hjelpe",
         "supportContact": "Lær hvordan du kontakter kundeservice"
@@ -2667,7 +2667,7 @@
         "customerSuccessAdoption": "Adopsjonssignaler indikerer økende verdi fra Aipify.",
         "securityAwareness": "Sikkerhetspraksisen begynner å ta form.",
         "integrationsConnected": "Integrasjoner forbinder Aipify med det operative miljøet.",
-        "packsActive": "pakker utvider driftskapasiteten.",
+        "packsActive": "Pakker utvider driftskapasiteten.",
         "decisionsTracked": "Avgjørelsesaktivitet støtter organisasjonsansvar.",
         "memoryActivity": "Organisasjonsaktivitet skaper en nyttig driftsrekord."
       },
@@ -2703,7 +2703,7 @@
         "successCenter": "Suksessenter",
         "accountSecurity": "Kontosikkerhet",
         "integrationsHub": "Integrasjon Hub",
-        "businessPacks": "pakker",
+        "businessPacks": "Pakker",
         "decisionCenter": "Beslutningssenter",
         "activityHistory": "Aktivitetshistorikk"
       },
@@ -2941,7 +2941,7 @@
         "approvals": "Godkjenninger",
         "supportRequests": "Støtteforespørsler",
         "integrations": "Integrasjoner",
-        "businessPacks": "pakker",
+        "businessPacks": "Pakker",
         "billing": "Fakturering",
         "security": "Sikkerhet",
         "operations": "Drift"
@@ -3055,7 +3055,7 @@
         "securityProcedures": "Sikkerhetsprosedyrer",
         "billingOperations": "Fakturering",
         "approvalProcesses": "Godkjenningsprosesser",
-        "businessPackOperations": "pakker",
+        "businessPackOperations": "Pakker",
         "integrationManagement": "Integrasjon",
         "executiveProcesses": "Ledelsesprosesser",
         "custom": "Tilpassede spillebøker"
@@ -4998,7 +4998,7 @@
         "securityCompletion": "Sikkerhetsfullføring",
         "integrationUsage": "Integrasjonsbruk",
         "teamCount": "Teammedlemmer",
-        "businessPacks": "pakker",
+        "businessPacks": "Pakker",
         "integrationsConnected": "Tilkoblede integrasjoner",
         "twoFaAdoption": "2FA-adopsjon"
       },
@@ -5249,7 +5249,7 @@
       "strengthValues": {
         "activeUsers": "{count} aktiv(e) medlem(mer) siste 14 dager",
         "teamSize": "{count} teammedlem(mer)",
-        "businessPacks": "{count} installerte pakke(s)",
+        "businessPacks": "{count} installerte pakker",
         "integrations": "{count} tilkoblede integrasjon(er)",
         "openSupport": "Ingen åpne supportsaker",
         "pendingApprovals": "Ingen ventende godkjenninger",
@@ -5279,13 +5279,13 @@
       },
       "operationalSignals": {
         "teamActivity": "Teamaktivitet",
-        "businessPacksInstalled": "pakker",
+        "businessPacksInstalled": "Pakker",
         "capabilitiesEnabled": "Aktive kapabiliteter",
         "operationsActivity": "Driftsaktivitet"
       },
       "signalDescriptions": {
         "teamActivity": "{count} aktiv(e) medlem(mer) siste 14 dager",
-        "businessPacksInstalled": "{count} installerte pakke(s)",
+        "businessPacksInstalled": "{count} installerte pakker",
         "capabilitiesEnabled": "{count} aktive kapabilitetsmodul(er)",
         "operationsActivity": "{count} driftsaktivitetsregistrering(er)"
       },
@@ -5904,12 +5904,12 @@
       "loading": "Aipify gjennomgår din forretningspakke suksess reise...",
       "principle": "Aipify gir anbefalinger og innsikt - organisasjoner forblir ansvarlig for implementering.",
       "emptyTitle": "Ingen pakker er installert ennå.",
-      "emptyBody": "pakker hjelper organisasjoner med å låse opp spesialiserte evner i Aipify.",
+      "emptyBody": "Pakker hjelper organisasjoner med å låse opp spesialiserte evner i Aipify.",
       "emptyCta": "Utforsk pakker",
       "accessDenied": "Tilgang til pakke Suksess Center er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker suksessinnsikter...",
-        "pack": "pakke",
+        "pack": "Pakke",
         "adoptionStatus": "Adopsjonsstatus",
         "priority": "Prioritet",
         "successStatus": "Suksessstatus",
@@ -5990,9 +5990,9 @@
         "recommendedConfigurations": "Anbefalte konfigurasjoner"
       },
       "faq": {
-        "title": "pakke Suksess Center FAQ",
+        "title": "Pakke Suksess Center FAQ",
         "whatIs": "Hva er pakke Suksess Center?",
-        "whatIsAnswer": "pakke Suksess Center hjelper organisasjoner med å maksimere verdien av sine installerte pakker gjennom onboarding veiledning, adopsjon innsikt og best-practice anbefalinger.",
+        "whatIsAnswer": "Pakke Suksess Center hjelper organisasjoner med å maksimere verdien av sine installerte pakker gjennom onboarding veiledning, adopsjon innsikt og best-practice anbefalinger.",
         "improveAutomatically": "Kan Aipify forbedre adopsjonen av pakke automatisk?",
         "improveAutomaticallyAnswer": "Nei. Aipify gir anbefalinger og innsikter mens organisasjoner fortsatt er ansvarlige for implementering.",
         "whyImportant": "Hvorfor er adopsjonsinnsikt viktig?",
@@ -6007,7 +6007,7 @@
       "emptyTitle": "Ingen anbefalinger er tilgjengelige på dette tidspunktet.",
       "emptyBody": "Aipify identifiserer kontinuerlig muligheter som kan hjelpe organisasjonen å vokse.",
       "emptyCta": "Utforsk forretningspakken Marketplace",
-      "accessDenied": "pakker er ikke tilgjengelige for din rolle.",
+      "accessDenied": "Pakker er ikke tilgjengelige for din rolle.",
       "filters": {
         "search": "Søkeanbefalinger...",
         "industry": "Bransje",
@@ -6142,7 +6142,7 @@
       "dashboard": {
         "totalInstalled": "Totalt installert pakker",
         "lifecycleDistribution": "Livssyklusfordeling",
-        "packsRequiringReview": "pakker som krever gjennomgang",
+        "packsRequiringReview": "Pakker som krever gjennomgang",
         "recentlyActivated": "Nylig aktivert",
         "recentlyRetired": "Nylig pensjonert",
         "recommendedActions": "Anbefalte livssyklushandlinger",
@@ -6150,7 +6150,7 @@
         "installedPacks": "Installerte pakker",
         "lifecycleTimeline": "Livssyklus tidslinje",
         "reviewCenter": "Anmeldelsessenter",
-        "governance": "pakker"
+        "governance": "Pakker"
       },
       "card": {
         "lifecycleStage": "Nåværende livssyklusfase",
@@ -6248,7 +6248,7 @@
       "accessDenied": "Forretningspakkeverdiinnsikter er ikke tilgjengelige for din rolle.",
       "filters": {
         "search": "Søk i pakker...",
-        "packKey": "pakke",
+        "packKey": "Pakke",
         "valueCategory": "Verdikategori",
         "department": "Avdeling",
         "periodFrom": "Aktivitet siden",
@@ -6262,7 +6262,7 @@
       "dashboard": {
         "totalEstimatedValue": "Totalt estimert verdi",
         "totalTimeSaved": "Beregnet tid lagret",
-        "highestValuePacks": "pakker som leverer høyeste verdi",
+        "highestValuePacks": "Pakker som leverer høyeste verdi",
         "valueTrends": "Verditrender",
         "realizedVsPotential": "Realisert vs potensiell verdi",
         "recommendedActions": "Anbefalinger",
@@ -6348,10 +6348,10 @@
       "emptyTitle": "Ingen innsikt i pakke er tilgjengelig ennå.",
       "emptyBody": "Aipify Command Center samler ditt pakke-økosystem i én enhetlig opplevelse.",
       "emptyCta": "Utforsk pakker",
-      "accessDenied": "pakke Command Center er ikke tilgjengelig for din rolle.",
+      "accessDenied": "Pakke Command Center er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker...",
-        "packKey": "pakke",
+        "packKey": "Pakke",
         "healthStatus": "Helsestatus",
         "adoptionLevel": "Adopsjonsnivå",
         "valueCategory": "Verdikategori",
@@ -6368,7 +6368,7 @@
         "activePacks": "Aktive pakker",
         "adoptionOverview": "Oversikt over adopsjon",
         "valueOverview": "Verdioversikt",
-        "packsRequiringAttention": "pakker som krever oppmerksomhet",
+        "packsRequiringAttention": "Pakker som krever oppmerksomhet",
         "optimizationOpportunities": "Optimeringsmuligheter",
         "executiveSummary": "Ledelsessammendrag",
         "recommendedActions": "Anbefalte handlinger",
@@ -6434,7 +6434,7 @@
         "mostValuable": "Mest verdifulle pakker",
         "leastAdopted": "Minst adopterte pakker",
         "fastestGrowing": "Raskeste voksende pakker",
-        "requiringReview": "pakker som krever gjennomgang",
+        "requiringReview": "Pakker som krever gjennomgang",
         "trainingOpportunities": "Opplæringsmuligheter",
         "governanceObservations": "Styrelsesobservasjoner"
       },
@@ -6449,7 +6449,7 @@
       "faq": {
         "title": "Ofte stilte spørsmål til pakke Command Center",
         "whatIs": "Hva er pakke Command Center?",
-        "whatIsAnswer": "pakke Command Center gir en samlet oversikt over bedriftspakkeytelse, adopsjon, verdioppnåelse og optimaliseringsmuligheter.",
+        "whatIsAnswer": "Pakke Command Center gir en samlet oversikt over bedriftspakkeytelse, adopsjon, verdioppnåelse og optimaliseringsmuligheter.",
         "replacePages": "Erstatter kommandosenteret individuelle forretningssider?",
         "replacePagesAnswer": "Nei. Kommandosenteret oppsummerer økosystemet og lar brukerne bore ned i individuelle pakker når det trengs.",
         "autoManage": "Kan Aipify administrere pakker automatisk?",
@@ -6467,7 +6467,7 @@
       "accessDenied": "Ecosystem Intelligence er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker...",
-        "packKey": "pakke",
+        "packKey": "Pakke",
         "coverageCategory": "Kategori med dekning",
         "ecosystemStatus": "Økosystemstatus",
         "relationshipStrength": "Relasjonsstyrke",
@@ -6477,7 +6477,7 @@
       },
       "dashboard": {
         "healthScore": "Økosystem helse score",
-        "relationshipMap": "pakker-kart",
+        "relationshipMap": "Pakker-kart",
         "coverageOverview": "Økosystemdekningsoversikt",
         "crossUtilization": "Korspakkeutnyttelsesscore",
         "opportunities": "Økosystemmuligheter",
@@ -6487,7 +6487,7 @@
         "ecosystemStatus": "Økosystemstatus",
         "coverageAnalysis": "Dekningsanalyse",
         "timeline": "Ecosystem tidslinje",
-        "installedPacks": "pakke økosystem"
+        "installedPacks": "Pakke økosystem"
       },
       "card": {
         "adoptionScore": "Adopsjonsscore",
@@ -6583,7 +6583,7 @@
         "category": "Kategori",
         "status": "Status",
         "owner": "Eier",
-        "packKey": "pakke",
+        "packKey": "Pakke",
         "healthStatus": "Helsestatus",
         "periodFrom": "Aktivitet siden",
         "all": "Alle"
@@ -6702,8 +6702,8 @@
       },
       "dashboard": {
         "totalPacks": "Totale pakker",
-        "packsWithOwners": "pakker med eiere",
-        "packsMissingOwners": "pakker mangler eiere",
+        "packsWithOwners": "Pakker med eiere",
+        "packsMissingOwners": "Pakker mangler eiere",
         "governanceHealthScore": "Styringshelse",
         "upcomingReviews": "Kommende anmeldelser",
         "ownershipChanges": "Eierskapsendringer",
@@ -6801,7 +6801,7 @@
       "filters": {
         "search": "Søk i pakker...",
         "complianceStatus": "Overensstemmelsesstatus",
-        "packKey": "pakke",
+        "packKey": "Pakke",
         "policyCategory": "Politikkkategori",
         "reviewer": "Gjennomgår",
         "reviewPeriod": "Gjennomgangsperiode",
@@ -6810,8 +6810,8 @@
       },
       "dashboard": {
         "complianceHealthScore": "Overensstemmelse med helsen",
-        "packsUnderReview": "pakker under anmeldelse",
-        "packsMissingReviews": "pakker mangler anmeldelser",
+        "packsUnderReview": "Pakker under anmeldelse",
+        "packsMissingReviews": "Pakker mangler anmeldelser",
         "upcomingReviews": "Kommende vurderinger",
         "recentlyCompleted": "Nylig fullførte anmeldelser",
         "openRecommendations": "Åpne anbefalinger",
@@ -6888,7 +6888,7 @@
         "celebrateStrongCompliance": "Feire sterke overholdelsespraksis"
       },
       "insights": {
-        "approachingDeadlines": "pakker nærmer seg deadlines",
+        "approachingDeadlines": "Pakker nærmer seg deadlines",
         "missingAcknowledgements": "Manglende policybekreftelser",
         "governanceGaps": "Styrelsesåpninger",
         "strongPractices": "Sterk overholdelsespraksis",
@@ -6924,7 +6924,7 @@
       "filters": {
         "search": "Søk i pakker...",
         "portfolioStatus": "Porteføljestatus",
-        "packKey": "pakke",
+        "packKey": "Pakke",
         "maturityLevel": "Maturitetsnivå",
         "executiveSponsor": "Ledelsessponsor",
         "priorityLevel": "Prioritetsnivå",
@@ -6936,7 +6936,7 @@
         "totalInstalled": "Totale pakker installert",
         "totalActive": "Totalt aktive pakker",
         "totalValueRealized": "Samlet estimert verdi",
-        "packsRequiringAttention": "pakker som krever utøvende oppmerksomhet",
+        "packsRequiringAttention": "Pakker som krever utøvende oppmerksomhet",
         "portfolioGrowthTrend": "Porteføljevekst trend",
         "executiveSummary": "Ledelsessammendrag",
         "portfolioOverview": "Porteføljeoversikt",
@@ -7025,8 +7025,8 @@
       "insights": {
         "highestPerforming": "Høyeste ytelsespakker",
         "underutilized": "Underbrukte pakker",
-        "strongestRoi": "pakker med sterkeste ROI",
-        "governanceAttention": "pakker som krever styringsoppmerkning",
+        "strongestRoi": "Pakker med sterkeste ROI",
+        "governanceAttention": "Pakker som krever styringsoppmerkning",
         "optimizationOpportunities": "Utvikle optimaliseringsmuligheter",
         "maturityObservations": "Porteføljemodning"
       },
@@ -7229,7 +7229,7 @@
         "learning": "Læring av forutsigelser",
         "governance": "Styrelsesprognoser",
         "risk": "Risikoprognoser",
-        "businessPack": "pakker"
+        "businessPack": "Pakker"
       },
       "confidenceLevels": {
         "exploratory": "Utforskende",
@@ -8476,7 +8476,7 @@
       "insights": "Insights"
     },
     "businessPackDetail": {
-      "breadcrumbBusinessPacks": "pakker",
+      "breadcrumbBusinessPacks": "Pakker",
       "breadcrumbDetail": "Detalj",
       "backToAvailable": "Tilbake til tilgjengelige pakker",
       "backToRecommendations": "Tilbake til anbefalinger",
@@ -8488,7 +8488,7 @@
       "comingLaterTitle": "Kommer senere",
       "comingLaterBody": "Denne pakke er synlig for planlegging. Kontakt Aipify når organisasjonen er klar for enterprise-utrulling.",
       "contactAipify": "Kontakt Aipify",
-      "unavailableTitle": "pakke utilgjengelig",
+      "unavailableTitle": "Pakke utilgjengelig",
       "unavailableBody": "Aipify fant ikke denne pakke i katalogen. Utforsk tilgjengelige pakker eller kontakt Aipify for veiledning.",
       "viewAvailable": "Tilbake til tilgjengelige",
       "viewRecommendations": "Se anbefalinger",
@@ -8646,17 +8646,17 @@
       }
     },
     "softwareCatalog": {
-      "title": "Programvare",
+      "title": "Produktkatalog",
       "subtitle": "Se aktiv pakke, moduler og pakker fra Aipify — uten å forlate arbeidsflaten.",
-      "loading": "Laster programvarekatalog",
-      "empty": "Ingen programvareelementer er tilgjengelige for denne organisasjonen ennå.",
-      "error": "Programvareinformasjon er midlertidig utilgjengelig. Prøv igjen.",
+      "loading": "Laster produktkatalog",
+      "empty": "Ingen produkter er tilgjengelige for denne organisasjonen ennå.",
+      "error": "Produktinformasjon er midlertidig utilgjengelig. Prøv igjen.",
       "retry": "Prøv igjen",
       "partialNotice": "Noen katalogseksjoner kunne ikke lastes. Tilgjengelige elementer vises nedenfor.",
       "currentPackage": "Din pakke",
       "packages": "Pakker",
       "modules": "Moduler",
-      "businessPacks": "pakker",
+      "businessPacks": "Pakker",
       "activeModules": "Aktive moduler",
       "availableModules": "Tilgjengelige moduler",
       "seeDetails": "Se detaljer",
@@ -8672,7 +8672,7 @@
       "sourceTypes": {
         "package": "Pakke",
         "module": "Modul",
-        "businessPack": "pakke"
+        "businessPack": "Pakke"
       },
       "emptyBusinessPacks": "Ingen pakker er tilgjengelige for denne organisasjonen ennå.",
       "packageCopy": {
