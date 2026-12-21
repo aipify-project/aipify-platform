@@ -59,6 +59,26 @@ assert.equal(
   markPublishedKnowledgeListLocale(parsed, "no").items[0]?.translation_missing,
   false,
 );
+assert.equal(
+  markPublishedKnowledgeItemLocale(
+    {
+      id: "11111111-1111-4111-8111-111111111111",
+      title: "Kontakt kundeservice",
+      slug: "contact-support-no",
+      summary: "Slik oppretter du en sak.",
+      locale: "nb-NO",
+      category_key: "support",
+      subcategory_key: null,
+      external_id: null,
+      published_at: null,
+      updated_at: null,
+      translation_missing: false,
+      original_locale: "nb-NO",
+    },
+    "no",
+  ).translation_missing,
+  false,
+);
 
 const appFaq = readFileSync(
   join(process.cwd(), "components/app/app-portal/AppPortalKnowledgePanel.tsx"),

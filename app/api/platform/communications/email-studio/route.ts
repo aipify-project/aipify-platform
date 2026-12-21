@@ -15,6 +15,7 @@ import {
 } from "@/lib/email-studio/platform-draft-store";
 import { openPlatformEmailStudioSession } from "@/lib/email-studio/platform-workspace";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { resolveEmailStudioWorkingLocale } from "@/lib/email-studio/working-locale";
 
 export const dynamic = "force-dynamic";
 
@@ -50,10 +51,16 @@ export async function GET(request: Request) {
   }
 
   const templateKey = (url.searchParams.get("templateKey") ?? "").trim();
-  const locale = (url.searchParams.get("locale") ?? "").trim() || (await getLocale());
+  const locale = resolveEmailStudioWorkingLocale(
+    url.searchParams.get("locale"),
+    await getLocale(),
+  );
   const wantPreview = url.searchParams.get("preview") === "1";
   if (!templateKey) {
     return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400, headers: NO_STORE });
+  }
+  if (!locale) {
+    return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
   }
 
   const loaded = await loadPlatformEmailStudioDraft({
@@ -150,9 +157,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "unknown_action" }, { status: 400, headers: NO_STORE });
   }
 
+  const locale = resolveEmailStudioWorkingLocale(draft.locale, await getLocale());
+  if (!locale) {
+    return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400, headers: NO_STORE });
+  }
+
   const saved = await savePlatformEmailStudioDraft({
     userId: access.user.id,
-    draft,
+    draft: { ...draft, locale },
     expectedRevision: body.expectedRevision,
   });
   if (!saved.ok) {

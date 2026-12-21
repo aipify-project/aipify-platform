@@ -7,6 +7,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -34,8 +35,16 @@ export async function GET(request: Request) {
         state === "user_not_provisioned" ||
         state === "organization_missing"
       ) {
-        const locale =
-          new URL(request.url).searchParams.get("locale")?.trim() || (await getLocale());
+        const requestedRaw = (new URL(request.url).searchParams.get("locale") ?? "").trim();
+        const locale = requestedRaw
+          ? matchCustomerActiveLocale(requestedRaw)
+          : matchCustomerActiveLocale(await getLocale());
+        if (!locale) {
+          return NextResponse.json(
+            { error: "missing_locale_copy", found: false },
+            { status: 400, headers: NO_STORE },
+          );
+        }
         return NextResponse.json(
           parseAppStoreHome({
             found: true,
@@ -59,8 +68,16 @@ export async function GET(request: Request) {
       return access.response;
     }
 
-    const locale =
-      new URL(request.url).searchParams.get("locale")?.trim() || (await getLocale());
+    const requestedRaw = (new URL(request.url).searchParams.get("locale") ?? "").trim();
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
+    if (!locale) {
+      return NextResponse.json(
+        { error: "missing_locale_copy", found: false },
+        { status: 400, headers: NO_STORE },
+      );
+    }
     const { data, error } = await supabase.rpc("get_app_store_home", { p_locale: locale });
     if (error) {
       return appPortalRpcErrorResponse("[app/store]", error.message);
