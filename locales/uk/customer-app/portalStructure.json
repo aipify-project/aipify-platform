@@ -2,19 +2,19 @@
   "portalStructure": {
     "businessPackSettings": {
       "eyebrow": "КЕРУВАННЯ BUSINESS PACK",
-      "title": "Налаштування Business Pack",
-      "description": "Керуйте конфігурацією, доступом і активацією встановлених Business Packs.",
+      "title": "Налаштування пакет",
+      "description": "Керуйте конфігурацією, доступом і активацією встановлених пакети.",
       "breadcrumbBusinessPacks": "Бізнес-пакети",
       "breadcrumbSettings": "Налаштування",
-      "backToBusinessPacks": "Назад до Business Packs",
-      "exploreAvailable": "Переглянути доступні Business Packs",
+      "backToBusinessPacks": "Назад до пакети",
+      "exploreAvailable": "Переглянути доступні пакети",
       "viewUpgradeOptions": "Переглянути варіанти оновлення",
       "contactSales": "Зв’язатися з відділом продажів",
       "contactSupport": "Зв’язатися з підтримкою",
       "currentPlan": "Поточний план",
       "requiredPlan": "Доступно з",
       "requiredPlanValue": "Бізнес-центр",
-      "capabilitySummary": "Оновіть план, щоб централізовано керувати конфігурацією Business Pack, активацією, залежностями, доступом і перевіркою.",
+      "capabilitySummary": "Оновіть план, щоб централізовано керувати конфігурацією пакет, активацією, залежностями, доступом і перевіркою.",
       "configure": "Налаштувати",
       "openWorkspace": "Відкрити робочий простір",
       "version": "Версія",
@@ -26,11 +26,11 @@
       "states": {
         "planRequired": {
           "title": "Потрібне оновлення",
-          "body": "Налаштування Business Pack доступні з плану Business."
+          "body": "Налаштування пакет доступні з плану Business."
         },
         "pendingActivation": {
           "title": "Активація триває",
-          "body": "Aipify готує Business Pack і перевіряє необхідні сервіси. Доступ стане доступним автоматично після завершення перевірки."
+          "body": "Aipify готує пакет і перевіряє необхідні сервіси. Доступ стане доступним автоматично після завершення перевірки."
         },
         "activationFailed": {
           "title": "Активація потребує уваги",
@@ -38,15 +38,15 @@
         },
         "suspended": {
           "title": "Доступ призупинено",
-          "body": "Налаштування Business Pack тимчасово недоступні через призупинення підписки, ліцензії або доступу до пакета."
+          "body": "Налаштування пакет тимчасово недоступні через призупинення підписки, ліцензії або доступу до пакета."
         },
         "noInstalledPacks": {
-          "title": "Business Packs не встановлено",
-          "body": "Перегляньте доступні Business Packs, щоб додати нові можливості для організації."
+          "title": "пакети не встановлено",
+          "body": "Перегляньте доступні пакети, щоб додати нові можливості для організації."
         },
         "permissionMissing": {
           "title": "Потрібен дозвіл",
-          "body": "Ваша організаційна роль не включає дозвіл на керування налаштуваннями Business Pack."
+          "body": "Ваша організаційна роль не включає дозвіл на керування налаштуваннями пакет."
         },
         "organizationContextMissing": {
           "title": "Потрібен контекст організації",
@@ -54,7 +54,7 @@
         },
         "subscriptionInactive": {
           "title": "Підписка неактивна",
-          "body": "Налаштування Business Pack потребують активної підписки."
+          "body": "Налаштування пакет потребують активної підписки."
         },
         "licenseInactive": {
           "title": "Ліцензія неактивна",
@@ -62,13 +62,13 @@
         },
         "entitlementMissing": {
           "title": "Потрібне право доступу",
-          "body": "Організація наразі не має права на керування Business Pack. Оновіть план або додайте необхідний пакет."
+          "body": "Організація наразі не має права на керування пакет. Оновіть план або додайте необхідний пакет."
         }
       },
       "valueCards": {
         "packConfiguration": {
           "title": "Конфігурація пакета",
-          "description": "Керуйте налаштуваннями встановлених Business Packs."
+          "description": "Керуйте налаштуваннями встановлених пакети."
         },
         "activationStatus": {
           "title": "Статус активації",
@@ -96,7 +96,7 @@
         "updateAvailable": "Доступне оновлення"
       },
       "loadError": {
-        "title": "Не вдалося завантажити налаштування Business Pack",
+        "title": "Не вдалося завантажити налаштування пакет",
         "body": "Aipify не зміг отримати поточну конфігурацію пакетів. Спробуйте ще раз незабаром.",
         "retry": "Повторити"
       },
@@ -118,7 +118,7 @@
       "accessDeniedBody": "Виконавчі висновки доступні власникам організації, адміністраторам і керівникам. Звичайні члени команди не мають доступу до цього розділу.",
       "emptyTitle": "Ще немає виконавчих висновків",
       "emptyBody": "Виконавчі висновки стануть кориснішими, коли Aipify краще зрозуміє, як працює ваша організація.",
-      "exploreBusinessPacks": "Переглянути Business Packs",
+      "exploreBusinessPacks": "Переглянути пакети",
       "sections": {
         "health": "Стан організації",
         "priorities": "Головні пріоритети",
@@ -146,7 +146,7 @@
       "sinceLastLogin": {
         "newTeamMembers": "Нові члени команди",
         "integrationsConnected": "Підключені інтеграції",
-        "businessPacksInstalled": "Встановлені Business Packs",
+        "businessPacksInstalled": "Встановлені пакети",
         "tasksCompleted": "Завдання завершено",
         "majorEvents": "Основні операційні події",
         "billingEvents": "Події з виставлення рахунків"
@@ -258,7 +258,7 @@
       "dataSources": "Джерела даних",
       "apiDeveloperSettings": "API та налаштування розробника",
       "kompisOperator": "Buddy",
-      "softwareCatalog": "Програмне забезпечення",
+      "softwareCatalog": "Каталог продуктів",
       "kompisWebDashboard": "Панель",
       "kompisWebQa": "Питання та відповіді",
       "kompisWebFaq": "Центр знань",
@@ -269,7 +269,7 @@
       "kompisBedriftDashboard": "Панель",
       "kompisBedriftEmployees": "Працівники та доступ",
       "kompisBedriftDocuments": "Документи",
-      "kompisBedriftFaq": "FAQ та знання",
+      "kompisBedriftFaq": "Питання та знання",
       "kompisBedriftComms": "Комунікація",
       "kompisBedriftMeetings": "Зустрічі",
       "kompisBedriftModules": "Модулі",
@@ -453,7 +453,7 @@
         "outcomeEvaluation": "Outcome відгуки",
         "auditHistory": "Історія аудиту",
         "expectedOutcome": "Випробувано результати",
-        "businessPacks": "Схожі Business Packs",
+        "businessPacks": "Схожі пакети",
         "save": "Збережіть зміни",
         "saved": "Зміни, збережені.",
         "evaluate": "Збережіть оцінку",
@@ -561,7 +561,7 @@
         "approvalCompleted": "Затвердження завершено",
         "taskUpdated": "Завдання оновлений",
         "integrationConnected": "Інтеграція підключених",
-        "businessPackInstalled": "Business Pack встановлена версія",
+        "businessPackInstalled": "пакет встановлена версія",
         "billingEvent": "Проведення підсумків",
         "securityEvent": "Події безпеки",
         "supportEvent": "Підтримка заходу",
@@ -734,8 +734,8 @@
       "title": "Buddy",
       "subtitle": "Знайдіть відповіді в центрі знань, перш ніж створювати звернення до служби підтримки.",
       "loading": "Aipify шукає в центрі знань…",
-      "emptyPrompt": "Запитайте Buddy про налаштування, підписку, інтеграції або Business Packs.",
-      "searchPlaceholder": "Шукайте налаштування, підписку, інтеграції, Business Packs…",
+      "emptyPrompt": "Запитайте Buddy про налаштування, підписку, інтеграції або пакети.",
+      "searchPlaceholder": "Шукайте налаштування, підписку, інтеграції, пакети…",
       "searchButton": "Шукати",
       "suggestedTitle": "Запропоновані запитання",
       "answerTitle": "Поради",
@@ -775,9 +775,9 @@
           "step3": "Використовуйте запрошення, коли воно доступне — адміністратори контролюють доступ."
         },
         "installBusinessPack": {
-          "title": "Як встановити Business Pack?",
-          "summary": "Business Packs — це ліцензовані модулі, які організація може увімкнути додатково до підписки.",
-          "step1": "Відкрийте магазин продуктів або доступні Business Packs.",
+          "title": "Як встановити пакет?",
+          "summary": "пакети — це ліцензовані модулі, які організація може увімкнути додатково до підписки.",
+          "step1": "Відкрийте магазин продуктів або доступні пакети.",
           "step2": "Перегляньте пакети, що входять до підписки.",
           "step3": "Встановіть або увімкніть пакети — власники й адміністратори керують ліцензіями."
         },
@@ -848,8 +848,8 @@
           "action": "Відкритий командний менеджмент"
         },
         "explorePacks": {
-          "title": "Огляд Business Packs",
-          "reason": "Додаткові можливості Business Packs розблокувати операційні можливості, вирівняні з вашими цілями.",
+          "title": "Огляд пакети",
+          "reason": "Додаткові можливості пакети розблокувати операційні можливості, вирівняні з вашими цілями.",
           "benefit": "Дізнайтеся, що Aipify може підготувати і рекомендувати для вашої організації.",
           "action": "Доступні пакети доступні"
         },
@@ -897,9 +897,9 @@
           "action": "Управління командою"
         },
         "business_packs": {
-          "title": "Прийняти Business Packs",
-          "description": "Встановити Business Packs, які відповідають вашим критеріям експлуатації.",
-          "action": "Огляд Business Packs"
+          "title": "Прийняти пакети",
+          "description": "Встановити пакети, які відповідають вашим критеріям експлуатації.",
+          "action": "Огляд пакети"
         },
         "integrations": {
           "title": "Підключення інтеграції",
@@ -914,17 +914,17 @@
       },
       "adoption": {
         "activeUsers": "Активні користувачі (14 днів)",
-        "packsUsed": "Business Packs у використанні",
+        "packsUsed": "пакети у використанні",
         "integrationsUsed": "Інтеграція з",
         "unusedCapabilities": "Невикористані можливості",
         "teamSize": "Розмір команди",
-        "businessPacks": "Встановлені Business Packs",
+        "businessPacks": "Встановлені пакети",
         "activeCapabilities": "Активні можливості"
       },
       "factors": {
         "activeUsers": "Активні користувачі",
         "teamSize": "Розмір команди",
-        "businessPacks": "Встановлені Business Packs",
+        "businessPacks": "Встановлені пакети",
         "integrations": {
           "label": "Інтеграція з",
           "impact": "Системи, пов'язані з робочим простором Aipify."
@@ -941,7 +941,7 @@
           "impact": "За участі організації."
         },
         "business_packs": {
-          "label": "Business Packs встановлена версія",
+          "label": "пакети встановлена версія",
           "impact": "Пакети он-лайн — не модульні заголовки."
         },
         "open_support": {
@@ -971,7 +971,7 @@
       "breadcrumbSuccessCenter": "Центр успіху",
       "backToSupport": "Назад до служби підтримки",
       "purposeSummary": {
-        "healthy": "Ваша організація показує сильні прийняття та залучення. Aipify рекомендує підтримувати імпульс та вивчити додаткові Business Packs, де вони додають значення.",
+        "healthy": "Ваша організація показує сильні прийняття та залучення. Aipify рекомендує підтримувати імпульс та вивчити додаткові пакети, де вони додають значення.",
         "moderate": "Ваша організація веде прогрес з приміщенням для зміцнення прийняття та взаємодії з командою. Огляд рекомендацій нижче за найвищими показниками наступних кроків.",
         "poor": "Кілька показників успіху потребують уваги. Зосередьтеся на прийнятті команди, інтеграції та відкриті операційні елементи для покращення вашого здоров’я.",
         "critical": "Визначте свої результати, ви погоджуєтеся з тим, що ви маєте право на прийняття рішень."
@@ -981,7 +981,7 @@
       "errorBody": "Aipify не може завантажувати ідеї успіху для вашої організації. Підтвердіть свої дозволи і спробуйте знову.",
       "retry": "Спробувати знову",
       "scoreExplanations": {
-        "adoption": "Відображення команди хліба, Business Pack, а також підключених інтеграцій — не замовляючи себе окремо.",
+        "adoption": "Відображення команди хліба, пакет, а також підключених інтеграцій — не замовляючи себе окремо.",
         "engagement": "На основі частки членів команди, які беруть участь у останніх 14 днів відносно розміру команди.",
         "utilization": "Виходячи з оперативної діяльності з ввімкнених можливостей — не ліцензованих модулів, окремо."
       },
@@ -1011,7 +1011,7 @@
       "factorActions": {
         "active_users": "Управління командою",
         "team_size": "Запрошення до участі у конкурсі",
-        "business_packs": "Дивитися Business Packs",
+        "business_packs": "Дивитися пакети",
         "integrations": "Управління інтеграцією ресурсів",
         "open_support": "Огляд підтримки",
         "pending_approvals": "Затвердження відгуків",
@@ -1019,7 +1019,7 @@
       },
       "understandingScore": {
         "adoptionTitle": "Впровадження",
-        "adoptionBody": "Заходи, як широко ваша організація встановлює Aipify — участь команди, встановлених Business Packs XX, та підключених інтеграцій.",
+        "adoptionBody": "Заходи, як широко ваша організація встановлює Aipify — участь команди, встановлених пакети XX, та підключених інтеграцій.",
         "engagementTitle": "Залучення",
         "engagementBody": "Відображення, як активно ваша команда використовує Aipify, засновані на нещодавньої активності логіна відносно розміру команди.",
         "utilizationTitle": "Утилізація",
@@ -1086,9 +1086,9 @@
         "integrationConnect": "Підключіть першу інтеграцію",
         "integrationHealth": "Перевірте стан інтеграції",
         "integrationSync": "Перегляньте стан синхронізації",
-        "packInstall": "Встановіть перший Business Pack",
-        "packReview": "Перегляньте можливості Business Pack",
-        "packConfigure": "Налаштуйте параметри Business Pack",
+        "packInstall": "Встановіть перший пакет",
+        "packReview": "Перегляньте можливості пакет",
+        "packConfigure": "Налаштуйте параметри пакет",
         "knowledgeExplore": "Перегляньте центр знань",
         "supportAssistant": "Дізнайтеся, як Buddy може допомогти",
         "supportContact": "Дізнайтеся, як зв’язатися зі службою підтримки"
@@ -1096,7 +1096,7 @@
       "recommendations": {
         "inviteAdmins": "Запросіть додаткових адміністраторів, щоб посилити управління організацією.",
         "enable2fa": "Увімкніть двофакторну автентифікацію, щоб захистити робочий простір.",
-        "installFirstPack": "Встановіть перший Business Pack, щоб відкрити операційні можливості.",
+        "installFirstPack": "Встановіть перший пакет, щоб відкрити операційні можливості.",
         "reviewSupportAssistant": "Дізнайтеся, як Buddy може допомогти швидше знайти відповіді.",
         "exploreExecutiveInsights": "Перегляньте виконавчі висновки для стислого огляду організації."
       },
@@ -1108,7 +1108,7 @@
       "adoption": {
         "featuresExplored": "Features explored",
         "featuresNotDiscovered": "Features not yet discovered",
-        "suggestedPacks": "Запропоновані Business Packs",
+        "suggestedPacks": "Запропоновані пакети",
         "nextActions": "Recommended next actions",
         "explored": "Досліджені функції",
         "recommended": "Рекомендовано дослідити",
@@ -1225,7 +1225,7 @@
         "customerSuccess": "Клієнтський успіх",
         "security": "Безпека",
         "integrations": "Інтеграція",
-        "businessPackAdoption": "Business Pack Прийняти",
+        "businessPackAdoption": "пакет Прийняти",
         "decisionProcesses": "Процеси прийняття рішень",
         "organizationalMemory": "Організаційне пам'ять"
       },
@@ -1237,7 +1237,7 @@
         "customerSuccessAdoption": "Прийняті сигнали вказують на збільшення значення від Aipify.",
         "securityAwareness": "Сфера безпеки починається, щоб прийняти форму.",
         "integrationsConnected": "Інтеграція з Aipify з робочим середовищем.",
-        "packsActive": "Business Packs розширює можливості роботи.",
+        "packsActive": "пакети розширює можливості роботи.",
         "decisionsTracked": "Діяльність прийняття рішень підтримує організаційну підзвітність",
         "memoryActivity": "Організаційна діяльність створює корисний оперативний запис."
       },
@@ -1249,7 +1249,7 @@
         "customerSuccessExpansion": "Глибоке затвердження додаткових можливостей.",
         "securityHardening": "Зміцнюйте конфігурацію безпеки адміністраторів.",
         "integrationsExpansion": "Підключіть додаткові системи для розширення оперативного виходу.",
-        "packsBreadth": "Broaden Business Pack прийняття через випадки використання.",
+        "packsBreadth": "Broaden пакет прийняття через випадки використання.",
         "decisionsFormalization": "Формалізувати відстеження рішень для ключових організаційних вибору.",
         "memoryDocumentation": "Зміцнення документації оперативної історії та результатів."
       },
@@ -1261,7 +1261,7 @@
         "customerSuccessAction": "Відвідайте центр Успіхів та отримайте посібники.",
         "securityAction": "Увімкнути двофакторну автентифікацію та перегляд параметрів безпеки.",
         "integrationsAction": "Підключіть і встановіть інтеграцію здоров'я.",
-        "packsAction": "Встановлення та налаштування додаткових Business Packs.",
+        "packsAction": "Встановлення та налаштування додаткових пакети.",
         "decisionsAction": "Використовуйте Центр прийняття рішень для відстеження важливих варіантів.",
         "memoryAction": "Огляд Історія діяльності для збереження організаційного контексту."
       },
@@ -1285,14 +1285,14 @@
         "knowledgeCustomerSuccess": "Клієнтський успіх і прийняття управлінських рішень",
         "knowledgeSecurity": "Конфігурація безпеки",
         "knowledgeIntegrations": "Налаштування інтеграції напрямних",
-        "knowledgeBusinessPacks": "Business Pack документація",
+        "knowledgeBusinessPacks": "пакет документація",
         "knowledgeDecisions": "Відстеження рішення",
         "knowledgeMemory": "Діяльність та історія найкраща практика"
       },
       "recommendations": {
         "enable2fa": "Увімкнути двофакторну автентифікацію для адміністраторів.",
         "improveFollowUps": "Поліпшити рівень виконання допусків через операції.",
-        "expandPacks": "Розширення Business Pack від вашого організації.",
+        "expandPacks": "Розширення пакет від вашого організації.",
         "formalizeDecisions": "Формалізувати відстеження рішень для підзвітності.",
         "adminCoverage": "Підвищити покриття адміністратора для організаційного управління.",
         "strengthenDocs": "Зміцнює організаційну документацію в Центрі знань.",
@@ -1625,7 +1625,7 @@
         "securityProcedures": "Процедури безпеки",
         "billingOperations": "Операції з документообігу",
         "approvalProcesses": "Затвердження процесів",
-        "businessPackOperations": "Business Pack Операція з експлуатації",
+        "businessPackOperations": "пакет Операція з експлуатації",
         "integrationManagement": "Управління інтеграцією",
         "executiveProcesses": "Виконавчий процес",
         "custom": "Спеціальний Playbooks"
@@ -3578,9 +3578,9 @@
           "action": "Відкрити Початок роботи"
         },
         "exploreUnusedBusinessPacks": {
-          "title": "Дізнайтеся невикористаний Business Packs",
-          "reason": "Додатковий Business Packs може продовжити оперативне значення без додавання складності.",
-          "action": "Переглянути Business Packs"
+          "title": "Дізнайтеся невикористаний пакети",
+          "reason": "Додатковий пакети може продовжити оперативне значення без додавання складності.",
+          "action": "Переглянути пакети"
         },
         "connectIntegrations": {
           "title": "Підключіть рекомендовану інтеграцію",
@@ -3621,7 +3621,7 @@
       "organizationMissing": "Відсутній контекст організації. Оберіть або налаштуйте робочий простір перед використанням простору успіху клієнтів.",
       "subscriptionRequired": "Цей розділ потребує активної підписки організації.",
       "permissionMissing": "У вас немає доступу до цього розділу. Зверніться до адміністратора організації.",
-      "entitlementMissing": "Ця можливість не входить до активних Business Packs або плану вашої організації.",
+      "entitlementMissing": "Ця можливість не входить до активних пакети або плану вашої організації.",
       "eyebrow": "УСПІХ КЛІЄНТА",
       "breadcrumbSupport": "Підтримка",
       "breadcrumbCustomerSuccess": "Успіх клієнта",
@@ -3781,7 +3781,7 @@
       "organizationMissing": "Відсутній контекст організації. Оберіть або налаштуйте робочий простір перед використанням здоров'я клієнтів.",
       "subscriptionRequired": "Ця область потребує активної підписки організації.",
       "permissionMissing": "У вас немає дозволу на доступ до цієї області. Зверніться до адміністратора організації.",
-      "entitlementLocked": "Ця функція не входить до активних Business Packs або плану вашої організації.",
+      "entitlementLocked": "Ця функція не входить до активних пакети або плану вашої організації.",
       "pageLoadError": "Сторінку не вдалося завантажити. Спробуйте ще раз незабаром.",
       "noDataYet": "Дані про здоров'я клієнтів ще відсутні. Aipify покаже перевірені сигнали здоров'я клієнтів тут, коли дані стануть доступними.",
       "errorTitle": "Здоров'я клієнтів недоступне",
@@ -3888,7 +3888,7 @@
       "recommendations": {
         "scheduleOnboardingRefresh": "Schedule onboarding refresh training.",
         "reviewOpenSupportRequests": "Review open support requests.",
-        "exploreBusinessPacks": "Explore recommended Business Packs.",
+        "exploreBusinessPacks": "Explore recommended пакети.",
         "encourageAssignedLearning": "Encourage completion of assigned learning.",
         "activateSecurityProtections": "Activate additional security protections.",
         "conductQuarterlyReview": "Проводьте щоквартальні огляди успіху.",
@@ -3898,7 +3898,7 @@
           "action": "Відкритий командний менеджмент"
         },
         "explorePacks": {
-          "title": "Огляд Business Packs",
+          "title": "Огляд пакети",
           "reason": "Встановлюються пакети розблокування операційних можливостей, вирівнюваних до ваших цілей.",
           "action": "Доступні пакети доступні"
         },
@@ -4021,7 +4021,7 @@
       "strengths": {
         "activeUsers": "Активні користувачі",
         "teamSize": "Розмір команди",
-        "businessPacks": "Business Packs встановлена версія",
+        "businessPacks": "пакети встановлена версія",
         "integrations": "Підключені інтеграції",
         "openSupport": "Підтримка розв’язання",
         "pendingApprovals": "Затвердження явних",
@@ -4030,7 +4030,7 @@
       "strengthValues": {
         "activeUsers": "{count} активний учасник (s) в останні 14 днів",
         "teamSize": "{count} команда (s)",
-        "businessPacks": "{count} Business Pack (s) встановлена потужність",
+        "businessPacks": "{count} пакет (s) встановлена потужність",
         "integrations": "{count} інтеграції(s) підключені",
         "openSupport": "Немає відкритого підтримки запитів",
         "pendingApprovals": "Немає очікуваних схвалень",
@@ -4040,7 +4040,7 @@
       "needsAttention": {
         "activeUsers": "Низький активний користувач",
         "teamSize": "Обмежена команда хліба",
-        "businessPacks": "Business Packs не встановлено",
+        "businessPacks": "пакети не встановлено",
         "integrations": "Немає підключених інтеграцій",
         "openSupport": "Відкриті запити підтримки",
         "pendingApprovals": "Очікувані погодження",
@@ -4066,7 +4066,7 @@
       },
       "signalDescriptions": {
         "teamActivity": "{count} активний учасник (s) в останні 14 днів",
-        "businessPacksInstalled": "{count} Business Pack (s) встановлена потужність",
+        "businessPacksInstalled": "{count} пакет (s) встановлена потужність",
         "capabilitiesEnabled": "Модуль активних можливостей {count} (s)",
         "operationsActivity": "{count} операційний запис (s)"
       },
@@ -4520,7 +4520,7 @@
       "organizationMissing": "Відсутній контекст організації. Оберіть або налаштуйте робочий простір перед використанням Command Center.",
       "subscriptionRequired": "Ця область потребує активної підписки організації.",
       "permissionMissing": "У вас немає дозволу на доступ до Command Center.",
-      "entitlementLocked": "Ця функція не входить до активних Business Packs або плану вашої організації.",
+      "entitlementLocked": "Ця функція не входить до активних пакети або плану вашої організації.",
       "pageLoadError": "Сторінку не вдалося завантажити. Спробуйте ще раз незабаром.",
       "filters": {
         "search": "Пошук командного центру Insights...",
@@ -4624,16 +4624,16 @@
       }
     },
     "businessPackSuccess": {
-      "title": "Business Pack Успіх Центр",
-      "subtitle": "Максимальне значення встановлених Business Packs через прийняття інсайтів, на борту керівництва та кращих рекомендацій.",
-      "loading": "Aipify огляд ваш Business Pack успіх подорожі...",
+      "title": "пакет Успіх Центр",
+      "subtitle": "Максимальне значення встановлених пакети через прийняття інсайтів, на борту керівництва та кращих рекомендацій.",
+      "loading": "Aipify огляд ваш пакет успіх подорожі...",
       "principle": "Aipify надає рекомендації та рекомендації — організації залишаються відповідальними за впровадження.",
-      "emptyTitle": "No Business Packs було встановлено ще одне.",
-      "emptyBody": "Business Packs допомагає організаціям розблокувати спеціалізовані можливості в Aipify.",
-      "emptyCta": "Огляд Business Packs",
-      "accessDenied": "Business Pack Досягнення центру не доступний для вашої ролі.",
+      "emptyTitle": "No пакети було встановлено ще одне.",
+      "emptyBody": "пакети допомагає організаціям розблокувати спеціалізовані можливості в Aipify.",
+      "emptyCta": "Огляд пакети",
+      "accessDenied": "пакет Досягнення центру не доступний для вашої ролі.",
       "filters": {
-        "search": "Пошук Business Pack успішність Insights...",
+        "search": "Пошук пакет успішність Insights...",
         "pack": "Бізнес-пакет",
         "adoptionStatus": "Прийняття рішення",
         "priority": "Пріоритет",
@@ -4642,10 +4642,10 @@
         "all": "Усе"
       },
       "dashboard": {
-        "installedPacks": "Встановлення Business Packs",
+        "installedPacks": "Встановлення пакети",
         "overallAdoptionScore": "Важкий Adoption Score",
-        "mostActivePacks": "Найактивніший Business Packs",
-        "underutilizedPacks": "Підготовлений Business Packs",
+        "mostActivePacks": "Найактивніший пакети",
+        "underutilizedPacks": "Підготовлений пакети",
         "recommendedNextActions": "Рекомендовані наступні дії",
         "successMilestones": "Успіх Мілстонів Achieved...",
         "learningOpportunities": "Можливості навчання",
@@ -4687,7 +4687,7 @@
         "trainAdditionalUsers": "Додатково користувачів.",
         "activateRecommendedIntegrations": "Активувати рекомендовані інтеграції.",
         "reviewBestPractices": "Огляд кращих практик.",
-        "scheduleBusinessPackReview": "Графік роботи Business Pack огляд.",
+        "scheduleBusinessPackReview": "Графік роботи пакет огляд.",
         "exploreBusinessPacks": "Огляд доступних бізнес-пакетів."
       },
       "milestones": {
@@ -4702,7 +4702,7 @@
       "onboarding": {
         "initialSetup": "Повний початковий налаштування",
         "recommendedConfiguration": "Застосування рекомендованих конфігурацій",
-        "assignUsers": "Призначте користувачів до цього Business Pack",
+        "assignUsers": "Призначте користувачів до цього пакет",
         "integrationSetup": "Активувати рекомендовані інтеграції",
         "governanceReview": "Рекомендаційні рекомендації щодо управління активами"
       },
@@ -4715,24 +4715,24 @@
         "recommendedConfigurations": "Рекомендовані конфігурації"
       },
       "faq": {
-        "title": "Business Pack Центр Успіхів Питання та відповіді",
+        "title": "пакет Центр Успіхів Питання та відповіді",
         "whatIs": "Що таке Центр успіху бізнес-пакетів?",
-        "whatIsAnswer": "Центр успіху Business Pack допомагає організаціям максимізувати значення своїх встановлених бізнес-пакетів через навісні керівництва, прийняття інсайтів та кращих рекомендацій щодо практичного застосування.",
-        "improveAutomatically": "Чи може Aipify поліпшити Business Pack прийняття автоматично?",
+        "whatIsAnswer": "Центр успіху пакет допомагає організаціям максимізувати значення своїх встановлених бізнес-пакетів через навісні керівництва, прийняття інсайтів та кращих рекомендацій щодо практичного застосування.",
+        "improveAutomatically": "Чи може Aipify поліпшити пакет прийняття автоматично?",
         "improveAutomaticallyAnswer": "No. Aipify надає рекомендації та рекомендації, в той час як організації залишаються відповідальними за впровадження.",
         "whyImportant": "Чому варто розуміти важливі?",
         "whyImportantAnswer": "Організації часто розуміють більше значення, коли вони активно залучаються і оптимізують можливості, які вже інвестували в систему."
       }
     },
     "businessPackRecommendations": {
-      "title": "Business Pack Рекомендувати себе",
-      "subtitle": "Відкрийте Business Packs, що може забезпечити значення на основі своєї галузі організації, зрілістю та оперативними візерунками.",
-      "loading": "Aipify виявляє відповідні Business Packs для вашої організації...",
+      "title": "пакет Рекомендувати себе",
+      "subtitle": "Відкрийте пакети, що може забезпечити значення на основі своєї галузі організації, зрілістю та оперативними візерунками.",
+      "loading": "Aipify виявляє відповідні пакети для вашої організації...",
       "principle": "Aipify надає консультаційні рекомендації — організації завжди вирішують, що для установки.",
       "emptyTitle": "Немає рекомендацій в цьому часі.",
       "emptyBody": "Aipify постійно визначає можливості, які можуть допомогти вашій організації рости.",
-      "emptyCta": "Огляд Business Pack Marketplace",
-      "accessDenied": "Рекомендації Business Pack не доступні для вашої ролі.",
+      "emptyCta": "Огляд пакет Marketplace",
+      "accessDenied": "Рекомендації пакет не доступні для вашої ролі.",
       "filters": {
         "search": "Пошук рекомендацій...",
         "industry": "Промисловість",
@@ -4747,7 +4747,7 @@
       },
       "dashboard": {
         "recommendedPacks": "Рекомендовані бізнес-пакети",
-        "installedPacks": "Встановлення Business Packs",
+        "installedPacks": "Встановлення пакети",
         "savedRecommendations": "Збережено оголошення",
         "recentlyViewed": "Нещодавно переглянути оголошення",
         "operationalCategories": "Операційні категорії Covered",
@@ -4760,7 +4760,7 @@
         "benefits": "Потенційна користь",
         "complexity": "Estimated complexity",
         "suggestedUsers": "Закупи хостинг »",
-        "relatedPacks": "Схожі Business Packs",
+        "relatedPacks": "Схожі пакети",
         "learnMore": "Дізнатися більше",
         "saveRecommendation": "Збереження рекомендацій",
         "dismiss": "Витратити",
@@ -4771,13 +4771,13 @@
         "compare": "Порівняти"
       },
       "compare": {
-        "title": "Порівняйте Business Packs",
+        "title": "Порівняйте пакети",
         "features": "Особливості",
         "benefits": "Переваги",
         "complexity": "Комплексність",
         "impact": "Орієнтовний вплив",
         "audience": "Рекомендована аудиторія",
-        "related": "Схожі Business Packs",
+        "related": "Схожі пакети",
         "runCompare": "Порівняйте вибрані",
         "selectTwo": "Виберіть два або більше рекомендацій для порівняння."
       },
@@ -4810,7 +4810,7 @@
       },
       "reasons": {
         "similarOrganizationsInstall": "Подібні організації часто встановлюють цей бізнес-пакет.",
-        "complementsExisting": "Цей Business Pack доповнює існуючі можливості.",
+        "complementsExisting": "Цей пакет доповнює існуючі можливості.",
         "maturityReadiness": "Операційне зрілість пропонує готовність.",
         "securityPostureBenefit": "Пост безпеки може бути корисним з цієї можливості.",
         "teamsSimilarNeeds": "Команди з аналогічними потребами часто приймають це рішення.",
@@ -4833,26 +4833,26 @@
         "expandExecutiveIntelligence": "Розширені можливості виконавчої розвідки."
       },
       "faq": {
-        "title": "Business Pack Рекомендаційні двигуни FAQ",
-        "whatIs": "Що таке Business Pack Рекомендаційний двигун?",
-        "whatIsAnswer": "Рекомендаційний двигун допомагає організаціям, які виявляються Business Packs, які можуть забезпечити значення на основі своїх поточних можливостей та потреб.",
-        "autoInstall": "Чи Aipify автоматично встановіть Business Packs ?",
-        "autoInstallAnswer": "No. Організація завжди вирішує, чи не встановлювати додаткові Business Packs X.",
+        "title": "пакет Рекомендаційні двигуни FAQ",
+        "whatIs": "Що таке пакет Рекомендаційний двигун?",
+        "whatIsAnswer": "Рекомендаційний двигун допомагає організаціям, які виявляються пакети, які можуть забезпечити значення на основі своїх поточних можливостей та потреб.",
+        "autoInstall": "Чи Aipify автоматично встановіть пакети ?",
+        "autoInstallAnswer": "No. Організація завжди вирішує, чи не встановлювати додаткові пакети X.",
         "whyChange": "Чому використовуються рекомендації по зміні часу?",
         "whyChangeAnswer": "Рекомендаційні рекомендації, що розвиваються, приймають нові можливості та розширення операційних потреб."
       }
     },
     "businessPackLifecycle": {
       "title": "Центр життєвого циклу бізнес-пакетів",
-      "subtitle": "Govern Business Packs від оцінки та реалізації через оптимізацію та пенсію.",
-      "loading": "Aipify огляд вашого Business Pack S екосистеми...",
+      "subtitle": "Govern пакети від оцінки та реалізації через оптимізацію та пенсію.",
+      "loading": "Aipify огляд вашого пакет S екосистеми...",
       "principle": "Організації залишаються в повному управлінні активацією бізнес-пакетів та пенсії — Aipify рекомендації є радниками.",
-      "emptyTitle": "Немає інформації про життєвий цикл Business Pack тепер доступний ще.",
-      "emptyBody": "Aipify допомагає організаціям керувати Business Packs протягом усього терміну служби.",
-      "emptyCta": "Огляд Business Packs",
-      "accessDenied": "Інформація про життєвий цикл Business Pack не доступна для вашої ролі.",
+      "emptyTitle": "Немає інформації про життєвий цикл пакет тепер доступний ще.",
+      "emptyBody": "Aipify допомагає організаціям керувати пакети протягом усього терміну служби.",
+      "emptyCta": "Огляд пакети",
+      "accessDenied": "Інформація про життєвий цикл пакет не доступна для вашої ролі.",
       "filters": {
-        "search": "Пошук Business Packs...",
+        "search": "Пошук пакети...",
         "lifecycleStage": "РќРμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»РμР»Р»РμР»РμР»РμР»РμР»Р»РμР»РμР»Р»РμРμР»РμР»РμР»РμРμРμР»Р»РNo",
         "reviewOwner": "Огляд власника",
         "department": "Про компанію",
@@ -4867,15 +4867,15 @@
       "dashboard": {
         "totalInstalled": "Установити бізнес-пакети",
         "lifecycleDistribution": "Поповнення життєвого циклу",
-        "packsRequiringReview": "Business Packs вимагає огляд",
+        "packsRequiringReview": "пакети вимагає огляд",
         "recentlyActivated": "Нещодавно активований",
         "recentlyRetired": "Недавній retiredi",
         "recommendedActions": "Рекомендовані життєві цикли",
         "upcomingReviews": "Майбутні відгуки",
-        "installedPacks": "Встановлення Business Packs",
+        "installedPacks": "Встановлення пакети",
         "lifecycleTimeline": "Час життя циклів",
         "reviewCenter": "Огляд центра",
-        "governance": "Business Pack Партнерство"
+        "governance": "пакет Партнерство"
       },
       "card": {
         "lifecycleStage": "Поточний життєвий цикл етапу",
@@ -4885,7 +4885,7 @@
         "usersAssigned": "Користувачі, призначених для користувача",
         "reviewFrequency": "Частота огляду",
         "reviewOwner": "Огляд власника",
-        "relatedPacks": "Схожі Business Packs",
+        "relatedPacks": "Схожі пакети",
         "upcomingMilestones": "Майбутні верстви",
         "viewDetails": "Переглянути подробиці"
       },
@@ -4897,7 +4897,7 @@
         "submitReview": "Повний огляд",
         "notes": "Огляд ноти",
         "owner": "Огляд власника",
-        "activelyUsed": "Чи активно використовується Business Pack ?",
+        "activelyUsed": "Чи активно використовується пакет ?",
         "objectivesAchieved": "Чи досягаються цілі?",
         "additionalUsers": "Чи потрібні додаткові користувачі?",
         "trainingRecommended": "Чи рекомендується подальше навчання?",
@@ -4953,26 +4953,26 @@
         "celebrateMatureImplementations": "Знаменитість зрілих імплементація"
       },
       "faq": {
-        "title": "Business Pack Центр життєвого циклу FAQ",
+        "title": "пакет Центр життєвого циклу FAQ",
         "whatIs": "Що таке центр життєвого циклу?",
-        "whatIsAnswer": "Центр життєвого циклу допомагає організаціям керувати Business Packs від оцінки та реалізації через оптимізацію та відведення.",
-        "autoRetire": "Чи може Aipify retire Business Packs автоматично?",
+        "whatIsAnswer": "Центр життєвого циклу допомагає організаціям керувати пакети від оцінки та реалізації через оптимізацію та відведення.",
+        "autoRetire": "Чи може Aipify retire пакети автоматично?",
         "autoRetireAnswer": "Немає. Організації залишаються відповідальними за всі активи, оптимізацію та рішення про відторгнення.",
         "whyReviews": "Чому важливі відгуки про життєвий цикл?",
         "whyReviewsAnswer": "Регулярні відгуки допомагають організаціям максимізувати значення, зміцнити управління та забезпечити бізнес-пакети, що продовжують підтримувати бізнес-цілі."
       }
     },
     "businessPackValue": {
-      "title": "Business Pack Значення центра",
+      "title": "пакет Значення центра",
       "subtitle": "Підтримайте оціночний вплив бізнесу та значення, створене нашими інвестиціями в бізнес-пакет.",
-      "loading": "Aipify обчислює ваш Business Pack значення інсайтів...",
+      "loading": "Aipify обчислює ваш пакет значення інсайтів...",
       "principle": "Всі розрахунки ROI є оцінками та наведеннями — організації залишаються відповідальними за переклад результатів.",
       "emptyTitle": "Не існує значення інсайтів, які доступні ще.",
       "emptyBody": "Aipify Допомога організаціям зрозуміти вплив, який генерується інвестиціями бізнес-пакетів.",
-      "emptyCta": "Огляд Business Packs",
-      "accessDenied": "Business Pack значення Insights не доступний для вашої ролі.",
+      "emptyCta": "Огляд пакети",
+      "accessDenied": "пакет значення Insights не доступний для вашої ролі.",
       "filters": {
-        "search": "Пошук Business Packs...",
+        "search": "Пошук пакети...",
         "packKey": "Бізнес-пакет",
         "valueCategory": "Категорія значення",
         "department": "Про компанію",
@@ -4987,12 +4987,12 @@
       "dashboard": {
         "totalEstimatedValue": "Загальний розрахунок значення генератора",
         "totalTimeSaved": "Очікуваний час збережений",
-        "highestValuePacks": "Business Packs забезпечує найвищу якість",
+        "highestValuePacks": "пакети забезпечує найвищу якість",
         "valueTrends": "Цінність трендів",
         "realizedVsPotential": "Реалізований проти потенційного значення",
         "recommendedActions": "Рекомендації",
         "executiveSummary": "Виконавчий директор",
-        "installedPacks": "Business Pack значення огляд",
+        "installedPacks": "пакет значення огляд",
         "valueTimeline": "Часовий час",
         "executiveReport": "Виконавче значення звіту",
         "exportReport": "Експорт звітів"
@@ -5056,9 +5056,9 @@
         "strategicAchievement": "Стратегічні досягнення"
       },
       "faq": {
-        "title": "Business Pack Значення центр FAQ",
+        "title": "пакет Значення центр FAQ",
         "whatIs": "Що таке значення центра?",
-        "whatIsAnswer": "Центр «Кредитна вартість» допомагає організаціям зрозуміти очікуваний вплив та значення, що генерується їхніми інвестиціями Business Pack.",
+        "whatIsAnswer": "Центр «Кредитна вартість» допомагає організаціям зрозуміти очікуваний вплив та значення, що генерується їхніми інвестиціями пакет.",
         "exactRoi": "Чи є ROI розрахунки точні?",
         "exactRoiAnswer": "Немає. Цінності є оцінками, призначені для підтримки планування, оптимізації та прийняття управлінських рішень.",
         "whyImportant": "Чому важлива реалізація цінності?",
@@ -5066,16 +5066,16 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Business Pack командний центр",
+      "title": "пакет командний центр",
       "subtitle": "Єдиний оперативний огляд екосистеми бізнес-пакетів.",
-      "loading": "Aipify готує ваш Business Pack командний центр...",
+      "loading": "Aipify готує ваш пакет командний центр...",
       "principle": "Організації залишаються відповідальними за всі оперативні рішення — Доповідачі Aipify є дорадчими.",
-      "emptyTitle": "No Business Pack відгуки доступні ще.",
-      "emptyBody": "Програмний центр Aipify приносить вашу екосистему Business Pack разом з одним уніфікованим досвідом.",
-      "emptyCta": "Огляд Business Packs",
-      "accessDenied": "Програмний центр Business Pack не доступний для вашої ролі.",
+      "emptyTitle": "No пакет відгуки доступні ще.",
+      "emptyBody": "Програмний центр Aipify приносить вашу екосистему пакет разом з одним уніфікованим досвідом.",
+      "emptyCta": "Огляд пакети",
+      "accessDenied": "Програмний центр пакет не доступний для вашої ролі.",
       "filters": {
-        "search": "Пошук Business Packs...",
+        "search": "Пошук пакети...",
         "packKey": "Бізнес-пакет",
         "healthStatus": "Статус на сервери",
         "adoptionLevel": "Прийняття рівним",
@@ -5090,17 +5090,17 @@
       },
       "dashboard": {
         "totalInstalled": "Установити бізнес-пакети",
-        "activePacks": "Активний Business Packs",
+        "activePacks": "Активний пакети",
         "adoptionOverview": "Огляд пропозицій",
         "valueOverview": "Огляд цін",
-        "packsRequiringAttention": "Business Packs вимагає уваги",
+        "packsRequiringAttention": "пакети вимагає уваги",
         "optimizationOpportunities": "Оптимізація можливостей",
         "executiveSummary": "Виконавчий директор",
         "recommendedActions": "Рекомендовані дії",
         "ecosystemStatus": "Екосистема статус",
-        "healthOverview": "Business Pack огляд здоров'я.",
+        "healthOverview": "пакет огляд здоров'я.",
         "commandInsights": "Команда Центру Insights",
-        "timeline": "Business Pack часовий ряд"
+        "timeline": "пакет часовий ряд"
       },
       "card": {
         "healthStatus": "Статус на сервери",
@@ -5148,18 +5148,18 @@
         "strategicValue": "Стратегічне значення"
       },
       "recommendations": {
-        "scheduleReviews": "Графік роботи Business Pack відгуки",
+        "scheduleReviews": "Графік роботи пакет відгуки",
         "increaseAdoptionLearning": "Збільшення прийняття через цільове навчання",
-        "reassignOwnership": "Відправлення Business Pack",
+        "reassignOwnership": "Відправлення пакет",
         "exploreExpansion": "Огляд можливостей розширення",
         "retireUnderutilized": "Підготовлені можливості Retire",
         "celebrateSuccess": "Свята успішна реалізація"
       },
       "insights": {
         "mostValuable": "Найцінніші бізнес-пакети",
-        "leastAdopted": "Least прийнята Business Packs",
-        "fastestGrowing": "Найпопулярніші Business Packs",
-        "requiringReview": "Business Packs вимагає огляд",
+        "leastAdopted": "Least прийнята пакети",
+        "fastestGrowing": "Найпопулярніші пакети",
+        "requiringReview": "пакети вимагає огляд",
         "trainingOpportunities": "Можливість навчання",
         "governanceObservations": "Контрольно-вимірювальні роботи"
       },
@@ -5172,26 +5172,26 @@
         "valueMilestone": "Цінність верстви досягається"
       },
       "faq": {
-        "title": "Business Pack командний центр FAQ",
-        "whatIs": "Що таке командний центр Business Pack?",
+        "title": "пакет командний центр FAQ",
+        "whatIs": "Що таке командний центр пакет?",
         "whatIsAnswer": "Центр підтримки бізнес-пакетів надає єдиний огляд продуктивності бізнес-пакетів, прийняття, впровадження та оптимізації можливостей.",
-        "replacePages": "Чи замінює персональний Business Pack сторінки?",
-        "replacePagesAnswer": "No. Програмний центр підбиває екосистему, дозволяючи користувачам свердлити в індивідуальні Business Packs, коли це потрібно.",
-        "autoManage": "Чи може Aipify керувати Business Packs автоматично?",
+        "replacePages": "Чи замінює персональний пакет сторінки?",
+        "replacePagesAnswer": "No. Програмний центр підбиває екосистему, дозволяючи користувачам свердлити в індивідуальні пакети, коли це потрібно.",
+        "autoManage": "Чи може Aipify керувати пакети автоматично?",
         "autoManageAnswer": "Відсутні організації, які залишаються відповідальними за всі оперативні рішення, в той час як Aipify надає розуміння та рекомендації."
       }
     },
     "businessPackEcosystemIntelligence": {
-      "title": "Business Pack Екосистема Інтелектуальна інформація",
+      "title": "пакет Екосистема Інтелектуальна інформація",
       "subtitle": "Підтримайте, як взаємодіяти бізнес-пакети, доповнювати один одного і сприяти організаційним результатам.",
       "loading": "Aipify - аналіз екосистеми бізнес-пакетів...",
       "principle": "Організації залишаються відповідальними за всі рішення про впровадження — Доповідачі Aipify є дорадчими.",
       "emptyTitle": "Не існує екосистеми, які ще доступні.",
-      "emptyBody": "Aipify допомагає організаціям зрозуміти, як працює Business Packs разом для створення більшої цінності.",
-      "emptyCta": "Дізнайтеся Business Pack Ecosystems",
+      "emptyBody": "Aipify допомагає організаціям зрозуміти, як працює пакети разом для створення більшої цінності.",
+      "emptyCta": "Дізнайтеся пакет Ecosystems",
       "accessDenied": "Ecosystem Intelligence не доступний для вашої ролі.",
       "filters": {
-        "search": "Пошук Business Packs...",
+        "search": "Пошук пакети...",
         "packKey": "Бізнес-пакет",
         "coverageCategory": "Категорія обкладинки",
         "ecosystemStatus": "Екосистема статус",
@@ -5202,7 +5202,7 @@
       },
       "dashboard": {
         "healthScore": "Екосистема здоров'я Оцінка",
-        "relationshipMap": "Business Pack відносини мапа",
+        "relationshipMap": "пакет відносини мапа",
         "coverageOverview": "Екосистема охоплення",
         "crossUtilization": "Використання Cross-pack на сайті",
         "opportunities": "Екосистема можливості",
@@ -5212,7 +5212,7 @@
         "ecosystemStatus": "Екосистема статус",
         "coverageAnalysis": "Аналіз обкладинки",
         "timeline": "Екосистема часової лінії",
-        "installedPacks": "Business Pack екосистеми"
+        "installedPacks": "пакет екосистеми"
       },
       "card": {
         "adoptionScore": "Прийняття балу",
@@ -5255,14 +5255,14 @@
         "immediateAttention": "Неприємний погляд"
       },
       "opportunities": {
-        "greaterValueTogether": "Existing Business Packs може доставити більше значення разом з",
+        "greaterValueTogether": "Existing пакети може доставити більше значення разом з",
         "ecosystemTraining": "Додаткове навчання може поліпшити прийняття екосистеми",
         "expandCrossFunctional": "Перетинні робочі процеси можуть бути розширені",
         "strengthenGovernance": "Практика врядування може посилити екосистему",
         "improveExecutiveVisibility": "Управління видимістю може бути використана"
       },
       "risks": {
-        "underutilizedPacks": "Підготовлений Business Packs",
+        "underutilizedPacks": "Підготовлений пакети",
         "missingOwnership": "Просування права власності",
         "duplicateCapabilities": "Дублікатні можливості",
         "fragmentedAdoption": "Захоплений прийняття рішення",
@@ -5271,13 +5271,13 @@
       "recommendations": {
         "encourageCrossFunctional": "Заохочувати крос-функційне прийняття",
         "reviewEcosystemOwnership": "Рекомендую про те, що керма власноручує роботу над кооперацією",
-        "strengthenCollaboration": "Зміцнення Business Pack Зв'язатися з нами",
+        "strengthenCollaboration": "Зміцнення пакет Зв'язатися з нами",
         "expandEcosystemLearning": "Ініціатива з вивчення екосистеми",
         "addressCoverageGaps": "Адреса ідентифікований проміжок покриття",
         "celebrateMaturity": "Свята екосистема зрілі досягнення"
       },
       "timelineEvents": {
-        "packAdded": "Новий Business Pack додано",
+        "packAdded": "Новий пакет додано",
         "relationshipStrengthened": "Зв'язки посилені",
         "adoptionImproved": "Прийняти поліпшення",
         "optimizationCompleted": "Оптимізація ініціативи завершено",
@@ -5285,17 +5285,17 @@
         "valueMilestone": "Цінність верстви досягається"
       },
       "faq": {
-        "title": "Business Pack Екосистема Інтелектуальна інформація",
+        "title": "пакет Екосистема Інтелектуальна інформація",
         "whatIs": "Що таке Ecosystem Intelligence?",
-        "whatIsAnswer": "Ecosystem Intelligence допомагає організаціям зрозуміти, як взаємодія Business Packs і де можливості існують для зміцнення загальної ефективності.",
+        "whatIsAnswer": "Ecosystem Intelligence допомагає організаціям зрозуміти, як взаємодія пакети і де можливості існують для зміцнення загальної ефективності.",
         "autoOptimize": "Чи може Aipify автоматично оптимізувати екосистему?",
         "autoOptimizeAnswer": "No. Aipify надає видимість та рекомендації, в той час як організації залишаються відповідальними за виконання рішень.",
-        "whyRelationships": "Що таке Business Pack відносини важливі?",
+        "whyRelationships": "Що таке пакет відносини важливі?",
         "whyRelationshipsAnswer": "Організації часто розуміють більше значення при можливості доповнювати один одного, а не працювати самостійно."
       }
     },
     "businessPackAutomation": {
-      "title": "Business Pack Автоматизація центр",
+      "title": "пакет Автоматизація центр",
       "subtitle": "Відкрийте для себе, керування та оптимізації автоматизації бізнес-пакетів з схваленням та прозорим переходом.",
       "loading": "Aipify - огляд вашої автоматизації бізнес-пакетів...",
       "principle": "Aipify Відповідальність за надання автоматизації - довідка про консалтинг та явне затвердження завжди обов’язкове.",
@@ -5362,7 +5362,7 @@
         "governance": "Автоматизація врядів",
         "executive": "Автоматизація роботи",
         "notification": "Автоматизація сповіщення",
-        "businessPack": "Business Pack автоматизація",
+        "businessPack": "пакет автоматизація",
         "customerSuccess": "Автоматизація успіху клієнтів",
         "custom": "Користувальницькі автоматики"
       },
@@ -5407,16 +5407,16 @@
       }
     },
     "businessPackGovernance": {
-      "title": "Business Pack Управління Центром управління",
-      "subtitle": "Встановити чітку власність, підзвітність та контроль управління для кожного Business Pack.",
-      "loading": "Aipify огляд вашого Business Pack Управління структурою...",
+      "title": "пакет Управління Центром управління",
+      "subtitle": "Встановити чітку власність, підзвітність та контроль управління для кожного пакет.",
+      "loading": "Aipify огляд вашого пакет Управління структурою...",
       "principle": "Aipify Організації залишаються відповідальними за прийняття рішень у сфері управління — консультують з питань консультування та власності, які не призначають автоматично.",
       "emptyTitle": "Ніяких питань управління є ще одним.",
-      "emptyBody": "Сильний уряд гарантує, що Business Packs залишаються обліковими записами, ефективні та стійкі.",
-      "emptyCta": "Огляд Business Pack Введення в експлуатацію",
+      "emptyBody": "Сильний уряд гарантує, що пакети залишаються обліковими записами, ефективні та стійкі.",
+      "emptyCta": "Огляд пакет Введення в експлуатацію",
       "accessDenied": "Центр врядування не доступний для вашої ролі.",
       "filters": {
-        "search": "Пошук Business Packs...",
+        "search": "Пошук пакети...",
         "governanceStatus": "Статус на сервери",
         "department": "Про компанію",
         "primaryOwner": "Первинний власник",
@@ -5427,8 +5427,8 @@
       },
       "dashboard": {
         "totalPacks": "Загальний бізнес-пакети",
-        "packsWithOwners": "Business Packs з власниками",
-        "packsMissingOwners": "Business Packs відсутні власники",
+        "packsWithOwners": "пакети з власниками",
+        "packsMissingOwners": "пакети відсутні власники",
         "governanceHealthScore": "Оцінка рівня здоров'я в управлінні",
         "upcomingReviews": "Майбутні відгуки",
         "ownershipChanges": "Адміністративно-правові зміни",
@@ -5507,24 +5507,24 @@
       "faq": {
         "title": "Центр управління FAQ",
         "whatIs": "Що таке Центр врядування?",
-        "whatIsAnswer": "Центр врядування допомагає організаціям встановити чітку власність та відповідальність за Business Packs.",
-        "whyOwners": "Чому Business Packs потребують власників?",
+        "whatIsAnswer": "Центр врядування допомагає організаціям встановити чітку власність та відповідальність за пакети.",
+        "whyOwners": "Чому пакети потребують власників?",
         "whyOwnersAnswer": "Власникство покращує підзвітність, зміцнює управління та забезпечує можливості продовження надання вартості.",
-        "autoAssign": "Чи може Aipify призначити Business Pack власники автоматично?",
+        "autoAssign": "Чи може Aipify призначити пакет власники автоматично?",
         "autoAssignAnswer": "No. Організації залишаються відповідальними за рішення про власність, тоді як Aipify X забезпечує керівництво та видимість."
       }
     },
     "businessPackCompliance": {
-      "title": "Business Pack Комплаєнс центр.",
-      "subtitle": "Монітор Business Pack політики вирівнювання, оцінка та відповідність по всій організації.",
+      "title": "пакет Комплаєнс центр.",
+      "subtitle": "Монітор пакет політики вирівнювання, оцінка та відповідність по всій організації.",
       "loading": "Aipify огляд вашого бізнесу пакет відповідності поста...",
       "principle": "Aipify надає підтримку видимості та управління — організації залишаються відповідальними за прийняття рішень щодо відповідності. Це не є правовими порадами.",
       "emptyTitle": "Не існує жодних рекомендацій щодо відповідності.",
-      "emptyBody": "Aipify допомагає організаціям зміцнити управління Business Pack через видимість та структуровані відгуки.",
+      "emptyBody": "Aipify допомагає організаціям зміцнити управління пакет через видимість та структуровані відгуки.",
       "emptyCta": "Старт комплаєнсу огляд",
       "accessDenied": "Центр комплаєнсу не доступний для вашої ролі.",
       "filters": {
-        "search": "Пошук Business Packs...",
+        "search": "Пошук пакети...",
         "complianceStatus": "Статус на сервери",
         "packKey": "Бізнес-пакет",
         "policyCategory": "Категорія політиків",
@@ -5535,8 +5535,8 @@
       },
       "dashboard": {
         "complianceHealthScore": "Відповідність показників здоров'я",
-        "packsUnderReview": "Business Packs під час перегляду",
-        "packsMissingReviews": "Business Packs відсутні відгуки",
+        "packsUnderReview": "пакети під час перегляду",
+        "packsMissingReviews": "пакети відсутні відгуки",
         "upcomingReviews": "Майбутні відгуки про відповідність",
         "recentlyCompleted": "Останні відгуки",
         "openRecommendations": "Рекомендації щодо відповідності Open",
@@ -5613,7 +5613,7 @@
         "celebrateStrongCompliance": "Свята міцна комплаєнсова практика"
       },
       "insights": {
-        "approachingDeadlines": "Business Packs підхід до розгляду термінів",
+        "approachingDeadlines": "пакети підхід до розгляду термінів",
         "missingAcknowledgements": "Визнання політики, що підтверджується",
         "governanceGaps": "Зазори управління",
         "strongPractices": "Сильна практика комплаєнсу",
@@ -5638,16 +5638,16 @@
       }
     },
     "businessPackExecutivePortfolio": {
-      "title": "Business Pack Виконавчий директор",
+      "title": "пакет Виконавчий директор",
       "subtitle": "Стратегічний огляд ефективності бізнес-пакету, забезпечення цін та зрілості управління через вашу організацію.",
       "loading": "Aipify готується до вашого звіту про виконавчий портфель...",
       "principle": "Aipify надає видимість та рекомендації — виконавчі органи залишаються відповідальними за всі інвестиційні та портфельні рішення.",
       "emptyTitle": "Немає бізнес-пакетів, які доступні ще.",
-      "emptyBody": "Aipify допомагає лідерам зрозуміти стратегічне значення екосистеми Business Pack.",
-      "emptyCta": "Огляд Business Pack Портфоліо",
+      "emptyBody": "Aipify допомагає лідерам зрозуміти стратегічне значення екосистеми пакет.",
+      "emptyCta": "Огляд пакет Портфоліо",
       "accessDenied": "Управлінський центр вимагає авторизації власника або явного гранту.",
       "filters": {
-        "search": "Пошук Business Packs...",
+        "search": "Пошук пакети...",
         "portfolioStatus": "Статус на сервери",
         "packKey": "Бізнес-пакет",
         "maturityLevel": "Милосердя",
@@ -5658,21 +5658,21 @@
       },
       "dashboard": {
         "portfolioHealthScore": "Портфоліо здоров'я оцінка",
-        "totalInstalled": "Всього Business Packs встановлена версія",
+        "totalInstalled": "Всього пакети встановлена версія",
         "totalActive": "Загальний активний бізнес Packs",
         "totalValueRealized": "Загальний розрахунок вартості",
-        "packsRequiringAttention": "Business Packs, які вимагають відслідковування",
+        "packsRequiringAttention": "пакети, які вимагають відслідковування",
         "portfolioGrowthTrend": "Портфоліо зростання тренда",
         "executiveSummary": "Виконавчий директор",
         "portfolioOverview": "Огляд портфоліо",
         "portfolioInsights": "Портфоліо Insights",
         "recommendedActions": "Рекомендації по портфоліо",
         "timeline": "Портфоліо",
-        "healthOverview": "Виконавчий Business Pack огляд.",
+        "healthOverview": "Виконавчий пакет огляд.",
         "maturityLevel": "Портфоліо термінів"
       },
       "overview": {
-        "installedPacks": "Встановлення Business Packs",
+        "installedPacks": "Встановлення пакети",
         "adoptionOverview": "Огляд пропозицій",
         "governanceOverview": "Огляд вакансій",
         "complianceOverview": "Огляд комплаєнсу",
@@ -5740,7 +5740,7 @@
         "emerging": "ВЕЛИКИЙ ЕКСПЕРТ"
       },
       "recommendations": {
-        "expandSuccessfulPacks": "Покращуйте успішний Business Packs",
+        "expandSuccessfulPacks": "Покращуйте успішний пакети",
         "scheduleExecutiveReviews": "Графік роботи виконавчого портфеля",
         "strengthenGovernance": "Зміцнення управління бізнесом",
         "reviewUnderperforming": "Огляд підперформованих можливостей",
@@ -5748,15 +5748,15 @@
         "prioritizeOptimization": "Пріоритетизація можливостей оптимізації"
       },
       "insights": {
-        "highestPerforming": "Найпопулярніші Business Packs",
-        "underutilized": "Підготовлений Business Packs",
-        "strongestRoi": "Business Packs з найсильнішим ROI",
-        "governanceAttention": "Business Packs, які вимагають управління увагою",
+        "highestPerforming": "Найпопулярніші пакети",
+        "underutilized": "Підготовлений пакети",
+        "strongestRoi": "пакети з найсильнішим ROI",
+        "governanceAttention": "пакети, які вимагають управління увагою",
         "optimizationOpportunities": "Вдосконалення можливостей оптимізації",
         "maturityObservations": "Портфоліо спостереження за зрілістю"
       },
       "timelineEvents": {
-        "packIntroduced": "Новий Business Pack введений в експлуатацію",
+        "packIntroduced": "Новий пакет введений в експлуатацію",
         "portfolioReviewCompleted": "Огляд портфоліо завершено",
         "governanceImprovement": "Вдосконалення системи управління реалізовано",
         "valueMilestone": "Цінність верстви досягається",
@@ -5766,7 +5766,7 @@
       "faq": {
         "title": "Виконавчий директор ТОВ «Креативний центр»",
         "whatIs": "Що таке Виконавчий портфоліо Центр?",
-        "whatIsAnswer": "Виконавчий портфоліо Центр надає лідерам стратегічний огляд продуктивності Business Pack, значення та управління по всій організації.",
+        "whatIsAnswer": "Виконавчий портфоліо Центр надає лідерам стратегічний огляд продуктивності пакет, значення та управління по всій організації.",
         "investmentDecisions": "Чи приймаємо рішення про інвестиції в Aipify ?",
         "investmentDecisionsAnswer": "No. Aipify надає видимість та рекомендації, при цьому керівники залишаються відповідальними за всі інвестиційні та портфельні рішення.",
         "whyOversight": "Чому портфоліо перегляньте важливі?",
@@ -5798,7 +5798,7 @@
         "governanceMaturity": "Врядування Maturity",
         "learningMaturity": "Навчання Maturity",
         "executiveIntelligence": "Виконавчий розвідувальний центр",
-        "businessPackMaturity": "Business Pack Maturity дросель",
+        "businessPackMaturity": "пакет Maturity дросель",
         "recommendedFocus": "Рекомендований фокус зони фокусу",
         "executiveSummary": "Виконавчий Резюме",
         "benchmarkInsights": "Аналітика порівняння",
@@ -5844,7 +5844,7 @@
         "governanceCompliance": "Управління та комплаєнс",
         "learningDevelopment": "Навчання та розвиток",
         "customerSuccess": "Клієнтський успіх",
-        "businessPackAdoption": "Business Pack Прийняти",
+        "businessPackAdoption": "пакет Прийняти",
         "strategicExecution": "Стратегічний Виконання завдань",
         "riskResilience": "Ризик і стійкість",
         "automationReadiness": "Автоматика Готовність",
@@ -5859,7 +5859,7 @@
       "recommendations": {
         "expandLearningInitiatives": "Ініціатива з вивчення знань",
         "strengthenExecutiveReviews": "Зміцнюється виконавчий огляд практики",
-        "increaseBusinessPackAdoption": "Збільшення Business Pack прийняття рішення",
+        "increaseBusinessPackAdoption": "Збільшення пакет прийняття рішення",
         "reviewGovernanceResponsibilities": "Огляд управління відповідальності",
         "prioritizeStrategicExecution": "Пріоритетизація стратегічного виконання рішень",
         "celebrateMaturityAdvancements": "Свята зрілість передпокою"
@@ -5954,7 +5954,7 @@
         "learning": "Прогнозування на навчання",
         "governance": "Прогнозування врядів",
         "risk": "Прогнозування ризиків",
-        "businessPack": "Прогнозування Business Pack"
+        "businessPack": "Прогнозування пакет"
       },
       "confidenceLevels": {
         "exploratory": "Експлуатація",
@@ -7203,21 +7203,21 @@
     "businessPackDetail": {
       "breadcrumbBusinessPacks": "Бізнес-пакети",
       "breadcrumbDetail": "Деталі",
-      "backToAvailable": "Назад до доступних Business Packs",
+      "backToAvailable": "Назад до доступних пакети",
       "backToRecommendations": "Назад до рекомендацій",
       "whatItHelpsWith": "Чим допомагає цей пакет",
       "coreCapabilities": "Основні можливості",
       "recommendedFor": "Рекомендовано для",
       "planAndAccess": "План і доступ",
-      "relatedPacks": "Пов’язані Business Packs",
+      "relatedPacks": "Пов’язані пакети",
       "comingLaterTitle": "Незабаром",
-      "comingLaterBody": "Цей Business Pack видимий для планування. Зверніться до Aipify, коли організація буде готова до enterprise-розгортання.",
+      "comingLaterBody": "Цей пакет видимий для планування. Зверніться до Aipify, коли організація буде готова до enterprise-розгортання.",
       "contactAipify": "Зв’язатися з Aipify",
-      "unavailableTitle": "Business Pack недоступний",
-      "unavailableBody": "Aipify не знайшло цей Business Pack у каталозі. Перегляньте доступні пакети або зверніться до Aipify.",
+      "unavailableTitle": "пакет недоступний",
+      "unavailableBody": "Aipify не знайшло цей пакет у каталозі. Перегляньте доступні пакети або зверніться до Aipify.",
       "viewAvailable": "Назад до доступних",
       "viewRecommendations": "Переглянути рекомендації",
-      "exploreAvailable": "Переглянути доступні Business Packs",
+      "exploreAvailable": "Переглянути доступні пакети",
       "capabilityNote": "Можливість платформи"
     },
     "businessPackResolver": {
@@ -8353,7 +8353,7 @@
     },
     "softwareCatalog": {
       "title": "Програмне забезпечення",
-      "subtitle": "Переглядайте активний пакет, модулі та Business Packs від Aipify — не залишаючи робочий простір.",
+      "subtitle": "Переглядайте активний пакет, модулі та пакети від Aipify — не залишаючи робочий простір.",
       "loading": "Завантаження каталогу програмного забезпечення",
       "empty": "Для цієї організації ще немає елементів програмного забезпечення.",
       "error": "Інформація про програмне забезпечення тимчасово недоступна. Спробуйте знову.",
@@ -8380,7 +8380,7 @@
         "module": "Модуль",
         "businessPack": "Бізнес-пакет"
       },
-      "emptyBusinessPacks": "Для цієї організації ще немає доступних Business Packs.",
+      "emptyBusinessPacks": "Для цієї організації ще немає доступних пакети.",
       "packageCopy": {
         "starter": {
           "name": "Aipify Стартує Зв'язки",
@@ -9068,7 +9068,7 @@
       "inviteTeamMembers": "Як запросити учасників команди?",
       "changeSubscriptions": "Як змінити підписку?",
       "upgradePlan": "Як оновити план?",
-      "whatAreBusinessPacks": "Що таке Business Packs?",
+      "whatAreBusinessPacks": "Що таке пакети?",
       "viewInvoices": "Де переглянути рахунки?",
       "contactSupport": "Як звернутися до служби підтримки клієнтів?",
       "roleManagement": "Як працює керування ролями?",
@@ -9078,29 +9078,29 @@
       "notificationPreferences": "Як оновити налаштування сповіщень?"
     },
     "faqAnswers": {
-      "what-is-aipify": "Aipify — це Aipify Business Operating System (ABOS), операційна платформа, яка допомагає організації з підписками, Business Packs, командною співпрацею та операційною аналітикою. APP — це робочий простір клієнта.",
+      "what-is-aipify": "Aipify — це Aipify Business Operating System (ABOS), операційна платформа, яка допомагає організації з підписками, пакети, командною співпрацею та операційною аналітикою. APP — це робочий простір клієнта.",
       "invite-team-members": "Відкрийте Організація → Учасники команди, щоб переглянути команду. Власники та адміністратори можуть керувати доступом команди.",
       "change-subscriptions": "Відкрийте Оплата → Підписка, щоб переглянути поточний план. Зміни плану керуються в налаштуваннях підписки і можуть потребувати підтвердження власника або адміністратора.",
       "upgrade-plan": "Відкрийте Оплата → Варіанти оновлення, щоб порівняти плани. Оновлення може відкрити додаткові модулі та можливості на вищих рівнях.",
-      "what-are-business-packs": "Business Packs — це ліцензовані модульні можливості, які організація може активувати додатково до підписки. Встановлені та доступні пакети є в навігації APP у розділі Business Packs.",
+      "what-are-business-packs": "пакети — це ліцензовані модульні можливості, які організація може активувати додатково до підписки. Встановлені та доступні пакети є в навігації APP у розділі пакети.",
       "view-invoices": "Відкрийте Оплата → Рахунки, щоб переглянути та завантажити рахунки за підписку організації.",
       "contact-support": "Відкрийте Службу підтримки клієнтів, щоб звернутися до Aipify. Вкажіть назву організації та чіткий опис питання. Також можна отримати допомогу від Buddy.",
       "role-management": "Ролі в організації визначають доступ у робочому просторі: власник, адміністратор, менеджер і учасник. Ролі та права в розділі Організація показують рамку доступу.",
-      "since-last-login": "«З останнього входу» підсумовує важливі оновлення, виконані дії, нові сповіщення, рекомендовані наступні кроки та акценти Business Pack з часу останнього візиту. Відкрийте Головна → З останнього входу для повного огляду.",
+      "since-last-login": "«З останнього входу» підсумовує важливі оновлення, виконані дії, нові сповіщення, рекомендовані наступні кроки та акценти пакет з часу останнього візиту. Відкрийте Головна → З останнього входу для повного огляду.",
       "feature-access": "Функції залежать від активної підписки та ліцензованих модулів. Недоступні розділи показують можливості оновлення. Прямі URL не обходять перевірку ліцензії.",
       "upgrade-permissions": "Оновлення плану може відкрити додаткові модулі та права ролей. Наявні права команди зберігаються, доки адміністратор не оновить ролі.",
       "notification-preferences": "Відкрийте Обліковий запис → Налаштування сповіщень, щоб керувати сповіщеннями. Операційні сповіщення враховують підписку та роль в організації."
     },
     "dashboard": {
       "title": "APP Dashboard..",
-      "subtitle": "Робочий простір організації — підписки, Business Packs, співпраця команди та оперативні інсайтів.",
+      "subtitle": "Робочий простір організації — підписки, пакети, співпраця команди та оперативні інсайтів.",
       "loading": "Навантажувач APP Dashboard",
-      "principle": "Вартість доставки через підписку, Business Packs, а також співпраця команди — з чіткою оперативною видимістю.",
+      "principle": "Вартість доставки через підписку, пакети, а також співпраця команди — з чіткою оперативною видимістю.",
       "privacyNote": "Ваші дані організації зберігаються з організацією.",
       "organizationOverview": "Огляд організації",
       "teamActivity": "Діяльність команди абзаців",
       "subscriptionStatus": "Статус на сервери",
-      "businessPackStatus": "Business Pack статус",
+      "businessPackStatus": "пакет статус",
       "tasksAttention": "Завдання, які вимагають уваги",
       "recommendedActions": "Рекомендовані дії",
       "notifications": "Сповіщення",
@@ -9108,8 +9108,8 @@
       "importantUpdates": "Важливі оновлення",
       "completedActions": "Надіслані дії",
       "newNotifications": "Нові повідомлення",
-      "businessPackHighlights": "Business Pack виділяється брелоком",
-      "noBusinessPacks": "No Business Packs встановлена ще одна.",
+      "businessPackHighlights": "пакет виділяється брелоком",
+      "noBusinessPacks": "No пакети встановлена ще одна.",
       "openModule": "Переглянути повний підсумок",
       "portalModules": "APP модуль",
       "activeMembers": "Активні члени",
@@ -9396,16 +9396,16 @@
         "subtitle": "Резюме недавньої команди та оперативної діяльності."
       },
       "installedBusinessPacks": {
-        "title": "Встановлення Business Packs",
-        "subtitle": "Business Packs ліцензований і активний для вашої організації."
+        "title": "Встановлення пакети",
+        "subtitle": "пакети ліцензований і активний для вашої організації."
       },
       "availableBusinessPacks": {
         "title": "Доступні бізнес-пакети",
-        "subtitle": "Перегляд Business Packs, доступний для вашої підписки."
+        "subtitle": "Перегляд пакети, доступний для вашої підписки."
       },
       "businessPackSettings": {
-        "title": "Налаштування Business Pack",
-        "subtitle": "Налаштування встановлених модулів Business Pack."
+        "title": "Налаштування пакет",
+        "subtitle": "Налаштування встановлених модулів пакет."
       },
       "tasks": {
         "title": "Завдання",

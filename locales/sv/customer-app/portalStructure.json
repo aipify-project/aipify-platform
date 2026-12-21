@@ -3,7 +3,7 @@
     "navGroups": {
       "home": "Hem",
       "organization": "Organisation",
-      "businessPacks": "Business Packs",
+      "businessPacks": "paket",
       "operations": "Drift",
       "billing": "Fakturering",
       "support": "Kundservice",
@@ -30,7 +30,7 @@
       "rolesPermissions": "Roller och behörigheter",
       "activityOverview": "Aktivitet",
       "installedBusinessPacks": "Installerade paket",
-      "availableBusinessPacks": "Tillgängliga Business Packs",
+      "availableBusinessPacks": "Tillgängliga paket",
       "businessPackSettings": "Inställningar",
       "tasks": "Uppgifter",
       "workflows": "Arbetsflöden",
@@ -115,7 +115,7 @@
       "dataSources": "Datakällor",
       "apiDeveloperSettings": "API och utvecklarinställningar",
       "kompisOperator": "Kompis",
-      "softwareCatalog": "Programvara",
+      "softwareCatalog": "Produktkatalog",
       "kompisWebDashboard": "Instrumentpanel",
       "kompisWebQa": "Frågor och svar",
       "kompisWebFaq": "Kunskapscenter",
@@ -126,7 +126,7 @@
       "kompisBedriftDashboard": "Instrumentpanel",
       "kompisBedriftEmployees": "Anställda och åtkomst",
       "kompisBedriftDocuments": "Dokument",
-      "kompisBedriftFaq": "FAQ och kunskap",
+      "kompisBedriftFaq": "Frågor och kunskap",
       "kompisBedriftComms": "Kommunikation",
       "kompisBedriftMeetings": "Möten",
       "kompisBedriftModules": "Moduler",
@@ -172,14 +172,14 @@
     },
     "dashboard": {
       "title": "APP-instrumentpanel",
-      "subtitle": "Er organisationens arbetsyta — prenumeration, Business Packs, teamsamarbete och operativ insikt.",
+      "subtitle": "Er organisationens arbetsyta — prenumeration, paket, teamsamarbete och operativ insikt.",
       "loading": "Laddar APP-instrumentpanel…",
-      "principle": "Leverera värde genom ditt abonnemang, Business Packs och teamsamarbete - med tydlig operativ synlighet.",
+      "principle": "Leverera värde genom ditt abonnemang, paket och teamsamarbete - med tydlig operativ synlighet.",
       "privacyNote": "Er organisations data stannar hos er organisation.",
       "organizationOverview": "Organisationsöversikt",
       "teamActivity": "Team aktivitet sammanfatta",
       "subscriptionStatus": "Prenumerationsstatus",
-      "businessPackStatus": "Status för Business Pack",
+      "businessPackStatus": "Status för paket",
       "tasksAttention": "Uppgifter som kräver uppmärksamhet",
       "recommendedActions": "Rekommenderade åtgärder",
       "notifications": "Aviseringar",
@@ -187,8 +187,8 @@
       "importantUpdates": "Viktiga uppdateringar",
       "completedActions": "Slutförda åtgärder",
       "newNotifications": "Nya anmälningar",
-      "businessPackHighlights": "Höjdpunkter för Business Pack",
-      "noBusinessPacks": "Inga Business Packs installerade än.",
+      "businessPackHighlights": "Höjdpunkter för paket",
+      "noBusinessPacks": "Inga paket installerade än.",
       "openModule": "Visa fullständig sammanfattning",
       "portalModules": "APP-moduler",
       "activeMembers": "Aktiva medlemmar",
@@ -209,19 +209,19 @@
     },
     "businessPackSettings": {
       "eyebrow": "BUSINESS PACK-HANTERING",
-      "title": "Business Pack-inställningar",
-      "description": "Hantera konfiguration, åtkomst och aktivering för dina installerade Business Packs.",
-      "breadcrumbBusinessPacks": "Business Packs",
+      "title": "paket-inställningar",
+      "description": "Hantera konfiguration, åtkomst och aktivering för dina installerade paket.",
+      "breadcrumbBusinessPacks": "paket",
       "breadcrumbSettings": "Inställningar",
-      "backToBusinessPacks": "Tillbaka till Business Packs",
-      "exploreAvailable": "Utforska tillgängliga Business Packs",
+      "backToBusinessPacks": "Tillbaka till paket",
+      "exploreAvailable": "Utforska tillgängliga paket",
       "viewUpgradeOptions": "Visa uppgraderingsalternativ",
       "contactSales": "Kontakta försäljning",
       "contactSupport": "Kontakta kundservice",
       "currentPlan": "Nuvarande plan",
       "requiredPlan": "Tillgänglig från",
       "requiredPlanValue": "Business",
-      "capabilitySummary": "Uppgradera för att centralt hantera Business Pack-konfiguration, aktivering, beroenden, åtkomst och validering.",
+      "capabilitySummary": "Uppgradera för att centralt hantera paket-konfiguration, aktivering, beroenden, åtkomst och validering.",
       "configure": "Konfigurera",
       "openWorkspace": "Öppna arbetsyta",
       "version": "Version",
@@ -233,11 +233,11 @@
       "states": {
         "planRequired": {
           "title": "Uppgradering krävs",
-          "body": "Business Pack-inställningar är tillgängliga från Business-planen."
+          "body": "paket-inställningar är tillgängliga från Business-planen."
         },
         "pendingActivation": {
           "title": "Aktivering pågår",
-          "body": "Aipify förbereder Business Pack och validerar nödvändiga tjänster. Åtkomst blir tillgänglig automatiskt när valideringen är klar."
+          "body": "Aipify förbereder paket och validerar nödvändiga tjänster. Åtkomst blir tillgänglig automatiskt när valideringen är klar."
         },
         "activationFailed": {
           "title": "Aktivering kräver uppmärksamhet",
@@ -245,15 +245,15 @@
         },
         "suspended": {
           "title": "Åtkomst suspenderad",
-          "body": "Business Pack-inställningar är tillfälligt otillgängliga eftersom prenumeration, licens eller paketåtkomst är suspenderad."
+          "body": "paket-inställningar är tillfälligt otillgängliga eftersom prenumeration, licens eller paketåtkomst är suspenderad."
         },
         "noInstalledPacks": {
-          "title": "Inga Business Packs installerade",
-          "body": "Utforska tillgängliga Business Packs för att lägga till nya möjligheter i organisationen."
+          "title": "Inga paket installerade",
+          "body": "Utforska tillgängliga paket för att lägga till nya möjligheter i organisationen."
         },
         "permissionMissing": {
           "title": "Behörighet krävs",
-          "body": "Din organisationsroll inkluderar inte behörighet att hantera Business Pack-inställningar."
+          "body": "Din organisationsroll inkluderar inte behörighet att hantera paket-inställningar."
         },
         "organizationContextMissing": {
           "title": "Organisationskontext krävs",
@@ -261,7 +261,7 @@
         },
         "subscriptionInactive": {
           "title": "Prenumeration inaktiv",
-          "body": "Business Pack-inställningar kräver en aktiv prenumeration."
+          "body": "paket-inställningar kräver en aktiv prenumeration."
         },
         "licenseInactive": {
           "title": "Licens inaktiv",
@@ -269,13 +269,13 @@
         },
         "entitlementMissing": {
           "title": "Rättighet krävs",
-          "body": "Organisationen inkluderar inte Business Pack-hantering. Uppgradera eller lägg till nödvändigt paket."
+          "body": "Organisationen inkluderar inte paket-hantering. Uppgradera eller lägg till nödvändigt paket."
         }
       },
       "valueCards": {
         "packConfiguration": {
           "title": "Paketkonfiguration",
-          "description": "Hantera inställningar för installerade Business Packs."
+          "description": "Hantera inställningar för installerade paket."
         },
         "activationStatus": {
           "title": "Aktiveringsstatus",
@@ -303,7 +303,7 @@
         "updateAvailable": "Uppdatering tillgänglig"
       },
       "loadError": {
-        "title": "Business Pack-inställningar kunde inte laddas",
+        "title": "paket-inställningar kunde inte laddas",
         "body": "Aipify kunde inte hämta aktuell paketkonfiguration. Försök igen om en stund.",
         "retry": "Försök igen"
       },
@@ -369,16 +369,16 @@
         "subtitle": "Sammanfattning av senaste team- och driftaktivitet."
       },
       "installedBusinessPacks": {
-        "title": "Installerade Business Packs",
-        "subtitle": "Business Packs som är licensierade och aktiva för organisationen."
+        "title": "Installerade paket",
+        "subtitle": "paket som är licensierade och aktiva för organisationen."
       },
       "availableBusinessPacks": {
-        "title": "Tillgängliga Business Packs",
-        "subtitle": "Bläddra bland Business Packs som finns för abonnemanget."
+        "title": "Tillgängliga paket",
+        "subtitle": "Bläddra bland paket som finns för abonnemanget."
       },
       "businessPackSettings": {
-        "title": "Inställningar för Business Packs",
-        "subtitle": "Konfigurera installerade Business Pack-moduler."
+        "title": "Inställningar för paket",
+        "subtitle": "Konfigurera installerade paket-moduler."
       },
       "tasks": {
         "title": "Uppgifter",
@@ -451,7 +451,7 @@
       "inviteTeamMembers": "Hur bjuder jag in teammedlemmar?",
       "changeSubscriptions": "Hur ändrar jag prenumeration?",
       "upgradePlan": "Hur uppgraderar jag planen?",
-      "whatAreBusinessPacks": "Vad är Business Packs?",
+      "whatAreBusinessPacks": "Vad är paket?",
       "viewInvoices": "Var kan jag se fakturor?",
       "contactSupport": "Hur kontaktar jag kundservice?",
       "roleManagement": "Hur fungerar rolladministration?",
@@ -461,15 +461,15 @@
       "notificationPreferences": "Hur uppdaterar jag aviseringsinställningar?"
     },
     "faqAnswers": {
-      "what-is-aipify": "Aipify är Aipify Business Operating System (ABOS) — en driftsplattform som hjälper organisationen med prenumerationer, Business Packs, teamsamarbete och driftsinsikter. APP är kundens arbetsyta.",
+      "what-is-aipify": "Aipify är Aipify Business Operating System (ABOS) — en driftsplattform som hjälper organisationen med prenumerationer, paket, teamsamarbete och driftsinsikter. APP är kundens arbetsyta.",
       "invite-team-members": "Öppna Organisation → Teammedlemmar för att se teamet. Ägare och administratörer kan hantera teamåtkomst.",
       "change-subscriptions": "Öppna Fakturering → Prenumeration för att se aktuell plan. Planändringar hanteras i prenumerationsinställningarna och kan kräva godkännande från ägare eller administratör.",
       "upgrade-plan": "Öppna Fakturering → Uppgraderingsalternativ för att jämföra planer. Uppgradering kan öppna fler moduler och funktioner på högre nivåer.",
-      "what-are-business-packs": "Business Packs är licensierade modulära funktioner som organisationen kan aktivera utöver prenumerationen. Se installerade och tillgängliga paket under Business Packs i APP-navigeringen.",
+      "what-are-business-packs": "paket är licensierade modulära funktioner som organisationen kan aktivera utöver prenumerationen. Se installerade och tillgängliga paket under paket i APP-navigeringen.",
       "view-invoices": "Öppna Fakturering → Fakturor för att se och ladda ned fakturor för organisationens prenumeration.",
       "contact-support": "Öppna Kundservice för att kontakta Aipify. Ange organisationsnamn och en tydlig sammanfattning av frågan. Du kan också få hjälp av Kompis.",
       "role-management": "Organisationsroller styr åtkomst i arbetsytan: ägare, administratör, chef och medlem. Roller och behörigheter under Organisation visar åtkomstramen.",
-      "since-last-login": "Sedan senaste inloggning sammanfattar viktiga uppdateringar, slutförda åtgärder, nya aviseringar, rekommenderade nästa steg och Business Pack-höjdpunkter sedan förra besöket. Öppna Hem → Sedan senaste inloggning för hela översikten.",
+      "since-last-login": "Sedan senaste inloggning sammanfattar viktiga uppdateringar, slutförda åtgärder, nya aviseringar, rekommenderade nästa steg och paket-höjdpunkter sedan förra besöket. Öppna Hem → Sedan senaste inloggning för hela översikten.",
       "feature-access": "Funktioner styrs av aktiv prenumeration och licensierade moduler. Otillgängliga områden visar uppgraderingsmöjligheter. Direkta URL:er kan inte kringgå licenskontroll.",
       "upgrade-permissions": "Uppgradering av planen kan öppna fler moduler och rollfunktioner. Befintliga teambehörigheter gäller tills en administratör uppdaterar roller.",
       "notification-preferences": "Öppna Konto → Aviseringsinställningar för att styra aviseringar. Driftaviseringar följer organisationens prenumeration och roll."
@@ -1583,7 +1583,7 @@
       "accessDeniedBody": "Ledningsinsikter är tillgänglig för organisationsägare, administratörer och chefer. Standard-teammedlemmar kan inte komma åt detta område.",
       "emptyTitle": "Ingen ledningsinsikt ännu",
       "emptyBody": "Ledningsinsikter kommer att bli mer värdefulla när Aipify lär sig hur din organisation fungerar.",
-      "exploreBusinessPacks": "Utforska Business Packs",
+      "exploreBusinessPacks": "Utforska paket",
       "sections": {
         "health": "Organisationshälsa",
         "priorities": "Toppprioriteringar",
@@ -1611,7 +1611,7 @@
       "sinceLastLogin": {
         "newTeamMembers": "Nya teammedlemmar",
         "integrationsConnected": "Anslutna integrationer",
-        "businessPacksInstalled": "Business Packs installerade",
+        "businessPacksInstalled": "paket installerade",
         "tasksCompleted": "Slutförda uppgifter",
         "majorEvents": "Viktiga driftshändelser",
         "billingEvents": "Faktureringshändelser"
@@ -1770,7 +1770,7 @@
         "outcomeEvaluation": "Utfallsutvärdering",
         "auditHistory": "Revisionshistorik",
         "expectedOutcome": "Förväntat utfall",
-        "businessPacks": "Relaterad Business Packs",
+        "businessPacks": "Relaterad paket",
         "save": "Spara ändringar",
         "saved": "Förändringar sparade.",
         "evaluate": "Rädda utvärderingen",
@@ -1878,7 +1878,7 @@
         "approvalCompleted": "Godkännande slutfört",
         "taskUpdated": "Uppgift uppdaterad",
         "integrationConnected": "Integration ansluten |",
-        "businessPackInstalled": "Business Pack installerad",
+        "businessPackInstalled": "paket installerad",
         "billingEvent": "Billing Event",
         "securityEvent": "Säkerhetsevenemanget",
         "supportEvent": "Stöd händelse",
@@ -1896,7 +1896,7 @@
         "approvals": "Godkännanden",
         "tasks": "Uppgifter",
         "integrations": "Integrationer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "paket",
         "billing": "Fakturering",
         "security": "Säkerhet",
         "support": "Kundservice",
@@ -2185,8 +2185,8 @@
       "title": "Kompis",
       "subtitle": "Hitta svar i kunskapscentret innan du skapar ett kundserviceärende.",
       "loading": "Aipify söker i kunskapscentret…",
-      "emptyPrompt": "Fråga Kompis om installation, abonnemang, integrationer eller Business Packs.",
-      "searchPlaceholder": "Sök i installation, abonnemang, integrationer, Business Packs…",
+      "emptyPrompt": "Fråga Kompis om installation, abonnemang, integrationer eller paket.",
+      "searchPlaceholder": "Sök i installation, abonnemang, integrationer, paket…",
       "searchButton": "Sök",
       "suggestedTitle": "Föreslagna frågor",
       "answerTitle": "Vägledning",
@@ -2226,9 +2226,9 @@
           "step3": "Använd inbjudan när det är tillgängligt — administratörer styr åtkomsten."
         },
         "installBusinessPack": {
-          "title": "Hur installerar jag ett Business Pack?",
-          "summary": "Business Packs är licensierade moduler som organisationen kan aktivera utöver abonnemanget.",
-          "step1": "Öppna Produktbutik eller tillgängliga Business Packs.",
+          "title": "Hur installerar jag ett paket?",
+          "summary": "paket är licensierade moduler som organisationen kan aktivera utöver abonnemanget.",
+          "step1": "Öppna Produktbutik eller tillgängliga paket.",
           "step2": "Granska vilka paket som ingår i abonnemanget.",
           "step3": "Installera eller aktivera paket — ägare och administratörer hanterar licenserna."
         },
@@ -2259,7 +2259,7 @@
       "breadcrumbSuccessCenter": "Framgångscenter",
       "backToSupport": "Tillbaka till kundservice",
       "purposeSummary": {
-        "healthy": "Organisationen visar stark adoption och engagemang. Aipify rekommenderar att behålla momentum och utforska fler Business Packs där de tillför värde.",
+        "healthy": "Organisationen visar stark adoption och engagemang. Aipify rekommenderar att behålla momentum och utforska fler paket där de tillför värde.",
         "moderate": "Organisationen gör framsteg men kan stärka adoption och teamengagemang. Granska rekommendationerna nedan för de viktigaste nästa stegen.",
         "poor": "Flera framgångsindikatorer behöver uppmärksamhet. Fokusera på teamadoption, integrationer och öppna operativa ärenden.",
         "critical": "Framgångsindikatorerna tyder på betydande adoptionsgap. Prioritera onboarding, teaminbjudningar och lösta support- eller godkännandeärenden."
@@ -2293,7 +2293,7 @@
         "recommendedNextAction": "Rekommenderad nästa åtgärd"
       },
       "scoreExplanations": {
-        "adoption": "Återspeglar teambredd, Business Pack-adoption och anslutna integrationer — inte enbart rättigheter.",
+        "adoption": "Återspeglar teambredd, paket-adoption och anslutna integrationer — inte enbart rättigheter.",
         "engagement": "Baserat på andelen teammedlemmar aktiva senaste 14 dagarna i förhållande till teamstorlek.",
         "utilization": "Baserat på operativ aktivitet mot aktiverade kapabiliteter — inte enbart licensierade moduler."
       },
@@ -2334,8 +2334,8 @@
           "action": "Öppna teamhantering"
         },
         "explorePacks": {
-          "title": "Utforska Business Packs",
-          "reason": "Fler Business Packs låser upp kapabiliteter anpassade till era mål.",
+          "title": "Utforska paket",
+          "reason": "Fler paket låser upp kapabiliteter anpassade till era mål.",
           "benefit": "Utöka vad Aipify kan förbereda och rekommendera.",
           "action": "Bläddra tillgängliga paket"
         },
@@ -2383,9 +2383,9 @@
           "action": "Hantera team"
         },
         "business_packs": {
-          "title": "Adoptera Business Packs",
-          "description": "Installera Business Packs som matchar operativa prioriteringar.",
-          "action": "Utforska Business Packs"
+          "title": "Adoptera paket",
+          "description": "Installera paket som matchar operativa prioriteringar.",
+          "action": "Utforska paket"
         },
         "integrations": {
           "title": "Anslut integrationer",
@@ -2401,7 +2401,7 @@
       "adoption": {
         "activeUsers": "Aktiva användare (14 dagar)",
         "teamSize": "Teamstorlek",
-        "businessPacks": "Installerade Business Packs",
+        "businessPacks": "Installerade paket",
         "activeCapabilities": "Aktiva kapabiliteter",
         "integrationsUsed": "Anslutna integrationer",
         "unusedCapabilities": "Oanvända kapabiliteter"
@@ -2416,7 +2416,7 @@
           "impact": "Bredd i organisationsdeltagande."
         },
         "business_packs": {
-          "label": "Installerade Business Packs",
+          "label": "Installerade paket",
           "impact": "Kanoniska installerade paket — inte modulrättigheter."
         },
         "integrations": {
@@ -2439,7 +2439,7 @@
       "factorActions": {
         "active_users": "Hantera team",
         "team_size": "Bjud in kollegor",
-        "business_packs": "Visa Business Packs",
+        "business_packs": "Visa paket",
         "integrations": "Hantera integrationer",
         "open_support": "Granska support",
         "pending_approvals": "Granska godkännanden",
@@ -2447,7 +2447,7 @@
       },
       "understandingScore": {
         "adoptionTitle": "Införande",
-        "adoptionBody": "Mäter hur brett organisationen har konfigurerat Aipify — teamdeltagande, installerade Business Packs och anslutna integrationer.",
+        "adoptionBody": "Mäter hur brett organisationen har konfigurerat Aipify — teamdeltagande, installerade paket och anslutna integrationer.",
         "engagementTitle": "Engagemang",
         "engagementBody": "Återspeglar hur aktivt teamet använder Aipify baserat på senaste inloggning i förhållande till teamstorlek.",
         "utilizationTitle": "Utnyttjande",
@@ -2504,7 +2504,7 @@
         "team": "Teamuppsättning",
         "security": "Säkerhetsuppsättning",
         "integrations": "Integrationer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "paket",
         "knowledgeSupport": "Kunskap och kundservice"
       },
       "tasks": {
@@ -2520,9 +2520,9 @@
         "integrationConnect": "Anslut första integrationen",
         "integrationHealth": "Kontrollera integrationsstatus",
         "integrationSync": "Granska synkroniseringsstatus",
-        "packInstall": "Installera första Business Pack",
-        "packReview": "Granska Business Pack-möjligheter",
-        "packConfigure": "Konfigurera Business Pack-inställningar",
+        "packInstall": "Installera första paket",
+        "packReview": "Granska paket-möjligheter",
+        "packConfigure": "Konfigurera paket-inställningar",
         "knowledgeExplore": "Utforska kunskapscentret",
         "supportAssistant": "Se hur Kompis kan hjälpa",
         "supportContact": "Lär dig hur du kontaktar kundservice"
@@ -2530,7 +2530,7 @@
       "recommendations": {
         "inviteAdmins": "Bjud in fler administratörer för att stärka styrningen i organisationen.",
         "enable2fa": "Aktivera tvåfaktorsautentisering för att skydda arbetsplatsen.",
-        "installFirstPack": "Installera första Business Pack för att låsa upp operativa möjligheter.",
+        "installFirstPack": "Installera första paket för att låsa upp operativa möjligheter.",
         "reviewSupportAssistant": "Se hur Kompis kan hjälpa dig att hitta svar snabbare.",
         "exploreExecutiveInsights": "Utforska ledningsinsikter för en kort översikt av organisationen."
       },
@@ -2542,7 +2542,7 @@
       "adoption": {
         "featuresExplored": "Features explored",
         "featuresNotDiscovered": "Features not yet discovered",
-        "suggestedPacks": "Föreslagna Business Packs",
+        "suggestedPacks": "Föreslagna paket",
         "nextActions": "Recommended next actions",
         "explored": "Utforskade funktioner",
         "recommended": "Rekommenderat att utforska",
@@ -2659,7 +2659,7 @@
         "customerSuccess": "Kundframgång",
         "security": "Säkerhet",
         "integrations": "Integrationer",
-        "businessPackAdoption": "Användning av Business Pack",
+        "businessPackAdoption": "Användning av paket",
         "decisionProcesses": "Beslutsprocesser",
         "organizationalMemory": "Organisationsminne"
       },
@@ -2671,7 +2671,7 @@
         "customerSuccessAdoption": "Antagandesignaler indikerar ökat värde från Aipify.",
         "securityAwareness": "Säkerhetspraxis börjar ta form.",
         "integrationsConnected": "Integrationer ansluter Aipify med din operativa miljö.",
-        "packsActive": "Business Packs utökar operativa möjligheter.",
+        "packsActive": "paket utökar operativa möjligheter.",
         "decisionsTracked": "Beslutsaktivitet stöder organisatorisk redovisningsskyldighet.",
         "memoryActivity": "Organisationsaktivitet skapar en användbar operativ post."
       },
@@ -2683,7 +2683,7 @@
         "customerSuccessExpansion": "Djupt antagande över ytterligare möjligheter.",
         "securityHardening": "Stärka säkerhetskonfigurationen över administratörer.",
         "integrationsExpansion": "Anslut ytterligare system för att utöka operativ räckvidd.",
-        "packsBreadth": "Broaden Business Pack antagande över användningsfall.",
+        "packsBreadth": "Broaden paket antagande över användningsfall.",
         "decisionsFormalization": "Formalisera beslutsspårning för viktiga organisatoriska val.",
         "memoryDocumentation": "Stärka dokumentationen av operativ historia och resultat."
       },
@@ -2695,7 +2695,7 @@
         "customerSuccessAction": "Besök framgångscentret och få igångsatta guider.",
         "securityAction": "Aktivera tvåfaktorsautentisering och granska säkerhetsinställningar.",
         "integrationsAction": "Anslut och validera integrations hälsa.",
-        "packsAction": "Installera och konfigurera ytterligare Business Packs.",
+        "packsAction": "Installera och konfigurera ytterligare paket.",
         "decisionsAction": "Använd beslutscentret för att spåra viktiga val.",
         "memoryAction": "Granska aktivitetshistorik för att bevara organisatorisk kontext."
       },
@@ -2707,7 +2707,7 @@
         "successCenter": "Framgångscenter",
         "accountSecurity": "Kontrollera säkerhet",
         "integrationsHub": "Integrationer Hub",
-        "businessPacks": "Business Packs",
+        "businessPacks": "paket",
         "decisionCenter": "Beslutscenter",
         "activityHistory": "Aktivitetshistorik"
       },
@@ -2719,14 +2719,14 @@
         "knowledgeCustomerSuccess": "Kundens framgång och adoption guider",
         "knowledgeSecurity": "Säkerhetskonfigurationsartiklar",
         "knowledgeIntegrations": "Integration setup guider",
-        "knowledgeBusinessPacks": "Business Pack dokumentation",
+        "knowledgeBusinessPacks": "paket dokumentation",
         "knowledgeDecisions": "Beslutsspårning vägledning",
         "knowledgeMemory": "Aktivitet och historia bästa praxis"
       },
       "recommendations": {
         "enable2fa": "Aktivera tvåfaktorsautentisering för administratörer.",
         "improveFollowUps": "Förbättra uppföljningsgraden över verksamheten.",
-        "expandPacks": "Expand Business Pack adoption över din organisation.",
+        "expandPacks": "Expand paket adoption över din organisation.",
         "formalizeDecisions": "Formalisera beslutsspårning för redovisningsskyldighet.",
         "adminCoverage": "Öka administratörstäckningen för organisatorisk styrning.",
         "strengthenDocs": "Stärka organisationsdokumentationen i Kunskapscenter.",
@@ -2945,7 +2945,7 @@
         "approvals": "Godkännanden",
         "supportRequests": "Stödförfrågningar →",
         "integrations": "Integrationer",
-        "businessPacks": "Business Packs",
+        "businessPacks": "paket",
         "billing": "Fakturering",
         "security": "Säkerhet",
         "operations": "Drift"
@@ -3059,7 +3059,7 @@
         "securityProcedures": "Säkerhetsprocedurer",
         "billingOperations": "Faktureringsdrift",
         "approvalProcesses": "Godkännandeprocesser",
-        "businessPackOperations": "Drift av Business Pack",
+        "businessPackOperations": "Drift av paket",
         "integrationManagement": "Integrationshantering",
         "executiveProcesses": "Verkställande processer",
         "custom": "Anpassade Arbetsguider"
@@ -4891,7 +4891,7 @@
       "recommendations": {
         "onboarding": "Rekommenderas för att slutföra din arbetsyta stiftelse.",
         "security": "Stärka säkerhetspraxis för din organisation.",
-        "businessPacks": "Utöka operativa funktioner med Business Packs.",
+        "businessPacks": "Utöka operativa funktioner med paket.",
         "adoption": "Förbättra adoptionen över din organisation."
       },
       "understanding": {
@@ -4924,7 +4924,7 @@
       "organizationMissing": "Organisationskontext saknas. Välj eller konfigurera arbetsytan innan du använder Kundframgång.",
       "subscriptionRequired": "Detta område kräver en aktiv organisationsprenumeration.",
       "permissionMissing": "Du har inte behörighet till detta område. Kontakta organisationens administratör.",
-      "entitlementMissing": "Den här funktionen ingår inte i organisationens aktiva Business Packs eller plan.",
+      "entitlementMissing": "Den här funktionen ingår inte i organisationens aktiva paket eller plan.",
       "errorTitle": "Kundframgång otillgänglig",
       "errorBody": "Aipify kunde inte ladda kundframgång-data för organisationen. Bekräfta behörigheter och försök igen.",
       "pageLoadError": "Sidan kunde inte laddas. Försök igen om en stund.",
@@ -5002,7 +5002,7 @@
         "securityCompletion": "Säkerhetsslutförande",
         "integrationUsage": "Integrationanvändning",
         "teamCount": "Teammedlemmar",
-        "businessPacks": "Business Packs",
+        "businessPacks": "paket",
         "integrationsConnected": "Anslutna integrationer",
         "twoFaAdoption": "2FA-adoption"
       },
@@ -5031,9 +5031,9 @@
           "action": "Öppna Kom igång"
         },
         "exploreUnusedBusinessPacks": {
-          "title": "Utforska oanvända Business Packs",
-          "reason": "Ytterligare Business Packs kan utöka operativt värde utan extra komplexitet.",
-          "action": "Utforska Business Packs"
+          "title": "Utforska oanvända paket",
+          "reason": "Ytterligare paket kan utöka operativt värde utan extra komplexitet.",
+          "action": "Utforska paket"
         },
         "connectIntegrations": {
           "title": "Anslut rekommenderade integrationer",
@@ -5165,7 +5165,7 @@
       "organizationMissing": "Organisationskontext saknas. Välj eller konfigurera arbetsytan innan du använder Kundhälsa.",
       "subscriptionRequired": "Detta område kräver en aktiv organisationsprenumeration.",
       "permissionMissing": "Du har inte behörighet till detta område. Kontakta organisationens administratör.",
-      "entitlementLocked": "Den här funktionen ingår inte i organisationens aktiva Business Packs eller abonnemang.",
+      "entitlementLocked": "Den här funktionen ingår inte i organisationens aktiva paket eller abonnemang.",
       "pageLoadError": "Sidan kunde inte laddas. Försök igen om en stund.",
       "noDataYet": "Ingen kundhälsodata ännu. Aipify visar verifierade kundhälsosignaler här när data blir tillgänglig.",
       "purposeSummary": {
@@ -5244,7 +5244,7 @@
       "strengths": {
         "activeUsers": "Aktiva användare",
         "teamSize": "Teamstorlek",
-        "businessPacks": "Business Packs",
+        "businessPacks": "paket",
         "integrations": "Anslutna integrationer",
         "openSupport": "Kundservice",
         "pendingApprovals": "Godkännanden",
@@ -5253,7 +5253,7 @@
       "needsAttention": {
         "activeUsers": "Active users",
         "teamSize": "Team size",
-        "businessPacks": "Business Packs",
+        "businessPacks": "paket",
         "integrations": "Inga integrationer anslutna",
         "openSupport": "Kundservice",
         "pendingApprovals": "Godkännanden",
@@ -5267,7 +5267,7 @@
       },
       "operationalSignals": {
         "teamActivity": "Team aktivitet",
-        "businessPacksInstalled": "Business Packs",
+        "businessPacksInstalled": "paket",
         "capabilitiesEnabled": "Capabilities",
         "operationsActivity": "Driftaktivitet"
       },
@@ -5326,7 +5326,7 @@
         "q3": "Dömer Aipify vår organisation?",
         "a3": "Nej. Hälsoindikatorer är vägledning. Ert team fattar beslut och implementerar.",
         "q4": "Hur ska vi använda denna yta?",
-        "a4": "Granska översikt och drivkrafter, följ rekommenderat nästa steg och övervaka trenden över tid. Business Pack-räkningar visar kanoniska installerade paket — kapabiliteter listas separat."
+        "a4": "Granska översikt och drivkrafter, följ rekommenderat nästa steg och övervaka trenden över tid. paket-räkningar visar kanoniska installerade paket — kapabiliteter listas separat."
       },
       "recommendations": {
         "inviteTeam": {
@@ -5335,7 +5335,7 @@
           "action": "Åtgärd"
         },
         "explorePacks": {
-          "title": "Business Packs",
+          "title": "paket",
           "reason": "Reason",
           "action": "Åtgärd"
         },
@@ -5378,7 +5378,7 @@
       "strengthValues": {
         "activeUsers": "{count} aktiva medlemmar (er) under de senaste 14 dagarna",
         "teamSize": "{count} Teammedlem(s)",
-        "businessPacks": "{count} Business Pack (s) installerad",
+        "businessPacks": "{count} paket (s) installerad",
         "integrations": "{count} Integrering(s) ansluten",
         "openSupport": "Inga öppna stödförfrågningar",
         "pendingApprovals": "Inga väntande godkännanden",
@@ -5393,7 +5393,7 @@
       },
       "signalDescriptions": {
         "teamActivity": "{count} aktiva medlemmar (er) under de senaste 14 dagarna",
-        "businessPacksInstalled": "{count} Business Pack (s) installerad",
+        "businessPacksInstalled": "{count} paket (s) installerad",
         "capabilitiesEnabled": "{count} aktiv kapacitetsmodul(s)",
         "operationsActivity": "{count} operationell aktivitetsrekord(s)"
       },
@@ -5799,7 +5799,7 @@
       "organizationMissing": "Organisationskontext saknas. Välj eller konfigurera arbetsytan innan du använder Command Center.",
       "subscriptionRequired": "Detta område kräver en aktiv organisationsprenumeration.",
       "permissionMissing": "Du har inte behörighet till Command Center.",
-      "entitlementLocked": "Den här funktionen ingår inte i organisationens aktiva Business Packs eller abonnemang.",
+      "entitlementLocked": "Den här funktionen ingår inte i organisationens aktiva paket eller abonnemang.",
       "pageLoadError": "Sidan kunde inte laddas. Försök igen om en stund.",
       "filters": {
         "search": "Sök kommandocenter insikter...",
@@ -5903,17 +5903,17 @@
       }
     },
     "businessPackSuccess": {
-      "title": "Business Pack Framgång Center",
-      "subtitle": "Maximera värdet av dina installerade Business Packs genom antagandeinsikter, ombordstigningsvägledning och bästa praxis rekommendationer.",
-      "loading": "Aipify granskar din framgångsresa för Business Pack...",
+      "title": "paket Framgång Center",
+      "subtitle": "Maximera värdet av dina installerade paket genom antagandeinsikter, ombordstigningsvägledning och bästa praxis rekommendationer.",
+      "loading": "Aipify granskar din framgångsresa för paket...",
       "principle": "Aipify ger rekommendationer och insikter – organisationer är fortfarande ansvariga för implementeringen.",
-      "emptyTitle": "Inga Business Packs har installerats ännu.",
-      "emptyBody": "Business Packs hjälper organisationer att låsa upp specialiserade funktioner inom Aipify.",
-      "emptyCta": "Utforska Business Packs",
-      "accessDenied": "Business Pack Success Center är inte tillgänglig för din roll.",
+      "emptyTitle": "Inga paket har installerats ännu.",
+      "emptyBody": "paket hjälper organisationer att låsa upp specialiserade funktioner inom Aipify.",
+      "emptyCta": "Utforska paket",
+      "accessDenied": "paket Success Center är inte tillgänglig för din roll.",
       "filters": {
-        "search": "Sök framgångsinsikter för Business Pack...",
-        "pack": "Business Pack",
+        "search": "Sök framgångsinsikter för paket...",
+        "pack": "paket",
         "adoptionStatus": "Användningsstatus",
         "priority": "Prioritet",
         "successStatus": "Framgångsstatus",
@@ -5921,10 +5921,10 @@
         "all": "Alla"
       },
       "dashboard": {
-        "installedPacks": "Installerade Business Packs",
+        "installedPacks": "Installerade paket",
         "overallAdoptionScore": "Övergripande adoption Score",
-        "mostActivePacks": "De flesta aktiva Business Packs",
-        "underutilizedPacks": "Underutnyttjad Business Packs",
+        "mostActivePacks": "De flesta aktiva paket",
+        "underutilizedPacks": "Underutnyttjad paket",
         "recommendedNextActions": "Rekommenderas nästa åtgärder",
         "successMilestones": "Framgång Milestones Achieved",
         "learningOpportunities": "Lära Möjligheter",
@@ -5966,8 +5966,8 @@
         "trainAdditionalUsers": "Träna ytterligare användare.",
         "activateRecommendedIntegrations": "Aktivera rekommenderade integrationer.",
         "reviewBestPractices": "Granska bästa praxis.",
-        "scheduleBusinessPackReview": "Schema Business Pack recension.",
-        "exploreBusinessPacks": "Utforska tillgängliga Business Packs."
+        "scheduleBusinessPackReview": "Schema paket recension.",
+        "exploreBusinessPacks": "Utforska tillgängliga paket."
       },
       "milestones": {
         "installedSuccessfully": "Installerat framgångsrikt 🙂",
@@ -5981,7 +5981,7 @@
       "onboarding": {
         "initialSetup": "Fullständig första setup",
         "recommendedConfiguration": "Applicera rekommenderad konfiguration",
-        "assignUsers": "Tilldela användare till detta Business Pack",
+        "assignUsers": "Tilldela användare till detta paket",
         "integrationSetup": "Aktivera rekommenderade integrationer",
         "governanceReview": "Granskning styrning rekommendationer"
       },
@@ -5994,24 +5994,24 @@
         "recommendedConfigurations": "Rekommenderade konfigurationer"
       },
       "faq": {
-        "title": "Vanliga frågor om framgångscenter för Business Pack",
-        "whatIs": "Vad är Business Pack Success Center?",
-        "whatIsAnswer": "Business Pack Success Center hjälper organisationer att maximera värdet av sina installerade Business Packs genom ombordstigningsvägledning, antagandeinsikter och bästa praxis rekommendationer.",
-        "improveAutomatically": "Kan Aipify förbättra antagandet av Business Pack automatiskt?",
+        "title": "Vanliga frågor om framgångscenter för paket",
+        "whatIs": "Vad är paket Success Center?",
+        "whatIsAnswer": "paket Success Center hjälper organisationer att maximera värdet av sina installerade paket genom ombordstigningsvägledning, antagandeinsikter och bästa praxis rekommendationer.",
+        "improveAutomatically": "Kan Aipify förbättra antagandet av paket automatiskt?",
         "improveAutomaticallyAnswer": "Nej. Aipify ger rekommendationer och insikter medan organisationer fortfarande ansvarar för implementeringen.",
         "whyImportant": "Varför är adoptionsinsikter viktiga?",
         "whyImportantAnswer": "Organisationer inser ofta större värde när de aktivt engagerar sig i och optimerar de möjligheter de redan har investerat i."
       }
     },
     "businessPackRecommendations": {
-      "title": "Business Packsrekommendationer",
-      "subtitle": "Upptäck Business Packs som kan ge värde baserat på din organisations bransch, mognad och operativa mönster.",
-      "loading": "Aipify identifierar relevanta Business Packs för din organisation...",
+      "title": "paketrekommendationer",
+      "subtitle": "Upptäck paket som kan ge värde baserat på din organisations bransch, mognad och operativa mönster.",
+      "loading": "Aipify identifierar relevanta paket för din organisation...",
       "principle": "Aipify ger rådgivande rekommendationer - organisationer bestämmer alltid vad man ska installera.",
       "emptyTitle": "Inga rekommendationer finns tillgängliga vid denna tidpunkt.",
       "emptyBody": "Aipify identifierar kontinuerligt möjligheter som kan hjälpa din organisation att växa.",
-      "emptyCta": "Utforska Business Pack Marketplace",
-      "accessDenied": "Business Pack-rekommendationer är inte tillgängliga för din roll.",
+      "emptyCta": "Utforska paket Marketplace",
+      "accessDenied": "paket-rekommendationer är inte tillgängliga för din roll.",
       "filters": {
         "search": "Sök rekommendationer...",
         "industry": "Bransch",
@@ -6025,8 +6025,8 @@
         "notInstalled": "Inte installerad"
       },
       "dashboard": {
-        "recommendedPacks": "Rekommenderade Business Packs",
-        "installedPacks": "Installerade Business Packs",
+        "recommendedPacks": "Rekommenderade paket",
+        "installedPacks": "Installerade paket",
         "savedRecommendations": "Räddade rekommendationer",
         "recentlyViewed": "Nyligen sedda rekommendationer",
         "operationalCategories": "Operativa kategorier täckta",
@@ -6039,7 +6039,7 @@
         "benefits": "Potentiell nytta",
         "complexity": "Estimated complexity",
         "suggestedUsers": "Föreslagna användare",
-        "relatedPacks": "Relaterad Business Packs",
+        "relatedPacks": "Relaterad paket",
         "learnMore": "Läs mer",
         "saveRecommendation": "Rädda Rekommendation",
         "dismiss": "Avfärda",
@@ -6050,13 +6050,13 @@
         "compare": "Jämför"
       },
       "compare": {
-        "title": "Jämför Business Packs",
+        "title": "Jämför paket",
         "features": "Funktioner",
         "benefits": "Fördelar",
         "complexity": "Komplexitet",
         "impact": "Uppskattad påverkan",
         "audience": "Rekommenderad publik",
-        "related": "Relaterad Business Packs",
+        "related": "Relaterad paket",
         "runCompare": "Jämför valda",
         "selectTwo": "Välj två eller flera rekommendationer att jämföra."
       },
@@ -6088,8 +6088,8 @@
         "strategicTransformation": "Strategisk omvandling"
       },
       "reasons": {
-        "similarOrganizationsInstall": "Liknande organisationer installerar ofta detta Business Pack.",
-        "complementsExisting": "Detta Business Pack kompletterar befintliga möjligheter.",
+        "similarOrganizationsInstall": "Liknande organisationer installerar ofta detta paket.",
+        "complementsExisting": "Detta paket kompletterar befintliga möjligheter.",
         "maturityReadiness": "Operationell mognad föreslår beredskap.",
         "securityPostureBenefit": "Säkerhetsställningen kan dra nytta av denna förmåga.",
         "teamsSimilarNeeds": "Lag med liknande behov antar ofta denna lösning.",
@@ -6112,26 +6112,26 @@
         "expandExecutiveIntelligence": "Expandera Executive Intelligence-funktioner."
       },
       "faq": {
-        "title": "Vanliga frågor om rekommendationer för Business Pack",
-        "whatIs": "Vad är Business Pack Recommendation Engine?",
-        "whatIsAnswer": "Rekommendationsmotorn hjälper organisationer att upptäcka Business Packs som kan ge värde baserat på deras nuvarande kapacitet och behov.",
-        "autoInstall": "Installerar Aipify automatiskt Business Packs?",
-        "autoInstallAnswer": "Organisationer bestämmer alltid om de ska installera ytterligare Business Packs.",
+        "title": "Vanliga frågor om rekommendationer för paket",
+        "whatIs": "Vad är paket Recommendation Engine?",
+        "whatIsAnswer": "Rekommendationsmotorn hjälper organisationer att upptäcka paket som kan ge värde baserat på deras nuvarande kapacitet och behov.",
+        "autoInstall": "Installerar Aipify automatiskt paket?",
+        "autoInstallAnswer": "Organisationer bestämmer alltid om de ska installera ytterligare paket.",
         "whyChange": "Varför ändras rekommendationerna över tiden?",
         "whyChangeAnswer": "Rekommendationer utvecklas som organisationer mognar, antar nya möjligheter och utökar operativa behov."
       }
     },
     "businessPackLifecycle": {
-      "title": "Livscykelcenter för Business Pack",
-      "subtitle": "Govern Business Packs från utvärdering och implementering genom optimering och pensionering.",
-      "loading": "Aipify granskar ditt Business Pack-ekosystem...",
-      "principle": "Organisationer förblir i full kontroll över Business Pack aktivering och pensionering - Aipify rekommendationer är rådgivande.",
-      "emptyTitle": "Ingen Business Pack-livscykelinformation är tillgänglig ännu.",
-      "emptyBody": "Aipify hjälper organisationer att hantera Business Packs under hela sin livscykel.",
-      "emptyCta": "Utforska Business Packs",
-      "accessDenied": "Business Pack livscykelinformation är inte tillgänglig för din roll.",
+      "title": "Livscykelcenter för paket",
+      "subtitle": "Govern paket från utvärdering och implementering genom optimering och pensionering.",
+      "loading": "Aipify granskar ditt paket-ekosystem...",
+      "principle": "Organisationer förblir i full kontroll över paket aktivering och pensionering - Aipify rekommendationer är rådgivande.",
+      "emptyTitle": "Ingen paket-livscykelinformation är tillgänglig ännu.",
+      "emptyBody": "Aipify hjälper organisationer att hantera paket under hela sin livscykel.",
+      "emptyCta": "Utforska paket",
+      "accessDenied": "paket livscykelinformation är inte tillgänglig för din roll.",
       "filters": {
-        "search": "Sök Business Packs...",
+        "search": "Sök paket...",
         "lifecycleStage": "Livscykelstadium",
         "reviewOwner": "Granska ägaren",
         "department": "Avdelning",
@@ -6144,17 +6144,17 @@
         "highAdoption": "Hög adoption"
       },
       "dashboard": {
-        "totalInstalled": "Totalt installerat Business Packs",
+        "totalInstalled": "Totalt installerat paket",
         "lifecycleDistribution": "Livcykeldistribution",
-        "packsRequiringReview": "Business Packs kräver granskning",
+        "packsRequiringReview": "paket kräver granskning",
         "recentlyActivated": "Nyligen aktiverad 🙂",
         "recentlyRetired": "Nyligen pensionerad",
         "recommendedActions": "Rekommenderade livscykelhandlingar",
         "upcomingReviews": "Kommande recensioner",
-        "installedPacks": "Installerade Business Packs",
+        "installedPacks": "Installerade paket",
         "lifecycleTimeline": "Livscykel tidslinje",
         "reviewCenter": "Recension Center",
-        "governance": "Business Pack styrning"
+        "governance": "paket styrning"
       },
       "card": {
         "lifecycleStage": "Nuvarande livscykelstadiet",
@@ -6164,7 +6164,7 @@
         "usersAssigned": "Användare tilldelade",
         "reviewFrequency": "Granskningsfrekvens",
         "reviewOwner": "Granska ägaren",
-        "relatedPacks": "Relaterad Business Packs",
+        "relatedPacks": "Relaterad paket",
         "upcomingMilestones": "Kommande milstolpar",
         "viewDetails": "Visa detaljer"
       },
@@ -6176,7 +6176,7 @@
         "submitReview": "Slutför granskning",
         "notes": "Recension Notes",
         "owner": "Granska ägaren",
-        "activelyUsed": "Används Business Pack aktivt?",
+        "activelyUsed": "Används paket aktivt?",
         "objectivesAchieved": "Är målen uppnås?",
         "additionalUsers": "Är det fler användare som krävs?",
         "trainingRecommended": "Är vidareutbildning rekommenderad?",
@@ -6232,27 +6232,27 @@
         "celebrateMatureImplementations": "Fira mogna implementeringar"
       },
       "faq": {
-        "title": "Vanliga frågor om livscykelcenter för Business Pack",
+        "title": "Vanliga frågor om livscykelcenter för paket",
         "whatIs": "Vad är Lifecycle Center?",
-        "whatIsAnswer": "Lifecycle Center hjälper organisationer att styra Business Packs från utvärdering och implementering genom optimering och pensionering.",
-        "autoRetire": "Kan Aipify pensionera Business Packs automatiskt?",
+        "whatIsAnswer": "Lifecycle Center hjälper organisationer att styra paket från utvärdering och implementering genom optimering och pensionering.",
+        "autoRetire": "Kan Aipify pensionera paket automatiskt?",
         "autoRetireAnswer": "Organisationer är fortfarande ansvariga för alla aktivering, optimering och pensionsbeslut.",
         "whyReviews": "Varför är livscykelrecensioner viktiga?",
-        "whyReviewsAnswer": "Regelbundna recensioner hjälper organisationer att maximera värdet, stärka styrningen och säkerställa att Business Packs fortsätter att stödja affärsmål."
+        "whyReviewsAnswer": "Regelbundna recensioner hjälper organisationer att maximera värdet, stärka styrningen och säkerställa att paket fortsätter att stödja affärsmål."
       }
     },
     "businessPackValue": {
-      "title": "Värdecenter för Business Pack",
-      "subtitle": "Förstå den uppskattade affärseffekten och värdet som genereras av dina Business Pack-investeringar.",
-      "loading": "Aipify beräknar dina Business Pack-värdeinsikter...",
+      "title": "Värdecenter för paket",
+      "subtitle": "Förstå den uppskattade affärseffekten och värdet som genereras av dina paket-investeringar.",
+      "loading": "Aipify beräknar dina paket-värdeinsikter...",
       "principle": "Alla ROI beräkningar är uppskattningar och vägledning - organisationer är fortfarande ansvariga för att tolka resultat.",
       "emptyTitle": "Inga värdeinsikter finns ännu.",
-      "emptyBody": "Aipify hjälper organisationer att förstå den påverkan som genereras av deras Business Pack-investeringar.",
-      "emptyCta": "Granska Business Packs",
-      "accessDenied": "Business Pack värde insikter är inte tillgängliga för din roll.",
+      "emptyBody": "Aipify hjälper organisationer att förstå den påverkan som genereras av deras paket-investeringar.",
+      "emptyCta": "Granska paket",
+      "accessDenied": "paket värde insikter är inte tillgängliga för din roll.",
       "filters": {
-        "search": "Sök Business Packs...",
-        "packKey": "Business Pack",
+        "search": "Sök paket...",
+        "packKey": "paket",
         "valueCategory": "Värdekategori Õ",
         "department": "Avdelning",
         "periodFrom": "Aktivitet sedan",
@@ -6266,12 +6266,12 @@
       "dashboard": {
         "totalEstimatedValue": "Totalt uppskattat värde genererat",
         "totalTimeSaved": "Uppskattad tid sparad",
-        "highestValuePacks": "Business Packs levererar högsta värde",
+        "highestValuePacks": "paket levererar högsta värde",
         "valueTrends": "Värdetrender",
         "realizedVsPotential": "Realiserat vs potential värde",
         "recommendedActions": "Rekommendationer",
         "executiveSummary": "Ledningssammanfattning",
-        "installedPacks": "Business Pack-värdet överblick",
+        "installedPacks": "paket-värdet överblick",
         "valueTimeline": "Värde-tidslinje",
         "executiveReport": "Verkställande värderapport",
         "exportReport": "Exportrapport"
@@ -6335,9 +6335,9 @@
         "strategicAchievement": "Strategisk prestation"
       },
       "faq": {
-        "title": "Vanliga frågor om värdecenter för Business Pack",
+        "title": "Vanliga frågor om värdecenter för paket",
         "whatIs": "Vad är Value Center?",
-        "whatIsAnswer": "Value Center hjälper organisationer att förstå den uppskattade effekten och värdet som genereras av deras Business Pack-investeringar.",
+        "whatIsAnswer": "Value Center hjälper organisationer att förstå den uppskattade effekten och värdet som genereras av deras paket-investeringar.",
         "exactRoi": "Är ROI-beräkningar exakta?",
         "exactRoiAnswer": "Nej. Värdeinsikter är uppskattningar som syftar till att stödja planering, optimering och verkställande beslutsfattande.",
         "whyImportant": "Varför är värdeförverkligande viktigt?",
@@ -6345,17 +6345,17 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Kommandocenter för Business Pack",
-      "subtitle": "En enhetlig operativ översikt över hela ditt Business Packs ekosystem.",
-      "loading": "Aipify förbereder ditt Business Pack Command Center",
+      "title": "Kommandocenter för paket",
+      "subtitle": "En enhetlig operativ översikt över hela ditt paket ekosystem.",
+      "loading": "Aipify förbereder ditt paket Command Center",
       "principle": "Organisationer är fortfarande ansvariga för alla operativa beslut - Aipifys rekommendationer är rådgivande.",
-      "emptyTitle": "Inga Business Pack-insikter är tillgängliga än.",
-      "emptyBody": "Aipify Command Center samlar ditt Business Pack-ekosystem tillsammans i en enhetlig upplevelse.",
-      "emptyCta": "Utforska Business Packs",
-      "accessDenied": "Business Pack Command Center är inte tillgängligt för din roll.",
+      "emptyTitle": "Inga paket-insikter är tillgängliga än.",
+      "emptyBody": "Aipify Command Center samlar ditt paket-ekosystem tillsammans i en enhetlig upplevelse.",
+      "emptyCta": "Utforska paket",
+      "accessDenied": "paket Command Center är inte tillgängligt för din roll.",
       "filters": {
-        "search": "Sök Business Packs...",
-        "packKey": "Business Pack",
+        "search": "Sök paket...",
+        "packKey": "paket",
         "healthStatus": "Hälsostatus",
         "adoptionLevel": "Adoptionsnivå",
         "valueCategory": "Värdekategori Õ",
@@ -6368,18 +6368,18 @@
         "highAdoption": "Hög adoption"
       },
       "dashboard": {
-        "totalInstalled": "Totalt installerat Business Packs",
-        "activePacks": "Aktiva Business Packs",
+        "totalInstalled": "Totalt installerat paket",
+        "activePacks": "Aktiva paket",
         "adoptionOverview": "Översikt över användning",
         "valueOverview": "Värdeöversikt",
-        "packsRequiringAttention": "Business Packs kräver uppmärksamhet",
+        "packsRequiringAttention": "paket kräver uppmärksamhet",
         "optimizationOpportunities": "Optimering möjligheter",
         "executiveSummary": "Ledningssammanfattning",
         "recommendedActions": "Rekommenderade åtgärder",
         "ecosystemStatus": "Ekosystemstatus",
-        "healthOverview": "Business Pack hälsoöversikt",
+        "healthOverview": "paket hälsoöversikt",
         "commandInsights": "Command Center insikter",
-        "timeline": "Business Pack tidslinje"
+        "timeline": "paket tidslinje"
       },
       "card": {
         "healthStatus": "Hälsostatus",
@@ -6427,18 +6427,18 @@
         "strategicValue": "Strategiskt värde"
       },
       "recommendations": {
-        "scheduleReviews": "Schema Business Pack recensioner",
+        "scheduleReviews": "Schema paket recensioner",
         "increaseAdoptionLearning": "Öka adoptionen genom riktad inlärning",
-        "reassignOwnership": "Reassign Business Pack äganderätt",
+        "reassignOwnership": "Reassign paket äganderätt",
         "exploreExpansion": "Utforska expansionsmöjligheter",
         "retireUnderutilized": "Pensionera underutnyttjad kapacitet",
         "celebrateSuccess": "Fira framgångsrika implementeringar"
       },
       "insights": {
-        "mostValuable": "Mest värdefulla Business Packs",
-        "leastAdopted": "Minst antagna Business Packs",
-        "fastestGrowing": "Snabbast växande Business Packs",
-        "requiringReview": "Business Packs kräver granskning",
+        "mostValuable": "Mest värdefulla paket",
+        "leastAdopted": "Minst antagna paket",
+        "fastestGrowing": "Snabbast växande paket",
+        "requiringReview": "paket kräver granskning",
         "trainingOpportunities": "Utbildningsmöjligheterna",
         "governanceObservations": "Styrelseobservationer"
       },
@@ -6451,27 +6451,27 @@
         "valueMilestone": "Värde milstolpe uppnådde"
       },
       "faq": {
-        "title": "Vanliga frågor om kommandocenter för Business Pack",
-        "whatIs": "Vad är Business Pack Command Center?",
-        "whatIsAnswer": "Business Pack Command Center ger en enhetlig översikt över Business Pack-prestanda, adoption, värdeförverkligande och optimeringsmöjligheter.",
-        "replacePages": "Ersätter Command Center enskilda Business Pack-sidor?",
-        "replacePagesAnswer": "Nej. Kommandocentret sammanfattar ekosystemet samtidigt som användarna kan borra ner i enskilda Business Packs när det behövs.",
-        "autoManage": "Kan Aipify hantera Business Packs automatiskt?",
+        "title": "Vanliga frågor om kommandocenter för paket",
+        "whatIs": "Vad är paket Command Center?",
+        "whatIsAnswer": "paket Command Center ger en enhetlig översikt över paket-prestanda, adoption, värdeförverkligande och optimeringsmöjligheter.",
+        "replacePages": "Ersätter Command Center enskilda paket-sidor?",
+        "replacePagesAnswer": "Nej. Kommandocentret sammanfattar ekosystemet samtidigt som användarna kan borra ner i enskilda paket när det behövs.",
+        "autoManage": "Kan Aipify hantera paket automatiskt?",
         "autoManageAnswer": "Organisationer ansvarar för alla operativa beslut medan Aipify ger insikter och rekommendationer."
       }
     },
     "businessPackEcosystemIntelligence": {
-      "title": "Ekosysteminsikt för Business Pack",
-      "subtitle": "Förstå hur dina Business Packs interagerar, kompletterar varandra och bidrar till organisatoriska resultat.",
-      "loading": "Aipify analyserar ditt Business Pack-ekosystem...",
+      "title": "Ekosysteminsikt för paket",
+      "subtitle": "Förstå hur dina paket interagerar, kompletterar varandra och bidrar till organisatoriska resultat.",
+      "loading": "Aipify analyserar ditt paket-ekosystem...",
       "principle": "Organisationer är fortfarande ansvariga för alla genomförandebeslut - Aipifys rekommendationer är rådgivande.",
       "emptyTitle": "Inga ekosysteminsikter finns ännu.",
-      "emptyBody": "Aipify hjälper organisationer att förstå hur Business Packs arbetar tillsammans för att skapa större värde.",
-      "emptyCta": "Utforska Business Pack Ecosystem",
+      "emptyBody": "Aipify hjälper organisationer att förstå hur paket arbetar tillsammans för att skapa större värde.",
+      "emptyCta": "Utforska paket Ecosystem",
       "accessDenied": "Ekosystem Intelligence är inte tillgänglig för din roll.",
       "filters": {
-        "search": "Sök Business Packs...",
-        "packKey": "Business Pack",
+        "search": "Sök paket...",
+        "packKey": "paket",
         "coverageCategory": "Täckningskategori",
         "ecosystemStatus": "Ekosystemstatus",
         "relationshipStrength": "Relationsstyrka",
@@ -6481,7 +6481,7 @@
       },
       "dashboard": {
         "healthScore": "Ekosystem hälsa poäng",
-        "relationshipMap": "Business Pack relation kart",
+        "relationshipMap": "paket relation kart",
         "coverageOverview": "Ekosystem täckning överview",
         "crossUtilization": "Cross-pack utnyttjande poäng",
         "opportunities": "Ekosystem möjligheter |",
@@ -6491,7 +6491,7 @@
         "ecosystemStatus": "Ekosystemstatus",
         "coverageAnalysis": "Täckning analys",
         "timeline": "Ekosystem tidslinje",
-        "installedPacks": "Ekosystem för Business Pack"
+        "installedPacks": "Ekosystem för paket"
       },
       "card": {
         "adoptionScore": "Adoptionspoäng",
@@ -6534,14 +6534,14 @@
         "immediateAttention": "Omedelbar uppmärksamhet"
       },
       "opportunities": {
-        "greaterValueTogether": "Befintliga Business Packs kan ge större värde tillsammans",
+        "greaterValueTogether": "Befintliga paket kan ge större värde tillsammans",
         "ecosystemTraining": "Ytterligare utbildning kan förbättra ekosystem adoption",
         "expandCrossFunctional": "Korsfunktionella arbetsflöden kan utvidgas",
         "strengthenGovernance": "Styrningspraxis kan stärka ekosystemprestanda",
         "improveExecutiveVisibility": "Verkställande synlighet kan förbättra"
       },
       "risks": {
-        "underutilizedPacks": "Underutnyttjad Business Packs",
+        "underutilizedPacks": "Underutnyttjad paket",
         "missingOwnership": "Saknade ägarskap",
         "duplicateCapabilities": "Duplicera kapaciteter",
         "fragmentedAdoption": "Fragmenterad adoption",
@@ -6550,13 +6550,13 @@
       "recommendations": {
         "encourageCrossFunctional": "Uppmuntra tvärfunktionell adoption",
         "reviewEcosystemOwnership": "Granska ekosystem ägande tilldelningar",
-        "strengthenCollaboration": "Stärka Business Pack samarbete",
+        "strengthenCollaboration": "Stärka paket samarbete",
         "expandEcosystemLearning": "Utöka initiativ för ekosysteminlärning",
         "addressCoverageGaps": "Adress identifierad täckning gaps",
         "celebrateMaturity": "Fira ekosystem mognad uppnår"
       },
       "timelineEvents": {
-        "packAdded": "Nytt Business Pack tillade",
+        "packAdded": "Nytt paket tillade",
         "relationshipStrengthened": "Förhållandet stärks",
         "adoptionImproved": "Adoption förbättring",
         "optimizationCompleted": "Optimeringsinitiativet slutfört",
@@ -6564,19 +6564,19 @@
         "valueMilestone": "Värde milstolpe uppnådde"
       },
       "faq": {
-        "title": "Vanliga frågor om ekosysteminsikt för Business Pack",
+        "title": "Vanliga frågor om ekosysteminsikt för paket",
         "whatIs": "Vad är Ecosystem Intelligence?",
-        "whatIsAnswer": "Ekosystem Intelligence hjälper organisationer att förstå hur Business Packs interagerar och där möjligheter finns för att stärka den totala effektiviteten.",
+        "whatIsAnswer": "Ekosystem Intelligence hjälper organisationer att förstå hur paket interagerar och där möjligheter finns för att stärka den totala effektiviteten.",
         "autoOptimize": "Kan Aipify automatiskt optimera ekosystemet?",
         "autoOptimizeAnswer": "Nej. Aipify ger synlighet och rekommendationer medan organisationer fortfarande ansvarar för genomförandebeslut.",
-        "whyRelationships": "Varför är Business Pack relationer viktiga?",
+        "whyRelationships": "Varför är paket relationer viktiga?",
         "whyRelationshipsAnswer": "Organisationer inser ofta större värde när kapaciteten kompletterar varandra snarare än att fungera självständigt."
       }
     },
     "businessPackAutomation": {
-      "title": "Automationscenter för Business Pack",
-      "subtitle": "Upptäck, styra och optimera Business Pack-automationer med mänskligt godkännande och transparent tillsyn.",
-      "loading": "Aipify granskar dina Business Pack-automationer...",
+      "title": "Automationscenter för paket",
+      "subtitle": "Upptäck, styra och optimera paket-automationer med mänskligt godkännande och transparent tillsyn.",
+      "loading": "Aipify granskar dina paket-automationer...",
       "principle": "Organisationer är fortfarande ansvariga för att möjliggöra automationer – Aipifys rekommendationer är rådgivande och uttryckligt godkännande krävs alltid.",
       "emptyTitle": "Inga automatiseringsinsikter finns ännu.",
       "emptyBody": "Aipify hjälper organisationer att upptäcka automatiseringsmöjligheter samtidigt som man behåller mänsklig kontroll.",
@@ -6587,7 +6587,7 @@
         "category": "Kategori",
         "status": "Status",
         "owner": "Ägare",
-        "packKey": "Business Pack",
+        "packKey": "paket",
         "healthStatus": "Hälsostatus",
         "periodFrom": "Aktivitet sedan",
         "all": "Alla"
@@ -6641,7 +6641,7 @@
         "governance": "Styrning automationer",
         "executive": "Ledningsautomationer",
         "notification": "Anmälan automations",
-        "businessPack": "Business Pack automationer",
+        "businessPack": "paket automationer",
         "customerSuccess": "Kundsucces automations",
         "custom": "Anpassade automationer"
       },
@@ -6657,7 +6657,7 @@
         "expandSuccessful": "Utöka framgångsrika automationer",
         "reviewFailing": "Granska misslyckande automations",
         "reduceManualEffort": "Minska manuell administrativ ansträngning",
-        "explorePackAutomation": "Utforska Business Pack automationsmöjligheter"
+        "explorePackAutomation": "Utforska paket automationsmöjligheter"
       },
       "insights": {
         "mostValuable": "Mest värdefulla automationer",
@@ -6678,7 +6678,7 @@
       "faq": {
         "title": "Automatiseringscenter FAQ",
         "whatIs": "Vad är Automation Center?",
-        "whatIsAnswer": "Automation Center hjälper organisationer att upptäcka, styra och optimera Business Pack-automationer.",
+        "whatIsAnswer": "Automation Center hjälper organisationer att upptäcka, styra och optimera paket-automationer.",
         "autoActivate": "Kan Aipify aktivera automationer automatiskt?",
         "autoActivateAnswer": "Nej. Det krävs alltid ett uttryckligt godkännande innan automatiseringen aktiveras.",
         "whyGovernance": "Varför är styrningen viktig för automatisering?",
@@ -6686,16 +6686,16 @@
       }
     },
     "businessPackGovernance": {
-      "title": "Styrningscenter för Business Pack",
-      "subtitle": "Etablera tydlig äganderätt, ansvarsskyldighet och styrning tillsyn för varje Business Pack.",
-      "loading": "Aipify granskar din Business Pack-styrningsstruktur...",
+      "title": "Styrningscenter för paket",
+      "subtitle": "Etablera tydlig äganderätt, ansvarsskyldighet och styrning tillsyn för varje paket.",
+      "loading": "Aipify granskar din paket-styrningsstruktur...",
       "principle": "Organisationer är fortfarande ansvariga för styrningsbeslut – Aipifys rekommendationer är rådgivande och ägande tilldelas aldrig automatiskt.",
       "emptyTitle": "Inga styrningsinsikter finns ännu.",
-      "emptyBody": "Stark styrning säkerställer att Business Packs förblir ansvariga, effektiva och hållbara.",
-      "emptyCta": "Recension för Business Pack Governance",
+      "emptyBody": "Stark styrning säkerställer att paket förblir ansvariga, effektiva och hållbara.",
+      "emptyCta": "Recension för paket Governance",
       "accessDenied": "Governance Center är inte tillgängligt för din roll.",
       "filters": {
-        "search": "Sök Business Packs...",
+        "search": "Sök paket...",
         "governanceStatus": "Styrelsestatus",
         "department": "Avdelning",
         "primaryOwner": "Primär ägare",
@@ -6705,9 +6705,9 @@
         "all": "Alla"
       },
       "dashboard": {
-        "totalPacks": "Totalt antal Business Packs",
-        "packsWithOwners": "Business Packs med egna",
-        "packsMissingOwners": "Business Packs som saknar ägarna",
+        "totalPacks": "Totalt antal paket",
+        "packsWithOwners": "paket med egna",
+        "packsMissingOwners": "paket som saknar ägarna",
         "governanceHealthScore": "Styrningshälsa",
         "upcomingReviews": "Kommande recensioner",
         "ownershipChanges": "Ägarskapet förändras",
@@ -6786,26 +6786,26 @@
       "faq": {
         "title": "Vanliga frågor om styrningscenter",
         "whatIs": "Vad är Governance Center?",
-        "whatIsAnswer": "Governance Center hjälper organisationer att skapa tydlig äganderätt och ansvarsskyldighet för Business Packs.",
-        "whyOwners": "Varför behöver Business Packs ägarna?",
+        "whatIsAnswer": "Governance Center hjälper organisationer att skapa tydlig äganderätt och ansvarsskyldighet för paket.",
+        "whyOwners": "Varför behöver paket ägarna?",
         "whyOwnersAnswer": "Ägarskapet förbättrar ansvarsskyldigheten, stärker styrningen och säkerställer att kapaciteten fortsätter att leverera värde.",
-        "autoAssign": "Kan Aipify tilldela Business Pack-ägare automatiskt?",
+        "autoAssign": "Kan Aipify tilldela paket-ägare automatiskt?",
         "autoAssignAnswer": "Organisationer är fortfarande ansvariga för ägarbeslut medan Aipify ger vägledning och synlighet."
       }
     },
     "businessPackCompliance": {
-      "title": "Efterlevnadscenter för Business Pack",
-      "subtitle": "Övervaka Business Pack policyjustering, styrningsrecensioner och efterlevnadsställning över din organisation.",
-      "loading": "Aipify granskar din Business Pack-efterlevnadspostur...",
+      "title": "Efterlevnadscenter för paket",
+      "subtitle": "Övervaka paket policyjustering, styrningsrecensioner och efterlevnadsställning över din organisation.",
+      "loading": "Aipify granskar din paket-efterlevnadspostur...",
       "principle": "Aipify ger synlighet och styrningsstöd - organisationer är fortfarande ansvariga för efterlevnadsbeslut. Detta är inte juridisk rådgivning.",
       "emptyTitle": "Inga överensstämmelseinsikter finns ännu. <<",
-      "emptyBody": "Aipify hjälper organisationer att stärka Business Pack-styrningen genom synlighet och strukturerade granskningar.",
+      "emptyBody": "Aipify hjälper organisationer att stärka paket-styrningen genom synlighet och strukturerade granskningar.",
       "emptyCta": "Starta efterlevnadsgranskning",
       "accessDenied": "Compliance Center är inte tillgängligt för din roll.",
       "filters": {
-        "search": "Sök Business Packs...",
+        "search": "Sök paket...",
         "complianceStatus": "Överensstämmelsestatus",
-        "packKey": "Business Pack",
+        "packKey": "paket",
         "policyCategory": "Policy kategori",
         "reviewer": "Granskare",
         "reviewPeriod": "Granskningsperioden",
@@ -6814,8 +6814,8 @@
       },
       "dashboard": {
         "complianceHealthScore": "Överensstämmelse hälsopoäng",
-        "packsUnderReview": "Business Packs under översyn",
-        "packsMissingReviews": "Business Packs saknas recensioner",
+        "packsUnderReview": "paket under översyn",
+        "packsMissingReviews": "paket saknas recensioner",
         "upcomingReviews": "Kommande överensstämmelse recensioner",
         "recentlyCompleted": "Nyligen genomförd recensioner",
         "openRecommendations": "Öppna efterlevnadsrekommendationer",
@@ -6892,7 +6892,7 @@
         "celebrateStrongCompliance": "Fira starka efterlevnadspraxis"
       },
       "insights": {
-        "approachingDeadlines": "Business Packs närmar sig granskningsfrister",
+        "approachingDeadlines": "paket närmar sig granskningsfrister",
         "missingAcknowledgements": "Saknar politiken erkännanden",
         "governanceGaps": "Styrningsluckor",
         "strongPractices": "Starka efterlevnadspraxis",
@@ -6909,7 +6909,7 @@
       "faq": {
         "title": "Efterlevnadscenter FAQ",
         "whatIs": "Vad är Compliance Center?",
-        "whatIsAnswer": "Compliance Center hjälper organisationer att övervaka Business Pack policy anpassning och styrning granskning verksamhet.",
+        "whatIsAnswer": "Compliance Center hjälper organisationer att övervaka paket policy anpassning och styrning granskning verksamhet.",
         "legalAdvice": "Ger Aipify juridisk rådgivning?",
         "legalAdviceAnswer": "Nej. Aipify ger synlighet och styrningsstöd men ersätter inte juridiska, lagstadgade eller professionella råd.",
         "completeCompliance": "Kan Aipify säkerställa fullständig efterlevnad?",
@@ -6917,18 +6917,18 @@
       }
     },
     "businessPackExecutivePortfolio": {
-      "title": "Ledningsportfölj för Business Pack",
-      "subtitle": "Strategisk översikt över Business Pack-prestanda, värdeförverkligande och styrningsmognad över din organisation.",
+      "title": "Ledningsportfölj för paket",
+      "subtitle": "Strategisk översikt över paket-prestanda, värdeförverkligande och styrningsmognad över din organisation.",
       "loading": "Aipify förbereder dina verkställande portföljinsikter...",
       "principle": "Aipify ger synlighet och rekommendationer - chefer är fortfarande ansvariga för alla investerings- och portföljbeslut.",
-      "emptyTitle": "Inga Business Pack-portföljinsikter finns tillgängliga än.",
-      "emptyBody": "Aipify hjälper ledare att förstå det strategiska värdet av deras Business Pack-ekosystem.",
-      "emptyCta": "Restauranger i närheten av Business Pack Portfolio",
+      "emptyTitle": "Inga paket-portföljinsikter finns tillgängliga än.",
+      "emptyBody": "Aipify hjälper ledare att förstå det strategiska värdet av deras paket-ekosystem.",
+      "emptyCta": "Restauranger i närheten av paket Portfolio",
       "accessDenied": "Exekutiv Portfolio Center-tillträde kräver ägaretillstånd eller ett uttryckligt bidrag.",
       "filters": {
-        "search": "Sök Business Packs...",
+        "search": "Sök paket...",
         "portfolioStatus": "Portföljstatus",
-        "packKey": "Business Pack",
+        "packKey": "paket",
         "maturityLevel": "Maturitetsnivå |",
         "executiveSponsor": "Verkställande sponsor",
         "priorityLevel": "Prioriterad nivå |",
@@ -6937,21 +6937,21 @@
       },
       "dashboard": {
         "portfolioHealthScore": "Portfolio hälsopoäng",
-        "totalInstalled": "Total Business Packs installerade",
-        "totalActive": "Totalt aktivt Business Packs",
+        "totalInstalled": "Total paket installerade",
+        "totalActive": "Totalt aktivt paket",
         "totalValueRealized": "Totalt uppskattat värde realiserat",
-        "packsRequiringAttention": "Business Packs kräver verkställande uppmärksamhet",
+        "packsRequiringAttention": "paket kräver verkställande uppmärksamhet",
         "portfolioGrowthTrend": "Portfolio tillväxt trend",
         "executiveSummary": "Ledningssammanfattning",
         "portfolioOverview": "Portföljöversikt",
         "portfolioInsights": "Portfolio insikter",
         "recommendedActions": "Portföljrekommendationer",
         "timeline": "Portfolio tidslinje",
-        "healthOverview": "Executive Business Pack översikt",
+        "healthOverview": "Executive paket översikt",
         "maturityLevel": "Portfolio mognadsnivå"
       },
       "overview": {
-        "installedPacks": "Installerade Business Packs",
+        "installedPacks": "Installerade paket",
         "adoptionOverview": "Översikt över användning",
         "governanceOverview": "Styrningsöversikt",
         "complianceOverview": "Överensstämmelse översikt",
@@ -7019,7 +7019,7 @@
         "emerging": "Framväxande"
       },
       "recommendations": {
-        "expandSuccessfulPacks": "Utöka framgångsrika Business Packs",
+        "expandSuccessfulPacks": "Utöka framgångsrika paket",
         "scheduleExecutiveReviews": "Schemalägga verkställande portföljrecensioner",
         "strengthenGovernance": "Stärka styrningspraxis",
         "reviewUnderperforming": "Granska underpresterande kapaciteter",
@@ -7027,15 +7027,15 @@
         "prioritizeOptimization": "Prioritera optimeringsmöjligheter"
       },
       "insights": {
-        "highestPerforming": "Högst fungerande Business Packs",
-        "underutilized": "Underutnyttjad Business Packs",
-        "strongestRoi": "Business Packs med starkast ROI",
-        "governanceAttention": "Business Packs som kräver styrning uppmärksamhet",
+        "highestPerforming": "Högst fungerande paket",
+        "underutilized": "Underutnyttjad paket",
+        "strongestRoi": "paket med starkast ROI",
+        "governanceAttention": "paket som kräver styrning uppmärksamhet",
         "optimizationOpportunities": "Framväxande optimeringsmöjligheter",
         "maturityObservations": "Portfolio mognad observationer"
       },
       "timelineEvents": {
-        "packIntroduced": "Nytt Business Pack introducerades",
+        "packIntroduced": "Nytt paket introducerades",
         "portfolioReviewCompleted": "Portfolio Review slutförd",
         "governanceImprovement": "Styrningsförbättring genomförd →",
         "valueMilestone": "Värde milstolpe uppnådde",
@@ -7045,11 +7045,11 @@
       "faq": {
         "title": "Vanliga frågor om ledningsportfölj",
         "whatIs": "Vad är Executive Portfolio Center?",
-        "whatIsAnswer": "Executive Portfolio Center ger ledare en strategisk översikt över Business Pack prestanda, värde och styrning över hela organisationen.",
+        "whatIsAnswer": "Executive Portfolio Center ger ledare en strategisk översikt över paket prestanda, värde och styrning över hela organisationen.",
         "investmentDecisions": "Gör Aipify investeringsbeslut?",
         "investmentDecisionsAnswer": "Nej. Aipify ger synlighet och rekommendationer medan chefer fortfarande ansvarar för alla investerings- och portföljbeslut.",
         "whyOversight": "Varför är portföljsyn viktigt?",
-        "whyOversightAnswer": "Portfolio tillsyn hjälper organisationer att maximera värdet, stärka styrningen och säkerställa att Business Packs fortsätter att stödja strategiska mål."
+        "whyOversightAnswer": "Portfolio tillsyn hjälper organisationer att maximera värdet, stärka styrningen och säkerställa att paket fortsätter att stödja strategiska mål."
       }
     },
     "enterpriseBenchmarking": {
@@ -7077,7 +7077,7 @@
         "governanceMaturity": "Styrningsmognad",
         "learningMaturity": "Lärande Maturity",
         "executiveIntelligence": "Mognad för ledningsinsikt",
-        "businessPackMaturity": "Mognad för Business Pack",
+        "businessPackMaturity": "Mognad för paket",
         "recommendedFocus": "Rekommenderade fokusområden",
         "executiveSummary": "Verkställande Summary",
         "benchmarkInsights": "Jämförelseinsikter",
@@ -7123,7 +7123,7 @@
         "governanceCompliance": "Styrning och efterlevnad",
         "learningDevelopment": "Lärande & utveckling",
         "customerSuccess": "Kundframgång",
-        "businessPackAdoption": "Användning av Business Pack",
+        "businessPackAdoption": "Användning av paket",
         "strategicExecution": "Strategiskt genomförande",
         "riskResilience": "Risk och motståndskraft",
         "automationReadiness": "Automationsberedskap",
@@ -7138,7 +7138,7 @@
       "recommendations": {
         "expandLearningInitiatives": "Utöka inlärningsinitiativ",
         "strengthenExecutiveReviews": "Stärka verkställande granskningspraxis",
-        "increaseBusinessPackAdoption": "Öka Business Pack adoption",
+        "increaseBusinessPackAdoption": "Öka paket adoption",
         "reviewGovernanceResponsibilities": "Granskningsansvaret",
         "prioritizeStrategicExecution": "Prioritera strategiska genomförandeförbättringar",
         "celebrateMaturityAdvancements": "Fira mognad framsteg"
@@ -7233,7 +7233,7 @@
         "learning": "Lärande förutsägelser |",
         "governance": "Styrningsprognoser",
         "risk": "Riskprognoser →",
-        "businessPack": "Prognoser för Business Pack"
+        "businessPack": "Prognoser för paket"
       },
       "confidenceLevels": {
         "exploratory": "Utforskande",
@@ -8480,23 +8480,23 @@
       "insights": "Insights"
     },
     "businessPackDetail": {
-      "breadcrumbBusinessPacks": "Business Packs",
+      "breadcrumbBusinessPacks": "paket",
       "breadcrumbDetail": "Detalj",
-      "backToAvailable": "Tillbaka till tillgängliga Business Packs",
+      "backToAvailable": "Tillbaka till tillgängliga paket",
       "backToRecommendations": "Tillbaka till rekommendationer",
       "whatItHelpsWith": "Vad detta paket hjälper till med",
       "coreCapabilities": "Kärnfunktioner",
       "recommendedFor": "Rekommenderad för",
       "planAndAccess": "Plan och åtkomst",
-      "relatedPacks": "Relaterade Business Packs",
+      "relatedPacks": "Relaterade paket",
       "comingLaterTitle": "Kommer senare",
-      "comingLaterBody": "Detta Business Pack är synligt för planering. Kontakta Aipify när organisationen är redo för enterprise-lansering.",
+      "comingLaterBody": "Detta paket är synligt för planering. Kontakta Aipify när organisationen är redo för enterprise-lansering.",
       "contactAipify": "Kontakta Aipify",
-      "unavailableTitle": "Business Pack otillgänglig",
-      "unavailableBody": "Aipify kunde inte hitta detta Business Pack i katalogen. Utforska tillgängliga paket eller kontakta Aipify för vägledning.",
+      "unavailableTitle": "paket otillgänglig",
+      "unavailableBody": "Aipify kunde inte hitta detta paket i katalogen. Utforska tillgängliga paket eller kontakta Aipify för vägledning.",
       "viewAvailable": "Tillbaka till tillgängliga",
       "viewRecommendations": "Visa rekommendationer",
-      "exploreAvailable": "Utforska tillgängliga Business Packs",
+      "exploreAvailable": "Utforska tillgängliga paket",
       "capabilityNote": "Plattformsfunktion"
     },
     "businessPackResolver": {
@@ -8651,7 +8651,7 @@
     },
     "softwareCatalog": {
       "title": "Programvara",
-      "subtitle": "Se ditt aktiva paket, moduler och Business Packs från Aipify — utan att lämna arbetsytan.",
+      "subtitle": "Se ditt aktiva paket, moduler och paket från Aipify — utan att lämna arbetsytan.",
       "loading": "Laddar programvarukatalog",
       "empty": "Inga programvaruobjekt är tillgängliga för den här organisationen ännu.",
       "error": "Programvaruinformation är tillfälligt otillgänglig. Försök igen.",
@@ -8660,7 +8660,7 @@
       "currentPackage": "Ditt paket",
       "packages": "Paket",
       "modules": "Moduler",
-      "businessPacks": "Business Packs",
+      "businessPacks": "paket",
       "activeModules": "Aktiva moduler",
       "availableModules": "Tillgängliga moduler",
       "seeDetails": "Visa detaljer",
@@ -8676,9 +8676,9 @@
       "sourceTypes": {
         "package": "Paket",
         "module": "Modul",
-        "businessPack": "Business Pack"
+        "businessPack": "paket"
       },
-      "emptyBusinessPacks": "Inga Business Packs är tillgängliga för den här organisationen ännu.",
+      "emptyBusinessPacks": "Inga paket är tillgängliga för den här organisationen ännu.",
       "packageCopy": {
         "starter": {
           "name": "Aipify Starter",
