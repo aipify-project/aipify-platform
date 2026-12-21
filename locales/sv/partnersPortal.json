@@ -965,7 +965,7 @@
       "notificationsCta": "Öppna notiser",
       "homeCta": "Tillbaka till start",
       "emptyTitle": "Inga meddelanden ännu",
-      "emptyBody": "När säljprogrammet skickar ett meddelande om onboarding, utbildning eller status visas det här. Du kan svara när det finns en konversation.",
+      "emptyBody": "När säljprogrammet skickar ett meddelande om introduktion, utbildning eller status visas det här. Du kan svara när det finns en konversation.",
       "errorTitle": "Meddelanden kunde inte laddas",
       "errorBody": "Något oväntat hände när inkorgen skulle laddas. Försök igen.",
       "retry": "Försök igen",
