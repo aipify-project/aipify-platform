@@ -2193,6 +2193,8 @@
       "linksLoadError": "Säljlänkar kunde inte laddas just nu. Försök igen.",
       "commissionsSettlementsTitle": "Avräkningar",
       "commissionsSettlementsIntro": "Du kan se kommande och tidigare utbetalningar. Du kan inte ändra registrerade belopp.",
+      "commissionsSettlementsEmptyTitle": "Inga avräkningar ännu",
+      "commissionsSettlementsEmptyBody": "Din första avräkning visas här när provision har registrerats som intjänad. Inget visas förrän Aipify har registrerat det.",
       "commissionsPayoutTitle": "Bankuppgifter för provisionsutbetalning",
       "commissionsPayoutBannerBody": "Registrera kontot du vill ta emot intjänad provision på. Den här sidan behåller försäljnings- och provisionshistorik.",
       "commissionsEditPayoutCta": "Redigera bankuppgifter för provision",
@@ -2284,7 +2286,8 @@
       "commissionTimelinePaidLabel": "Utbetald",
       "commissionTimelinePaidBody": "Utbetalning sker manuellt efter granskning.",
       "commissionsStatementIssueBlocked": "Ett numrerat dokument förblir otillgängligt tills dokumentnumret är tilldelat och skatteunderlaget är verifierat.",
-      "commissionsStatementRecipientPending": "Säljarens registrerade juridiska uppgifter finns inte på den här avräkningsposten."
+      "commissionsStatementRecipientPending": "Säljarens registrerade juridiska uppgifter finns inte på den här avräkningsposten.",
+      "commissionsStatementCoreActivation": "Dokumentutfärdande förblir stängt tills Aipify kan tilldela ett dokumentnummer."
     }
   }
 }

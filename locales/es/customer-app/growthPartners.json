@@ -1673,6 +1673,8 @@
       "linksLoadError": "Los enlaces de venta no se pudieron cargar ahora. Inténtelo de nuevo.",
       "commissionsSettlementsTitle": "Liquidaciones",
       "commissionsSettlementsIntro": "Puede ver cobros próximos e históricos. No puede cambiar los importes registrados.",
+      "commissionsSettlementsEmptyTitle": "Aún no hay liquidaciones",
+      "commissionsSettlementsEmptyBody": "Tu primera liquidación aparecerá aquí cuando la comisión se haya registrado como ganada. No se muestra nada hasta que Aipify lo registre.",
       "commissionsPayoutTitle": "Datos bancarios para el cobro de comisiones",
       "commissionsPayoutBannerBody": "Registre la cuenta en la que desea recibir la comisión ganada. Esta página conserva el historial de ventas y comisiones.",
       "commissionsEditPayoutCta": "Editar datos bancarios de comisión",
@@ -1764,7 +1766,8 @@
       "commissionTimelinePaidLabel": "Pagada",
       "commissionTimelinePaidBody": "El pago se realiza de forma manual después de la revisión.",
       "commissionsStatementIssueBlocked": "Un documento numerado permanece no disponible hasta que se asigne el número de documento y se verifique la base fiscal.",
-      "commissionsStatementRecipientPending": "Los datos legales registrados del vendedor no figuran en este registro de liquidación."
+      "commissionsStatementRecipientPending": "Los datos legales registrados del vendedor no figuran en este registro de liquidación.",
+      "commissionsStatementCoreActivation": "La emisión del documento permanece cerrada hasta que Aipify pueda asignar un número de documento."
     }
   },
   "partnerCertification": {

@@ -2193,6 +2193,8 @@
       "linksLoadError": "Salgslenker kunne ikke lastes nå. Prøv igjen.",
       "commissionsSettlementsTitle": "Oppgjør",
       "commissionsSettlementsIntro": "Du kan se kommende og tidligere utbetalinger. Du kan ikke endre registrerte beløp.",
+      "commissionsSettlementsEmptyTitle": "Ingen oppgjør ennå",
+      "commissionsSettlementsEmptyBody": "Ditt første oppgjør vises her når provisjon er registrert som opptjent. Ingenting vises før Aipify har registrert det.",
       "commissionsPayoutTitle": "Bankopplysninger for provisjonsutbetaling",
       "commissionsPayoutBannerBody": "Registrer kontoen du vil motta opptjent provisjon på. Denne siden beholder salgs- og provisjonshistorikk.",
       "commissionsEditPayoutCta": "Rediger bankopplysninger for provisjon",
@@ -2284,7 +2286,8 @@
       "commissionTimelinePaidLabel": "Utbetalt",
       "commissionTimelinePaidBody": "Utbetaling skjer manuelt etter gjennomgang.",
       "commissionsStatementIssueBlocked": "Et nummerert dokument forblir utilgjengelig til dokumentnummeret er tildelt og skattegrunnlaget er verifisert.",
-      "commissionsStatementRecipientPending": "Selgerens registrerte juridiske opplysninger ligger ikke på denne oppgjørsregistreringen."
+      "commissionsStatementRecipientPending": "Selgerens registrerte juridiske opplysninger ligger ikke på denne oppgjørsregistreringen.",
+      "commissionsStatementCoreActivation": "Dokumentutstedelse forblir stengt til Aipify kan tildele et dokumentnummer."
     }
   }
 }

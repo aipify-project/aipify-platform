@@ -161,6 +161,8 @@ export default async function SalesPartnerCommissionsPage() {
             ...buildCspSettlementsLabels(t),
             title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsTitle"),
             intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsIntro"),
+            emptyTitle: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsEmptyTitle"),
+            emptyBody: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsEmptyBody"),
           }}
           statementLabels={{
             ...buildSettlementStatementLabels(partnersT),
@@ -169,6 +171,9 @@ export default async function SalesPartnerCommissionsPage() {
             ),
             recipientPending: tApp(
               "customerApp.salesPartnerCommercial.approvedSeller.commissionsStatementRecipientPending",
+            ),
+            coreActivation: tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.commissionsStatementCoreActivation",
             ),
           }}
           locale={sectionLocale}
