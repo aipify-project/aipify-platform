@@ -135,6 +135,14 @@ for (const file of [
   "app/app/team/page.tsx",
   "app/app/account/page.tsx",
   "lib/app-portal/render-pages.tsx",
+  "app/app/support-ai-engine/page.tsx",
+  "app/app/self-support-engine/page.tsx",
+  "app/app/settings/support-operations/page.tsx",
+  "app/app/settings/business-dna/page.tsx",
+  "app/app/settings/sales-partner/email-templates/page.tsx",
+  "app/app/settings/sales-partner/branding/page.tsx",
+  "lib/growth-partner-operations-center/section-page.tsx",
+  "lib/reliability-operations-engine/customer-section-page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /HomeKompisHelpButton/);
@@ -154,11 +162,23 @@ for (const file of [
   "app/api/business-dna/knowledge/route.ts",
   "app/api/business-dna/templates/route.ts",
   "app/api/public/sales-partner/seller-commission-terms/route.ts",
+  "app/api/aipify/support-requests/context/route.ts",
+  "app/api/platform/communications/email-studio/route.ts",
+  "app/api/platform-portal/commercial-entitlement/catalog/route.ts",
+  "app/api/platform/language-center/route.ts",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /getLocale/);
   assert.doesNotMatch(source, /\?\? "en"/);
   assert.doesNotMatch(source, /\|\| "en"/);
 }
+
+const supportContextRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-requests/context/route.ts"),
+  "utf8",
+);
+assert.match(supportContextRoute, /LOCALE_COOKIE/);
+assert.doesNotMatch(supportContextRoute, /aipify_locale=/);
+assert.doesNotMatch(supportContextRoute, /return "en"/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

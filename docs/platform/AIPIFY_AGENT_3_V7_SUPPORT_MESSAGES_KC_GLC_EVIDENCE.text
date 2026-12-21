@@ -121,6 +121,8 @@ Support notification copy keeps the stored title when the requested locale has n
 Seller invite mail keeps the branding or session locale and does not invent English when the locale is missing.
 APP team and Account Center open Kompis with the visible page title.
 Support intake, Kompis answer feedback, Business DNA knowledge and templates, and public seller commission terms keep the requested or session locale instead of inventing English.
+APP Support AI, Self Support, Support Operations, Business DNA, seller email templates, seller branding, Growth Partner support, and System Health support open Kompis with the visible page title.
+Support request context, Platform Email Studio, commercial entitlement catalog, and Language Center bilingual preview keep the requested or session locale instead of inventing English. Support request context now reads the canonical locale cookie.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

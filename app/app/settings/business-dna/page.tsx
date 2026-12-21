@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { BusinessDnaAdminPanel } from "@/components/app/settings/BusinessDnaAdminPanel";
 import { PROFILE_STATUSES, RISK_LEVELS, TONE_OF_VOICE } from "@/lib/business-dna-engine";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
@@ -6,8 +7,9 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function BusinessDnaSettingsPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["core"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure"]);
   const t = createTranslator(dict);
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
   const mapKeys = <K extends string>(keys: readonly K[], prefix: string) =>
     Object.fromEntries(keys.map((k) => [k, t(`customerApp.businessDna.${prefix}.${k}`)])) as Record<
@@ -16,6 +18,13 @@ export default async function BusinessDnaSettingsPage() {
     >;
 
   return (
+    <div className="space-y-4">
+      <div className="flex justify-end px-6 pt-6">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t("customerApp.businessDna.title")}`}
+        />
+      </div>
     <BusinessDnaAdminPanel
       labels={{
         title: t("customerApp.businessDna.title"),
@@ -64,5 +73,6 @@ export default async function BusinessDnaSettingsPage() {
         toneOptions: mapKeys(TONE_OF_VOICE, "toneOptions"),
       }}
     />
+    </div>
   );
 }
