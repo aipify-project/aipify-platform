@@ -1881,7 +1881,17 @@
       "commissionTimelinePaidBody": "Wypłata następuje ręcznie po weryfikacji.",
       "commissionsStatementIssueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki numer dokumentu nie zostanie nadany, a podstawa podatkowa zweryfikowana.",
       "commissionsStatementRecipientPending": "Zarejestrowane dane prawne sprzedawcy nie znajdują się w tym zapisie rozliczenia.",
-      "commissionsStatementCoreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu."
+      "commissionsStatementCoreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu.",
+      "customersAttributionTitle": "Powiązani klienci",
+      "customersAttributionIntro": "To klienci powiązani z Twoją relacją sprzedawcy. Powiązanie nie oznacza własności, a późniejszy zakup bezpośredni nie daje prowizji, chyba że pozwalają na to opublikowane warunki programu.",
+      "customersAttributionWindowCol": "Okno polecenia kończy się",
+      "customersAttributionStatusCol": "Okno polecenia",
+      "customersAttributionOpen": "Okno polecenia otwarte",
+      "customersAttributionExpired": "Okno polecenia zakończone",
+      "customersAttributionUnknown": "Okno polecenia niedostępne",
+      "customersAttributionDurationNote": "Okno polecenia między kliknięciem a pierwszą konwersją nie jest tym samym co czas powiązania klienta przy późniejszych zakupach. Czas późniejszych zakupów jest pokazywany dopiero po opublikowaniu go przez program.",
+      "customersAttributionNoSaleYet": "Brak sprzedaży",
+      "customersAttributionEmpty": "Powiązani klienci są pokazani powyżej. Kwalifikowana sprzedaż pojawi się na liście poniżej, gdy zostaną spełnione opublikowane warunki produktu."
     },
     "futurePurchaseCommission": {
       "title": "Prowizja od przyszłych zakupów",
@@ -1912,7 +1922,7 @@
       "statusInvalid": "Nieprawidłowa polityka",
       "invalidBody": "Zapisana polityka przyszłych zakupów jest nieprawidłowa. Nowe przyszłe prawa do prowizji pozostają zamknięte, dopóki nie zostanie opublikowany prawidłowy model.",
       "writerPendingTitle": "Ustawienia przyszłych zakupów nie są jeszcze zapisane",
-      "writerPendingBody": "Możesz przejrzeć cztery modele. Zapis pozostaje zamknięty, dopóki chroniona aktualizacja nie zostanie zatwierdzona i zastosowana. Istniejące zatwierdzone warunki pozostają bez zmian.",
+      "writerPendingBody": "Możesz przejrzeć cztery modele. Zapis pozostaje zamknięty, dopóki to ustawienie nie będzie mogło zostać zapisane. Istniejące zatwierdzone warunki pozostają bez zmian.",
       "durationBody": "Czas przypisania klienta jest oddzielony od okna polecenia między kliknięciem a pierwszą konwersją. Nie należy traktować ich jako tego samego okresu.",
       "durationNotConfigured": "Nie skonfigurowano",
       "durationOpenEnded": "Ciągłe przypisanie bez daty końcowej",

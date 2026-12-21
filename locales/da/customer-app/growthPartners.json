@@ -2287,7 +2287,17 @@
       "commissionTimelinePaidBody": "Udbetaling sker manuelt efter gennemgang.",
       "commissionsStatementIssueBlocked": "Et nummereret dokument forbliver utilgængeligt, indtil dokumentnummeret er tildelt og skattegrundlaget er verificeret.",
       "commissionsStatementRecipientPending": "Sælgerens registrerede juridiske oplysninger ligger ikke på denne afregningspost.",
-      "commissionsStatementCoreActivation": "Dokumentudstedelse forbliver lukket, indtil Aipify kan tildele et dokumentnummer."
+      "commissionsStatementCoreActivation": "Dokumentudstedelse forbliver lukket, indtil Aipify kan tildele et dokumentnummer.",
+      "customersAttributionTitle": "Tilknyttede kunder",
+      "customersAttributionIntro": "Dette er kunder knyttet til dit sælgerforhold. En tilknytning er ikke ejerskab, og et senere direkte køb giver ikke provision, medmindre de offentliggjorte programvilkår tillader det.",
+      "customersAttributionWindowCol": "Henvisningsvindue slutter",
+      "customersAttributionStatusCol": "Henvisningsvindue",
+      "customersAttributionOpen": "Henvisningsvindue åbent",
+      "customersAttributionExpired": "Henvisningsvindue afsluttet",
+      "customersAttributionUnknown": "Henvisningsvindue ikke tilgængeligt",
+      "customersAttributionDurationNote": "Henvisningsvinduet mellem et klik og den første konvertering er ikke det samme som kundetilknytningens varighed for senere køb. Varighed for senere køb vises først, når programmet har offentliggjort den.",
+      "customersAttributionNoSaleYet": "Intet salg endnu",
+      "customersAttributionEmpty": "Tilknyttede kunder vises ovenfor. Et kvalificeret salg vises på listen nedenfor, når de offentliggjorte produktvilkår er opfyldt."
     },
     "futurePurchaseCommission": {
       "title": "Provision ved fremtidige køb",
@@ -2318,7 +2328,7 @@
       "statusInvalid": "Ugyldig politik",
       "invalidBody": "Den gemte politik for fremtidige køb er ugyldig. Nye fremtidige provisionsrettigheder forbliver lukket, indtil en gyldig model er offentliggjort.",
       "writerPendingTitle": "Indstillingerne for fremtidige køb er ikke gemt endnu",
-      "writerPendingBody": "Du kan gennemgå de fire modeller. Gemning forbliver lukket, indtil den beskyttede opdatering er godkendt og lagt ind. Eksisterende godkendte vilkår ændres ikke.",
+      "writerPendingBody": "Du kan gennemgå de fire modeller. Gemning forbliver lukket, indtil denne indstilling kan gemmes. Eksisterende godkendte vilkår ændres ikke.",
       "durationBody": "Kundetilknytningens varighed er adskilt fra henvisningsvinduet mellem klik og første konvertering. De må ikke behandles som samme periode.",
       "durationNotConfigured": "Ikke konfigureret",
       "durationOpenEnded": "Løbende tilknytning uden slutdato",

@@ -47,6 +47,9 @@ assert.match(read("app/app/sales-partner/leads/page.tsx"), /buildAppSellerEmptyM
 assert.doesNotMatch(read("app/app/sales-partner/leads/page.tsx"), /buildSectionHero/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /renderAppSellerSection/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /customersQualificationNote/);
+assert.match(read("app/app/sales-partner/customers/page.tsx"), /customersAttributionDurationNote/);
+assert.match(read("app/api/certified-sales-partner/customers/route.ts"), /attributed_customers/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"), /attributionDurationNote/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /hideHeader/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /buildAppSellerEmptyModel/);
 assert.doesNotMatch(read("app/app/sales-partner/customers/page.tsx"), /buildSectionHero/);

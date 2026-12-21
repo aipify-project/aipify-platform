@@ -42,6 +42,36 @@ export default async function SalesPartnerCustomersPage() {
       labels.qualificationNote = tApp(
         "customerApp.salesPartnerCommercial.approvedSeller.customersQualificationNote",
       );
+      labels.attributionTitle = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionTitle",
+      );
+      labels.attributionIntro = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionIntro",
+      );
+      labels.attributionWindowCol = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionWindowCol",
+      );
+      labels.attributionStatusCol = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionStatusCol",
+      );
+      labels.attributionOpen = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionOpen",
+      );
+      labels.attributionExpired = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionExpired",
+      );
+      labels.attributionUnknown = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionUnknown",
+      );
+      labels.attributionDurationNote = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionDurationNote",
+      );
+      labels.attributionNoSaleYet = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionNoSaleYet",
+      );
+      labels.attributionEmpty = tApp(
+        "customerApp.salesPartnerCommercial.approvedSeller.customersAttributionEmpty",
+      );
       labels.registeredCol = tApp(
         "customerApp.salesPartnerCommercial.approvedSeller.customersRegisteredCol",
       );

@@ -2287,7 +2287,17 @@
       "commissionTimelinePaidBody": "Utbetalning sker manuellt efter granskning.",
       "commissionsStatementIssueBlocked": "Ett numrerat dokument förblir otillgängligt tills dokumentnumret är tilldelat och skatteunderlaget är verifierat.",
       "commissionsStatementRecipientPending": "Säljarens registrerade juridiska uppgifter finns inte på den här avräkningsposten.",
-      "commissionsStatementCoreActivation": "Dokumentutfärdande förblir stängt tills Aipify kan tilldela ett dokumentnummer."
+      "commissionsStatementCoreActivation": "Dokumentutfärdande förblir stängt tills Aipify kan tilldela ett dokumentnummer.",
+      "customersAttributionTitle": "Kopplade kunder",
+      "customersAttributionIntro": "Det här är kunder kopplade till ditt säljarförhållande. En koppling är inte ägande, och ett senare direktköp ger inte provision om inte de publicerade programvillkoren tillåter det.",
+      "customersAttributionWindowCol": "Hänvisningsfönstret slutar",
+      "customersAttributionStatusCol": "Hänvisningsfönster",
+      "customersAttributionOpen": "Hänvisningsfönster öppet",
+      "customersAttributionExpired": "Hänvisningsfönster avslutat",
+      "customersAttributionUnknown": "Hänvisningsfönster inte tillgängligt",
+      "customersAttributionDurationNote": "Hänvisningsfönstret mellan ett klick och den första konverteringen är inte samma sak som kundkopplingens giltighet för senare köp. Giltighet för senare köp visas först när programmet har publicerat den.",
+      "customersAttributionNoSaleYet": "Ingen försäljning ännu",
+      "customersAttributionEmpty": "Kopplade kunder visas ovan. En kvalificerad försäljning visas i listan nedan när de publicerade produktvillkoren är uppfyllda."
     },
     "futurePurchaseCommission": {
       "title": "Provision vid framtida köp",
@@ -2318,7 +2328,7 @@
       "statusInvalid": "Ogiltig policy",
       "invalidBody": "Den sparade policyn för framtida köp är ogiltig. Nya framtida provisionsrättigheter förblir stängda tills en giltig modell publiceras.",
       "writerPendingTitle": "Inställningarna för framtida köp är inte sparade ännu",
-      "writerPendingBody": "Du kan granska de fyra modellerna. Sparande förblir stängt tills den skyddade uppdateringen är godkänd och införd. Befintliga godkända villkor ändras inte.",
+      "writerPendingBody": "Du kan granska de fyra modellerna. Sparande förblir stängt tills den här inställningen kan lagras. Befintliga godkända villkor ändras inte.",
       "durationBody": "Kundkopplingens giltighetstid är skild från hänvisningsfönstret mellan klick och första konvertering. De ska inte behandlas som samma period.",
       "durationNotConfigured": "Inte konfigurerad",
       "durationOpenEnded": "Löpande koppling utan slutdatum",

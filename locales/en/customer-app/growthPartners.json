@@ -2286,7 +2286,17 @@
       "commissionTimelinePaidBody": "Payout is manual after review.",
       "commissionsStatementIssueBlocked": "A numbered document stays unavailable until the document number is assigned and the tax basis is verified.",
       "commissionsStatementRecipientPending": "The seller's registered legal details are not on this settlement record.",
-      "commissionsStatementCoreActivation": "Document issuing stays closed until Aipify can assign a document number."
+      "commissionsStatementCoreActivation": "Document issuing stays closed until Aipify can assign a document number.",
+      "customersAttributionTitle": "Linked customers",
+      "customersAttributionIntro": "These are customers linked to your seller relationship. A link is not ownership, and a later direct purchase does not earn commission unless the published program terms allow it.",
+      "customersAttributionWindowCol": "Referral window ends",
+      "customersAttributionStatusCol": "Referral window",
+      "customersAttributionOpen": "Referral window open",
+      "customersAttributionExpired": "Referral window ended",
+      "customersAttributionUnknown": "Referral window not available",
+      "customersAttributionDurationNote": "The referral window between a click and the first conversion is not the same as customer-attribution duration for later purchases. Later-purchase duration is shown only after the program publishes it.",
+      "customersAttributionNoSaleYet": "No sale yet",
+      "customersAttributionEmpty": "Linked customers are shown above. A qualified sale appears in the list below when the published product terms are met."
     },
     "futurePurchaseCommission": {
       "title": "Commission on future purchases",
@@ -2317,7 +2327,7 @@
       "statusInvalid": "Invalid policy",
       "invalidBody": "The stored future-purchase policy is invalid. New future commission rights stay closed until a valid model is published.",
       "writerPendingTitle": "Future-purchase settings are not saved yet",
-      "writerPendingBody": "You can review the four models. Saving stays closed until the protected update is approved and applied. Existing approved terms stay unchanged.",
+      "writerPendingBody": "You can review the four models. Saving stays closed until this setting can be stored. Existing approved terms stay unchanged.",
       "durationBody": "Customer-attribution duration is separate from the referral window between a click and the first conversion. Do not treat them as the same period.",
       "durationNotConfigured": "Not configured",
       "durationOpenEnded": "Ongoing attribution without an end date",

@@ -148,6 +148,16 @@ const admin = readFileSync(
 );
 assert.match(admin, /SalesPartnerFuturePurchaseCommissionSection/);
 
+const section = readFileSync(
+  join(
+    root,
+    "components/app/sales-partner-commercial/SalesPartnerFuturePurchaseCommissionSection.tsx",
+  ),
+  "utf8",
+);
+assert.match(section, /disabled=\{saving \|\| !coreReady\}/);
+assert.match(section, /if \(!coreReady\)/);
+
 const appApi = readFileSync(
   join(root, "app/api/app/sales-partner/future-purchase-commission/route.ts"),
   "utf8",
@@ -177,7 +187,7 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
     readFileSync(join(root, `locales/${locale}/customer-app/growthPartners.json`), "utf8"),
   ) as {
     salesPartnerCommercial?: {
-      futurePurchaseCommission?: { title?: string };
+      futurePurchaseCommission?: { title?: string; writerPendingBody?: string };
       sellerCommissionTerms?: { kompisPrompt?: string };
       approvedSeller?: {
         customersQualificationNote?: string;
@@ -187,7 +197,13 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
     };
   };
   assert.ok(dict.salesPartnerCommercial?.futurePurchaseCommission?.title);
+  assert.ok(dict.salesPartnerCommercial?.futurePurchaseCommission?.writerPendingBody);
+  assert.doesNotMatch(
+    dict.salesPartnerCommercial?.futurePurchaseCommission?.writerPendingBody ?? "",
+    /protected update|beskyttet|skyddade|beskyttede|chronion|захищене|protegida|Core|SQL/i,
+  );
   assert.ok(dict.salesPartnerCommercial?.approvedSeller?.customersQualificationNote);
+  assert.ok(dict.salesPartnerCommercial?.approvedSeller?.customersAttributionDurationNote);
   assert.ok(dict.salesPartnerCommercial?.approvedSeller?.commissionRenewalsBody);
   assert.ok(dict.salesPartnerCommercial?.approvedSeller?.commissionHeroSupport);
   assert.ok(dict.salesPartnerCommercial?.sellerCommissionTerms?.kompisPrompt);

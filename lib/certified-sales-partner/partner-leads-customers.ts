@@ -31,6 +31,8 @@ export type CspCustomerRow = {
 
 export type CspLeadStage = "converted" | "window_open" | "window_expired" | "unknown";
 
+export type CspReferralWindowStatus = "open" | "expired" | "unknown";
+
 export type CspCommissionQualification =
   | "awaiting_second_payment"
   | "being_verified"
@@ -81,6 +83,23 @@ export function parseCspLeadRows(payload: unknown): CspLeadRow[] {
   });
 }
 
+/** Attributed customer portfolio. Never reads organisation ids or private contact data. */
+export function parseCspAttributedCustomerRows(payload: unknown): CspLeadRow[] {
+  return list(payload, "attributed_customers").map((item) => {
+    const r = rec(item);
+    return {
+      id: s(r.id),
+      linkCode: s(r.link_code),
+      channel: s(r.channel),
+      attributedAt: s(r.attributed_at),
+      registeredAt: s(r.registered_at),
+      windowExpiresAt: s(r.window_expires_at),
+      productKey: s(r.product_key),
+      saleStatus: s(r.sale_status),
+    };
+  });
+}
+
 /** Partner-visible sale columns only — no payment method, invoice or customer organisation data. */
 export function parseCspCustomerRows(payload: unknown): CspCustomerRow[] {
   return list(payload, "customers").map((item) => {
@@ -104,10 +123,24 @@ export function parseCspCustomerRows(payload: unknown): CspCustomerRow[] {
  */
 export function deriveCspLeadStage(row: CspLeadRow, now: Date = new Date()): CspLeadStage {
   if (row.saleStatus !== null) return "converted";
-  if (!row.windowExpiresAt) return "unknown";
-  const expires = new Date(row.windowExpiresAt).getTime();
+  const windowStatus = deriveCspReferralWindowStatus(row.windowExpiresAt, now);
+  if (windowStatus === "open") return "window_open";
+  if (windowStatus === "expired") return "window_expired";
+  return "unknown";
+}
+
+/**
+ * Referral-window validity from Core `window_expires_at`.
+ * This is not customer-attribution duration for later direct purchases.
+ */
+export function deriveCspReferralWindowStatus(
+  windowExpiresAt: string | null,
+  now: Date = new Date(),
+): CspReferralWindowStatus {
+  if (!windowExpiresAt) return "unknown";
+  const expires = new Date(windowExpiresAt).getTime();
   if (Number.isNaN(expires)) return "unknown";
-  return expires > now.getTime() ? "window_open" : "window_expired";
+  return expires > now.getTime() ? "open" : "expired";
 }
 
 /**

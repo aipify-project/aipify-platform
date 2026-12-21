@@ -1767,7 +1767,17 @@
       "commissionTimelinePaidBody": "El pago se realiza de forma manual después de la revisión.",
       "commissionsStatementIssueBlocked": "Un documento numerado permanece no disponible hasta que se asigne el número de documento y se verifique la base fiscal.",
       "commissionsStatementRecipientPending": "Los datos legales registrados del vendedor no figuran en este registro de liquidación.",
-      "commissionsStatementCoreActivation": "La emisión del documento permanece cerrada hasta que Aipify pueda asignar un número de documento."
+      "commissionsStatementCoreActivation": "La emisión del documento permanece cerrada hasta que Aipify pueda asignar un número de documento.",
+      "customersAttributionTitle": "Clientes vinculados",
+      "customersAttributionIntro": "Estos son clientes vinculados a su relación de vendedor. Un vínculo no es propiedad, y una compra directa posterior no genera comisión salvo que las condiciones publicadas del programa lo permitan.",
+      "customersAttributionWindowCol": "La ventana de recomendación termina",
+      "customersAttributionStatusCol": "Ventana de recomendación",
+      "customersAttributionOpen": "Ventana de recomendación abierta",
+      "customersAttributionExpired": "Ventana de recomendación finalizada",
+      "customersAttributionUnknown": "Ventana de recomendación no disponible",
+      "customersAttributionDurationNote": "La ventana de recomendación entre un clic y la primera conversión no es lo mismo que la duración de la atribución del cliente para compras posteriores. La duración de compras posteriores se muestra solo cuando el programa la publica.",
+      "customersAttributionNoSaleYet": "Aún no hay venta",
+      "customersAttributionEmpty": "Los clientes vinculados se muestran arriba. Una venta cualificada aparece en la lista inferior cuando se cumplen las condiciones publicadas del producto."
     },
     "futurePurchaseCommission": {
       "title": "Comisión por compras futuras",
@@ -1798,7 +1808,7 @@
       "statusInvalid": "Política no válida",
       "invalidBody": "La política almacenada de compras futuras no es válida. Los nuevos derechos futuros de comisión permanecen cerrados hasta que se publique un modelo válido.",
       "writerPendingTitle": "Los ajustes de compras futuras aún no se han guardado",
-      "writerPendingBody": "Puede revisar los cuatro modelos. El guardado permanece cerrado hasta que se apruebe y aplique la actualización protegida. Las condiciones ya aprobadas no cambian.",
+      "writerPendingBody": "Puede revisar los cuatro modelos. El guardado permanece cerrado hasta que este ajuste pueda almacenarse. Las condiciones ya aprobadas no cambian.",
       "durationBody": "La duración de la atribución del cliente es distinta de la ventana de referencia entre el clic y la primera conversión. No deben tratarse como el mismo periodo.",
       "durationNotConfigured": "No configurado",
       "durationOpenEnded": "Atribución continua sin fecha de fin",

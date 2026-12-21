@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   cspProductDisplayName,
   cspProductDisplayNameMap,
@@ -9,12 +9,16 @@ import {
   CSP_COMMISSION_QUALIFICATIONS,
   cspPaidPeriodProgress,
   deriveCspCommissionQualification,
+  deriveCspReferralWindowStatus,
   filterCspCustomerRows,
+  parseCspAttributedCustomerRows,
   parseCspCustomerRows,
   uniqueCspCurrencies,
   uniqueCspProductKeys,
   type CspCommissionQualification,
   type CspCustomerRow,
+  type CspLeadRow,
+  type CspReferralWindowStatus,
 } from "@/lib/certified-sales-partner/partner-leads-customers";
 import {
   CARD,
@@ -26,18 +30,28 @@ import {
   Pill,
   TD,
   TH,
-  useCspList,
   type CspStatusLabels,
 } from "./CertifiedSalesPartnerPortalPanels";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
 import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
+import { readCspResponse } from "@/lib/certified-sales-partner/ui-support";
 
 export type CspCustomersLabels = {
   title: string;
   intro: string;
   qualificationNote: string;
+  attributionTitle: string;
+  attributionIntro: string;
+  attributionWindowCol: string;
+  attributionStatusCol: string;
+  attributionOpen: string;
+  attributionExpired: string;
+  attributionUnknown: string;
+  attributionDurationNote: string;
+  attributionNoSaleYet: string;
+  attributionEmpty: string;
   searchLabel: string;
   searchPlaceholder: string;
   filterLabel: string;
@@ -106,13 +120,43 @@ export function CertifiedSalesPartnerCustomersPanel({
   const [currency, setCurrency] = useState<string>("all");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
-  const { state, reload } = useCspList<CspCustomerRow>(
-    "/api/certified-sales-partner/customers",
-    parseCspCustomerRows,
-    portal !== null,
-  );
+  const [reloadNonce, setReloadNonce] = useState(0);
+  const [state, setState] = useState<
+    | { phase: "loading" }
+    | { phase: "error" }
+    | { phase: "ready"; rows: CspCustomerRow[]; attributed: CspLeadRow[] }
+  >({ phase: "loading" });
+  const reload = () => setReloadNonce((n) => n + 1);
+
+  useEffect(() => {
+    if (portal === null) return;
+    let cancelled = false;
+    setState({ phase: "loading" });
+    (async () => {
+      try {
+        const res = await fetch("/api/certified-sales-partner/customers", { cache: "no-store" });
+        const outcome = await readCspResponse(res);
+        if (cancelled) return;
+        if (outcome.kind !== "ready") {
+          setState({ phase: "error" });
+          return;
+        }
+        setState({
+          phase: "ready",
+          rows: parseCspCustomerRows(outcome.body),
+          attributed: parseCspAttributedCustomerRows(outcome.body),
+        });
+      } catch {
+        if (!cancelled) setState({ phase: "error" });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [portal, reloadNonce]);
 
   const rows = state.phase === "ready" ? state.rows : [];
+  const attributed = state.phase === "ready" ? state.attributed : [];
   const visible = useMemo(
     () =>
       filterCspCustomerRows(rows, {
@@ -148,17 +192,71 @@ export function CertifiedSalesPartnerCustomersPanel({
         </>
       )}
       <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.qualificationNote}</p>
+      <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.attributionDurationNote}</p>
 
       <div className="mt-4">
         {state.phase === "loading" ? <AipifyLoader centered /> : null}
         {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
 
-        {state.phase === "ready" && rows.length === 0 ? (
+        {state.phase === "ready" && attributed.length > 0 ? (
+          <div className="mb-5 space-y-3">
+            <h3 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">{labels.attributionTitle}</h3>
+            <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.attributionIntro}</p>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-[color:var(--aipify-border)]">
+                <thead>
+                  <tr>
+                    <th className={TH}>{labels.registeredCol}</th>
+                    <th className={TH}>{labels.attributionWindowCol}</th>
+                    <th className={TH}>{labels.attributionStatusCol}</th>
+                    <th className={TH}>{labels.productCol}</th>
+                    <th className={TH}>{labels.statusCol}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[color:var(--aipify-border)]">
+                  {attributed.map((row, index) => {
+                    const windowStatus: CspReferralWindowStatus = deriveCspReferralWindowStatus(row.windowExpiresAt);
+                    const windowLabel =
+                      windowStatus === "open"
+                        ? labels.attributionOpen
+                        : windowStatus === "expired"
+                          ? labels.attributionExpired
+                          : labels.attributionUnknown;
+                    return (
+                      <tr key={row.id ?? index}>
+                        <td className={TD}>{formatDate(row.attributedAt ?? row.registeredAt, locale, false, labels.unavailable)}</td>
+                        <td className={TD}>{formatDate(row.windowExpiresAt, locale, false, labels.unavailable)}</td>
+                        <td className={TD}>
+                          <Pill kind={windowStatus === "open" ? "ok" : windowStatus === "expired" ? "warn" : "info"}>
+                            {windowLabel}
+                          </Pill>
+                        </td>
+                        <td className={TD}>
+                          {(row.productKey && (productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                            labels.attributionNoSaleYet}
+                        </td>
+                        <td className={TD}>
+                          {row.saleStatus ? lookup(labels.saleStatus, row.saleStatus) : labels.attributionNoSaleYet}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : null}
+
+        {state.phase === "ready" && rows.length === 0 && attributed.length === 0 ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
             <EmptyState title={labels.emptyTitle} body={labels.emptyBody} cta={labels.emptyCta} href="/app/sales-partner/links" />
           )
+        ) : null}
+
+        {state.phase === "ready" && rows.length === 0 && attributed.length > 0 ? (
+          <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.attributionEmpty}</p>
         ) : null}
 
         {state.phase === "ready" && rows.length > 0 ? (

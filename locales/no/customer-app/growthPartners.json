@@ -2287,7 +2287,17 @@
       "commissionTimelinePaidBody": "Utbetaling skjer manuelt etter gjennomgang.",
       "commissionsStatementIssueBlocked": "Et nummerert dokument forblir utilgjengelig til dokumentnummeret er tildelt og skattegrunnlaget er verifisert.",
       "commissionsStatementRecipientPending": "Selgerens registrerte juridiske opplysninger ligger ikke på denne oppgjørsregistreringen.",
-      "commissionsStatementCoreActivation": "Dokumentutstedelse forblir stengt til Aipify kan tildele et dokumentnummer."
+      "commissionsStatementCoreActivation": "Dokumentutstedelse forblir stengt til Aipify kan tildele et dokumentnummer.",
+      "customersAttributionTitle": "Tilknyttede kunder",
+      "customersAttributionIntro": "Dette er kunder knyttet til selgerforholdet ditt. En tilknytning er ikke eierskap, og et senere direkte kjøp gir ikke provisjon med mindre de publiserte programvilkårene tillater det.",
+      "customersAttributionWindowCol": "Henvisningsvindu slutter",
+      "customersAttributionStatusCol": "Henvisningsvindu",
+      "customersAttributionOpen": "Henvisningsvindu åpent",
+      "customersAttributionExpired": "Henvisningsvindu avsluttet",
+      "customersAttributionUnknown": "Henvisningsvindu ikke tilgjengelig",
+      "customersAttributionDurationNote": "Henvisningsvinduet mellom et klikk og første konvertering er ikke det samme som kundetilknytningens varighet for senere kjøp. Varighet for senere kjøp vises først når programmet har publisert den.",
+      "customersAttributionNoSaleYet": "Ingen salg ennå",
+      "customersAttributionEmpty": "Tilknyttede kunder vises over. Et kvalifisert salg vises i listen under når de publiserte produktvilkårene er oppfylt."
     },
     "futurePurchaseCommission": {
       "title": "Provisjon ved fremtidige kjøp",
@@ -2318,7 +2328,7 @@
       "statusInvalid": "Ugyldig policy",
       "invalidBody": "Den lagrede policyen for fremtidige kjøp er ugyldig. Nye fremtidige provisjonsrettigheter forblir stengt til en gyldig modell er publisert.",
       "writerPendingTitle": "Innstillingene for fremtidige kjøp er ikke lagret ennå",
-      "writerPendingBody": "Du kan se de fire modellene. Lagring forblir stengt til den beskyttede oppdateringen er godkjent og lagt inn. Gjeldende godkjente vilkår endres ikke.",
+      "writerPendingBody": "Du kan se de fire modellene. Lagring forblir stengt til denne innstillingen kan lagres. Gjeldende godkjente vilkår endres ikke.",
       "durationBody": "Varigheten på kundetilknytningen er atskilt fra henvisningsvinduet mellom klikk og første konvertering. De skal ikke behandles som samme periode.",
       "durationNotConfigured": "Ikke konfigurert",
       "durationOpenEnded": "Løpende tilknytning uten sluttdato",

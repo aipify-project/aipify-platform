@@ -114,6 +114,10 @@ export function SalesPartnerFuturePurchaseCommissionSection({
           : labels.futurePurchaseStatusNotConfigured;
 
   async function onSave() {
+    if (!coreReady) {
+      setNotice(labels.futurePurchaseWriterPendingBody);
+      return;
+    }
     if (!selected) {
       setNotice(labels.futurePurchaseSelectRequired);
       return;
@@ -353,7 +357,7 @@ export function SalesPartnerFuturePurchaseCommissionSection({
         <button
           type="button"
           onClick={() => void onSave()}
-          disabled={saving}
+          disabled={saving || !coreReady}
           className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-3 text-sm font-medium text-white disabled:opacity-60"
         >
           {labels.futurePurchaseSaveDraft}
