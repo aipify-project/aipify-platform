@@ -46,14 +46,18 @@ export function GrowthPartnerEconomyPanel({ labels }: Props) {
     if (overviewRes.ok) {
       setData(parseEconomyOverview(await overviewRes.json()));
     } else {
-      setError(labels.accessDenied);
+      setError(
+        overviewRes.status === 401 || overviewRes.status === 403
+          ? labels.accessDenied
+          : labels.unavailable,
+      );
       setData(null);
     }
     if (salesRes.ok) setSales(parseEconomySales(await salesRes.json()));
     if (commRes.ok) setCommissions(parseEconomyCommissions(await commRes.json()));
     if (invRes.ok) setInvoices(parseEconomyInvoices(await invRes.json()));
     setLoading(false);
-  }, [labels.accessDenied]);
+  }, [labels.accessDenied, labels.unavailable]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- data fetch
@@ -124,7 +128,16 @@ export function GrowthPartnerEconomyPanel({ labels }: Props) {
     return (
       <div className="mx-auto max-w-6xl space-y-4">
         <Link href="/partners" className="text-sm font-medium text-emerald-700 hover:underline">← Partners</Link>
-        <p className="text-slate-600">{labels.accessDenied}</p>
+        <p className="text-slate-600">{error}</p>
+        {error === labels.unavailable ? (
+          <button
+            type="button"
+            onClick={() => void load()}
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            {labels.retry}
+          </button>
+        ) : null}
       </div>
     );
   }

@@ -43,6 +43,18 @@ assert.doesNotMatch(
 );
 assert.match(
   read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
+  /labels\.accessDenied/,
+);
+assert.match(
+  read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
+  /labels\.unavailable/,
+);
+assert.match(
+  read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
+  /labels\.retry/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/GrowthPartnerEconomyPanel.tsx"),
   /setError\(labels\.accessDenied\)/,
 );
 

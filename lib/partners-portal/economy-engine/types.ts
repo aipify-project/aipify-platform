@@ -94,6 +94,8 @@ export type GrowthPartnerEconomyLabels = {
   norwayGuidance: string;
   brregLink: string;
   accessDenied: string;
+  unavailable: string;
+  retry: string;
   sections: {
     overview: string;
     salesHistory: string;
