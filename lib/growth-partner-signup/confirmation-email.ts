@@ -504,8 +504,24 @@ export async function notifyGpAdminsOfNewApplication(input: {
   const recruiting =
     (input.recruitingCompanyName ?? "").trim().slice(0, 200) ||
     (programKind === "aipify_public" ? "Aipify Group AS" : "Recruiting company");
-  const adminLocale = resolveGpSellerEmailLocale(input.locale ?? "en");
-  const adminCopyLocale = hasGpSellerEmailCopy(adminLocale) ? adminLocale : "en";
+  const adminLocale = resolveGpSellerEmailLocale(input.locale);
+  if (!hasGpSellerEmailCopy(adminLocale)) {
+    const history = [
+      recordSellerEmailDeliveryEvent({
+        kind: "admin_new_application",
+        status: "locale_unavailable",
+        idempotencyKey: `gp-admin_new_application-${input.applicationReference}-locale`,
+        recipientCount: recipients.length,
+      }),
+    ];
+    return {
+      outcome: "locale_unavailable",
+      recipientCount: recipients.length,
+      source: resolution.source,
+      adminOk: false,
+      history,
+    };
+  }
 
   let worst: GpSellerEmailDeliveryOutcome = "accepted";
   const history: SellerEmailDeliveryEvent[] = [];
@@ -514,7 +530,7 @@ export async function notifyGpAdminsOfNewApplication(input: {
     const { outcome, providerId } = await deliverGpSellerConfirmationEmail({
       kind: "admin_new_application",
       to,
-      locale: adminCopyLocale,
+      locale: adminLocale,
       vars: {
         recruitingCompany: recruiting,
         applicationReference: input.applicationReference,

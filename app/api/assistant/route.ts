@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { buildAssistantTurn } from "@/lib/assistant-memory/conversation";
 import { isAipifyKnowledgeQuestion } from "@/lib/aipify/knowledge/detection";
 import { isDeveloperKnowledgeQuestion } from "@/lib/aipify/knowledge/developer-detection";
-import { DEVELOPER_LOW_CONFIDENCE_NOTE } from "@/lib/aipify/knowledge/developer-guidance";
+import { developerLowConfidenceNote } from "@/lib/aipify/knowledge/developer-guidance";
 import { parseKnowledgeAnswer } from "@/lib/aipify/knowledge/parse";
 import { adaptReplyToIdentity } from "@/lib/identity-engine/adapt";
 import { parseIdentityCenter } from "@/lib/identity-engine/parse";
@@ -247,9 +247,10 @@ export async function POST(request: Request) {
             confidenceLevel: "low",
           });
 
+          const developerNote = developerLowConfidenceNote(locale);
           const lowConfidenceReply =
-            useDeveloperKnowledge && parsed.should_escalate
-              ? `${reply}\n\n${DEVELOPER_LOW_CONFIDENCE_NOTE}`
+            useDeveloperKnowledge && parsed.should_escalate && developerNote
+              ? `${reply}\n\n${developerNote}`
               : reply;
 
           return NextResponse.json({

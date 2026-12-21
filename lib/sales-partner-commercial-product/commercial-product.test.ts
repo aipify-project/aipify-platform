@@ -74,6 +74,14 @@ assert.equal(missingLocales.ok, true);
 if (missingLocales.ok) {
   assert.deepEqual(missingLocales.value.programLocales, ["en", "no", "sv", "da", "pl", "uk", "es"]);
 }
+const missingDefaultLocale = validateSalesPartnerWhiteLabel({
+  ...branding,
+  defaultLocale: undefined,
+});
+assert.equal(missingDefaultLocale.ok, false);
+if (!missingDefaultLocale.ok) {
+  assert.ok(missingDefaultLocale.issues.includes("default_locale_not_in_program"));
+}
 const invalid = validateSalesPartnerWhiteLabel({ ...branding, primaryColor: "bad" });
 assert.equal(invalid.ok, false);
 if (!invalid.ok) assert.ok(invalid.issues.includes("invalid_primary_color"));

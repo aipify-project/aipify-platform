@@ -128,7 +128,7 @@ export function SalesPartnerSellerSalesProductsPanel({
   certificationStatusByProductKey = {},
   aipifyLifecycle = "fully_eligible",
   authorizedCompanies = [],
-  locale = "en",
+  locale = "",
   commissionVisible = true,
 }: Props) {
   const companyNav = useMemo(

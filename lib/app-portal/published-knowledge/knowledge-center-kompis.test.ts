@@ -283,6 +283,8 @@ assert.doesNotMatch(assistantRoute, /Saved\. I'll help you remember/);
 assert.doesNotMatch(assistantRoute, /Added to your calendar/);
 assert.doesNotMatch(assistantRoute, /Your goal is set/);
 assert.doesNotMatch(assistantRoute, /Focus mode is on/);
+assert.match(assistantRoute, /developerLowConfidenceNote\(locale\)/);
+assert.doesNotMatch(assistantRoute, /DEVELOPER_LOW_CONFIDENCE_NOTE/);
 
 for (const file of [
   "app/app/assistant/page.tsx",
@@ -349,6 +351,10 @@ for (const file of [
   "app/app/platform/integrations/page.tsx",
   "app/app/website/page-studio/page.tsx",
   "app/app/billing/profile/page.tsx",
+  "app/app/growth-partner/business-planning/page.tsx",
+  "app/app/growth-partner/campaigns/page.tsx",
+  "app/app/growth-partner/core-values/page.tsx",
+  "app/app/growth-partner/marketing/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /wrapAssistantPageWithKompis/);
@@ -388,6 +394,8 @@ const sellerConfirmation = readFileSync(
   "utf8",
 );
 assert.match(sellerConfirmation, /Missing or malformed tags stay empty/);
+assert.doesNotMatch(sellerConfirmation, /input\.locale \?\? "en"/);
+assert.doesNotMatch(sellerConfirmation, /hasGpSellerEmailCopy\(adminLocale\) \? adminLocale : "en"/);
 
 const recruitmentPreview = readFileSync(
   join(process.cwd(), "app/app/sales-partner/recruitment/preview/page.tsx"),
@@ -423,5 +431,47 @@ const cspAdminNotify = readFileSync(
 );
 assert.doesNotMatch(cspAdminNotify, /input\.locale \?\? "en"/);
 assert.match(cspAdminNotify, /locale: input\.locale \?\? ""/);
+
+const brandingRoute = readFileSync(
+  join(process.cwd(), "app/api/app/sales-partner/branding/route.ts"),
+  "utf8",
+);
+assert.doesNotMatch(brandingRoute, /default_locale \?\? "en"/);
+assert.match(brandingRoute, /storedDefaultLocale \|\| programLocales\[0\] \|\| ""/);
+assert.doesNotMatch(brandingRoute, /: \["en"\]/);
+assert.doesNotMatch(brandingRoute, /: "en"/);
+assert.match(brandingRoute, /defaultSalesPartnerWhiteLabel\(\)\.programLocales/);
+
+const sellerFamilyTitle = readFileSync(
+  join(process.cwd(), "lib/sales-partner-commercial-product/seller-sales-products.ts"),
+  "utf8",
+);
+assert.doesNotMatch(sellerFamilyTitle, /entry\.copy\.en\?\.title/);
+assert.match(sellerFamilyTitle, /cspProductDisplayNameForLocale/);
+assert.match(sellerFamilyTitle, /matchCustomerActiveLocale\(locale\)/);
+assert.doesNotMatch(sellerFamilyTitle, /input\.locale \?\? "en"/);
+assert.doesNotMatch(sellerFamilyTitle, /pricePerMonthSuffix \?\? "\/mo"/);
+assert.doesNotMatch(sellerFamilyTitle, /pricePerYearSuffix \?\? "\/yr"/);
+
+const sellerCatalogLoad = readFileSync(
+  join(process.cwd(), "lib/sales-partner-commercial-product/seller-aipify-catalog-load.ts"),
+  "utf8",
+);
+assert.doesNotMatch(sellerCatalogLoad, /entry\?\.copy\.en\?\.title/);
+assert.match(sellerCatalogLoad, /matchCustomerActiveLocale\(locale\)/);
+
+const gpSectionPage = readFileSync(
+  join(process.cwd(), "lib/growth-partner-operations-center/section-page.tsx"),
+  "utf8",
+);
+assert.match(gpSectionPage, /HomeKompisHelpButton/);
+assert.doesNotMatch(gpSectionPage, /activeSection === "support"/);
+
+const gpForecastPanel = readFileSync(
+  join(process.cwd(), "components/growth-partner-forecast/GrowthPartnerForecastPanel.tsx"),
+  "utf8",
+);
+assert.doesNotMatch(gpForecastPanel, /locale = "en"/);
+assert.match(gpForecastPanel, /locale: string/);
 
 console.log("knowledge-center-kompis.test.ts: ok");

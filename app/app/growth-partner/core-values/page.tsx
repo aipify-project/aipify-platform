@@ -1,3 +1,4 @@
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
@@ -14,7 +15,7 @@ export default async function GrowthPartnerCoreValuesPage() {
     body: t(`${p}.values.${n}.body`),
   }));
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <div className="space-y-6">
       <div>
         <h2 className="text-xl font-bold text-gray-900">{t(`${p}.title`)}</h2>
@@ -34,5 +35,5 @@ export default async function GrowthPartnerCoreValuesPage() {
         </Link>
       </p>
     </div>
-  );
+  ));
 }

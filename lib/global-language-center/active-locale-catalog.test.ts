@@ -129,6 +129,8 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   );
   assert.doesNotMatch(brandingLogoRoute, /program_locales \?\? \["en"\]/);
   assert.match(brandingLogoRoute, /defaultSalesPartnerWhiteLabel\(\)\.programLocales/);
+  assert.doesNotMatch(brandingLogoRoute, /default_locale \?\? "en"/);
+  assert.match(brandingLogoRoute, /missing_locale_copy/);
   const platformEmailStudio = readFileSync(
     join(process.cwd(), "components/platform/communications/PlatformEmailStudioWorkspace.tsx"),
     "utf8",
