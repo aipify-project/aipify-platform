@@ -16,6 +16,6 @@ export async function GET() {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load favorites" }, { status: 500 });
+    return NextResponse.json({ error: "partner_materials_favorites_failed" }, { status: 500 });
   }
 }

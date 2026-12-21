@@ -12,8 +12,7 @@ export async function POST() {
 
     const result = await processPartnerCommunicationOutbox(supabase, 25);
     return NextResponse.json(result);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to process outbox";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_communications_process_failed" }, { status: 500 });
   }
 }

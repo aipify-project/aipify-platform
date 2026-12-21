@@ -15,6 +15,6 @@ export async function GET() {
       certifications: parsePartnerAcademyCertifications(data),
     });
   } catch {
-    return NextResponse.json({ error: "Failed to load certifications" }, { status: 500 });
+    return NextResponse.json({ error: "partner_academy_certifications_failed" }, { status: 500 });
   }
 }

@@ -12,9 +12,9 @@ export async function GET(request: Request) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_partner_absence_settings", { p_section: section });
-    if (error) return NextResponse.json({ found: false, error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ found: false, error: "partners_absence_settings_read_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to load Partner Absence settings" }, { status: 500 });
+    return NextResponse.json({ error: "partners_absence_settings_failed" }, { status: 500 });
   }
 }

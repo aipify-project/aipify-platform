@@ -18,8 +18,7 @@ export async function POST(request: Request) {
     const parsed = parsePartnerSettlementDetail(data);
     if (!parsed?.has_access) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to prepare settlement";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_settlements_prepare_failed" }, { status: 500 });
   }
 }

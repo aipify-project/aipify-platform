@@ -19,8 +19,7 @@ export async function POST(request: Request) {
     const parsed = parsePartnerComplianceOverview(data);
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to submit verification";
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "partner_compliance_verify_failed" }, { status: 500 });
   }
 }

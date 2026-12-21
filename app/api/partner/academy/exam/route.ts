@@ -33,8 +33,7 @@ export async function POST(request: Request) {
       has_access: true,
       certifications: parsePartnerAcademyCertifications(data),
     });
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Failed to submit exam";
-    return NextResponse.json({ error: message }, { status: 400 });
+  } catch {
+    return NextResponse.json({ error: "partner_academy_exam_failed" }, { status: 400 });
   }
 }

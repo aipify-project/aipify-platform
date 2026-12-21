@@ -16,6 +16,6 @@ export async function GET() {
     if (!parsed) return NextResponse.json({ has_access: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load agreements" }, { status: 500 });
+    return NextResponse.json({ error: "partner_compliance_agreements_failed" }, { status: 500 });
   }
 }

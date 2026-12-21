@@ -180,7 +180,6 @@ export async function POST() {
         ok: false,
         persisted: false,
         notice: "product_writer_not_activated",
-        message: "Create product opens when tenant product writing is authorized for your organization.",
       },
       { status: 423 },
     );
