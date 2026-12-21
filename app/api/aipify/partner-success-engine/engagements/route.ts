@@ -5,7 +5,7 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as {
       action?: string;
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
 
     if (body.action === "review") {
       if (!body.engagement_id) {
-        return NextResponse.json({ error: "engagement_id is required" }, { status: 400 });
+        return NextResponse.json({ error: "engagement_id_required" }, { status: 400 });
       }
       const { data, error } = await supabase.rpc("record_partner_success_review", {
         p_engagement_id: body.engagement_id,
@@ -34,12 +34,12 @@ export async function POST(request: Request) {
         p_outcome_type: body.outcome_type ?? "lesson",
         p_metadata: body.metadata ?? {},
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "partner_engagement_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
     if (!body.partner_id) {
-      return NextResponse.json({ error: "partner_id is required" }, { status: 400 });
+      return NextResponse.json({ error: "partner_id_required" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("create_partner_engagement", {
@@ -48,9 +48,9 @@ export async function POST(request: Request) {
       p_onboarding_status: body.onboarding_status ?? "in_progress",
       p_metadata: body.metadata ?? {},
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "partner_engagement_failed" }, { status: 400 });
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to process engagement" }, { status: 500 });
+    return NextResponse.json({ error: "partner_engagement_failed" }, { status: 500 });
   }
 }
