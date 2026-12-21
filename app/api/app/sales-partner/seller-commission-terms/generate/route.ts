@@ -112,10 +112,17 @@ export async function POST(request: Request) {
     const dedicatedPolicy = await supabase.rpc(FUTURE_PURCHASE_COMMISSION_CORE.getMerchant, {
       p_program_key: "tenant_commercial",
     });
-    const futurePurchasePolicy =
-      !dedicatedPolicy.error && dedicatedPolicy.data
-        ? parseFuturePurchasePolicySnapshot(dedicatedPolicy.data)
-        : emptyFuturePurchasePolicySnapshot();
+    let futurePurchasePolicy = emptyFuturePurchasePolicySnapshot();
+    if (!dedicatedPolicy.error && dedicatedPolicy.data) {
+      futurePurchasePolicy = parseFuturePurchasePolicySnapshot(dedicatedPolicy.data);
+    } else {
+      const existingPolicy = await supabase.rpc("get_sales_partner_attribution_policy", {
+        p_program_key: "tenant_commercial",
+      });
+      if (!existingPolicy.error) {
+        futurePurchasePolicy = parseFuturePurchasePolicySnapshot(existingPolicy.data);
+      }
+    }
 
     const facts: CommissionTermsGenerationFacts = projectCommissionTermsFactsFromCore({
       sourceLocale,

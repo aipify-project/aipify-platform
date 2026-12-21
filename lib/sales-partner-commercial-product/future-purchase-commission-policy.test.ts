@@ -166,6 +166,14 @@ assert.match(appApi, /error: "unauthorized"/);
 assert.doesNotMatch(appApi, /error: "Unauthorized"/);
 assert.match(appApi, /future_purchase_policy_writer_not_activated/);
 
+const generateApi = readFileSync(
+  join(root, "app/api/app/sales-partner/seller-commission-terms/generate/route.ts"),
+  "utf8",
+);
+assert.match(generateApi, /FUTURE_PURCHASE_COMMISSION_CORE\.getMerchant/);
+assert.match(generateApi, /get_sales_partner_attribution_policy/);
+assert.match(generateApi, /futurePurchasePolicy/);
+
 const platformApi = readFileSync(
   join(root, "app/api/platform/sellers/future-purchase-commission/route.ts"),
   "utf8",
