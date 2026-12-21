@@ -2262,7 +2262,26 @@
       "commissionYearlyTitle": "Årlige abonnementer",
       "commissionOneTimeTitle": "Engangskøb",
       "commissionRenewalsTitle": "Fornyelser",
-      "commissionPayoutTopicTitle": "Udbetalinger"
+      "commissionPayoutTopicTitle": "Udbetalinger",
+      "toolsMaterialsTitle": "Godkendt salgsmateriale",
+      "toolsCertRequired": "Gennemfør produktcertificering, før du bruger salgsværktøjer til dette produkt.",
+      "toolsFollowPotentialCustomers": "Se potentielle kunder",
+      "templatesRecipientHint": "Kun én modtager. Masseudsendelse er ikke tilgængelig.",
+      "templatesCertRequired": "Gennemfør produktcertificering og opret et personligt salgslink, før du sender.",
+      "helpContactSenderTitle": "Din sælgerprofil",
+      "helpContactCommissionCategory": "Provision / udbetaling",
+      "commissionTimelineRegisteredLabel": "Registreret",
+      "commissionTimelineRegisteredBody": "Salget registreres efter en bekræftet betaling.",
+      "commissionTimelineQualifyingLabel": "Under kvalificering",
+      "commissionTimelineQualifyingBody": "Salget kontrolleres mod de offentliggjorte provisionsvilkår.",
+      "commissionTimelineEarnedLabel": "Optjent",
+      "commissionTimelineEarnedBody": "Provision registreres, når de offentliggjorte vilkår for kvalificerende betaling er opfyldt.",
+      "commissionTimelineApprovedLabel": "Godkendt",
+      "commissionTimelineApprovedBody": "Beløbet er godkendt til afregning. Det er ikke udbetalt endnu.",
+      "commissionTimelinePaidLabel": "Udbetalt",
+      "commissionTimelinePaidBody": "Udbetaling sker manuelt efter gennemgang.",
+      "commissionsStatementIssueBlocked": "Et nummereret dokument forbliver utilgængeligt, indtil dokumentnummeret er tildelt og skattegrundlaget er verificeret.",
+      "commissionsStatementRecipientPending": "Sælgerens registrerede juridiske oplysninger ligger ikke på denne afregningspost."
     }
   }
 }

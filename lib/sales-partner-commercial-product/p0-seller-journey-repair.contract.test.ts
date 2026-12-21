@@ -176,6 +176,16 @@ assert.match(read("lib/marketing-materials/product-names.ts"), /cspProductDispla
 assert.doesNotMatch(read("lib/marketing-materials/product-names.ts"), /return productKey/);
 assert.doesNotMatch(read("app/app/sales-partner/customers/page.tsx"), /First payment confirmed/);
 assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactAccountCategory/);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactCommissionCategory/);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactSenderTitle/);
+assert.match(read("app/app/sales-partner/links/page.tsx"), /leadsSellerCode/);
+assert.match(read("lib/sales-partner-app-migration/render-marketing-host.tsx"), /toolsCertRequired/);
+assert.match(read("lib/sales-partner-app-migration/render-marketing-host.tsx"), /toolsFollowPotentialCustomers/);
+assert.match(read("app/app/sales-partner/email-templates/page.tsx"), /templatesCertRequired/);
+assert.match(read("app/app/sales-partner/email-templates/page.tsx"), /cspProductDisplayName/);
+assert.doesNotMatch(read("app/app/sales-partner/email-templates/page.tsx"), /filterKompisWeb/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionTimelinePaidBody/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsStatementRecipientPending/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);
 assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /@\/app\/partners\//);

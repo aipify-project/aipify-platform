@@ -1856,7 +1856,26 @@
       "commissionYearlyTitle": "Річні підписки",
       "commissionOneTimeTitle": "Разові покупки",
       "commissionRenewalsTitle": "Поновлення",
-      "commissionPayoutTopicTitle": "Виплати"
+      "commissionPayoutTopicTitle": "Виплати",
+      "toolsMaterialsTitle": "Затверджені матеріали для продажу",
+      "toolsCertRequired": "Завершіть сертифікацію продукту, перш ніж користуватися інструментами продажу для цього продукту.",
+      "toolsFollowPotentialCustomers": "Переглянути потенційних клієнтів",
+      "templatesRecipientHint": "Лише один одержувач. Масова розсилка недоступна.",
+      "templatesCertRequired": "Завершіть сертифікацію продукту та створіть особисте посилання для продажу перед надсиланням.",
+      "helpContactSenderTitle": "Ваш профіль продавця",
+      "helpContactCommissionCategory": "Комісія / виплата",
+      "commissionTimelineRegisteredLabel": "Зареєстровано",
+      "commissionTimelineRegisteredBody": "Продаж фіксується після підтвердженої оплати.",
+      "commissionTimelineQualifyingLabel": "На кваліфікації",
+      "commissionTimelineQualifyingBody": "Продаж перевіряється відповідно до опублікованих умов комісії.",
+      "commissionTimelineEarnedLabel": "Нараховано",
+      "commissionTimelineEarnedBody": "Комісію фіксують, коли виконано опубліковані умови кваліфікуючої оплати.",
+      "commissionTimelineApprovedLabel": "Затверджено",
+      "commissionTimelineApprovedBody": "Суму затверджено до розрахунку. Її ще не виплачено.",
+      "commissionTimelinePaidLabel": "Виплачено",
+      "commissionTimelinePaidBody": "Виплата відбувається вручну після перевірки.",
+      "commissionsStatementIssueBlocked": "Пронумерований документ залишається недоступним, доки не буде присвоєно номер документа і не буде перевірено податкову базу.",
+      "commissionsStatementRecipientPending": "Зареєстровані юридичні дані продавця відсутні в цьому записі розрахунку."
     }
   },
   "partnerCertification": {

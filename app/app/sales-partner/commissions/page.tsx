@@ -68,32 +68,61 @@ export default async function SalesPartnerCommissionsPage() {
     titleKey: "commissionsTitle",
     subtitleKey: "commissionsIntro",
     children: ({ locale: sectionLocale, t, tApp }) => {
+      const ruleCopy: Record<string, { title: string; body: string }> = {
+        monthly: {
+          title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionMonthlyTitle"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionMonthlyBody"),
+        },
+        yearly: {
+          title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionYearlyTitle"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionYearlyBody"),
+        },
+        oneTime: {
+          title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeTitle"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeBody"),
+        },
+        renewals: {
+          title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsTitle"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody"),
+        },
+        refunds: {
+          title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRefundsTitle"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRefundsBody"),
+        },
+        payout: {
+          title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionPayoutTopicTitle"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionPayoutBody"),
+        },
+      };
       const rules = commission.rules.map((card) => {
-        if (card.id === "monthly") {
-          return {
-            ...card,
-            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionMonthlyBody"),
-          };
-        }
-        if (card.id === "yearly") {
-          return {
-            ...card,
-            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionYearlyBody"),
-          };
-        }
-        if (card.id === "oneTime") {
-          return {
-            ...card,
-            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeBody"),
-          };
-        }
-        if (card.id === "renewals") {
-          return {
-            ...card,
-            body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody"),
-          };
-        }
-        return card;
+        const copy = ruleCopy[card.id];
+        return copy ? { ...card, ...copy } : card;
+      });
+      const timelineCopy: Record<string, { label: string; body: string }> = {
+        registered: {
+          label: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineRegisteredLabel"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineRegisteredBody"),
+        },
+        qualifying: {
+          label: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineQualifyingLabel"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineQualifyingBody"),
+        },
+        earned: {
+          label: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineEarnedLabel"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineEarnedBody"),
+        },
+        approved: {
+          label: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineApprovedLabel"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineApprovedBody"),
+        },
+        paid: {
+          label: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelinePaidLabel"),
+          body: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelinePaidBody"),
+        },
+      };
+      const steps = commission.steps.map((step) => {
+        const copy = timelineCopy[step.id];
+        return copy ? { ...step, ...copy } : step;
       });
       return (
       <div className="space-y-6">
@@ -133,7 +162,15 @@ export default async function SalesPartnerCommissionsPage() {
             title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsTitle"),
             intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsIntro"),
           }}
-          statementLabels={buildSettlementStatementLabels(partnersT)}
+          statementLabels={{
+            ...buildSettlementStatementLabels(partnersT),
+            issueBlocked: tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.commissionsStatementIssueBlocked",
+            ),
+            recipientPending: tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.commissionsStatementRecipientPending",
+            ),
+          }}
           locale={sectionLocale}
         />
 
@@ -150,7 +187,7 @@ export default async function SalesPartnerCommissionsPage() {
             </p>
             <CommissionStatusTimeline
               title={tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionTimelineTitle")}
-              steps={commission.steps}
+              steps={steps}
             />
             <div className="grid gap-3 md:grid-cols-2">
               {rules.map((card) => (

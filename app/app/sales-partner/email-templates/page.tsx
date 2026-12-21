@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { CertifiedSalesPartnerEmailTemplatesPanel } from "@/components/partners-portal/CertifiedSalesPartnerEmailTemplatesPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { publicEmailAvatarUrl } from "@/lib/certified-sales-partner/email-crm/signature";
+import { cspProductDisplayName } from "@/lib/certified-sales-partner/product-catalog-display";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import {
   isMerchantSellerAccess,
@@ -65,7 +66,9 @@ export default async function SalesPartnerEmailTemplatesPage() {
             localeNote: tApp("customerApp.salesPartnerCommercial.approvedSeller.templatesLocaleNote"),
             localeUnavailable: t(`${p}.localeUnavailable`),
             recipientLabel: t(`${p}.recipientLabel`),
-            recipientHint: t(`${p}.recipientHint`),
+            recipientHint: tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.templatesRecipientHint",
+            ),
             previewTitle: t(`${p}.previewTitle`),
             sendCta: t(`${p}.sendCta`),
             sendLockedTitle: t(`${p}.sendLockedTitle`),
@@ -73,7 +76,9 @@ export default async function SalesPartnerEmailTemplatesPage() {
               "customerApp.salesPartnerCommercial.approvedSeller.templatesSendLockedBody",
             ),
             consentLabel: t(`${p}.consentLabel`),
-            certRequired: t(`${p}.certRequired`),
+            certRequired: tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.templatesCertRequired",
+            ),
             noTemplates: t(`${p}.noTemplates`),
             previewSubject: t(`${p}.previewSubject`),
             inboxLink: t(`${p}.inboxLink`),
@@ -91,9 +96,15 @@ export default async function SalesPartnerEmailTemplatesPage() {
               product_information: t(`${p}.types.product_information`),
             },
             products: {
-              kompis_web: t("partnersPortal.certifiedSalesPartner.marketing.filterKompisWeb"),
-              kompis_bedrift: t("partnersPortal.certifiedSalesPartner.marketing.filterKompisBedrift"),
-              sales_partner: t("partnersPortal.certifiedSalesPartner.academyHub.salesPartner"),
+              kompis_web:
+                cspProductDisplayName("kompis_web", locale) ??
+                tApp("customerApp.salesPartnerCommercial.approvedSeller.materialsProductUnknown"),
+              kompis_bedrift:
+                cspProductDisplayName("kompis_bedrift", locale) ??
+                tApp("customerApp.salesPartnerCommercial.approvedSeller.materialsProductUnknown"),
+              sales_partner:
+                cspProductDisplayName("sales_partner", locale) ??
+                tApp("customerApp.salesPartnerCommercial.approvedSeller.materialsProductUnknown"),
             },
           }}
           portalLocale={locale}

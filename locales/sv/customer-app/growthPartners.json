@@ -2262,7 +2262,26 @@
       "commissionYearlyTitle": "Årsabonnemang",
       "commissionOneTimeTitle": "Engångsköp",
       "commissionRenewalsTitle": "Förnyelser",
-      "commissionPayoutTopicTitle": "Utbetalningar"
+      "commissionPayoutTopicTitle": "Utbetalningar",
+      "toolsMaterialsTitle": "Godkänt säljmaterial",
+      "toolsCertRequired": "Slutför produktcertifiering innan du använder säljverktyg för den här produkten.",
+      "toolsFollowPotentialCustomers": "Se potentiella kunder",
+      "templatesRecipientHint": "Endast en mottagare. Massutskick är inte tillgängligt.",
+      "templatesCertRequired": "Slutför produktcertifiering och skapa en personlig säljlänk innan du skickar.",
+      "helpContactSenderTitle": "Din säljarprofil",
+      "helpContactCommissionCategory": "Provision / utbetalning",
+      "commissionTimelineRegisteredLabel": "Registrerad",
+      "commissionTimelineRegisteredBody": "Försäljningen registreras efter en bekräftad betalning.",
+      "commissionTimelineQualifyingLabel": "Under kvalificering",
+      "commissionTimelineQualifyingBody": "Försäljningen kontrolleras mot de publicerade provisionsvillkoren.",
+      "commissionTimelineEarnedLabel": "Intjänad",
+      "commissionTimelineEarnedBody": "Provision registreras när de publicerade villkoren för kvalificerande betalning är uppfyllda.",
+      "commissionTimelineApprovedLabel": "Godkänd",
+      "commissionTimelineApprovedBody": "Beloppet är godkänt för avräkning. Det är inte utbetalt ännu.",
+      "commissionTimelinePaidLabel": "Utbetald",
+      "commissionTimelinePaidBody": "Utbetalning sker manuellt efter granskning.",
+      "commissionsStatementIssueBlocked": "Ett numrerat dokument förblir otillgängligt tills dokumentnumret är tilldelat och skatteunderlaget är verifierat.",
+      "commissionsStatementRecipientPending": "Säljarens registrerade juridiska uppgifter finns inte på den här avräkningsposten."
     }
   }
 }

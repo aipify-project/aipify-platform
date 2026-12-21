@@ -1856,7 +1856,26 @@
       "commissionYearlyTitle": "Subskrypcje roczne",
       "commissionOneTimeTitle": "Zakupy jednorazowe",
       "commissionRenewalsTitle": "Odnowienia",
-      "commissionPayoutTopicTitle": "Wypłaty"
+      "commissionPayoutTopicTitle": "Wypłaty",
+      "toolsMaterialsTitle": "Zatwierdzone materiały sprzedażowe",
+      "toolsCertRequired": "Ukończ certyfikację produktu, zanim użyjesz narzędzi sprzedaży dla tego produktu.",
+      "toolsFollowPotentialCustomers": "Zobacz potencjalnych klientów",
+      "templatesRecipientHint": "Tylko jeden odbiorca. Wysyłka masowa nie jest dostępna.",
+      "templatesCertRequired": "Ukończ certyfikację produktu i utwórz osobisty link sprzedaży przed wysłaniem.",
+      "helpContactSenderTitle": "Twój profil sprzedawcy",
+      "helpContactCommissionCategory": "Prowizja / wypłata",
+      "commissionTimelineRegisteredLabel": "Zarejestrowana",
+      "commissionTimelineRegisteredBody": "Sprzedaż jest rejestrowana po potwierdzonej płatności.",
+      "commissionTimelineQualifyingLabel": "W trakcie kwalifikacji",
+      "commissionTimelineQualifyingBody": "Sprzedaż jest sprawdzana względem opublikowanych warunków prowizji.",
+      "commissionTimelineEarnedLabel": "Naliczona",
+      "commissionTimelineEarnedBody": "Prowizja jest rejestrowana, gdy spełnione są opublikowane warunki kwalifikującej płatności.",
+      "commissionTimelineApprovedLabel": "Zatwierdzona",
+      "commissionTimelineApprovedBody": "Kwota jest zatwierdzona do rozliczenia. Nie została jeszcze wypłacona.",
+      "commissionTimelinePaidLabel": "Wypłacona",
+      "commissionTimelinePaidBody": "Wypłata następuje ręcznie po weryfikacji.",
+      "commissionsStatementIssueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki numer dokumentu nie zostanie nadany, a podstawa podatkowa zweryfikowana.",
+      "commissionsStatementRecipientPending": "Zarejestrowane dane prawne sprzedawcy nie znajdują się w tym zapisie rozliczenia."
     }
   },
   "partnerCertification": {

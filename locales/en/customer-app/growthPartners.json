@@ -2261,7 +2261,26 @@
       "commissionYearlyTitle": "Yearly subscriptions",
       "commissionOneTimeTitle": "One-time purchases",
       "commissionRenewalsTitle": "Renewals",
-      "commissionPayoutTopicTitle": "Payouts"
+      "commissionPayoutTopicTitle": "Payouts",
+      "toolsMaterialsTitle": "Approved sales materials",
+      "toolsCertRequired": "Complete product certification before using sales tools for this product.",
+      "toolsFollowPotentialCustomers": "See potential customers",
+      "templatesRecipientHint": "One recipient only. Bulk send is not available.",
+      "templatesCertRequired": "Complete product certification and create a personal sales link before sending.",
+      "helpContactSenderTitle": "Your seller profile",
+      "helpContactCommissionCategory": "Commission / payout",
+      "commissionTimelineRegisteredLabel": "Registered",
+      "commissionTimelineRegisteredBody": "The sale is recorded after a confirmed payment.",
+      "commissionTimelineQualifyingLabel": "Under qualification",
+      "commissionTimelineQualifyingBody": "The sale is being checked against the published commission terms.",
+      "commissionTimelineEarnedLabel": "Earned",
+      "commissionTimelineEarnedBody": "Commission is recorded once the published qualifying payment terms are met.",
+      "commissionTimelineApprovedLabel": "Approved",
+      "commissionTimelineApprovedBody": "The amount is approved for settlement. It is not paid yet.",
+      "commissionTimelinePaidLabel": "Paid",
+      "commissionTimelinePaidBody": "Payout is manual after review.",
+      "commissionsStatementIssueBlocked": "A numbered document stays unavailable until the document number is assigned and the tax basis is verified.",
+      "commissionsStatementRecipientPending": "The seller's registered legal details are not on this settlement record."
     }
   }
 }
