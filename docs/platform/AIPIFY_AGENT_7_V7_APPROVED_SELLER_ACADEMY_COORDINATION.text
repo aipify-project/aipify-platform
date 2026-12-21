@@ -86,8 +86,12 @@ Certificates page now:
 
 Seller signature fallback uses the localized Kompis product name.
 
-APP i18n against origin/main 18198ebc37d5912fd41290c38ae73cc42752238e:
-  npm run validate:app-i18n:release -- --base 18198ebc37d5912fd41290c38ae73cc42752238e
+Catalog PR #1360 merged before this Kompis brand repair landed.
+This follow-up keeps seller Academy titles, certificates, and signatures
+on the same Kompis brands as the live Academy tabs.
+
+APP i18n against origin/main 364bc2988650b3386bdcbfe76cb900dfc92296e4:
+  npm run validate:app-i18n:release -- --base 364bc2988650b3386bdcbfe76cb900dfc92296e4
     PASS · 0 known missing keys · 0 new · 0 resolved
     Global APP completion: PASS
   npm run validate:app-i18n
