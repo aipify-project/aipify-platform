@@ -756,7 +756,7 @@
       "permissionDenied": "Rollen din har ikke tilgang til kundeserviceleverandørkatalogen.",
       "entitlementBlocked": "Kundeservicefunksjoner er utilgjengelige mens organisasjonens abonnement er pauset.",
       "privacyNote": "Kundeservicelesning returnerer kun metadata. Kundekontakt, private meldinger og interne moderatornotater vises aldri i Kompis.",
-      "policyNote": "Utkast, tildelinger og eskaleringer krever eksplisitt godkjenning. Tenant-isolasjon og revisjonslogging gjelder for alle support-handlinger.",
+      "policyNote": "Utkast, tildelinger og eskaleringer krever eksplisitt godkjenning. isolasjon mellom organisasjoner og revisjonslogging gjelder for alle support-handlinger.",
       "autoSendBlocked": "Auto-utsending til kunder er blokkert — kun utkast-modus er aktiv.",
       "caseCloseBlocked": "Sakslukking er blokkert i Kompis — mennesker bestemmer.",
       "humanOversightRequired": "Menneskelig tilsyn kreves for support-skrivinger.",
@@ -1189,7 +1189,7 @@
       "permissionDenied": "Rollen din har ikke tilgang til finansleverandørkatalogen.",
       "entitlementBlocked": "Finanskapabiliteter er utilgjengelige mens organisasjonens abonnement er satt på pause.",
       "privacyNote": "Metadata-først finansintelligens — sensitive konto- og betalingsdetaljer maskeres og eksponerer aldri rå kort- eller bankdata.",
-      "policyNote": "Fakturautkast og rapporteksporter krever eksplisitt godkjenning. Finansrolletillatelser, tenant-isolasjon og revisjonslogging gjelder for alle finanshandlinger.",
+      "policyNote": "Fakturautkast og rapporteksporter krever eksplisitt godkjenning. Finansrolletillatelser, isolasjon mellom organisasjoner og revisjonslogging gjelder for alle finanshandlinger.",
       "paymentExecutionBlocked": "Betalinger er blokkert i Kompis.",
       "refundExecutionBlocked": "Refusjoner er blokkert — mennesker bestemmer og godkjenner utenfor Kompis.",
       "invoiceSendBlocked": "Fakturautsendelse er blokkert — Aipify forbereder kun utkast.",
@@ -1243,7 +1243,7 @@
       "permissionDenied": "Rollen din har ikke tilgang til salgsleverandørkatalogen.",
       "entitlementBlocked": "Salgsfunksjoner er utilgjengelige mens organisasjonens abonnement er pauset.",
       "privacyNote": "Metadata-først salgsintelligens — sensitive kontakt- og kundedata filtreres, og partnerattribusjon gir aldri partner eierskap til kunden.",
-      "policyNote": "Oppfølginger, salgsoppgaver og svarutkast krever eksplisitt godkjenning. Salgsrolle-tilganger, tenant-isolasjon og revisjonslogging gjelder for alle salgs handlinger.",
+      "policyNote": "Oppfølginger, salgsoppgaver og svarutkast krever eksplisitt godkjenning. Salgsrolle-tilganger, isolasjon mellom organisasjoner og revisjonslogging gjelder for alle salgs handlinger.",
       "autoSendBlocked": "Automatisk meldingsutsending er blokkert i Kompis.",
       "customerDeletionBlocked": "Kundesletting er blokkert — mennesker bestemmer utenfor Kompis.",
       "contractApprovalBlocked": "Kontraktsgodkjenning er blokkert — Aipify forbereder kun kontekst.",
@@ -1296,7 +1296,7 @@
       "permissionDenied": "Rollen din har ikke tilgang til sikkerhetsleverandørkatalogen.",
       "entitlementBlocked": "Sikkerhetsfunksjoner er utilgjengelige mens organisasjonens abonnement er pauset.",
       "privacyNote": "Metadata-først sikkerhetsintelligens — sensitive dokumenter maskeres, og rå identitetsdokumenter, hemmeligheter og autentiseringsdata eksponeres aldri i Kompis.",
-      "policyNote": "Verifiseringsforespørsler og tilgangsrevisjoner krever eksplisitt godkjenning. Rollebaserte tilganger, tenant-isolasjon og revisjonslogging gjelder for alle sikkerhetshandlinger.",
+      "policyNote": "Verifiseringsforespørsler og tilgangsrevisjoner krever eksplisitt godkjenning. Rollebaserte tilganger, isolasjon mellom organisasjoner og revisjonslogging gjelder for alle sikkerhetshandlinger.",
       "identityAutoApproveBlocked": "Automatisk identitetsgodkjenning er blokkert i Kompis.",
       "permanentAccessRevocationBlocked": "Permanent tilgangsfratakelse er blokkert — mennesker bestemmer utenfor Kompis.",
       "auditLogDeletionBlocked": "Sletting av revisjonslogger er blokkert — revisjonshistorikk er uforanderlig.",
@@ -1338,7 +1338,7 @@
     "community": {
       "sourceLabel": "Fellesskapsleverandørkatalog",
       "discoveryLead": "Aipify kartla {provider} i fellesskapsleverandørkatalogen — status: {status}.",
-      "discoveryExplanation": "Funksjonene nedenfor kommer fra registrerte Community / Membership Business Pack-manifest. Modereringsoppgaver og belønningsjusteringer krever godkjenning — Aipify sletter aldri medlemmer, utestenger ikke permanent, godkjenner ikke verifisering automatisk, utfører ikke irreversible poengendringer eller økonomiske transaksjoner i Kompis.",
+      "discoveryExplanation": "Funksjonene nedenfor kommer fra registrerte manifest for fellesskaps- og medlemskapspakken. Modereringsoppgaver og belønningsjusteringer krever godkjenning — Aipify sletter aldri medlemmer, utestenger ikke permanent, godkjenner ikke verifisering automatisk, utfører ikke irreversible poengendringer eller økonomiske transaksjoner i Kompis.",
       "capabilityLine": "{capabilityId} ({mode})",
       "verifiedProvider": "Fellesskapskilden er klargjort eller verifisert for organisasjonen din.",
       "disconnectedProvider": "Leverandørens kjøretidsadapter er ikke tilkoblet — kun styrt oppdagelse.",
@@ -1351,7 +1351,7 @@
       "permissionDenied": "Rollen din har ikke tilgang til fellesskapsleverandørkatalogen.",
       "entitlementBlocked": "Fellesskapsfunksjoner er utilgjengelige mens organisasjonens abonnement er pauset.",
       "privacyNote": "Metadata-først fellesskapsintelligens — private profil- og meldingsdata filtreres, fødselsdato begrenses til nødvendig bruk, og modereringsdata krever tillatelse.",
-      "policyNote": "Modereringsoppgaver og belønningsjusteringer krever eksplisitt godkjenning. Rollebaserte tilganger, tenant-isolasjon og revisjonslogging gjelder for alle fellesskapshandlinger.",
+      "policyNote": "Modereringsoppgaver og belønningsjusteringer krever eksplisitt godkjenning. Rollebaserte tilganger, isolasjon mellom organisasjoner og revisjonslogging gjelder for alle fellesskapshandlinger.",
       "memberDeletionBlocked": "Medlemssletting er blokkert i Kompis.",
       "permanentBanBlocked": "Permanent utestengelse er blokkert — mennesker bestemmer utenfor Kompis.",
       "verificationAutoApproveBlocked": "Automatisk verifiseringsgodkjenning er blokkert i Kompis.",
@@ -1362,7 +1362,7 @@
       "roleBasedAccessActive": "Rollebaserte tilganger håndheves for denne organisasjonen.",
       "commandBriefEventsLinked": "Command Brief fellesskapssignaler er koblet fra eksisterende medlem-, aktivitets-, modererings- og belønningskilder.",
       "commandBriefEventsAvailable": "Command Brief fellesskapssignaler er tilgjengelige når fellesskapsmotorer er aktivert.",
-      "openCommunityCenter": "Åpne Community Center",
+      "openCommunityCenter": "Åpne fellesskapssenteret",
       "operation": {
         "read": "les",
         "write": "skriv"
@@ -1416,7 +1416,7 @@
         },
         "intent_resolved_activation_pending": {
           "lead": "Jeg forsto forespørselen, men leverandøradaptern aktiveres fortsatt.",
-          "explanation": "Aktiveringssjekker må fullføres før live reads vises."
+          "explanation": "Aktiveringssjekker må fullføres før live fellesskapsdata vises."
         },
         "intent_ambiguous": {
           "lead": "Jeg trenger litt mer kontekst for å svare presist.",
@@ -1448,7 +1448,7 @@
         "subscriptionBlocked": "Organisasjonens abonnement er pauset eller suspendert.",
         "entitlementBlocked": "Fellesskaps-rettigheter er utilgjengelige for denne organisasjonen.",
         "providerNotConnected": "Verifisert providertilkobling er ikke konfigurert.",
-        "schemaUnavailable": "Nødvendige fellesskaps-RPC-kilder er utilgjengelige.",
+        "schemaUnavailable": "Nødvendige fellesskapskilder er utilgjengelige.",
         "permissionDenied": "Rollen din mangler tillatelse for fellesskapsleverandør-lesning.",
         "readOnlyConnectionMissing": "Skrivebeskyttet providertilkobling er ikke verifisert.",
         "smokeTestPending": "Skrivebeskyttet røyktest er ikke fullført ennå.",
