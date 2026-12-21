@@ -67,7 +67,7 @@
     "previewOnly": "To jest podgląd. Dokument nie został wystawiony.",
     "documentNumber": "Numer dokumentu",
     "notIssued": "Niewystawiony",
-    "coreActivation": "Wymaga aktywacji Core",
+    "coreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu.",
     "issueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki Core nie nada numeru i nie zweryfikuje podstawy podatkowej.",
     "taxPending": "Rozliczenie podatku wymaga weryfikacji. Podgląd nie podaje kwoty podatku.",
     "paymentUnavailable": "Data i referencja płatności pojawiają się po zapisaniu potwierdzonej wypłaty bankowej.",

@@ -1787,6 +1787,8 @@
       "linksLoadError": "Nie udało się teraz wczytać linków sprzedażowych. Spróbuj ponownie.",
       "commissionsSettlementsTitle": "Rozliczenia",
       "commissionsSettlementsIntro": "Możesz przeglądać nadchodzące i historyczne wypłaty. Nie możesz zmieniać zapisanych kwot.",
+      "commissionsSettlementsEmptyTitle": "Brak rozliczeń",
+      "commissionsSettlementsEmptyBody": "Pierwsze rozliczenie pojawi się tutaj, gdy prowizja zostanie zarejestrowana jako zarobiona. Nic nie jest wyświetlane, dopóki Aipify tego nie zarejestruje.",
       "commissionsPayoutTitle": "Dane bankowe do wypłaty prowizji",
       "commissionsPayoutBannerBody": "Zarejestruj konto, na które chcesz otrzymywać zarobioną prowizję. Ta strona zachowuje historię sprzedaży i prowizji.",
       "commissionsEditPayoutCta": "Edytuj dane bankowe prowizji",
@@ -1878,7 +1880,8 @@
       "commissionTimelinePaidLabel": "Wypłacona",
       "commissionTimelinePaidBody": "Wypłata następuje ręcznie po weryfikacji.",
       "commissionsStatementIssueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki numer dokumentu nie zostanie nadany, a podstawa podatkowa zweryfikowana.",
-      "commissionsStatementRecipientPending": "Zarejestrowane dane prawne sprzedawcy nie znajdują się w tym zapisie rozliczenia."
+      "commissionsStatementRecipientPending": "Zarejestrowane dane prawne sprzedawcy nie znajdują się w tym zapisie rozliczenia.",
+      "commissionsStatementCoreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu."
     }
   },
   "partnerCertification": {

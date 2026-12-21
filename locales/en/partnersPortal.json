@@ -479,7 +479,7 @@
       },
       "settlement": {
         "title": "Commission and payouts",
-        "subtitle": "Read-only view of monthly settlements. Aipify Group AS pays manually in bank.",
+        "subtitle": "Read-only view of settlements. Aipify Group AS pays manually in bank.",
         "readOnlyHint": "You can view upcoming and historical payouts. You cannot change ledger amounts."
       },
       "academy": {
@@ -828,7 +828,7 @@
       "clearFilters": "Clear filters"
     },
     "settlements": {
-      "title": "Monthly settlements",
+      "title": "Settlements",
       "periodCol": "Month",
       "statusCol": "Status",
       "linesCol": "Sales included",
@@ -844,7 +844,7 @@
       "balanceTitle": "Commission balance",
       "balanceNone": "No commission recorded yet",
       "emptyTitle": "No settlements yet",
-      "emptyBody": "Your first monthly settlement appears here once you have earned commission. Nothing is shown until Aipify has recorded it.",
+      "emptyBody": "Your first settlement appears here once commission has been recorded as earned. Nothing is shown until Aipify has recorded it.",
       "loadError": "Your settlements could not be loaded right now. Please try again."
     },
     "marketing": {

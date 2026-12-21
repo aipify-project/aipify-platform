@@ -1787,6 +1787,8 @@
       "linksLoadError": "Посилання для продажу зараз не вдалося завантажити. Спробуйте ще раз.",
       "commissionsSettlementsTitle": "Розрахунки",
       "commissionsSettlementsIntro": "Ви можете переглядати майбутні та минулі виплати. Записані суми змінити не можна.",
+      "commissionsSettlementsEmptyTitle": "Розрахунків ще немає",
+      "commissionsSettlementsEmptyBody": "Ваш перший розрахунок з’явиться тут, щойно комісію буде зафіксовано як зароблену. Нічого не показується, доки Aipify цього не зафіксує.",
       "commissionsPayoutTitle": "Банківські дані для виплати комісії",
       "commissionsPayoutBannerBody": "Зареєструйте рахунок, на який хочете отримувати зароблену комісію. Ця сторінка зберігає історію продажів і комісій.",
       "commissionsEditPayoutCta": "Редагувати банківські дані комісії",
@@ -1878,7 +1880,8 @@
       "commissionTimelinePaidLabel": "Виплачено",
       "commissionTimelinePaidBody": "Виплата відбувається вручну після перевірки.",
       "commissionsStatementIssueBlocked": "Пронумерований документ залишається недоступним, доки не буде присвоєно номер документа і не буде перевірено податкову базу.",
-      "commissionsStatementRecipientPending": "Зареєстровані юридичні дані продавця відсутні в цьому записі розрахунку."
+      "commissionsStatementRecipientPending": "Зареєстровані юридичні дані продавця відсутні в цьому записі розрахунку.",
+      "commissionsStatementCoreActivation": "Випуск документа лишається закритим, доки Aipify не зможе призначити номер документа."
     }
   },
   "partnerCertification": {

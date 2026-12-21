@@ -67,7 +67,7 @@
     "previewOnly": "This is a preview. It is not an issued document.",
     "documentNumber": "Document number",
     "notIssued": "Not issued",
-    "coreActivation": "Requires Core activation",
+    "coreActivation": "Document issuing stays closed until Aipify can assign a document number.",
     "issueBlocked": "A numbered document stays unavailable until Core assigns the number and the tax basis is verified.",
     "taxPending": "Tax treatment requires verification. This preview states no tax amount.",
     "paymentUnavailable": "Payment date and reference appear after a confirmed bank payout is stored.",
