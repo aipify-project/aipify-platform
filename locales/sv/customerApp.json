@@ -24830,8 +24830,8 @@
         "title": "Vanliga frågor om ledningsinsikt",
         "whatIs": "Vad är Ledningsinsikter?",
         "whatIsAnswer": "Ledningsinsikter ger ledare en kortfattad översikt över organisatorisk hälsa, prioriteringar, risker, möjligheter och rekommenderade nästa steg som genereras från aktivitet över Aipify-ekosystemet.",
-        "autoDecisions": "Gör Ledningsinsikter automatiskt beslut?",
-        "autoDecisionsAnswer": "Nej. Verkställande Insikter stöder beslutsfattande genom att presentera information och rekommendationer. Slutbesluten förblir under mänsklig kontroll.",
+        "autoDecisions": "Fattar ledningsinsikter beslut automatiskt?",
+        "autoDecisionsAnswer": "Nej. Ledningsinsikter stöder beslutsfattande genom att presentera information och rekommendationer. De slutliga besluten förblir under mänsklig kontroll.",
         "updateFrequency": "Hur ofta uppdateras Ledningsinsikter?",
         "updateFrequencyAnswer": "Insikter uppdateras automatiskt när nya händelser inträffar i hela organisationen."
       },
