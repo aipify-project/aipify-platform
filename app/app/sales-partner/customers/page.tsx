@@ -45,6 +45,8 @@ export default async function SalesPartnerCustomersPage() {
       labels.registeredCol = tApp(
         "customerApp.salesPartnerCommercial.approvedSeller.customersRegisteredCol",
       );
+      labels.productFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilter");
+      labels.productFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilterAll");
       return (
         <CertifiedSalesPartnerCustomersPanel
           labels={labels}

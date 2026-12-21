@@ -685,7 +685,17 @@
       "intervalAnnual": "Щороку",
       "intervalOneTime": "Разовий",
       "intervalUnknown": "Інтервал не зафіксовано",
-      "periodsUnknown": "Не повідомлено"
+      "periodsUnknown": "Не повідомлено",
+      "searchLabel": "Пошук продажів",
+      "searchPlaceholder": "Шукати за продуктом, статусом або датою",
+      "filterStatusLabel": "Статус",
+      "filterAllStatuses": "Усі статуси",
+      "productFilterLabel": "Продукт",
+      "productFilterAll": "Усі продукти",
+      "resultCount": "Показано {shown} з {total}",
+      "noMatchTitle": "Жоден продаж не відповідає пошуку",
+      "noMatchBody": "Очистіть пошук або фільтри, щоб побачити зареєстровані продажі.",
+      "clearFilters": "Очистити фільтри"
     },
     "settlements": {
       "title": "Місячні розрахунки",

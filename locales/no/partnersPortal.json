@@ -809,7 +809,17 @@
       "intervalAnnual": "Årlig",
       "intervalOneTime": "Engangs",
       "intervalUnknown": "Intervall ikke registrert",
-      "periodsUnknown": "Ikke rapportert"
+      "periodsUnknown": "Ikke rapportert",
+      "searchLabel": "Søk i salg",
+      "searchPlaceholder": "Søk etter produkt, status eller dato",
+      "filterStatusLabel": "Salgsstatus",
+      "filterAllStatuses": "Alle statuser",
+      "productFilterLabel": "Produkt",
+      "productFilterAll": "Alle produkter",
+      "resultCount": "Viser {shown} av {total}",
+      "noMatchTitle": "Ingen salg matcher søket",
+      "noMatchBody": "Tøm søket eller filtrene for å se registrerte salg.",
+      "clearFilters": "Tøm filtre"
     },
     "settlements": {
       "title": "Månedlige oppgjør",

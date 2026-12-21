@@ -14,6 +14,8 @@ export default async function SalesPartnerLeadsPage() {
       labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsTitle");
       labels.intro = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsIntro");
       labels.searchLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsSearchLabel");
+      labels.productFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilter");
+      labels.productFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilterAll");
       labels.noMatchTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsNoMatchTitle");
       labels.loadError = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsLoadError");
       labels.expiresCol = tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsExpiresCol");

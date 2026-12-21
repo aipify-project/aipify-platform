@@ -62,6 +62,12 @@ assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commission
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionMonthlyBody/);
 assert.match(read("app/app/sales-partner/leads/page.tsx"), /leadsSellerCode/);
 assert.match(read("app/app/sales-partner/leads/page.tsx"), /leadsSearchLabel/);
+assert.match(read("app/app/sales-partner/leads/page.tsx"), /listProductFilter/);
+assert.match(read("app/app/sales-partner/customers/page.tsx"), /listProductFilter/);
+assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /salesSearchLabel/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"), /productFilterLabel/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"), /productFilterLabel/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"), /filterCspSaleRows/);
 assert.match(read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"), /AipifyLoader/);
 assert.match(read("components/partners-portal/CspPortalSessionProvider.tsx"), /CspPortalUnavailableFallback/);
 assert.match(read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"), /CspPortalUnavailableFallback/);

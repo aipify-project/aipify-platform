@@ -10,6 +10,7 @@ import {
   deriveCspLeadStage,
   filterCspLeadRows,
   parseCspLeadRows,
+  uniqueCspProductKeys,
   type CspLeadRow,
   type CspLeadStage,
 } from "@/lib/certified-sales-partner/partner-leads-customers";
@@ -37,6 +38,8 @@ export type CspLeadsLabels = {
   searchPlaceholder: string;
   filterLabel: string;
   filterAll: string;
+  productFilterLabel?: string;
+  productFilterAll?: string;
   stage: CspStatusLabels;
   channels: CspStatusLabels;
   /** Sale status labels (reused from the sales list). */
@@ -88,6 +91,7 @@ export function CertifiedSalesPartnerLeadsPanel({
   const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState<CspLeadStage | "all">("all");
+  const [productKey, setProductKey] = useState<string>("all");
   const { state, reload } = useCspList<CspLeadRow>(
     "/api/certified-sales-partner/leads",
     parseCspLeadRows,
@@ -101,16 +105,18 @@ export function CertifiedSalesPartnerLeadsPanel({
       filterCspLeadRows(rows, {
         query,
         stage,
+        productKey,
         now,
         productNames,
         channelLabels: labels.channels,
         stageLabels: labels.stage as Partial<Record<CspLeadStage, string>>,
       }),
-    [rows, query, stage, now, productNames, labels.channels, labels.stage],
+    [rows, query, stage, productKey, now, productNames, labels.channels, labels.stage],
   );
+  const productKeys = useMemo(() => uniqueCspProductKeys(rows), [rows]);
   if (!portal) return <CspPortalUnavailableFallback />;
 
-  const filtering = query.trim() !== "" || stage !== "all";
+  const filtering = query.trim() !== "" || stage !== "all" || productKey !== "all";
 
   return (
     <div className="space-y-5">
@@ -139,7 +145,7 @@ export function CertifiedSalesPartnerLeadsPanel({
 
         {state.phase === "ready" && rows.length > 0 ? (
           <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="grid gap-3 sm:grid-cols-3">
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
                 {labels.searchLabel}
                 <input
@@ -155,12 +161,27 @@ export function CertifiedSalesPartnerLeadsPanel({
                 <select
                   value={stage}
                   onChange={(event) => setStage(event.target.value as CspLeadStage | "all")}
-                  className={`${INPUT} mt-1`}
+                  className={`${INPUT} mt-1 [color-scheme:light]`}
                 >
                   <option value="all">{labels.filterAll}</option>
                   {CSP_LEAD_STAGES.map((key) => (
                     <option key={key} value={key}>
                       {lookup(labels.stage, key)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.productFilterLabel ?? labels.productCol}
+                <select
+                  value={productKey}
+                  onChange={(event) => setProductKey(event.target.value)}
+                  className={`${INPUT} mt-1 [color-scheme:light]`}
+                >
+                  <option value="all">{labels.productFilterAll ?? labels.filterAll}</option>
+                  {productKeys.map((key) => (
+                    <option key={key} value={key}>
+                      {productNames[key] ?? cspProductDisplayName(key, locale) ?? labels.unknownProduct}
                     </option>
                   ))}
                 </select>
@@ -181,6 +202,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                     onClick={() => {
                       setQuery("");
                       setStage("all");
+                      setProductKey("all");
                     }}
                     className="mt-4 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
                   >

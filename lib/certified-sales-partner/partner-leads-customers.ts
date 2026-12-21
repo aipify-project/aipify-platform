@@ -149,10 +149,16 @@ function matchesQuery(haystack: Array<string | null | undefined>, query: string)
   return haystack.some((part) => typeof part === "string" && norm(part).includes(q));
 }
 
+export function uniqueCspProductKeys(rows: Array<{ productKey: string | null }>): string[] {
+  return [...new Set(rows.map((row) => row.productKey).filter((key): key is string => Boolean(key)))].sort();
+}
+
 export type CspLeadFilter = {
   query?: string;
   /** `all` or empty keeps every stage. */
   stage?: CspLeadStage | "all";
+  /** `all` or empty keeps every product. Rows without a product stay visible only for `all`. */
+  productKey?: string | "all";
   now?: Date;
   /** Localised display text that should also be searchable (product title, channel label, stage label). */
   productNames?: Record<string, string>;
@@ -165,6 +171,7 @@ export function filterCspLeadRows(rows: CspLeadRow[], filter: CspLeadFilter): Cs
   return rows.filter((row) => {
     const stage = deriveCspLeadStage(row, now);
     if (filter.stage && filter.stage !== "all" && stage !== filter.stage) return false;
+    if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
     return matchesQuery(
       [
         row.linkCode,
@@ -182,6 +189,8 @@ export function filterCspLeadRows(rows: CspLeadRow[], filter: CspLeadFilter): Cs
 export type CspCustomerFilter = {
   query?: string;
   qualification?: CspCommissionQualification | "all";
+  /** `all` or empty keeps every product. Rows without a product stay visible only for `all`. */
+  productKey?: string | "all";
   productNames?: Record<string, string>;
   qualificationLabels?: Partial<Record<CspCommissionQualification, string>>;
   statusLabels?: Record<string, string>;
@@ -191,6 +200,7 @@ export function filterCspCustomerRows(rows: CspCustomerRow[], filter: CspCustome
   return rows.filter((row) => {
     const qualification = deriveCspCommissionQualification(row.status);
     if (filter.qualification && filter.qualification !== "all" && qualification !== filter.qualification) return false;
+    if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
     return matchesQuery(
       [
         row.productKey,

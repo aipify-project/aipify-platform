@@ -1139,6 +1139,16 @@ export function buildCspSalesLabels(t: Translator): CspSalesLabels {
     emptyCta: k("emptyCta"),
     loadError: k("loadError"),
     retry: t(`${CSP_NS}.workspace.retry`),
+    searchLabel: k("searchLabel"),
+    searchPlaceholder: k("searchPlaceholder"),
+    filterStatusLabel: k("filterStatusLabel"),
+    filterAllStatuses: k("filterAllStatuses"),
+    productFilterLabel: k("productFilterLabel"),
+    productFilterAll: k("productFilterAll"),
+    resultCount: k("resultCount"),
+    noMatchTitle: k("noMatchTitle"),
+    noMatchBody: k("noMatchBody"),
+    clearFilters: k("clearFilters"),
   };
 }
 

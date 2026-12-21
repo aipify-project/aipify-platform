@@ -2117,7 +2117,17 @@
       "materialsTitle": "Sales materials",
       "materialsIntro": "Published sales materials for your seller relationship. Only published items appear here.",
       "certificatesTitle": "Certificates",
-      "certificatesIntro": "Certification status for each sales product. A certificate appears only after the course rules say so."
+      "certificatesIntro": "Certification status for each sales product. A certificate appears only after the course rules say so.",
+      "listProductFilter": "Product",
+      "listProductFilterAll": "All products",
+      "salesSearchLabel": "Search sales",
+      "salesSearchPlaceholder": "Search by product, status, or date",
+      "salesFilterStatus": "Status",
+      "salesFilterAll": "All statuses",
+      "salesResultCount": "Showing {shown} of {total}",
+      "salesNoMatchTitle": "No sales match your search",
+      "salesNoMatchBody": "Clear the search or filters to see registered sales.",
+      "salesClearFilters": "Clear filters"
     }
   }
 }
