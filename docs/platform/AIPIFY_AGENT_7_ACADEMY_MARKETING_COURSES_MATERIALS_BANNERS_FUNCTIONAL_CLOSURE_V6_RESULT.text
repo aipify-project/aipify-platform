@@ -492,6 +492,26 @@ Staging and Production readonly recheck:
   Production passed certificates 1, active-partner passed certificates 0
   Production company product count remained 0
 
+Authenticated approved-seller and public authenticity recheck after later
+Production aliases:
+  partners portal access true
+  certificate list remained empty with certification pending
+  certificate download for no and en returned 403 certification_not_passed
+  Production preview=1 returned 403 preview_not_available
+  /app/sales-partner/certificates remained Norwegian
+  both listed products remained not started and showed no PDF download
+  seller signature copy stayed disabled
+  a course lesson was already open in the legitimate session; Agent 7 did
+  not start, continue, or complete it
+  active-partner attempts remained 0 and passed certificates remained 0
+  public verify API remained 410 revoked
+  locales en/no/sv/da/pl/uk/es showed the localized revoked title
+  Staging company id on Production public verify remained unavailable
+  Staging platform id on Production public verify remained not_found
+  unauthenticated download/list/preview remained 401
+  no course was started by Agent 7, no exam was taken, and no certificate
+  was issued
+
 COMPANY_A4_CERTIFICATE_PASS remains PARTIAL:
   Print layout, language, public authenticity, unauthenticated denial, and
   approved-seller denial without a passed certification are verified.

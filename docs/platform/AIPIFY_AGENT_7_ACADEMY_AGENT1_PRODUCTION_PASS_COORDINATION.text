@@ -97,5 +97,7 @@ Earlier pending applicant certificate download remained Forbidden.
 Later approved-seller download returned 403 because no certification was passed.
 No Production certificate was issued. Agent 7 did not change the owner
 seller application. A later live recheck kept approved-seller download at
-403 certification_not_passed and public verify revoked. Approved seller
-live A4 download and a valid company QR remain PARTIAL. OVERALL_COMPLETE=false
+403 certification_not_passed and public verify revoked. A further live
+recheck after later Production aliases kept the same denial and revoked
+authenticity. Approved seller live A4 download and a valid company QR
+remain PARTIAL. OVERALL_COMPLETE=false
