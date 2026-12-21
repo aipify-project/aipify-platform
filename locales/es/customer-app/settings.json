@@ -913,7 +913,7 @@
     "reports": "Informes",
     "archives": "Archivos",
     "search": "Búsqueda",
-    "accessDenied": "El Centro de documentos requiere el permiso documents.view.",
+    "accessDenied": "No tienes acceso al Centro de documentos. Pide acceso a un administrador si necesitas esta área.",
     "createDocument": "Crear documento",
     "docTitle": "Título",
     "docDescription": "Descripción",

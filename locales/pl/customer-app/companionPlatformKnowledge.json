@@ -594,7 +594,7 @@
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców wsparcia.",
       "entitlementBlocked": "Możliwości wsparcia są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Odczyty wsparcia zwracają tylko metadane. Dane kontaktowe, prywatne wiadomości i notatki wewnętrzne nigdy nie są pokazywane w Buddy.",
-      "policyNote": "Szkice, przypisania i eskalacje wymagają wyraźnego zatwierdzenia. Izolacja tenant i rejestrowanie audytu dotyczą wszystkich działań wsparcia.",
+      "policyNote": "Szkice, przypisania i eskalacje wymagają wyraźnego zatwierdzenia. Izolacja między organizacjami i rejestrowanie audytu dotyczą wszystkich działań wsparcia.",
       "autoSendBlocked": "Automatyczne wysyłanie do klientów jest zablokowane — aktywny jest tryb tylko szkiców.",
       "caseCloseBlocked": "Zamykanie spraw jest zablokowane w Buddy — decydują ludzie.",
       "humanOversightRequired": "Nadzór człowieka jest wymagany dla zapisów wsparcia.",
@@ -1027,7 +1027,7 @@
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców finansowych.",
       "entitlementBlocked": "Możliwości finansowe są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja finansowa oparta na metadanych — wrażliwe dane kont i płatności są maskowane i nigdy nie ujawniają surowych danych kart lub banków.",
-      "policyNote": "Szkice faktur i eksporty raportów wymagają wyraźnego zatwierdzenia. Uprawnienia roli finansowej, izolacja tenantów i rejestrowanie audytu dotyczą wszystkich działań finansowych.",
+      "policyNote": "Szkice faktur i eksporty raportów wymagają wyraźnego zatwierdzenia. Uprawnienia roli finansowej, izolacja między organizacjami i rejestrowanie audytu dotyczą wszystkich działań finansowych.",
       "paymentExecutionBlocked": "Wykonywanie płatności jest zablokowane w Buddy.",
       "refundExecutionBlocked": "Zwroty są zablokowane — decydują i zatwierdzają ludzie poza Buddy.",
       "invoiceSendBlocked": "Wysyłka faktur jest zablokowana — Aipify przygotowuje tylko szkice.",
@@ -1081,7 +1081,7 @@
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców sprzedaży.",
       "entitlementBlocked": "Możliwości sprzedaży są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja sprzedaży metadata-first — wrażliwe dane kontaktów i klientów są filtrowane, a atrybucja partnera nigdy nie przenosi własności klienta.",
-      "policyNote": "Follow-upy, zadania sprzedażowe i szkice odpowiedzi wymagają wyraźnego zatwierdzenia. Uprawnienia roli sprzedaży, izolacja tenant i rejestrowanie audytu dotyczą wszystkich działań sprzedażowych.",
+      "policyNote": "Follow-upy, zadania sprzedażowe i szkice odpowiedzi wymagają wyraźnego zatwierdzenia. Uprawnienia roli sprzedaży, izolacja między organizacjami i rejestrowanie audytu dotyczą wszystkich działań sprzedażowych.",
       "autoSendBlocked": "Automatyczne wysyłanie wiadomości jest zablokowane w Buddy.",
       "customerDeletionBlocked": "Usuwanie klientów jest zablokowane — decyzje podejmują ludzie poza Buddy.",
       "contractApprovalBlocked": "Zatwierdzanie umów jest zablokowane — Aipify przygotowuje tylko kontekst.",
@@ -1134,7 +1134,7 @@
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców bezpieczeństwa.",
       "entitlementBlocked": "Możliwości bezpieczeństwa są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja bezpieczeństwa metadata-first — wrażliwe dokumenty są maskowane, a surowe dokumenty tożsamości, sekrety i dane uwierzytelniające nigdy nie są ujawniane w Buddy.",
-      "policyNote": "Żądania weryfikacji i przeglądy dostępu wymagają wyraźnego zatwierdzenia. Uprawnienia oparte na rolach, izolacja tenant i rejestrowanie audytu dotyczą wszystkich działań bezpieczeństwa.",
+      "policyNote": "Żądania weryfikacji i przeglądy dostępu wymagają wyraźnego zatwierdzenia. Uprawnienia oparte na rolach, izolacja między organizacjami i rejestrowanie audytu dotyczą wszystkich działań bezpieczeństwa.",
       "identityAutoApproveBlocked": "Automatyczne zatwierdzanie tożsamości jest zablokowane w Buddy.",
       "permanentAccessRevocationBlocked": "Trwałe cofnięcie dostępu jest zablokowane — decyzje podejmują ludzie poza Buddy.",
       "auditLogDeletionBlocked": "Usuwanie dzienników audytu jest zablokowane — historia audytu jest niezmienna.",
@@ -1176,7 +1176,7 @@
     "community": {
       "sourceLabel": "Katalog dostawców społeczności",
       "discoveryLead": "Aipify zmapowało {provider} w katalogu dostawców społeczności — status: {status}.",
-      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów Community / Membership Business Pack. Przypisania moderacji i korekty nagród wymagają zatwierdzenia — Aipify nigdy nie usuwa członków, nie banuje na stałe, nie zatwierdza weryfikacji automatycznie, nie wykonuje nieodwracalnych zmian punktów ani transakcji finansowych w Buddy.",
+      "discoveryExplanation": "Poniższe możliwości pochodzą z zarejestrowanych manifestów pakietu społeczności i członkostwa. Przypisania moderacji i korekty nagród wymagają zatwierdzenia — Aipify nigdy nie usuwa członków, nie stosuje stałych wykluczeń, nie zatwierdza weryfikacji automatycznie, nie wykonuje nieodwracalnych zmian punktów ani transakcji finansowych w Buddy.",
       "capabilityLine": "{capabilityId} ( {mode} )",
       "verifiedProvider": "Źródło społeczności jest przygotowane lub zweryfikowane dla Twojej organizacji.",
       "disconnectedProvider": "Adapter środowiska dostawcy nie jest podłączony — tylko kontrolowane wykrywanie.",
@@ -1189,7 +1189,7 @@
       "permissionDenied": "Twoja rola nie ma dostępu do katalogu dostawców społeczności.",
       "entitlementBlocked": "Możliwości społeczności są niedostępne, gdy subskrypcja organizacji jest wstrzymana.",
       "privacyNote": "Inteligencja społeczności metadata-first — prywatne dane profilu i wiadomości są filtrowane, data urodzenia ograniczona do niezbędnego użycia, a dane moderacji wymagają uprawnienia.",
-      "policyNote": "Przypisania moderacji i korekty nagród wymagają wyraźnego zatwierdzenia. Uprawnienia oparte na rolach, izolacja tenantów i rejestrowanie audytu dotyczą wszystkich działań społeczności.",
+      "policyNote": "Przypisania moderacji i korekty nagród wymagają wyraźnego zatwierdzenia. Uprawnienia oparte na rolach, izolacja między organizacjami i rejestrowanie audytu dotyczą wszystkich działań społeczności.",
       "memberDeletionBlocked": "Usuwanie członków jest zablokowane w Buddy.",
       "permanentBanBlocked": "Stałe bany są zablokowane — decyzje podejmują ludzie poza Buddy.",
       "verificationAutoApproveBlocked": "Automatyczne zatwierdzanie weryfikacji jest zablokowane w Buddy.",
@@ -1200,7 +1200,7 @@
       "roleBasedAccessActive": "Uprawnienia oparte na rolach są egzekwowane dla tej organizacji.",
       "commandBriefEventsLinked": "Sygnały społeczności Command Brief są powiązane z istniejącymi źródłami członków, aktywności, moderacji i nagród.",
       "commandBriefEventsAvailable": "Sygnały społeczności Command Brief są dostępne, gdy silniki społeczności są aktywowane.",
-      "openCommunityCenter": "Otwórz Community Center",
+      "openCommunityCenter": "Otwórz centrum społeczności",
       "operation": {
         "read": "odczyt",
         "write": "zapis"
@@ -1271,32 +1271,32 @@
       "searchTerms": "community provider adapter live read member moderation verification listing activity|wyszukiwanie po polsku",
       "sourceLabel": "Zweryfikowany adapter dostawcy społeczności",
       "unavailableLead": "Adapter dostawcy społeczności nie jest dostępny dla Twojej organizacji.",
-      "unavailableExplanation": "Wymagania dotyczące aktywacji nie zostały określone. Aipify nie oszacuje wskaźników lokalnych bez zweryfikowanego źródła tylko do odczytu.",
+      "unavailableExplanation": "Wymagania aktywacji nie zostały spełnione. Aipify nie oszacuje wskaźników społeczności bez zweryfikowanego źródła tylko do odczytu.",
       "activatingLead": "Trwa aktywacja adaptera dostawcy społeczności.",
-      "activatingExplanation": "Planowanie, uprawnienia, konfiguracja dostawcy, uprawnienia, i tylko read- kontrole połączeń muszą zakończyć się przed czytanie na żywo.",
+      "activatingExplanation": "Plan, uprawnienie, konfiguracja dostawcy, uprawnienia i połączenie tylko do odczytu muszą zostać ukończone, zanim pojawią się bieżące dane społeczności.",
       "emptyLead": "Brak danych społeczności na żywo pasujących do tego żądania.",
       "emptyExplanation": "Adapter jest podłączony, ale bazowe źródło nie zwróciło żadnego liczbowego podsumowania dla tej funkcji.",
       "groundedLead": "{capability}: {count} (podsumowanie tylko do odczytu ze zweryfikowanego źródła).",
       "metricGapLead": "Pytasz o {metric} przez {capability}.",
       "metricGapExplanation": "Dostawca społeczności jest podłączony, ale Aipify nie ma jeszcze dokładnego odczytu {metric} dla tego okresu. Aipify nie zgaduje ani nie zastępuje niepowiązanymi liczbami.",
-      "sourceLine": "Source: {source} · Fetched: {checkedAt} · Świeże: {freshness} · Kompletenss: {completeness}",
-      "readinessLine": "Czytelność: {status}",
-      "privacyNote": "Metadata- pierwsza społeczność czyta tylko żadnych prywatnych wiadomości, sekretów, lub pełne pola profilowed.",
+      "sourceLine": "Źródło: {source} · Pobrano: {checkedAt} · Świeżość: {freshness} · Kompletność: {completeness}",
+      "readinessLine": "Stan funkcji: {status}",
+      "privacyNote": "Tylko odczyt społeczności z metadanymi na pierwszym miejscu — nie są zwracane prywatne wiadomości, sekrety ani pełne pola profilu.",
       "gate": {
         "subscriptionBlocked": "Prenumerata organizacji jest wstrzymana lub zawieszona.",
         "entitlementBlocked": "Uprawnienia wspólnotowe są niedostępne dla tej organizacji.",
         "providerNotConnected": "Zweryfikowane połączenie z dostawcą nie jest możliwe.",
-        "schemaUnavailable": "Wymagane źródła RPC są niedostępne.",
-        "permissionDenied": "Twoja rola nie pozwala na czytanie.",
-        "readOnlyConnectionMissing": "Połączenie tylko z dostawcą nie jest sprawdzone.",
-        "smokeTestPending": "Test tylko na dym nie został jeszcze zakończony pomyślnie.",
+        "schemaUnavailable": "Wymagane źródła społeczności są niedostępne.",
+        "permissionDenied": "Twoja rola nie ma uprawnień do odczytu danych dostawcy społeczności.",
+        "readOnlyConnectionMissing": "Połączenie tylko do odczytu z dostawcą nie jest zweryfikowane.",
+        "smokeTestPending": "Test tylko do odczytu nie został jeszcze pomyślnie ukończony.",
         "activating": "Aktywacja jest nadal w toku."
       },
       "readiness": {
         "disabled": "Zdolność jest wyłączona aż do zakończenia aktywacji.",
         "adapterMissing": "Brak źródła adaptera na żywo dla tej możliwości.",
         "partial": "Źródło zwróciło tylko częściowe metadane.",
-        "productionReadyCandidate": "Authenticated live Buddy E2E is required before production ready."
+        "productionReadyCandidate": "Wymagana jest uwierzytelniona kontrola Buddy na żywo, zanim funkcja zostanie oznaczona jako gotowa do produkcji."
       },
       "readinessStatus": {
         "production_ready": "produkcja gotowa",
@@ -1307,7 +1307,7 @@
       },
       "freshness": {
         "fresh": "świeże",
-        "stale": "czerwień",
+        "stale": "nieaktualne",
         "unknown": "nieznany"
       },
       "completeness": {
@@ -1348,7 +1348,7 @@
         "moderation_queue_read": "Kolejka moderacyjna",
         "report_read": "Sprawozdania",
         "verification_status_read": "Status weryfikacji",
-        "listing_read": "Lista rynków"
+        "listing_read": "Ogłoszenia marketplace"
       }
     },
     "proactive": {

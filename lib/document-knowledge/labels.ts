@@ -84,7 +84,7 @@ export function buildDocumentManagementLabels(t: Translator): DocumentManagement
     reports: t(`${p}.reports`),
     archives: t(`${p}.archives`),
     search: t(`${p}.search`),
-    accessDenied: knowledgeManagementAccessDeniedLabel(t(`${p}.accessDenied`)),
+    accessDenied: customerAccessDeniedLabel(t(`${p}.accessDenied`)),
     createDocument: t(`${p}.createDocument`),
     docTitle: t(`${p}.docTitle`),
     docDescription: t(`${p}.docDescription`),
@@ -135,7 +135,7 @@ export function buildKnowledgeManagementLabels(t: Translator): KnowledgeManageme
     categories: t(`${p}.categories`),
     mostViewed: t(`${p}.mostViewed`),
     outdated: t(`${p}.outdated`),
-    accessDenied: knowledgeManagementAccessDeniedLabel(t(`${p}.accessDenied`)),
+    accessDenied: customerAccessDeniedLabel(t(`${p}.accessDenied`)),
     documentsLink: t(`${p}.documentsLink`),
     search: t(`${p}.search`),
     searchPlaceholder: t(`${p}.searchPlaceholder`),
@@ -156,9 +156,12 @@ export function documentStatusLabel(labels: DocumentManagementLabels, status: st
   }
 }
 
-function knowledgeManagementAccessDeniedLabel(label: string): string {
+function customerAccessDeniedLabel(label: string): string {
   if (label.includes("knowledge.view")) {
     return "You do not have access to the Knowledge Center. Ask an administrator if you need this area.";
+  }
+  if (label.includes("documents.view")) {
+    return "You do not have access to Document Center. Ask an administrator if you need this area.";
   }
   return label;
 }
