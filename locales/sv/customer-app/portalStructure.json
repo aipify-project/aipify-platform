@@ -1581,7 +1581,7 @@
       "principle": "Ledningsinsikter stöder beslutsfattande. Slutbesluten förblir under mänsklig kontroll.",
       "accessDeniedTitle": "Ledningsåtkomst krävs",
       "accessDeniedBody": "Ledningsinsikter är tillgänglig för organisationsägare, administratörer och chefer. Standard-teammedlemmar kan inte komma åt detta område.",
-      "emptyTitle": "Bygger dina ledningsinsikter",
+      "emptyTitle": "Ingen ledningsinsikt ännu",
       "emptyBody": "Ledningsinsikter kommer att bli mer värdefulla när Aipify lär sig hur din organisation fungerar.",
       "exploreBusinessPacks": "Utforska Business Packs",
       "sections": {
@@ -5245,25 +5245,25 @@
         "activeUsers": "Aktiva användare",
         "teamSize": "Teamstorlek",
         "businessPacks": "Business Packs",
-          "integrations": "Anslutna integrationer",
-          "openSupport": "Kundservice",
-          "pendingApprovals": "Godkännanden",
+        "integrations": "Anslutna integrationer",
+        "openSupport": "Kundservice",
+        "pendingApprovals": "Godkännanden",
         "openFollowUps": "Follow-ups"
       },
       "needsAttention": {
         "activeUsers": "Active users",
         "teamSize": "Team size",
         "businessPacks": "Business Packs",
-          "integrations": "Inga integrationer anslutna",
-          "openSupport": "Kundservice",
-          "pendingApprovals": "Godkännanden",
+        "integrations": "Inga integrationer anslutna",
+        "openSupport": "Kundservice",
+        "pendingApprovals": "Godkännanden",
         "openFollowUps": "Follow-ups"
       },
       "risks": {
         "openSupportBacklog": "Stöd tillbaka →",
-          "pendingApprovals": "Godkännanden",
-          "securityNotConfigured": "Lucka i säkerhetskonfiguration",
-          "lowEngagement": "Lågt teamengagemang"
+        "pendingApprovals": "Godkännanden",
+        "securityNotConfigured": "Lucka i säkerhetskonfiguration",
+        "lowEngagement": "Lågt teamengagemang"
       },
       "operationalSignals": {
         "teamActivity": "Team aktivitet",
