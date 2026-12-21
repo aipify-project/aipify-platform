@@ -853,7 +853,13 @@ const organizationKnowledgeSearchRoute = readFileSync(
 assert.match(knowledgeCenterRoute, /read_failed/);
 assert.doesNotMatch(knowledgeCenterRoute, /error: message/);
 assert.match(organizationKnowledgeSearchRoute, /matchCustomerActiveLocale/);
-assert.match(organizationKnowledgeSearchRoute, /missing_locale_copy/);
+assert.match(organizationKnowledgeSearchRoute, /getLocale/);
+assert.match(
+  organizationKnowledgeSearchRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
+assert.doesNotMatch(organizationKnowledgeSearchRoute, /missing_locale_copy/);
+assert.match(organizationKnowledgeSearchRoute, /if \(language\) filters\.language = language/);
 assert.doesNotMatch(organizationKnowledgeSearchRoute, /error\.message/);
 assert.match(knowledgeSearchRoute, /read_failed/);
 assert.doesNotMatch(knowledgeSearchRoute, /error\.message/);
@@ -1002,7 +1008,11 @@ const agent3Evidence = readFileSync(
 );
 assert.match(
   agent3Evidence,
-  /Unmatched organization knowledge search still fail-closes on current main until the locale-delivery repair is merged/,
+  /Unmatched or omitted organization knowledge search still delivers/,
+);
+assert.doesNotMatch(
+  agent3Evidence,
+  /Unmatched organization knowledge search still fail-closes on current main/,
 );
 
 console.log("knowledge-center-kompis.test.ts: ok");
