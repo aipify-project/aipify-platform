@@ -21,6 +21,8 @@ const routes = [
   "app/api/app/sales-partner/commission-rules/route.ts",
   "app/api/app/sales-partner/product-commissions/route.ts",
   "app/api/app/sales-partner/ledger/route.ts",
+  "app/api/app/sales-partner/reports/route.ts",
+  "app/api/public/sales-partner/seller-commission-terms/route.ts",
 ];
 
 for (const rel of routes) {
@@ -43,5 +45,13 @@ assert.match(terms, /seller_commission_terms_failed/);
 
 const ledger = read("app/api/app/sales-partner/ledger/route.ts");
 assert.match(ledger, /ledger_unavailable/);
+
+const reports = read("app/api/app/sales-partner/reports/route.ts");
+assert.match(reports, /reports_unavailable/);
+assert.match(reports, /reports_failed/);
+
+const publicTerms = read("app/api/public/sales-partner/seller-commission-terms/route.ts");
+assert.match(publicTerms, /seller_commission_terms_public_failed/);
+assert.doesNotMatch(publicTerms, /error:\s*message/);
 
 console.log("sanitised-commercial-errors.contract.test.ts: ok");
