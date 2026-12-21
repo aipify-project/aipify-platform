@@ -99,7 +99,7 @@ export async function POST(request: Request) {
       await recordCicHealthResult(supabase, connectionId, {
         success: false,
         error_code: result.error,
-        technical_reason: result.detail ?? result.error,
+        technical_reason: result.error,
       });
       const operational = buildCicOperationalEvent({
         kind: "connector_failure",
@@ -116,7 +116,6 @@ export async function POST(request: Request) {
           ok: false,
           success: false,
           error: result.error,
-          detail: result.detail ?? null,
           evidence: result.evidence ?? "live",
           operational,
         },
@@ -129,7 +128,6 @@ export async function POST(request: Request) {
       verification: {
         evidence: "live",
         provider: providerId,
-        detail: result.detail,
       },
     });
 
@@ -149,7 +147,6 @@ export async function POST(request: Request) {
         ok: true,
         success: true,
         evidence: "live",
-        detail: result.detail,
         connection_id: result.connectionId,
         operational,
       },
