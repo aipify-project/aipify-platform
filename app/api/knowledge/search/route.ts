@@ -16,11 +16,9 @@ export async function GET(request: Request) {
     const language =
       matchCustomerActiveLocale(requestedRaw) ||
       matchCustomerActiveLocale(await getLocale());
-    if (!language) {
-      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
-    }
 
-    const filters: Record<string, unknown> = { language };
+    const filters: Record<string, unknown> = {};
+    if (language) filters.language = language;
     for (const key of ["query", "category_slug", "status", "visibility"]) {
       if (params[key]) filters[key] = params[key];
     }
