@@ -25,21 +25,21 @@
     "coverage": {
       "readiness": {
         "productionReady": "Gotowe do produkcji — źródło na żywo zweryfikowane.",
-        "productionReadyCandidate": "Kandydat do produkcji — wymagane uwierzytelnione E2E.",
+        "productionReadyCandidate": "Kandydat do produkcji — wymagany uwierzytelniony przegląd całej ścieżki klienta.",
         "connected": "Połączone z Buddy.",
         "connectedButPartial": "Połączone z częściowymi danymi lub lukami adaptera.",
         "adapterMissing": "Manifest zarejestrowany — adapter na żywo nie jest jeszcze podłączony.",
-        "sourceMissing": "Capability zdefiniowane — zatwierdzone źródło na żywo nie jest podłączone.",
+        "sourceMissing": "Funkcja zdefiniowana — zatwierdzone źródło na żywo nie jest podłączone.",
         "manifestOnly": "Tylko manifest — metadane odkrywania bez odczytów na żywo.",
         "specificationOnly": "Tylko specyfikacja — niepodłączone do środowiska uruchomieniowego.",
-        "placeholder": "Placeholder — oczekuje na implementację.",
+        "placeholder": "Symbol zastępczy — oczekuje na implementację.",
         "disabled": "Wyłączone do czasu aktywacji lub uprawnień.",
-        "blockedByGovernance": "Zablokowane przez governance lub politykę prywatności."
+        "blockedByGovernance": "Zablokowane przez nadzór lub politykę prywatności."
       },
       "gapPriority": {
-        "p0": "Krytyczne — błędny readiness lub brakujące źródło bezpieczeństwa.",
+        "p0": "Krytyczne — błędna gotowość lub brakujące źródło bezpieczeństwa.",
         "p1": "Wysokie — dane na żywo istnieją, brakuje adaptera lub połączenia APP.",
-        "p2": "Średnie — częściowa capability lub integracja panelu.",
+        "p2": "Średnie — częściowa funkcja lub integracja panelu.",
         "p3": "Niskie — specyfikacja lub przyszła praca nad adapterem."
       }
     },
@@ -63,26 +63,26 @@
     },
     "schema": {
       "accessDenied": "Dane wykrywanie schematu nie są dostępne dla Twojej roli. Poproś administratora o szczegóły dostępu do encji.",
-      "empty": "Nie wykryto jeszcze zatwierdzonych encji danych ani metadanych schema dla tej organizacji.",
-      "entitlementBlocked": "Widoczność schema jest niedostępna, gdy subskrypcja organizacji jest wstrzymana lub zawieszona.",
+      "empty": "Nie wykryto jeszcze zatwierdzonych encji danych ani metadanych schematu dla tej organizacji.",
+      "entitlementBlocked": "Widoczność schematu jest niedostępna, gdy subskrypcja organizacji jest wstrzymana lub zawieszona.",
       "entitiesSummary": "Zatwierdzone encje danych dostępne dla Aipify: {count}. Przykłady: {entities}.",
       "operationsSummary": "Obsługiwane operacje: {operations}.",
       "readOnlyNote": "Operacje zapisu wymagają wyraźnej zgody i pasujących uprawnień.",
       "sourceLabel": "Zatwierdzone wykrywanie schematu"
     },
     "tools": {
-      "missingTool": "Brak zatwierdzonego narzędzia odczytu dla tej capability w Twojej organizacji.",
-      "capabilityDenied": "Ta capability nie jest włączona dla Twojej roli lub organizacji.",
+      "missingTool": "Brak zatwierdzonego narzędzia odczytu dla tej funkcji w Twojej organizacji.",
+      "capabilityDenied": "Ta funkcja nie jest włączona dla Twojej roli lub organizacji.",
       "invalidInput": "Aipify nie mogło bezpiecznie zweryfikować żądania narzędzia.",
       "invalidOutput": "Aipify otrzymało dane narzędzia, których nie można było bezpiecznie zweryfikować.",
       "unavailable": "Żądane narzędzie odczytu jest tymczasowo niedostępne.",
-      "unknownCapability": "Ta capability nie jest zarejestrowana dla Twoich zatwierdzonych integracji.",
+      "unknownCapability": "Ta funkcja nie jest zarejestrowana dla Twoich zatwierdzonych integracji.",
       "sourceLabel": "Rejestr narzędzi Buddy"
     },
     "grounded": {
-      "defaultLead": "Aipify przygotowało read-only odpowiedź z zweryfikowanych danych live.",
+      "defaultLead": "Aipify przygotowało odpowiedź tylko do odczytu ze zweryfikowanych danych na żywo.",
       "sourceLine": "Źródło: {source} · Sprawdzono: {checkedAt}",
-      "sourceLabel": "Zweryfikowane dane live",
+      "sourceLabel": "Zweryfikowane dane na żywo",
       "timestampUnavailable": "Niedostępne",
       "staleWarning": "Metadane live mogą być nieaktualne — zweryfikuj integrację, jeśli coś wygląda nieprawidłowo.",
       "partialWarning": "Narzędzie live zwróciło tylko częściowe metadane.",
@@ -92,9 +92,9 @@
       "metricLine": "{label} : {value}",
       "metricList": "{label} : {items}",
       "metricGrouped": "{label} : {items}",
-      "permissionDenied": "Twoja rola nie może odczytać danych live dla tej capability.",
-      "unknownEntity": "Ta encja nie jest dostępna w zatwierdzonym kontekście schema.",
-      "providerFailure": "Zweryfikowana integracja nie zwróciła użytecznych danych read-only."
+      "permissionDenied": "Twoja rola nie może odczytać danych na żywo dla tej funkcji.",
+      "unknownEntity": "Ta encja nie jest dostępna w zatwierdzonym kontekście schematu.",
+      "providerFailure": "Zweryfikowana integracja nie zwróciła użytecznych danych tylko do odczytu."
     },
     "operational": {
       "sourceLabel": "Command Brief i operacje aktywności",
@@ -144,7 +144,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Inteligencja organizacji",
-      "readinessNote": "Readiness: production_ready_candidate — tylko live uwierzytelnione źródła; bez danych proxy ani demo.",
+      "readinessNote": "Gotowość: kandydat do przeglądu produkcyjnego — tylko uwierzytelnione źródła na żywo; bez danych zastępczych ani demonstracyjnych.",
       "memberCountLead": "Zarejestrowani członkowie w podłączonym rejestrze członków: {count}.",
       "memberActiveListLead": "Aktywni członkowie z podłączonego rejestru członków:",
       "memberActiveListItem": "{name} ( {status} )",
@@ -165,7 +165,7 @@
       "uncertaintyMissing": "Dla tego pytania nie zwrócono danych live — Aipify nie zgaduje.",
       "permissionDenied": "Twoja rola nie może odczytać tych danych organizacji z podłączonego źródła.",
       "permissionRequired": "Twoja rola nie ma uprawnień do odczytu tych danych z podłączonego źródła.",
-      "providerMissing": "Do tego pytania organizacyjnego nie podłączono jeszcze źródła live.",
+      "providerMissing": "Do tego pytania organizacyjnego nie podłączono jeszcze źródła na żywo.",
       "adapterMissing": "Dla tej zdolności organizacyjnej nie zarejestrowano jeszcze adaptera providera.",
       "sourceUnavailable": "Podłączone źródło nie zwróciło danych live dla tego pytania.",
       "memberRegistryNotConnected": "Aipify nie widzi jeszcze live rejestru członków dla Twojej organizacji. Liczby członków nie mogą być podane — podłącz zatwierdzony adapter providera do zweryfikowanego live źródła członków.",
@@ -220,10 +220,10 @@
     "explicitIntent": {
       "registrationMetaLead": "Aipify Buddy działa w Twojej przestrzeni roboczej Aipify — nie jako osobna publiczna strona.",
       "registrationMetaExplanation": "Buddy jest przypisany do kontekstu organizacji w Aipify. Nie ma własnej domeny ani rejestru członków.",
-      "mediaVerificationLead": "Weryfikacja obrazów odbywa się przez podłączoną capability weryfikacji — nie przez zwykły czat.",
+      "mediaVerificationLead": "Weryfikacja obrazów odbywa się przez podłączoną funkcję weryfikacji — nie przez zwykły czat.",
       "mediaVerificationExplanation": "Aipify może prowadzić przepływy weryfikacji, gdy {capability} jest aktywna i Twoja rola na to pozwala. Nie mogę weryfikować obrazów wyłącznie z rozmowy.",
       "mediaVerificationUnavailable": "Brak podłączonego aktywnego dostawcy weryfikacji obrazów w tej przestrzeni roboczej.",
-      "mediaVerificationUnavailableExplanation": "Podłącz i zatwierdź odpowiednią capability weryfikacji, zanim Aipify sprawdzi oczekujące obrazy.",
+      "mediaVerificationUnavailableExplanation": "Podłącz i zatwierdź odpowiednią funkcję weryfikacji, zanim Aipify sprawdzi oczekujące obrazy.",
       "knowledgeCenterSource": "Na podstawie zatwierdzonej dokumentacji Centrum wiedzy.",
       "organizationKnowledgeSource": "Na podstawie zatwierdzonej wiedzy organizacji.",
       "knowledgeGapLead": "Nie udało się pobrać zatwierdzonej sekcji FAQ lub wiedzy dla {provider} z podłączonych źródeł.",
@@ -1237,7 +1237,7 @@
       "clarification": {
         "bareCount": "Który obszar mam policzyć — członków, moderację, zgłoszenia czy coś innego?",
         "multipleCandidates": "To można zrozumieć na kilka sposobów. Czy możesz doprecyzować, co chcesz sprawdzić?",
-        "contextHint": "Krótkie doprecyzowanie pomaga Aipify wybrać właściwą capability."
+        "contextHint": "Krótkie doprecyzowanie pomaga Aipify wybrać właściwą funkcję."
       },
       "outcomes": {
         "intent_resolved_metric_missing": {
@@ -1246,11 +1246,11 @@
         },
         "intent_resolved_provider_missing": {
           "lead": "Zrozumiałem temat, ale brak podłączonego dostawcy dla tego żądania.",
-          "explanation": "Zainstaluj lub aktywuj odpowiednią capability Business Pack, zanim Aipify odczyta dane na żywo."
+          "explanation": "Zainstaluj lub aktywuj odpowiednią funkcję Business Pack, zanim Aipify odczyta dane na żywo."
         },
         "intent_resolved_permission_denied": {
-          "lead": "Zrozumiałem prośbę, ale Twoja rola nie ma dostępu do tej capability.",
-          "explanation": "Poproś administratora o przegląd uprawnień dla odpowiedniej capability społeczności lub moderacji."
+          "lead": "Zrozumiałem prośbę, ale Twoja rola nie ma dostępu do tej funkcji.",
+          "explanation": "Poproś administratora o przegląd uprawnień dla odpowiedniej funkcji społeczności lub moderacji."
         },
         "intent_resolved_activation_pending": {
           "lead": "Zrozumiałem prośbę, ale adapter dostawcy jest nadal aktywowany.",
@@ -1275,7 +1275,7 @@
       "activatingLead": "Trwa aktywacja adaptera dostawcy społeczności.",
       "activatingExplanation": "Planowanie, uprawnienia, konfiguracja dostawcy, uprawnienia, i tylko read- kontrole połączeń muszą zakończyć się przed czytanie na żywo.",
       "emptyLead": "Brak danych społeczności na żywo pasujących do tego żądania.",
-      "emptyExplanation": "Adapter jest podłączony, ale bazowe źródło nie zwróciło żadnego liczbowego podsumowania dla tej capability.",
+      "emptyExplanation": "Adapter jest podłączony, ale bazowe źródło nie zwróciło żadnego liczbowego podsumowania dla tej funkcji.",
       "groundedLead": "{capability}: {count} (podsumowanie tylko do odczytu ze zweryfikowanego źródła).",
       "metricGapLead": "Pytasz o {metric} przez {capability}.",
       "metricGapExplanation": "Dostawca społeczności jest podłączony, ale Aipify nie ma jeszcze dokładnego odczytu {metric} dla tego okresu. Aipify nie zgaduje ani nie zastępuje niepowiązanymi liczbami.",
@@ -2332,7 +2332,7 @@
       },
       "warnings": {
         "partialSource": "Ten sygnał używa częściowych metadanych źródła — przejrzyj przed działaniem.",
-        "sourceMissing": "Brak podłączonego live źródła dla tego sygnału."
+        "sourceMissing": "Brak podłączonego źródła na żywo dla tego sygnału."
       },
       "freshness": {
         "fresh": "Świeży",

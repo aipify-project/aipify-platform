@@ -25,11 +25,11 @@
     "coverage": {
       "readiness": {
         "productionReady": "Listo para producción — fuente en vivo verificada.",
-        "productionReadyCandidate": "Candidato a producción — falta E2E autenticado.",
+        "productionReadyCandidate": "Candidato a producción — falta la revisión autenticada de extremo a extremo.",
         "connected": "Conectado al Buddy.",
         "connectedButPartial": "Conectado con datos parciales o lagunas de adaptador.",
         "adapterMissing": "Manifiesto registrado — adaptador en vivo aún no conectado.",
-        "sourceMissing": "Capability definida — fuente en vivo aprobada aún no conectada.",
+        "sourceMissing": "Capacidad definida — fuente en vivo aprobada aún no conectada.",
         "manifestOnly": "Solo manifiesto — metadatos de descubrimiento sin lecturas en vivo.",
         "specificationOnly": "Solo especificación — no conectado al entorno de ejecución.",
         "placeholder": "Marcador de posición — pendiente de implementación.",
@@ -37,9 +37,9 @@
         "blockedByGovernance": "Bloqueado por gobernanza o política de privacidad."
       },
       "gapPriority": {
-        "p0": "Crítico — readiness incorrecto o fuente de seguridad faltante.",
+        "p0": "Crítico — preparación incorrecta o fuente de seguridad faltante.",
         "p1": "Alto — existen datos en vivo pero falta adaptador o conexión APP.",
-        "p2": "Medio — capability parcial o integración de panel.",
+        "p2": "Medio — capacidad parcial o integración de panel.",
         "p3": "Bajo — especificación o trabajo futuro de adaptador."
       }
     },
@@ -63,26 +63,26 @@
     },
     "schema": {
       "accessDenied": "Los datos de descubrimiento de esquema no están disponibles para tu rol. Pide detalles de acceso a entidades a un administrador.",
-      "empty": "Aún no se descubrieron entidades de datos o metadatos de schema aprobados para esta organización.",
-      "entitlementBlocked": "La visibilidad del schema no está disponible mientras la suscripción de la organización esté pausada o suspendida.",
+      "empty": "Aún no se descubrieron entidades de datos o metadatos de esquema aprobados para esta organización.",
+      "entitlementBlocked": "La visibilidad del esquema no está disponible mientras la suscripción de la organización esté pausada o suspendida.",
       "entitiesSummary": "Entidades de datos aprobadas disponibles para Aipify: {count}. Ejemplos: {entities}.",
       "operationsSummary": "Operaciones admitidas: {operations}.",
       "readOnlyNote": "Las operaciones de escritura requieren aprobación explícita y derechos coincidentes.",
       "sourceLabel": "Descubrimiento de esquema aprobado"
     },
     "tools": {
-      "missingTool": "No hay ninguna herramienta de lectura aprobada disponible para esa capability en tu organización ahora mismo.",
-      "capabilityDenied": "Esa capability no está habilitada para tu rol u organización.",
+      "missingTool": "No hay ninguna herramienta de lectura aprobada disponible para esa capacidad en tu organización ahora mismo.",
+      "capabilityDenied": "Esa capacidad no está habilitada para tu rol u organización.",
       "invalidInput": "Aipify no pudo validar la solicitud de herramienta de forma segura.",
       "invalidOutput": "Aipify recibió una salida de herramienta que no pudo validarse de forma segura.",
       "unavailable": "La herramienta de lectura solicitada no está disponible temporalmente.",
-      "unknownCapability": "Esa capability no está registrada para tus integraciones aprobadas.",
+      "unknownCapability": "Esa capacidad no está registrada para tus integraciones aprobadas.",
       "sourceLabel": "Registro de herramientas Buddy"
     },
     "grounded": {
-      "defaultLead": "Aipify preparó una respuesta read-only a partir de datos live verificados.",
+      "defaultLead": "Aipify preparó una respuesta de solo lectura a partir de datos en vivo verificados.",
       "sourceLine": "Fuente: {source} · Comprobado: {checkedAt}",
-      "sourceLabel": "Datos live verificados",
+      "sourceLabel": "Datos en vivo verificados",
       "timestampUnavailable": "No disponible",
       "staleWarning": "Los metadatos live pueden estar desactualizados — verifica la integración si algo parece incorrecto.",
       "partialWarning": "La herramienta live devolvió solo metadatos parciales.",
@@ -92,9 +92,9 @@
       "metricLine": "{label} : {value}",
       "metricList": "{label} : {items}",
       "metricGrouped": "{label} : {items}",
-      "permissionDenied": "Tu rol no puede leer datos live para esa capability.",
-      "unknownEntity": "Esa entidad no está disponible en tu contexto de schema aprobado.",
-      "providerFailure": "La integración verificada no devolvió datos read-only utilizables."
+      "permissionDenied": "Tu rol no puede leer datos en vivo para esa capacidad.",
+      "unknownEntity": "Esa entidad no está disponible en tu contexto de esquema aprobado.",
+      "providerFailure": "La integración verificada no devolvió datos de solo lectura utilizables."
     },
     "operational": {
       "sourceLabel": "Command Brief y operaciones de actividad",
@@ -144,7 +144,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Inteligencia organizacional",
-      "readinessNote": "Readiness: production_ready_candidate — solo fuentes live autenticadas; sin datos proxy ni demo.",
+      "readinessNote": "Preparación: candidato a revisión de producción — solo fuentes autenticadas en vivo; sin datos de sustitución ni de demostración.",
       "memberCountLead": "Miembros registrados en tu directorio conectado: {count}.",
       "memberActiveListLead": "Miembros activos del directorio conectado:",
       "memberActiveListItem": "• {name} ( {status} )",
@@ -164,7 +164,7 @@
       "uncertaintyMissing": "No se devolvieron datos live para esta pregunta — Aipify no adivina.",
       "permissionDenied": "Tu rol no puede leer estos datos organizacionales de la fuente conectada.",
       "permissionRequired": "Tu rol no tiene permiso para leer estos datos de la fuente conectada.",
-      "providerMissing": "Aún no hay una fuente live conectada para esta pregunta organizacional.",
+      "providerMissing": "Aún no hay una fuente en vivo conectada para esta pregunta organizacional.",
       "adapterMissing": "Aún no hay un adaptador de proveedor registrado para esta capacidad organizacional.",
       "sourceUnavailable": "La fuente conectada no devolvió datos live para esta pregunta.",
       "memberDetailListLead": "Miembros del registro de miembros conectado:",
@@ -1221,7 +1221,7 @@
       "clarification": {
         "bareCount": "¿Qué área debo contar — miembros, moderación, informes u otra?",
         "multipleCandidates": "Esto puede interpretarse de varias formas. ¿Puede precisar qué desea comprobar?",
-        "contextHint": "Una breve precisión ayuda a Aipify a elegir la capability correcta."
+        "contextHint": "Una breve precisión ayuda a Aipify a elegir la capacidad correcta."
       },
       "outcomes": {
         "intent_resolved_metric_missing": {
@@ -1230,11 +1230,11 @@
         },
         "intent_resolved_provider_missing": {
           "lead": "Entendí el tema, pero no hay un proveedor conectado disponible para esto.",
-          "explanation": "Instale o active la capability del Business Pack relevante antes de que Aipify pueda leer datos en vivo."
+          "explanation": "Instale o active la capacidad del Business Pack relevante antes de que Aipify pueda leer datos en vivo."
         },
         "intent_resolved_permission_denied": {
-          "lead": "Entendí la solicitud, pero su rol no puede acceder a esta capability.",
-          "explanation": "Pida a un administrador que revise los permisos de la capability comunitaria o de moderación relevante."
+          "lead": "Entendí la solicitud, pero su rol no puede acceder a esta capacidad.",
+          "explanation": "Pida a un administrador que revise los permisos de la capacidad comunitaria o de moderación relevante."
         },
         "intent_resolved_activation_pending": {
           "lead": "Entendí la solicitud, pero el adaptador del proveedor aún se está activando.",
@@ -2316,7 +2316,7 @@
       },
       "warnings": {
         "partialSource": "Esta señal usa metadatos parciales de la fuente — revísela antes de actuar.",
-        "sourceMissing": "No hay una fuente live conectada para esta señal."
+        "sourceMissing": "No hay una fuente en vivo conectada para esta señal."
       },
       "freshness": {
         "fresh": "Reciente",

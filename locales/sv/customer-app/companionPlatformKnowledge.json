@@ -24,12 +24,12 @@
     },
     "coverage": {
       "readiness": {
-        "productionReady": "Produktionsklar — livekälla verifierad.",
-        "productionReadyCandidate": "Produktionsklar kandidat — autentiserat E2E återstår.",
+        "productionReady": "Produktionsklar — aktiv källa verifierad.",
+        "productionReadyCandidate": "Produktionsklar kandidat — autentiserad genomgång av hela kundresan återstår.",
         "connected": "Ansluten till Kompis.",
         "connectedButPartial": "Ansluten med partiell data eller adapterluckor.",
-        "adapterMissing": "Manifest registrerat — liveadapter är inte ansluten ännu.",
-        "sourceMissing": "Capability definierad — godkänd livekälla är inte ansluten ännu.",
+        "adapterMissing": "Manifest registrerat — aktiv adapter är inte ansluten ännu.",
+        "sourceMissing": "Funktionen är definierad — godkänd aktiv källa är inte ansluten ännu.",
         "manifestOnly": "Endast manifest — upptäcktsmetadata utan aktiv läsning.",
         "specificationOnly": "Endast specifikation — inte kopplad till körningen.",
         "placeholder": "Platshållare — väntar på implementering.",
@@ -37,9 +37,9 @@
         "blockedByGovernance": "Blockerad av styrning eller integritetspolicy."
       },
       "gapPriority": {
-        "p0": "Kritisk — felaktig readiness eller saknad säkerhetskälla.",
-        "p1": "Hög — live data finns men adapter eller APP-koppling saknas.",
-        "p2": "Medel — partiell capability eller panelintegration.",
+        "p0": "Kritisk — felaktig beredskap eller saknad säkerhetskälla.",
+        "p1": "Hög — aktiva data finns, men adapter eller APP-koppling saknas.",
+        "p2": "Medel — partiell funktion eller panelintegration.",
         "p3": "Låg — specifikation eller framtida adapterarbete."
       }
     },
@@ -63,7 +63,7 @@
     },
     "schema": {
       "accessDenied": "Data från schemaupptäckt är inte tillgänglig för din roll. Be en administratör om entitetsåtkomst.",
-      "empty": "Inga godkända dataentiteter eller schema-metadata upptäcktes för denna organisation ännu.",
+      "empty": "Inga godkända dataentiteter eller schemametadata upptäcktes för denna organisation ännu.",
       "entitlementBlocked": "Schemasynlighet är otillgänglig medan organisationens prenumeration är pausad eller suspenderad.",
       "entitiesSummary": "Godkända dataentiteter tillgängliga för Aipify: {count}. Exempel: {entities}.",
       "operationsSummary": "Stödda operationer: {operations}.",
@@ -71,18 +71,18 @@
       "sourceLabel": "Godkänd schemaupptäckt"
     },
     "tools": {
-      "missingTool": "Inget godkänt read-verktyg är tillgängligt för den capability just nu i din organisation.",
-      "capabilityDenied": "Den capability är inte aktiverad för din roll eller organisation.",
+      "missingTool": "Inget godkänt läsverktyg är tillgängligt för den funktionen just nu i din organisation.",
+      "capabilityDenied": "Den funktionen är inte aktiverad för din roll eller organisation.",
       "invalidInput": "Aipify kunde inte validera verktygsförfrågan på ett säkert sätt.",
       "invalidOutput": "Aipify mottog verktygsdata som inte kunde valideras säkert.",
-      "unavailable": "Det begärda read-verktyget är tillfälligt otillgängligt.",
-      "unknownCapability": "Den capability är inte registrerad för dina godkända integrationer.",
-      "sourceLabel": "Kompis Tool Regy"
+      "unavailable": "Det begärda läsverktyget är tillfälligt otillgängligt.",
+      "unknownCapability": "Den funktionen är inte registrerad för dina godkända integrationer.",
+      "sourceLabel": "Kompis verktygsregister"
     },
     "grounded": {
-      "defaultLead": "Aipify förberedde ett read-only svar från verifierad live-data.",
+      "defaultLead": "Aipify förberedde ett svar med endast läsbehörighet från verifierade aktiva data.",
       "sourceLine": "Källa: {source} · Kontrollerad: {checkedAt}",
-      "sourceLabel": "Verifierad live-data",
+      "sourceLabel": "Verifierade aktiva data",
       "timestampUnavailable": "Inte tillgänglig",
       "staleWarning": "Live-metadata kan vara inaktuell — verifiera integrationen om något ser fel ut.",
       "partialWarning": "Live-verktyget returnerade endast partiell metadata.",
@@ -92,9 +92,9 @@
       "metricLine": "{label}: {value}",
       "metricList": "{label}: {items}",
       "metricGrouped": "{label}: {items}",
-      "permissionDenied": "Din roll kan inte läsa live-data för den capability.",
-      "unknownEntity": "Entiteten finns inte i din godkända schema-kontext.",
-      "providerFailure": "Den verifierade integrationen returnerade inte användbar read-only data."
+      "permissionDenied": "Din roll kan inte läsa aktiva data för den funktionen.",
+      "unknownEntity": "Entiteten finns inte i din godkända schemakontext.",
+      "providerFailure": "Den verifierade integrationen returnerade inte användbara data med endast läsbehörighet."
     },
     "operational": {
       "sourceLabel": "Command Brief och aktivitetsoperationer",
@@ -144,7 +144,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Organisationsintelligens",
-      "readinessNote": "Readiness: production_ready_candidate — endast live autentiserade källor; ingen proxy- eller demodata.",
+      "readinessNote": "Beredskap: kandidat för produktionsgranskning — endast aktiva autentiserade källor; ingen ersättnings- eller demodata.",
       "memberCountLead": "Registrerade medlemmar i ditt anslutna medlemsregister: {count}.",
       "memberActiveListLead": "Aktiva medlemmar från det anslutna medlemsregistret:",
       "memberActiveListItem": "• {name} ({status})",
@@ -165,7 +165,7 @@
       "uncertaintyMissing": "Ingen livedata returnerades för denna fråga — Aipify gissar inte.",
       "permissionDenied": "Din roll kan inte läsa dessa organisationsdata från den anslutna källan.",
       "permissionRequired": "Din roll har inte behörighet att läsa dessa data från den anslutna källan.",
-      "providerMissing": "Ingen live-källa är ansluten för denna organisationsfråga ännu.",
+      "providerMissing": "Ingen aktiv källa är ansluten för denna organisationsfråga ännu.",
       "adapterMissing": "Ingen leverantör-adapter är registrerad för denna organisationsevne ännu.",
       "sourceUnavailable": "Den anslutna källan returnerade inte livedata för denna fråga.",
       "memberRegistryNotConnected": "Aipify hittar inget live medlemsregister för din organisation ännu. Medlemsantal kan därför inte anges — anslut ett godkänt leverantör-adapter till en verifierad live medlemskälla innan du litar på siffror här.",
@@ -174,7 +174,7 @@
       "memberDetailListEmpty": "Inga medlemmar returnerades av den anslutna källan.",
       "gapStatusLine": "Status: {status}",
       "gapSourceReferenceLine": "Förväntad källa: {source}",
-      "gapCapabilityLine": "Evne: {capability}",
+      "gapCapabilityLine": "Funktion: {capability}",
       "gapStatus": {
         "adapter_missing": "adapter_missing",
         "permission_required": "behörighet_required",
@@ -1237,7 +1237,7 @@
       "clarification": {
         "bareCount": "Vilket område ska jag räkna — medlemmar, moderering, rapporter eller något annat?",
         "multipleCandidates": "Detta kan tolkas på flera sätt. Kan du precisera vad du vill kontrollera?",
-        "contextHint": "En kort precisering hjälper Aipify att välja rätt capability."
+        "contextHint": "En kort precisering hjälper Aipify att välja rätt funktion."
       },
       "outcomes": {
         "intent_resolved_metric_missing": {
@@ -1246,11 +1246,11 @@
         },
         "intent_resolved_provider_missing": {
           "lead": "Jag förstod ämnet, men ingen ansluten leverantör är tillgänglig för detta.",
-          "explanation": "Installera eller aktivera relevant Business Pack-capability innan Aipify kan läsa live data."
+          "explanation": "Installera eller aktivera relevant Business Pack-funktion innan Aipify kan läsa aktiva data."
         },
         "intent_resolved_permission_denied": {
-          "lead": "Jag förstod förfrågan, men din roll har inte åtkomst till denna capability.",
-          "explanation": "Be en administratör granska behörigheter för relevant community- eller modereringscapability."
+          "lead": "Jag förstod förfrågan, men din roll har inte åtkomst till denna funktion.",
+          "explanation": "Be en administratör granska behörigheter för relevant gemenskaps- eller modereringsfunktion."
         },
         "intent_resolved_activation_pending": {
           "lead": "Jag förstod förfrågan, men leverantör-adaptern aktiveras fortfarande.",
@@ -1666,7 +1666,7 @@
         "availabilityYes": "✅ Ja. {provider} rapporterar statusen {status} i {environment}.",
         "languagesIntro": "{provider} rapporterar följande språk:",
         "versionReported": "{provider} rapporterar plattformsversion {version}.",
-        "versionMissing": "ℹ️ {provider} anger ingen plattformsversion i live-data just nu.",
+        "versionMissing": "ℹ️ {provider} anger ingen plattformsversion i de aktiva data just nu.",
         "checkedAtDirect": "Live plattformsmetadata för {provider} kontrollerades {checkedAt}.",
         "activeModulesIntro": "{provider} rapporterar dessa aktiva moduler:",
         "checkedAtFooter": "Kontrollerad: {checkedAt}",
@@ -2045,7 +2045,7 @@
         "providerMissing": "Ingen aktiv katalogleverantör är ansluten för denna relationstyp ännu.",
         "unsupportedSearchField": "Det sökfältet stöds inte av de anslutna katalogleverantörna.",
         "activationPending": "Katalogsökning är otillgänglig medan organisationsaktivering eller abonnemang väntar.",
-        "partialResult": "Aipify returnerade partiell katalogmetadata — vissa fält saknas från leverantörn.",
+        "partialResult": "Aipify returnerade partiell katalogmetadata — vissa fält saknas från leverantören.",
         "ambiguousQuery": "Aipify behöver en tydligare sökning innan en person eller organisation kan identifieras säkert.",
         "clarificationRequired": "Flera möjliga träffar — välj rätt post eller lägg till e-post, telefon eller organisationsnummer."
       },
@@ -2332,7 +2332,7 @@
       },
       "warnings": {
         "partialSource": "Denna signal använder partiell källmetadata — granska före åtgärd.",
-        "sourceMissing": "Ingen live-källa är ansluten för denna signal."
+        "sourceMissing": "Ingen aktiv källa är ansluten för denna signal."
       },
       "freshness": {
         "fresh": "Färsk",

@@ -24,12 +24,12 @@
     },
     "coverage": {
       "readiness": {
-        "productionReady": "Produksjonsklar — live kilde verifisert.",
-        "productionReadyCandidate": "Produksjonsklar kandidat — autentisert E2E gjenstår.",
+        "productionReady": "Produksjonsklar — aktiv kilde er verifisert.",
+        "productionReadyCandidate": "Produksjonsklar kandidat — autentisert gjennomgang av hele kundereisen gjenstår.",
         "connected": "Koblet til Kompis.",
         "connectedButPartial": "Koblet med delvis data eller adapterhull.",
-        "adapterMissing": "Manifest registrert — live adapter er ikke koblet ennå.",
-        "sourceMissing": "Capability definert — godkjent live kilde er ikke koblet ennå.",
+        "adapterMissing": "Manifest registrert — aktiv adapter er ikke koblet ennå.",
+        "sourceMissing": "Funksjonen er definert — godkjent aktiv kilde er ikke koblet ennå.",
         "manifestOnly": "Kun manifest — oppdagelsesmetadata uten aktiv lesing.",
         "specificationOnly": "Kun spesifikasjon — ikke koblet til kjøretiden.",
         "placeholder": "Plassholder — venter på implementering.",
@@ -37,9 +37,9 @@
         "blockedByGovernance": "Blokkert av styring eller personvernregler."
       },
       "gapPriority": {
-        "p0": "Kritisk — feil readiness eller manglende sikkerhetskilde.",
-        "p1": "Høy — live data finnes, men adapter eller APP-kobling mangler.",
-        "p2": "Middels — delvis capability eller panelintegrasjon.",
+        "p0": "Kritisk — feil beredskap eller manglende sikkerhetskilde.",
+        "p1": "Høy — aktive data finnes, men adapter eller APP-kobling mangler.",
+        "p2": "Middels — delvis funksjon eller panelintegrasjon.",
         "p3": "Lav — spesifikasjon eller fremtidig adapterarbeid."
       }
     },
@@ -54,7 +54,7 @@
         "providerMissing": "Ingen aktiv katalogleverandør er koblet for denne relasjonstypen ennå.",
         "unsupportedSearchField": "Det søkefeltet støttes ikke av de tilkoblede katalogleverandørene.",
         "activationPending": "Katalogsøk er utilgjengelig mens organisasjonsaktivering eller abonnement venter.",
-        "partialResult": "Aipify returnerte delvis katalogmetadata — noen felt er utilgjengelige fra provideren.",
+        "partialResult": "Aipify returnerte delvis katalogmetadata — noen felt er utilgjengelige fra leverandøren.",
         "ambiguousQuery": "Aipify trenger et tydeligere søk før en person eller virksomhet kan identifiseres trygt.",
         "clarificationRequired": "Flere mulige treff — velg riktig post eller legg til e-post, telefon eller organisasjonsnummer."
       },
@@ -225,7 +225,7 @@
     },
     "schema": {
       "accessDenied": "Data fra skjemaoppdagelse er ikke tilgjengelig for din rolle. Be en administrator om detaljer om entitetstilgang.",
-      "empty": "Ingen godkjente dataentiteter eller schema-metadata ble oppdaget for denne organisasjonen ennå.",
+      "empty": "Ingen godkjente dataentiteter eller skjemametadata ble oppdaget for denne organisasjonen ennå.",
       "entitlementBlocked": "Schemasynlighet er utilgjengelig mens organisasjonens abonnement er pauset eller suspendert.",
       "entitiesSummary": "Godkjente dataentiteter tilgjengelig for Aipify: {count}. Eksempler: {entities}.",
       "operationsSummary": "Støttede operasjoner: {operations}.",
@@ -234,17 +234,17 @@
     },
     "tools": {
       "missingTool": "Ingen godkjent leseverktøy er tilgjengelig for den funksjonen i organisasjonen din akkurat nå.",
-      "capabilityDenied": "Den capability-en er ikke aktivert for din rolle eller organisasjon.",
-      "invalidInput": "Aipify kunne ikke validere tool-forespørselen trygt.",
-      "invalidOutput": "Aipify mottok tool-output som ikke kunne valideres trygt.",
+      "capabilityDenied": "Den funksjonen er ikke aktivert for din rolle eller organisasjon.",
+      "invalidInput": "Aipify kunne ikke validere verktøyforespørselen trygt.",
+      "invalidOutput": "Aipify mottok verktøyresultat som ikke kunne valideres trygt.",
       "unavailable": "Det forespurte leseverktøyet er midlertidig utilgjengelig.",
-      "unknownCapability": "Den capability-en er ikke registrert for dine godkjente integrasjoner.",
-      "sourceLabel": "Kompis tool register"
+      "unknownCapability": "Den funksjonen er ikke registrert for dine godkjente integrasjoner.",
+      "sourceLabel": "Kompis verktøyregister"
     },
     "grounded": {
-      "defaultLead": "Aipify forberedte et read-only svar fra verifiserte live-data.",
+      "defaultLead": "Aipify forberedte et svar med kun lesetilgang fra verifiserte aktive data.",
       "sourceLine": "Kilde: {source} · Sjekket: {checkedAt}",
-      "sourceLabel": "Verifiserte live-data",
+      "sourceLabel": "Verifiserte aktive data",
       "timestampUnavailable": "Ikke tilgjengelig",
       "staleWarning": "Live-metadata kan være utdatert — verifiser integrasjonen hvis noe ser feil ut.",
       "partialWarning": "Live-tool returnerte bare delvis metadata.",
@@ -254,9 +254,9 @@
       "metricLine": "{label}: {value}",
       "metricList": "{label}: {items}",
       "metricGrouped": "{label}: {items}",
-      "permissionDenied": "Din rolle kan ikke lese live-data for den capability-en.",
-      "unknownEntity": "Entiteten er ikke tilgjengelig i din godkjente schema-kontekst.",
-      "providerFailure": "Den verifiserte integrasjonen returnerte ikke brukbare read-only data."
+      "permissionDenied": "Din rolle kan ikke lese aktive data for den funksjonen.",
+      "unknownEntity": "Entiteten er ikke tilgjengelig i din godkjente skjemakontekst.",
+      "providerFailure": "Den verifiserte integrasjonen returnerte ikke brukbare data med kun lesetilgang."
     },
     "operational": {
       "sourceLabel": "Command Brief og aktivitetsoperasjoner",
@@ -306,7 +306,7 @@
     },
     "organizationIntelligence": {
       "sourceLabel": "Organisasjonsintelligens",
-      "readinessNote": "Readiness: production_ready_candidate — kun live autentiserte kilder; ingen proxy- eller demodata.",
+      "readinessNote": "Beredskap: kandidat for produksjonsgjennomgang — kun aktive autentiserte kilder; ingen erstatnings- eller demodata.",
       "memberCountLead": "Registrerte medlemmer i ditt tilkoblede medlemsregister: {count}.",
       "memberActiveListLead": "Aktive medlemmer fra det tilkoblede medlemsregisteret:",
       "memberActiveListItem": "• {name} ({status})",
@@ -327,7 +327,7 @@
       "uncertaintyMissing": "Ingen livedata ble returnert for dette spørsmålet — Aipify gjetter ikke.",
       "permissionDenied": "Rollen din kan ikke lese disse organisasjonsdataene fra den tilkoblede kilden.",
       "permissionRequired": "Rollen din har ikke tillatelse til å lese disse dataene fra den tilkoblede kilden.",
-      "providerMissing": "Ingen live-kilde er koblet til dette organisasjonsspørsmålet ennå.",
+      "providerMissing": "Ingen aktiv kilde er koblet til dette organisasjonsspørsmålet ennå.",
       "adapterMissing": "Ingen leverandøradapter er registrert for denne organisasjonsevnen ennå.",
       "sourceUnavailable": "Den tilkoblede kilden returnerte ikke livedata for dette spørsmålet.",
       "memberRegistryNotConnected": "Aipify finner ikke et aktivt medlemsregister for organisasjonen din ennå. Medlemstall kan derfor ikke oppgis — koble et godkjent leverandøradapter til et verifisert aktivt medlemsregister før du stoler på tall her.",
@@ -382,10 +382,10 @@
     "explicitIntent": {
       "registrationMetaLead": "Aipify Kompis kjører inne i Aipify-arbeidsområdet ditt — ikke som et eget offentlig nettsted.",
       "registrationMetaExplanation": "Kompis er registrert på organisasjonskonteksten din i Aipify. Den har ikke eget domene eller medlemsregister.",
-      "mediaVerificationLead": "Bildeverifisering håndteres via tilkoblet verifiseringskapabilitet — ikke generell samtale.",
+      "mediaVerificationLead": "Bildeverifisering håndteres via tilkoblet verifiseringsfunksjon — ikke generell samtale.",
       "mediaVerificationExplanation": "Aipify kan veilede verifiseringsflyter når {capability} er aktiv og rollen din tillater det. Jeg kan ikke verifisere bilder fra samtalen alene.",
       "mediaVerificationUnavailable": "Ingen aktiv leverandør for bildeverifisering er koblet til dette arbeidsområdet ennå.",
-      "mediaVerificationUnavailableExplanation": "Koble til og godkjenn relevant verifiseringskapabilitet før Aipify kan sjekke ventende bilder.",
+      "mediaVerificationUnavailableExplanation": "Koble til og godkjenn relevant verifiseringsfunksjon før Aipify kan sjekke ventende bilder.",
       "knowledgeCenterSource": "Basert på godkjent dokumentasjon fra kunnskapssenteret.",
       "organizationKnowledgeSource": "Basert på godkjent organisasjonskunnskap.",
       "knowledgeGapLead": "Jeg fant ingen godkjent FAQ- eller kunnskapsseksjon for {provider} fra tilkoblede kilder.",
@@ -1399,7 +1399,7 @@
       "clarification": {
         "bareCount": "Hvilket område skal jeg telle — medlemmer, moderering, rapporter eller noe annet?",
         "multipleCandidates": "Dette kan forstås på flere måter. Kan du presisere hva du vil sjekke?",
-        "contextHint": "En kort presisering hjelper Aipify å velge riktig capability."
+        "contextHint": "En kort presisering hjelper Aipify å velge riktig funksjon."
       },
       "outcomes": {
         "intent_resolved_metric_missing": {
@@ -1408,11 +1408,11 @@
         },
         "intent_resolved_provider_missing": {
           "lead": "Jeg forsto temaet, men ingen tilkoblet leverandør er tilgjengelig for dette.",
-          "explanation": "Installer eller aktiver relevant Business Pack-capability før Aipify kan lese live data."
+          "explanation": "Installer eller aktiver relevant Business Pack-funksjon før Aipify kan lese aktive data."
         },
         "intent_resolved_permission_denied": {
-          "lead": "Jeg forsto forespørselen, men rollen din har ikke tilgang til denne capabilityen.",
-          "explanation": "Be en administrator gjennomgå tilganger for relevant fellesskaps- eller modereringscapability."
+          "lead": "Jeg forsto forespørselen, men rollen din har ikke tilgang til denne funksjonen.",
+          "explanation": "Be en administrator gjennomgå tilganger for relevant fellesskaps- eller modereringsfunksjon."
         },
         "intent_resolved_activation_pending": {
           "lead": "Jeg forsto forespørselen, men leverandøradaptern aktiveres fortsatt.",
@@ -2208,7 +2208,7 @@
         "sourceMissing": "Verifiseringsmetadata er ikke tilgjengelig fra en godkjent kilde ennå.",
         "activationPending": "Verifiseringsoppslag er utilgjengelige mens aktivering eller abonnement venter.",
         "partialResult": "Aipify returnerte delvis verifiseringsmetadata — noen køfelter er utilgjengelige fra gjeldende kilde.",
-        "emptyQueue": "Verifiseringskøen er tom i godkjente read-only kilder."
+        "emptyQueue": "Verifiseringskøen er tom i godkjente kilder med kun lesetilgang."
       },
       "status": {
         "pending": "Venter",
@@ -2332,7 +2332,7 @@
       },
       "warnings": {
         "partialSource": "Dette signalet bruker delvis kilde-metadata — gjennomgå før handling.",
-        "sourceMissing": "Ingen live-kilde er koblet for dette signalet."
+        "sourceMissing": "Ingen aktiv kilde er koblet for dette signalet."
       },
       "freshness": {
         "fresh": "Fersk",
