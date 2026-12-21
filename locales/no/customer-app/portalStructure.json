@@ -187,7 +187,7 @@
       "importantUpdates": "Viktig oppdateringer",
       "completedActions": "Fullførte handlinger",
       "newNotifications": "Nye meldinger",
-      "businessPackHighlights": "Forretningspakken",
+      "businessPackHighlights": "Høydepunkter for pakker",
       "noBusinessPacks": "Ingen pakker er installert ennå.",
       "openModule": "Vis hele sammendraget",
       "portalModules": "APP-moduler",
@@ -208,7 +208,7 @@
       "pageLoadError": "Siden kunne ikke lastes. Prøv igjen om litt."
     },
     "businessPackSettings": {
-      "eyebrow": "BUSINESS PACK-ADMINISTRASJON",
+      "eyebrow": "PAKKEADMINISTRASJON",
       "title": "Pakkeinnstillinger",
       "description": "Administrer konfigurasjon, tilgang og aktivering for installerte pakker.",
       "breadcrumbBusinessPacks": "Pakker",
@@ -237,11 +237,11 @@
         },
         "pendingActivation": {
           "title": "Aktivering pågår",
-          "body": "Aipify forbereder pakke og validerer nødvendige tjenester. Tilgang blir tilgjengelig automatisk når valideringen er fullført."
+          "body": "Aipify forbereder pakken og validerer nødvendige tjenester. Tilgang blir tilgjengelig automatisk når valideringen er fullført."
         },
         "activationFailed": {
           "title": "Aktivering krever oppmerksomhet",
-          "body": "Aipify kunne ikke fullføre aktiveringen. Problemet er loggført og Platform Admin er varslet."
+          "body": "Aipify kunne ikke fullføre aktiveringen. Problemet er loggført, og plattformadministratoren er varslet."
         },
         "suspended": {
           "title": "Tilgang suspendert",
@@ -5901,12 +5901,12 @@
     "businessPackSuccess": {
       "title": "Forretningspakkens suksesssenter",
       "subtitle": "Maximer verdien av dine installerte pakker gjennom adopsjonsinnsikter, veiledning om bord og anbefalinger om beste praksis.",
-      "loading": "Aipify gjennomgår din forretningspakke suksess reise...",
+      "loading": "Aipify gjennomgår suksessreisen for pakkene dine…",
       "principle": "Aipify gir anbefalinger og innsikt - organisasjoner forblir ansvarlig for implementering.",
       "emptyTitle": "Ingen pakker er installert ennå.",
       "emptyBody": "Pakker hjelper organisasjoner med å låse opp spesialiserte evner i Aipify.",
       "emptyCta": "Utforsk pakker",
-      "accessDenied": "Tilgang til pakke Suksess Center er ikke tilgjengelig for din rolle.",
+      "accessDenied": "Tilgang til suksessenteret for pakker er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker suksessinnsikter...",
         "pack": "Pakke",
@@ -5990,10 +5990,10 @@
         "recommendedConfigurations": "Anbefalte konfigurasjoner"
       },
       "faq": {
-        "title": "Pakke Suksess Center FAQ",
-        "whatIs": "Hva er pakke Suksess Center?",
-        "whatIsAnswer": "Pakke Suksess Center hjelper organisasjoner med å maksimere verdien av sine installerte pakker gjennom onboarding veiledning, adopsjon innsikt og best-practice anbefalinger.",
-        "improveAutomatically": "Kan Aipify forbedre adopsjonen av pakke automatisk?",
+        "title": "Vanlige spørsmål om suksessenteret for pakker",
+        "whatIs": "Hva er suksessenteret for pakker?",
+        "whatIsAnswer": "Suksessenteret for pakker hjelper organisasjoner med å få mest mulig verdi av installerte pakker gjennom veiledning i innføring, innsikt i bruk og anbefalinger om beste praksis.",
+        "improveAutomatically": "Kan Aipify forbedre innføringen av pakker automatisk?",
         "improveAutomaticallyAnswer": "Nei. Aipify gir anbefalinger og innsikter mens organisasjoner fortsatt er ansvarlige for implementering.",
         "whyImportant": "Hvorfor er adopsjonsinnsikt viktig?",
         "whyImportantAnswer": "Organisasjoner innser ofte større verdi når de aktivt engasjerer seg i og optimaliserer evnene de allerede har investert i."
@@ -6006,7 +6006,7 @@
       "principle": "Aipify tilbyr rådgivningsanbefalinger - organisasjoner bestemmer alltid hva som skal installeres.",
       "emptyTitle": "Ingen anbefalinger er tilgjengelige på dette tidspunktet.",
       "emptyBody": "Aipify identifiserer kontinuerlig muligheter som kan hjelpe organisasjonen å vokse.",
-      "emptyCta": "Utforsk forretningspakken Marketplace",
+      "emptyCta": "Utforsk katalogen med pakker",
       "accessDenied": "Pakker er ikke tilgjengelige for din rolle.",
       "filters": {
         "search": "Søkeanbefalinger...",
@@ -6103,13 +6103,13 @@
       "aipifySuggestions": {
         "considerAipifyHosts": "Prøv å installere Aipify-værter.",
         "exploreGovernance": "Utforsk flere styringsmuligheter.",
-        "reviewCommerceIntelligence": "Review Commerce Intelligence alternativer.",
+        "reviewCommerceIntelligence": "Se gjennom alternativene for handelsinnsikt.",
         "strengthenSupport": "Styrke støtteoperasjonene.",
         "expandExecutiveIntelligence": "Utvid Executive Intelligence-funksjoner."
       },
       "faq": {
         "title": "Spesifikasjonsmotor for bedriftspakker",
-        "whatIs": "Hva er pakke-anbefalingsmotoren?",
+        "whatIs": "Hva er anbefalingsmotoren for pakker?",
         "whatIsAnswer": "Anbefalingsmotoren hjelper organisasjoner med å oppdage pakker som kan gi verdi basert på deres nåværende evner og behov.",
         "autoInstall": "Installerer Aipify automatisk pakker?",
         "autoInstallAnswer": "Nei. Organisasjoner bestemmer alltid om de skal installeres eller ikke.",
@@ -6120,16 +6120,16 @@
     "businessPackLifecycle": {
       "title": "Livssyklussenter for pakke",
       "subtitle": "Styr pakker fra evaluering og implementering gjennom optimalisering og pensjonering.",
-      "loading": "Aipify gjennomgår ditt pakke-økosystem...",
-      "principle": "Organisasjoner er fortsatt i full kontroll over pakke-aktivering og pensjonering - Aipify-anbefalinger er rådgivning.",
+      "loading": "Aipify gjennomgår økosystemet for pakkene dine…",
+      "principle": "Organisasjoner har fortsatt full kontroll over aktivering og avvikling av pakker. Aipifys anbefalinger er veiledende.",
       "emptyTitle": "Ingen informasjon om pakker livssyklus er tilgjengelig ennå.",
       "emptyBody": "Aipify hjelper organisasjoner med å administrere pakker gjennom hele livssyklusen.",
       "emptyCta": "Utforsk pakker",
-      "accessDenied": "Forretningspakke livssyklusinformasjon er ikke tilgjengelig for din rolle.",
+      "accessDenied": "Informasjon om livssyklusen for pakker er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker...",
         "lifecycleStage": "Livssyklus",
-        "reviewOwner": "Review-eier",
+        "reviewOwner": "Eier av gjennomgangen",
         "department": "Avdeling",
         "adoptionStatus": "Adopsjonsstatus",
         "reviewStatus": "Anmeldelsesstatus",
@@ -6159,7 +6159,7 @@
         "adoptionScore": "Adopsjonsscore",
         "usersAssigned": "Brukere tildelt",
         "reviewFrequency": "Gjennomgangsfrekvens",
-        "reviewOwner": "Review-eier",
+        "reviewOwner": "Eier av gjennomgangen",
         "relatedPacks": "Relaterte pakker",
         "upcomingMilestones": "Kommende milepæler",
         "viewDetails": "Se detaljer"
@@ -6171,7 +6171,7 @@
         "onDemand": "On-demand anmeldelse",
         "submitReview": "Fullfør gjennomgang",
         "notes": "Anmeldelsesnotater",
-        "owner": "Review-eier",
+        "owner": "Eier av gjennomgangen",
         "activelyUsed": "Er forretningspakken aktivt brukt?",
         "objectivesAchieved": "Er det mål å nå?",
         "additionalUsers": "Er det behov for ekstra brukere?",
@@ -6182,7 +6182,7 @@
       "governance": {
         "assignedOwner": "Ansvarlig",
         "responsibleDepartment": "Ansvarlig avdeling",
-        "reviewHistory": "Review historikk",
+        "reviewHistory": "Historikk for gjennomganger",
         "lifecycleNotes": "Livssyklusnoter",
         "decisionHistory": "Beslutningshistorikk",
         "updateLifecycle": "Oppdater livssyklusen",
@@ -6228,9 +6228,9 @@
         "celebrateMatureImplementations": "Feire modne implementasjoner"
       },
       "faq": {
-        "title": "Forretningspakken Livssyklussenter FAQ",
+        "title": "Vanlige spørsmål om livssyklusenteret for pakker",
         "whatIs": "Hva er livssyklussenteret?",
-        "whatIsAnswer": "Lifesyklus Center hjelper organisasjoner med å styre pakker fra evaluering og implementering gjennom optimalisering og pensjonering.",
+        "whatIsAnswer": "Livssyklusenteret hjelper organisasjoner med å styre pakker fra evaluering og innføring gjennom optimalisering og avvikling.",
         "autoRetire": "Kan Aipify pensjonspakker automatisk?",
         "autoRetireAnswer": "No. Organisasjoner er fortsatt ansvarlige for alle beslutninger om aktivering, optimering og pensjon.",
         "whyReviews": "Hvorfor er livssyklusen viktig?",
@@ -6239,11 +6239,11 @@
     },
     "businessPackValue": {
       "title": "Forretningspakkeverdisenter",
-      "subtitle": "Forstå den estimerte forretningspåvirkningen og verdien som genereres av pakke-investeringer.",
-      "loading": "Aipify beregner din pakke verdiinnsikt...",
+      "subtitle": "Forstå den estimerte forretningspåvirkningen og verdien som skapes av investeringene i pakker.",
+      "loading": "Aipify beregner verdiinnsikten for pakkene dine…",
       "principle": "Alle ROI-beregninger er estimater og veiledning - organisasjoner forblir ansvarlig for å tolke resultater.",
       "emptyTitle": "Ingen verdiinnsikter er tilgjengelige ennå.",
-      "emptyBody": "Aipify hjelper organisasjoner til å forstå effekten som oppstår av deres pakke-investeringer.",
+      "emptyBody": "Aipify hjelper organisasjoner med å forstå effekten av investeringene i pakker.",
       "emptyCta": "Gjennomgå pakker",
       "accessDenied": "Forretningspakkeverdiinnsikter er ikke tilgjengelige for din rolle.",
       "filters": {
@@ -6331,9 +6331,9 @@
         "strategicAchievement": "Strategisk prestasjon"
       },
       "faq": {
-        "title": "Forretningspakke Verdisenteret FAQ",
+        "title": "Vanlige spørsmål om verdisenteret for pakker",
         "whatIs": "Hva er verdisenteret?",
-        "whatIsAnswer": "Value Center hjelper organisasjoner å forstå den estimerte effekten og verdien som genereres av deres pakke-investeringer.",
+        "whatIsAnswer": "Verdisenteret hjelper organisasjoner med å forstå den anslåtte effekten og verdien av investeringene i pakker.",
         "exactRoi": "Er ROI-beregninger nøyaktige?",
         "exactRoiAnswer": "Nei. Verdiinnsikt er estimater som skal støtte planlegging, optimering og beslutningstaking.",
         "whyImportant": "Hvorfor er verdioppnåelse viktig?",
@@ -6341,14 +6341,14 @@
       }
     },
     "businessPackCommandCenter": {
-      "title": "Forretningspakke-kommandosenter",
-      "subtitle": "En samlet operasjonell oversikt over hele pakke-økosystemet.",
-      "loading": "Aipify forbereder din pakke Command Center...",
+      "title": "Kommandosenter for pakker",
+      "subtitle": "En samlet operasjonell oversikt over hele økosystemet av pakker.",
+      "loading": "Aipify forbereder kommandosenteret for pakkene dine…",
       "principle": "Organisasjoner er fortsatt ansvarlige for alle operasjonelle beslutninger - Aipify-anbefalinger er rådgivning.",
-      "emptyTitle": "Ingen innsikt i pakke er tilgjengelig ennå.",
-      "emptyBody": "Aipify Command Center samler ditt pakke-økosystem i én enhetlig opplevelse.",
+      "emptyTitle": "Ingen innsikt om pakker er tilgjengelig ennå.",
+      "emptyBody": "Aipify samler økosystemet av pakker i én enhetlig opplevelse.",
       "emptyCta": "Utforsk pakker",
-      "accessDenied": "Pakke Command Center er ikke tilgjengelig for din rolle.",
+      "accessDenied": "Kommandosenteret for pakker er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker...",
         "packKey": "Pakke",
@@ -6425,7 +6425,7 @@
       "recommendations": {
         "scheduleReviews": "Planlegg forretningspakkeanmeldelser",
         "increaseAdoptionLearning": "Øke adopsjonen gjennom målrettet læring",
-        "reassignOwnership": "Reassign pakke eierskap",
+        "reassignOwnership": "Tildel eierskapet til pakken på nytt",
         "exploreExpansion": "Utforsk ekspansjonsmuligheter",
         "retireUnderutilized": "Utnytte underutnyttede evner",
         "celebrateSuccess": "Feire suksessfulle implementeringer"
@@ -6447,9 +6447,9 @@
         "valueMilestone": "Verdi milepæl oppnådd"
       },
       "faq": {
-        "title": "Ofte stilte spørsmål til pakke Command Center",
-        "whatIs": "Hva er pakke Command Center?",
-        "whatIsAnswer": "Pakke Command Center gir en samlet oversikt over bedriftspakkeytelse, adopsjon, verdioppnåelse og optimaliseringsmuligheter.",
+        "title": "Ofte stilte spørsmål om kommandosenteret for pakker",
+        "whatIs": "Hva er kommandosenteret for pakker?",
+        "whatIsAnswer": "Kommandosenteret for pakker gir en samlet oversikt over ytelse, innføring, verdirealisering og muligheter for optimalisering.",
         "replacePages": "Erstatter kommandosenteret individuelle forretningssider?",
         "replacePagesAnswer": "Nei. Kommandosenteret oppsummerer økosystemet og lar brukerne bore ned i individuelle pakker når det trengs.",
         "autoManage": "Kan Aipify administrere pakker automatisk?",
@@ -6459,12 +6459,12 @@
     "businessPackEcosystemIntelligence": {
       "title": "Økosysteminnsikt for pakke",
       "subtitle": "Forstå hvordan forretningspakkene dine samhandler, supplerer hverandre og bidrar til organisatoriske utfall.",
-      "loading": "Aipify analyserer ditt pakke-økosystem...",
+      "loading": "Aipify analyserer økosystemet for pakkene dine…",
       "principle": "Organisasjoner er fortsatt ansvarlige for alle gjennomføringsbeslutninger — Aipify-anbefalinger er rådgivning.",
       "emptyTitle": "Ingen økosysteminnsikter er tilgjengelige ennå.",
       "emptyBody": "Aipify hjelper organisasjoner til å forstå hvordan pakker jobber sammen for å skape større verdi.",
-      "emptyCta": "Utforsk pakke Ecosystem",
-      "accessDenied": "Ecosystem Intelligence er ikke tilgjengelig for din rolle.",
+      "emptyCta": "Utforsk økosystemet for pakker",
+      "accessDenied": "Økosysteminnsikt for pakker er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker...",
         "packKey": "Pakke",
@@ -6476,7 +6476,7 @@
         "all": "Alle"
       },
       "dashboard": {
-        "healthScore": "Økosystem helse score",
+        "healthScore": "Helsescore for økosystemet",
         "relationshipMap": "Pakker-kart",
         "coverageOverview": "Økosystemdekningsoversikt",
         "crossUtilization": "Korspakkeutnyttelsesscore",
@@ -6487,7 +6487,7 @@
         "ecosystemStatus": "Økosystemstatus",
         "coverageAnalysis": "Dekningsanalyse",
         "timeline": "Ecosystem tidslinje",
-        "installedPacks": "Pakke økosystem"
+        "installedPacks": "Økosystem for pakker"
       },
       "card": {
         "adoptionScore": "Adopsjonsscore",
@@ -6552,7 +6552,7 @@
         "celebrateMaturity": "Feir økosystemmodning"
       },
       "timelineEvents": {
-        "packAdded": "New pakke la til",
+        "packAdded": "Ny pakke lagt til",
         "relationshipStrengthened": "Forholdet styrkes",
         "adoptionImproved": "Forbedring av adopsjon",
         "optimizationCompleted": "Optimeringsinitiativ fullført",
@@ -6560,24 +6560,24 @@
         "valueMilestone": "Verdi milepæl oppnådd"
       },
       "faq": {
-        "title": "Forretningspakke Ecosystem Intelligence",
-        "whatIs": "Hva er Ecosystem Intelligence?",
-        "whatIsAnswer": "Ecosystem Intelligence hjelper organisasjoner med å forstå hvordan pakker samhandler og hvor det finnes muligheter for å styrke den generelle effektiviteten.",
+        "title": "Ofte stilte spørsmål om økosysteminnsikt for pakker",
+        "whatIs": "Hva er økosysteminnsikt for pakker?",
+        "whatIsAnswer": "Økosysteminnsikt hjelper organisasjoner med å forstå hvordan pakker samhandler, og hvor det finnes muligheter for å styrke den samlede effektiviteten.",
         "autoOptimize": "Kan Aipify automatisk optimalisere økosystemet?",
         "autoOptimizeAnswer": "Nei. Aipify gir synlighet og anbefalinger mens organisasjoner fortsatt er ansvarlige for gjennomføringsbeslutninger.",
-        "whyRelationships": "Hvorfor er pakke-forhold viktig?",
+        "whyRelationships": "Hvorfor er forholdene mellom pakker viktige?",
         "whyRelationshipsAnswer": "Organisasjoner innser ofte større verdi når evner supplerer hverandre i stedet for å operere uavhengig."
       }
     },
     "businessPackAutomation": {
-      "title": "Forretningspakke Automasjon Center",
-      "subtitle": "Oppdag, styre og optimalisere pakke-automatiseringer med menneskelig godkjenning og transparent tilsyn.",
-      "loading": "Aipify gjennomleser din pakke-automation.",
+      "title": "Automasjonssenter for pakker",
+      "subtitle": "Oppdag, styr og optimaliser automasjoner for pakker med menneskelig godkjenning og åpen oppfølging.",
+      "loading": "Aipify gjennomgår automasjonene for pakkene dine…",
       "principle": "Organisasjoner er fortsatt ansvarlige for å muliggjøre automatisering — Aipify-anbefalinger er rådgivning og eksplisitt godkjenning er alltid nødvendig.",
       "emptyTitle": "Ingen automatiseringsinnsikter er tilgjengelige ennå.",
       "emptyBody": "Aipify hjelper organisasjoner å oppdage automatiseringsmuligheter mens de opprettholder menneskelig kontroll.",
       "emptyCta": "Utforsk automatiseringsmuligheter",
-      "accessDenied": "Automasjon Center er ikke tilgjengelig for din rolle.",
+      "accessDenied": "Automasjonssenteret er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk automatisering...",
         "category": "Kategori",
@@ -6673,8 +6673,8 @@
       },
       "faq": {
         "title": "Ofte stilte spørsmål",
-        "whatIs": "Hva er Automation Center?",
-        "whatIsAnswer": "Automasjon Center hjelper organisasjoner å oppdage, styre og optimalisere pakke-automation.",
+        "whatIs": "Hva er automatiseringssenteret?",
+        "whatIsAnswer": "Automasjonssenteret hjelper organisasjoner med å oppdage, styre og optimalisere automasjoner for pakker.",
         "autoActivate": "Kan Aipify aktivere automatisering automatisk?",
         "autoActivateAnswer": "Nei. Utnyttelse er alltid nødvendig før automatisering er aktivert.",
         "whyGovernance": "Hvorfor er styring viktig for automatisering?",
@@ -6684,11 +6684,11 @@
     "businessPackGovernance": {
       "title": "Forretningspakkestyringssenter",
       "subtitle": "Etablere klar eierskap, ansvarlighet og styringsovervåkning for alle pakker.",
-      "loading": "Aipify vurderer din pakke styringsstruktur...",
+      "loading": "Aipify vurderer styringsstrukturen for pakkene dine…",
       "principle": "Organisasjoner er fortsatt ansvarlige for styringsbeslutninger - Aipify anbefalinger er rådgivning og eierskap tildeles aldri automatisk.",
       "emptyTitle": "Ingen innsikt i styringen er tilgjengelig ennå.",
       "emptyBody": "Sterk styring sikrer at pakker forblir ansvarlige, effektive og bærekraftige.",
-      "emptyCta": "Review pakke-styring",
+      "emptyCta": "Gjennomgå styringen av pakker",
       "accessDenied": "Styresenteret er ikke tilgjengelig for din rolle.",
       "filters": {
         "search": "Søk i pakker...",
@@ -6728,7 +6728,7 @@
         "completeReview": "Fullstendig styringsoversikt"
       },
       "review": {
-        "title": "Review",
+        "title": "Styringsgjennomgang",
         "notes": "Governancenoter",
         "frequency": "Gjennomgangsfrekvens",
         "submit": "Send anmeldelse",
@@ -6782,7 +6782,7 @@
       "faq": {
         "title": "Ofte stilte spørsmål",
         "whatIs": "Hva er styresenteret?",
-        "whatIsAnswer": "Governance Center hjelper organisasjoner med å etablere et klart eierskap og ansvar for pakker.",
+        "whatIsAnswer": "Styringssenteret hjelper organisasjoner med å etablere tydelig eierskap og ansvar for pakker.",
         "whyOwners": "Hvorfor trenger selskapspakker eiere?",
         "whyOwnersAnswer": "Eierskap forbedrer ansvarligheten, styrker styringen og sikrer at evnene fortsetter å levere verdi.",
         "autoAssign": "Kan Aipify tilordne bedriftspakkeeiere automatisk?",
@@ -6791,11 +6791,11 @@
     },
     "businessPackCompliance": {
       "title": "Etterlevelsessenter for pakke",
-      "subtitle": "Overvåk pakke-politikkjustering, styringsanmeldelser og samsvarsstilling i hele organisasjonen.",
-      "loading": "Aipify gjennomgår din forretningspakke samsvarsstilling...",
+      "subtitle": "Følg med på om pakkene samsvarer med retningslinjer, styringsgjennomganger og etterlevelse i hele organisasjonen.",
+      "loading": "Aipify gjennomgår etterlevelsen for pakkene dine…",
       "principle": "Aipify gir synlighet og styringsstøtte - organisasjoner forblir ansvarlig for samsvarsbeslutninger. Dette er ikke juridisk råd.",
       "emptyTitle": "Ingen forståelser er tilgjengelige ennå.",
-      "emptyBody": "Aipify hjelper organisasjoner med å styrke pakke-styring gjennom synlighet og strukturerte anmeldelser.",
+      "emptyBody": "Aipify hjelper organisasjoner med å styrke styringen av pakker gjennom synlighet og strukturerte gjennomganger.",
       "emptyCta": "Begynn å følge",
       "accessDenied": "Overlevelsessenteret er ikke tilgjengelig for din rolle.",
       "filters": {
@@ -6831,7 +6831,7 @@
       },
       "card": {
         "complianceStatus": "Overensstemmelsesstatus",
-        "assignedReviewer": "Tildelte reviewer",
+        "assignedReviewer": "Tildelt gjennomgår",
         "lastReview": "Siste anmeldelse",
         "nextReview": "Neste anmeldelse",
         "policiesLinked": "Politikker knyttet til",
@@ -6899,13 +6899,13 @@
         "policyUpdated": "policy oppdatert",
         "recommendationResolved": "Anbefaling løst",
         "complianceMilestone": "Konfidensielle mål",
-        "reviewAssignmentChanged": "Review-tildelingen endret",
+        "reviewAssignmentChanged": "Tildelingen av gjennomgangen er endret",
         "complianceImprovement": "Forbedring av overholdelsen"
       },
       "faq": {
-        "title": "FAQ",
-        "whatIs": "Hva er Compliance Center?",
-        "whatIsAnswer": "Compliance Center hjelper organisasjoner med å overvåke pakke-politikkjustering og styringsoversiktsaktiviteter.",
+        "title": "Vanlige spørsmål om etterlevelsessenteret",
+        "whatIs": "Hva er etterlevelsessenteret?",
+        "whatIsAnswer": "Etterlevelsessenteret hjelper organisasjoner med å følge om pakkene samsvarer med retningslinjer, og med å gjennomgå styringen.",
         "legalAdvice": "Gier Aipify juridisk rådgivning?",
         "legalAdviceAnswer": "Nei. Aipify gir synlighet og styringsstøtte, men erstatter ikke juridisk, regulatorisk eller profesjonell rådgivning.",
         "completeCompliance": "Kan Aipify sikre fullstendig overholdelse?",
@@ -6913,14 +6913,14 @@
       }
     },
     "businessPackExecutivePortfolio": {
-      "title": "Forretningspakke Executive Portfolio",
+      "title": "Ledelsesportefølje for pakker",
       "subtitle": "Strategisk oversikt over bedriftspakkens ytelse, verdioppnåelse og styringsmodenhet i hele organisasjonen.",
       "loading": "Aipify forbereder dine porteføljeinnsikter...",
       "principle": "Aipify gir synlighet og anbefalinger - ledere forblir ansvarlig for alle investerings- og porteføljebeslutninger.",
-      "emptyTitle": "Ingen innsikt i pakke-porteføljen er tilgjengelig ennå.",
-      "emptyBody": "Aipify hjelper ledere å forstå den strategiske verdien av deres pakke-økosystem.",
-      "emptyCta": "Forretningspakke Portfolio",
-      "accessDenied": "Adgang til Executive Portfolio Center krever eiergodkjenning eller eksplisitt stipend.",
+      "emptyTitle": "Ingen innsikt i pakkeporteføljen er tilgjengelig ennå.",
+      "emptyBody": "Aipify hjelper ledere med å forstå den strategiske verdien av økosystemet av pakker.",
+      "emptyCta": "Gjennomgå porteføljen av pakker",
+      "accessDenied": "Tilgang til det ledelsesmessige porteføljesenteret krever eiergodkjenning eller eksplisitt tildeling.",
       "filters": {
         "search": "Søk i pakker...",
         "portfolioStatus": "Porteføljestatus",
@@ -6932,7 +6932,7 @@
         "all": "Alle"
       },
       "dashboard": {
-        "portfolioHealthScore": "Portefølje helse score",
+        "portfolioHealthScore": "Porteføljens helsescore",
         "totalInstalled": "Totale pakker installert",
         "totalActive": "Totalt aktive pakker",
         "totalValueRealized": "Samlet estimert verdi",
@@ -6943,7 +6943,7 @@
         "portfolioInsights": "Porteføljeinnsikt",
         "recommendedActions": "Porteføljeanbefalinger",
         "timeline": "Porteføljetidlinje",
-        "healthOverview": "Oversikt over Executive pakke",
+        "healthOverview": "Ledelsesoversikt over pakker",
         "maturityLevel": "Foreldrenivå i portfolio"
       },
       "overview": {
@@ -6968,12 +6968,12 @@
         "completeReview": "Fullstendig ledelsesoversikt"
       },
       "review": {
-        "title": "Executive portefølje gjennomgang",
+        "title": "Gjennomgang av ledelsesporteføljen",
         "notes": "Governancenoter",
         "reviewType": "Anmeldelsestype",
         "reviewOutcome": "Gjennomgangsresultat",
         "submit": "Send anmeldelse",
-        "success": "Executive portefølje gjennomgang registrert med hell.",
+        "success": "Gjennomgangen av ledelsesporteføljen er registrert.",
         "governanceNote": "Investerings- og porteføljebeslutninger forblir med lederskap - dette registeret gjennomgang bare."
       },
       "portfolioStatuses": {
@@ -6997,7 +6997,7 @@
         "executiveAttentionRequired": "Oppmerksomhet kreves"
       },
       "reviewTypes": {
-        "quarterlyExecutive": "Kvartalsreview",
+        "quarterlyExecutive": "Kvartalsvis ledergjennomgang",
         "semiAnnual": "Halvårlig gjennomgang",
         "annualPortfolio": "Årlig porteføljeoversikt",
         "adHoc": "Ad-hoc anmeldelse"
@@ -7040,8 +7040,8 @@
       },
       "faq": {
         "title": "Vanlige spørsmål om lederportefølje",
-        "whatIs": "Hva er Executive Portfolio Center?",
-        "whatIsAnswer": "Executive Portfolio Center gir ledere en strategisk oversikt over bedriftspakkeytelse, verdi og styring i hele organisasjonen.",
+        "whatIs": "Hva er det ledelsesmessige porteføljesenteret?",
+        "whatIsAnswer": "Det ledelsesmessige porteføljesenteret gir ledere en strategisk oversikt over ytelse, verdi og styring for pakker i hele organisasjonen.",
         "investmentDecisions": "Tar Aipify investeringsbeslutninger?",
         "investmentDecisionsAnswer": "Nei. Aipify gir synlighet og anbefalinger mens ledere fortsatt er ansvarlige for alle investerings- og porteføljebeslutninger.",
         "whyOversight": "Hvorfor er porteføljetilsyn viktig?",
@@ -7073,7 +7073,7 @@
         "governanceMaturity": "Styringsmodenhet",
         "learningMaturity": "Lære modenhet",
         "executiveIntelligence": "Modenhet for lederinnsikt",
-        "businessPackMaturity": "Forretningspakke Maturity",
+        "businessPackMaturity": "Modenhet for pakker",
         "recommendedFocus": "Anbefalte fokusområder",
         "executiveSummary": "Executive-sammendrag",
         "benchmarkInsights": "Sammenligningsinnsikt",
@@ -8486,10 +8486,10 @@
       "planAndAccess": "Plan og tilgang",
       "relatedPacks": "Relaterte pakker",
       "comingLaterTitle": "Kommer senere",
-      "comingLaterBody": "Denne pakke er synlig for planlegging. Kontakt Aipify når organisasjonen er klar for enterprise-utrulling.",
+      "comingLaterBody": "Denne pakken er synlig for planlegging. Kontakt Aipify når organisasjonen er klar for utrulling i hele virksomheten.",
       "contactAipify": "Kontakt Aipify",
-      "unavailableTitle": "Pakke utilgjengelig",
-      "unavailableBody": "Aipify fant ikke denne pakke i katalogen. Utforsk tilgjengelige pakker eller kontakt Aipify for veiledning.",
+      "unavailableTitle": "Pakken er utilgjengelig",
+      "unavailableBody": "Aipify fant ikke denne pakken i katalogen. Utforsk tilgjengelige pakker, eller kontakt Aipify for veiledning.",
       "viewAvailable": "Tilbake til tilgjengelige",
       "viewRecommendations": "Se anbefalinger",
       "exploreAvailable": "Utforsk tilgjengelige pakker",
