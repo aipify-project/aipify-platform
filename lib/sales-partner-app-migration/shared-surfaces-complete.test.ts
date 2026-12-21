@@ -53,6 +53,17 @@ test("help labels map partners hrefs to APP and expose shared APP cards", () => 
   assert.match(labels, /SALES_PARTNER_SHARED_APP_SURFACES/);
 });
 
+test("APP seller contact host reuses the partner support form", () => {
+  const contactHost = readFileSync(
+    path.join(root, "app/app/sales-partner/help/contact/page.tsx"),
+    "utf8",
+  );
+  assert.match(contactHost, /redirectMerchantSellerFromAipifyHost/);
+  assert.match(contactHost, /app\/partners\/account\/help\/contact\/page/);
+  assert.doesNotMatch(contactHost, /blockedTitle/);
+  assert.doesNotMatch(contactHost, /tenant_commercial/);
+});
+
 test("contact and profile use APP module hosts for messages and settlement", () => {
   const contact = readFileSync(
     path.join(root, "components/partners-portal/CertifiedSalesPartnerContactPanel.tsx"),
