@@ -10028,7 +10028,25 @@
       "genderFemale": "Kobieta",
       "genderMale": "Mężczyzna",
       "genderOther": "Inna",
-      "genderPreferNot": "Wolę nie podawać"
+      "genderPreferNot": "Wolę nie podawać",
+      "decisionSavedStatusMismatch": "Decyzja została zapisana, ale status zgłoszenia nie został jeszcze zaktualizowany. Odśwież tę stronę, zanim wykonasz kolejne działanie.",
+      "confirmOrganization": "Organizacja rekrutująca",
+      "confirmEnvironment": "Środowisko",
+      "confirmCurrentState": "Obecny status",
+      "confirmExpectedState": "Oczekiwany status",
+      "confirmConsequences": "Konsekwencja",
+      "confirmRequiredPermissions": "Wymagane uprawnienia",
+      "confirmWorking": "Zapisywanie decyzji…",
+      "recruitingOrganization": "Program sprzedawców Aipify",
+      "environmentProduction": "Produkcja",
+      "environmentPreview": "Podgląd",
+      "confirmApproveExpected": "Zatwierdzone",
+      "confirmApproveConsequence": "Szkolenie może się otworzyć. Certyfikacja, licencja produktu i linki sprzedaży pozostają zamknięte, dopóki te warunki nie zostaną spełnione.",
+      "confirmRejectExpected": "Odrzucone",
+      "confirmInfoExpected": "Wymaga więcej informacji",
+      "confirmSuspendExpected": "Zawieszone",
+      "confirmReactivateExpected": "Zatwierdzone",
+      "confirmRequiredPermissionsValue": "Przegląd zgłoszeń sprzedawców na Platformie"
     }
   },
   "driftHub": {

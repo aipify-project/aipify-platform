@@ -10028,7 +10028,25 @@
       "genderFemale": "Kvinna",
       "genderMale": "Man",
       "genderOther": "Annat",
-      "genderPreferNot": "Vill inte uppge"
+      "genderPreferNot": "Vill inte uppge",
+      "decisionSavedStatusMismatch": "Beslutet sparades, men ansökningsstatusen har inte uppdaterats ännu. Uppdatera sidan innan du gör något mer.",
+      "confirmOrganization": "Rekryterande organisation",
+      "confirmEnvironment": "Miljö",
+      "confirmCurrentState": "Nuvarande status",
+      "confirmExpectedState": "Förväntad status",
+      "confirmConsequences": "Konsekvens",
+      "confirmRequiredPermissions": "Nödvändiga behörigheter",
+      "confirmWorking": "Sparar beslut…",
+      "recruitingOrganization": "Aipifys säljarprogram",
+      "environmentProduction": "Produktion",
+      "environmentPreview": "Förhandsvisning",
+      "confirmApproveExpected": "Godkänd",
+      "confirmApproveConsequence": "Utbildning kan öppnas. Certifiering, produktlicens och säljlänkar förblir stängda tills de kraven är uppfyllda.",
+      "confirmRejectExpected": "Avslagen",
+      "confirmInfoExpected": "Behöver mer information",
+      "confirmSuspendExpected": "Avstängd",
+      "confirmReactivateExpected": "Godkänd",
+      "confirmRequiredPermissionsValue": "Granskning av säljaransökningar i Plattform"
     }
   },
   "driftHub": {

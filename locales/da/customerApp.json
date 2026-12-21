@@ -6523,7 +6523,7 @@
     "abosImpactEngine": "Impact Engine",
     "socialImpactPurposeEngine": "Social impact og formål",
     "legacyEngine": "Legacy Engine",
-    "curiosityDiscoveryEngine": "Curiosity & Discovery",
+    "curiosityDiscoveryEngine": "Nysgerrighed og opdagelse",
     "wonderEngine": "Wonder Engine",
     "gratitudeRecognitionEngine": "Gratitude & Recognition",
     "presenceComfortProtocol": "Presence & Comfort",
@@ -15191,7 +15191,7 @@
     "activeReflections": "Active guided adoption scaffolds",
     "humanOversightRequired": "Human oversight required — users retain onboarding pace control; Adoption Companion supports only",
     "eraOpenerSummary": "Guided Adoption Era — Phases 239–243",
-    "eraOpenerNote": "Cross-link only — do not duplicate Learning Center, Knowledge Center, Notification Engine, Executive Cockpit, Communication Center, Enterprise Analytics, or Aipify Translate RPCs.",
+    "eraOpenerNote": "Kun krydslink — dupliker ikke Learning Center, Videnscenter, notifikationsmotor, Executive Cockpit, kommunikationscenter, Enterprise Analytics eller Aipify Translate-RPC’er.",
     "centerLabel": "Onboarding capabilities",
     "engineLabel": "Onboarding journey hub — governance prompts",
     "frameworkLabel": "Role-based experience engine",
@@ -31657,7 +31657,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Companion Proactive Insights Engine",
+    "title": "Kompis motor for proaktive indsigter",
     "subtitle": "Meaningful observations and patterns surfaced before you ask — Aipify observes, humans decide.",
     "loading": "Aipify is analyzing activity patterns...",
     "principle": "Surface meaningful observations. Explain reasoning. High signal, low noise.",
@@ -31780,9 +31780,9 @@
       "communicationPatterns": "Communication patterns"
     },
     "faq": {
-      "title": "Proactive Insights FAQ",
+      "title": "Ofte stillede spørgsmål om proaktive indsigter",
       "whatAre": "What are Proactive Insights?",
-      "whatAreAnswer": "Proactive Insights help Aipify identify important observations and patterns before users explicitly ask.",
+      "whatAreAnswer": "Proaktive indsigter hjælper Aipify med at identificere vigtige observationer og mønstre, før brugerne spørger udtrykkeligt.",
       "autoAction": "Does Aipify take action automatically?",
       "autoActionAnswer": "No. Insights are informational and advisory. Users remain responsible for decisions and actions.",
       "howGenerated": "How are insights generated?",

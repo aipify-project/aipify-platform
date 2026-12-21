@@ -10025,7 +10025,25 @@
       "genderFemale": "Female",
       "genderMale": "Male",
       "genderOther": "Other",
-      "genderPreferNot": "Prefer not to say"
+      "genderPreferNot": "Prefer not to say",
+      "decisionSavedStatusMismatch": "The decision was stored, but the application status has not updated yet. Refresh this page before taking another action.",
+      "confirmOrganization": "Recruiting organization",
+      "confirmEnvironment": "Environment",
+      "confirmCurrentState": "Current status",
+      "confirmExpectedState": "Expected status",
+      "confirmConsequences": "Consequence",
+      "confirmRequiredPermissions": "Required permissions",
+      "confirmWorking": "Saving decision…",
+      "recruitingOrganization": "Aipify seller program",
+      "environmentProduction": "Production",
+      "environmentPreview": "Preview",
+      "confirmApproveExpected": "Approved",
+      "confirmApproveConsequence": "Training can open. Certification, product licenses, and sales links stay closed until those gates are met.",
+      "confirmRejectExpected": "Rejected",
+      "confirmInfoExpected": "Needs more information",
+      "confirmSuspendExpected": "Suspended",
+      "confirmReactivateExpected": "Approved",
+      "confirmRequiredPermissionsValue": "Platform seller review"
     }
   },
   "driftHub": {

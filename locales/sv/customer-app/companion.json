@@ -1045,7 +1045,7 @@
     }
   },
   "companionProactiveInsightsEngine": {
-    "title": "Kompis Proactive Insights Engine",
+    "title": "Kompis motor för proaktiva insikter",
     "subtitle": "Meningsfulla observationer och mönster som dyker upp innan du frågar - Aipify observerar, människor bestämmer sig för.",
     "loading": "Aipify analyserar aktivitetsmönster...",
     "principle": "Yta meningsfulla observationer. Förklara resonemang. Hög signal, låg ljud.",

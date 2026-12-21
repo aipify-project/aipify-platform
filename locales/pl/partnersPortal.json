@@ -286,7 +286,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Obszar sprzedawcy nie jest aktywowany",
       "notReadyBody": "Księga sprzedawcy i rozliczenia nie są jeszcze aktywne w tym środowisku. Funkcje pozostają niedostępne, dopóki Aipify ich nie włączy."
     },
     "kompis": {
@@ -335,7 +335,7 @@
       "home": {
         "title": "Przegląd partnera",
         "subtitle": "Twój status, certyfikaty i kolejny krok jako Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "Gdy obszar sprzedawcy jest aktywny, tutaj pojawiają się dane o produktach, sprzedaży i wypłatach."
       },
       "products": {
         "title": "Produkty do sprzedaży",
@@ -344,12 +344,12 @@
       },
       "links": {
         "title": "Moje linki sprzedażowe",
-        "subtitle": "Twórz osobiste linki do produktów według kanału. Pierwszy ważny kontakt obowiązuje przez 90 dni."
+        "subtitle": "Twórz osobiste linki do produktów według kanału. Przypisanie wynika z opublikowanej umowy produktu."
       },
       "sales": {
         "title": "Moja sprzedaż",
-        "subtitle": "Zarejestrowana sprzedaż pozostaje neutralna do drugiego udanego opłaconego okresu klienta.",
-        "awaitingHint": "Płatność nr 1 jest widoczna jako zarejestrowana / oczekuje na miesiąc 2 — prowizja nie jest jeszcze zarobiona."
+        "subtitle": "Zarejestrowane sprzedaże czekają, aż zostaną spełnione warunki opublikowanej prowizji produktu.",
+        "awaitingHint": "Pierwsza płatność jest zarejestrowana. Prowizja nie jest naliczana, dopóki nie zostaną spełnione opublikowane warunki produktu."
       },
       "settlement": {
         "title": "Prowizja i wypłaty",
@@ -370,11 +370,11 @@
       },
       "leads": {
         "title": "Leady",
-        "subtitle": "Rejestracje, które pochodziły z Twoich osobistych linków sprzedażowych w 90-dniowym oknie atrybucji."
+        "subtitle": "Rejestracje, które pochodziły z Twoich osobistych linków sprzedażowych w opublikowanym okresie przypisania."
       },
       "customers": {
         "title": "Moi klienci",
-        "subtitle": "Klienci przypisani do Ciebie wraz ze statusem sprzedaży i kwalifikacją prowizji."
+        "subtitle": "Klienci przypisani do Ciebie, ze statusem sprzedaży i kwalifikacją według opublikowanych warunków produktu."
       }
     },
     "links": {
@@ -382,7 +382,7 @@
       "productId": "Produkt (klucz lub identyfikator)",
       "channel": "Kanał",
       "submit": "Utwórz link",
-      "howItWorks": "Przypisanie opiera się na pierwszym ważnym kontakcie w ciągu 90 dni. Prowizja jest naliczana dopiero po dwóch udanych płatnych okresach – nigdy za odnowienia.",
+      "howItWorks": "Przypisanie wynika z opublikowanej umowy produktu. Prowizja jest naliczana tylko po spełnieniu tych warunków, nigdy jako uniwersalna zasada dla każdej sprzedaży.",
       "success": "Twój link sprzedażowy jest gotowy: {url}",
       "gatesHint": "Aipify sprawdza Twoje zatwierdzenie, opublikowany produkt, certyfikację i umowę, zanim wyda aktywny link.",
       "product": "Produkt",
@@ -558,7 +558,7 @@
       "closeDetails": "Zamknij",
       "featuresHeading": "Warto wiedzieć",
       "vatUnknown": "VAT wynika z opublikowanej ceny klienta.",
-      "catalogLoadError": "Aipify nie mógł wczytać prowizji wariantów. Lista nadal pokazuje opublikowane produkty Core."
+      "catalogLoadError": "Aipify nie mógł wczytać prowizji wariantów. Lista nadal pokazuje opublikowane produkty."
     },
     "overview": {
       "title": "Twój przegląd partnera",
@@ -640,7 +640,7 @@
       "emptyCta": "Przejdź do Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Podpis sprzedawcy",
-      "signatureIntro": "Profesjonalny podpis ze zdjęciem, odznaką Certified Aipify Sales Partner, brandingiem Aipify i osobistym linkiem sprzedażowym, gdy certyfikacja jest aktywna.",
+      "signatureIntro": "Profesjonalny podpis ze zdjęciem, odznaką Certified Aipify Sales Partner, oznaczeniem Aipify i osobistym linkiem sprzedażowym, gdy certyfikacja jest aktywna.",
       "signatureLockedNote": "Odznaka, logo i twierdzenie o certyfikacji należą do systemu. Zdjęcie i link pochodzą z zatwierdzonego konta.",
       "signatureBadgeActive": "Odznaka aktywna dla Kompis Web",
       "signatureBadgeInactive": "Odznaka pojawia się po zdaniu egzaminu, gdy konto partnera pozostaje zatwierdzone.",
@@ -648,7 +648,7 @@
       "signatureCopied": "Skopiowano",
       "signatureCopyText": "Kopiuj tekst",
       "signatureCopyLink": "Kopiuj osobisty link sprzedażowy",
-      "signatureMissing": "Zalicz certyfikację, utrzymaj zatwierdzony status partnera i utwórz aktywny link sprzedażowy, zanim użyjesz żywej sygnatury."
+      "signatureMissing": "Zalicz certyfikację, utrzymaj zatwierdzony status partnera i utwórz aktywny link sprzedażowy, zanim użyjesz aktywnego podpisu."
     },
     "salesList": {
       "title": "Zarejestrowana sprzedaż",
@@ -658,7 +658,7 @@
       "commissionCol": "Prowizja",
       "registeredCol": "Zarejestrowano",
       "status": {
-        "registered_awaiting_second_payment": "Zarejestrowana — oczekuje na miesiąc 2",
+        "registered_awaiting_second_payment": "Zarejestrowana — oczekuje na kwalifikację",
         "pending_possible": "W trakcie weryfikacji",
         "earned": "Prowizja zarobiona",
         "approved_for_payout": "Zatwierdzona do wypłaty",
@@ -666,13 +666,20 @@
         "paid": "Wypłacona",
         "reversed": "Odwrócona",
         "rejected": "Niekwalifikująca się",
-        "unknown": "Status niedostępny"
+        "unknown": "Status niedostępny",
+        "core_pending": "Oczekuje na opublikowane warunki"
       },
       "commissionPending": "Jeszcze niezarobiona",
       "emptyTitle": "Brak zarejestrowanej sprzedaży",
       "emptyBody": "Gdy polecony przez Ciebie klient rozpocznie płatną subskrypcję, sprzedaż pojawi się tutaj. Udostępnij swój link sprzedażowy, aby zacząć.",
       "emptyCta": "Utwórz link sprzedażowy",
-      "loadError": "Nie udało się teraz wczytać Twojej sprzedaży. Spróbuj ponownie."
+      "loadError": "Nie udało się teraz wczytać Twojej sprzedaży. Spróbuj ponownie.",
+      "intervalCol": "Interwał rozliczenia",
+      "intervalMonthly": "Miesięczny",
+      "intervalAnnual": "Roczny",
+      "intervalOneTime": "Jednorazowy",
+      "intervalUnknown": "Interwał nie jest zapisany",
+      "periodsUnknown": "Nie zgłoszono"
     },
     "settlements": {
       "title": "Rozliczenia miesięczne",
@@ -919,7 +926,7 @@
         },
         "commission": {
           "title": "How commission works",
-          "body": "Monthly plans earn after the second successful paid period. Annual plans earn after the first confirmed paid year. One fixed commission per qualified sale — never on renewals.",
+          "body": "Kwalifikacja prowizji wynika z opublikowanych warunków każdego produktu i interwału rozliczenia. Jedna prowizja za kwalifikowaną sprzedaż — nigdy przy odnowieniach.",
           "cta": "Otwórz przewodnik prowizji"
         },
         "payouts": {
@@ -970,7 +977,7 @@
       "messagesCta": "Otwórz wiadomości",
       "homeCta": "Wróć do strony głównej",
       "unreadTitle": "Nieprzeczytane wiadomości z Platformy",
-      "unreadBody": "Otwórz Wiadomości, aby przeczytać i odpowiedzieć. Tutaj są tylko zdarzenia z realnego źródła Core."
+      "unreadBody": "Otwórz Wiadomości, aby przeczytać i odpowiedzieć. Tutaj są tylko zdarzenia z rzeczywistego źródła."
     },
     "leads": {
       "title": "Twoje przypisane rejestracje",
@@ -1044,12 +1051,12 @@
       "dateEmpty": "—",
       "dateInvalid": "Nieprawidłowa data",
       "statusAttributed": "Attributed",
-      "qualificationNote": "Prowizja jest naliczana raz za każdą kwalifikowaną sprzedaż, po drugim udanym płatnym okresie klienta. Status ustala Aipify; nie można go tu zmienić.",
+      "qualificationNote": "Prowizja jest naliczana raz za każdą kwalifikowaną sprzedaż, gdy spełnione są opublikowane warunki produktu. Status ustala Aipify; nie można go tu zmienić.",
       "searchLabel": "Szukaj klientów",
       "filterLabel": "Prowizja",
       "filterAll": "Wszystkie statusy",
       "qualification": {
-        "awaiting_second_payment": "Oczekuje na drugą płatność",
+        "awaiting_second_payment": "Oczekuje na kwalifikację",
         "being_verified": "W weryfikacji",
         "qualified": "Kwalifikuje się do prowizji",
         "not_qualified": "Nie kwalifikuje się",
@@ -1187,7 +1194,7 @@
       "readOnlyHint": "Ta wartość pochodzi z profilu partnera i nie można jej tu zmienić.",
       "coreBlockedHint": "Tej informacji nie ma w profilu partnera. To pole niczego nie zapisuje.",
       "formIntroPerson": "Imię i nazwisko, e-mail logowania i kraj pochodzą z profilu partnera. Tutaj można zmienić tylko zdjęcie.",
-      "formIntroCompany": "Dane firmy są oddzielone od imienia i nazwiska. Pola są tylko do odczytu, dopóki aktualizacja partnera nie istnieje w Core.",
+      "formIntroCompany": "Dane firmy są oddzielone od imienia i nazwiska. Pola są tylko do odczytu, dopóki dane partnera nie zostaną zaktualizowane.",
       "companyContact": "Kontakt firmy",
       "organizationNumber": "Numer organizacji",
       "address": "Adres",
@@ -1274,7 +1281,7 @@
       "previewSubject": "Temat",
       "sendCta": "Wyślij",
       "sendLockedTitle": "Wysyłka jest zablokowana",
-      "sendLockedBody": "Podgląd jest zawsze dostępny dla zatwierdzonych szablonów. Rzeczywista wysyłka marketingowa wymaga zweryfikowanego nadawcy Aipify, odblokowania przez właściciela, certyfikacji, potwierdzenia zgody i gotowości Core. Akceptacja dostawcy nie jest dowodem dostarczenia.",
+      "sendLockedBody": "Podgląd jest zawsze dostępny dla zatwierdzonych szablonów. Rzeczywista wysyłka marketingowa wymaga zweryfikowanego nadawcy Aipify, odblokowania przez właściciela, certyfikacji, potwierdzenia zgody i gotowości wysyłki. Akceptacja dostawcy nie jest dowodem dostarczenia.",
       "consentLabel": "Potwierdzam podstawę prawną kontaktu z tym odbiorcą w sprawie tego produktu (np. wcześniejsza relacja lub udokumentowana zgoda). Marketingu nie zakłada się tylko dlatego, że znany jest adres e-mail.",
       "certRequired": "Ukończ certyfikację produktu i utwórz aktywny osobisty link sprzedażowy przed wysyłką.",
       "noTemplates": "Brak opublikowanych szablonów dla tego produktu i typu.",
@@ -1568,7 +1575,7 @@
         "ledgerNote": "Kwoty przy każdej sprzedaży pochodzą z księgi partnera. To wyjaśnienie nie tworzy wypłaty.",
         "timelineTitle": "Jak przesuwa się sprzedaż",
         "unavailableNote": "Jeśli brakuje liczby, jest pokazana jako niedostępna — nie jako zero.",
-        "intervalGap": "Ten widok partnera zapisuje kwalifikację po drugim udanym opłaconym okresie dla każdego interwału. Prowizja po pierwszej płatności rocznej i po pierwszej płatności jednorazowej to docelowa zasada. Nie jest tu liczona osobno dla interwału.",
+        "intervalGap": "Ta lista nie pokazuje jeszcze interwału rozliczenia dla każdej sprzedaży. Kwalifikacja wynika z opublikowanych warunków prowizji produktu, dopóki każdy wiersz nie zawiera interwału.",
         "rules": {
           "yearlyTitle": "Subskrypcje roczne",
           "yearlyBody": "Docelowa zasada to prowizja przy pierwszej potwierdzonej płatności rocznej. Ten widok nie liczy interwału rocznego osobno.",
@@ -1668,15 +1675,15 @@
           },
           "monthly": {
             "title": "Subskrypcje miesięczne",
-            "body": "Prowizja nalicza się po drugim udanym płatnym okresie. Pierwszy płatny okres rejestruje sprzedaż."
+            "body": "Kwalifikacja miesięczna wynika z opublikowanych warunków produktu. Pierwszy płatny okres rejestruje sprzedaż."
           },
           "yearly": {
             "title": "Subskrypcje roczne",
-            "body": "Prowizja nalicza się przy pierwszej udanej płatności rocznej."
+            "body": "Kwalifikacja roczna wynika z opublikowanych warunków produktu."
           },
           "oneTime": {
             "title": "Zakupy jednorazowe",
-            "body": "Prowizja nalicza się przy pierwszej udanej płatności."
+            "body": "Kwalifikacja zakupu jednorazowego wynika z opublikowanych warunków produktu."
           },
           "trial": {
             "title": "Okresy próbne",

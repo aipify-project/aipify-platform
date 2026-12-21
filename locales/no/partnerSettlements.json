@@ -75,7 +75,7 @@
     "paidConfirmRequired": "Bekreft at bankutbetalingen er gjennomført før Betalt registreres.",
     "filterAll": "Alle statuser",
     "currencyNote": "Beløp vises i sin egen valuta.",
-    "earnIntervalNote": "Årsabonnement og engangssalg vises ikke som opptjent når faktureringsintervallet er kjent. Denne listen har ikke intervallet, og Core bruker fortsatt to betalte perioder for alle intervaller.",
+    "earnIntervalNote": "Kvalifisering følger de publiserte produktvilkårene for provisjon. Faktureringsintervallet vises for hvert salg når det er registrert. Når intervallet mangler, vises års- og engangssalg ikke som opptjent fra denne listen.",
     "downloadPreview": "Last ned forhåndsvisning",
     "generateDisabled": "Opprett dokument",
     "recipientPending": "Partnerens registrerte firmaopplysninger ligger ikke på dette oppgjøret.",

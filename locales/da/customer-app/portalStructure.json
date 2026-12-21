@@ -8693,7 +8693,7 @@
           "description": "Til organisationer med medarbejdere og interne processer — medarbejderviden og vejledt arbejde."
         },
         "insights": {
-          "name": "Aipify Insights",
+          "name": "Aipify Indsigt",
           "description": "Valgfri operationel indsigt — tendenser, flaskehalse og ledelsesindsigt."
         },
         "enterprise": {
@@ -9317,7 +9317,11 @@
       "surfaceSwitchCommercial": "Sales Partner-administration",
       "profileBody": "Gennemgå og fuldfør personlige oplysninger, firma og sælgerforhold, mens ansøgningen behandles.",
       "profileCta": "Åbn profil",
-      "profileTitle": "Fuldfør profilen"
+      "profileTitle": "Fuldfør profilen",
+      "introApproved": "Din sælgeransøgning er godkendt. Fuldfør Academy-certificering, før salgslinks åbnes. Kompis hjælper dig videre.",
+      "statusLabelApproved": "Sælgerstatus",
+      "profileBodyApproved": "Gennemgå og hold personlige oplysninger, firma og sælgerforhold opdateret.",
+      "salesClosedAfterApproval": "Salgslinks forbliver lukket, indtil certificering og produktrettigheder er fuldført."
     }
   }
 }

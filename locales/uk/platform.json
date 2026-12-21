@@ -10028,7 +10028,25 @@
       "genderFemale": "Жінка",
       "genderMale": "Чоловік",
       "genderOther": "Інше",
-      "genderPreferNot": "Не бажаю вказувати"
+      "genderPreferNot": "Не бажаю вказувати",
+      "decisionSavedStatusMismatch": "Рішення збережено, але статус заявки ще не оновився. Оновіть цю сторінку, перш ніж виконувати іншу дію.",
+      "confirmOrganization": "Організація, що набирає",
+      "confirmEnvironment": "Середовище",
+      "confirmCurrentState": "Поточний статус",
+      "confirmExpectedState": "Очікуваний статус",
+      "confirmConsequences": "Наслідок",
+      "confirmRequiredPermissions": "Потрібні права",
+      "confirmWorking": "Зберігаємо рішення…",
+      "recruitingOrganization": "Програма продавців Aipify",
+      "environmentProduction": "Продакшн",
+      "environmentPreview": "Попередній перегляд",
+      "confirmApproveExpected": "Схвалено",
+      "confirmApproveConsequence": "Навчання може відкритися. Сертифікація, ліцензія продукту та посилання для продажу залишаються закритими, доки ці умови не виконано.",
+      "confirmRejectExpected": "Відхилено",
+      "confirmInfoExpected": "Потрібна додаткова інформація",
+      "confirmSuspendExpected": "Призупинено",
+      "confirmReactivateExpected": "Схвалено",
+      "confirmRequiredPermissionsValue": "Перегляд заявок продавців на Платформі"
     }
   },
   "driftHub": {

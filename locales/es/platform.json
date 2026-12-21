@@ -2587,7 +2587,25 @@
       "genderFemale": "Mujer",
       "genderMale": "Hombre",
       "genderOther": "Otro",
-      "genderPreferNot": "Prefiero no decirlo"
+      "genderPreferNot": "Prefiero no decirlo",
+      "decisionSavedStatusMismatch": "La decisión se ha guardado, pero el estado de la solicitud aún no se ha actualizado. Actualice esta página antes de realizar otra acción.",
+      "confirmOrganization": "Organización reclutadora",
+      "confirmEnvironment": "Entorno",
+      "confirmCurrentState": "Estado actual",
+      "confirmExpectedState": "Estado esperado",
+      "confirmConsequences": "Consecuencia",
+      "confirmRequiredPermissions": "Permisos necesarios",
+      "confirmWorking": "Guardando la decisión…",
+      "recruitingOrganization": "Programa de vendedores de Aipify",
+      "environmentProduction": "Producción",
+      "environmentPreview": "Vista previa",
+      "confirmApproveExpected": "Aprobada",
+      "confirmApproveConsequence": "La formación puede abrirse. La certificación, la licencia de producto y los enlaces de venta permanecen cerrados hasta cumplir esos requisitos.",
+      "confirmRejectExpected": "Rechazada",
+      "confirmInfoExpected": "Necesita más información",
+      "confirmSuspendExpected": "Suspendida",
+      "confirmReactivateExpected": "Aprobada",
+      "confirmRequiredPermissionsValue": "Revisión de solicitudes de vendedor en Plataforma"
     }
   },
   "overview": {

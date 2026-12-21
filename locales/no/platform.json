@@ -9757,7 +9757,25 @@
       "genderFemale": "Kvinne",
       "genderMale": "Mann",
       "genderOther": "Annet",
-      "genderPreferNot": "Ønsker ikke å oppgi"
+      "genderPreferNot": "Ønsker ikke å oppgi",
+      "decisionSavedStatusMismatch": "Beslutningen er lagret, men søknadsstatusen er ikke oppdatert ennå. Oppdater siden før du gjør noe mer.",
+      "confirmOrganization": "Rekrutterende organisasjon",
+      "confirmEnvironment": "Miljø",
+      "confirmCurrentState": "Nåværende status",
+      "confirmExpectedState": "Forventet status",
+      "confirmConsequences": "Konsekvens",
+      "confirmRequiredPermissions": "Nødvendige rettigheter",
+      "confirmWorking": "Lagrer beslutning…",
+      "recruitingOrganization": "Aipifys selgerprogram",
+      "environmentProduction": "Produksjon",
+      "environmentPreview": "Forhåndsvisning",
+      "confirmApproveExpected": "Godkjent",
+      "confirmApproveConsequence": "Opplæring kan åpnes. Sertifisering, produktlisens og salgslenker forblir stengt til de portene er oppfylt.",
+      "confirmRejectExpected": "Avslått",
+      "confirmInfoExpected": "Trenger mer informasjon",
+      "confirmSuspendExpected": "Suspendert",
+      "confirmReactivateExpected": "Godkjent",
+      "confirmRequiredPermissionsValue": "Gjennomgang av selgersøknader i Plattform"
     }
   },
   "driftHub": {

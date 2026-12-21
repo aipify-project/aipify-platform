@@ -10,6 +10,7 @@ import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
 import {
   derivedPublicSellerApplicationRef,
+  publicSellerApplicationNeedsReview,
   publicSellerProgramApproved,
   publicSellerRegistryBlocksApproval,
 } from "@/lib/platform/public-seller-application-review";
@@ -469,6 +470,60 @@ export async function promoteCanonicalCspAfterPublicApproval(input: {
     });
   } catch {
     // Approval itself already succeeded. Selling promotion stays fail-closed.
+  }
+}
+
+/**
+ * CSP promotion can currently remap an approved, still-uncertified seller
+ * back to a review status. Reassert the already committed approval once.
+ * This is not a new operator decision and must not send a second mail.
+ */
+export async function reassertPublicSellerApprovalAfterCspPromote(input: {
+  supabase: SupabaseClient;
+  profileId: string;
+  idempotencyKey?: string | null;
+}): Promise<{ restored: boolean; partnerStatus: string | null }> {
+  try {
+    const admin = createServiceRoleClient();
+    const { data: profile } = await admin
+      .from("growth_partner_app_profiles")
+      .select("partner_status, profile_metadata")
+      .eq("id", input.profileId)
+      .maybeSingle();
+    const partnerStatus = asText(profile?.partner_status);
+    if (publicSellerProgramApproved(partnerStatus)) {
+      return { restored: false, partnerStatus };
+    }
+    if (!publicSellerApplicationNeedsReview(partnerStatus)) {
+      return { restored: false, partnerStatus };
+    }
+    const metadata =
+      profile?.profile_metadata &&
+      typeof profile.profile_metadata === "object" &&
+      !Array.isArray(profile.profile_metadata)
+        ? (profile.profile_metadata as Record<string, unknown>)
+        : {};
+    if (asText(metadata.last_decision_status) !== "approved") {
+      return { restored: false, partnerStatus };
+    }
+
+    const restoreKey = `${(input.idempotencyKey ?? `platform-decide-${input.profileId}-approved`).trim()}:reassert-after-csp-promote`;
+    const { data, error } = await input.supabase.rpc("decide_platform_public_seller_application", {
+      p_profile_id: input.profileId,
+      p_status: "approved",
+      p_reason: null,
+      p_idempotency_key: restoreKey,
+    });
+    if (error) return { restored: false, partnerStatus };
+    const row =
+      data && typeof data === "object" && !Array.isArray(data) ? (data as Record<string, unknown>) : {};
+    const restoredStatus = asText(row.partner_status) ?? partnerStatus;
+    return {
+      restored: row.ok === true && publicSellerProgramApproved(restoredStatus),
+      partnerStatus: restoredStatus,
+    };
+  } catch {
+    return { restored: false, partnerStatus: null };
   }
 }
 

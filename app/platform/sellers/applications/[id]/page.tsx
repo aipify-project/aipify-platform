@@ -19,6 +19,9 @@ export default async function PlatformPublicSellerApplicationPage({
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["platform"]);
   const t = createTranslator(dict);
+  const labels = buildPublicSellerApplicationsLabels(t);
+  const environment =
+    process.env.VERCEL_ENV === "production" ? labels.environmentProduction : labels.environmentPreview;
 
   return (
     <PlatformSellersHubShell labels={buildPlatformSellersHubLabels(t)}>
@@ -26,7 +29,8 @@ export default async function PlatformPublicSellerApplicationPage({
         <PublicSellerApplicationDetailPanel
           profileId={id}
           locale={locale}
-          labels={buildPublicSellerApplicationsLabels(t)}
+          labels={labels}
+          environment={environment}
         />
       </div>
     </PlatformSellersHubShell>

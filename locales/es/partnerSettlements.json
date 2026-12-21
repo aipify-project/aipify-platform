@@ -75,7 +75,7 @@
     "paidConfirmRequired": "Confirme la transferencia bancaria realizada antes de registrar Pagado.",
     "filterAll": "Todos los estados",
     "currencyNote": "Los importes permanecen en su propia moneda.",
-    "earnIntervalNote": "Las ventas anuales y de pago único no se muestran como devengadas cuando el intervalo de facturación es conocido. Esta lista no incluye el intervalo, y Core sigue aplicando dos periodos pagados a todos los intervalos.",
+    "earnIntervalNote": "La cualificación sigue los términos de comisión publicados del producto. El intervalo de facturación se muestra en cada venta cuando está registrado. Si falta el intervalo, las ventas anuales y de pago único no se tratan como devengadas desde esta lista.",
     "downloadPreview": "Descargar vista previa",
     "generateDisabled": "Generar documento",
     "recipientPending": "Los datos legales registrados del socio no constan en esta liquidación.",

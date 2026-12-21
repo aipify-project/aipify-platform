@@ -1,4 +1,17 @@
 import type { SellerApplicationStatusLabels } from "@/components/app/sales-partner-commercial/SellerApplicationStatusPanel";
+import { humanizeTranslationKey } from "@/lib/i18n/humanize-key";
+
+function translatedOrEnglish(
+  t: (key: string) => string,
+  key: string,
+  english: string,
+): string {
+  const value = t(key);
+  if (!value || value === key || value === humanizeTranslationKey(key) || value.startsWith("customerApp.")) {
+    return english;
+  }
+  return value;
+}
 
 export function buildSellerApplicationLabels(
   t: (key: string) => string,
@@ -7,6 +20,12 @@ export function buildSellerApplicationLabels(
   return {
     title: t(`${ns}.title`),
     intro: t(`${ns}.intro`),
+    introApproved: translatedOrEnglish(
+      t,
+      `${ns}.introApproved`,
+      "Your seller application is approved. Complete Academy certification before sales links open. Buddy helps you continue.",
+    ),
+    statusLabelApproved: translatedOrEnglish(t, `${ns}.statusLabelApproved`, "Seller status"),
     greeting: t(`${ns}.greeting`),
     greetingFallback: t(`${ns}.greetingFallback`),
     statusLabel: t(`${ns}.statusLabel`),
@@ -33,6 +52,11 @@ export function buildSellerApplicationLabels(
     payoutCta: t(`${ns}.payoutCta`),
     profileTitle: t(`${ns}.profileTitle`),
     profileBody: t(`${ns}.profileBody`),
+    profileBodyApproved: translatedOrEnglish(
+      t,
+      `${ns}.profileBodyApproved`,
+      "Review and keep personal, company, and seller relationship details up to date.",
+    ),
     profileCta: t(`${ns}.profileCta`),
     academyTitle: t(`${ns}.academyTitle`),
     academyBody: t(`${ns}.academyBody`),
@@ -41,6 +65,11 @@ export function buildSellerApplicationLabels(
     academyCta: t(`${ns}.academyCta`),
     salesTitle: t(`${ns}.salesTitle`),
     salesClosed: t(`${ns}.salesClosed`),
+    salesClosedAfterApproval: translatedOrEnglish(
+      t,
+      `${ns}.salesClosedAfterApproval`,
+      "Sales links stay closed until certification and product rights are complete.",
+    ),
     nextTitle: t(`${ns}.nextTitle`),
     nextPending: t(`${ns}.nextPending`),
     nextNeedsInformation: t(`${ns}.nextNeedsInformation`),

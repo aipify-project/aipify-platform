@@ -11,12 +11,29 @@ import {
   type ProtectedActionConfirmationRequest,
 } from "@/lib/platform/protected-action-confirmation";
 
+export type ConfirmActionDialogLabels = {
+  organization: string;
+  environment: string;
+  currentState: string;
+  expectedState: string;
+  consequences: string;
+  requiredPermissions: string;
+  working: string;
+};
+
 export type ConfirmActionDialogProps = {
   open: boolean;
   title: string;
   description: string;
   impact?: string;
   reversible?: string;
+  organization?: string;
+  environment?: string;
+  currentState?: string;
+  expectedState?: string;
+  consequences?: string;
+  requiredPermissions?: string;
+  labels?: ConfirmActionDialogLabels;
   confirmLabel?: string;
   cancelLabel?: string;
   danger?: boolean;
@@ -25,12 +42,29 @@ export type ConfirmActionDialogProps = {
   onCancel: () => void;
 };
 
+const FALLBACK_LABELS: ConfirmActionDialogLabels = {
+  organization: "Organization",
+  environment: "Environment",
+  currentState: "Current state",
+  expectedState: "Expected state",
+  consequences: "Consequences",
+  requiredPermissions: "Required permissions",
+  working: "Working…",
+};
+
 export function ConfirmActionDialog({
   open,
   title,
   description,
   impact,
   reversible,
+  organization,
+  environment,
+  currentState,
+  expectedState,
+  consequences,
+  requiredPermissions,
+  labels,
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
   danger = false,
@@ -42,12 +76,13 @@ export function ConfirmActionDialog({
   const request: ProtectedActionConfirmationRequest = {
     actionId: "legacy_confirm",
     title,
-    organization: "—",
-    environment: "—",
-    currentState: description,
-    expectedState: impact ?? description,
-    consequences: [impact, reversible].filter(Boolean).join(" · ") || description,
-    requiredPermissions: "Platform admin",
+    organization: organization?.trim() || "—",
+    environment: environment?.trim() || "—",
+    currentState: currentState?.trim() || description,
+    expectedState: expectedState?.trim() || impact || description,
+    consequences:
+      consequences?.trim() || [impact, reversible].filter(Boolean).join(" · ") || description,
+    requiredPermissions: requiredPermissions?.trim() || "Platform admin",
     confirmLabel,
     cancelLabel,
     risk,
@@ -61,15 +96,7 @@ export function ConfirmActionDialog({
       busy={busy}
       onConfirm={onConfirm}
       onCancel={onCancel}
-      labels={{
-        organization: "Organization",
-        environment: "Environment",
-        currentState: "Current state",
-        expectedState: "Expected state",
-        consequences: "Consequences",
-        requiredPermissions: "Required permissions",
-        working: "Working…",
-      }}
+      labels={labels ?? FALLBACK_LABELS}
     />
   );
 }

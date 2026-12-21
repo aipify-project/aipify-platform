@@ -75,7 +75,7 @@
     "paidConfirmRequired": "Bekräfta den genomförda bankutbetalningen innan Betald registreras.",
     "filterAll": "Alla statusar",
     "currencyNote": "Belopp visas i sin egen valuta.",
-    "earnIntervalNote": "Årsavtal och engångsförsäljning visas inte som intjänade när faktureringsintervallet är känt. Den här listan saknar intervallet, och Core använder fortfarande två betalda perioder för alla intervall.",
+    "earnIntervalNote": "Kvalificering följer de publicerade produktvillkoren för provision. Faktureringsintervallet visas för varje försäljning när det är registrerat. När intervallet saknas visas års- och engångsförsäljning inte som intjänad från den här listan.",
     "downloadPreview": "Ladda ner förhandsvisning",
     "generateDisabled": "Skapa dokument",
     "recipientPending": "Partnerns registrerade företagsuppgifter finns inte på denna avräkning.",

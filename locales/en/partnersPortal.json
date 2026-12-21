@@ -410,7 +410,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Seller area not activated",
       "notReadyBody": "Seller ledger and settlement tools are not active in this environment yet. Controls stay unavailable until Aipify enables them."
     },
     "kompis": {
@@ -419,7 +419,7 @@
     },
     "workspace": {
       "loading": "Loading partner workspace…",
-      "notReadyTitle": "Partner backend not active yet",
+      "notReadyTitle": "Partner area not active yet",
       "notReadyBody": "The partner area is not available yet. No sales or commissions are shown until the service is ready.",
       "retry": "Try again",
       "errorTitle": "Something unexpected happened. Please try again.",
@@ -459,7 +459,7 @@
       "home": {
         "title": "Partner overview",
         "subtitle": "Your status, certifications and next step as a Certified Sales Partner.",
-        "readyHint": "When Core is active, overview metrics for products, sales and payouts appear here."
+        "readyHint": "When the seller workspace is active, overview figures for products, sales and payouts appear here."
       },
       "products": {
         "title": "Products for sale",
@@ -468,12 +468,12 @@
       },
       "links": {
         "title": "My sales links",
-        "subtitle": "Create personal product links by channel. First valid touch wins for 90 days."
+        "subtitle": "Create personal product links by channel. Attribution follows the published product agreement."
       },
       "sales": {
         "title": "My sales",
-        "subtitle": "Registered sales stay neutral until the customer's second successful paid period.",
-        "awaitingHint": "Payment #1 shows as registered / awaiting month 2 — commission is not earned yet."
+        "subtitle": "Registered sales stay pending until the published product commission terms are met.",
+        "awaitingHint": "The first payment is registered. Commission is not earned until the published product terms are met."
       },
       "settlement": {
         "title": "Commission and payouts",
@@ -494,11 +494,11 @@
       },
       "leads": {
         "title": "Leads",
-        "subtitle": "Registrations that came through your personal sales links within the 90-day attribution window."
+        "subtitle": "Registrations that came through your personal sales links during the published attribution period."
       },
       "customers": {
         "title": "My customers",
-        "subtitle": "Customers attributed to you, with sale status and commission qualification."
+        "subtitle": "Customers attributed to you, with sale status and qualification from the published product terms."
       }
     },
     "links": {
@@ -506,7 +506,7 @@
       "productId": "Product (key or id)",
       "channel": "Channel",
       "submit": "Create link",
-      "howItWorks": "Attribution uses first valid touch within 90 days. Commission is earned only after two successful paid periods — never on renewals.",
+      "howItWorks": "Attribution follows the published product agreement. Commission is earned only when those product terms are met, never as a universal rule for every sale.",
       "success": "Your sales link is ready: {url}",
       "gatesHint": "Aipify verifies your approval, the published product, your certification and the agreement before a live link is issued.",
       "product": "Product",
@@ -682,7 +682,7 @@
       "closeDetails": "Close",
       "featuresHeading": "What to know",
       "vatUnknown": "VAT treatment follows the published customer price.",
-      "catalogLoadError": "Aipify could not load variant commission rates. Product listing still reflects published Core products."
+      "catalogLoadError": "Aipify could not load variant commission rates. The product list still shows published products."
     },
     "overview": {
       "title": "Your partner overview",
@@ -764,7 +764,7 @@
       "emptyCta": "Go to Aipify Academy",
       "unknownProduct": "Product",
       "signatureTitle": "Seller signature",
-      "signatureIntro": "Professional signature with your photo, Certified Aipify Sales Partner badge, Aipify branding and personal sales link when certification is active.",
+      "signatureIntro": "Professional signature with your photo, Certified Aipify Sales Partner badge, Aipify brand mark and personal sales link when certification is active.",
       "signatureLockedNote": "Badge, logo and certification claim are system-owned. Profile photo and sales link come from your approved account.",
       "signatureBadgeActive": "Badge active for Kompis Web",
       "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
@@ -772,7 +772,7 @@
       "signatureCopied": "Copied",
       "signatureCopyText": "Copy text",
       "signatureCopyLink": "Copy personal sales link",
-      "signatureMissing": "Pass certification, keep an approved partner status and create an active sales link before using a live signature."
+      "signatureMissing": "Pass certification, keep an approved partner status and create an active sales link before using an active signature."
     },
     "salesList": {
       "title": "Registered sales",
@@ -782,7 +782,7 @@
       "commissionCol": "Commission",
       "registeredCol": "Registered",
       "status": {
-        "registered_awaiting_second_payment": "Registered — awaiting month 2",
+        "registered_awaiting_second_payment": "Registered — awaiting qualification",
         "pending_possible": "Being verified",
         "earned": "Commission earned",
         "approved_for_payout": "Approved for payout",
@@ -790,13 +790,20 @@
         "paid": "Paid out",
         "reversed": "Reversed",
         "rejected": "Not qualified",
-        "unknown": "Status not available"
+        "unknown": "Status not available",
+        "core_pending": "Awaiting published terms"
       },
       "commissionPending": "Not earned yet",
       "emptyTitle": "No sales registered yet",
       "emptyBody": "When a customer you referred starts a paid subscription, the sale appears here. Share your sales link to get started.",
       "emptyCta": "Create a sales link",
-      "loadError": "Your sales could not be loaded right now. Please try again."
+      "loadError": "Your sales could not be loaded right now. Please try again.",
+      "intervalCol": "Billing interval",
+      "intervalMonthly": "Monthly",
+      "intervalAnnual": "Annual",
+      "intervalOneTime": "One-time",
+      "intervalUnknown": "Interval not on record",
+      "periodsUnknown": "Not reported"
     },
     "settlements": {
       "title": "Monthly settlements",
@@ -1042,7 +1049,7 @@
         },
         "commission": {
           "title": "How commission works",
-          "body": "Monthly plans earn after the second successful paid period. Annual plans earn after the first confirmed paid year. One fixed commission per qualified sale — never on renewals.",
+          "body": "Commission qualification follows the published terms for each product and billing interval. One commission per qualified sale — never on renewals.",
           "cta": "Open commission guide"
         },
         "payouts": {
@@ -1093,7 +1100,7 @@
       "messagesCta": "Open messages",
       "homeCta": "Back to home",
       "unreadTitle": "Unread messages from Platform",
-      "unreadBody": "Open Messages to read and reply. Only events with a real Core source are listed here."
+      "unreadBody": "Open Messages to read and reply. Only events from a real source are listed here."
     },
     "leads": {
       "title": "Your attributed registrations",
@@ -1167,12 +1174,12 @@
       "dateEmpty": "—",
       "dateInvalid": "Invalid date",
       "statusAttributed": "Attributed",
-      "qualificationNote": "Commission is earned once per qualified sale, after the customer's second successful paid period. Aipify sets the status; it cannot be changed here.",
+      "qualificationNote": "Commission is earned once per qualified sale when the published product terms are met. Aipify sets the status; it cannot be changed here.",
       "searchLabel": "Search customers",
       "filterLabel": "Commission",
       "filterAll": "All statuses",
       "qualification": {
-        "awaiting_second_payment": "Awaiting second payment",
+        "awaiting_second_payment": "Awaiting qualification",
         "being_verified": "Being verified",
         "qualified": "Commission qualified",
         "not_qualified": "Not qualified",
@@ -1310,7 +1317,7 @@
       "readOnlyHint": "This value comes from your partner profile and cannot be changed here.",
       "coreBlockedHint": "This detail is not available from the partner profile. Nothing is saved from this field.",
       "formIntroPerson": "Name, sign-in email, and country are shown from your partner profile. Only the profile photo can be changed here.",
-      "formIntroCompany": "Company identity stays separate from your personal name. These fields stay read-only until a partner update exists in Core.",
+      "formIntroCompany": "Company identity stays separate from your personal name. These fields stay read-only until partner details are updated.",
       "companyContact": "Company contact",
       "organizationNumber": "Organization number",
       "address": "Address",
@@ -1691,7 +1698,7 @@
         "ledgerNote": "Amounts on each sale come from the partner ledger. This explanation does not create a payout.",
         "timelineTitle": "How a sale moves",
         "unavailableNote": "If a figure is missing, it is shown as not available — not as zero.",
-        "intervalGap": "This partner view records qualification after the second successful paid period for every interval. Commission after the first annual payment, and after the first one-time payment, is the intended rule. It is not calculated per interval here.",
+        "intervalGap": "This list does not yet include the billing interval for each sale. Qualification follows the published product commission terms until each row carries that interval.",
         "rules": {
           "yearlyTitle": "Yearly subscriptions",
           "yearlyBody": "The intended rule is commission on the first confirmed annual payment. This overview does not calculate the yearly interval separately.",
@@ -1791,15 +1798,15 @@
           },
           "monthly": {
             "title": "Monthly subscriptions",
-            "body": "Commission accrues after the second successful paid period. The first paid period registers the sale."
+            "body": "Monthly qualification follows the published product terms. The first paid period registers the sale."
           },
           "yearly": {
             "title": "Yearly subscriptions",
-            "body": "Commission accrues on the first successful annual payment."
+            "body": "Annual qualification follows the published product terms."
           },
           "oneTime": {
             "title": "One-time purchases",
-            "body": "Commission accrues on the first successful payment."
+            "body": "One-time qualification follows the published product terms."
           },
           "trial": {
             "title": "Trials",

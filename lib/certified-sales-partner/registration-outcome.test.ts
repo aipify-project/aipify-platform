@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { callCspRpc, failClosedJson } from "./core-rpc";
+import { callCspRpc, failClosedJson, sanitizeCspPublicDetail } from "./core-rpc";
 import { classifyCspPortalResponse, resolveCspPendingStatus } from "./portal-gate";
 import {
   buildCspLoginUrl,
@@ -151,6 +151,23 @@ test("core rpc: unauthorized and no-partner answers are distinct from backend-no
   const closed = failClosedJson(notApplied as never);
   assert.equal(closed.status, 503);
   assert.equal(closed.body.backend_ready, false);
+  assert.equal(closed.body.detail, null);
+
+  const htmlError = await callCspRpc(
+    {
+      rpc: async () => ({
+        data: null,
+        error: { message: "<html>cloudflare error code 521 web server is down</html>" },
+      }),
+    },
+    "csp_get_partner_overview",
+  );
+  assert.equal(!htmlError.ready && htmlError.error, "rpc_error");
+  const sanitized = failClosedJson(htmlError as never);
+  assert.equal(sanitized.status, 502);
+  assert.equal(sanitized.body.backend_ready, true);
+  assert.equal(sanitized.body.detail, null);
+  assert.equal(sanitizeCspPublicDetail("<html>bad</html>"), null);
 });
 
 test("portal gate: backend closed keeps fail-closed, distinct from unauthorized / not registered", () => {
@@ -162,6 +179,8 @@ test("portal gate: backend closed keeps fail-closed, distinct from unauthorized 
     "not_registered",
   );
   assert.equal(classifyCspPortalResponse(500, { error: "portal_load_failed" }).kind, "error");
+  assert.equal(classifyCspPortalResponse(502, { backend_ready: true, error: "rpc_error" }).kind, "error");
+  assert.equal(classifyCspPortalResponse(521, { error: "upstream_unavailable" }).kind, "error");
 });
 
 test("portal gate: pending statuses get their own panel, approved partners proceed", () => {

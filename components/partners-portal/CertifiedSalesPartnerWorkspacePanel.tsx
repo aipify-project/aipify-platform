@@ -70,7 +70,7 @@ function WorkspaceBody({ labels, children }: Props) {
   const session = useOptionalCspPortalSession();
   if (!session) return null;
 
-  const { state, pendingStatus, detail, reload } = session;
+  const { state, pendingStatus, reload } = session;
 
   return (
     <div className="space-y-5">
@@ -83,7 +83,6 @@ function WorkspaceBody({ labels, children }: Props) {
         >
           <h2 className="text-lg font-semibold text-[#1E293B]">{labels.notReadyTitle}</h2>
           <p className="mt-2 text-sm text-[#64748B]">{labels.notReadyBody}</p>
-          {detail ? <p className="mt-2 text-xs text-[#64748B]">{detail}</p> : null}
           <button
             type="button"
             onClick={() => void reload()}
@@ -143,7 +142,6 @@ function WorkspaceBody({ labels, children }: Props) {
           role="alert"
         >
           <h2 className="text-lg font-semibold">{labels.errorTitle}</h2>
-          {detail ? <p className="mt-2 text-sm text-[color:var(--aipify-text-secondary)]">{detail}</p> : null}
           <button
             type="button"
             onClick={() => void reload()}

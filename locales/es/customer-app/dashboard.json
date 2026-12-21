@@ -1265,7 +1265,7 @@
     }
   },
   "insights": {
-    "title": "Aipify Iluminación",
+    "title": "Perspectivas de Aipify",
     "subtitle": "Entender lo que está sucediendo a través de su negocio y donde se necesita atención.",
     "loading": "Preparación de visión general...",
     "back": "Volver a la vista general",
@@ -1283,7 +1283,7 @@
       "cta": "Configuración de inteligencia abierta"
     },
     "upgrade": {
-      "title": "Aipify Insights requiere Business Pro o Enterprise genes",
+      "title": "Perspectivas de Aipify requiere Business Pro o Enterprise",
       "body": "Inteligencia Organizacional está disponible en Aipify Business Pro y Enterprise porque proporciona información operativa a través de su actividad empresarial conectada.",
       "cta": "Ver paquetes"
     },
@@ -1337,7 +1337,7 @@
     "addUnit": "Agregar unidad",
     "addResponsibility": "Agregar responsabilidad",
     "save": "Guardar",
-    "insightsLink": "← Volver a Aipify Insights"
+    "insightsLink": "← Volver a Perspectivas de Aipify"
   },
   "workflows": {
     "title": "Flujos de trabajo",
@@ -1351,7 +1351,7 @@
     "category": "Adoption category",
     "responseTime": "Tiempo de respuesta previsto",
     "openItems": "Artículos abiertos",
-    "insightsLink": "← Volver a Aipify Insights"
+    "insightsLink": "← Volver a Perspectivas de Aipify"
   },
   "predictions": {
     "title": "Predicciones superiores",
@@ -1506,8 +1506,8 @@
     "back": "Volver a la vista general",
     "privacy": "Buscar Centro de Conocimiento primero.Responde sólo de contenido conocido. Crear un Gap de Conocimiento cuando la confianza es baja.",
     "upgrade": {
-      "title": "El Centro de Conocimiento requiere Crecimiento o Sobresaliente",
-      "body": "El Centro de Conocimiento está disponible en Aipify Growth y arriba porque permite que Aipify se apoye con documentación confiable y editable.",
+      "title": "El Centro de conocimiento requiere Growth o superior",
+      "body": "El Centro de conocimiento está disponible en Aipify Growth y superiores porque permite que Aipify se apoye en documentación fiable y editable.",
       "cta": "Ver paquetes"
     },
     "metrics": {
@@ -3031,7 +3031,7 @@
     "pendingApprovals": "Pendientes de aprobación",
     "supportOverview": "Resúmenes de apoyo",
     "recentNotifications": "Notificaciones recientes",
-    "aiRecommendations": "Aipify Iluminación",
+    "aiRecommendations": "Perspectivas de Aipify",
     "integrationHealth": "Integración Salud",
     "knowledgeCenterStatus": "Centro de conocimiento Estado",
     "auditActivity": "Actividad de auditoría</g>.",
@@ -3418,7 +3418,7 @@
     "newUsers": "Nuevos usuarios",
     "failedIntegrations": "Inserciones fallidas",
     "knowledgeUpdates": "Actualizaciones de conocimiento",
-    "aiRecommendations": "Aipify Iluminación",
+    "aiRecommendations": "Perspectivas de Aipify",
     "dailyBriefing": "Daily Breve",
     "pendingTasks": "Tareas pendientes",
     "recommendedActions": "Medidas recomendadas",
@@ -5048,10 +5048,10 @@
     }
   },
   "predictiveInsightsEngine": {
-    "title": "Predictive Insights tienden",
+    "title": "Perspectivas predictivas",
     "subtitle": "Predicciones operacionales orientadas hacia el futuro con confianza y puntuación de riesgos — metadatos solamente, los humanos deciden.",
     "loading": "Preparación de visión de visión predictiva...",
-    "engineTitle": "Predictive Insights Engine inminente",
+    "engineTitle": "Motor de perspectivas predictivas",
     "distinctionNote": "Predicciones informan decisiones — Aipify nunca auto-executes basado en resultados previstos.",
     "summary": "Resumen",
     "principles": "Principios",
