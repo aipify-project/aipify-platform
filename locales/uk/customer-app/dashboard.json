@@ -4857,38 +4857,38 @@
     "sharedGratitudeAppreciativeStewardshipEngine": "Дізнайтесь про те, що ви хочете поділитися з нами"
   },
   "executiveInsightsEngine": {
-    "title": "Виконавчий Інсайт",
-    "subtitle": "Очистити виконавче керівництво від організаційних даних — здоров’я, ризики, можливості, оскільки останні часові підсумки, та пояснюючі рекомендації щодо дій.",
-    "loading": "Підготовляти огляд виконавчих інсайтів...",
-    "engineTitle": "Виконавчий Інсайти",
+    "title": "Виконавчі висновки",
+    "subtitle": "Чіткі виконавчі рекомендації на основі даних організації: стан, ризики, можливості, підсумки від останнього разу та зрозумілі рекомендації щодо дій.",
+    "loading": "Aipify готує огляд виконавчих висновків…",
+    "engineTitle": "Модуль виконавчих висновків",
     "analytics": "Аналітика",
     "operations": "Операції",
     "customerSuccess": "Успіх клієнта",
     "strategicIntelligence": "Стратегічна розвідка",
-    "executiveDashboard": "Виконавчий Dashboard",
-    "organizationHealth": "Організація охорони здоров'я",
+    "executiveDashboard": "Виконавча панель",
+    "organizationHealth": "Стан організації",
     "operationalRisks": "Операційний ризик",
     "strategicOpportunities": "Стратегічні можливості",
-    "actionsRequiringAttention": "Дії Requiring Принцеса",
+    "actionsRequiringAttention": "Дії, що потребують уваги",
     "majorAchievements": "Основні досягнення",
     "customerTrends": "Тренди клієнтів",
     "recommendedActions": "Рекомендовані дії",
-    "expectedOutcome": "Випробувано результати",
+    "expectedOutcome": "Очікуваний результат",
     "estimatedEffort": "Орієнтовні зусилля",
     "openModule": "Відкрити модуль",
     "recentReports": "Останні звіти",
-    "generateWeekly": "Генерувати Щотижневий звіт",
-    "generateMonthly": "Генерація Щомісячна звітність",
-    "generating": "Генерація...",
+    "generateWeekly": "Сформувати щотижневий звіт",
+    "generateMonthly": "Сформувати щомісячний звіт",
+    "generating": "Формування…",
     "noItems": "Немає елементів.",
     "principles": "Принципи",
-    "sinceLastTime": "З останнього часу часу",
-    "supportResolved": "Підтримувані випадки розв’язання",
-    "kcUpdated": "KC статті оновлені",
-    "tasksCompleted": "Виконавці з високою якістю",
-    "bottlenecks": "Відкритий пляшковий віск",
-    "bellMoments": "Белл-пошта",
-    "insightCategories": "Інсайт категорії",
+    "sinceLastTime": "Від останнього разу",
+    "supportResolved": "Вирішені звернення підтримки",
+    "kcUpdated": "Оновлені статті центру знань",
+    "tasksCompleted": "Виконані завдання з високим пріоритетом",
+    "bottlenecks": "Відкриті вузькі місця",
+    "bellMoments": "Важливі моменти",
+    "insightCategories": "Категорії висновків",
     "successCriteria": "Критерії успіху",
     "criterionMet": "Виконано",
     "criterionPending": "Очікує",
@@ -4897,61 +4897,61 @@
     "phase59": {
       "strategicEngagement": "Стратегічне залучення",
       "strategicObjectives": "Активні стратегічні завдання",
-      "activeOkrs": "Активний OKRs",
-      "openOpportunities": "Відкрити стратегічні можливості",
-      "pendingDecisions": "Закінчення org рішень",
+      "activeOkrs": "Активні OKR",
+      "openOpportunities": "Відкриті стратегічні можливості",
+      "pendingDecisions": "Очікувані рішення організації",
       "strategicObjectivesTitle": "Стратегічне мислення",
       "strategicConversations": "Стратегічні розмови",
       "priorityAlignment": "Пріоритетне вирівнювання",
-      "opportunityExploration": "Офпортуні дослідження",
+      "opportunityExploration": "Дослідження можливостей",
       "strategicReviewSessions": "Стратегічні оглядові сесії",
       "executiveBriefings": "Виконавчі брифінги",
       "strategicTrust": "Дані проти гіпотези",
       "verifiedData": "Перевірені дані",
-      "hypotheses": "Hypothess - Яскравий",
-      "strategicSelfLove": "Само любов & стійкий pacing",
+      "hypotheses": "Гіпотези",
+      "strategicSelfLove": "Self Love і сталий темп",
       "strategicSuccessCriteria": "Стратегічні критерії успіху"
     },
     "phase66": {
-      "companionEngagement": "Виконавчий супутник залучення інвестицій",
+      "companionEngagement": "Залучення виконавчого Buddy",
       "companionHealthScore": "Здоров'я організації",
       "companionReports": "Виконавчі звіти",
       "companionRisks": "Операційні ризики",
       "companionActions": "Рекомендовані дії",
-      "companionObjectivesTitle": "Виконавчий комплаєнс",
+      "companionObjectivesTitle": "Цілі виконавчого Buddy",
       "companionDailyBriefings": "Виконавчий щоденний брифінг",
       "leadershipPreparation": "Підготовка до лідерства",
-      "executiveReflection": "Виконавчий рефлекс",
-      "companionPriorityAlignment": "Пріоритетне вирівнювання (компанеція)",
+      "executiveReflection": "Виконавча рефлексія",
+      "companionPriorityAlignment": "Узгодження пріоритетів (Buddy)",
       "organizationalVisibility": "Організаційна видимість",
-      "executiveDecisionSupport": "Виконавче рішення підтримки",
-      "companionTrust": "Довіра та прозорість (комплаєнс)",
-      "whatInformsObservations": "Що інформує спостереження за",
-      "uncertaintyAreas": "Uncertainty райони",
-      "companionSelfLove": "Само любов & сталого лідерства",
-      "companionSuccessCriteria": "Виконавчий супутник успіх критеріїв"
+      "executiveDecisionSupport": "Підтримка виконавчих рішень",
+      "companionTrust": "Довіра та прозорість (Buddy)",
+      "whatInformsObservations": "Що лежить в основі спостережень",
+      "uncertaintyAreas": "Зони невизначеності",
+      "companionSelfLove": "Self Love і стале лідерство",
+      "companionSuccessCriteria": "Критерії успіху виконавчого Buddy"
     },
     "blueprint": {
       "phase82": {
-        "phase82Title": "Виконавчий рефлектор двигуна (Phase )",
-        "reflectionEngagement": "Виконавчий рефлексія залучення інвестицій",
+        "phase82Title": "Модуль виконавчої рефлексії (фаза 82)",
+        "reflectionEngagement": "Залучення до виконавчої рефлексії",
         "reflectionHealthScore": "Здоров'я організації",
         "reflectionReports": "Виконавчі звіти",
-        "reflectionPromptsAvailable": "Відображення підказок про те, що ми можемо зробити",
-        "reflectionObjectivesTitle": "Виконавчий рефлектор",
-        "reflectionPrompts": "Підказка про відбиття лідерства",
+        "reflectionPromptsAvailable": "Доступні питання для рефлексії",
+        "reflectionObjectivesTitle": "Цілі виконавчої рефлексії",
+        "reflectionPrompts": "Питання для рефлексії лідерів",
         "decisionLearning": "Навчання прийняття рішень",
-        "leadershipGrowth": "Лідерство зростання",
-        "reflectionCompanionGuidance": "Відображення супутника Зв'язування",
-        "reflectionTrust": "Довіра та конфіденційність (відновлення)",
+        "leadershipGrowth": "Зростання лідерства",
+        "reflectionCompanionGuidance": "Підказки Buddy щодо рефлексії",
+        "reflectionTrust": "Довіра та конфіденційність (рефлексія)",
         "whatContributes": "Що сприяє підказці",
         "whatRemainsPrivate": "Що залишається приватним",
-        "reflectionSelfLove": "Само любов & самокомбінат",
+        "reflectionSelfLove": "Self Love і співчуття до себе",
         "recognitionConnection": "Визнання та подяки",
         "privacyPrinciples": "Принципи конфіденційності",
-        "reflectionSuccessCriteria": "Виконавчий рефлектор успіху",
+        "reflectionSuccessCriteria": "Критерії успіху виконавчої рефлексії",
         "reflectionVisionPhrases": "Фрази бачення",
-        "integrationLinks": "Схожі поверхні"
+        "integrationLinks": "Пов’язані розділи"
       }
     }
   },
@@ -6283,7 +6283,7 @@
     },
     "healthLevel": {
       "healthy": "Здорово",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "requiresAttention": "Потребує уваги",
       "critical": "Критично"
     },
@@ -6607,7 +6607,7 @@
       "recommendedPriorities": "Рекомендовані пріоритети",
       "trends": {
         "improving": "Покращення",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін"
       }
     },
@@ -10414,13 +10414,13 @@
     "healthBands": {
       "thriving": "Прибуття",
       "healthy": "Здорово",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "needs_attention": "Потребує уваги",
       "critical_review": "Критичний огляд рекомендований"
     },
     "trendDirections": {
       "improving": "Покращення",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "declining": "Деклінін",
       "seasonal": "Сезонна варіація",
       "recovering": "Відновити"
@@ -10645,7 +10645,7 @@
     "healthBands": {
       "thriving": "Прибуття",
       "healthy": "Здорово",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "attention_required": "До уваги обов’язкові",
       "critical": "Критично"
     },
@@ -11207,7 +11207,7 @@
     },
     "momentumLabels": {
       "up": "Покращення",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "down": "Потребує уваги"
     },
     "metrics": {
@@ -11273,13 +11273,13 @@
     "healthLabels": {
       "exceptional": "ЕКСПЕРИМЕНТАЛЬНІ ЕКСПЦІЇ",
       "strong": "Сильний",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "needs_attention": "Потребує уваги",
       "critical": "Критично"
     },
     "riskStatuses": {
       "on_track": "У графіку",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "at_risk": "У ризику",
       "stalled": "Сплав по-справжньому",
       "critical": "Критично"
@@ -11384,7 +11384,7 @@
     "healthLabels": {
       "exceptional": "ЕКСПЕРИМЕНТАЛЬНІ ЕКСПЦІЇ",
       "strong": "Сильний",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "needs_attention": "Потребує уваги",
       "misaligned": "Вирівняно з"
     },
@@ -11709,7 +11709,7 @@
     "healthLabels": {
       "exceptional": "ЕКСПЕРИМЕНТАЛЬНІ ЕКСПЦІЇ",
       "strong": "Сильний",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "developing": "Розвиваємо",
       "rigid": "Риггі"
     },
@@ -12720,7 +12720,7 @@
     "healthLabels": {
       "exceptional": "ЕКСПЕРИМЕНТАЛЬНІ ЕКСПЦІЇ",
       "strong": "Сильний",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "developing": "Розвиваємо",
       "fragmented": "Фрагменти"
     },
@@ -12838,7 +12838,7 @@
     "healthLabels": {
       "exceptional": "ЕКСПЕРИМЕНТАЛЬНІ ЕКСПЦІЇ",
       "strong": "Сильний",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "developing": "Розвиваємо",
       "vulnerable": "Виннержаватель"
     },
@@ -13648,7 +13648,7 @@
     "healthLabels": {
       "thriving": "Прибуття",
       "healthy": "Здорово",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "attention_recommended": "Рекомендовані переваги",
       "unsustainable_risk": "Незнайомлений ризик"
     },
@@ -13989,7 +13989,7 @@
     "healthLabels": {
       "exceptional": "ЕКСПЕРИМЕНТАЛЬНІ ЕКСПЦІЇ",
       "strong": "Сильний",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "developing": "Розвиваємо",
       "support_recommended": "Підтримка рекомендованих"
     },
@@ -15812,7 +15812,7 @@
       "journey": "Клієнти",
       "reviews": "Успіхів",
       "tasks": "Успіх Завдання завдання",
-      "executive": "Виконавчий Інсайт",
+      "executive": "Виконавчі висновки",
       "governance": "Управління"
     },
     "healthBand": {
@@ -15896,7 +15896,7 @@
     },
     "healthBand": {
       "strongGrowth": "Сильний ріст",
-      "stable": "Сливники",
+      "stable": "Стабільно",
       "watchClosely": "Дивитися Закрити",
       "revenueRisk": "Виброхвост"
     },

@@ -1304,33 +1304,33 @@
       "emptyBody": "Las perspectivas ejecutivas serán más valiosas a medida que Aipify aprenda cómo opera su organización.",
       "exploreBusinessPacks": "Explorar Business Packs",
       "sections": {
-        "health": "Organización salud",
+        "health": "Salud de la organización",
         "priorities": "Prioridades principales",
         "sinceLastLogin": "Desde la última entrada",
         "opportunities": "Oportunidades",
         "risks": "Riesgos",
-        "recommendations": "Aipify"
+        "recommendations": "Recomendaciones de Aipify"
       },
       "health": {
-        "score": "Marcación de salud",
+        "score": "Puntuación de salud",
         "trend": "Tendencia",
         "status": "Estado",
         "factors": "Factores de contribución",
         "trends": {
-          "improving": "Mejoramiento",
+          "improving": "Mejorando",
           "stable": "Estable",
-          "declining": "Necesidades de atención"
+          "declining": "Requiere atención"
         },
         "statuses": {
           "healthy": "Saludable",
           "warning": "Advertencia",
-          "critical": "Crítica"
+          "critical": "Crítico"
         }
       },
       "sinceLastLogin": {
         "newTeamMembers": "Nuevos miembros del equipo",
         "integrationsConnected": "Integraciones conectadas",
-        "businessPacksInstalled": "Business Packs instalado",
+        "businessPacksInstalled": "Business Packs instalados",
         "tasksCompleted": "Tareas completadas",
         "majorEvents": "Principales eventos operacionales",
         "billingEvents": "Eventos de facturación"
@@ -1341,7 +1341,7 @@
         "suggestedAction": "Acción sugerida"
       },
       "severity": {
-        "low": "Baja",
+        "low": "Bajo",
         "medium": "Medio",
         "high": "Alto"
       },
@@ -1357,7 +1357,7 @@
       "executiveInsights": "Perspectivas ejecutivas"
     },
     "nav": {
-      "executiveInsights": "Executive Insights",
+      "executiveInsights": "Perspectivas ejecutivas",
       "followUps": "Follow-Ups",
       "decisionCenter": "Decision Center",
       "activityHistory": "Activity History",
@@ -1986,7 +1986,7 @@
         "enable2fa": "Enable two-factor authentication to protect your workspace.",
         "installFirstPack": "Install your first Business Pack to unlock operational capabilities.",
         "reviewSupportAssistant": "Review Support Assistant capabilities to find answers faster.",
-        "exploreExecutiveInsights": "Explore Executive Insights for a concise organizational overview."
+        "exploreExecutiveInsights": "Explora las perspectivas ejecutivas para obtener un resumen conciso de la organización."
       },
       "milestones": {
         "orgSetupComplete": "Congratulations! Your organization setup is complete.",

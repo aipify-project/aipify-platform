@@ -9060,8 +9060,8 @@
   "executiveInsightsEngine": {
     "title": "Ledelsesinnsikt",
     "subtitle": "Tydelig lederveiledning fra organisasjonsdata — helse, risiko, muligheter, Siden sist-oppsummeringer og forklarbare anbefalinger.",
-    "loading": "Laster executive insights…",
-    "engineTitle": "Motor for lederinnsikt",
+    "loading": "Aipify forbereder oversikten over ledelsesinnsikt…",
+    "engineTitle": "Motor for ledelsesinnsikt",
     "analytics": "Analyse",
     "operations": "Drift",
     "customerSuccess": "Kundesuksess",
@@ -9114,43 +9114,43 @@
       "strategicSuccessCriteria": "Strategiske suksesskriterier"
     },
     "phase66": {
-      "companionEngagement": "Executive companion-engasjement",
+      "companionEngagement": "Engasjement for ledelses-Kompis",
       "companionHealthScore": "Organisasjonshelse",
-      "companionReports": "Executive-rapporter",
+      "companionReports": "Ledelsesrapporter",
       "companionRisks": "Operasjonelle risikoer",
       "companionActions": "Anbefalte handlinger",
-      "companionObjectivesTitle": "Executive companion-mål",
-      "companionDailyBriefings": "Executive daglige briefinger",
+      "companionObjectivesTitle": "Mål for ledelses-Kompis",
+      "companionDailyBriefings": "Daglige ledelsesbriefinger",
       "leadershipPreparation": "Ledelsesforberedelse",
-      "executiveReflection": "Executive refleksjon",
-      "companionPriorityAlignment": "Prioritetsjustering (companion)",
+      "executiveReflection": "Ledelsesrefleksjon",
+      "companionPriorityAlignment": "Prioritetsjustering (Kompis)",
       "organizationalVisibility": "Organisasjonssynlighet",
-      "executiveDecisionSupport": "Executive beslutningsstøtte",
-      "companionTrust": "Tillit og transparens (companion)",
+      "executiveDecisionSupport": "Beslutningsstøtte for ledelsen",
+      "companionTrust": "Tillit og transparens (Kompis)",
       "whatInformsObservations": "Hva informerer observasjoner",
       "uncertaintyAreas": "Usikkerhetsområder",
       "companionSelfLove": "Self Love og bærekraftig ledelse",
-      "companionSuccessCriteria": "Executive companion suksesskriterier"
+      "companionSuccessCriteria": "Suksesskriterier for ledelses-Kompis"
     },
     "blueprint": {
       "phase82": {
-        "phase82Title": "Executive Reflection Engine (Fase 82)",
-        "reflectionEngagement": "Executive refleksjon-engasjement",
+        "phase82Title": "Motor for ledelsesrefleksjon (fase 82)",
+        "reflectionEngagement": "Engasjement for ledelsesrefleksjon",
         "reflectionHealthScore": "Organisasjonshelse",
-        "reflectionReports": "Executive-rapporter",
+        "reflectionReports": "Ledelsesrapporter",
         "reflectionPromptsAvailable": "Refleksjonsprompt tilgjengelig",
-        "reflectionObjectivesTitle": "Executive refleksjon-mål",
+        "reflectionObjectivesTitle": "Mål for ledelsesrefleksjon",
         "reflectionPrompts": "Ledelsesrefleksjonsprompt",
         "decisionLearning": "Beslutningslæring",
         "leadershipGrowth": "Ledelsesvekst",
-        "reflectionCompanionGuidance": "Refleksjon companion-veiledning",
+        "reflectionCompanionGuidance": "Kompis-veiledning for refleksjon",
         "reflectionTrust": "Tillit og personvern (refleksjon)",
         "whatContributes": "Hva bidrar til prompt",
         "whatRemainsPrivate": "Hva forblir privat",
         "reflectionSelfLove": "Self Love og selvmedfølelse",
         "recognitionConnection": "Anerkjennelse og takknemlighet",
         "privacyPrinciples": "Personvernprinsipper",
-        "reflectionSuccessCriteria": "Executive refleksjon suksesskriterier",
+        "reflectionSuccessCriteria": "Suksesskriterier for ledelsesrefleksjon",
         "reflectionVisionPhrases": "Visjonsfraser",
         "integrationLinks": "Relaterte flater"
       }
@@ -9172,7 +9172,7 @@
     "summary": "Summary",
     "principles": "Principles",
     "phase145": {
-      "legalDisclaimerTitle": "Viktig ⁇ ikke juridisk rådgivning",
+      "legalDisclaimerTitle": "Viktig — ikke juridisk rådgivning",
       "legalDisclaimerBody": "Aipify gir kun pedagogisk støtte og beredskapsveiledning. Det gir ikke juridisk rådgivning eller garanterer overholdelsesresultater.",
       "objectives": "Globale etterlevelsesmål",
       "regulatoryIntelligence": "Regulatorisk intelligens",
@@ -24684,7 +24684,7 @@
       "connectedIntegrations": "Tilkoblede integrasjoner",
       "connectIntegration": "Koble til integrasjon",
       "apiAccess": "API-tilgang",
-      "executiveInsights": "Executive Insights",
+      "executiveInsights": "Ledelsesinnsikt",
       "followUps": "Follow-Ups",
       "decisionCenter": "Decision Center",
       "activityHistory": "Activity History",
@@ -25018,21 +25018,21 @@
       "subtitle": "En kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalt neste skritt — beslutningsstøtte, ikke analyse.",
       "loading": "Aipify forbereder ledelsesinnsikten din…",
       "principle": "Ledelsesinnsikt støtter beslutningstaking. De endelige avgjørelsene forblir under menneskelig kontroll.",
-      "accessDeniedTitle": "Eksekutiv tilgang kreves",
+      "accessDeniedTitle": "Ledelsestilgang kreves",
       "accessDeniedBody": "Ledelsesinnsikt er tilgjengelig for organisasjonseiere, administratorer og ledere. Standard teammedlemmer kan ikke få tilgang til dette området.",
       "emptyTitle": "Ingen ledelsesinnsikt ennå",
-      "emptyBody": "Ledelsesinnsikt vil bli mer verdifullt etter hvert som Aipify lærer hvordan organisasjonen din fungerer.",
+      "emptyBody": "Ledelsesinnsikt blir mer verdifull etter hvert som Aipify lærer hvordan organisasjonen din fungerer.",
       "exploreBusinessPacks": "Utforsk Business Packs",
       "sections": {
         "health": "Organisasjonshelse",
-        "priorities": "Topp prioriteter",
+        "priorities": "Viktigste prioriteringer",
         "sinceLastLogin": "Siden siste innlogging",
         "opportunities": "Muligheter",
         "risks": "Risikoer",
         "recommendations": "Aipify-anbefalinger"
       },
       "health": {
-        "score": "Helsescore",
+        "score": "Helsepoeng",
         "trend": "Trend",
         "status": "Status",
         "factors": "Bidragsfaktorer",
@@ -25049,10 +25049,10 @@
       },
       "sinceLastLogin": {
         "newTeamMembers": "Nye teammedlemmer",
-        "integrationsConnected": "Integrasjoner forbundet",
+        "integrationsConnected": "Tilkoblede integrasjoner",
         "businessPacksInstalled": "Business Packs installert",
         "tasksCompleted": "Fullførte oppgaver",
-        "majorEvents": "Store operasjonelle hendelser",
+        "majorEvents": "Viktige driftshendelser",
         "billingEvents": "Faktureringshendelser"
       },
       "recommendation": {
@@ -25066,7 +25066,7 @@
         "high": "Høy"
       },
       "faq": {
-        "title": "Vanlige spørsmål om lederinnsikt",
+        "title": "Vanlige spørsmål om ledelsesinnsikt",
         "whatIs": "Hva er Ledelsesinnsikt?",
         "whatIsAnswer": "Ledelsesinnsikt gir ledere en kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalte neste trinn som genereres fra aktivitet over hele Aipify-økosystemet.",
         "autoDecisions": "Tar Ledelsesinnsikt beslutninger automatisk?",
@@ -25650,7 +25650,7 @@
         "enable2fa": "Enable two-factor authentication to protect your workspace.",
         "installFirstPack": "Install your first Business Pack to unlock operational capabilities.",
         "reviewSupportAssistant": "Review Support Assistant capabilities to find answers faster.",
-        "exploreExecutiveInsights": "Explore Executive Insights for a concise organizational overview."
+        "exploreExecutiveInsights": "Utforsk ledelsesinnsikt for en kort oversikt over organisasjonen."
       },
       "milestones": {
         "orgSetupComplete": "Congratulations! Your organization setup is complete.",

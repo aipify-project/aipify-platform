@@ -1297,51 +1297,51 @@
       "title": "Виконавчі висновки",
       "subtitle": "Стислий огляд стану організації, пріоритетів, ризиків, можливостей і рекомендованих наступних кроків — підтримка рішень, не аналітика.",
       "loading": "Aipify готує ваші виконавчі висновки…",
-      "principle": "Виконавчі інсайти підтримують прийняття рішень. Остаточні рішення залишаються під контролем людини.",
-      "accessDeniedTitle": "Виконавчий доступ до обов'язкового",
-      "accessDeniedBody": "Виконавчі інсайти доступні для власників організацій, адміністраторів та менеджерів. Стандартні члени команди не можуть доступу до цієї області.",
+      "principle": "Виконавчі висновки підтримують ухвалення рішень. Остаточні рішення залишаються під контролем людини.",
+      "accessDeniedTitle": "Потрібен виконавчий доступ",
+      "accessDeniedBody": "Виконавчі висновки доступні власникам організації, адміністраторам і керівникам. Звичайні члени команди не мають доступу до цього розділу.",
       "emptyTitle": "Ще немає виконавчих висновків",
-      "emptyBody": "Виконавчі інсайти стануть більш цінними, як Aipify дізнаються, як ваша організація працює.",
-      "exploreBusinessPacks": "Огляд Business Packs",
+      "emptyBody": "Виконавчі висновки стануть кориснішими, коли Aipify краще зрозуміє, як працює ваша організація.",
+      "exploreBusinessPacks": "Переглянути Business Packs",
       "sections": {
-        "health": "Організація здоров’я",
-        "priorities": "Кращі пріоритети",
+        "health": "Стан організації",
+        "priorities": "Головні пріоритети",
         "sinceLastLogin": "З останнього входу в систему",
         "opportunities": "Можливості",
         "risks": "Ризики",
-        "recommendations": "Aipify рекомендації щодо застосування"
+        "recommendations": "Рекомендації Aipify"
       },
       "health": {
-        "score": "Оцінка здоров'я",
-        "trend": "Тенденції",
+        "score": "Оцінка стану",
+        "trend": "Тенденція",
         "status": "Статус",
-        "factors": "Внески чинників",
+        "factors": "Чинники впливу",
         "trends": {
           "improving": "Покращення",
-          "stable": "Сливники",
+          "stable": "Стабільно",
           "declining": "Потрібна увага"
         },
         "statuses": {
-          "healthy": "Здоровий та здоровий",
-          "warning": "Помилки",
-          "critical": "Критика"
+          "healthy": "У нормі",
+          "warning": "Попередження",
+          "critical": "Критично"
         }
       },
       "sinceLastLogin": {
         "newTeamMembers": "Нові члени команди",
-        "integrationsConnected": "Інтеграція з",
-        "businessPacksInstalled": "Business Packs встановлена версія",
+        "integrationsConnected": "Підключені інтеграції",
+        "businessPacksInstalled": "Встановлені Business Packs",
         "tasksCompleted": "Завдання завершено",
-        "majorEvents": "Основні операційні заходи",
+        "majorEvents": "Основні операційні події",
         "billingEvents": "Події з виставлення рахунків"
       },
       "recommendation": {
-        "why": "Досягнення",
-        "expectedImpact": "Експлуатована дія",
-        "suggestedAction": "Найсучасніша робота"
+        "why": "Чому",
+        "expectedImpact": "Очікуваний вплив",
+        "suggestedAction": "Рекомендована дія"
       },
       "severity": {
-        "low": "Низькі",
+        "low": "Низький",
         "medium": "Середній",
         "high": "Високий"
       },
@@ -1357,7 +1357,7 @@
       "executiveInsights": "Виконавчі висновки"
     },
     "nav": {
-      "executiveInsights": "Executive Insights",
+      "executiveInsights": "Виконавчі висновки",
       "followUps": "Follow-Ups",
       "decisionCenter": "Decision Center",
       "activityHistory": "Activity History",
@@ -1986,7 +1986,7 @@
         "enable2fa": "Enable two-factor authentication to protect your workspace.",
         "installFirstPack": "Install your first Business Pack to unlock operational capabilities.",
         "reviewSupportAssistant": "Review Support Assistant capabilities to find answers faster.",
-        "exploreExecutiveInsights": "Explore Executive Insights for a concise organizational overview."
+        "exploreExecutiveInsights": "Перегляньте виконавчі висновки для стислого огляду організації."
       },
       "milestones": {
         "orgSetupComplete": "Congratulations! Your organization setup is complete.",
@@ -2039,7 +2039,7 @@
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "declining": "Needs attention"
       },
       "levels": {
@@ -3438,7 +3438,7 @@
       },
       "trends": {
         "increasing": "Increasing",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "decreasing": "Decreasing"
       },
       "recommendations": {
@@ -4020,7 +4020,7 @@
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "declining": "Declining",
         "insufficientData": "Insufficient Data"
       },
@@ -4125,7 +4125,7 @@
         "criticalAttentionRequired": "Critical Attention Required"
       },
       "orgStatuses": {
-        "stable": "Stable",
+        "stable": "Стабільно",
         "improving": "Improving",
         "requiresAttention": "Requires Attention",
         "elevatedRisk": "Elevated Risk"
@@ -4499,13 +4499,13 @@
       "statuses": {
         "accelerating": "Accelerating",
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "slowing": "Slowing",
         "stalled": "Stalled"
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "declining": "Declining"
       },
       "priorities": {
@@ -4603,13 +4603,13 @@
       "statuses": {
         "highlyResilient": "Highly Resilient",
         "resilient": "Resilient",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "vulnerable": "Vulnerable",
         "requiresAttention": "Requires Attention"
       },
       "trends": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "declining": "Declining"
       },
       "priorities": {
@@ -4914,7 +4914,7 @@
       },
       "usageTrends": {
         "growing": "Growing",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "declining": "Declining"
       },
       "priorityLevels": {
@@ -5352,14 +5352,14 @@
       "ecosystemStatuses": {
         "thriving": "Thriving",
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "requiresAttention": "Requires attention",
         "criticalReviewNeeded": "Critical review needed"
       },
       "healthStatuses": {
         "thriving": "Thriving",
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "requiresAttention": "Requires attention",
         "atRisk": "At risk"
       },
@@ -5371,7 +5371,7 @@
       },
       "usageTrends": {
         "growing": "Growing",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "declining": "Declining"
       },
       "valueCategories": {
@@ -5460,7 +5460,7 @@
       "ecosystemStatuses": {
         "thriving": "Thriving",
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "requiresOptimization": "Requires optimization",
         "fragmented": "Fragmented"
       },
@@ -5605,7 +5605,7 @@
       },
       "healthStatuses": {
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "requiresAttention": "Requires attention",
         "atRisk": "At risk"
       },
@@ -5700,14 +5700,14 @@
       "governanceStatuses": {
         "wellGoverned": "Well governed",
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "requiresReview": "Requires review",
         "governanceGapIdentified": "Governance gap identified"
       },
       "healthStatuses": {
         "thriving": "Thriving",
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "requiresAttention": "Requires attention",
         "criticalGovernanceGap": "Critical governance gap"
       },
@@ -5941,7 +5941,7 @@
       "portfolioStatuses": {
         "highPerforming": "High performing",
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "requiresOptimization": "Requires optimization",
         "executiveAttentionRequired": "Executive attention required"
       },
@@ -5973,7 +5973,7 @@
       },
       "growthTrends": {
         "growing": "Growing",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "emerging": "Emerging"
       },
       "recommendations": {
@@ -6467,7 +6467,7 @@
       },
       "momentumDirections": {
         "gaining": "Gaining momentum",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "losing": "Losing momentum"
       },
       "recommendations": {
@@ -6692,7 +6692,7 @@
         "revenueForecast": "Revenue Forecast",
         "supportForecast": "Support Forecast",
         "improvingTrends": "Improving",
-        "stableTrends": "Stable",
+        "stableTrends": "Стабільно",
         "decliningTrends": "Declining",
         "emergingTrends": "Emerging",
         "capacityView": "Organizational Capacity View",
@@ -6752,7 +6752,7 @@
       },
       "trendDirections": {
         "improving": "Improving",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "declining": "Declining",
         "emerging": "Emerging"
       },
@@ -7016,7 +7016,7 @@
       },
       "heatmapLegend": {
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "needsAttention": "Needs attention",
         "highPriority": "High priority"
       },
@@ -7070,7 +7070,7 @@
       },
       "healthStatuses": {
         "healthy": "Healthy",
-        "stable": "Stable",
+        "stable": "Стабільно",
         "needsAttention": "Needs attention",
         "highPriority": "High priority"
       },
@@ -9094,7 +9094,7 @@
     "healthLevels": {
       "excellent": "Excellent",
       "healthy": "Healthy",
-      "stable": "Stable",
+      "stable": "Стабільно",
       "needsAttention": "Needs Attention",
       "atRisk": "At Risk"
     },

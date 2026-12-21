@@ -1575,21 +1575,21 @@
       "subtitle": "En kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalt neste skritt — beslutningsstøtte, ikke analyse.",
       "loading": "Aipify forbereder ledelsesinnsikten din…",
       "principle": "Ledelsesinnsikt støtter beslutningstaking. De endelige avgjørelsene forblir under menneskelig kontroll.",
-      "accessDeniedTitle": "Eksekutiv tilgang kreves",
+      "accessDeniedTitle": "Ledelsestilgang kreves",
       "accessDeniedBody": "Ledelsesinnsikt er tilgjengelig for organisasjonseiere, administratorer og ledere. Standard teammedlemmer kan ikke få tilgang til dette området.",
       "emptyTitle": "Ingen ledelsesinnsikt ennå",
-      "emptyBody": "Ledelsesinnsikt vil bli mer verdifullt etter hvert som Aipify lærer hvordan organisasjonen din fungerer.",
+      "emptyBody": "Ledelsesinnsikt blir mer verdifull etter hvert som Aipify lærer hvordan organisasjonen din fungerer.",
       "exploreBusinessPacks": "Utforsk Business Packs",
       "sections": {
         "health": "Organisasjonshelse",
-        "priorities": "Topp prioriteter",
+        "priorities": "Viktigste prioriteringer",
         "sinceLastLogin": "Siden siste innlogging",
         "opportunities": "Muligheter",
         "risks": "Risikoer",
         "recommendations": "Aipify-anbefalinger"
       },
       "health": {
-        "score": "Helsescore",
+        "score": "Helsepoeng",
         "trend": "Trend",
         "status": "Status",
         "factors": "Bidragsfaktorer",
@@ -1606,10 +1606,10 @@
       },
       "sinceLastLogin": {
         "newTeamMembers": "Nye teammedlemmer",
-        "integrationsConnected": "Integrasjoner forbundet",
+        "integrationsConnected": "Tilkoblede integrasjoner",
         "businessPacksInstalled": "Business Packs installert",
         "tasksCompleted": "Fullførte oppgaver",
-        "majorEvents": "Store operasjonelle hendelser",
+        "majorEvents": "Viktige driftshendelser",
         "billingEvents": "Faktureringshendelser"
       },
       "recommendation": {
@@ -1623,7 +1623,7 @@
         "high": "Høy"
       },
       "faq": {
-        "title": "Vanlige spørsmål om lederinnsikt",
+        "title": "Vanlige spørsmål om ledelsesinnsikt",
         "whatIs": "Hva er Ledelsesinnsikt?",
         "whatIsAnswer": "Ledelsesinnsikt gir ledere en kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalte neste trinn som genereres fra aktivitet over hele Aipify-økosystemet.",
         "autoDecisions": "Tar Ledelsesinnsikt beslutninger automatisk?",
@@ -2528,7 +2528,7 @@
         "enable2fa": "Aktiver tofaktorautentisering for å beskytte arbeidsområdet.",
         "installFirstPack": "Installer første Business Pack for å låse opp operative muligheter.",
         "reviewSupportAssistant": "Se hvordan Kompis kan hjelpe deg å finne svar raskere.",
-        "exploreExecutiveInsights": "Utforsk lederinnsikt for en kort oversikt over organisasjonen."
+        "exploreExecutiveInsights": "Utforsk ledelsesinnsikt for en kort oversikt over organisasjonen."
       },
       "milestones": {
         "orgSetupComplete": "Organisasjonsoppsettet er fullført.",

@@ -113,51 +113,51 @@
       "title": "Виконавчі висновки",
       "subtitle": "Стислий огляд стану організації, пріоритетів, ризиків, можливостей і рекомендованих наступних кроків — підтримка рішень, не аналітика.",
       "loading": "Aipify готує ваші виконавчі висновки…",
-      "principle": "Виконавчі інсайти підтримують прийняття рішень. Остаточні рішення залишаються під контролем людини.",
-      "accessDeniedTitle": "Виконавчий доступ до обов'язкового",
-      "accessDeniedBody": "Виконавчі інсайти доступні для власників організацій, адміністраторів та менеджерів. Стандартні члени команди не можуть доступу до цієї області.",
+      "principle": "Виконавчі висновки підтримують ухвалення рішень. Остаточні рішення залишаються під контролем людини.",
+      "accessDeniedTitle": "Потрібен виконавчий доступ",
+      "accessDeniedBody": "Виконавчі висновки доступні власникам організації, адміністраторам і керівникам. Звичайні члени команди не мають доступу до цього розділу.",
       "emptyTitle": "Ще немає виконавчих висновків",
-      "emptyBody": "Виконавчі інсайти стануть більш цінними, як Aipify дізнаються, як ваша організація працює.",
-      "exploreBusinessPacks": "Огляд Business Packs",
+      "emptyBody": "Виконавчі висновки стануть кориснішими, коли Aipify краще зрозуміє, як працює ваша організація.",
+      "exploreBusinessPacks": "Переглянути Business Packs",
       "sections": {
-        "health": "Організація здоров’я",
-        "priorities": "Кращі пріоритети",
+        "health": "Стан організації",
+        "priorities": "Головні пріоритети",
         "sinceLastLogin": "З останнього входу в систему",
         "opportunities": "Можливості",
         "risks": "Ризики",
-        "recommendations": "Aipify рекомендації щодо застосування"
+        "recommendations": "Рекомендації Aipify"
       },
       "health": {
-        "score": "Оцінка здоров'я",
-        "trend": "Тенденції",
+        "score": "Оцінка стану",
+        "trend": "Тенденція",
         "status": "Статус",
-        "factors": "Внески чинників",
+        "factors": "Чинники впливу",
         "trends": {
           "improving": "Покращення",
-          "stable": "Сливники",
+          "stable": "Стабільно",
           "declining": "Потрібна увага"
         },
         "statuses": {
-          "healthy": "Здоровий та здоровий",
-          "warning": "Помилки",
-          "critical": "Критика"
+          "healthy": "У нормі",
+          "warning": "Попередження",
+          "critical": "Критично"
         }
       },
       "sinceLastLogin": {
         "newTeamMembers": "Нові члени команди",
-        "integrationsConnected": "Інтеграція з",
-        "businessPacksInstalled": "Business Packs встановлена версія",
+        "integrationsConnected": "Підключені інтеграції",
+        "businessPacksInstalled": "Встановлені Business Packs",
         "tasksCompleted": "Завдання завершено",
-        "majorEvents": "Основні операційні заходи",
+        "majorEvents": "Основні операційні події",
         "billingEvents": "Події з виставлення рахунків"
       },
       "recommendation": {
-        "why": "Досягнення",
-        "expectedImpact": "Експлуатована дія",
-        "suggestedAction": "Найсучасніша робота"
+        "why": "Чому",
+        "expectedImpact": "Очікуваний вплив",
+        "suggestedAction": "Рекомендована дія"
       },
       "severity": {
-        "low": "Низькі",
+        "low": "Низький",
         "medium": "Середній",
         "high": "Високий"
       },
@@ -173,7 +173,7 @@
       "executiveInsights": "Виконавчі висновки"
     },
     "nav": {
-      "executiveInsights": "Керівна аналітика",
+      "executiveInsights": "Виконавчі висновки",
       "followUps": "Подальші дії",
       "decisionCenter": "Центр рішень",
       "activityHistory": "Історія активності",
@@ -1098,7 +1098,7 @@
         "enable2fa": "Увімкніть двофакторну автентифікацію, щоб захистити робочий простір.",
         "installFirstPack": "Встановіть перший Business Pack, щоб відкрити операційні можливості.",
         "reviewSupportAssistant": "Дізнайтеся, як Buddy може допомогти швидше знайти відповіді.",
-        "exploreExecutiveInsights": "Перегляньте керівні висновки для стислого огляду організації."
+        "exploreExecutiveInsights": "Перегляньте виконавчі висновки для стислого огляду організації."
       },
       "milestones": {
         "orgSetupComplete": "Налаштування організації завершено.",
@@ -1200,7 +1200,7 @@
       },
       "trends": {
         "improving": "Покращення",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Потрібна увага"
       },
       "levels": {
@@ -2599,7 +2599,7 @@
       },
       "trends": {
         "increasing": "Зростання",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "decreasing": "Знежирення"
       },
       "recommendations": {
@@ -3181,7 +3181,7 @@
       },
       "trends": {
         "improving": "Покращення",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін",
         "insufficientData": "Недостатні дані"
       },
@@ -3286,7 +3286,7 @@
         "criticalAttentionRequired": "Критичний погляд"
       },
       "orgStatuses": {
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "improving": "Покращення",
         "requiresAttention": "Потрібні пропозиції",
         "elevatedRisk": "Підвищений ризик"
@@ -3991,7 +3991,7 @@
       },
       "trendStates": {
         "improving": "Покращення",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін",
         "rapidDecline": "Швидкий абзац",
         "insufficientData": "Недостатні дані"
@@ -4230,13 +4230,13 @@
       "statuses": {
         "accelerating": "Прискорення",
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "slowing": "Повільний",
         "stalled": "Сплав по-справжньому"
       },
       "trends": {
         "improving": "Покращення",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін"
       },
       "priorities": {
@@ -4334,13 +4334,13 @@
       "statuses": {
         "highlyResilient": "Висока якість Resilient",
         "resilient": "Ресилієнт",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "vulnerable": "Виннержаватель",
         "requiresAttention": "Потрібні пропозиції"
       },
       "trends": {
         "improving": "Покращення",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін"
       },
       "priorities": {
@@ -4672,7 +4672,7 @@
       },
       "usageTrends": {
         "growing": "Вирощування зернових",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін"
       },
       "priorityLevels": {
@@ -5115,14 +5115,14 @@
       "ecosystemStatuses": {
         "thriving": "Прибуття",
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "requiresAttention": "Потрібна увага",
         "criticalReviewNeeded": "Критичний огляд"
       },
       "healthStatuses": {
         "thriving": "Прибуття",
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "requiresAttention": "Потрібна увага",
         "atRisk": "На ризиках"
       },
@@ -5134,7 +5134,7 @@
       },
       "usageTrends": {
         "growing": "Вирощування зернових",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін"
       },
       "valueCategories": {
@@ -5223,7 +5223,7 @@
       "ecosystemStatuses": {
         "thriving": "Прибуття",
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "requiresOptimization": "Вимоги до оптимізації",
         "fragmented": "Фрагменти"
       },
@@ -5368,7 +5368,7 @@
       },
       "healthStatuses": {
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "requiresAttention": "Потрібна увага",
         "atRisk": "На ризиках"
       },
@@ -5463,14 +5463,14 @@
       "governanceStatuses": {
         "wellGoverned": "Налагоджено.",
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "requiresReview": "Потрібні огляди",
         "governanceGapIdentified": "Управляючий зазор ідентифікований"
       },
       "healthStatuses": {
         "thriving": "Прибуття",
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "requiresAttention": "Потрібна увага",
         "criticalGovernanceGap": "Критичний управління запобіжником"
       },
@@ -5704,7 +5704,7 @@
       "portfolioStatuses": {
         "highPerforming": "Висока продуктивність",
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "requiresOptimization": "Вимоги до оптимізації",
         "executiveAttentionRequired": "Управління увагу обов’язкове"
       },
@@ -5736,7 +5736,7 @@
       },
       "growthTrends": {
         "growing": "Вирощування зернових",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "emerging": "ВЕЛИКИЙ ЕКСПЕРТ"
       },
       "recommendations": {
@@ -6230,7 +6230,7 @@
       },
       "momentumDirections": {
         "gaining": "Збірний момент",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "losing": "Втрата імпульсу"
       },
       "recommendations": {
@@ -6455,7 +6455,7 @@
         "revenueForecast": "Revenue погода",
         "supportForecast": "Підтримка прогнозу",
         "improvingTrends": "Покращення",
-        "stableTrends": "Сливники",
+        "stableTrends": "Стабільно",
         "decliningTrends": "Деклінін",
         "emergingTrends": "ВЕЛИКИЙ ЕКСПЕРТ",
         "capacityView": "Організаційне значення View",
@@ -6515,7 +6515,7 @@
       },
       "trendDirections": {
         "improving": "Покращення",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "declining": "Деклінін",
         "emerging": "ВЕЛИКИЙ ЕКСПЕРТ"
       },
@@ -6779,7 +6779,7 @@
       },
       "heatmapLegend": {
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "needsAttention": "Потрібна увага",
         "highPriority": "Висока пріоритетність"
       },
@@ -6833,7 +6833,7 @@
       },
       "healthStatuses": {
         "healthy": "Здоровий та здоровий",
-        "stable": "Сливники",
+        "stable": "Стабільно",
         "needsAttention": "Потрібна увага",
         "highPriority": "Висока пріоритетність"
       },
