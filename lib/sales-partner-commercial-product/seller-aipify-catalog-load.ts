@@ -22,7 +22,7 @@ import {
   loadPartnerProductVariantsBundle,
   type PartnerVariantCommissionSlot,
 } from "@/lib/product-catalog/partner-variant-commission-read";
-import { decodeCommissionAdminTermsNotes } from "@/lib/product-catalog/commission-admin-terms";
+import { resolveAipifySellerEarningTrigger } from "./seller-earning-trigger";
 import {
   priceForInterval,
   type ProductVariantDefinition,
@@ -33,7 +33,6 @@ import { mapPool } from "@/lib/util/map-pool";
 import {
   defaultProductCommissionDraft,
   type ProductCommissionRegisterDraft,
-  type ProductEarningTrigger,
 } from "./product-commission-register";
 import { SELLER_COMPANY_NAV_AIPIFY_ID } from "./seller-company-nav";
 import {
@@ -62,20 +61,11 @@ const SELLER_VARIANT_BUNDLE_CONCURRENCY = 4;
 
 function earningTriggerFromSlotNotes(
   slot: PartnerVariantCommissionSlot,
-): { trigger: ProductEarningTrigger; authoritative: boolean } {
-  // Core-encoded terms when present; otherwise same interval defaults as Platform modal.
-  const terms = decodeCommissionAdminTermsNotes(slot.notes, slot.billingInterval);
-  let trigger: ProductEarningTrigger = "first_confirmed_payment";
-  if (terms.frequency === "recurring") {
-    trigger = "every_qualifying_payment";
-  } else if (terms.qualification === "second_confirmed_paid_period") {
-    trigger = "second_distinct_paid_period";
-  }
-  return {
-    trigger,
-    // Configured slots always expose trigger/frequency (notes or interval defaults).
-    authoritative: true,
-  };
+): { trigger: ProductCommissionRegisterDraft["earningTrigger"]; authoritative: boolean } {
+  return resolveAipifySellerEarningTrigger({
+    notes: slot.notes,
+    interval: slot.billingInterval,
+  });
 }
 
 function applySlotToDraft(
