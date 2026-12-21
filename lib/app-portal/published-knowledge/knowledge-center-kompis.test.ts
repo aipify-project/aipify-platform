@@ -886,8 +886,22 @@ assert.match(
 assert.doesNotMatch(organizationKnowledgeSearchRoute, /missing_locale_copy/);
 assert.match(organizationKnowledgeSearchRoute, /if \(language\) filters\.language = language/);
 assert.doesNotMatch(organizationKnowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeListRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+assert.match(knowledgeArticleRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+const appKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/app/knowledge/route.ts"),
+  "utf8",
+);
+assert.match(appKnowledgeRoute, /read_failed/);
+assert.doesNotMatch(appKnowledgeRoute, /error\.message/);
+assert.doesNotMatch(appKnowledgeRoute, /Failed to load knowledge/);
+assert.doesNotMatch(appKnowledgeRoute, /err\.message/);
+assert.match(knowledgeSearchRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+assert.match(knowledgeSearchRoute, /getLocale/);
 assert.match(knowledgeSearchRoute, /read_failed/);
 assert.doesNotMatch(knowledgeSearchRoute, /error\.message/);
+assert.match(knowledgeAnswerRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
+assert.match(knowledgeAnswerRoute, /getLocale/);
 assert.match(knowledgeAnswerRoute, /read_failed/);
 assert.doesNotMatch(knowledgeAnswerRoute, /error\.message/);
 
