@@ -509,6 +509,7 @@ Leads, customers, and sales lists use APP empty copy. Partner hero duplicates ar
 Shared 521/HTML errors are sanitized. Raw Cloudflare HTML is not a closed-backend proof.
 Commission qualification copy points to published product terms. Agent 1 owns ledger/terms writer.
 APP commission explainer monthly, yearly, one-time, and renewal cards follow published terms rather than a universal rate.
+APP commission notes keep the missing billing-interval fact visible and use seller ledger copy rather than partner-ledger copy. Agent 1 owns the Core interval reader.
 Seller product names follow Agent 1 family naming: Kompis Web and Kompis Bedrift in every locale.
 PR 1402 restored Buddy family titles in en/es/pl/uk. Agent 1 PR 1404 then set Kompis family names in every locale and is LIVE on b2b078490.
 English APP store titles and seller grow cards now use those same family names. Companion helper names stay Kompis in no/sv/da and Buddy elsewhere.
