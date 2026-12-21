@@ -13,13 +13,13 @@ Used tokens that must not be reused:
   YES_STAGING_ACADEMY_STUDIO_CSP_ADOPTION_V1_1
   YES_PRODUCTION_ACADEMY_STUDIO_CORE_AND_MEDIA_V1_1
 
-Exact Staging token requested now:
+Staging token received and executed:
   YES_STAGING_ACADEMY_STUDIO_COURSE_COVER_V1
 
-Later Production token, not requested until Staging verification:
+Production token remains unissued:
   YES_PRODUCTION_ACADEMY_STUDIO_COURSE_COVER_V1
 
-Apply Staging first after the exact Staging YES.
+Staging FORWARD and VERIFY completed. Production was not written.
 Apply Production only after a separate exact Production YES.
 Ordinary cover UI is LIVE on main 1564b838aaf1d79ae2faa03132f53a1590542137.
 Cover save still fail-closes until this pack is applied.
@@ -43,13 +43,14 @@ The pack:
   returns cover fields from the Studio course row builder
   does not seed covers or change chapters, exams, prices, or certificates
 
-Readonly pre-apply VERIFY on 21.12.2026, reconfirmed after ordinary LIVE:
+After Staging apply 21.12.2026:
+  Staging cover columns/setter/builder cover: true
   Production cover columns/setter/builder cover: false
-  Staging cover columns/setter/builder cover: false
   published linked platform courses remain 3 / 3
   attempts remain 1 / 4
   certificates remain 1 / 8
-  catalog artwork_url set remain 0 / 0
+  catalog artwork_url set remain 0 / 0 after probe restore
+  See docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_STAGING_APPLY_RESULT.text
 
 Rollback drops the setter and restores the previous Studio row builder.
 Nullable cover columns remain. History is not deleted.
