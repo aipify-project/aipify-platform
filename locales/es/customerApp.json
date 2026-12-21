@@ -1294,67 +1294,67 @@
   },
   "portalStructure": {
     "executiveInsights": {
-      "title": "Executive Insights",
-      "subtitle": "A concise overview of organizational health, priorities, risks, opportunities, and recommended next steps — decision support, not analytics.",
-      "loading": "Aipify is preparing your Executive Insights…",
-      "principle": "Executive Insights supports decision-making. Final decisions remain under human control.",
-      "accessDeniedTitle": "Executive access required",
-      "accessDeniedBody": "Executive Insights is available to organization owners, administrators, and managers. Standard team members cannot access this area.",
-      "emptyTitle": "Aún no hay insights ejecutivos",
-      "emptyBody": "Executive Insights will become more valuable as Aipify learns how your organization operates.",
-      "exploreBusinessPacks": "Explore Business Packs",
+      "title": "Perspectivas ejecutivas",
+      "subtitle": "Un panorama conciso de la salud organizativa, prioridades, riesgos, oportunidades y las siguientes medidas recomendadas: apoyo a las decisiones, no análisis.",
+      "loading": "Aipify está preparando sus perspectivas ejecutivas…",
+      "principle": "Las perspectivas ejecutivas apoyan la toma de decisiones. Las decisiones finales permanecen bajo control humano.",
+      "accessDeniedTitle": "Acceso ejecutivo requerido",
+      "accessDeniedBody": "Las perspectivas ejecutivas están disponibles para propietarios, administradores y responsables de la organización. Los miembros estándar del equipo no pueden acceder a esta área.",
+      "emptyTitle": "Aún no hay perspectivas ejecutivas",
+      "emptyBody": "Las perspectivas ejecutivas serán más valiosas a medida que Aipify aprenda cómo opera su organización.",
+      "exploreBusinessPacks": "Explorar Business Packs",
       "sections": {
-        "health": "Organization health",
-        "priorities": "Top priorities",
-        "sinceLastLogin": "Since last login",
-        "opportunities": "Opportunities",
-        "risks": "Risks",
-        "recommendations": "Aipify recommendations"
+        "health": "Organización salud",
+        "priorities": "Prioridades principales",
+        "sinceLastLogin": "Desde la última entrada",
+        "opportunities": "Oportunidades",
+        "risks": "Riesgos",
+        "recommendations": "Aipify"
       },
       "health": {
-        "score": "Health score",
-        "trend": "Trend",
-        "status": "Status",
-        "factors": "Contributing factors",
+        "score": "Marcación de salud",
+        "trend": "Tendencia",
+        "status": "Estado",
+        "factors": "Factores de contribución",
         "trends": {
-          "improving": "Improving",
-          "stable": "Stable",
-          "declining": "Needs attention"
+          "improving": "Mejoramiento",
+          "stable": "Estable",
+          "declining": "Necesidades de atención"
         },
         "statuses": {
-          "healthy": "Healthy",
-          "warning": "Warning",
-          "critical": "Critical"
+          "healthy": "Saludable",
+          "warning": "Advertencia",
+          "critical": "Crítica"
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "New team members",
-        "integrationsConnected": "Integrations connected",
-        "businessPacksInstalled": "Business Packs installed",
-        "tasksCompleted": "Tasks completed",
-        "majorEvents": "Major operational events",
-        "billingEvents": "Billing events"
+        "newTeamMembers": "Nuevos miembros del equipo",
+        "integrationsConnected": "Integraciones conectadas",
+        "businessPacksInstalled": "Business Packs instalado",
+        "tasksCompleted": "Tareas completadas",
+        "majorEvents": "Principales eventos operacionales",
+        "billingEvents": "Facturación de eventos"
       },
       "recommendation": {
-        "why": "Why",
-        "expectedImpact": "Expected impact",
-        "suggestedAction": "Suggested action"
+        "why": "¿Por qué?",
+        "expectedImpact": "Impacto previsto",
+        "suggestedAction": "Acción sugerida"
       },
       "severity": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+        "low": "Baja",
+        "medium": "Medio",
+        "high": "Alto"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
-        "whatIs": "What is Executive Insights?",
-        "whatIsAnswer": "Executive Insights provides leaders with a concise overview of organizational health, priorities, risks, opportunities, and recommended next steps generated from activity across the Aipify ecosystem.",
-        "autoDecisions": "Does Executive Insights make decisions automatically?",
-        "autoDecisionsAnswer": "No. Executive Insights supports decision-making by presenting information and recommendations. Final decisions remain under human control.",
-        "updateFrequency": "How often are Executive Insights updated?",
-        "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
+        "title": "Preguntas frecuentes sobre perspectivas ejecutivas",
+        "whatIs": "¿Qué son las perspectivas ejecutivas?",
+        "whatIsAnswer": "Las perspectivas ejecutivas ofrecen a los líderes un panorama conciso de la salud de la organización, las prioridades, los riesgos, las oportunidades y los siguientes pasos recomendados, generados a partir de la actividad en el ecosistema Aipify.",
+        "autoDecisions": "¿Las perspectivas ejecutivas toman decisiones automáticamente?",
+        "autoDecisionsAnswer": "No. Las perspectivas ejecutivas apoyan la toma de decisiones presentando información y recomendaciones. Las decisiones finales permanecen bajo control humano.",
+        "updateFrequency": "¿Con qué frecuencia se actualizan las visiones ejecutivas?",
+        "updateFrequencyAnswer": "Las visiones se actualizan automáticamente a medida que ocurren nuevos eventos a través de su organización."
       },
-      "executiveInsights": "Insights ejecutivos"
+      "executiveInsights": "Perspectivas ejecutivas"
     },
     "nav": {
       "executiveInsights": "Executive Insights",

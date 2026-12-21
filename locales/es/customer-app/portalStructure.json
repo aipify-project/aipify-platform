@@ -1,14 +1,14 @@
 {
   "portalStructure": {
     "executiveInsights": {
-      "title": "Insights ejecutivos",
+      "title": "Perspectivas ejecutivas",
       "subtitle": "Un panorama conciso de la salud organizativa, prioridades, riesgos, oportunidades y las siguientes medidas recomendadas: apoyo a las decisiones, no análisis.",
-      "loading": "Aipify está preparando sus visiones ejecutivas...",
-      "principle": "Insights ejecutivos apoya la toma de decisiones. Las decisiones finales permanecen bajo control humano.",
+      "loading": "Aipify está preparando sus perspectivas ejecutivas…",
+      "principle": "Las perspectivas ejecutivas apoyan la toma de decisiones. Las decisiones finales permanecen bajo control humano.",
       "accessDeniedTitle": "Acceso ejecutivo requerido",
-      "accessDeniedBody": "Insights ejecutivos está disponible para los propietarios de organizaciones, administradores y administradores. Los miembros del equipo estándar no pueden acceder a esta área.",
-      "emptyTitle": "Aún no hay insights ejecutivos",
-      "emptyBody": "Insights ejecutivos se volverá más valioso ya que Aipify aprende cómo funciona su organización.",
+      "accessDeniedBody": "Las perspectivas ejecutivas están disponibles para propietarios, administradores y responsables de la organización. Los miembros estándar del equipo no pueden acceder a esta área.",
+      "emptyTitle": "Aún no hay perspectivas ejecutivas",
+      "emptyBody": "Las perspectivas ejecutivas serán más valiosas a medida que Aipify aprenda cómo opera su organización.",
       "exploreBusinessPacks": "Explorar Business Packs",
       "sections": {
         "health": "Organización salud",
@@ -53,15 +53,15 @@
         "high": "Alto"
       },
       "faq": {
-        "title": "Insights ejecutivos Preguntas frecuentes",
-        "whatIs": "¿Qué es Insights ejecutivos?",
-        "whatIsAnswer": "Insights ejecutivos ofrece a los líderes un panorama conciso de la salud organizativa, prioridades, riesgos, oportunidades, y recomendó los siguientes pasos generados de la actividad en el ecosistema Aipify.",
-        "autoDecisions": "¿Los Insights ejecutivoss toman decisiones automáticamente?",
-        "autoDecisionsAnswer": "No. Insights ejecutivos apoya la adopción de decisiones presentando información y recomendaciones. Las decisiones finales siguen bajo control humano.",
+        "title": "Preguntas frecuentes sobre perspectivas ejecutivas",
+        "whatIs": "¿Qué son las perspectivas ejecutivas?",
+        "whatIsAnswer": "Las perspectivas ejecutivas ofrecen a los líderes un panorama conciso de la salud de la organización, las prioridades, los riesgos, las oportunidades y los siguientes pasos recomendados, generados a partir de la actividad en el ecosistema Aipify.",
+        "autoDecisions": "¿Las perspectivas ejecutivas toman decisiones automáticamente?",
+        "autoDecisionsAnswer": "No. Las perspectivas ejecutivas apoyan la toma de decisiones presentando información y recomendaciones. Las decisiones finales permanecen bajo control humano.",
         "updateFrequency": "¿Con qué frecuencia se actualizan las visiones ejecutivas?",
         "updateFrequencyAnswer": "Las visiones se actualizan automáticamente a medida que ocurren nuevos eventos a través de su organización."
       },
-      "executiveInsights": "Insights ejecutivos"
+      "executiveInsights": "Perspectivas ejecutivas"
     },
     "nav": {
       "executiveInsights": "Perspectivas ejecutivas",

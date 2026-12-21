@@ -25014,32 +25014,32 @@
       }
     },
     "executiveInsights": {
-      "title": "Executive Insights",
-      "subtitle": "A concise overview of organizational health, priorities, risks, opportunities, and recommended next steps — decision support, not analytics.",
-      "loading": "Aipify is preparing your Executive Insights…",
-      "principle": "Executive Insights supports decision-making. Final decisions remain under human control.",
-      "accessDeniedTitle": "Executive access required",
-      "accessDeniedBody": "Executive Insights is available to organization owners, administrators, and managers. Standard team members cannot access this area.",
+      "title": "Ledelsesinnsikt",
+      "subtitle": "En kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalt neste skritt — beslutningsstøtte, ikke analyse.",
+      "loading": "Aipify forbereder ledelsesinnsikten din…",
+      "principle": "Ledelsesinnsikt støtter beslutningstaking. De endelige avgjørelsene forblir under menneskelig kontroll.",
+      "accessDeniedTitle": "Eksekutiv tilgang kreves",
+      "accessDeniedBody": "Ledelsesinnsikt er tilgjengelig for organisasjonseiere, administratorer og ledere. Standard teammedlemmer kan ikke få tilgang til dette området.",
       "emptyTitle": "Ingen ledelsesinnsikt ennå",
-      "emptyBody": "Executive Insights will become more valuable as Aipify learns how your organization operates.",
-      "exploreBusinessPacks": "Explore Business Packs",
+      "emptyBody": "Ledelsesinnsikt vil bli mer verdifullt etter hvert som Aipify lærer hvordan organisasjonen din fungerer.",
+      "exploreBusinessPacks": "Utforsk Business Packs",
       "sections": {
-        "health": "Organization health",
-        "priorities": "Top priorities",
-        "sinceLastLogin": "Since last login",
+        "health": "Organisasjonshelse",
+        "priorities": "Topp prioriteter",
+        "sinceLastLogin": "Siden siste innlogging",
         "opportunities": "Muligheter",
         "risks": "Risikoer",
-        "recommendations": "Aipify recommendations"
+        "recommendations": "Aipify-anbefalinger"
       },
       "health": {
-        "score": "Health score",
+        "score": "Helsescore",
         "trend": "Trend",
         "status": "Status",
-        "factors": "Contributing factors",
+        "factors": "Bidragsfaktorer",
         "trends": {
           "improving": "Forbedres",
           "stable": "Stabil",
-          "declining": "Needs attention"
+          "declining": "Krever oppfølging"
         },
         "statuses": {
           "healthy": "Sunn",
@@ -25048,17 +25048,17 @@
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "New team members",
-        "integrationsConnected": "Integrations connected",
-        "businessPacksInstalled": "Business Packs installed",
-        "tasksCompleted": "Tasks completed",
-        "majorEvents": "Major operational events",
-        "billingEvents": "Billing events"
+        "newTeamMembers": "Nye teammedlemmer",
+        "integrationsConnected": "Integrasjoner forbundet",
+        "businessPacksInstalled": "Business Packs installert",
+        "tasksCompleted": "Fullførte oppgaver",
+        "majorEvents": "Store operasjonelle hendelser",
+        "billingEvents": "Fakturering"
       },
       "recommendation": {
         "why": "Hvorfor",
-        "expectedImpact": "Expected impact",
-        "suggestedAction": "Suggested action"
+        "expectedImpact": "Forventet innvirkning",
+        "suggestedAction": "Foreslått handling"
       },
       "severity": {
         "low": "Lav",
@@ -25067,12 +25067,12 @@
       },
       "faq": {
         "title": "Vanlige spørsmål om lederinnsikt",
-        "whatIs": "What is Executive Insights?",
-        "whatIsAnswer": "Executive Insights provides leaders with a concise overview of organizational health, priorities, risks, opportunities, and recommended next steps generated from activity across the Aipify ecosystem.",
-        "autoDecisions": "Does Executive Insights make decisions automatically?",
-        "autoDecisionsAnswer": "No. Executive Insights supports decision-making by presenting information and recommendations. Final decisions remain under human control.",
-        "updateFrequency": "How often are Executive Insights updated?",
-        "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
+        "whatIs": "Hva er Ledelsesinnsikt?",
+        "whatIsAnswer": "Ledelsesinnsikt gir ledere en kortfattet oversikt over organisasjonshelse, prioriteringer, risikoer, muligheter og anbefalte neste trinn som genereres fra aktivitet over hele Aipify-økosystemet.",
+        "autoDecisions": "Tar Ledelsesinnsikt beslutninger automatisk?",
+        "autoDecisionsAnswer": "Nei. Ledelsesinnsikt støtter beslutningstaking ved å presentere informasjon og anbefalinger.",
+        "updateFrequency": "Hvor ofte oppdateres Ledelsesinnsikt?",
+        "updateFrequencyAnswer": "Innsiktene oppdateres automatisk etter hvert som det oppstår nye hendelser i hele organisasjonen."
       },
       "executiveInsights": "Ledelsesinnsikt"
     },
@@ -26130,7 +26130,7 @@
         "approvalProcesses": "Godkjenningsprosesser",
         "businessPackOperations": "Business Packs",
         "integrationManagement": "Integrasjon",
-        "executiveProcesses": "Executive prosesser",
+        "executiveProcesses": "Ledelsesprosesser",
         "custom": "Tilpassede spillebøker"
       },
       "statuses": {

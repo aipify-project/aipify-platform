@@ -1294,65 +1294,65 @@
   },
   "portalStructure": {
     "executiveInsights": {
-      "title": "Executive Insights",
-      "subtitle": "A concise overview of organizational health, priorities, risks, opportunities, and recommended next steps — decision support, not analytics.",
-      "loading": "Aipify is preparing your Executive Insights…",
-      "principle": "Executive Insights supports decision-making. Final decisions remain under human control.",
-      "accessDeniedTitle": "Executive access required",
-      "accessDeniedBody": "Executive Insights is available to organization owners, administrators, and managers. Standard team members cannot access this area.",
+      "title": "Wnioski zarządcze",
+      "subtitle": "Zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecił dalsze kroki w zakresie wspierania decyzji, a nie analizy.",
+      "loading": "Aipify przygotowuje wnioski zarządcze…",
+      "principle": "Wnioski zarządcze wspiera podejmowanie decyzji. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+      "accessDeniedTitle": "Wymagany dostęp wykonawczy",
+      "accessDeniedBody": "Wnioski zarządcze jest dostępny dla właścicieli, administratorów i menedżerów.",
       "emptyTitle": "Brak wniosków zarządczych",
-      "emptyBody": "Executive Insights will become more valuable as Aipify learns how your organization operates.",
-      "exploreBusinessPacks": "Explore Business Packs",
+      "emptyBody": "Wnioski zarządcze stanie się bardziej cenne, gdy Aipify dowie się, jak działa Twoja organizacja.",
+      "exploreBusinessPacks": "Poznaj Business Packs",
       "sections": {
-        "health": "Organization health",
-        "priorities": "Top priorities",
-        "sinceLastLogin": "Since last login",
-        "opportunities": "Opportunities",
-        "risks": "Risks",
-        "recommendations": "Aipify recommendations"
+        "health": "Zdrowie organizacji",
+        "priorities": "Najważniejsze priorytety",
+        "sinceLastLogin": "Od ostatniego logowania",
+        "opportunities": "Możliwości",
+        "risks": "Ryzyko",
+        "recommendations": "Zalecenia Aipify"
       },
       "health": {
-        "score": "Health score",
+        "score": "Ocena stanu zdrowia",
         "trend": "Trend",
-        "status": "Status",
-        "factors": "Contributing factors",
+        "status": "Stan",
+        "factors": "Czynniki przyczyniające",
         "trends": {
-          "improving": "Improving",
-          "stable": "Stable",
-          "declining": "Needs attention"
+          "improving": "Poprawa",
+          "stable": "Stabilny",
+          "declining": "Wymaga uwagi."
         },
         "statuses": {
-          "healthy": "Healthy",
-          "warning": "Warning",
-          "critical": "Critical"
+          "healthy": "Zdrowe",
+          "warning": "Ostrzeżenie",
+          "critical": "Krytyczne"
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "New team members",
-        "integrationsConnected": "Integrations connected",
-        "businessPacksInstalled": "Business Packs installed",
-        "tasksCompleted": "Tasks completed",
-        "majorEvents": "Major operational events",
-        "billingEvents": "Billing events"
+        "newTeamMembers": "Nowi członkowie zespołu",
+        "integrationsConnected": "Związane interakcje",
+        "businessPacksInstalled": "Zainstalowany Business Packs",
+        "tasksCompleted": "Zadania zakończone",
+        "majorEvents": "Główne zdarzenia operacyjne",
+        "billingEvents": "Wypłata należności"
       },
       "recommendation": {
-        "why": "Why",
-        "expectedImpact": "Expected impact",
-        "suggestedAction": "Suggested action"
+        "why": "Dlaczego?",
+        "expectedImpact": "Oczekiwany wpływ",
+        "suggestedAction": "Proponowane działanie"
       },
       "severity": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+        "low": "Niski",
+        "medium": "Średni",
+        "high": "Wysoki"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
-        "whatIs": "What is Executive Insights?",
-        "whatIsAnswer": "Executive Insights provides leaders with a concise overview of organizational health, priorities, risks, opportunities, and recommended next steps generated from activity across the Aipify ecosystem.",
-        "autoDecisions": "Does Executive Insights make decisions automatically?",
-        "autoDecisionsAnswer": "No. Executive Insights supports decision-making by presenting information and recommendations. Final decisions remain under human control.",
-        "updateFrequency": "How often are Executive Insights updated?",
-        "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
+        "title": "FAQ",
+        "whatIs": "Co to jest Executive Invisions?",
+        "whatIsAnswer": "Wnioski zarządcze zapewnia liderów zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecane kolejne kroki generowane z działalności w całym ekosystemie Aipify.",
+        "autoDecisions": "Czy Wnioski zarządcze podejmuje decyzje automatycznie?",
+        "autoDecisionsAnswer": "Nie. Wnioski zarządcze wspiera podejmowanie decyzji poprzez przedstawianie informacji i zaleceń. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+        "updateFrequency": "Jak często są aktualizowane Wnioski zarządcze?",
+        "updateFrequencyAnswer": "Insights są odświeżone automatycznie, gdy nowe wydarzenia pojawiają się w trakcie organizacji."
       },
       "executiveInsights": "Wnioski zarządcze"
     },

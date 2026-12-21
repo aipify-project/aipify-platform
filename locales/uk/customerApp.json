@@ -1294,65 +1294,65 @@
   },
   "portalStructure": {
     "executiveInsights": {
-      "title": "Executive Insights",
-      "subtitle": "A concise overview of organizational health, priorities, risks, opportunities, and recommended next steps — decision support, not analytics.",
-      "loading": "Aipify is preparing your Executive Insights…",
-      "principle": "Executive Insights supports decision-making. Final decisions remain under human control.",
-      "accessDeniedTitle": "Executive access required",
-      "accessDeniedBody": "Executive Insights is available to organization owners, administrators, and managers. Standard team members cannot access this area.",
+      "title": "Виконавчі висновки",
+      "subtitle": "Огляд організаційного здоров’я, пріоритетів, ризиків, можливостей та рекомендованих кроків — підтримка рішень, не аналітика.",
+      "loading": "Aipify готує ваші виконавчі висновки…",
+      "principle": "Виконавчі інсайти підтримують прийняття рішень. Остаточні рішення залишаються під контролем людини.",
+      "accessDeniedTitle": "Виконавчий доступ до обов'язкового",
+      "accessDeniedBody": "Виконавчі інсайти доступні для власників організацій, адміністраторів та менеджерів. Стандартні члени команди не можуть доступу до цієї області.",
       "emptyTitle": "Ще немає виконавчих висновків",
-      "emptyBody": "Executive Insights will become more valuable as Aipify learns how your organization operates.",
-      "exploreBusinessPacks": "Explore Business Packs",
+      "emptyBody": "Виконавчі інсайти стануть більш цінними, як Aipify дізнаються, як ваша організація працює.",
+      "exploreBusinessPacks": "Огляд Business Packs",
       "sections": {
-        "health": "Organization health",
-        "priorities": "Top priorities",
-        "sinceLastLogin": "Since last login",
-        "opportunities": "Opportunities",
-        "risks": "Risks",
-        "recommendations": "Aipify recommendations"
+        "health": "Організація здоров’я",
+        "priorities": "Кращі пріоритети",
+        "sinceLastLogin": "З останнього входу в систему",
+        "opportunities": "Можливості",
+        "risks": "Ризики",
+        "recommendations": "Aipify рекомендації щодо застосування"
       },
       "health": {
-        "score": "Health score",
-        "trend": "Trend",
-        "status": "Status",
-        "factors": "Contributing factors",
+        "score": "Оцінка здоров'я",
+        "trend": "Тенденції",
+        "status": "Статус",
+        "factors": "Внески чинників",
         "trends": {
-          "improving": "Improving",
-          "stable": "Stable",
-          "declining": "Needs attention"
+          "improving": "Покращення",
+          "stable": "Сливники",
+          "declining": "Потрібна увага"
         },
         "statuses": {
-          "healthy": "Healthy",
-          "warning": "Warning",
-          "critical": "Critical"
+          "healthy": "Здоровий та здоровий",
+          "warning": "Помилки",
+          "critical": "Критика"
         }
       },
       "sinceLastLogin": {
-        "newTeamMembers": "New team members",
-        "integrationsConnected": "Integrations connected",
-        "businessPacksInstalled": "Business Packs installed",
-        "tasksCompleted": "Tasks completed",
-        "majorEvents": "Major operational events",
-        "billingEvents": "Billing events"
+        "newTeamMembers": "Нові члени команди",
+        "integrationsConnected": "Інтеграція з",
+        "businessPacksInstalled": "Business Packs встановлена версія",
+        "tasksCompleted": "Завдання завершено",
+        "majorEvents": "Основні операційні заходи",
+        "billingEvents": "Розсилка подій"
       },
       "recommendation": {
-        "why": "Why",
-        "expectedImpact": "Expected impact",
-        "suggestedAction": "Suggested action"
+        "why": "Досягнення",
+        "expectedImpact": "Експлуатована дія",
+        "suggestedAction": "Найсучасніша робота"
       },
       "severity": {
-        "low": "Low",
-        "medium": "Medium",
+        "low": "Низькі",
+        "medium": "Середній",
         "high": "Високий"
       },
       "faq": {
-        "title": "Executive Insights FAQ",
-        "whatIs": "What is Executive Insights?",
-        "whatIsAnswer": "Executive Insights provides leaders with a concise overview of organizational health, priorities, risks, opportunities, and recommended next steps generated from activity across the Aipify ecosystem.",
-        "autoDecisions": "Does Executive Insights make decisions automatically?",
-        "autoDecisionsAnswer": "No. Executive Insights supports decision-making by presenting information and recommendations. Final decisions remain under human control.",
-        "updateFrequency": "How often are Executive Insights updated?",
-        "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
+        "title": "Виконавчі інсайти Питання та відповіді",
+        "whatIs": "Що таке Виконавчий Інсайт?",
+        "whatIsAnswer": "Виконавчі інсайти забезпечують лідерам з лаконічним оглядом організаційного здоров’я, пріоритетів, ризиків, можливостей та рекомендованих кроків, що створюються з активності в екосистемі Aipify.",
+        "autoDecisions": "Чи ухвалює рішення, які автоматично вирішуються на офіційному веб-сайті?",
+        "autoDecisionsAnswer": "Рішення про прийняття рішень шляхом подання інформації та рекомендацій. Остаточні рішення залишаються під контролем людини.",
+        "updateFrequency": "Як часто є Виконавчі Інсайти оновлені?",
+        "updateFrequencyAnswer": "Ознайомитися з новими подіями, які відбуваються протягом всієї організації."
       },
       "executiveInsights": "Виконавчі висновки"
     },
