@@ -1882,6 +1882,65 @@
       "commissionsStatementIssueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki numer dokumentu nie zostanie nadany, a podstawa podatkowa zweryfikowana.",
       "commissionsStatementRecipientPending": "Zarejestrowane dane prawne sprzedawcy nie znajdują się w tym zapisie rozliczenia.",
       "commissionsStatementCoreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu."
+    },
+    "futurePurchaseCommission": {
+      "title": "Prowizja od przyszłych zakupów",
+      "subtitle": "Wybierz, jak ten program sprzedawców traktuje późniejsze zakupy klientów, których sprzedawca już pozyskał.",
+      "keepExisting": "Jeśli program nie opublikował modelu przyszłych zakupów, obowiązuje już zatwierdzona polityka prowizji. Brakujący lub nieprawidłowy model nie tworzy nowych przyszłych praw do prowizji.",
+      "modelLegend": "Model prowizji",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "Tylko pierwszy kwalifikujący się zakup",
+          "body": "Prowizję może dać tylko pierwszy kwalifikujący się zakup po ważnym poleceniu klienta. Późniejsze niezależne zakupy i odnowienia nie dają nowej prowizji."
+        },
+        "new_products_and_subscriptions": {
+          "label": "Nowe produkty i subskrypcje",
+          "body": "Pierwotne przypisanie klienta może być użyte przy późniejszych kwalifikujących się zakupach nowych, niezależnych produktów lub subskrypcji. Zwykłe odnowienie albo ponowny zakup tego samego produktu nie daje nowej prowizji."
+        },
+        "all_qualifying_purchases": {
+          "label": "Wszystkie kwalifikujące się zakupy",
+          "body": "Dopóki przypisanie i pozostałe opublikowane warunki pozostają ważne, późniejsze kwalifikujące się zakupy klientów pozyskanych przez sprzedawcę mogą dać prowizję. Nie oznacza to prowizji od każdej faktury."
+        },
+        "valid_seller_link_only": {
+          "label": "Tylko zakupy przez ważny link sprzedawcy",
+          "body": "Każdy nowy kwalifikujący się zakup wymaga ważnego, udokumentowanego polecenia sprzedaży. Samo historyczne przypisanie klienta nie daje prowizji od zakupu bezpośredniego."
+        }
+      },
+      "statusPublished": "Opublikowano",
+      "statusDraft": "Szkic",
+      "statusNotConfigured": "Nie skonfigurowano",
+      "statusInvalid": "Nieprawidłowa polityka",
+      "invalidBody": "Zapisana polityka przyszłych zakupów jest nieprawidłowa. Nowe przyszłe prawa do prowizji pozostają zamknięte, dopóki nie zostanie opublikowany prawidłowy model.",
+      "writerPendingTitle": "Ustawienia przyszłych zakupów nie są jeszcze zapisane",
+      "writerPendingBody": "Możesz przejrzeć cztery modele. Zapis pozostaje zamknięty, dopóki chroniona aktualizacja nie zostanie zatwierdzona i zastosowana. Istniejące zatwierdzone warunki pozostają bez zmian.",
+      "durationBody": "Czas przypisania klienta jest oddzielony od okna polecenia między kliknięciem a pierwszą konwersją. Nie należy traktować ich jako tego samego okresu.",
+      "durationNotConfigured": "Nie skonfigurowano",
+      "durationOpenEnded": "Ciągłe przypisanie bez daty końcowej",
+      "durationValue": "{value} {unit} od {start}",
+      "durationValueLabel": "Czas trwania",
+      "durationUnitLabel": "Jednostka",
+      "durationStartLabel": "Liczone od",
+      "durationOpenEndedLabel": "Zachowaj przypisanie otwarte bez daty końcowej",
+      "durationUnits": {
+        "day": "dni",
+        "month": "miesięcy",
+        "year": "lat"
+      },
+      "durationStarts": {
+        "established_relation": "ustanowionej relacji z klientem",
+        "first_qualifying_purchase": "pierwszego kwalifikującego się zakupu"
+      },
+      "renewalNone": "Brak prowizji od zwykłego odnowienia",
+      "renewalConfigured": "Prowizja od odnowienia tylko po osobno zatwierdzonej regule",
+      "renewalLabel": "Odnowienie subskrypcji",
+      "ratesStayOnProducts": "Stawki produktów, warianty i warunki naliczania pozostają w produktach i prowizji.",
+      "saveDraft": "Zapisz szkic",
+      "selectRequired": "Wybierz model prowizji przed zapisaniem.",
+      "saveBlocked": "Nie udało się zapisać szkicu przyszłych zakupów. Istniejące zatwierdzone warunki pozostają bez zmian.",
+      "draftSaved": "Szkic przyszłych zakupów został zapisany.",
+      "loadFailed": "Nie udało się wczytać ustawień przyszłych zakupów. Spróbuj ponownie.",
+      "economicInactive": "Nieaktywne",
+      "economicActive": "Aktywne"
     }
   },
   "partnerCertification": {

@@ -2288,6 +2288,65 @@
       "commissionsStatementIssueBlocked": "Et nummerert dokument forblir utilgjengelig til dokumentnummeret er tildelt og skattegrunnlaget er verifisert.",
       "commissionsStatementRecipientPending": "Selgerens registrerte juridiske opplysninger ligger ikke på denne oppgjørsregistreringen.",
       "commissionsStatementCoreActivation": "Dokumentutstedelse forblir stengt til Aipify kan tildele et dokumentnummer."
+    },
+    "futurePurchaseCommission": {
+      "title": "Provisjon ved fremtidige kjøp",
+      "subtitle": "Velg hvordan dette selgerprogrammet behandler senere kjøp fra kunder en selger allerede har hentet inn.",
+      "keepExisting": "Hvis programmet ikke har publisert en modell for fremtidige kjøp, gjelder den allerede godkjente provisjonspolitikken. En manglende eller ugyldig modell gir ikke nye fremtidige provisjonsrettigheter.",
+      "modelLegend": "Provisjonsmodell",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "Bare første kvalifiserende kjøp",
+          "body": "Bare det første kvalifiserende kjøpet etter en gyldig kundeverving kan gi provisjon. Senere uavhengige kjøp og fornyelser gir ikke ny provisjon."
+        },
+        "new_products_and_subscriptions": {
+          "label": "Nye produkter og abonnement",
+          "body": "Den opprinnelige kundetilknytningen kan brukes ved senere kvalifiserende kjøp av nye, uavhengige produkter eller abonnement. Vanlig fornyelse eller gjentatt kjøp av samme produkt gir ikke ny provisjon."
+        },
+        "all_qualifying_purchases": {
+          "label": "Alle kvalifiserende kjøp",
+          "body": "Så lenge tilknytningen og de andre publiserte vilkårene gjelder, kan senere kvalifiserende kjøp fra kunder selgeren har hentet inn gi provisjon. Dette gir ikke provisjon på hver faktura."
+        },
+        "valid_seller_link_only": {
+          "label": "Bare kjøp via gyldig selgerlenke",
+          "body": "Hvert nye kvalifiserende kjøp krever en gyldig dokumentert salgshenvisning. Historisk kundetilknytning alene gir ikke provisjon på et direkte kjøp."
+        }
+      },
+      "statusPublished": "Publisert",
+      "statusDraft": "Utkast",
+      "statusNotConfigured": "Ikke konfigurert",
+      "statusInvalid": "Ugyldig policy",
+      "invalidBody": "Den lagrede policyen for fremtidige kjøp er ugyldig. Nye fremtidige provisjonsrettigheter forblir stengt til en gyldig modell er publisert.",
+      "writerPendingTitle": "Innstillingene for fremtidige kjøp er ikke lagret ennå",
+      "writerPendingBody": "Du kan se de fire modellene. Lagring forblir stengt til den beskyttede oppdateringen er godkjent og lagt inn. Gjeldende godkjente vilkår endres ikke.",
+      "durationBody": "Varigheten på kundetilknytningen er atskilt fra henvisningsvinduet mellom klikk og første konvertering. De skal ikke behandles som samme periode.",
+      "durationNotConfigured": "Ikke konfigurert",
+      "durationOpenEnded": "Løpende tilknytning uten sluttdato",
+      "durationValue": "{value} {unit} fra {start}",
+      "durationValueLabel": "Varighet",
+      "durationUnitLabel": "Enhet",
+      "durationStartLabel": "Starter fra",
+      "durationOpenEndedLabel": "Behold tilknytningen åpen uten sluttdato",
+      "durationUnits": {
+        "day": "dager",
+        "month": "måneder",
+        "year": "år"
+      },
+      "durationStarts": {
+        "established_relation": "den etablerte kunderelasjonen",
+        "first_qualifying_purchase": "det første kvalifiserende kjøpet"
+      },
+      "renewalNone": "Ingen provisjon ved vanlig fornyelse",
+      "renewalConfigured": "Fornyelsesprovisjon bare etter en egen godkjent regel",
+      "renewalLabel": "Abonnementsfornyelse",
+      "ratesStayOnProducts": "Produktsatser, varianter og opptjeningsvilkår ligger fortsatt under produkter og provisjon.",
+      "saveDraft": "Lagre utkast",
+      "selectRequired": "Velg en provisjonsmodell før du lagrer.",
+      "saveBlocked": "Utkastet for fremtidige kjøp kunne ikke lagres. Gjeldende godkjente vilkår endres ikke.",
+      "draftSaved": "Utkast for fremtidige kjøp er lagret.",
+      "loadFailed": "Innstillingene for fremtidige kjøp kunne ikke lastes. Prøv igjen.",
+      "economicInactive": "Ikke aktivert",
+      "economicActive": "Aktivert"
     }
   }
 }

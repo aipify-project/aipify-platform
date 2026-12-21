@@ -1768,6 +1768,65 @@
       "commissionsStatementIssueBlocked": "Un documento numerado permanece no disponible hasta que se asigne el número de documento y se verifique la base fiscal.",
       "commissionsStatementRecipientPending": "Los datos legales registrados del vendedor no figuran en este registro de liquidación.",
       "commissionsStatementCoreActivation": "La emisión del documento permanece cerrada hasta que Aipify pueda asignar un número de documento."
+    },
+    "futurePurchaseCommission": {
+      "title": "Comisión por compras futuras",
+      "subtitle": "Elija cómo trata este programa de vendedores las compras posteriores de clientes que un vendedor ya incorporó.",
+      "keepExisting": "Si el programa no ha publicado un modelo de compras futuras, sigue vigente la política de comisión ya aprobada. Un modelo ausente o no válido no crea nuevos derechos futuros de comisión.",
+      "modelLegend": "Modelo de comisión",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "Solo la primera compra cualificada",
+          "body": "Solo la primera compra cualificada tras una referencia válida del cliente puede generar comisión. Las compras independientes posteriores y las renovaciones no generan una comisión nueva."
+        },
+        "new_products_and_subscriptions": {
+          "label": "Productos y suscripciones nuevos",
+          "body": "La atribución original del cliente puede usarse en compras cualificadas posteriores de productos o suscripciones nuevos e independientes. Una renovación ordinaria o una recompra del mismo producto no genera una comisión nueva."
+        },
+        "all_qualifying_purchases": {
+          "label": "Todas las compras cualificadas",
+          "body": "Mientras la atribución y las demás condiciones publicadas sigan vigentes, las compras cualificadas posteriores de clientes incorporados por el vendedor pueden generar comisión. Esto no crea comisión en cada factura."
+        },
+        "valid_seller_link_only": {
+          "label": "Solo compras mediante un enlace de vendedor válido",
+          "body": "Cada nueva compra cualificada requiere una referencia de venta válida y documentada. La atribución histórica del cliente por sí sola no genera comisión en una compra directa."
+        }
+      },
+      "statusPublished": "Publicado",
+      "statusDraft": "Borrador",
+      "statusNotConfigured": "No configurado",
+      "statusInvalid": "Política no válida",
+      "invalidBody": "La política almacenada de compras futuras no es válida. Los nuevos derechos futuros de comisión permanecen cerrados hasta que se publique un modelo válido.",
+      "writerPendingTitle": "Los ajustes de compras futuras aún no se han guardado",
+      "writerPendingBody": "Puede revisar los cuatro modelos. El guardado permanece cerrado hasta que se apruebe y aplique la actualización protegida. Las condiciones ya aprobadas no cambian.",
+      "durationBody": "La duración de la atribución del cliente es distinta de la ventana de referencia entre el clic y la primera conversión. No deben tratarse como el mismo periodo.",
+      "durationNotConfigured": "No configurado",
+      "durationOpenEnded": "Atribución continua sin fecha de fin",
+      "durationValue": "{value} {unit} desde {start}",
+      "durationValueLabel": "Duración",
+      "durationUnitLabel": "Unidad",
+      "durationStartLabel": "Empieza desde",
+      "durationOpenEndedLabel": "Mantener la atribución abierta sin fecha de fin",
+      "durationUnits": {
+        "day": "días",
+        "month": "meses",
+        "year": "años"
+      },
+      "durationStarts": {
+        "established_relation": "la relación establecida con el cliente",
+        "first_qualifying_purchase": "la primera compra cualificada"
+      },
+      "renewalNone": "Sin comisión por renovación ordinaria",
+      "renewalConfigured": "Comisión por renovación solo tras una regla aprobada por separado",
+      "renewalLabel": "Renovación de la suscripción",
+      "ratesStayOnProducts": "Las tarifas de producto, las variantes y las condiciones de devengo permanecen en productos y comisión.",
+      "saveDraft": "Guardar borrador",
+      "selectRequired": "Elija un modelo de comisión antes de guardar.",
+      "saveBlocked": "No se pudo guardar el borrador de compras futuras. Las condiciones ya aprobadas no cambian.",
+      "draftSaved": "Borrador de compras futuras guardado.",
+      "loadFailed": "No se pudieron cargar los ajustes de compras futuras. Inténtelo de nuevo.",
+      "economicInactive": "No activado",
+      "economicActive": "Activado"
     }
   },
   "partnerCertification": {

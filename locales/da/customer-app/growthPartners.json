@@ -2288,6 +2288,65 @@
       "commissionsStatementIssueBlocked": "Et nummereret dokument forbliver utilgængeligt, indtil dokumentnummeret er tildelt og skattegrundlaget er verificeret.",
       "commissionsStatementRecipientPending": "Sælgerens registrerede juridiske oplysninger ligger ikke på denne afregningspost.",
       "commissionsStatementCoreActivation": "Dokumentudstedelse forbliver lukket, indtil Aipify kan tildele et dokumentnummer."
+    },
+    "futurePurchaseCommission": {
+      "title": "Provision ved fremtidige køb",
+      "subtitle": "Vælg, hvordan dette sælgerprogram behandler senere køb fra kunder, en sælger allerede har hentet ind.",
+      "keepExisting": "Hvis programmet ikke har offentliggjort en model for fremtidige køb, gælder den allerede godkendte provisionspolitik. En manglende eller ugyldig model giver ikke nye fremtidige provisionsrettigheder.",
+      "modelLegend": "Provisionsmodel",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "Kun første kvalificerende køb",
+          "body": "Kun det første kvalificerende køb efter en gyldig kundehvervning kan give provision. Senere uafhængige køb og fornyelser giver ikke ny provision."
+        },
+        "new_products_and_subscriptions": {
+          "label": "Nye produkter og abonnementer",
+          "body": "Den oprindelige kundetilknytning kan bruges ved senere kvalificerende køb af nye, uafhængige produkter eller abonnementer. Almindelig fornyelse eller gentaget køb af samme produkt giver ikke ny provision."
+        },
+        "all_qualifying_purchases": {
+          "label": "Alle kvalificerende køb",
+          "body": "Så længe tilknytningen og de øvrige offentliggjorte vilkår gælder, kan senere kvalificerende køb fra kunder, sælgeren har hentet ind, give provision. Dette giver ikke provision på hver faktura."
+        },
+        "valid_seller_link_only": {
+          "label": "Kun køb via gyldigt sælgerlink",
+          "body": "Hvert nyt kvalificerende køb kræver en gyldig dokumenteret salgshenvisning. Historisk kundetilknytning alene giver ikke provision på et direkte køb."
+        }
+      },
+      "statusPublished": "Offentliggjort",
+      "statusDraft": "Kladde",
+      "statusNotConfigured": "Ikke konfigureret",
+      "statusInvalid": "Ugyldig politik",
+      "invalidBody": "Den gemte politik for fremtidige køb er ugyldig. Nye fremtidige provisionsrettigheder forbliver lukket, indtil en gyldig model er offentliggjort.",
+      "writerPendingTitle": "Indstillingerne for fremtidige køb er ikke gemt endnu",
+      "writerPendingBody": "Du kan gennemgå de fire modeller. Gemning forbliver lukket, indtil den beskyttede opdatering er godkendt og lagt ind. Eksisterende godkendte vilkår ændres ikke.",
+      "durationBody": "Kundetilknytningens varighed er adskilt fra henvisningsvinduet mellem klik og første konvertering. De må ikke behandles som samme periode.",
+      "durationNotConfigured": "Ikke konfigureret",
+      "durationOpenEnded": "Løbende tilknytning uden slutdato",
+      "durationValue": "{value} {unit} fra {start}",
+      "durationValueLabel": "Varighed",
+      "durationUnitLabel": "Enhed",
+      "durationStartLabel": "Starter fra",
+      "durationOpenEndedLabel": "Behold tilknytningen åben uden slutdato",
+      "durationUnits": {
+        "day": "dage",
+        "month": "måneder",
+        "year": "år"
+      },
+      "durationStarts": {
+        "established_relation": "den etablerede kunderelation",
+        "first_qualifying_purchase": "det første kvalificerende køb"
+      },
+      "renewalNone": "Ingen provision ved almindelig fornyelse",
+      "renewalConfigured": "Fornyelsesprovision kun efter en særskilt godkendt regel",
+      "renewalLabel": "Abonnementsfornyelse",
+      "ratesStayOnProducts": "Produktsatser, varianter og optjeningsvilkår ligger stadig under produkter og provision.",
+      "saveDraft": "Gem kladde",
+      "selectRequired": "Vælg en provisionsmodel, før du gemmer.",
+      "saveBlocked": "Kladden for fremtidige køb kunne ikke gemmes. Eksisterende godkendte vilkår ændres ikke.",
+      "draftSaved": "Kladde for fremtidige køb er gemt.",
+      "loadFailed": "Indstillingerne for fremtidige køb kunne ikke indlæses. Prøv igen.",
+      "economicInactive": "Ikke aktiveret",
+      "economicActive": "Aktiveret"
     }
   }
 }

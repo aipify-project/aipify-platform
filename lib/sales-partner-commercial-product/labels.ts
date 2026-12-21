@@ -594,6 +594,55 @@ export type SalesPartnerCommercialLabels = {
   sellerCommissionTermsRecruitmentReady: string;
   sellerCommissionTermsFinancialSeparation: string;
   sellerCommissionTermsProductsLink: string;
+  futurePurchaseTitle: string;
+  futurePurchaseSubtitle: string;
+  futurePurchaseKeepExisting: string;
+  futurePurchaseModelLegend: string;
+  futurePurchaseModelLabels: Record<
+    | "first_qualifying_purchase_only"
+    | "new_products_and_subscriptions"
+    | "all_qualifying_purchases"
+    | "valid_seller_link_only",
+    string
+  >;
+  futurePurchaseModelBodies: Record<
+    | "first_qualifying_purchase_only"
+    | "new_products_and_subscriptions"
+    | "all_qualifying_purchases"
+    | "valid_seller_link_only",
+    string
+  >;
+  futurePurchaseStatusPublished: string;
+  futurePurchaseStatusDraft: string;
+  futurePurchaseStatusNotConfigured: string;
+  futurePurchaseStatusInvalid: string;
+  futurePurchaseInvalidBody: string;
+  futurePurchaseWriterPendingTitle: string;
+  futurePurchaseWriterPendingBody: string;
+  futurePurchaseDurationBody: string;
+  futurePurchaseDurationNotConfigured: string;
+  futurePurchaseDurationOpenEnded: string;
+  futurePurchaseDurationValue: string;
+  futurePurchaseDurationValueLabel: string;
+  futurePurchaseDurationUnitLabel: string;
+  futurePurchaseDurationStartLabel: string;
+  futurePurchaseDurationOpenEndedLabel: string;
+  futurePurchaseDurationUnits: Record<"day" | "month" | "year", string>;
+  futurePurchaseDurationStarts: Record<
+    "established_relation" | "first_qualifying_purchase",
+    string
+  >;
+  futurePurchaseRenewalNone: string;
+  futurePurchaseRenewalConfigured: string;
+  futurePurchaseRenewalLabel: string;
+  futurePurchaseRatesStayOnProducts: string;
+  futurePurchaseSaveDraft: string;
+  futurePurchaseSelectRequired: string;
+  futurePurchaseSaveBlocked: string;
+  futurePurchaseDraftSaved: string;
+  futurePurchaseLoadFailed: string;
+  futurePurchaseEconomicInactive: string;
+  futurePurchaseEconomicActive: string;
   sellerCommissionTermsPublishedTitle: string;
   sellerCommissionTermsPublishedBody: string;
   sellerCommissionTermsVersionLabel: string;
@@ -1916,6 +1965,101 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
       `${NS}.sellerCommissionTerms.financialSeparation`,
     ),
     sellerCommissionTermsProductsLink: t(`${NS}.sellerCommissionTerms.productsLink`),
+    futurePurchaseTitle: t(`${NS}.futurePurchaseCommission.title`),
+    futurePurchaseSubtitle: t(`${NS}.futurePurchaseCommission.subtitle`),
+    futurePurchaseKeepExisting: t(`${NS}.futurePurchaseCommission.keepExisting`),
+    futurePurchaseModelLegend: t(`${NS}.futurePurchaseCommission.modelLegend`),
+    futurePurchaseModelLabels: {
+      first_qualifying_purchase_only: t(
+        `${NS}.futurePurchaseCommission.models.first_qualifying_purchase_only.label`,
+      ),
+      new_products_and_subscriptions: t(
+        `${NS}.futurePurchaseCommission.models.new_products_and_subscriptions.label`,
+      ),
+      all_qualifying_purchases: t(
+        `${NS}.futurePurchaseCommission.models.all_qualifying_purchases.label`,
+      ),
+      valid_seller_link_only: t(
+        `${NS}.futurePurchaseCommission.models.valid_seller_link_only.label`,
+      ),
+    },
+    futurePurchaseModelBodies: {
+      first_qualifying_purchase_only: t(
+        `${NS}.futurePurchaseCommission.models.first_qualifying_purchase_only.body`,
+      ),
+      new_products_and_subscriptions: t(
+        `${NS}.futurePurchaseCommission.models.new_products_and_subscriptions.body`,
+      ),
+      all_qualifying_purchases: t(
+        `${NS}.futurePurchaseCommission.models.all_qualifying_purchases.body`,
+      ),
+      valid_seller_link_only: t(
+        `${NS}.futurePurchaseCommission.models.valid_seller_link_only.body`,
+      ),
+    },
+    futurePurchaseStatusPublished: t(`${NS}.futurePurchaseCommission.statusPublished`),
+    futurePurchaseStatusDraft: t(`${NS}.futurePurchaseCommission.statusDraft`),
+    futurePurchaseStatusNotConfigured: t(
+      `${NS}.futurePurchaseCommission.statusNotConfigured`,
+    ),
+    futurePurchaseStatusInvalid: t(`${NS}.futurePurchaseCommission.statusInvalid`),
+    futurePurchaseInvalidBody: t(`${NS}.futurePurchaseCommission.invalidBody`),
+    futurePurchaseWriterPendingTitle: t(
+      `${NS}.futurePurchaseCommission.writerPendingTitle`,
+    ),
+    futurePurchaseWriterPendingBody: t(
+      `${NS}.futurePurchaseCommission.writerPendingBody`,
+    ),
+    futurePurchaseDurationBody: t(`${NS}.futurePurchaseCommission.durationBody`),
+    futurePurchaseDurationNotConfigured: t(
+      `${NS}.futurePurchaseCommission.durationNotConfigured`,
+    ),
+    futurePurchaseDurationOpenEnded: t(
+      `${NS}.futurePurchaseCommission.durationOpenEnded`,
+    ),
+    futurePurchaseDurationValue: t(`${NS}.futurePurchaseCommission.durationValue`),
+    futurePurchaseDurationValueLabel: t(
+      `${NS}.futurePurchaseCommission.durationValueLabel`,
+    ),
+    futurePurchaseDurationUnitLabel: t(
+      `${NS}.futurePurchaseCommission.durationUnitLabel`,
+    ),
+    futurePurchaseDurationStartLabel: t(
+      `${NS}.futurePurchaseCommission.durationStartLabel`,
+    ),
+    futurePurchaseDurationOpenEndedLabel: t(
+      `${NS}.futurePurchaseCommission.durationOpenEndedLabel`,
+    ),
+    futurePurchaseDurationUnits: {
+      day: t(`${NS}.futurePurchaseCommission.durationUnits.day`),
+      month: t(`${NS}.futurePurchaseCommission.durationUnits.month`),
+      year: t(`${NS}.futurePurchaseCommission.durationUnits.year`),
+    },
+    futurePurchaseDurationStarts: {
+      established_relation: t(
+        `${NS}.futurePurchaseCommission.durationStarts.established_relation`,
+      ),
+      first_qualifying_purchase: t(
+        `${NS}.futurePurchaseCommission.durationStarts.first_qualifying_purchase`,
+      ),
+    },
+    futurePurchaseRenewalNone: t(`${NS}.futurePurchaseCommission.renewalNone`),
+    futurePurchaseRenewalConfigured: t(
+      `${NS}.futurePurchaseCommission.renewalConfigured`,
+    ),
+    futurePurchaseRenewalLabel: t(`${NS}.futurePurchaseCommission.renewalLabel`),
+    futurePurchaseRatesStayOnProducts: t(
+      `${NS}.futurePurchaseCommission.ratesStayOnProducts`,
+    ),
+    futurePurchaseSaveDraft: t(`${NS}.futurePurchaseCommission.saveDraft`),
+    futurePurchaseSelectRequired: t(`${NS}.futurePurchaseCommission.selectRequired`),
+    futurePurchaseSaveBlocked: t(`${NS}.futurePurchaseCommission.saveBlocked`),
+    futurePurchaseDraftSaved: t(`${NS}.futurePurchaseCommission.draftSaved`),
+    futurePurchaseLoadFailed: t(`${NS}.futurePurchaseCommission.loadFailed`),
+    futurePurchaseEconomicInactive: t(
+      `${NS}.futurePurchaseCommission.economicInactive`,
+    ),
+    futurePurchaseEconomicActive: t(`${NS}.futurePurchaseCommission.economicActive`),
     sellerCommissionTermsPublishedTitle: t(`${NS}.sellerCommissionTerms.publishedTitle`),
     sellerCommissionTermsPublishedBody: t(`${NS}.sellerCommissionTerms.publishedBody`),
     sellerCommissionTermsVersionLabel: t(`${NS}.sellerCommissionTerms.versionLabel`),

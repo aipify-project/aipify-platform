@@ -162,6 +162,9 @@ export function SellerCommissionTermsViewerPanel({ labels, locale = "en" }: Prop
         <p className="text-sm text-[color:var(--aipify-text-secondary)]">
           {labels.sellerCommissionTermsViewerSubtitle}
         </p>
+        <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+          {labels.futurePurchaseKeepExisting}
+        </p>
       </header>
 
       {notice ? (
