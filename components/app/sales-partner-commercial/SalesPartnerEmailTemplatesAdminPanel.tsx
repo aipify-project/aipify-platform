@@ -68,6 +68,13 @@ import {
 } from "@/lib/email-studio";
 import { resolveEmailStudioCompanyIdentity } from "@/lib/email-studio/company-identity";
 import { getCustomerActiveLocaleDefinitions } from "@/lib/i18n/customer-active-locale-registry";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
+
+type StudioLocaleOption = {
+  locale: string;
+  nativeLabel: string;
+  flagSrc: string | null;
+};
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -96,11 +103,24 @@ function updateSectionContent(
   );
 }
 
+function localizedTemplateField(map: Record<string, string>, locale: string): string {
+  return (map[locale] ?? "").trim();
+}
+
 export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) {
   const studio = labels.emailStudio;
   const merchantTemplates = useMemo(() => listMerchantProgramEmailTemplates(), []);
-  const localeDefs = useMemo(() => getCustomerActiveLocaleDefinitions(), []);
-  const localeCounts = useMemo(() => buildEmailStudioLibraryLocaleCounts(), []);
+  const [localeDefs, setLocaleDefs] = useState<StudioLocaleOption[]>(() =>
+    getCustomerActiveLocaleDefinitions().map((def) => ({
+      locale: def.locale,
+      nativeLabel: def.nativeLabel,
+      flagSrc: def.flagSrc,
+    })),
+  );
+  const localeCounts = useMemo(
+    () => buildEmailStudioLibraryLocaleCounts(localeDefs.map((def) => def.locale)),
+    [localeDefs],
+  );
   const [mode, setMode] = useState<StudioMode>("library");
   const [selected, setSelected] = useState(merchantTemplates[0]?.key ?? "");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
@@ -127,6 +147,23 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     Array<{ id: string; versionStatus: string; revision: string; subject: string; updatedAt: string }>
   >([]);
   const [restoreConfirmOpen, setRestoreConfirmOpen] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      setLocaleDefs(
+        locales.map((row) => ({
+          locale: row.id,
+          nativeLabel: row.nativeName,
+          flagSrc: row.flagSrc,
+        })),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -174,8 +211,7 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
     return byLocale.filter((row) => {
       if (categoryFilter !== "all" && row.category !== categoryFilter) return false;
       if (!q) return true;
-      const subject =
-        row.defaultSubject[locale] ?? row.defaultSubject.en ?? row.key;
+      const subject = localizedTemplateField(row.defaultSubject, locale) || row.key;
       return (
         subject.toLowerCase().includes(q) ||
         row.category.toLowerCase().includes(q) ||
@@ -439,8 +475,19 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
           senderDisplayName: branding?.senderDisplayName ?? companyDisplayName,
           customFromAllowed: Boolean(branding?.customFromAllowed),
           domainVerified: Boolean(branding?.customFromAllowed),
-          programLocales: branding?.programLocales ?? ["en"],
-          defaultLocale: branding?.defaultLocale ?? "en",
+          programLocales:
+            branding?.programLocales?.length
+              ? branding.programLocales
+              : localeDefs.map((def) => def.locale),
+          defaultLocale:
+            branding?.defaultLocale &&
+            (branding.programLocales ?? localeDefs.map((def) => def.locale)).includes(
+              branding.defaultLocale,
+            )
+              ? branding.defaultLocale
+              : localeDefs.some((def) => def.locale === locale)
+                ? locale
+                : localeDefs[0]?.locale ?? locale,
           socialLinks: branding?.socialLinks ?? [],
           logoPath: intentJson.path,
           logoMime: intentJson.mime,
@@ -651,9 +698,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
               <div className="min-w-0 space-y-1">
                 <h2 className="text-xl font-semibold tracking-tight">{studio.title}</h2>
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                  {template.defaultSubject[draft.locale] ??
-                    template.defaultSubject.en ??
-                    studio.title}
+                  {localizedTemplateField(template.defaultSubject, draft.locale) ||
+                    studio.missingTranslation}
                 </p>
               </div>
             </div>
@@ -702,8 +748,10 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                       : "border border-[color:var(--aipify-border)] bg-white"
                   }`}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={def.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                  {def.flagSrc ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={def.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                  ) : null}
                   <span>{def.nativeLabel}</span>
                 </button>
               );
@@ -1350,7 +1398,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 <dt className="text-xs uppercase tracking-wide text-[color:var(--aipify-text-muted)]">
                   {studio.previewSubject}
                 </dt>
-                <dd className="font-medium">{preview && preview.ok ? preview.subject : draft.subject}</dd>
+                <dd className="font-medium">
+                  {preview && preview.ok
+                    ? preview.subject
+                    : draft.subject || studio.missingTranslation}
+                </dd>
               </div>
             </dl>
 
@@ -1369,7 +1421,11 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 />
               )
             ) : (
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.retry}</p>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {preview && !preview.ok && preview.reason === "missing_locale_copy"
+                  ? studio.missingTranslation
+                  : labels.retry}
+              </p>
             )}
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{studio.syntheticNote}</p>
           </section>
@@ -1587,8 +1643,10 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                         : "border border-[color:var(--aipify-border)] bg-white hover:border-[color:var(--aipify-companion-purple)]/40"
                     }`}
                   >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={def?.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                    {def?.flagSrc ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={def.flagSrc} alt="" className="h-3.5 w-5 rounded-sm object-cover" />
+                    ) : null}
                     <span>{def?.nativeLabel ?? row.localeId}</span>
                     <span className="rounded-md bg-[color:var(--aipify-surface-muted)] px-1.5 py-0.5 text-xs tabular-nums text-[color:var(--aipify-text-muted)]">
                       {studio.localeCount.replace("{count}", String(row.catalogAvailable))}
@@ -1627,9 +1685,8 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                     }`}
                   >
                     <span className="font-medium">
-                      {row.defaultSubject[locale] ??
-                        row.defaultSubject.en ??
-                        studio.title}
+                      {localizedTemplateField(row.defaultSubject, locale) ||
+                        studio.missingTranslation}
                     </span>
                     <span className="text-xs text-[color:var(--aipify-text-muted)]">
                       {row.required ? studio.required : studio.optional}
@@ -1664,10 +1721,12 @@ export function SalesPartnerEmailTemplatesAdminPanel({ labels, locale }: Props) 
                 </div>
               </dl>
               <p className="text-sm font-semibold">
-                {template.defaultSubject[locale] ?? template.defaultSubject.en}
+                {localizedTemplateField(template.defaultSubject, locale) ||
+                  studio.missingTranslation}
               </p>
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {template.defaultIntro[locale] ?? template.defaultIntro.en}
+                {localizedTemplateField(template.defaultIntro, locale) ||
+                  studio.missingTranslation}
               </p>
               <button
                 type="button"

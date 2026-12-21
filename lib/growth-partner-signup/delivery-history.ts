@@ -18,7 +18,8 @@ export type SellerEmailDeliveryStatus =
   | "rate_limited"
   | "no_recipients"
   | "not_attempted"
-  | "recorded";
+  | "recorded"
+  | "locale_unavailable";
 
 export type SellerEmailDeliveryEvent = {
   kind: SellerEmailDeliveryKind;

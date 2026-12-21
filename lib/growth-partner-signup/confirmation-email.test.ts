@@ -5,11 +5,27 @@ import {
   resolveGpSellerEmailLocale,
 } from "./confirmation-email";
 
-test("resolveGpSellerEmailLocale falls back to en", () => {
+test("resolveGpSellerEmailLocale keeps stored well-formed locales", () => {
   assert.equal(resolveGpSellerEmailLocale("no"), "no");
   assert.equal(resolveGpSellerEmailLocale("nb-NO"), "no");
-  assert.equal(resolveGpSellerEmailLocale("xx"), "en");
+  assert.equal(resolveGpSellerEmailLocale("de"), "de");
+  assert.equal(resolveGpSellerEmailLocale("de-DE"), "de");
+  assert.equal(resolveGpSellerEmailLocale("xx"), "xx");
+  assert.equal(resolveGpSellerEmailLocale("not a locale"), "en");
   assert.equal(resolveGpSellerEmailLocale(null), "en");
+});
+
+test("missing seller email copy fails closed instead of sending unmarked English", () => {
+  assert.throws(
+    () =>
+      renderGpSellerConfirmationEmail("application_approved", "de", {
+        name: "Alex Example",
+        recruitingCompany: "Aipify Group AS",
+        applicationReference: "AIP-000099",
+        status: "approved",
+      }),
+    /locale_unavailable/,
+  );
 });
 
 test("application_received email is honest and includes friendly reference", () => {
@@ -44,6 +60,7 @@ test("decision emails stay localized in active seller locales", () => {
       });
       assert.notEqual(rendered.subject, english[kind]);
       assert.doesNotMatch(rendered.subject, /Your Aipify seller application was approved|Update on your Aipify seller application|Additional information needed/);
+      assert.doesNotMatch(rendered.text, /Application status:|Approved|Rejected|Pending/);
     }
   }
 });

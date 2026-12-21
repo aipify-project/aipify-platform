@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { ProductOfAipifyFooter } from "@/components/branding/ProductOfAipifyFooter";
-import { CORE_LOCALES } from "@/lib/i18n/config";
+import { getCustomerActiveLocaleDefinitions } from "@/lib/i18n/customer-active-locale-registry";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
 import {
   defaultSalesPartnerWhiteLabel,
   validateSalesPartnerWhiteLabel,
 } from "@/lib/sales-partner-commercial-product/white-label";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
+
+function bootstrapProgramLocales(): string[] {
+  return getCustomerActiveLocaleDefinitions().map((def) => def.locale);
+}
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -32,6 +37,9 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
   const [writesActivated, setWritesActivated] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [programLocales, setProgramLocales] = useState<string[]>(() => bootstrapProgramLocales());
+  const [defaultLocale, setDefaultLocale] = useState(defaults.defaultLocale);
+  const persistedLocalesRef = useRef(false);
 
   async function loadBranding(opts?: { keepSavedNotice?: boolean }) {
     setLoading(true);
@@ -51,6 +59,8 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
           replyToEmail?: string | null;
           termsUrl?: string | null;
           privacyUrl?: string | null;
+          programLocales?: string[];
+          defaultLocale?: string;
         };
         persisted?: boolean;
         writesActivated?: boolean;
@@ -69,6 +79,14 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       setReplyToEmail(data.branding.replyToEmail ?? "");
       setTermsUrl(data.branding.termsUrl ?? "");
       setPrivacyUrl(data.branding.privacyUrl ?? "");
+      const loadedLocales = Array.isArray(data.branding.programLocales)
+        ? data.branding.programLocales.map((value) => value.trim()).filter(Boolean)
+        : [];
+      persistedLocalesRef.current = data.persisted === true && loadedLocales.length > 0;
+      if (persistedLocalesRef.current) setProgramLocales(loadedLocales);
+      if (data.branding.defaultLocale?.trim()) {
+        setDefaultLocale(data.branding.defaultLocale.trim());
+      }
       setPersisted(data.persisted === true);
       setWritesActivated(data.writesActivated === true);
       if (data.writesActivated === false || data.notice === "branding_writer_not_activated") {
@@ -94,6 +112,19 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      if (!persistedLocalesRef.current) {
+        setProgramLocales(locales.map((row) => row.id));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   async function onSave() {
     if (saving || !writesActivated) return;
     const result = validateSalesPartnerWhiteLabel({
@@ -108,8 +139,10 @@ export function SalesPartnerBrandingSettingsPanel({ labels }: Props) {
       privacyUrl: privacyUrl || null,
       customFromAllowed: false,
       domainVerified: false,
-      programLocales: [...CORE_LOCALES],
-      defaultLocale: "en",
+      programLocales,
+      defaultLocale: programLocales.includes(defaultLocale)
+        ? defaultLocale
+        : programLocales[0] ?? defaultLocale,
       allowRemoveVendorAttribution: false,
     });
     if (!result.ok) {

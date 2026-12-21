@@ -51,6 +51,33 @@ Merge 982602dd650a3326a1dfcbb6909bea24a82ebfbe is contained in later Production-
 Both Vercel projects completed on that successor SHA.
 Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact and support requests 307 to login; aipify.ai 200.
 
+#1386 LIVE
+Merge 70cf003a04e0649b31ebd70c7cd604f03c68acc1 is contained in Production-ready main SHA 9c26bdc07771c3bb7cca05b5355e53c7029a3230.
+Both Vercel projects completed on that successor SHA. The merge SHA itself was superseded before Ready.
+Unauthenticated Production: active-locales, academy languages, and Knowledge Center locales 401; seller contact, support requests, and seller messages 307 to login; aipify.ai and app.aipify.ai 200.
+Production remaining SQL preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present, support paid gate present.
+
+ORDINARY CONTINUATION WHILE PRODUCTION BUILT
+Seller decision and confirmation mail keep a stored well-formed recipient locale and fail closed when localized copy is missing.
+Swedish, Danish, Polish, Ukrainian, and Spanish seller mail status labels are localized.
+Support inbox, create, and detail open Kompis with page context. Seller message empty states open Kompis with the messages title.
+APP email studio and recruitment settings load Global Language Center active locales, with bootstrap fallback when the catalog is unavailable.
+Recruitment preview keeps a well-formed content locale and does not coerce it back to the bootstrap seven.
+Partner communications copy is localized in no/sv/da/pl/uk/es and no longer uses Growth Partner access wording.
+Seller application status opens Kompis with the visible application context.
+Email studio drafts keep missing locale copy empty instead of filling unmarked English.
+Seller system email rendering fails closed when the requested locale copy is missing.
+APP email studio library and preview show missing translation instead of unmarked English copy.
+Free APP welcome, personal workspace, and Kompis Bedrift help open Kompis with the visible page title.
+Merchant seller message email preview keeps Spanish copy and fails closed when the requested locale copy is missing.
+APP Knowledge Center opens Kompis with the article title or the Knowledge Center page title.
+Seller branding save keeps persisted program locales and loads Global Language Center locales instead of writing a hardcoded core list.
+Support customer mail, intake confirmation, and reply subjects follow the recipient locale and fail closed when localized copy is missing. Support send gates stay closed.
+Guest reply page titles follow ticket locale when Core returns a locale hint; otherwise the visitor language is kept.
+Recruitment settings keep a well-formed operator locale instead of coercing it to English.
+Email studio logo save keeps persisted program locales and does not rewrite missing branding to English-only.
+Seller invite rendering fails closed when greeting copy is missing and does not send a blank greeting.
+
 NOT DONE
 Authenticated E2E
 Production apply of Staging-first SQL

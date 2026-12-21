@@ -392,7 +392,7 @@ export function PartnersMessagesCenterPanel({ labels, locale }: Props) {
           <button
             type="button"
             className="mt-3 inline-flex min-h-[44px] items-center rounded-xl border border-aipify-border bg-white px-4 py-2 text-sm font-semibold text-aipify-text hover:border-aipify-companion/35 focus:outline-none focus-visible:ring-2 focus-visible:ring-aipify-focus"
-            onClick={() => dispatchOpenKompis(labels.askKompis)}
+            onClick={() => dispatchOpenKompis(`${labels.askKompis}: ${labels.title}`)}
           >
             {labels.askKompis}
           </button>

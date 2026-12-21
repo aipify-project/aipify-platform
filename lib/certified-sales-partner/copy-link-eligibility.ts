@@ -18,7 +18,7 @@ import { isCompanyAcademyProductKey } from "./academy/product-key";
 import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES } from "./partner-overview";
 import { resolveCspProductDestination } from "./attribution-policy";
 import { evaluateSalesLinkGates, type CspParsedOverview } from "./partner-overview";
-import { CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
+import { CSP_CATALOG_PRODUCT_KEYS, CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
 import type { CspSalesLinkGate } from "./academy-quiz";
 
 export const CSP_COPY_LINK_BLOCK_REASONS = [
@@ -39,6 +39,32 @@ export type CspCopyLinkEligibility = {
   /** Direct training/certification link when certification is missing or revoked. */
   certificationHref: string | null;
 };
+
+function normalizeProductKey(value: string | null | undefined): string {
+  return String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/-/g, "_");
+}
+
+/**
+ * Copy-link eligibility keys follow Core published products, plus the static
+ * orientation catalog. Sales Partner stays omitted until Core lists it.
+ */
+export function listCspCopyLinkEligibilityProductKeys(
+  overview: CspParsedOverview,
+): string[] {
+  const keys = new Set<string>();
+  for (const key of CSP_CATALOG_PRODUCT_KEYS) {
+    const normalized = normalizeProductKey(key);
+    if (normalized) keys.add(normalized);
+  }
+  for (const product of overview.products) {
+    const normalized = normalizeProductKey(product.productKey);
+    if (normalized) keys.add(normalized);
+  }
+  return [...keys];
+}
 
 export function evaluateCspCopyLinkEligibility(
   overview: CspParsedOverview,

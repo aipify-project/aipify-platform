@@ -1,14 +1,13 @@
 /**
  * Presentation-layer locale versions for one merchant recruitment identity.
  * Shared program identity stays on RecruitmentLandingDraft; localizable fields
- * are keyed by Locale. Persistence / publish remains Agent 4 Core contract.
+ * are keyed by locale id. Persistence / publish remains Agent 4 Core contract.
  */
 
 import {
   CUSTOMER_ACTIVE_LOCALE_ORDER,
   type CustomerActiveLocale,
 } from "@/lib/i18n/customer-active-locale-registry";
-import type { Locale } from "@/lib/i18n/config";
 
 export type RecruitmentLocaleContent = {
   programDisplayName: string;
@@ -21,9 +20,9 @@ export type RecruitmentLocaleContent = {
   status: "draft" | "published";
 };
 
-export type RecruitmentLocaleVersionMap = Partial<Record<Locale, RecruitmentLocaleContent>>;
+export type RecruitmentLocaleVersionMap = Partial<Record<string, RecruitmentLocaleContent>>;
 
-/** Editable recruitment content locales — dynamic customer-active registry only. */
+/** Bootstrap editable recruitment locales until Global Language Center metadata loads. */
 export const RECRUITMENT_EDITABLE_LOCALES: readonly CustomerActiveLocale[] =
   CUSTOMER_ACTIVE_LOCALE_ORDER;
 

@@ -8,6 +8,7 @@ import {
   isCspLinkCode,
   resolveCspProductDestination,
 } from "./attribution-policy";
+import { resolveConfiguredProductDisplayName } from "./academy/product-labels";
 import { CSP_CATALOG_PRODUCTS } from "./product-catalog-display";
 import { pickLocale } from "./academy/types";
 
@@ -52,24 +53,55 @@ export function buildCspPublicReferralProductCards(input: {
   const channel = (input.channel ?? "referral_link").trim() || "referral_link";
   const locale = input.locale ?? "en";
   const cards: PublicReferralProductCard[] = [];
+  const seen = new Set<string>();
+
+  const pushCard = (productKey: string, title: string, description: string, imagePath: string | null) => {
+    if (!productKey || seen.has(productKey)) return;
+    if (resolveCspProductDestination(productKey) === null) return;
+    const href = buildCspPublicLinkPath({
+      code: input.code,
+      productKey,
+      channel,
+    });
+    if (!href || !title) return;
+    seen.add(productKey);
+    cards.push({
+      productKey,
+      title,
+      description,
+      href,
+      imagePath,
+    });
+  };
 
   for (const product of CSP_CATALOG_PRODUCTS) {
     if (product.future || !product.sellable) continue;
     if (!allowed.has(product.key)) continue;
-    if (resolveCspProductDestination(product.key) === null) continue;
-    const href = buildCspPublicLinkPath({
-      code: input.code,
-      productKey: product.key,
-      channel,
-    });
-    if (!href) continue;
-    cards.push({
-      productKey: product.key,
-      title: pickLocale(product.title, locale),
-      description: pickLocale(product.description, locale),
-      href,
-      imagePath: product.imagePath,
-    });
+    pushCard(
+      product.key,
+      pickLocale(product.title, locale),
+      pickLocale(product.description, locale),
+      product.imagePath,
+    );
+  }
+
+  for (const productKey of allowed) {
+    if (seen.has(productKey)) continue;
+    const catalogKey = productKey === "sales_partner_commercial" ? "sales_partner" : productKey;
+    const catalog = CSP_CATALOG_PRODUCTS.find((product) => product.key === catalogKey);
+    if (catalog) {
+      if (catalog.future || !catalog.sellable) continue;
+      pushCard(
+        productKey,
+        pickLocale(catalog.title, locale),
+        pickLocale(catalog.description, locale),
+        catalog.imagePath,
+      );
+      continue;
+    }
+    const title = resolveConfiguredProductDisplayName(productKey, locale);
+    if (!title) continue;
+    pushCard(productKey, title, title, null);
   }
   return cards;
 }

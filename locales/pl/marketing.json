@@ -2025,13 +2025,13 @@
     }
   },
   "guestReply": {
-    "title": "Odpowiedź do Aipify Support",
+    "title": "Odpowiedź do obsługi klienta Aipify",
     "subtitle": "Wyślij bezpieczną odpowiedź w tej sprawie. Ta strona nie tworzy nowej sprawy.",
     "ticketLabel": "Zgłoszenie",
     "message": "Twoja wiadomość",
     "submit": "Wyślij odpowiedź",
     "submitting": "Wysyłanie…",
-    "success": "Twoja odpowiedź została zarejestrowana. Support może kontynuować tę samą sprawę.",
+    "success": "Twoja odpowiedź została zarejestrowana. Obsługa klienta może kontynuować tę samą sprawę.",
     "errorGeneric": "Nie udało się wysłać odpowiedzi. Spróbuj ponownie wkrótce.",
     "errorUnavailable": "Ten bezpieczny link odpowiedzi jest teraz niedostępny.",
     "errorExpired": "Ten bezpieczny link odpowiedzi wygasł lub został unieważniony.",

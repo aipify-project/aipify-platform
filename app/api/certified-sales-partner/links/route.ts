@@ -8,10 +8,12 @@ import {
   parsePartnerOverview,
   resolveCspProductDestination,
 } from "@/lib/certified-sales-partner";
-import { evaluateCspCopyLinkEligibility } from "@/lib/certified-sales-partner/copy-link-eligibility";
+import {
+  evaluateCspCopyLinkEligibility,
+  listCspCopyLinkEligibilityProductKeys,
+} from "@/lib/certified-sales-partner/copy-link-eligibility";
 import { loadOwnLinkVisitCounts, type CspLinkStatsClient } from "@/lib/certified-sales-partner/partner-link-stats";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
-import { CSP_CATALOG_PRODUCT_KEYS } from "@/lib/certified-sales-partner/product-catalog-display";
 import { requireApprovedCspOperationalSessionAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
@@ -54,7 +56,7 @@ export async function GET() {
           visits: counts && l.id ? (counts.get(l.id) ?? 0) : null,
         })),
       eligibility: Object.fromEntries(
-        CSP_CATALOG_PRODUCT_KEYS.map((key) => {
+        listCspCopyLinkEligibilityProductKeys(view.overview).map((key) => {
           const e = evaluateCspCopyLinkEligibility(view.overview, key);
           return [key, { allowed: e.allowed, reason: e.reason }];
         }),

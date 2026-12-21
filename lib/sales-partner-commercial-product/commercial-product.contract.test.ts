@@ -16,6 +16,7 @@ import {
   validateSalesPartnerWhiteLabel,
   salesPartnerEmailSendGates,
 } from "./index";
+import { resolveSellerInviteGreeting } from "./email-i18n";
 import { SALES_PARTNER_COMMERCIAL_LICENSE_FOUNDATION } from "@/lib/sales-partner-commercial-license";
 
 assert.equal(SALES_PARTNER_COMMERCIAL_EMAIL_SEND_ACTIVATED, false);
@@ -75,5 +76,41 @@ if (rendered.ok) {
   assert.match(rendered.plainText, /Product of Aipify/);
   assert.doesNotMatch(rendered.html, /<script/i);
 }
+
+const missingLocale = renderSalesPartnerSystemEmail({
+  templateKey: "partner_welcome",
+  locale: "de",
+  branding,
+  variables: { seller_name: "Alex" },
+  ctaHref: "/app/sales-partner",
+});
+assert.equal(missingLocale.ok, false);
+if (!missingLocale.ok) assert.equal(missingLocale.reason, "missing_locale_copy");
+
+assert.equal(resolveSellerInviteGreeting("no", "Alex"), "Hei Alex,");
+assert.equal(resolveSellerInviteGreeting("de", "Alex"), null);
+
+const inviteNo = renderSalesPartnerSystemEmail({
+  templateKey: "partner_invited",
+  locale: "no",
+  branding,
+  variables: { company: "Example Co" },
+  ctaHref: "/app/sales-partner/invite/accept",
+});
+assert.equal(inviteNo.ok, true);
+if (inviteNo.ok) {
+  assert.match(inviteNo.plainText, /Hei/);
+  assert.doesNotMatch(inviteNo.plainText, /^[\s]*\n/);
+}
+
+const inviteDe = renderSalesPartnerSystemEmail({
+  templateKey: "partner_invited",
+  locale: "de",
+  branding,
+  variables: { company: "Example Co", greeting: "" },
+  ctaHref: "/app/sales-partner/invite/accept",
+});
+assert.equal(inviteDe.ok, false);
+if (!inviteDe.ok) assert.equal(inviteDe.reason, "missing_locale_copy");
 
 console.log("sales-partner-commercial-product/commercial-product.contract.test.ts: ok");

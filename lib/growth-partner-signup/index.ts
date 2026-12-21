@@ -35,6 +35,7 @@ export {
   notifyGpAdminsOfNewApplication,
   renderGpSellerConfirmationEmail,
   resolveGpSellerEmailLocale,
+  hasGpSellerEmailCopy,
 } from "./confirmation-email";
 export {
   describeAdminNotifyConfiguration,

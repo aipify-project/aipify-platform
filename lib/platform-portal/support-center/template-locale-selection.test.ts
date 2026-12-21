@@ -30,11 +30,5 @@ assert.equal(
   fallbackActiveSupportTemplate(rows, "help_with_logging_in", "sv")?.body,
   "sv-active",
 );
-assert.equal(
-  fallbackActiveSupportTemplate(rows, "help_with_logging_in", "no")?.body,
-  "en-active",
-);
-assert.equal(
-  fallbackActiveSupportTemplate(rows, "help_with_logging_in", null)?.body,
-  "en-active",
-);
+assert.equal(fallbackActiveSupportTemplate(rows, "help_with_logging_in", "no"), null);
+assert.equal(fallbackActiveSupportTemplate(rows, "help_with_logging_in", null), null);

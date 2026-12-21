@@ -6,6 +6,7 @@ import {
   defaultSalesPartnerWhiteLabel,
   type SalesPartnerWhiteLabelBranding,
 } from "@/lib/sales-partner-commercial-product/white-label";
+import { resolveSellerInviteGreeting } from "@/lib/sales-partner-commercial-product/email-i18n";
 import { EMAIL_STUDIO_VARIABLES, type EmailStudioDraft } from "./types";
 import { assertAipifyFooterLocked, ensureDraftDesign } from "./sections";
 import {
@@ -82,11 +83,17 @@ export function previewEmailStudioDraft(
     secondaryColor: input.branding?.secondaryColor ?? design.headerBackground,
   };
 
+  const previewVariables = buildEmailStudioPreviewVariables(company);
+  const greeting = resolveSellerInviteGreeting(
+    draft.locale,
+    previewVariables.seller_name ?? "",
+  );
+  if (greeting) previewVariables.greeting = greeting;
   const rendered = renderSalesPartnerSystemEmail({
     templateKey: draft.templateKey,
     locale: draft.locale,
     branding,
-    variables: buildEmailStudioPreviewVariables(company),
+    variables: previewVariables,
     ctaHref: input.ctaHref ?? "/app/sales-partner",
     contentOverrides: {
       subject: draft.subject,

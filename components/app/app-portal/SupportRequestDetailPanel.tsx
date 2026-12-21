@@ -201,7 +201,10 @@ export function SupportRequestDetailPanel({
           primaryAction={{ label: labels.retry, onClick: () => void load() }}
         />
         <div className="flex justify-center">
-          <HomeKompisHelpButton label={labels.askKompis} />
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${labels.title}`}
+          />
         </div>
       </div>
     );
@@ -281,6 +284,10 @@ export function SupportRequestDetailPanel({
           </dl>
         </div>
         <div className="flex flex-wrap gap-2">
+          <HomeKompisHelpButton
+            label={labels.askKompis}
+            query={`${labels.askKompis}: ${req.title}`}
+          />
           {detail.can_manage && canReply && req.status !== "closed" && req.status !== "resolved" ? (
             <button
               type="button"
