@@ -78,6 +78,7 @@
     "sellerApplicantAccountType": "Solicitante de vendedor",
     "sellerAccountType": "Vendedor",
     "sellerStatusApproved": "Aprobado",
+    "sellerStatusCertificationRequired": "Aprobado – se requiere certificación",
     "sellerStatus": "Estado de vendedor:",
     "sellerCertification": "Certificación:",
     "sellerCertificationRemaining": "Pendiente",

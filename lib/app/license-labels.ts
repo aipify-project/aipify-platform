@@ -42,6 +42,7 @@ export function buildLicensePanelLabels(t: Translator) {
     sellerApplicantAccountType: t("shell.licenseSidebar.sellerApplicantAccountType"),
     sellerAccountType: t("shell.licenseSidebar.sellerAccountType"),
     sellerStatusApproved: t("shell.licenseSidebar.sellerStatusApproved"),
+    sellerStatusCertificationRequired: t("shell.licenseSidebar.sellerStatusCertificationRequired"),
     sellerStatus: t("shell.licenseSidebar.sellerStatus"),
     sellerCertification: t("shell.licenseSidebar.sellerCertification"),
     sellerCertificationRemaining: t("shell.licenseSidebar.sellerCertificationRemaining"),

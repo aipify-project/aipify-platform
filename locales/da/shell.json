@@ -78,6 +78,7 @@
     "sellerApplicantAccountType": "Sælgersøger",
     "sellerAccountType": "Sælger",
     "sellerStatusApproved": "Godkendt",
+    "sellerStatusCertificationRequired": "Godkendt – certificering kræves",
     "sellerStatus": "Sælgerstatus:",
     "sellerCertification": "Certificering:",
     "sellerCertificationRemaining": "Mangler",

@@ -78,6 +78,7 @@
     "sellerApplicantAccountType": "Seller applicant",
     "sellerAccountType": "Seller",
     "sellerStatusApproved": "Approved",
+    "sellerStatusCertificationRequired": "Approved – certification required",
     "sellerStatus": "Seller status:",
     "sellerCertification": "Certification:",
     "sellerCertificationRemaining": "Remaining",

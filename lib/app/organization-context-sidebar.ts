@@ -25,6 +25,7 @@ export type OrganizationContextSidebarLabels = {
   sellerApplicantAccountType: string;
   sellerAccountType: string;
   sellerStatusApproved: string;
+  sellerStatusCertificationRequired: string;
   sellerStatus: string;
   sellerCertification: string;
   sellerCertificationRemaining: string;
@@ -347,7 +348,11 @@ export function resolveSidebarOrganizationDisplay(input: {
     } else {
       planName = labels.sellerAccountType;
       statusLabel =
-        journey.stage === "blocked" ? labels.sellerStatusBlocked : labels.sellerStatusApproved;
+        journey.stage === "blocked"
+          ? labels.sellerStatusBlocked
+          : journey.stage === "approved_training" && !certificationComplete
+            ? labels.sellerStatusCertificationRequired
+            : labels.sellerStatusApproved;
       certificationLabel = certificationComplete
         ? labels.sellerCertificationComplete
         : labels.sellerCertificationRemaining;

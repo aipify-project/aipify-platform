@@ -65,6 +65,7 @@
     "sellerApplicantAccountType": "Kandydat na sprzedawcę",
     "sellerAccountType": "Sprzedawca",
     "sellerStatusApproved": "Zatwierdzony",
+    "sellerStatusCertificationRequired": "Zatwierdzony – wymagana certyfikacja",
     "sellerStatus": "Status sprzedawcy:",
     "sellerCertification": "Certyfikacja:",
     "sellerCertificationRemaining": "Pozostało",

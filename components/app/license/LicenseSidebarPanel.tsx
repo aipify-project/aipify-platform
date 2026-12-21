@@ -39,6 +39,7 @@ type LicenseSidebarPanelProps = {
     pulseLabel: string;
     sellerAccountType: string;
     sellerStatusApproved: string;
+    sellerStatusCertificationRequired: string;
     sellerStatus: string;
     sellerCertification: string;
     sellerCertificationRemaining: string;
@@ -111,6 +112,7 @@ export default function LicenseSidebarPanel({
       sellerApplicantAccountType: labels.sellerApplicantAccountType,
       sellerAccountType: labels.sellerAccountType,
       sellerStatusApproved: labels.sellerStatusApproved,
+      sellerStatusCertificationRequired: labels.sellerStatusCertificationRequired,
       sellerStatus: labels.sellerStatus,
       sellerCertification: labels.sellerCertification,
       sellerCertificationRemaining: labels.sellerCertificationRemaining,

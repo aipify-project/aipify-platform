@@ -115,6 +115,7 @@ type DashboardShellProps = {
     sellerApplicantAccountType: string;
     sellerAccountType: string;
     sellerStatusApproved: string;
+    sellerStatusCertificationRequired: string;
     sellerStatus: string;
     sellerCertification: string;
     sellerCertificationRemaining: string;

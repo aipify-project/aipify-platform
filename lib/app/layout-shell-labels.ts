@@ -41,6 +41,7 @@ export function buildLayoutLicensePanelLabels(t: Translator) {
     sellerApplicantAccountType: t(`${p}.sellerApplicantAccountType`),
     sellerAccountType: t(`${p}.sellerAccountType`),
     sellerStatusApproved: t(`${p}.sellerStatusApproved`),
+    sellerStatusCertificationRequired: t(`${p}.sellerStatusCertificationRequired`),
     sellerStatus: t(`${p}.sellerStatus`),
     sellerCertification: t(`${p}.sellerCertification`),
     sellerCertificationRemaining: t(`${p}.sellerCertificationRemaining`),

@@ -78,6 +78,7 @@
     "sellerApplicantAccountType": "Selgersøker",
     "sellerAccountType": "Selger",
     "sellerStatusApproved": "Godkjent",
+    "sellerStatusCertificationRequired": "Godkjent – sertifisering kreves",
     "sellerStatus": "Selgerstatus:",
     "sellerCertification": "Sertifisering:",
     "sellerCertificationRemaining": "Gjenstår",

@@ -31,6 +31,7 @@ const LABELS = {
   sellerApplicantAccountType: "Seller applicant",
   sellerAccountType: "Seller",
   sellerStatusApproved: "Approved",
+  sellerStatusCertificationRequired: "Approved – certification required",
   sellerStatus: "Seller status",
   sellerCertification: "Certification",
   sellerCertificationRemaining: "Remaining",
@@ -219,7 +220,7 @@ const approvedSellerDisplay = resolveSidebarOrganizationDisplay({
   personalSellerJourney: { stage: "approved_training", certificationStatus: "pending" },
 });
 assert.equal(approvedSellerDisplay.planName, LABELS.sellerAccountType);
-assert.equal(approvedSellerDisplay.statusLabel, LABELS.sellerStatusApproved);
+assert.equal(approvedSellerDisplay.statusLabel, LABELS.sellerStatusCertificationRequired);
 assert.equal(approvedSellerDisplay.certificationLabel, LABELS.sellerCertificationRemaining);
 assert.equal(approvedSellerDisplay.sellerJourneyActive, true);
 

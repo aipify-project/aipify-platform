@@ -78,6 +78,7 @@
     "sellerApplicantAccountType": "Säljarsökande",
     "sellerAccountType": "Säljare",
     "sellerStatusApproved": "Godkänd",
+    "sellerStatusCertificationRequired": "Godkänd – certifiering krävs",
     "sellerStatus": "Säljarstatus:",
     "sellerCertification": "Certifiering:",
     "sellerCertificationRemaining": "Återstår",

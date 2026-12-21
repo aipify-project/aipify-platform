@@ -65,6 +65,7 @@
     "sellerApplicantAccountType": "Кандидат у продавці",
     "sellerAccountType": "Продавець",
     "sellerStatusApproved": "Схвалено",
+    "sellerStatusCertificationRequired": "Схвалено – потрібна сертифікація",
     "sellerStatus": "Статус продавця:",
     "sellerCertification": "Сертифікація:",
     "sellerCertificationRemaining": "Залишилося",
