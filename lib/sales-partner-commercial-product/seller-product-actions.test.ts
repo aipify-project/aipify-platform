@@ -41,6 +41,8 @@ function row(partial: Partial<SellerSalesProductRow> = {}): SellerSalesProductRo
     commissionFrequencyKey: "one_time",
     commissionConfigured: true,
     commissionStatus: "configured",
+    currency: "NOK",
+    commissionZeroLabel: "",
     earningTrigger: "first_confirmed_payment",
     billingInterval: "month",
     variantKey: "standard",

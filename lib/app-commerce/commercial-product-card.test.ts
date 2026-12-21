@@ -26,6 +26,9 @@ assert.match(panelSrc, /sellerDetailHref/);
 assert.match(panelSrc, /view=seller/);
 assert.match(panelSrc, /sellerProductsColName/);
 assert.match(panelSrc, /sellerProductsColCommission/);
+assert.match(panelSrc, /sellerProductsColCommissionMonth/);
+assert.match(panelSrc, /sellerProductsColCommissionYear/);
+assert.match(panelSrc, /groupSellerSalesRowsForSelectedInterval/);
 assert.doesNotMatch(panelSrc, /data-seller-products-view="card"/);
 assert.doesNotMatch(panelSrc, /Aipify Voice/);
 
@@ -89,6 +92,9 @@ for (const loc of ["en", "no", "sv", "da", "pl", "uk", "es"] as const) {
     "colName",
     "colPrice",
     "colCommission",
+    "colCommissionMonth",
+    "colCommissionYear",
+    "noIntervalVariant",
     "colLink",
   ]) {
     assert.equal(typeof sp[key], "string", `${loc}.${key}`);
