@@ -858,9 +858,8 @@ assert.match(
   organizationKnowledgeSearchRoute,
   /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
 );
-assert.match(organizationKnowledgeSearchRoute, /missing_locale_copy/);
-assert.match(organizationKnowledgeSearchRoute, /filters: Record<string, unknown> = \{ language \}/);
-assert.doesNotMatch(organizationKnowledgeSearchRoute, /if \(language\) filters\.language = language/);
+assert.doesNotMatch(organizationKnowledgeSearchRoute, /missing_locale_copy/);
+assert.match(organizationKnowledgeSearchRoute, /if \(language\) filters\.language = language/);
 assert.doesNotMatch(organizationKnowledgeSearchRoute, /error\.message/);
 assert.match(knowledgeListRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
 assert.match(knowledgeArticleRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
