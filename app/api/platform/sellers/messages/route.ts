@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { guardPrivilegedPlatformApi } from "@/lib/auth/platform-server-access";
 import { callCspRpc, failClosedJson } from "@/lib/certified-sales-partner";
-import { isCspPartnerPortalStatusAllowed } from "@/lib/certified-sales-partner/partner-access";
+import { isCspPartnerMessagesInboxStatusAllowed } from "@/lib/certified-sales-partner/partner-access";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "invalid_payload" }, { status: 400, headers: NO_STORE });
     }
 
-    // Operational messaging targets approved/active portal partners only — not suspended.
+    // Recruiter inbox includes pending applicants. Sales rights stay closed.
     try {
       const admin = createServiceRoleClient();
       const { data: partner, error } = await admin
@@ -78,7 +78,7 @@ export async function POST(request: Request) {
       if (error || !partner) {
         return NextResponse.json({ found: false, error: "partner_not_found" }, { status: 404, headers: NO_STORE });
       }
-      if (!isCspPartnerPortalStatusAllowed(partner.status)) {
+      if (!isCspPartnerMessagesInboxStatusAllowed(partner.status)) {
         return NextResponse.json({ found: false, error: "partner_not_active" }, { status: 403, headers: NO_STORE });
       }
     } catch {

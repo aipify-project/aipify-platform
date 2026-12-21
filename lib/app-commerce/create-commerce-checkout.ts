@@ -13,11 +13,15 @@ import { evaluateProductSubscriptionCheckoutGate } from "./product-subscription-
 import { findPublishedOffer } from "./published-catalog";
 import { createCommerceStripeCheckoutSession } from "./stripe-commerce-session";
 import {
-  evaluateProductionStarterLiveBindingProof,
+  isProductionThreeProductPurchaseKey,
+  resolveProductionThreeProductLiveBinding,
+} from "./production-three-product-purchase";
+import {
   retrieveStripePriceProof,
   retrieveStripeProductProof,
-  SALES_PARTNER_STARTER_LIVE_BINDING,
+  SALES_PARTNER_STARTER_STRIPE_BINDING,
 } from "./stripe-retrieve";
+import { evaluateStripeLiveManifestPriceProof } from "./stripe-live-owner-price-manifest-v1";
 import type { AppCommerceCatalog, CommerceCheckoutResult } from "./types";
 
 export type CommerceCheckoutContext = {
@@ -126,14 +130,11 @@ export async function createAppCommerceCheckout(
         message: "Purchase is limited to one owner-authorized customer organization.",
       };
     }
-    if (
-      matched.product.productKey !== "sales_partner_commercial" ||
-      matched.price.offerId !== "sales_partner_commercial_starter_month_nok"
-    ) {
+    if (!isProductionThreeProductPurchaseKey(matched.product.productKey)) {
       return {
         ok: false,
         error: "offer_not_purchasable",
-        message: "Only Sales Partner Starter is authorized for the first Production purchase.",
+        message: "This product is not open for Production purchase.",
       };
     }
   }
@@ -147,12 +148,21 @@ export async function createAppCommerceCheckout(
         message: "Production purchase requires Stripe LIVE credentials.",
       };
     }
-    const live = SALES_PARTNER_STARTER_LIVE_BINDING;
-    if (matched.price.stripePriceId !== live.stripePriceId) {
+    const live = resolveProductionThreeProductLiveBinding({
+      productKey: matched.product.productKey,
+      stripePriceId: matched.price.stripePriceId,
+      amountMajor: matched.price.amount,
+      currency: matched.price.currency,
+      interval: matched.price.interval,
+    });
+    if (
+      !live?.stripePriceId ||
+      matched.price.stripePriceId === SALES_PARTNER_STARTER_STRIPE_BINDING.stripePriceId
+    ) {
       return {
         ok: false,
         error: "stripe_live_proof_failed",
-        message: "Published offer is not the authorized LIVE Starter price.",
+        message: "Published offer is not an authorized LIVE three-product price.",
       };
     }
     const priceProof = await retrieveStripePriceProof({
@@ -176,7 +186,14 @@ export async function createAppCommerceCheckout(
         message: "Production Stripe price retrieve failed.",
       };
     }
-    const productId = priceProof.price.productId ?? live.stripeProductId;
+    const productId = priceProof.price.productId;
+    if (!productId) {
+      return {
+        ok: false,
+        error: "stripe_live_proof_failed",
+        message: "Production Stripe price is missing a product binding.",
+      };
+    }
     const productProof = await retrieveStripeProductProof({
       productId,
       secret,
@@ -198,13 +215,17 @@ export async function createAppCommerceCheckout(
         message: "Production Stripe product retrieve failed.",
       };
     }
-    const evaluation = evaluateProductionStarterLiveBindingProof({
+    const evaluation = evaluateStripeLiveManifestPriceProof({
+      row: live,
       price: priceProof.price,
       product: productProof.product,
-      livePriceId: live.stripePriceId,
-      liveProductId: live.stripeProductId,
     });
-    if (!evaluation.ok) {
+    if (
+      !evaluation.ok ||
+      !productProof.product.livemode ||
+      !productProof.product.active ||
+      priceProof.price.productId !== productProof.product.id
+    ) {
       return {
         ok: false,
         error: "stripe_live_proof_failed",

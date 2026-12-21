@@ -111,6 +111,10 @@ export function AppPortalKnowledgePanel({
   const openCompanion = (prompt: string) => {
     dispatchOpenKompis(prompt);
   };
+  const companionPromptForArticle = (article: AppPublishedKnowledgeItem | null) => {
+    const title = article?.title?.trim();
+    return title ? `${labels.askCompanion}: ${title}` : labels.askCompanion;
+  };
 
   return (
     <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
@@ -122,7 +126,7 @@ export function AppPortalKnowledgePanel({
         <button
           type="button"
           className="inline-flex h-10 items-center rounded-lg bg-aipify-companion px-4 text-sm font-medium text-white"
-          onClick={() => openCompanion(labels.askCompanion)}
+          onClick={() => openCompanion(companionPromptForArticle(selected))}
         >
           {labels.askCompanion}
         </button>
@@ -246,6 +250,13 @@ export function AppPortalKnowledgePanel({
                 </p>
               ) : null}
               <p className="mt-3 text-sm leading-6 text-slate-700">{selected.summary}</p>
+              <button
+                type="button"
+                className="mt-4 inline-flex h-10 items-center rounded-lg bg-aipify-companion px-4 text-sm font-medium text-white"
+                onClick={() => openCompanion(companionPromptForArticle(selected))}
+              >
+                {labels.askCompanion}
+              </button>
             </article>
           ) : null}
           {!failed && !selected
@@ -269,12 +280,21 @@ export function AppPortalKnowledgePanel({
                           </p>
                         ) : null}
                         <p>{item.summary}</p>
-                        <Link
-                          href={`/app/support/knowledge/${encodeURIComponent(item.slug || item.id)}`}
-                          className="mt-3 inline-flex text-sm font-medium text-violet-700 hover:underline"
-                        >
-                          {labels.openArticle}
-                        </Link>
+                        <div className="mt-3 flex flex-wrap gap-3">
+                          <Link
+                            href={`/app/support/knowledge/${encodeURIComponent(item.slug || item.id)}`}
+                            className="inline-flex text-sm font-medium text-violet-700 hover:underline"
+                          >
+                            {labels.openArticle}
+                          </Link>
+                          <button
+                            type="button"
+                            className="inline-flex text-sm font-medium text-violet-700 hover:underline"
+                            onClick={() => openCompanion(companionPromptForArticle(item))}
+                          >
+                            {labels.askCompanion}
+                          </button>
+                        </div>
                       </div>
                     ) : null}
                   </article>
@@ -300,7 +320,7 @@ export function AppPortalKnowledgePanel({
           <button
             type="button"
             className="inline-flex h-10 items-center rounded-lg bg-aipify-companion px-4 text-sm font-medium text-white"
-            onClick={() => openCompanion(labels.askCompanion)}
+            onClick={() => openCompanion(companionPromptForArticle(selected))}
           >
             {labels.askCompanion}
           </button>

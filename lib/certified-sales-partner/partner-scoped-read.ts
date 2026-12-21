@@ -7,7 +7,10 @@
  * invoice, bank or customer-organisation data is selected for output.
  */
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { isCspPartnerPortalStatusAllowed } from "./partner-access";
+import {
+  isCspPartnerMessagesInboxStatusAllowed,
+  isCspPartnerPortalStatusAllowed,
+} from "./partner-access";
 
 export const CSP_PARTNER_LIST_LIMIT = 500;
 
@@ -251,6 +254,32 @@ export async function resolveCspPartnerScope(authUserId: string): Promise<CspPar
     const id = typeof data.id === "string" && data.id ? data.id : null;
     if (!id) return { ok: false, reason: "lookup_failed" };
     if (!isCspPartnerPortalStatusAllowed(data.status)) return { ok: false, reason: "partner_not_active" };
+    return { ok: true, partnerId: id, status: data.status };
+  } catch {
+    return { ok: false, reason: "lookup_failed" };
+  }
+}
+
+/**
+ * Message inbox scope. Pending applicants may reply on an existing own thread.
+ * Sales and materials stay on `resolveCspPartnerScope`.
+ */
+export async function resolveCspPartnerMessagesScope(authUserId: string): Promise<CspPartnerScope> {
+  if (!authUserId) return { ok: false, reason: "partner_not_found" };
+  try {
+    const admin = createServiceRoleClient();
+    const { data, error } = await admin
+      .from("csp_partner_profiles")
+      .select("id, status")
+      .eq("auth_user_id", authUserId)
+      .maybeSingle();
+    if (error) return { ok: false, reason: "lookup_failed" };
+    if (!data) return { ok: false, reason: "partner_not_found" };
+    const id = typeof data.id === "string" && data.id ? data.id : null;
+    if (!id) return { ok: false, reason: "lookup_failed" };
+    if (!isCspPartnerMessagesInboxStatusAllowed(data.status)) {
+      return { ok: false, reason: "partner_not_active" };
+    }
     return { ok: true, partnerId: id, status: data.status };
   } catch {
     return { ok: false, reason: "lookup_failed" };
