@@ -58,6 +58,12 @@ assert.ok(templates.length >= 10);
 
 const draft = createEmailStudioDraftFromTemplate(templates[0]!.key, "no", "NETTSTED_NAVN");
 assert.ok(draft);
+const missingLocaleDraft = createEmailStudioDraftFromTemplate(templates[0]!.key, "de", "NETTSTED_NAVN");
+assert.ok(missingLocaleDraft);
+assert.equal(missingLocaleDraft!.subject, "");
+assert.equal(missingLocaleDraft!.body, "");
+assert.equal(missingLocaleDraft!.ctaLabel, "");
+assert.notEqual(missingLocaleDraft!.subject, draft!.subject);
 assert.equal(draft!.templateKey, templates[0]!.key);
 assert.equal(draft!.versionStatus, "original");
 assert.equal(draft!.senderDisplayName, "Your company");

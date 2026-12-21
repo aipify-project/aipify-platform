@@ -64,6 +64,8 @@ Support inbox, create, and detail open Kompis with page context. Seller message 
 APP email studio and recruitment settings load Global Language Center active locales, with bootstrap fallback when the catalog is unavailable.
 Recruitment preview keeps a well-formed content locale and does not coerce it back to the bootstrap seven.
 Partner communications copy is localized in no/sv/da/pl/uk/es and no longer uses Growth Partner access wording.
+Seller application status opens Kompis with the visible application context.
+Email studio drafts keep missing locale copy empty instead of filling unmarked English.
 
 NOT DONE
 Authenticated E2E
