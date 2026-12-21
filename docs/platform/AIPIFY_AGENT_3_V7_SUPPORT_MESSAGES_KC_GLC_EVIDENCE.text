@@ -77,6 +77,13 @@ Guest reply page titles follow ticket locale when Core returns a locale hint; ot
 Recruitment settings keep a well-formed operator locale instead of coercing it to English.
 Email studio logo save keeps persisted program locales and does not rewrite missing branding to English-only.
 Seller invite rendering fails closed when greeting copy is missing and does not send a blank greeting.
+APP Knowledge Center lists Global Language Center active locales and loads articles in the selected content language.
+
+PRODUCTION YES PACK RECONFIRM 21.12.2026
+Candidate SHA256 values in the Production remaining pack still match the current files.
+Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.
+Published articles 668; published app_customer 3; published Norwegian app_customer 0.
+Guest reply token store remains present. Guest reply session still returns locale null.
 
 NOT DONE
 Authenticated E2E
@@ -85,3 +92,4 @@ Production support without paid license
 Owner two-way messaging while inbox count remains 0
 Dynamic GLC catalog while language definitions remain empty
 Norwegian APP FAQ publication
+Guest reply session locale SQL, Staging first

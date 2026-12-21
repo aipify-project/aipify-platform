@@ -12,6 +12,13 @@ import {
   type AppKnowledgeLabels,
   type AppPublishedKnowledgeItem,
 } from "@/lib/app-portal/published-knowledge";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
+import { getCustomerActiveLocaleDefinitions } from "@/lib/i18n/customer-active-locale-registry";
+
+type KnowledgeLocaleOption = {
+  id: string;
+  nativeName: string;
+};
 
 type AppPortalKnowledgePanelProps = {
   labels: AppKnowledgeLabels;
@@ -20,6 +27,13 @@ type AppPortalKnowledgePanelProps = {
 };
 
 const PAGE_SIZE = 20;
+
+function bootstrapKnowledgeLocales(): KnowledgeLocaleOption[] {
+  return getCustomerActiveLocaleDefinitions().map((row) => ({
+    id: row.locale,
+    nativeName: row.nativeLabel,
+  }));
+}
 
 export function AppPortalKnowledgePanel({
   labels,
@@ -40,6 +54,28 @@ export function AppPortalKnowledgePanel({
   const [loadingMore, setLoadingMore] = useState(false);
   const [failed, setFailed] = useState(false);
   const [permissionDenied, setPermissionDenied] = useState(false);
+  const [contentLocale, setContentLocale] = useState(locale);
+  const [localeOptions, setLocaleOptions] = useState<KnowledgeLocaleOption[]>(bootstrapKnowledgeLocales);
+
+  useEffect(() => {
+    setContentLocale(locale);
+  }, [locale]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      setLocaleOptions(
+        locales.map((row) => ({
+          id: row.id,
+          nativeName: row.nativeName,
+        })),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const load = useCallback(
     async (nextOffset = 0, append = false) => {
@@ -50,7 +86,7 @@ export function AppPortalKnowledgePanel({
         setPermissionDenied(false);
       }
       const params = new URLSearchParams();
-      params.set("locale", locale);
+      params.set("locale", contentLocale);
       params.set("limit", String(PAGE_SIZE));
       params.set("offset", String(nextOffset));
       if (category) params.set("category", category);
@@ -74,7 +110,7 @@ export function AppPortalKnowledgePanel({
       setLoading(false);
       setLoadingMore(false);
     },
-    [appliedQuery, category, locale],
+    [appliedQuery, category, contentLocale],
   );
 
   useEffect(() => {
@@ -90,7 +126,7 @@ export function AppPortalKnowledgePanel({
     let cancelled = false;
     void (async () => {
       const res = await fetch(
-        `/api/app-portal/knowledge/${encodeURIComponent(initialArticleId)}?locale=${encodeURIComponent(locale)}`,
+        `/api/app-portal/knowledge/${encodeURIComponent(initialArticleId)}?locale=${encodeURIComponent(contentLocale)}`,
       );
       if (cancelled) return;
       if (!res.ok) {
@@ -106,7 +142,7 @@ export function AppPortalKnowledgePanel({
     return () => {
       cancelled = true;
     };
-  }, [initialArticleId, locale]);
+  }, [initialArticleId, contentLocale]);
 
   const openCompanion = (prompt: string) => {
     dispatchOpenKompis(prompt);
@@ -115,6 +151,9 @@ export function AppPortalKnowledgePanel({
     const title = article?.title?.trim();
     return title ? `${labels.askCompanion}: ${title}` : `${labels.askCompanion}: ${labels.title}`;
   };
+  const visibleLocaleOptions = localeOptions.some((row) => row.id === contentLocale)
+    ? localeOptions
+    : [{ id: contentLocale, nativeName: contentLocale.toUpperCase() }, ...localeOptions];
 
   return (
     <div className={`${AppLayoutClasses.pageWidth} space-y-6`}>
@@ -130,6 +169,28 @@ export function AppPortalKnowledgePanel({
         >
           {labels.askCompanion}
         </button>
+      </div>
+
+      <div className="flex flex-wrap gap-2" role="listbox" aria-label={labels.languages}>
+        {visibleLocaleOptions.map((option) => {
+          const active = option.id === contentLocale;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              role="option"
+              aria-selected={active}
+              onClick={() => setContentLocale(option.id)}
+              className={`inline-flex h-9 items-center rounded-xl px-3 text-sm font-medium ${
+                active
+                  ? "border-2 border-[#16A34A] bg-white text-slate-900"
+                  : "border border-aipify-border bg-white text-slate-700"
+              }`}
+            >
+              {option.nativeName}
+            </button>
+          );
+        })}
       </div>
 
       <form

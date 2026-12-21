@@ -1,0 +1,16 @@
+AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_RESULT
+STATUS: PREPARED ONLY · NOT APPLIED
+OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false
+
+YES pack:
+docs/platform/AIPIFY_AGENT_3_V7_GUEST_REPLY_SESSION_LOCALE_STAGING_YES_PACK.text
+
+Staging and Production guest reply session RPCs currently return locale null.
+Guest contact rows have no locale column.
+Production users.preferred_locale exists. Staging users.preferred_locale is absent.
+No SQL was applied. No mail was sent. No guest tokens or tickets were created.
+
+Ordinary guest-reply page already uses a Core locale hint when present.
+Until this Staging candidate is applied, the page keeps the visitor language.

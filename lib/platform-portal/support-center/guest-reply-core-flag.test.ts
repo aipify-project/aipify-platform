@@ -9,4 +9,6 @@ assert.match(
   src,
   /Production: remains false until separate Production SQL YES/,
 );
+assert.match(src, /p_locale: locale/);
+assert.match(src, /locale && error/);
 console.log("guest-reply-core-flag.test.ts: ok");

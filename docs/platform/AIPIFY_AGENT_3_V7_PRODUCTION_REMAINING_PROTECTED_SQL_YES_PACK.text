@@ -28,7 +28,7 @@ docs/platform/sql-candidates/20261221050000_agent3_v7_production_remaining_sql_p
 SHA256 2d8ff83ad5b29e44e98b70eab8c9e7d2bc97f6b1fdd4bf0446a0eeead35566c4
 https://github.com/aipify-project/aipify-platform/blob/203fd2ced51b261634da28e29e7043457c5c4afd/docs/platform/sql-candidates/20261221050000_agent3_v7_production_remaining_sql_preflight_readonly.sql
 
-Observed Production preflight on 21.12.2026:
+Observed Production preflight on 21.12.2026, reconfirmed the same day:
 optional_gp_rpc=false
 optional_merchant_rpc=false
 kc_reader_list=false
@@ -42,6 +42,10 @@ support paid gate=true
 Dependencies for optional fields, KC worker/list/reader, pending inbox, and GLC list RPC are present.
 Pending inbox Production function bodies match Staging except the intended inbox-status gate.
 German customer_active=false. published_customer_active_count=0.
+platform_language_definitions rows=0.
+Published Knowledge Center articles=668. Published APP customer articles=3. Published Norwegian APP customer articles=0.
+Guest reply token store is already present. Guest reply session still returns locale null.
+Guest reply session locale is a later Staging-first item and is not part of this Production pack.
 
 PRODUCTION Core: qbcqoixhrvhnuwphefvw
 Staging Core auedugihkduoaikfusqe is not the target of this pack.
@@ -206,6 +210,9 @@ Account cleanup
 Merchant public apply activation
 Decision-mail Production send
 Norwegian APP FAQ publication
+YES_SUPPORT_GUEST_REPLY_SESSION_LOCALE_V1_STAGING
+YES_SUPPORT_GUEST_REPLY_SESSION_LOCALE_V1_PRODUCTION
+Support email live delivery gates
 
 EXACT YES TOKENS
 YES_SHARED_SELLER_OPTIONAL_APPLICATION_FIELDS_V1_PRODUCTION

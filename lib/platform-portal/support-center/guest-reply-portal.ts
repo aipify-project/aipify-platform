@@ -6,6 +6,7 @@
 import {
   inspectSupportGuestReplyToken,
   isOpaqueSupportGuestReplyToken,
+  normalizeSupportGuestReplyLocale,
   type SupportGuestReplyTokenRecord,
 } from "./guest-reply-token";
 import { stripUnresolvedTemplatePlaceholders } from "@/lib/support-intake/sanitize";
@@ -114,19 +115,29 @@ export async function persistSupportGuestReplyToken(input: {
   recipientEmailNormalized: string;
   expiresAtIso: string;
   messageId?: string | null;
+  locale?: string | null;
   rpc?: RpcClient;
 }): Promise<{ ok: true } | { ok: false; reason: "core_not_applied" | "persist_failed" }> {
   if (!SUPPORT_GUEST_REPLY_CORE_APPLIED || !input.rpc) {
     return { ok: false, reason: "core_not_applied" };
   }
+  const locale = normalizeSupportGuestReplyLocale(input.locale);
+  const baseArgs = {
+    p_token_hash: input.tokenHash,
+    p_ticket_id: input.ticketId,
+    p_recipient_email: input.recipientEmailNormalized,
+    p_expires_at: input.expiresAtIso,
+    p_message_id: input.messageId ?? null,
+  };
   try {
-    const { data, error } = await input.rpc.rpc(SUPPORT_GUEST_REPLY_RPC_PERSIST, {
-      p_token_hash: input.tokenHash,
-      p_ticket_id: input.ticketId,
-      p_recipient_email: input.recipientEmailNormalized,
-      p_expires_at: input.expiresAtIso,
-      p_message_id: input.messageId ?? null,
-    });
+    const persist = async (args: Record<string, unknown>) =>
+      input.rpc!.rpc(SUPPORT_GUEST_REPLY_RPC_PERSIST, args);
+    let { data, error } = locale
+      ? await persist({ ...baseArgs, p_locale: locale })
+      : await persist(baseArgs);
+    if (locale && error) {
+      ({ data, error } = await persist(baseArgs));
+    }
     if (error || !data || typeof data !== "object" || Array.isArray(data)) {
       return { ok: false, reason: "persist_failed" };
     }

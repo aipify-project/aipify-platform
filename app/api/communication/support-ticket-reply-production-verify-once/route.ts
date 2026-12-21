@@ -175,6 +175,7 @@ export async function POST(request: Request) {
         recipientEmailNormalized: first.guestTokenRecord.recipientEmailNormalized,
         expiresAtIso: first.guestTokenRecord.expiresAtIso,
         messageId,
+        locale: locale === "no" || locale === "en" ? locale : "en",
         rpc: {
           rpc: (fn: string, args?: Record<string, unknown>) => admin.rpc(fn, args),
         },
