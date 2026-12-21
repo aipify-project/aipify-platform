@@ -162,13 +162,13 @@
         "high": "Wysoki"
       },
       "faq": {
-        "title": "FAQ",
-        "whatIs": "Co to jest Executive Invisions?",
-        "whatIsAnswer": "Wnioski zarządcze zapewnia liderów zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecane kolejne kroki generowane z działalności w całym ekosystemie Aipify.",
-        "autoDecisions": "Czy Wnioski zarządcze podejmuje decyzje automatycznie?",
-        "autoDecisionsAnswer": "Nie. Wnioski zarządcze wspiera podejmowanie decyzji poprzez przedstawianie informacji i zaleceń. Ostateczne decyzje pozostają pod kontrolą człowieka.",
-        "updateFrequency": "Jak często są aktualizowane Wnioski zarządcze?",
-        "updateFrequencyAnswer": "Insights są odświeżone automatycznie, gdy nowe wydarzenia pojawiają się w trakcie organizacji."
+        "title": "Najczęstsze pytania o wnioski zarządcze",
+        "whatIs": "Czym są wnioski zarządcze?",
+        "whatIsAnswer": "Wnioski zarządcze dają liderom zwięzły przegląd kondycji organizacji, priorytetów, ryzyk, szans i zalecanych kolejnych kroków wynikających z aktywności w ekosystemie Aipify.",
+        "autoDecisions": "Czy wnioski zarządcze podejmują decyzje automatycznie?",
+        "autoDecisionsAnswer": "Nie. Wnioski zarządcze wspierają podejmowanie decyzji, przedstawiając informacje i rekomendacje. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+        "updateFrequency": "Jak często aktualizowane są wnioski zarządcze?",
+        "updateFrequencyAnswer": "Wnioski są odświeżane automatycznie, gdy w organizacji pojawiają się nowe zdarzenia."
       },
       "executiveInsights": "Wnioski zarządcze"
     },

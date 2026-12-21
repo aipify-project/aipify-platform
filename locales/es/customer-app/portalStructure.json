@@ -58,8 +58,8 @@
         "whatIsAnswer": "Las perspectivas ejecutivas ofrecen a los líderes un panorama conciso de la salud de la organización, las prioridades, los riesgos, las oportunidades y los siguientes pasos recomendados, generados a partir de la actividad en el ecosistema Aipify.",
         "autoDecisions": "¿Las perspectivas ejecutivas toman decisiones automáticamente?",
         "autoDecisionsAnswer": "No. Las perspectivas ejecutivas apoyan la toma de decisiones presentando información y recomendaciones. Las decisiones finales permanecen bajo control humano.",
-        "updateFrequency": "¿Con qué frecuencia se actualizan las visiones ejecutivas?",
-        "updateFrequencyAnswer": "Las visiones se actualizan automáticamente a medida que ocurren nuevos eventos a través de su organización."
+        "updateFrequency": "¿Con qué frecuencia se actualizan las perspectivas ejecutivas?",
+        "updateFrequencyAnswer": "Las perspectivas se actualizan automáticamente a medida que ocurren nuevos eventos en su organización."
       },
       "executiveInsights": "Perspectivas ejecutivas"
     },
