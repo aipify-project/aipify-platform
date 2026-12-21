@@ -83,6 +83,12 @@ export {
   SALES_PARTNER_STARTER_LIVE_BINDING,
 } from "./stripe-retrieve";
 export {
+  isProductionThreeProductPurchaseKey,
+  listProductionThreeProductLiveBindings,
+  productionPurchaseFamilyForProductKey,
+  resolveProductionThreeProductLiveBinding,
+} from "./production-three-product-purchase";
+export {
   STRIPE_LIVE_OWNER_MANIFEST_V1_DATE,
   STRIPE_LIVE_OWNER_MANIFEST_V1_EXPECTED_COUNT,
   STRIPE_LIVE_OWNER_PRICE_MANIFEST_V1,
