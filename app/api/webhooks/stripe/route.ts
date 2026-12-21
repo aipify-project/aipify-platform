@@ -11,6 +11,7 @@ import {
   authorizeStripeWebhook,
   mapStripeEventToPaymentEvent,
 } from "@/lib/billing/stripe-client";
+import { maybeApplyCspPaidPeriodFromAuthorizedStripeLive } from "@/lib/certified-sales-partner/stripe-live-webhook";
 import { maybeApplyCspPaidPeriodFromAuthorizedStripeTest } from "@/lib/certified-sales-partner/stripe-test-webhook";
 import { maybeRecordGuestPublicCheckoutFromAuthorizedStripe } from "@/lib/global-checkout/guest-webhook";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -160,7 +161,8 @@ export async function POST(request: Request) {
       });
     }
 
-    // CSP commission: TEST bridge only, after signature gate, metadata-driven, never LIVE.
+    // CSP commission: TEST bridge remains default-off. LIVE capture stays fail-closed
+    // until exact owner YES sets AIPIFY_CSP_STRIPE_LIVE_WIRING=1.
     if (eventId) {
       await maybeApplyCspPaidPeriodFromAuthorizedStripeTest({
         eventId,
@@ -170,6 +172,11 @@ export async function POST(request: Request) {
           amount_paid?: number;
           metadata?: Record<string, unknown> | null;
         },
+      });
+      await maybeApplyCspPaidPeriodFromAuthorizedStripeLive({
+        eventId,
+        eventType: event.type,
+        object,
       });
     }
 
