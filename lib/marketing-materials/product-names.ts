@@ -9,6 +9,7 @@ import {
   CSP_CATALOG_PRODUCTS,
   type CspCatalogProductKey,
 } from "@/lib/certified-sales-partner/product-catalog-display";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 
 const UNKNOWN_PRODUCT_LABEL: Record<string, string> = {
   en: "Product",
@@ -34,11 +35,16 @@ function normalizeMaterialsProductKey(productKey: string): string {
 export function marketingMaterialsProductDisplayName(
   productKey: string,
   locale: string,
+  unknownLabel?: string,
 ): string {
+  const mappedLocale = matchCustomerActiveLocale(locale);
   const key = normalizeMaterialsProductKey(productKey);
-  const named = cspProductDisplayName(key, locale);
+  const named = cspProductDisplayName(key, mappedLocale ?? locale);
   if (named) return named;
-  return UNKNOWN_PRODUCT_LABEL[locale] ?? UNKNOWN_PRODUCT_LABEL.en;
+  const provided = unknownLabel?.trim();
+  if (provided) return provided;
+  if (mappedLocale) return UNKNOWN_PRODUCT_LABEL[mappedLocale] ?? UNKNOWN_PRODUCT_LABEL.en;
+  return UNKNOWN_PRODUCT_LABEL.en;
 }
 
 export function marketingMaterialsCatalogProductKeys(): readonly CspCatalogProductKey[] {

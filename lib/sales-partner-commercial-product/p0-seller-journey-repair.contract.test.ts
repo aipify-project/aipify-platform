@@ -181,8 +181,18 @@ assert.match(
   read("components/partners-portal/CspPortalSessionProvider.tsx"),
   /session\.state === "ready" && !session\.portal/,
 );
+assert.match(read("app/app/sales-partner/materials/page.tsx"), /materialsProductUnknown/);
 assert.match(read("lib/marketing-materials/product-names.ts"), /cspProductDisplayName/);
+assert.match(read("lib/marketing-materials/product-names.ts"), /matchCustomerActiveLocale/);
+assert.match(
+  read("components/sales-partner/marketing-materials/SellerMarketingMaterialsCenter.tsx"),
+  /labels\.unknownProduct/,
+);
 assert.doesNotMatch(read("lib/marketing-materials/product-names.ts"), /return productKey/);
+assert.doesNotMatch(
+  read("lib/marketing-materials/product-names.ts"),
+  /UNKNOWN_PRODUCT_LABEL\[locale\]/,
+);
 assert.doesNotMatch(read("app/app/sales-partner/customers/page.tsx"), /First payment confirmed/);
 assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactAccountCategory/);
 assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactCommissionCategory/);
