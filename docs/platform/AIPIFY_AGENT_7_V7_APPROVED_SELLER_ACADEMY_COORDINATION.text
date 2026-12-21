@@ -150,6 +150,16 @@ Ordinary code on the Academy addendum branch, not yet Production LIVE:
   Product on draft create is validated; Core create still persists product at publish bind
   Studio success, error, warning, and info notices use the shared Aipify alert
 
+AIPIFY_ACADEMY_CERTIFICATES_HERO_V1
+  visual-only addendum on the existing seller certificates page
+  hero sits immediately before Certification status by product
+  Academy button opens /app/sales-partner/academy with the existing access gate
+  local optimized group photo, full motif, no pictured names used as user data
+  merchant company Academy pages do not receive the Aipify seller hero
+  this addendum alone does not close V7
+  OWNER_VISUAL_QA remains pending until the seller certificates page can be opened
+  APP i18n against origin/main ea9911efece6ed0c5f8f21f3a545d7146f5f4e00: PASS
+
 CANONICAL_ACADEMY_CORE_REUSED=PASS
 PLATFORM_STUDIO_FULL_ADMIN=PARTIAL
 MERCHANT_STUDIO_FULL_ADMIN=PARTIAL

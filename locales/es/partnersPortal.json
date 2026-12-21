@@ -648,7 +648,12 @@
       "signatureCopied": "Copiado",
       "signatureCopyText": "Copiar texto",
       "signatureCopyLink": "Copiar enlace personal de venta",
-      "signatureMissing": "Aprueba la certificación, mantén el estado de socio aprobado y crea un enlace activo antes de usar una firma activa."
+      "signatureMissing": "Aprueba la certificación, mantén el estado de socio aprobado y crea un enlace activo antes de usar una firma activa.",
+      "heroEyebrow": "AIPIFY ACADEMY",
+      "heroTitle": "Tu competencia. Tus oportunidades.",
+      "heroDescription": "Como Aipify Sales Partner certificado representas a Aipify con conocimiento, calidad y profesionalidad.",
+      "heroCta": "Ir a Aipify Academy",
+      "heroImageAlt": "Imagen ilustrativa de cuatro personas con camisetas Aipify que sostienen ejemplos de certificados Academy."
     },
     "salesList": {
       "title": "Ventas registradas",

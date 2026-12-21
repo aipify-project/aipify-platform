@@ -1079,6 +1079,11 @@ export function buildCspCertificationsLabels(t: Translator): CspCertificationsLa
   return {
     title: k("title"),
     intro: k("intro"),
+    heroEyebrow: k("heroEyebrow"),
+    heroTitle: k("heroTitle"),
+    heroDescription: k("heroDescription"),
+    heroCta: k("heroCta"),
+    heroImageAlt: k("heroImageAlt"),
     productCol: k("productCol"),
     statusCol: k("statusCol"),
     scoreCol: k("scoreCol"),

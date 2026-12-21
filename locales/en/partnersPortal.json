@@ -772,7 +772,12 @@
       "signatureCopied": "Copied",
       "signatureCopyText": "Copy text",
       "signatureCopyLink": "Copy personal sales link",
-      "signatureMissing": "Pass certification, keep an approved partner status and create an active sales link before using an active signature."
+      "signatureMissing": "Pass certification, keep an approved partner status and create an active sales link before using an active signature.",
+      "heroEyebrow": "AIPIFY ACADEMY",
+      "heroTitle": "Your competence. Your opportunities.",
+      "heroDescription": "As a certified Aipify Sales Partner you represent Aipify with knowledge, quality and professionalism.",
+      "heroCta": "Go to Aipify Academy",
+      "heroImageAlt": "Illustration of four people in Aipify T-shirts holding example Academy certificates."
     },
     "salesList": {
       "title": "Registered sales",

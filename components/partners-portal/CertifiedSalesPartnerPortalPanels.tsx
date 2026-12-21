@@ -55,6 +55,7 @@ import {
 import { readCspResponse } from "@/lib/certified-sales-partner/ui-support";
 import { classifyBillingInterval, presentSaleEarn } from "@/lib/certified-sales-partner/earn-interval-gate";
 import { AipifyCard, AipifyStatCard, AipifyStatusBadge } from "./design";
+import { AcademyCertificatesHero } from "@/components/app/sales-partner/AcademyCertificatesHero";
 import { CertifiedSalesPartnerSignaturePreview } from "./CertifiedSalesPartnerSignaturePreview";
 import { CspSocialPlatformPicker } from "./CspSocialPlatformPicker";
 import { writeClipboard } from "./csp-sales-links-client";
@@ -105,6 +106,11 @@ export type CspOverviewLabels = {
 export type CspCertificationsLabels = {
   title: string;
   intro: string;
+  heroEyebrow: string;
+  heroTitle: string;
+  heroDescription: string;
+  heroCta: string;
+  heroImageAlt: string;
   productCol: string;
   statusCol: string;
   scoreCol: string;
@@ -896,6 +902,15 @@ export function CertifiedSalesPartnerCertificationsPanel({
 
   return (
     <div className="space-y-6">
+      <AcademyCertificatesHero
+        labels={{
+          heroEyebrow: labels.heroEyebrow,
+          heroTitle: labels.heroTitle,
+          heroDescription: labels.heroDescription,
+          heroCta: labels.heroCta,
+          heroImageAlt: labels.heroImageAlt,
+        }}
+      />
       <section className={CARD} aria-labelledby="csp-certs-title">
         <h2 id="csp-certs-title" className="text-lg font-semibold text-[color:var(--aipify-text-primary)]">
           {labels.title}
