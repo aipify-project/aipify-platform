@@ -147,6 +147,14 @@ assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceNotReadyBo
 assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceSuspendedTitle/);
 assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceApplyCta/);
 assert.match(read("lib/app/render-app-seller-section.tsx"), /workspacePendingReviewTitle/);
+assert.match(
+  read("locales/no/customer-app/growthPartners.json"),
+  /"workspacePendingReviewTitle": "Søknaden din er under behandling"/,
+);
+assert.doesNotMatch(
+  read("locales/no/customer-app/growthPartners.json"),
+  /"workspacePendingReviewTitle": "Selgersøknaden din er til vurdering"/,
+);
 assert.doesNotMatch(read("lib/app/render-app-seller-section.tsx"), /Partner area/);
 assert.match(read("app/app/sales-partner/leads/page.tsx"), /leadsPrivacyNote/);
 assert.match(read("app/app/sales-partner/customers/page.tsx"), /customersConfirmedCol/);
