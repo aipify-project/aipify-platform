@@ -1,0 +1,124 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_1_V7_THREE_PRODUCT_ACTIVATION_CONSOLIDATED_YES_PACK
+21. desember 2026
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO PROTECTED MUTATIONS UNTIL YES
+FEATURE_OWNER: PLATFORM checkout/flags · CORE catalog/fulfillment/commission · CUSTOMER APP store
+REPO: aipify-project/aipify-platform
+MAIN: 6316bce549501d315c91c93a826d720836da650e
+OVERALL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+
+THIS PACK DOES NOT AUTHORIZE
+- real payments, live test checkout sessions, or finance writes
+- real mail
+- Design Pack, Storage, FAQ/Product Space Pack, Booking, Rental, extras
+- price changes
+- owner seller re-approval, rejection, or certification mutation
+- USB mapper SQL unless the separate mapper token below is given
+- billing_interval SQL unless the separate commission token below is given
+
+ORDINARY CODE ALREADY ON MAIN
+- PR 1377 merge d6c30350d18e3f7b74780e544d0d41fcee9a0466
+  Production checkout family gate now allows Kompis Web, Kompis Bedrift,
+  and Sales Partner after flags/org/offer/LIVE proof. Checkout remains
+  fail-closed without YES.
+- PR 1378 merge 6316bce549501d315c91c93a826d720836da650e
+  Sales Partner yearly paid offers can activate the commercial license.
+- PR 1380 remains open for Kompis Web/Bedrift paid fulfillment code.
+  Production SQL for that fulfillment is not on main until 1380 merges.
+
+PRODUCTION READ-ONLY BASELINE 2026-12-21
+Owner seller prefix 056abb6d remains partner_status=approved,
+certification_status=pending. CSP: active=1, suspended=3. Unchanged.
+
+kompis_web: published/master_active/publish_app/publish_sale true.
+  Variants standard/pro month+year. Prices configured.
+  purchasable=false. provider_price_id unbound.
+  No published commerce offers.
+kompis_bedrift: same sale publish. Variants starter/professional/business/enterprise
+  month+year. purchasable=false. provider_price_id unbound.
+  No published commerce offers.
+sales_partner: published=false, publish_app=false, publish_sale=false.
+sales_partner_commercial: published=false, publish_app=true, publish_sale=false.
+  Offers: starter month published+purchasable+stripe bound.
+  Other month offers draft/unbound. No year offers in app_commerce_published_offers.
+Live catalog RPC still returns only the latest monthly and latest annual
+offer per product_key until the all-variants candidate is YES-applied.
+
+APPLY ORDER AFTER EXACT YES
+1. Catalog all-variants SQL
+2. Kompis paid fulfillment SQL, after PR 1380 is merged
+3. Publish remaining three-product offers and set purchasable from existing
+   configured prices and LIVE Stripe bindings. Do not invent prices.
+4. Set sales_partner_commercial.publish_sale=true so sellers can list it.
+5. Checkout flags + authorized organization
+6. Optional separate tokens: billing_interval commission SQL; USB mapper SQL
+
+TOKEN A — CATALOG ALL VARIANTS SQL
+YES_APP_COMMERCE_PUBLISHED_CATALOG_ALL_VARIANTS_V7
+docs/platform/sql-candidates/app_commerce_published_catalog_all_variants_v7.sql
+  SHA-256: 033b774f01fcb34578c9c7fc2dc26ef7bbf4894f49b137994967274aecbb355f
+  https://github.com/aipify-project/aipify-platform/blob/6316bce549501d315c91c93a826d720836da650e/docs/platform/sql-candidates/app_commerce_published_catalog_all_variants_v7.sql
+docs/platform/sql-candidates/app_commerce_published_catalog_all_variants_v7_rollback.sql
+  SHA-256: 838396de43f3e47fcd93a19088078471ae0723639afb7153ad64374d36c31aee
+  https://github.com/aipify-project/aipify-platform/blob/6316bce549501d315c91c93a826d720836da650e/docs/platform/sql-candidates/app_commerce_published_catalog_all_variants_v7_rollback.sql
+Effect: catalog read returns every published offer. Does not publish, bind,
+enable checkout, or change prices.
+
+TOKEN B — KOMPIS PAID FULFILLMENT SQL
+YES_KOMPIS_PAID_FULFILLMENT_SQL_V7
+Requires PR 1380 merged first.
+docs/platform/sql-candidates/kompis_paid_license_from_payment_v7.sql
+  SHA-256: c16aa6e074b6df5472057f690a314995becbebb9fee8bad6162dfe18d3ff0fe5
+  https://github.com/aipify-project/aipify-platform/blob/agent1/v7-kompis-paid-fulfillment/docs/platform/sql-candidates/kompis_paid_license_from_payment_v7.sql
+docs/platform/sql-candidates/kompis_paid_license_from_payment_v7_rollback.sql
+  SHA-256: ccaf547a626a8e358efee255f949223c132a119a1fdc98232b6d74980237d18d
+  https://github.com/aipify-project/aipify-platform/blob/agent1/v7-kompis-paid-fulfillment/docs/platform/sql-candidates/kompis_paid_license_from_payment_v7_rollback.sql
+Effect: service_role writers activate Kompis Web/Bedrift entitlements after
+verified paid checkout. Apply itself writes no customer entitlement rows.
+
+TOKEN C — OFFER PUBLISH AND PURCHASABLE FLAGS
+YES_V7_THREE_PRODUCT_OFFER_PUBLISH_AND_PURCHASABLE
+Publish only configured variants for kompis_web, kompis_bedrift, and
+sales_partner_commercial, including yearly Sales Partner offers.
+Use existing Core prices and existing LIVE Stripe bindings.
+Keep extras, custom Sales Partner, Design Pack, Storage, Booking, Rental closed.
+Do not create or change prices.
+
+TOKEN D — SALES PARTNER SELLER LISTING
+YES_SALES_PARTNER_COMMERCIAL_PUBLISH_SALE
+Set sales_partner_commercial.publish_sale=true.
+Do not change prices or open other products.
+
+TOKEN E — PRODUCTION CHECKOUT FLAGS AND AUTHORIZED ORG
+YES_PRODUCTION_CHECKOUT_FLAGS
+YES_AUTHORIZED_CUSTOMER_ORG
+AIPIFY_APP_COMMERCE_CHECKOUT_ENABLED=1 on both Production Vercel projects
+aipify-platform and aipify-platform-iz5z.
+AIPIFY_COMMERCE_PURCHASE_ALLOWED_ORGANIZATION_ID = the exact authorized org.
+No blanket open checkout. No TEST flags on Production.
+
+TOKEN F — COMMISSION INTERVAL SQL (SEPARATE)
+YES_CSP_QUALIFIED_SALE_BILLING_INTERVAL_V7
+docs/platform/sql-candidates/csp_qualified_sale_billing_interval_v7.sql
+  SHA-256: 24373b5aeff7e1b34f1b51ccfd9a41a20bafb300ea47d3c4dfad0b1cdf579899
+  https://github.com/aipify-project/aipify-platform/blob/6316bce549501d315c91c93a826d720836da650e/docs/platform/sql-candidates/csp_qualified_sale_billing_interval_v7.sql
+docs/platform/sql-candidates/csp_qualified_sale_billing_interval_v7_rollback.sql
+  SHA-256: c33216eaeec90c6bf6abd8176e9fc48c9a280192e42acb88e95e1acafb0db11b
+  https://github.com/aipify-project/aipify-platform/blob/6316bce549501d315c91c93a826d720836da650e/docs/platform/sql-candidates/csp_qualified_sale_billing_interval_v7_rollback.sql
+
+TOKEN G — USB MAPPER SQL (SEPARATE)
+YES_USB_KEEP_APPROVED_SELLER_STATUS_WITHOUT_CERT_V7
+docs/platform/sql-candidates/usb_keep_approved_seller_status_without_cert_v7.sql
+  SHA-256: 6a6946eea3865cc8f6f093ee51060d0ab932ff5683c3db18103cfecbe6c4e789
+  https://github.com/aipify-project/aipify-platform/blob/6316bce549501d315c91c93a826d720836da650e/docs/platform/sql-candidates/usb_keep_approved_seller_status_without_cert_v7.sql
+docs/platform/sql-candidates/usb_keep_approved_seller_status_without_cert_v7_rollback.sql
+  SHA-256: 2fea885211eb8955b42421f2c8f64e5f5e34f5112373760c1ac095c3a14d8efb
+  https://github.com/aipify-project/aipify-platform/blob/6316bce549501d315c91c93a826d720836da650e/docs/platform/sql-candidates/usb_keep_approved_seller_status_without_cert_v7_rollback.sql
+Does not approve, reject, or rewrite the owner application.
+
+ROLLBACK
+Each SQL token has its candidate rollback file above.
+Offer/flag/publish_sale rollback is to restore the current Production values
+recorded in this pack. No customer payment is created by apply.
