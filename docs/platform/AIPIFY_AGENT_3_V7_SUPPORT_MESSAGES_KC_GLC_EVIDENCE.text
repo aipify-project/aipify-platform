@@ -78,6 +78,7 @@ Recruitment settings keep a well-formed operator locale instead of coercing it t
 Email studio logo save keeps persisted program locales and does not rewrite missing branding to English-only.
 Seller invite rendering fails closed when greeting copy is missing and does not send a blank greeting.
 APP Knowledge Center lists Global Language Center active locales and loads articles in the selected content language.
+White-label validation keeps the bootstrap program locale list when branding locales are missing, instead of collapsing to English-only.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
