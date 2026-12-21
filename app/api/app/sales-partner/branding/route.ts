@@ -6,6 +6,8 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { LOCALES } from "@/lib/i18n/config";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { createClient } from "@/lib/supabase/server";
 import {
   isSalesPartnerBrandingWritesActivated,
@@ -208,9 +210,23 @@ export async function PATCH(request: Request) {
       customFromAllowed: Boolean(body.customFromAllowed),
       domainVerified: Boolean(body.domainVerified),
       programLocales: Array.isArray(body.programLocales)
-        ? body.programLocales.filter((x): x is string => typeof x === "string")
+        ? body.programLocales
+            .filter((x): x is string => typeof x === "string")
+            .map((x) => {
+              const mapped = matchCustomerActiveLocale(x);
+              if (mapped) return mapped;
+              const tag = x.trim();
+              return (LOCALES as readonly string[]).includes(tag) ? tag : null;
+            })
+            .filter((x): x is string => Boolean(x))
         : defaultSalesPartnerWhiteLabel().programLocales,
-      defaultLocale: typeof body.defaultLocale === "string" ? body.defaultLocale : "",
+      defaultLocale:
+        typeof body.defaultLocale === "string"
+          ? (matchCustomerActiveLocale(body.defaultLocale) ??
+            ((LOCALES as readonly string[]).includes(body.defaultLocale.trim())
+              ? body.defaultLocale.trim()
+              : ""))
+          : "",
       socialLinks: Array.isArray(body.socialLinks)
         ? body.socialLinks
             .filter(

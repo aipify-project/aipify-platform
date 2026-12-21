@@ -6,6 +6,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -67,12 +68,17 @@ export async function POST(request: Request) {
               }
             : ({ kind: "preview" as const });
 
+    const requestedRaw = typeof body.locale === "string" ? body.locale.trim() : "";
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
+    if (!locale) {
+      return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400 });
+    }
+
     const prepared = prepareSalesPartnerEmailDispatch({
       templateKey,
-      locale:
-        typeof body.locale === "string" && body.locale.trim()
-          ? body.locale.trim()
-          : await getLocale(),
+      locale,
       branding: defaultSalesPartnerWhiteLabel(),
       recipientHash: "preview",
       organizationIdHash: (access.context.organization_id ?? "unknown").slice(0, 32),

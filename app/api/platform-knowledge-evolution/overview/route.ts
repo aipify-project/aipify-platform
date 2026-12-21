@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { parseKnowledgeEvolutionCenter } from "@/lib/platform-knowledge-evolution";
 import { knowledgeEvolutionRpcClientError } from "@/lib/platform-knowledge-evolution/api-client-error";
 import { createClient } from "@/lib/supabase/server";
@@ -8,7 +9,7 @@ function buildFilters(searchParams: URLSearchParams) {
     health_status: searchParams.get("health_status") ?? undefined,
     workflow_status: searchParams.get("workflow_status") ?? undefined,
     source: searchParams.get("source") ?? undefined,
-    locale: searchParams.get("locale") ?? undefined,
+    locale: searchParams.get("locale")?.trim() || undefined,
   };
 }
 
@@ -21,6 +22,13 @@ export async function GET(request: NextRequest) {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const filters = buildFilters(request.nextUrl.searchParams);
+    if (filters.locale) {
+      const mapped = matchCustomerActiveLocale(filters.locale);
+      if (!mapped) {
+        return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+      }
+      filters.locale = mapped;
+    }
     const { data, error } = await supabase.rpc("get_knowledge_evolution_center", { p_filters: filters });
     if (error) {
       const mapped = knowledgeEvolutionRpcClientError(error, "load");

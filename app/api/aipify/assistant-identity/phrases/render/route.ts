@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -15,10 +16,16 @@ export async function POST(request: Request) {
     if (!body.phrase_key) {
       return NextResponse.json({ error: "phrase_key required" }, { status: 400 });
     }
+    const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
+    const language = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
+    if (!language) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
     const { data, error } = await supabase.rpc("render_assistant_phrase", {
       p_phrase_key: body.phrase_key,
-      p_language:
-        (typeof body.language === "string" && body.language.trim()) || (await getLocale()),
+      p_language: language,
       p_variables: body.variables ?? {},
     });
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });
