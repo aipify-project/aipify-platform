@@ -15,7 +15,7 @@ language sql
 immutable
 as $$
   select coalesce(p_audiences, '{}'::text[]) @> array['app_customer']::text[]
-    and not (coalesce(p_audiences, '{}'::text[]) && array['platform_admin', 'platform_support']::text[]);
+    and not (coalesce(p_audiences, '{}'::text[]) && array['public_aipify', 'platform_admin', 'platform_support']::text[]);
 $$;
 
 create or replace function public._app_kc_article_eligible(

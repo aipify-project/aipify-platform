@@ -5,8 +5,9 @@ select jsonb_build_object(
   'get_reader_present',
     to_regprocedure('public.get_app_portal_published_knowledge_article(text,text)') is not null,
   'audience_requires_app_customer',
-    position('app_customer' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0
-    and position('public_aipify' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) = 0,
+    position('app_customer' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0,
+  'audience_excludes_public_aipify',
+    position('public_aipify' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0,
   'audience_excludes_platform',
     position('platform_admin' in pg_get_functiondef('public._app_kc_audience_allowed(text[])'::regprocedure)) > 0,
   'eligibility_requires_faq_display',

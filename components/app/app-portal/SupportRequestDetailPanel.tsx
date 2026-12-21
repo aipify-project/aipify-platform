@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
+import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
+import type { SupportRequestErrorCode } from "@/lib/app-portal/support-requests/error-codes";
 import {
   SUPPORT_HISTORY_LANDING_HREF,
   type SupportHistoryLabels,
@@ -36,6 +39,9 @@ export function SupportRequestDetailPanel({
 }: Props) {
   const [detail, setDetail] = useState<SupportRequestDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [loadErrorCode, setLoadErrorCode] = useState<SupportRequestErrorCode>("read_failed");
+  const [notFound, setNotFound] = useState(false);
   const [showReopen, setShowReopen] = useState(false);
   const [reopenReason, setReopenReason] = useState("");
   const [reopenBusy, setReopenBusy] = useState(false);
@@ -48,10 +54,25 @@ export function SupportRequestDetailPanel({
 
   const load = useCallback(async () => {
     setLoading(true);
+    setLoadFailed(false);
+    setNotFound(false);
     const res = await fetch(`/api/aipify/support-requests/${requestId}`);
     if (res.ok) {
       setDetail(parseSupportRequestDetail(await res.json()));
       setLocalEntries([]);
+    } else {
+      setDetail(null);
+      if (res.status === 404) {
+        setNotFound(true);
+      } else {
+        setLoadFailed(true);
+        try {
+          const payload = (await res.json()) as { error_code?: SupportRequestErrorCode };
+          setLoadErrorCode(payload.error_code ?? "read_failed");
+        } catch {
+          setLoadErrorCode("read_failed");
+        }
+      }
     }
     setLoading(false);
   }, [requestId]);
@@ -161,7 +182,32 @@ export function SupportRequestDetailPanel({
     );
   }
 
-  if (!detail?.found || !detail.request) {
+  if (loadFailed) {
+    return (
+      <div className={`${AppLayoutClasses.pageWidth} space-y-5`}>
+        <PlatformEmptyState
+          title={labels.loadErrorTitle}
+          message={
+            loadErrorCode === "permission_denied"
+              ? labels.loadErrorPermission
+              : loadErrorCode === "customer_link_missing"
+                ? labels.loadErrorCustomerLink
+                : loadErrorCode === "organization_selection_required"
+                  ? labels.loadErrorSelection
+                  : loadErrorCode === "contract_missing"
+                    ? labels.loadErrorContract
+                    : labels.loadErrorBody
+          }
+          primaryAction={{ label: labels.retry, onClick: () => void load() }}
+        />
+        <div className="flex justify-center">
+          <HomeKompisHelpButton label={labels.askKompis} />
+        </div>
+      </div>
+    );
+  }
+
+  if (notFound || !detail?.found || !detail.request) {
     return (
       <div className={`${AppLayoutClasses.pageWidth} space-y-4`}>
         <p className="text-slate-600">{labels.notFound}</p>
