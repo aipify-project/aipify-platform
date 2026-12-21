@@ -100,7 +100,7 @@ export async function POST(request: Request) {
     );
     if (capacityError) {
       return NextResponse.json(
-        { activated: false, error: capacityError.message },
+        { activated: false, error: "seller_capacity_unavailable" },
         { status: 503 },
       );
     }
