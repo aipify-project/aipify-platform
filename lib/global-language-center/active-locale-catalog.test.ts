@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  isDynamicActiveLocaleCatalogSource,
   listActiveLocaleIds,
   mergeLocaleRegistryOptions,
   metadataLocalesFromActiveLocaleRpc,
@@ -51,12 +52,26 @@ test("inactive metadata language stays out of course and marketing selectors", (
   assert.equal(listActiveLocaleIds(options).includes("de"), false);
 });
 
+test("empty durable language list is not dynamic Global Language Center proof", () => {
+  const emptyRpc = metadataLocalesFromActiveLocaleRpc({
+    languages: [],
+    source: "global_language_center",
+  });
+  assert.equal(emptyRpc.length, 0);
+  assert.equal(isDynamicActiveLocaleCatalogSource("bootstrap"), false);
+  assert.equal(isDynamicActiveLocaleCatalogSource("customer_active_rpc"), true);
+  const fallbackIds = listActiveLocaleIds(mergeLocaleRegistryOptions(emptyRpc));
+  assert.ok(fallbackIds.includes("en"));
+  assert.equal(fallbackIds.includes("de"), false);
+});
+
 test("Studio, marketing, and Knowledge Center language routes load Global Language Center metadata", () => {
   const files = [
     "app/api/academy-studio/languages/route.ts",
     "app/api/academy-studio/overview/route.ts",
     "app/api/academy-studio/actions/route.ts",
     "app/api/global-language-center/active-locales/route.ts",
+    "lib/global-language-center/load-active-locales.ts",
     "app/api/platform-knowledge-evolution/actions/route.ts",
     "app/api/platform-knowledge-evolution/locales/route.ts",
     "components/partners-portal/CertifiedSalesPartnerEmailTemplatesPanel.tsx",
@@ -66,4 +81,16 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
     const source = readFileSync(join(process.cwd(), file), "utf8");
     assert.match(source, /loadAuthoritativeActiveLocales|\/api\/global-language-center\/active-locales/, file);
   }
+  const activeLocalesRoute = readFileSync(
+    join(process.cwd(), "app/api/global-language-center/active-locales/route.ts"),
+    "utf8",
+  );
+  assert.match(activeLocalesRoute, /dynamic_catalog: loaded\.dynamicCatalog/);
+  assert.match(activeLocalesRoute, /bootstrap_fallback/);
+  const academyLanguagesRoute = readFileSync(
+    join(process.cwd(), "app/api/academy-studio/languages/route.ts"),
+    "utf8",
+  );
+  assert.match(academyLanguagesRoute, /dynamic_catalog: loaded\.dynamicCatalog/);
+  assert.match(academyLanguagesRoute, /bootstrap_fallback/);
 });

@@ -45,7 +45,7 @@ for (const [name, src] of Object.entries(PLATFORM)) {
 }
 
 // --- partner_id from session, never from body ------------------------------------------------
-assert.match(PARTNER.messages, /resolveCspPartnerScope\(gate\.access\.userId\)/);
+assert.match(PARTNER.messages, /resolveCspPartnerMessagesScope\(gate\.access\.userId\)/);
 assert.match(PARTNER.messages, /p_partner_id:\s*scope\.partnerId/);
 assert.doesNotMatch(PARTNER.messages, /p_partner_id:\s*body/);
 assert.match(PARTNER.messages, /p_direction:\s*"partner_to_admin"/);

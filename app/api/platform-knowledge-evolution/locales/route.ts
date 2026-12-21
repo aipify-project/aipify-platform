@@ -43,6 +43,8 @@ export async function GET(request: Request) {
         source_locale: source || null,
         active,
         translation_targets: translationTargets,
+        catalog_source: loaded.source,
+        dynamic_catalog: loaded.dynamicCatalog,
         contract: "GLOBAL_LANGUAGE_CENTER_SINGLE_SOURCE_OF_TRUTH",
       },
       { headers: NO_STORE },

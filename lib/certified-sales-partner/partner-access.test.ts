@@ -178,6 +178,11 @@ async function main() {
     for (const denied of ["rejected", "suspended", "terminated", ""]) {
       assert.equal(isCspPartnerPanelStatusAllowed(denied), false, denied);
     }
+    const { isCspPartnerMessagesInboxStatusAllowed } = await import("./partner-access");
+    assert.equal(isCspPartnerMessagesInboxStatusAllowed("under_review"), true);
+    assert.equal(isCspPartnerMessagesInboxStatusAllowed("needs_information"), true);
+    assert.equal(isCspPartnerMessagesInboxStatusAllowed("rejected"), false);
+    assert.equal(isCspPartnerPortalStatusAllowed("under_review"), false);
   });
 
   await test("growth access requires authoritative has_access + role", () => {
