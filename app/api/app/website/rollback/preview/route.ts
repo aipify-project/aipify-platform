@@ -51,12 +51,12 @@ export async function POST(request: Request) {
       );
     }
     const requestedRaw = typeof body.locale === "string" ? body.locale.trim() : "";
-    const locale = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const locale =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!locale) {
       return NextResponse.json(
-        { error: "Preview locale is required.", code: "missing_locale_copy" },
+        { error: "missing_locale_copy", code: "missing_locale_copy" },
         { status: 400, headers },
       );
     }
