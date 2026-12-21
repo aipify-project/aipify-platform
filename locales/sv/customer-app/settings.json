@@ -2395,7 +2395,7 @@
     "reports": "Rapporter",
     "archives": "Arkiv",
     "search": "Sök",
-    "accessDenied": "Dokumentcenter kräver documents.view-behörighet.",
+    "accessDenied": "Du har inte åtkomst till dokumentcentret. Be en administratör om åtkomst om du behöver det här området.",
     "createDocument": "Skapa dokument",
     "docTitle": "Titel",
     "docDescription": "Beskrivning",

@@ -1856,7 +1856,7 @@
     "reports": "Sprawozdania",
     "archives": "Archiwa",
     "search": "Szukaj",
-    "accessDenied": "Centrum dokumentów wymaga uprawnienia documents.view.",
+    "accessDenied": "Nie masz dostępu do Centrum dokumentów. Poproś administratora o dostęp, jeśli potrzebujesz tego obszaru.",
     "createDocument": "Utwórz dokument",
     "docTitle": "Tytuł",
     "docDescription": "Opis",
