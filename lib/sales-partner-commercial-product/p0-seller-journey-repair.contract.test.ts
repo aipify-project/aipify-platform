@@ -95,6 +95,9 @@ assert.match(read("app/app/sales-partner/commissions/page.tsx"), /renderAppSelle
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionMonthlyBody/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionYearlyBody/);
 assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionRenewalsBody/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionIntervalGap/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionUnavailableNote/);
+assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /commission.notes/);
 assert.doesNotMatch(read("app/app/sales-partner/commissions/page.tsx"), /@\/app\/partners\/settlement\/page/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingTitle/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingVisits/);
