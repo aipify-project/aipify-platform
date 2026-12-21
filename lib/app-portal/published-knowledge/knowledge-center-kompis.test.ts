@@ -88,6 +88,8 @@ assert.doesNotMatch(packKnowledgePanel, /useState<PackLocale>\("en"\)/);
 assert.doesNotMatch(packKnowledgePanel, /\["en", "no", "sv", "da"\]/);
 assert.match(packKnowledgePanel, /toLocaleDateString\(dateLocale\)/);
 assert.match(packKnowledgeRoute, /getLocale/);
+assert.match(packKnowledgeRoute, /matchCustomerActiveLocale/);
+assert.match(packKnowledgeRoute, /missing_locale_copy/);
 assert.doesNotMatch(packKnowledgeRoute, /\?\? "en"/);
 
 const sellerSectionHost = readFileSync(
@@ -123,12 +125,20 @@ const sellerEmailStudioRoute = readFileSync(
   "utf8",
 );
 assert.match(storeRoute, /getLocale/);
+assert.match(storeRoute, /matchCustomerActiveLocale/);
+assert.match(storeRoute, /missing_locale_copy/);
 assert.doesNotMatch(storeRoute, /\?\? "en"/);
 assert.match(knowledgeSearchRoute, /getLocale/);
+assert.match(knowledgeSearchRoute, /matchCustomerActiveLocale/);
+assert.match(knowledgeSearchRoute, /missing_locale_copy/);
 assert.doesNotMatch(knowledgeSearchRoute, /\?\? "en"/);
 assert.match(knowledgeAnswerRoute, /getLocale/);
+assert.match(knowledgeAnswerRoute, /matchCustomerActiveLocale/);
+assert.match(knowledgeAnswerRoute, /missing_locale_copy/);
 assert.doesNotMatch(knowledgeAnswerRoute, /\?\? "en"/);
 assert.match(sellerEmailStudioRoute, /getLocale/);
+assert.match(sellerEmailStudioRoute, /resolveEmailStudioWorkingLocale/);
+assert.match(sellerEmailStudioRoute, /missing_locale_copy/);
 assert.doesNotMatch(sellerEmailStudioRoute, /\?\? "en"/);
 
 for (const file of [
@@ -279,6 +289,24 @@ for (const file of [
   assert.doesNotMatch(source, /\|\| "en"/);
 }
 
+const marketplaceHomeRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/business-pack-marketplace-engine/home/route.ts"),
+  "utf8",
+);
+const platformEmailStudioRoute = readFileSync(
+  join(process.cwd(), "app/api/platform/communications/email-studio/route.ts"),
+  "utf8",
+);
+const supportIntakeWebRoute = readFileSync(
+  join(process.cwd(), "app/api/support-intake/web/route.ts"),
+  "utf8",
+);
+assert.match(marketplaceHomeRoute, /matchCustomerActiveLocale/);
+assert.match(marketplaceHomeRoute, /missing_locale_copy/);
+assert.match(platformEmailStudioRoute, /resolveEmailStudioWorkingLocale/);
+assert.match(platformEmailStudioRoute, /missing_locale_copy/);
+assert.match(supportIntakeWebRoute, /matchCustomerActiveLocale/);
+
 const assistantRoute = readFileSync(join(process.cwd(), "app/api/assistant/route.ts"), "utf8");
 assert.match(assistantRoute, /p_language: locale/);
 assert.doesNotMatch(assistantRoute, /p_language: "en"/);
@@ -389,7 +417,8 @@ const supportContextRoute = readFileSync(
   join(process.cwd(), "app/api/aipify/support-requests/context/route.ts"),
   "utf8",
 );
-assert.match(supportContextRoute, /LOCALE_COOKIE/);
+assert.match(supportContextRoute, /matchCustomerActiveLocale/);
+assert.match(supportContextRoute, /missing_locale_copy/);
 assert.doesNotMatch(supportContextRoute, /aipify_locale=/);
 assert.doesNotMatch(supportContextRoute, /return "en"/);
 
@@ -678,7 +707,9 @@ assert.match(platformCatalogRoute, /missing_locale_copy/);
 assert.doesNotMatch(knowledgeVideoPlayback, /: "en"/);
 assert.match(knowledgeVideoPlayback, /getLocale/);
 assert.match(knowledgeVideoPlayback, /missing_locale_copy/);
+assert.match(knowledgeVideoPlayback, /matchCustomerActiveLocale/);
 assert.match(knowledgeVideoAuthorized, /missing_locale_copy/);
+assert.match(knowledgeVideoAuthorized, /matchCustomerActiveLocale/);
 assert.doesNotMatch(approvedProductContentParse, /requestedLocale: asString\(root\.requested_locale \?\? root\.requestedLocale\) \?\? "en"/);
 
 const knowledgeListRoute = readFileSync(

@@ -69,8 +69,10 @@ export async function GET(request: Request) {
       ok: Boolean(published),
       published,
     });
-  } catch (err) {
-    const message = err instanceof Error ? err.message : "terms_load_failed";
-    return NextResponse.json({ ok: false, error: message, published: null }, { status: 500 });
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "seller_commission_terms_public_failed", published: null },
+      { status: 500 },
+    );
   }
 }

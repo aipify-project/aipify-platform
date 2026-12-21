@@ -7,6 +7,7 @@ import {
 } from "@/lib/platform-kompis-knowledge-video";
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -62,8 +63,10 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const locale =
-      request.nextUrl.searchParams.get("locale")?.trim() || (await getLocale());
+    const requestedRaw = (request.nextUrl.searchParams.get("locale") ?? "").trim();
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
     if (!locale) {
       return NextResponse.json(
         { ok: false, error: "missing_locale_copy", recommendations: [] },

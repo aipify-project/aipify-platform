@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBusinessPackKnowledgeCenter } from "@/lib/core/business-pack-knowledge-engine";
 import { parseBusinessPackKnowledgeCenter } from "@/lib/aipify/business-pack-knowledge-engine/parse";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
@@ -14,9 +15,17 @@ export async function GET(request: Request) {
     const packKey = url.searchParams.get("packKey");
     if (!packKey) return NextResponse.json({ error: "packKey required" }, { status: 400 });
 
+    const requestedRaw = (url.searchParams.get("locale") ?? "").trim();
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
+    if (!locale) {
+      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+    }
+
     const data = await getBusinessPackKnowledgeCenter(supabase, {
       packKey,
-      locale: (url.searchParams.get("locale") ?? "").trim() || (await getLocale()),
+      locale,
       search: url.searchParams.get("search"),
       category: url.searchParams.get("category"),
       contextSurface: url.searchParams.get("context"),
