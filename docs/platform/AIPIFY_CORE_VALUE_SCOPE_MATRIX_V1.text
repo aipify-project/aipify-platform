@@ -577,4 +577,5 @@ V7 remaining open gates:
   Seller list dates use Not available rather than a dash when a date is missing.
   Seller notification dates use Not available rather than a dash when a timestamp is missing.
   Platform seller register missing dates use Not reported rather than a dash.
+  Platform seller message-desk folder counts use Not reported rather than a dash when the count is missing.
   Platform seller profile product names use Kompis Web, Kompis Bedrift, and Sales Partner.

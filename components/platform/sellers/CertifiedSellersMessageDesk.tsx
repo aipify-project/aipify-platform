@@ -262,7 +262,7 @@ export function CertifiedSellersMessageDesk({
                 >
                   <span>{item.label}</span>
                   <span className={`text-xs font-medium ${folder === item.id ? "text-white/90" : "text-[color:var(--aipify-text-secondary)]"}`}>
-                    {item.count === null ? "—" : item.count}
+                    {item.count === null ? l.notReported : item.count}
                   </span>
                 </button>
               </li>
