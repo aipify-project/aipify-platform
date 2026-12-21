@@ -1633,7 +1633,7 @@
     "youDecide": "Decydujesz, co publikuje Aipify przygotowuje i rekomenduje.",
     "sellerCatalog": {
       "synced": "Kurs opublikowano w katalogu Akademii sprzedawcy.",
-      "syncPending": "Kurs opublikowano w Studio. Synchronizacja katalogu sprzedawcy włączy się, gdy Core będzie dostępny.",
+      "syncPending": "Kurs opublikowano w Studio. Synchronizacja z katalogiem sprzedawców włączy się po włączeniu synchronizacji katalogu.",
       "syncFailed": "Kurs opublikowano w Studio, ale synchronizacja katalogu sprzedawcy nie zakończyła się. Spróbuj ponownie lub skontaktuj się z pomocą Platformy.",
       "courseKey": "Klucz katalogu sprzedawcy: {key}"
     }

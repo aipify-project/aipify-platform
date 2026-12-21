@@ -17020,7 +17020,7 @@
     "youDecide": "Du beslutter, hvad der udgiver Aipify forbereder og anbefalinger.",
     "sellerCatalog": {
       "synced": "Kurset er publiceret til sælgerakademi-kataloget.",
-      "syncPending": "Kurset er publiceret i Studio. Synk til sælgerkataloget aktiveres, når Core-synk er slået til.",
+      "syncPending": "Kurset er udgivet i Studio. Synk til sælgerkataloget aktiveres, når katalogsynken er slået til.",
       "syncFailed": "Kurset er publiceret i Studio, men synk til sælgerkataloget blev ikke fuldført. Prøv igen eller kontakt Platform-support.",
       "courseKey": "Sælgerkatalognøgle: {key}"
     }
