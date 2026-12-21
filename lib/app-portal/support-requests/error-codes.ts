@@ -18,8 +18,9 @@ export function classifySupportRpcError(message: string | null | undefined): Sup
     return "organization_selection_required";
   }
   if (/could not find|does not exist|schema cache/.test(text)) return "contract_missing";
+  if (/active subscription required/.test(text)) return "read_failed";
   if (
-    /support_permission_denied|access denied|app portal access denied|permission denied|unauthorized|active subscription required/.test(
+    /support_permission_denied|access denied|app portal access denied|permission denied|unauthorized/.test(
       text,
     )
   ) {

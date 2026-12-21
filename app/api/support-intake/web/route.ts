@@ -153,7 +153,7 @@ export async function POST(request: NextRequest) {
     if (explicitRequestedLocale && !matchCustomerActiveLocale(explicitRequestedLocale)) {
       return NextResponse.json(
         {
-          error: "Språket i forespørselen støttes ikke.",
+          error: "unsupported_locale",
           code: "unsupported_locale",
           ...getSupportIntakeGateState(),
         },
