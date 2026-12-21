@@ -107,8 +107,8 @@ const noCatalog = JSON.parse(
   readFileSync(join(process.cwd(), "locales/no/customer-app/customerCatalog.json"), "utf8")
 ).customerCatalog;
 assert.equal(enCatalog.kompis, "Buddy");
-assert.equal(enCatalog.kompisWebTitle, "Buddy Web");
-assert.equal(enCatalog.kompisBedriftTitle, "Buddy Business");
+assert.equal(enCatalog.kompisWebTitle, "Kompis Web");
+assert.equal(enCatalog.kompisBedriftTitle, "Kompis Bedrift");
 assert.equal(noCatalog.kompis, "Kompis");
 assert.equal(noCatalog.kompisWebTitle, "Kompis Web");
 assert.equal(noCatalog.kompisBedriftTitle, "Kompis Bedrift");
