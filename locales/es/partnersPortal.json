@@ -286,7 +286,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Área de vendedor no activada",
       "notReadyBody": "El libro de vendedores y las liquidaciones aún no están activos en este entorno. Las funciones permanecen no disponibles hasta que Aipify las active."
     },
     "kompis": {

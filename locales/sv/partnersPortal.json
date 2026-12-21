@@ -410,7 +410,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Säljarområdet är inte aktiverat",
       "notReadyBody": "Säljarledger och avräkning är ännu inte aktiva i den här miljön. Funktionerna förblir otillgängliga tills Aipify aktiverar dem."
     },
     "kompis": {
@@ -419,7 +419,7 @@
     },
     "workspace": {
       "loading": "Laddar partnerarbetsyta…",
-      "notReadyTitle": "Partnerbackend är inte aktiv ännu",
+      "notReadyTitle": "Partnerområdet är inte aktivt ännu",
       "notReadyBody": "Partnerområdet är inte tillgängligt ännu. Inga försäljningar eller provisioner visas förrän tjänsten är redo.",
       "retry": "Försök igen",
       "errorTitle": "Något oväntat hände. Försök igen.",

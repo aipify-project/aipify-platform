@@ -286,7 +286,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Obszar sprzedawcy nie jest aktywowany",
       "notReadyBody": "Księga sprzedawcy i rozliczenia nie są jeszcze aktywne w tym środowisku. Funkcje pozostają niedostępne, dopóki Aipify ich nie włączy."
     },
     "kompis": {

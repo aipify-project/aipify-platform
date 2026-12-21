@@ -410,7 +410,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Seller area not activated",
       "notReadyBody": "Seller ledger and settlement tools are not active in this environment yet. Controls stay unavailable until Aipify enables them."
     },
     "kompis": {
@@ -419,7 +419,7 @@
     },
     "workspace": {
       "loading": "Loading partner workspace…",
-      "notReadyTitle": "Partner backend not active yet",
+      "notReadyTitle": "Partner area not active yet",
       "notReadyBody": "The partner area is not available yet. No sales or commissions are shown until the service is ready.",
       "retry": "Try again",
       "errorTitle": "Something unexpected happened. Please try again.",

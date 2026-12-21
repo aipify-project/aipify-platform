@@ -410,7 +410,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Sælgerområdet er ikke aktiveret",
       "notReadyBody": "Sælgerregnskab og afregning er endnu ikke aktive i dette miljø. Funktionerne forbliver utilgængelige, indtil Aipify aktiverer dem."
     },
     "kompis": {
@@ -419,7 +419,7 @@
     },
     "workspace": {
       "loading": "Indlæser partnerarbejdsområde…",
-      "notReadyTitle": "Partner-backend er ikke aktiv endnu",
+      "notReadyTitle": "Partnerområdet er ikke aktivt endnu",
       "notReadyBody": "Partnerområdet er ikke tilgængeligt endnu. Der vises ingen salg eller provisioner, før tjenesten er klar.",
       "retry": "Prøv igen",
       "errorTitle": "Noget uventet skete. Prøv igen.",

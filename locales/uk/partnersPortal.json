@@ -286,7 +286,7 @@
       "subtitle": "Your Aipify sales workspace"
     },
     "backend": {
-      "notReadyTitle": "Backend not activated",
+      "notReadyTitle": "Зону продавця не активовано",
       "notReadyBody": "Журнал продавця та розрахунки ще не активні в цьому середовищі. Функції залишаються недоступними, доки Aipify їх не ввімкне."
     },
     "kompis": {

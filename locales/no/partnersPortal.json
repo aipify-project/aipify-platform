@@ -410,7 +410,7 @@
       "subtitle": "Sertifiserte Aipify-selgere"
     },
     "backend": {
-      "notReadyTitle": "Backend er ikke aktivert",
+      "notReadyTitle": "Selgerområdet er ikke aktivert",
       "notReadyBody": "Selgerregnskap og oppgjør er ikke aktive i dette miljøet ennå. Plattformkontroller forblir stengt til Aipify aktiverer dem."
     },
     "kompis": {
@@ -419,7 +419,7 @@
     },
     "workspace": {
       "loading": "Laster partnerarbeidsområde…",
-      "notReadyTitle": "Partner-backend er ikke aktiv ennå",
+      "notReadyTitle": "Partnerområdet er ikke aktivt ennå",
       "notReadyBody": "Partnerområdet er ikke tilgjengelig ennå. Ingen salg eller provisjoner vises før tjenesten er klar.",
       "retry": "Prøv igjen",
       "errorTitle": "Noe uventet skjedde. Prøv igjen.",
