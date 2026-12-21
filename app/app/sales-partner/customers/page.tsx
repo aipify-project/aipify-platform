@@ -45,6 +45,13 @@ export default async function SalesPartnerCustomersPage() {
       labels.registeredCol = tApp(
         "customerApp.salesPartnerCommercial.approvedSeller.customersRegisteredCol",
       );
+      labels.confirmedCol = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersConfirmedCol");
+      labels.periodsCol = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersPeriodsCol");
+      labels.privacyNote = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersPrivacyNote");
+      labels.searchLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersSearchLabel");
+      labels.noMatchTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersNoMatchTitle");
+      labels.noMatchBody = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersNoMatchBody");
+      labels.loadError = tApp("customerApp.salesPartnerCommercial.approvedSeller.customersLoadError");
       labels.productFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilter");
       labels.productFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listProductFilterAll");
       labels.dateFromLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listDateFrom");
