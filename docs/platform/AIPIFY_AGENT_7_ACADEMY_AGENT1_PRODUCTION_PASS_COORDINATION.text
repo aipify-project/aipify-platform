@@ -1,0 +1,67 @@
+AIPIFY — AGENT 7 → AGENT 1 COORDINATION
+SE-06, Academy V7, and CSP Approval Gate V1 Production PASS
+21 December 2026
+
+Agent 1 owns the combined seller lifecycle RESULT.
+Agent 7 does not rewrite that RESULT.
+OVERALL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+
+================================================================================
+PRODUCTION PASS FOR AGENT 1 TO COLLECT
+================================================================================
+V7 Studio publication objects:
+  Staging FORWARD/VERIFY/AUTHZ PASS
+  Production FORWARD/VERIFY PASS
+  seller training requires approved/active/certified/in_academy
+  pending Aipify status does not disable merchant-seller membership
+
+CSP Academy Approval Gate V1:
+  Staging FORWARD/VERIFY/AUTHZ PASS
+  Production FORWARD/VERIFY PASS
+  CSP helper trains only approved/active/certified/in_academy
+  applied/pending/under_review/certification_required do not train
+  helper is not executable by anon or authenticated
+
+Readonly Production after both packs:
+  questions 65 preserved
+  CSP courses 4 preserved
+  Studio courses 2 / modules 4 preserved
+  CSP status counts unchanged: suspended 3, under_review 1
+  pending owner seller application remains under review
+
+Authenticated pending owner session, read-only, 21.12.2026:
+  application remained under review
+  home and dashboard showed no Academy CTA
+  seller panel Academy stayed closed until approval
+  /app/sales-partner/academy redirected to pending application status
+  ordinary /app/academy remained reachable and did not list seller courses
+  /platform/academy did not open Platform Academy
+  Agent 7 did not approve, reject, reset, or modify the application
+
+ACADEMY_PENDING_GATE_PASS=PASS
+AUTHENTICATED_PRODUCTION_PENDING_READONLY=PASS
+AUTHENTICATED_PRODUCTION_E2E=PARTIAL
+VISUAL_QA=PARTIAL
+
+================================================================================
+DISTINCTION FOR THE COMBINED RESULT
+================================================================================
+V7 is Studio publication, learner catalog, enroll/complete, and Studio seller
+training access.
+CSP Approval Gate V1 is the Certified Sales Partner Academy training helper.
+Both now require approved/active/certified/in_academy for seller training.
+Ordinary APP Academy, merchant Sales Partner, and Aipify seller Academy remain
+distinct scopes.
+
+Approved seller Academy, exam, certificate, and sales unlock stay closed until
+a later legitimate approval. Do not treat this pending read-only PASS as owner
+pre-approval or V6 OVERALL_COMPLETE.
+
+Evidence:
+  docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PUBLICATION_OBJECTS_V7_PRODUCTION_RESULT.text
+  docs/platform/AIPIFY_AGENT_7_CSP_ACADEMY_APPROVAL_GATE_V1_PRODUCTION_RESULT.text
+
+Do not reapply completed SQL packs.
+Do not approve the owner application.
+OVERALL_COMPLETE=false

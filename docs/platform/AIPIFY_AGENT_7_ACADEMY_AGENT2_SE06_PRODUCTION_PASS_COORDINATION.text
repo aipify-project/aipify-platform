@@ -1,0 +1,46 @@
+AIPIFY — AGENT 7 → AGENT 2 COORDINATION
+SE-06 Academy learner access — Production PASS
+21 December 2026
+
+Agent 2 owns the Core value/scope matrix.
+Agent 7 does not rewrite that matrix.
+This note updates SE-06 evidence after Production apply.
+OVERALL_COMPLETE=false
+
+================================================================================
+SE-06 CURRENT PRODUCTION FACTS
+================================================================================
+The earlier matrix line that Production CSP helper still trains
+certification_required, and that Agent 7 YES packs remain unapplied, is stale.
+
+Production Core now:
+  _academy_studio_status_training trains only approved/active/certified/in_academy
+  _csp_academy_status_training trains only approved/active/certified/in_academy
+  applied/pending/under_review/certification_required do not train
+  V7 VERIFY PASS
+  CSP VERIFY PASS
+  questions 65 and CSP courses 4 preserved
+  pending Aipify status does not disable merchant-seller membership
+
+V7 vs CSP:
+  V7 = Academy Studio publication objects and Studio seller-training access
+  CSP Approval Gate V1 = Certified Sales Partner Academy training helper
+  Both seller-training helpers now require approval
+  Ordinary APP Academy remains a separate learner surface
+
+Authenticated pending owner session, read-only:
+  application remained under review
+  home/dashboard hid Academy CTA
+  seller Academy route redirected to pending application status
+  ordinary /app/academy remained reachable without seller courses
+  Agent 7 did not approve, reject, reset, or modify the application
+
+ACADEMY_PENDING_GATE_PASS=PASS
+AUTHENTICATED_PRODUCTION_PENDING_READONLY=PASS
+ACADEMY_ISSUER_PRODUCT_SELL_GATE_PASS remains PARTIAL until approved seller
+Academy, certificate, and product-sale gates are proven after a later
+legitimate approval.
+
+Do not reapply completed SQL packs.
+Do not approve the owner application.
+OVERALL_COMPLETE=false
