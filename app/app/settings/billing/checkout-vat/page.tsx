@@ -3,6 +3,7 @@ import { buildCheckoutVatLabels } from "@/lib/checkout-vat-operations";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 type Props = {
   searchParams: Promise<{ product?: string; subtotal?: string; currency?: string }>;
@@ -14,7 +15,7 @@ export default async function CheckoutVatPage({ searchParams }: Props) {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "checkoutVat");
   const labels = buildCheckoutVatLabels(createTranslator(dict));
 
-  return (
+  return wrapAssistantPageWithKompis(labels.title, (
     <CheckoutVatExperience
       backHref="/app/settings/billing/packages"
       labels={labels}
@@ -22,5 +23,5 @@ export default async function CheckoutVatPage({ searchParams }: Props) {
       initialSubtotal={Number(params.subtotal ?? 0)}
       initialCurrency={params.currency ?? "NOK"}
     />
-  );
+  ));
 }

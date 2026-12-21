@@ -4,13 +4,14 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function AppSettingsUpdatesPage() {
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["settings", "branding"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("settings.updates.title"), (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
       <SettingsSubnav
         active="updates"
@@ -40,5 +41,5 @@ export default async function AppSettingsUpdatesPage() {
         }}
       />
     </div>
-  );
+  ));
 }

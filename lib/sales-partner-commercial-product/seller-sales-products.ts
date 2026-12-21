@@ -7,7 +7,8 @@ import {
   buildCspPublicLinkPath,
   isCspLinkCode,
 } from "@/lib/certified-sales-partner/attribution-policy";
-import { cspProductDisplayName } from "@/lib/certified-sales-partner/product-catalog-display";
+import { cspProductDisplayNameForLocale } from "@/lib/certified-sales-partner/product-catalog-display";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
 import {
@@ -17,6 +18,28 @@ import {
 } from "./seller-company-nav";
 import type { ProductCommissionRegisterDraft } from "./product-commission-register";
 import { previewProductCommission } from "./product-commission-register";
+
+function formatSellerFacingAmount(
+  value: number,
+  locale: string | undefined,
+  options: Intl.NumberFormatOptions,
+): string {
+  const code = matchCustomerActiveLocale(locale);
+  if (!code) {
+    if (options.style === "percent") return `${value}%`;
+    const currency = typeof options.currency === "string" ? options.currency : "";
+    return currency ? `${value} ${currency}` : String(value);
+  }
+  try {
+    return new Intl.NumberFormat(code, options).format(
+      options.style === "percent" ? value / 100 : value,
+    );
+  } catch {
+    if (options.style === "percent") return `${value}%`;
+    const currency = typeof options.currency === "string" ? options.currency : "";
+    return currency ? `${value} ${currency}` : String(value);
+  }
+}
 
 export type SellerCommissionDisplayStatus = "missing" | "zero" | "configured";
 
@@ -110,17 +133,17 @@ export function resolveSellerFamilyTitle(
   productKey: string,
   locale: string,
 ): string {
-  const catalogName = cspProductDisplayName(productKey, locale);
+  const catalogName = cspProductDisplayNameForLocale(productKey, locale);
   if (catalogName) return catalogName;
   const entry = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === productKey);
   if (!entry) {
     return productKey.replace(/_/g, " ");
   }
-  const code = (locale.split("-")[0] ?? "en") as ProductCatalogLocaleCode;
-  const localized = entry.copy[code]?.title?.trim();
+  const code = matchCustomerActiveLocale(locale);
+  if (!code) return productKey.replace(/_/g, " ");
+  const localized = entry.copy[code as ProductCatalogLocaleCode]?.title?.trim();
   if (localized) return localized;
-  const fallback = entry.copy.en?.title?.trim() || entry.copy.no?.title?.trim();
-  return fallback || productKey.replace(/_/g, " ");
+  return productKey.replace(/_/g, " ");
 }
 
 function parseBillingInterval(productId: string): "month" | "year" | "one_time" | null {
@@ -172,29 +195,20 @@ export function formatSellerFacingCommissionLabel(input: {
   locale?: string;
 }): string {
   void input.earningTrigger;
-  const locale = input.locale ?? "en";
   if (input.mode === "fixed" && input.fixedAmountMajor != null) {
     if (input.fixedAmountMajor === 0) return "";
-    try {
-      return new Intl.NumberFormat(locale, {
-        style: "currency",
-        currency: input.currency,
-        maximumFractionDigits: 0,
-      }).format(input.fixedAmountMajor);
-    } catch {
-      return `${input.fixedAmountMajor} ${input.currency}`;
-    }
+    return formatSellerFacingAmount(input.fixedAmountMajor, input.locale, {
+      style: "currency",
+      currency: input.currency,
+      maximumFractionDigits: 0,
+    });
   }
   if (input.mode === "percent" && input.percentRate != null) {
     if (input.percentRate === 0) return "";
-    try {
-      return new Intl.NumberFormat(locale, {
-        style: "percent",
-        maximumFractionDigits: 2,
-      }).format(input.percentRate / 100);
-    } catch {
-      return `${input.percentRate}%`;
-    }
+    return formatSellerFacingAmount(input.percentRate, input.locale, {
+      style: "percent",
+      maximumFractionDigits: 2,
+    });
   }
   return "";
 }
@@ -217,17 +231,11 @@ export function formatSellerFacingPriceLabel(input: {
   perYearSuffix: string;
 }): string | null {
   if (input.amountMajor == null || !Number.isFinite(input.amountMajor)) return null;
-  const locale = input.locale ?? "en";
-  let amount: string;
-  try {
-    amount = new Intl.NumberFormat(locale, {
-      style: "currency",
-      currency: input.currency,
-      maximumFractionDigits: 0,
-    }).format(input.amountMajor);
-  } catch {
-    amount = `${input.amountMajor} ${input.currency}`;
-  }
+  const amount = formatSellerFacingAmount(input.amountMajor, input.locale, {
+    style: "currency",
+    currency: input.currency,
+    maximumFractionDigits: 0,
+  });
   if (input.billingInterval === "month") return `${amount}${input.perMonthSuffix}`;
   if (input.billingInterval === "year") return `${amount}${input.perYearSuffix}`;
   return amount;
@@ -289,9 +297,9 @@ export function buildSellerSalesProductsModel(input: {
   const columns = ["name", "price", "commission", "link", "actions"] as const;
   const commissionVisible = input.commissionVisible !== false;
   const requireCommission = input.requireCommissionConfiguredToPromote !== false;
-  const locale = input.locale ?? "en";
-  const perMonth = input.pricePerMonthSuffix ?? "/mo";
-  const perYear = input.pricePerYearSuffix ?? "/yr";
+  const locale = input.locale ?? "";
+  const perMonth = input.pricePerMonthSuffix ?? "";
+  const perYear = input.pricePerYearSuffix ?? "";
 
   if (!input.sellerActive) {
     return {

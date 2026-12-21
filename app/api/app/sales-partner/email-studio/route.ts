@@ -6,6 +6,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import type { EmailStudioDraft } from "@/lib/email-studio/types";
 import {
@@ -84,7 +85,7 @@ export async function GET(request: Request) {
 
     const url = new URL(request.url);
     const templateKey = (url.searchParams.get("templateKey") ?? "").trim();
-    const locale = (url.searchParams.get("locale") ?? "en").trim();
+    const locale = (url.searchParams.get("locale") ?? "").trim() || (await getLocale());
     const history = url.searchParams.get("history") === "1";
     if (!templateKey) {
       return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
@@ -260,7 +261,10 @@ export async function POST(request: Request) {
         | "more_personal"
         | "shorter"
         | "propose_subject";
-      const targetLocale = body.draft?.locale ?? body.locale ?? "en";
+      const targetLocale =
+        (typeof body.draft?.locale === "string" && body.draft.locale.trim()) ||
+        (typeof body.locale === "string" && body.locale.trim()) ||
+        (await getLocale());
 
       if (isEmailStudioKompisPaidRuntimeActivated()) {
         const paid = await completeEmailStudioKompisPaidAssist({

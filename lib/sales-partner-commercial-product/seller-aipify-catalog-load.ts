@@ -27,6 +27,7 @@ import {
   priceForInterval,
   type ProductVariantDefinition,
 } from "@/lib/product-catalog/variants";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import type { ProductCatalogLocaleCode, UnifiedCatalogProduct } from "@/lib/product-catalog/types";
 import { mapPool } from "@/lib/util/map-pool";
@@ -134,8 +135,10 @@ function intervalsForVariant(
 
 function familyTitle(productKey: string, locale: string, overviewTitle: string | null): string {
   const entry = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === productKey);
-  const code = (locale.split("-")[0] ?? "en") as ProductCatalogLocaleCode;
-  const fromRegistry = entry?.copy[code]?.title?.trim() || entry?.copy.en?.title?.trim();
+  const code = matchCustomerActiveLocale(locale);
+  const fromRegistry = code
+    ? entry?.copy[code as ProductCatalogLocaleCode]?.title?.trim()
+    : "";
   if (fromRegistry) return fromRegistry;
   const overview = overviewTitle?.trim();
   if (overview) return overview;

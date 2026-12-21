@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { NotificationSettingsPanel } from "@/components/app/account/NotificationSettingsPanel";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
@@ -56,6 +57,12 @@ export default async function AccountNotificationsPage() {
           description={hubT(t, "account.notificationsDescription")}
           contextLabel={formatHubContextLine(common, ctx)}
         >
+          <div className="mb-4 flex justify-end">
+            <HomeKompisHelpButton
+              label={t("customerApp.portalStructure.knowledge.askCompanion")}
+              query={`${t("customerApp.portalStructure.knowledge.askCompanion")}: ${t("customerApp.portalStructure.nav.accountNotifications")}`}
+            />
+          </div>
           <div className="space-y-6">
             <NotificationSettingsPanel labels={buildNotificationSettingsPageLabels(t)} />
           </div>

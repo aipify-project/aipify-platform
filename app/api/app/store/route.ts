@@ -7,6 +7,7 @@ import {
   rpcErrorStatus,
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -33,7 +34,8 @@ export async function GET(request: Request) {
         state === "user_not_provisioned" ||
         state === "organization_missing"
       ) {
-        const locale = new URL(request.url).searchParams.get("locale") ?? "en";
+        const locale =
+          new URL(request.url).searchParams.get("locale")?.trim() || (await getLocale());
         return NextResponse.json(
           parseAppStoreHome({
             found: true,
@@ -57,7 +59,8 @@ export async function GET(request: Request) {
       return access.response;
     }
 
-    const locale = new URL(request.url).searchParams.get("locale") ?? "en";
+    const locale =
+      new URL(request.url).searchParams.get("locale")?.trim() || (await getLocale());
     const { data, error } = await supabase.rpc("get_app_store_home", { p_locale: locale });
     if (error) {
       return appPortalRpcErrorResponse("[app/store]", error.message);

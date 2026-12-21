@@ -7,6 +7,7 @@ import {
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function StrategicGoalsPage() {
   const locale = await getLocale();
@@ -23,7 +24,7 @@ export default async function StrategicGoalsPage() {
     GOAL_PRIORITIES.map((p) => [p, t(`customerApp.strategicGoals.priorities.${p}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.strategicGoals.title"), (
     <StrategicGoalsPanel
       labels={{
         title: t("customerApp.strategicGoals.title"),
@@ -73,5 +74,5 @@ export default async function StrategicGoalsPage() {
         progress: t("customerApp.strategicGoals.progress"),
       }}
     />
-  );
+  ));
 }

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { hubCommon, hubT } from "@/lib/app-portal/hubs/hub-copy";
@@ -53,6 +54,12 @@ export default async function AccountIntegrationsPage() {
       description={hubT(t, "account.integrationsDescription")}
       contextLabel={formatHubContextLine(common, ctx)}
     >
+      <div className="mb-4 flex justify-end">
+        <HomeKompisHelpButton
+          label={t("customerApp.portalStructure.knowledge.askCompanion")}
+          query={`${t("customerApp.portalStructure.knowledge.askCompanion")}: ${t("customerApp.portalStructure.nav.accountIntegrations")}`}
+        />
+      </div>
       <div className="space-y-6">
         {integrations}
       </div>

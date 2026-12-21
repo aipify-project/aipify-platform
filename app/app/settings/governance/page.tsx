@@ -3,6 +3,7 @@ import { GOVERNANCE_MODES } from "@/lib/aipify/governance";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function GovernanceSettingsPage() {
   const locale = await getLocale();
@@ -13,7 +14,7 @@ export default async function GovernanceSettingsPage() {
     GOVERNANCE_MODES.map((mode) => [mode, t(`customerApp.governance.modes.${mode}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.settings.governance.title"), (
     <GovernanceSettingsPanel
       labels={{
         title: t("customerApp.settings.governance.title"),
@@ -37,5 +38,5 @@ export default async function GovernanceSettingsPage() {
         },
       }}
     />
-  );
+  ));
 }

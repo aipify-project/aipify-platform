@@ -26,8 +26,8 @@ test("saved language wins over Accept-Language", () => {
   assert.equal(resolvePersonalSalesLocale({ queryLang: "en-US", cookieLocale: "no" }), "en");
 });
 
-test("Accept-Language falls through to English when nothing matches", () => {
-  assert.equal(resolvePersonalSalesLocale({ acceptLanguage: "fr-FR,de;q=0.8" }), "en");
+test("Accept-Language stays empty when nothing matches", () => {
+  assert.equal(resolvePersonalSalesLocale({ acceptLanguage: "fr-FR,de;q=0.8" }), "");
   assert.equal(
     resolvePersonalSalesLocale({ acceptLanguage: "fr;q=0.2,pl;q=0.9" }),
     "pl",

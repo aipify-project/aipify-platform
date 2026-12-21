@@ -1,8 +1,11 @@
-import { type PublicFooterEnabledLocale } from "@/lib/i18n/public-locales";
+import {
+  type PublicFooterEnabledLocale,
+} from "@/lib/i18n/public-locales";
 
 /**
  * Public sales-page language.
- * Explicit supported URL selection, then the saved site language, then Accept-Language, then English.
+ * Explicit supported URL selection, then the saved site language, then Accept-Language.
+ * Missing language stays empty. Language variants such as `en-US` and `nb-NO` map to a supported locale.
  * Does not use IP or geolocation, and does not change the homepage locale policy.
  */
 const LANGUAGE_ALIASES: Record<string, PublicFooterEnabledLocale> = {
@@ -48,12 +51,12 @@ export function resolvePersonalSalesLocale(input: {
   queryLang?: string | null;
   cookieLocale?: string | null;
   acceptLanguage?: string | null;
-}): PublicFooterEnabledLocale {
+}): PublicFooterEnabledLocale | "" {
   const query = matchPublicSalesLocale(input.queryLang);
   if (query) return query;
   const cookie = matchPublicSalesLocale(input.cookieLocale);
   if (cookie) return cookie;
-  return negotiateAcceptLanguage(input.acceptLanguage) ?? "en";
+  return negotiateAcceptLanguage(input.acceptLanguage) ?? "";
 }
 
 export function personalSalesLocalePath(code: string, locale: PublicFooterEnabledLocale): string {

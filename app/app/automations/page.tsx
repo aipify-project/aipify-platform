@@ -3,6 +3,7 @@ import { AUTOMATION_RISK_LEVELS, AUTOMATION_STATUSES } from "@/lib/aipify/adapti
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function AutomationsPage() {
   const locale = await getLocale();
@@ -16,7 +17,7 @@ export default async function AutomationsPage() {
     AUTOMATION_STATUSES.map((s) => [s, t(`customerApp.automation.statuses.${s}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.automation.center.title"), (
     <AutomationCenterPanel
       labels={{
         title: t("customerApp.automation.center.title"),
@@ -65,5 +66,5 @@ export default async function AutomationsPage() {
         },
       }}
     />
-  );
+  ));
 }

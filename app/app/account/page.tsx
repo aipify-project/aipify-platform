@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { AppIconActionCard } from "@/components/app/design";
 import { AppHubShell } from "@/components/app/hubs/AppHubShell";
 import { HubFeatureIcon } from "@/components/app/hubs/HubFeatureIcon";
@@ -71,6 +72,12 @@ export default async function AccountCenterPage() {
         href: FOUNDATION_NAV_BINDINGS.accountSubscription,
       }}
     >
+      <div className="mb-4 flex justify-end">
+        <HomeKompisHelpButton
+          label={t("customerApp.portalStructure.knowledge.askCompanion")}
+          query={`${t("customerApp.portalStructure.knowledge.askCompanion")}: ${hubT(t, "account.overviewTitle")}`}
+        />
+      </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {cards.map((card) => (
           <AppIconActionCard

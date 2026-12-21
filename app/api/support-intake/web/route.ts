@@ -17,6 +17,7 @@ import {
 import { readSupportIntakeIdempotencyKey } from "@/lib/support-intake/idempotency";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { LOCALE_COOKIE } from "@/lib/i18n/config";
+import { getLocale } from "@/lib/i18n/get-locale";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -220,7 +221,7 @@ export async function POST(request: NextRequest) {
       (typeof body.preferred_locale === "string" && body.preferred_locale.trim()) ||
       request.cookies.get(LOCALE_COOKIE)?.value ||
       "";
-    const locale = requestedLocale.trim().slice(0, 16) || "en";
+    const locale = requestedLocale.trim().slice(0, 16) || (await getLocale());
     const emailDelivery = await dispatchSupportIntakeEmails({
       ticketId: result.ticketId,
       ticketNumber: result.ticketNumber,

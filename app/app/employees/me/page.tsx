@@ -3,6 +3,7 @@ import { buildEmployeeManagementLabels } from "@/lib/employee-management/labels"
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function EmployeeMePage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function EmployeeMePage() {
   const t = createTranslator(dict);
   const labels = buildEmployeeManagementLabels(t);
 
-  return <EmployeeDashboardPanel labels={labels} />;
+  return wrapAssistantPageWithKompis(labels.title, <EmployeeDashboardPanel labels={labels} />);
 }

@@ -71,10 +71,10 @@ export type AipifyNewsletterDraft = {
   transportAllowed: false;
 };
 
-export function resolveNewsletterLocale(locale: string | null | undefined): Locale {
-  const code = (locale ?? "en").trim().toLowerCase();
+export function resolveNewsletterLocale(locale: string | null | undefined): Locale | "" {
+  const code = (locale ?? "").trim().toLowerCase();
   if (isValidLocale(code)) return code;
-  return "en";
+  return "";
 }
 
 export function buildNewsletterOccurrenceKey(input: {
@@ -158,7 +158,7 @@ export function renderAipifyNewsletterDraft(input: {
   html: string;
   plainText: string;
   subject: string;
-} | { ok: false; reason: "transport_blocked" | "empty_intro" | "unsafe_link" } {
+} | { ok: false; reason: "transport_blocked" | "empty_intro" | "unsafe_link" | "missing_locale_copy" } {
   if (AIPIFY_NEWSLETTER_TRANSPORT_ALLOWED) {
     return { ok: false, reason: "transport_blocked" };
   }
@@ -177,6 +177,7 @@ export function renderAipifyNewsletterDraft(input: {
   }
 
   const locale = resolveNewsletterLocale(input.locale);
+  if (!locale) return { ok: false, reason: "missing_locale_copy" };
   const footer = renderAipifySystemEmailFooter({
     locale,
     eligibility: marketingEmailFooterEligibility(true),

@@ -121,10 +121,10 @@ export function presentSupportNotificationCopy(input: {
   /** Prefer Core metadata.event_key when present (semantic registry key). */
   eventKey?: string | null;
 }): { title: string; body: string | null } {
-  const locale = (input.locale || "en").slice(0, 2).toLowerCase();
-  const table = COPY[locale] ?? COPY.en;
+  const locale = input.locale.trim().slice(0, 2).toLowerCase();
+  const table = locale ? COPY[locale] : undefined;
   const key = (input.eventKey || input.eventType || "").trim();
-  const localized = table?.[key] ?? COPY.en?.[key];
+  const localized = table?.[key];
   if (!localized) {
     return { title: input.fallbackTitle, body: input.fallbackBody };
   }

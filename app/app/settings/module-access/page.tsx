@@ -3,6 +3,7 @@ import { buildModuleRegistryLabels } from "@/lib/module-registry/labels";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function ModuleAccessSettingsPage() {
   const locale = await getLocale();
@@ -10,5 +11,5 @@ export default async function ModuleAccessSettingsPage() {
   const t = createTranslator(dict);
   const labels = buildModuleRegistryLabels(t);
 
-  return <ModuleAccessPanel labels={labels} />;
+  return wrapAssistantPageWithKompis(labels.title, <ModuleAccessPanel labels={labels} />);
 }

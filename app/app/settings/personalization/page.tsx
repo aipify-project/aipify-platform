@@ -3,13 +3,14 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function PersonalizationSettingsPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "workstyleEngine");
   const t = createTranslator(dict);
   const p = "customerApp.workstyleEngine";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-aipify-text">{t(`${p}.title`)}</h1>
@@ -40,5 +41,5 @@ export default async function PersonalizationSettingsPage() {
         }}
       />
     </div>
-  );
+  ));
 }

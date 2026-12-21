@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET() {
@@ -48,7 +49,8 @@ export async function POST(request: Request) {
       p_question: body.question,
       p_answer: body.answer,
       p_source: body.source ?? "manual",
-      p_language: body.language ?? "en",
+      p_language:
+        (typeof body.language === "string" && body.language.trim()) || (await getLocale()),
       p_approved: body.approved ?? false,
     });
 

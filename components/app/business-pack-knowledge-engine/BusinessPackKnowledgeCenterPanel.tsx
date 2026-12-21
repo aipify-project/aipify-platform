@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { packLandingRoute } from "@/lib/aipify/business-pack-identity-engine";
 import {
@@ -11,18 +11,22 @@ import {
   parseBusinessPackKnowledgeCenter,
   type BusinessPackKnowledgeCenter,
   type KnowledgeArticle,
-  type PackLocale,
 } from "@/lib/aipify/business-pack-knowledge-engine";
+import { fetchClientActiveLocales } from "@/lib/global-language-center/fetch-active-locales-client";
 
 type Props = {
   packKey: string;
   labels: Record<string, string>;
+  initialLocale: string;
   initialContext?: string | null;
 };
+
+type PackLocaleOption = { id: string; nativeName: string };
 
 function ArticleCard({
   article,
   labels,
+  locale,
   expanded,
   onToggle,
   onHelpful,
@@ -31,12 +35,14 @@ function ArticleCard({
 }: {
   article: KnowledgeArticle;
   labels: Record<string, string>;
+  locale: string;
   expanded: boolean;
   onToggle: () => void;
   onHelpful: () => void;
   onNotHelpful: () => void;
   busy: boolean;
 }) {
+  const dateLocale = locale.trim() || undefined;
   const categoryStyle = CATEGORY_STYLE[article.category] ?? CATEGORY_STYLE.advanced_topics;
   const categoryLabel = labels[`category_${article.category}`] ?? article.category.replace(/_/g, " ");
 
@@ -67,8 +73,8 @@ function ArticleCard({
         <div className="border-t border-gray-100 px-4 pb-4 pt-3">
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-gray-700">{article.body}</p>
           <p className="mt-3 text-xs text-gray-500">
-            {labels.published} {new Date(article.published_at).toLocaleDateString()} · {labels.updated}{" "}
-            {new Date(article.updated_at).toLocaleDateString()}
+            {labels.published} {new Date(article.published_at).toLocaleDateString(dateLocale)} · {labels.updated}{" "}
+            {new Date(article.updated_at).toLocaleDateString(dateLocale)}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <span className="text-xs font-medium text-gray-600">{labels.wasHelpful}</span>
@@ -100,15 +106,43 @@ function ArticleCard({
   );
 }
 
-export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialContext }: Props) {
+export function BusinessPackKnowledgeCenterPanel({
+  packKey,
+  labels,
+  initialLocale,
+  initialContext,
+}: Props) {
   const [center, setCenter] = useState<BusinessPackKnowledgeCenter | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const [locale, setLocale] = useState<PackLocale>("en");
+  const [locale, setLocale] = useState(initialLocale);
+  const [localeOptions, setLocaleOptions] = useState<PackLocaleOption[]>([
+    { id: initialLocale, nativeName: initialLocale },
+  ]);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setLocale(initialLocale);
+  }, [initialLocale]);
+
+  useEffect(() => {
+    let cancelled = false;
+    void fetchClientActiveLocales().then((locales) => {
+      if (cancelled || !locales) return;
+      setLocaleOptions(
+        locales.map((row) => ({
+          id: row.id,
+          nativeName: row.nativeName,
+        })),
+      );
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -163,7 +197,7 @@ export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialConte
   if (loading && !center) {
     return (
       <div className="flex min-h-[320px] items-center justify-center">
-        <AipifyLoader label={labels.loading} />
+        <AipifyLoader accessibilityLabel={labels.loading} />
       </div>
     );
   }
@@ -198,7 +232,7 @@ export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialConte
         <div className="flex flex-wrap items-center gap-3 text-sm">
           <HomeKompisHelpButton
             label={labels.askKompis}
-            query={`${labels.askKompis}: ${center.definition.pack_name}`}
+            query={`${labels.askKompis}: ${center.definition.pack_name} ${labels.knowledgeCenter}`}
           />
           <Link href={packLandingRoute(packKey)} className="font-medium text-indigo-700 hover:text-indigo-900">
             {labels.viewPack}
@@ -224,13 +258,23 @@ export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialConte
           />
           <select
             value={locale}
-            onChange={(e) => setLocale(e.target.value as PackLocale)}
+            onChange={(e) => setLocale(e.target.value)}
             className="rounded-lg border border-gray-200 px-3 py-2 text-sm"
             aria-label={labels.language}
           >
-            {(center.definition.supported_locales ?? ["en", "no", "sv", "da"]).map((loc) => (
-              <option key={loc} value={loc}>{loc.toUpperCase()}</option>
-            ))}
+            {(() => {
+              const packLocales = center.definition.supported_locales ?? [];
+              const source = packLocales.length > 0 ? packLocales : localeOptions.map((row) => row.id);
+              const ids = source.includes(locale) ? source : [locale, ...source];
+              return ids.map((loc) => {
+                const named = localeOptions.find((row) => row.id === loc);
+                return (
+                  <option key={loc} value={loc}>
+                    {named?.nativeName ?? loc}
+                  </option>
+                );
+              });
+            })()}
           </select>
           <button
             type="button"
@@ -316,6 +360,7 @@ export function BusinessPackKnowledgeCenterPanel({ packKey, labels, initialConte
               key={article.id}
               article={article}
               labels={labels}
+              locale={locale}
               expanded={expandedId === article.id}
               onToggle={() => openArticle(article)}
               onHelpful={() => void runAction("rate_article", { article_id: article.id, helpful: true })}

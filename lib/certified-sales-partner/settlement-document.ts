@@ -62,13 +62,14 @@ export type SettlementDocumentModel = {
 
 const PERIOD = /^[0-9]{4}-(0[1-9]|1[0-2])$/;
 
-export function statementLocale(locale: string | null | undefined): StatementLocale {
-  const code = (locale ?? "en").toLowerCase();
-  return (STATEMENT_LOCALES as readonly string[]).includes(code) ? (code as StatementLocale) : "en";
+export function statementLocale(locale: string | null | undefined): StatementLocale | "" {
+  const code = (locale ?? "").trim().toLowerCase();
+  return (STATEMENT_LOCALES as readonly string[]).includes(code) ? (code as StatementLocale) : "";
 }
 
 export function statementTitle(locale: string | null | undefined): string {
-  return STATEMENT_TITLES[statementLocale(locale)];
+  const resolved = statementLocale(locale);
+  return resolved ? STATEMENT_TITLES[resolved] : "";
 }
 
 function clean(value: string | null | undefined): string | null {
@@ -93,13 +94,15 @@ export function confirmedPayment(source: SettlementDocumentSource): { paidAt: st
 export function buildSettlementDocument(
   source: SettlementDocumentSource,
   locale: string | null | undefined,
-): SettlementDocumentModel {
+): SettlementDocumentModel | null {
+  const resolved = statementLocale(locale);
+  if (!resolved) return null;
   const currency = clean(source.currency)?.toUpperCase() ?? null;
   const period = clean(source.periodMonth);
   return {
     documentType: "commission_statement",
-    locale: statementLocale(locale),
-    title: statementTitle(locale),
+    locale: resolved,
+    title: STATEMENT_TITLES[resolved],
     issued: false,
     documentNumber: null,
     issuance: "core_activation_required",

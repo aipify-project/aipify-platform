@@ -73,6 +73,14 @@ export async function POST(request: Request) {
           { status: 404, headers: NO_STORE },
         );
       }
+      const storedDefaultLocale =
+        typeof branding.default_locale === "string" ? branding.default_locale.trim() : "";
+      if (!storedDefaultLocale) {
+        return NextResponse.json(
+          { ok: false, reason: "missing_locale_copy" },
+          { status: 400, headers: NO_STORE },
+        );
+      }
       const upsert = await supabase.rpc("upsert_sales_partner_program_branding", {
         p_program_key: "tenant_commercial",
         p_company_name: branding.company_name,
@@ -94,7 +102,7 @@ export async function POST(request: Request) {
           Array.isArray(branding.program_locales) && branding.program_locales.length
             ? branding.program_locales
             : defaultSalesPartnerWhiteLabel().programLocales,
-        p_default_locale: branding.default_locale ?? "en",
+        p_default_locale: storedDefaultLocale,
         p_idempotency_key: `logo-remove-${Date.now()}`,
       });
       if (upsert.error) {

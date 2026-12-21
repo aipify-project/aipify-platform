@@ -332,17 +332,20 @@ export function listPublishedSalesCopyForLocale(
 
 /**
  * Published approved copy for a product.
- * Keeps approved English fallback when a translation is missing, and marks that fallback
- * so the text is not presented as a translation of the requested language.
+ * Language variants such as `en-US` map to the supported locale.
+ * Missing translations fall back to approved English and stay marked.
+ * Does not invent a language when none is supplied.
  */
 export function listPublishedSalesCopy(
   opts: { productKey: string; locale?: string },
   registry: readonly CspSalesCopyItem[] = CSP_SALES_COPY_REGISTRY,
 ): CspLocalizedSalesCopy[] {
+  const locale = opts.locale?.trim() ?? "";
+  if (!locale) return [];
   return registry
     .filter((item) => item.published && item.productKey === opts.productKey)
     .map((item) => {
-      const picked = pickLocaleDetails(item.text, opts.locale ?? "en");
+      const picked = pickLocaleDetails(item.text, locale);
       return {
         id: item.id,
         productKey: item.productKey,

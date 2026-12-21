@@ -38,6 +38,12 @@ const german = openPlatformEmailStudioSession({
 assert.ok(!("ok" in german && (german as { ok: false }).ok === false));
 assert.equal((german as Exclude<typeof german, { ok: false }>).locale, "de");
 
+const missingLocale = openPlatformEmailStudioSession({
+  templateKey: library[0]!.templateKey,
+});
+assert.ok(!("ok" in missingLocale && (missingLocale as { ok: false }).ok === false));
+assert.equal((missingLocale as Exclude<typeof missingLocale, { ok: false }>).locale, "");
+
 const platformEmailStudio = readFileSync(
   join(process.cwd(), "components/platform/communications/PlatformEmailStudioWorkspace.tsx"),
   "utf8",

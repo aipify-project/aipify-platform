@@ -81,7 +81,7 @@ export async function getTenantSellerMessagesPanelLabels(
       panel.sellerEmptyBody,
       "When the recruiting company sends you a message, it appears here. You can reply when a conversation exists.",
     ),
-    askKompis: str(knowledge.askCompanion, "Get help from Buddy"),
+    askKompis: str(knowledge.askCompanion, ""),
     loadError: str(panel.loadError, "Messages could not be loaded. Try again."),
     retry: str(panel.retry, "Try again"),
     unreadBadge: str(panel.unreadBadge, "Unread"),

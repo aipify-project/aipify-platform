@@ -47,7 +47,7 @@ export function formatCompanyAddressLines(
     city: string | null;
     country: string | null;
   },
-  locale = "en",
+  locale = "",
 ): string | null {
   const line1 = cleanCompanyAddressPart(input.street);
   const line2 =

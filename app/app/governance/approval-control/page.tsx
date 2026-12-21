@@ -3,6 +3,7 @@ import { GOVERNANCE_RISK_LEVELS, PERMISSION_LEVELS } from "@/lib/aipify/governan
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function GovernanceTaccPage() {
   const locale = await getLocale();
@@ -16,7 +17,7 @@ export default async function GovernanceTaccPage() {
     PERMISSION_LEVELS.map((p) => [p, t(`customerApp.governance.permission.${p}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.governance.center.title"), (
     <GovernanceCenterPanel
       labels={{
         title: t("customerApp.governance.center.title"),
@@ -68,5 +69,5 @@ export default async function GovernanceTaccPage() {
         },
       }}
     />
-  );
+  ));
 }

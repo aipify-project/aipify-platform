@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { DeveloperSettingsPanel } from "@/components/app/install-engine";
 import { PlatformEmptyState } from "@/components/platform/PlatformEmptyState";
 import { requireAppSettingsOwnerAdminAccess } from "@/lib/app/settings/require-settings-owner-admin";
@@ -15,11 +16,13 @@ export const dynamic = "force-dynamic";
 export default async function AppDeveloperSettingsPage() {
   const locale = await getLocale();
   const dict = {
-    ...(await getCustomerAppDictionaryForSplits(locale, ["settings"])),
+    ...(await getCustomerAppDictionaryForSplits(locale, ["settings", "portalStructure"])),
     ...(await getDictionary(locale, ["install", "settings", "branding"])),
   };
   const t = createTranslator(dict);
   const p = "customerApp.settings";
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
+  const developerTitle = t("install.modern.developer.title");
   const settingsLabel =
     lookupDictionaryString(dict, `${p}.title`) ?? t("install.modern.developer.nav");
 
@@ -45,6 +48,12 @@ export default async function AppDeveloperSettingsPage() {
 
   return (
     <div className={`${AppLayoutClasses.page} space-y-6`}>
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${developerTitle}`}
+        />
+      </div>
       <div>
         <p className="text-sm font-medium text-aipify-text-secondary">
           <Link href="/app/settings" className="hover:text-violet-700">

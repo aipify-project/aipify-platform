@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import { resolveDirectDateTimeKind } from "@/lib/companion-runtime/direct-datetime-kind";
 import { sanitizeCompanionSubmitPageContext } from "@/lib/companion-runtime/companion-submit-page-context";
@@ -61,7 +62,7 @@ export async function POST(request: Request) {
     const idempotencyKey = String(body.idempotency_key ?? "").trim();
     const question = String(body.question ?? "").trim();
     const companionActive = body.companion_active !== false;
-    const locale = body.locale ?? "en";
+    const locale = body.locale?.trim() || (await getLocale());
     const timeZone = resolveRequestTimeZone(request, body.timezone);
     const userClientMessageId = idempotencyKey.split(":").pop() ?? null;
 

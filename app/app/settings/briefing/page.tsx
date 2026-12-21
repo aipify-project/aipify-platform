@@ -2,13 +2,14 @@ import { BriefingSettingsPanel } from "@/components/app/briefing";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function BriefingSettingsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.briefing.settingsTitle"), (
     <BriefingSettingsPanel
       labels={{
         title: t("customerApp.briefing.settingsTitle"),
@@ -30,5 +31,5 @@ export default async function BriefingSettingsPage() {
         dailyTime: t("customerApp.briefing.dailyTime"),
       }}
     />
-  );
+  ));
 }

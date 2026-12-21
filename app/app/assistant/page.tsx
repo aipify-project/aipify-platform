@@ -1,4 +1,5 @@
 import { AssistantChatPanel } from "@/components/app/assistant";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 import { createClient } from "@/lib/supabase/server";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -18,7 +19,8 @@ export default async function AppAssistantPage() {
     ? (center.proactive_suggestions as Array<{ id: string; message: string }>)
     : [];
 
-  return (
+  return wrapAssistantPageWithKompis(
+    t("customerApp.assistant.title"),
     <AssistantChatPanel
       proactiveSuggestions={suggestions}
       labels={{
@@ -44,6 +46,6 @@ export default async function AppAssistantPage() {
         loading: t("customerApp.assistant.loading"),
         orbLabel: t("branding.orbLabel"),
       }}
-    />
+    />,
   );
 }

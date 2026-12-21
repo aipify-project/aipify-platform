@@ -14,10 +14,13 @@ type GrowthPartnerForecastPanelProps = {
   surface: ForecastSurface;
   labels: GrowthPartnerForecastLabels;
   backHref: string;
+  locale: string;
 };
 
-function formatCurrency(value: number, locale = "en"): string {
-  return new Intl.NumberFormat(locale, {
+function formatCurrency(value: number, locale: string): string {
+  const code = locale.trim();
+  if (!code) return String(value);
+  return new Intl.NumberFormat(code, {
     style: "currency",
     currency: "NOK",
     maximumFractionDigits: 0,
@@ -46,6 +49,7 @@ export function GrowthPartnerForecastPanel({
   surface,
   labels,
   backHref,
+  locale,
 }: GrowthPartnerForecastPanelProps) {
   const [center, setCenter] = useState<GrowthPartnerForecastCenter | null>(null);
   const [loading, setLoading] = useState(true);
@@ -143,19 +147,19 @@ export function GrowthPartnerForecastPanel({
           <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <OverviewCard
               label={labels.overview.forecastedMonthlyRevenue}
-              value={formatCurrency(overview.forecasted_monthly_revenue)}
+              value={formatCurrency(overview.forecasted_monthly_revenue, locale)}
             />
             <OverviewCard
               label={labels.overview.forecastedAnnualRevenue}
-              value={formatCurrency(overview.forecasted_annual_revenue)}
+              value={formatCurrency(overview.forecasted_annual_revenue, locale)}
             />
             <OverviewCard
               label={labels.overview.activeOpportunitiesValue}
-              value={formatCurrency(overview.active_opportunities_value)}
+              value={formatCurrency(overview.active_opportunities_value, locale)}
             />
             <OverviewCard
               label={labels.overview.expectedCommissions}
-              value={formatCurrency(overview.expected_commissions)}
+              value={formatCurrency(overview.expected_commissions, locale)}
             />
             <OverviewCard
               label={labels.overview.renewalOpportunities}
@@ -185,8 +189,8 @@ export function GrowthPartnerForecastPanel({
                 {center.partners.map((partner) => (
                   <tr key={partner.tenant_id} className="border-b border-gray-50">
                     <td className="py-3 pr-4 font-mono text-xs text-gray-600">{partner.tenant_id.slice(0, 8)}…</td>
-                    <td className="py-3 pr-4">{formatCurrency(partner.forecasted_annual)}</td>
-                    <td className="py-3">{formatCurrency(partner.weighted_pipeline)}</td>
+                    <td className="py-3 pr-4">{formatCurrency(partner.forecasted_annual, locale)}</td>
+                    <td className="py-3">{formatCurrency(partner.weighted_pipeline, locale)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -199,10 +203,10 @@ export function GrowthPartnerForecastPanel({
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <h2 className="text-lg font-semibold text-gray-900">{labels.sections.pipeline}</h2>
           <dl className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <OverviewCard label={labels.overview.qualifiedPipeline} value={formatCurrency(pipeline.qualified)} />
-            <OverviewCard label={labels.overview.proposalStage} value={formatCurrency(pipeline.proposal_stage)} />
-            <OverviewCard label={labels.overview.negotiationStage} value={formatCurrency(pipeline.negotiation_stage)} />
-            <OverviewCard label={labels.overview.weightedPipeline} value={formatCurrency(pipeline.weighted_value)} />
+            <OverviewCard label={labels.overview.qualifiedPipeline} value={formatCurrency(pipeline.qualified, locale)} />
+            <OverviewCard label={labels.overview.proposalStage} value={formatCurrency(pipeline.proposal_stage, locale)} />
+            <OverviewCard label={labels.overview.negotiationStage} value={formatCurrency(pipeline.negotiation_stage, locale)} />
+            <OverviewCard label={labels.overview.weightedPipeline} value={formatCurrency(pipeline.weighted_value, locale)} />
           </dl>
           {pipeline.opportunities.length > 0 ? (
             <div className="mt-6 overflow-x-auto">
@@ -221,8 +225,8 @@ export function GrowthPartnerForecastPanel({
                     <tr key={opp.id} className="border-b border-gray-50">
                       <td className="py-3 pr-4 font-medium text-gray-900">{opp.company_name}</td>
                       <td className="py-3 pr-4">{labels.pipelineStages[opp.pipeline_stage]}</td>
-                      <td className="py-3 pr-4">{formatCurrency(opp.estimated_value)}</td>
-                      <td className="py-3 pr-4">{formatCurrency(opp.weighted_value)}</td>
+                      <td className="py-3 pr-4">{formatCurrency(opp.estimated_value, locale)}</td>
+                      <td className="py-3 pr-4">{formatCurrency(opp.weighted_value, locale)}</td>
                       <td className="py-3 text-gray-600">{opp.expected_close_date ?? "—"}</td>
                     </tr>
                   ))}
@@ -254,7 +258,7 @@ export function GrowthPartnerForecastPanel({
                   >
                     <td className="py-3 pr-4 font-medium text-gray-900">{renewal.customer_name}</td>
                     <td className="py-3 pr-4">{renewal.renewal_date}</td>
-                    <td className="py-3 pr-4">{formatCurrency(renewal.renewal_value)}</td>
+                    <td className="py-3 pr-4">{formatCurrency(renewal.renewal_value, locale)}</td>
                     <td className="py-3 pr-4">{renewal.renewal_probability}%</td>
                   </tr>
                 ))}
@@ -278,7 +282,7 @@ export function GrowthPartnerForecastPanel({
                     </p>
                   </div>
                   <div className="text-right text-sm">
-                    <p className="font-semibold text-gray-900">{formatCurrency(expansion.estimated_value)}</p>
+                    <p className="font-semibold text-gray-900">{formatCurrency(expansion.estimated_value, locale)}</p>
                     <p className="text-gray-500">
                       {labels.table.probability}: {expansion.probability}%
                     </p>
@@ -302,7 +306,7 @@ export function GrowthPartnerForecastPanel({
                       {labels.goalPeriods[goal.goal_period]} · {goal.period_key}
                     </p>
                     <p className="mt-1 text-sm text-gray-600">
-                      {formatCurrency(goal.current_revenue)} / {formatCurrency(goal.target_revenue)}
+                      {formatCurrency(goal.current_revenue, locale)} / {formatCurrency(goal.target_revenue, locale)}
                     </p>
                   </div>
                   <span className="text-sm font-semibold text-indigo-700">{goal.progress_pct}%</span>
@@ -338,10 +342,10 @@ export function GrowthPartnerForecastPanel({
                           {labels.scenarios[scenario.scenario_key]}
                         </p>
                         <p className="mt-2 text-lg font-semibold text-gray-900">
-                          {formatCurrency(scenario.projected_revenue)}
+                          {formatCurrency(scenario.projected_revenue, locale)}
                         </p>
                         <p className="mt-1 text-xs text-gray-600">
-                          {labels.table.commissions}: {formatCurrency(scenario.projected_commissions)}
+                          {labels.table.commissions}: {formatCurrency(scenario.projected_commissions, locale)}
                         </p>
                       </div>
                     ))}

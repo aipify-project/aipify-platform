@@ -84,8 +84,8 @@ export async function loadPublicSellerDecisionEmailLocale(input: {
     });
     if (resolved) return resolved;
   } catch {
-    // Missing optional locale columns must not block delivery; last resort stays explicit.
+    // Missing optional locale columns must not invent English.
   }
 
-  return "en";
+  return "";
 }

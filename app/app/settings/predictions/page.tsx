@@ -2,13 +2,14 @@ import { PredictionSettingsPanel } from "@/components/app/settings/PredictionSet
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function PredictionSettingsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["settings"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.settings.predictions.title"), (
     <PredictionSettingsPanel
       labels={{
         title: t("customerApp.settings.predictions.title"),
@@ -36,5 +37,5 @@ export default async function PredictionSettingsPage() {
         predictionsLink: t("customerApp.settings.predictions.predictionsLink"),
       }}
     />
-  );
+  ));
 }

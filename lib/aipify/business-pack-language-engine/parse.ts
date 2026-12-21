@@ -28,9 +28,15 @@ export function parseBusinessPackLanguageCenter(data: unknown): BusinessPackLang
       ? {
           installed_languages: parseLanguageRows(overview.installed_languages),
           available_languages: parseLanguageRows(overview.available_languages),
-          default_language: String(overview.default_language ?? "en"),
-          default_language_label: String(overview.default_language_label ?? "English"),
-          translation_completion_percent: Number(overview.translation_completion_percent ?? 0),
+          default_language:
+            typeof overview.default_language === "string" ? overview.default_language.trim() : "",
+          default_language_label:
+            typeof overview.default_language_label === "string"
+              ? overview.default_language_label.trim()
+              : "",
+          translation_completion_percent: Number.isFinite(Number(overview.translation_completion_percent))
+            ? Number(overview.translation_completion_percent)
+            : 0,
           installation_complete: overview.installation_complete === true,
           resources_generated_at:
             typeof overview.resources_generated_at === "string" ? overview.resources_generated_at : null,

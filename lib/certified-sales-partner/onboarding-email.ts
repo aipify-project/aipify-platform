@@ -1,5 +1,6 @@
 import {
   CSP_ONBOARDING_EMAIL_COPY,
+  hasCspOnboardingEmailCopy,
   resolveCspOnboardingEmailLocale,
   type CspOnboardingEmailKind,
 } from "./onboarding-email-copy";
@@ -136,7 +137,11 @@ export function renderCspOnboardingEmail(
   locale: string,
   vars: CspOnboardingEmailVars = {},
 ): RenderedCspOnboardingEmail {
-  const copy = CSP_ONBOARDING_EMAIL_COPY[resolveCspOnboardingEmailLocale(locale)];
+  const resolvedLocale = resolveCspOnboardingEmailLocale(locale);
+  if (!hasCspOnboardingEmailCopy(resolvedLocale)) {
+    throw new Error("locale_unavailable");
+  }
+  const copy = CSP_ONBOARDING_EMAIL_COPY[resolvedLocale];
   const kindCopy = copy.kinds[kind];
   const name = cleanText(vars.name, 120);
   const greeting = name ? copy.greeting.replace("{name}", name) : copy.greetingAnonymous;
@@ -192,14 +197,21 @@ export async function deliverCspOnboardingEmail(input: {
   vars?: CspOnboardingEmailVars;
   idempotencyKey?: string;
 }): Promise<CspOnboardingEmailResult> {
-  const rendered = renderCspOnboardingEmail(input.kind, input.locale ?? "en", input.vars);
-  return sendCspOnboardingEmail({
-    to: input.to,
-    subject: rendered.subject,
-    html: rendered.html,
-    text: rendered.text,
-    idempotencyKey: input.idempotencyKey,
-  });
+  try {
+    const rendered = renderCspOnboardingEmail(input.kind, input.locale ?? "", input.vars);
+    return sendCspOnboardingEmail({
+      to: input.to,
+      subject: rendered.subject,
+      html: rendered.html,
+      text: rendered.text,
+      idempotencyKey: input.idempotencyKey,
+    });
+  } catch (error) {
+    if (error instanceof Error && error.message === "locale_unavailable") {
+      return { status: "failed", error: "locale_unavailable" };
+    }
+    throw error;
+  }
 }
 
 export const CSP_EMAIL_RESEND_MIN_INTERVAL_MS = 60_000;

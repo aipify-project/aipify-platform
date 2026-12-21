@@ -6,6 +6,7 @@ import { loadAuthoritativeVariantsForProducts } from "@/lib/product-catalog/auth
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import { parsePlatformOverviewProducts } from "@/lib/product-catalog/core-products";
 import type { ProductVariantDefinition } from "@/lib/product-catalog/variants";
+import { getLocale } from "@/lib/i18n/get-locale";
 
 const headers = { "Cache-Control": "no-store" };
 
@@ -39,10 +40,14 @@ export async function GET(request: Request) {
     }
 
     const url = new URL(request.url);
-    const localeRaw = (url.searchParams.get("locale") ?? "en").trim().toLowerCase();
+    const sessionLocale = (await getLocale()).trim().toLowerCase();
+    const requested = (url.searchParams.get("locale") ?? "").trim().toLowerCase();
+    const localeRaw = requested || sessionLocale;
     const locale = (LOCALES.has(localeRaw as ProductCatalogLocaleCode)
       ? localeRaw
-      : "en") as ProductCatalogLocaleCode;
+      : LOCALES.has(sessionLocale as ProductCatalogLocaleCode)
+        ? sessionLocale
+        : "en") as ProductCatalogLocaleCode;
 
     let coreProducts = null as ReturnType<typeof parsePlatformOverviewProducts> | null;
     try {

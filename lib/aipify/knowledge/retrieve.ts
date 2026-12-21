@@ -7,7 +7,7 @@ export async function retrieveKnowledgeAnswer(
 ) {
   const data = await fetcher("retrieve_knowledge_answer", {
     p_query: input.query,
-    p_language: input.language ?? "en",
+    p_language: input.language?.trim() || "",
     p_visibility_context: input.visibilityContext ?? "authenticated",
     p_source_type: input.sourceType ?? "admin_chat",
   });

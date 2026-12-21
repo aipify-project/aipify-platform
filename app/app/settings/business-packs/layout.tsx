@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { BusinessPackRuntimeCustomerNav } from "@/components/app/business-pack-runtime";
 import { BPR603_CUSTOMER_SECTIONS } from "@/lib/business-pack-runtime-engine/config";
 import { buildBusinessPackRuntimeCustomerLabels } from "@/lib/business-pack-runtime-engine/labels";
@@ -8,13 +9,20 @@ import Link from "next/link";
 
 export default async function BusinessPacksSettingsLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["settings", "portalStructure"]);
   const t = createTranslator(dict);
   const labels = buildBusinessPackRuntimeCustomerLabels(t);
   const navLabels = Object.fromEntries(BPR603_CUSTOMER_SECTIONS.map((s) => [s.key, labels.sections[s.key]]));
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6">
+      <div className="flex justify-end">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${labels.title}`}
+        />
+      </div>
       <div>
         <Link href="/app/settings" className="text-sm font-medium text-violet-700 hover:text-violet-900">
           ← {labels.back}

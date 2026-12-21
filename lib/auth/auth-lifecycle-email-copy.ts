@@ -24,13 +24,15 @@ const LOCALE_ALIASES: Readonly<Record<string, AuthLifecycleEmailLocale>> = {
   nn: "no",
 };
 
-export function resolveAuthLifecycleEmailLocale(value: unknown): AuthLifecycleEmailLocale {
-  if (typeof value !== "string") return "en";
+export function resolveAuthLifecycleEmailLocale(
+  value: unknown,
+): AuthLifecycleEmailLocale | "" {
+  if (typeof value !== "string") return "";
   const base = value.trim().toLowerCase().split(/[-_]/)[0] ?? "";
   const aliased = LOCALE_ALIASES[base] ?? base;
   return (AUTH_LIFECYCLE_EMAIL_LOCALES as readonly string[]).includes(aliased)
     ? (aliased as AuthLifecycleEmailLocale)
-    : "en";
+    : "";
 }
 
 const COPY: Record<
@@ -254,5 +256,8 @@ export function getAuthLifecycleEmailCopy(
   locale: unknown,
 ): AuthLifecycleEmailCopy {
   const resolved = resolveAuthLifecycleEmailLocale(locale);
+  if (!resolved) {
+    throw new Error("missing_locale_copy");
+  }
   return COPY[resolved][kind];
 }

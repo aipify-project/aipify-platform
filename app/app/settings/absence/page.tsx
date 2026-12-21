@@ -4,6 +4,7 @@ import { AppLayoutClasses } from "@/lib/design/app-layout";
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function AbsenceCoverageSettingsPage() {
   const locale = await getLocale();
@@ -11,7 +12,7 @@ export default async function AbsenceCoverageSettingsPage() {
   const t = createTranslator(dict);
   const labels = buildAbsenceCoverageLabels(t);
 
-  return (
+  return wrapAssistantPageWithKompis(labels.settingsTitle, (
     <div className={`${AppLayoutClasses.page} ${AppLayoutClasses.sectionGap}`}>
       <div>
         <h1 className="text-2xl font-semibold tracking-tight text-aipify-text">{labels.settingsTitle}</h1>
@@ -19,5 +20,5 @@ export default async function AbsenceCoverageSettingsPage() {
       </div>
       <AbsenceCoverageSettingsPanel labels={labels} />
     </div>
-  );
+  ));
 }

@@ -113,7 +113,7 @@ function plansForFamily(family: CommerceProductFamily): CommercialPlanKnowledge[
 
 export function getCommercialProductKnowledge(
   family: CommerceProductFamily,
-  locale: string = "en",
+  locale: string = "",
 ): CommercialProductKnowledge {
   const activation = getCommerceActivationRow(family);
   const productKey = familyToProductKey(family);
@@ -132,7 +132,7 @@ export function getCommercialProductKnowledge(
 }
 
 export function listCommercialProductKnowledge(
-  locale: string = "en",
+  locale: string = "",
 ): CommercialProductKnowledge[] {
   return (
     [

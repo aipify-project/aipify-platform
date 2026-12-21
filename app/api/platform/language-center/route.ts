@@ -6,6 +6,7 @@ import { appendHistory, upsertDraftLocale } from "@/lib/global-language-center/d
 import { planSupportReplyLocales } from "@/lib/global-language-center/email-studio-locale";
 import type { MetadataLocaleInput } from "@/lib/global-language-center/locale-registry";
 import { runTranslationBatch } from "@/lib/global-language-center/translation-adapter";
+import { getLocale } from "@/lib/i18n/get-locale";
 
 export const dynamic = "force-dynamic";
 
@@ -151,7 +152,7 @@ export async function POST(request: Request) {
     if (action === "preview_bilingual_support") {
       const planned = planSupportReplyLocales({
         originalText: String(payload.originalText ?? ""),
-        staffUiLocale: String(payload.staffUiLocale ?? "en"),
+        staffUiLocale: String(payload.staffUiLocale ?? (await getLocale())),
         recipientPreferredLocale: payload.recipientPreferredLocale
           ? String(payload.recipientPreferredLocale)
           : null,

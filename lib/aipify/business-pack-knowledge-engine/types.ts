@@ -8,7 +8,7 @@ export type KnowledgeCategory =
   | "upgrade_guidance"
   | "advanced_topics";
 
-export type PackLocale = "en" | "no" | "sv" | "da";
+export type PackLocale = string;
 
 export type KnowledgeArticle = {
   id: string;

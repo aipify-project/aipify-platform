@@ -2,22 +2,23 @@ import { NextResponse } from "next/server";
 import { loadSupportRequestContext } from "@/lib/app-portal/support-requests/load-context";
 import type { SupportProductLabelMap } from "@/lib/app-portal/support-requests/context-dto";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
-import { isValidLocale, type Locale } from "@/lib/i18n/config";
+import { isValidLocale, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 
 export const dynamic = "force-dynamic";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
-function resolveLocale(request: Request): Locale {
+async function resolveLocale(request: Request): Promise<Locale> {
   const url = new URL(request.url);
   const fromQuery = (url.searchParams.get("locale") ?? "").trim().toLowerCase();
   if (isValidLocale(fromQuery)) return fromQuery;
   const cookie = request.headers.get("cookie") ?? "";
-  const match = cookie.match(/(?:^|;\s*)aipify_locale=([a-z]{2})/i);
+  const match = cookie.match(new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([a-z]{2})`, "i"));
   const fromCookie = (match?.[1] ?? "").toLowerCase();
   if (isValidLocale(fromCookie)) return fromCookie;
-  return "en";
+  return getLocale();
 }
 
 async function productLabelsForLocale(locale: Locale): Promise<SupportProductLabelMap> {
@@ -38,7 +39,7 @@ async function productLabelsForLocale(locale: Locale): Promise<SupportProductLab
  */
 export async function GET(request: Request) {
   try {
-    const locale = resolveLocale(request);
+    const locale = await resolveLocale(request);
     const result = await loadSupportRequestContext(await productLabelsForLocale(locale));
     if (!result.ok) {
       const status = result.error === "unauthorized" ? 401 : 503;

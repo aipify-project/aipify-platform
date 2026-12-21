@@ -60,6 +60,9 @@ export function renderAuthLifecycleEmail(input: {
   actionUrl: string;
 }): RenderedAuthLifecycleEmail {
   const locale = resolveAuthLifecycleEmailLocale(input.locale);
+  if (!locale) {
+    throw new Error("missing_locale_copy");
+  }
   const copy = getAuthLifecycleEmailCopy(input.kind, locale);
   const name = cleanText(input.name, 120);
   const greeting = name ? copy.greeting.replace("{name}", name) : copy.greetingAnonymous;
@@ -115,12 +118,17 @@ export async function sendAuthLifecycleEmail(input: {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   if (!apiKey) return { status: "not_configured" };
 
-  const rendered = renderAuthLifecycleEmail({
-    kind: input.kind,
-    locale: input.locale,
-    name: input.name,
-    actionUrl: input.actionUrl,
-  });
+  let rendered: RenderedAuthLifecycleEmail;
+  try {
+    rendered = renderAuthLifecycleEmail({
+      kind: input.kind,
+      locale: input.locale,
+      name: input.name,
+      actionUrl: input.actionUrl,
+    });
+  } catch {
+    return { status: "failed", error: "missing_locale_copy" };
+  }
 
   const headers: Record<string, string> = {
     Authorization: `Bearer ${apiKey}`,

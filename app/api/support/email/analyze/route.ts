@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
     const { data, error } = await supabase.rpc("analyze_support_email", {
       p_subject: body.subject ?? "",
       p_body: body.body ?? "",
-      p_language: body.language ?? null,
+      p_language: body.language?.trim() || (await getLocale()),
     });
 
     if (error) return NextResponse.json({ error: error.message }, { status: 400 });

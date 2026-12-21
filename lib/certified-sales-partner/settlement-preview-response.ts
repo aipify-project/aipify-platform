@@ -10,6 +10,7 @@ export async function settlementPreviewResponse(payload: unknown, id: string, lo
   const source = readSettlementSource(payload, id);
   if (!source) return NextResponse.json({ error: "settlement_not_found" }, { status: 404 });
   const model = buildSettlementDocument(source, locale);
+  if (!model) return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
   const bytes = await renderSettlementPreviewPdf(model);
   return new NextResponse(Buffer.from(bytes), {
     status: 200,

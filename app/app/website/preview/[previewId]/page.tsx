@@ -6,6 +6,7 @@ import { buildWebsiteCmsLabels } from "@/lib/website-cms/labels";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 /** Preview pages must never be indexable — the content is unpublished. */
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default async function WebsiteCmsPreviewPage({ params }: Props) {
   const resolved = await resolveWebsitePreviewById(supabase, previewId);
 
   if (!resolved.ok) {
-    return (
+    return wrapAssistantPageWithKompis(labels.previewNotFoundTitle, (
       <div className="mx-auto max-w-2xl p-6">
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-950">
           <h1 className="text-lg font-semibold text-slate-900 dark:text-slate-50">
@@ -47,11 +48,11 @@ export default async function WebsiteCmsPreviewPage({ params }: Props) {
           </Link>
         </div>
       </div>
-    );
+    ));
   }
 
   if (resolved.expired) {
-    return (
+    return wrapAssistantPageWithKompis(labels.previewExpiredTitle, (
       <div className="mx-auto max-w-2xl p-6">
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-8 text-center dark:border-amber-800 dark:bg-amber-950/30">
           <h1 className="text-lg font-semibold text-amber-950 dark:text-amber-100">
@@ -66,12 +67,12 @@ export default async function WebsiteCmsPreviewPage({ params }: Props) {
           </Link>
         </div>
       </div>
-    );
+    ));
   }
 
   const pages = resolved.manifest.pages.filter((page) => page.locale === resolved.locale);
 
-  return (
+  return wrapAssistantPageWithKompis(labels.previewPageTitle, (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <div
         role="status"
@@ -112,5 +113,5 @@ export default async function WebsiteCmsPreviewPage({ params }: Props) {
         {labels.previewBackToWorkspace}
       </Link>
     </div>
-  );
+  ));
 }

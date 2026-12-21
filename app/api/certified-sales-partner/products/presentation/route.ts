@@ -9,6 +9,7 @@ import { overviewProductsToCoreRows } from "@/lib/product-catalog/partner-storef
 import { parsePartnerOverview } from "@/lib/certified-sales-partner/partner-overview";
 import { callCspRpc } from "@/lib/certified-sales-partner";
 import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
+import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -27,10 +28,14 @@ export async function GET(request: Request) {
 
     const supabase = await createClient();
     const url = new URL(request.url);
-    const localeRaw = (url.searchParams.get("locale") ?? "en").trim().toLowerCase();
-    const locale: ProductCatalogLocaleCode = LOCALES.has(localeRaw as ProductCatalogLocaleCode)
-      ? (localeRaw as ProductCatalogLocaleCode)
-      : "en";
+    const requested = (url.searchParams.get("locale") ?? "").trim().toLowerCase();
+    const sessionLocale = (await getLocale()).trim().toLowerCase();
+    const candidate = requested || sessionLocale;
+    const locale: ProductCatalogLocaleCode = LOCALES.has(candidate as ProductCatalogLocaleCode)
+      ? (candidate as ProductCatalogLocaleCode)
+      : LOCALES.has(sessionLocale as ProductCatalogLocaleCode)
+        ? (sessionLocale as ProductCatalogLocaleCode)
+        : "en";
 
     const overviewResult = await callCspRpc(supabase, "csp_get_partner_overview");
     if (!overviewResult.ready) {

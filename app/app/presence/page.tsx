@@ -1,3 +1,4 @@
+import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { CustomerPresenceCenterPanel } from "@/components/app/presence/CustomerPresenceCenterPanel";
 import { getCustomerAppDictionaryForSplits, getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -6,13 +7,21 @@ import { createTranslator } from "@/lib/i18n/translate";
 export default async function PresencePage() {
   const locale = await getLocale();
   const dict = {
-    ...(await getCustomerAppDictionaryForSplits(locale, ["dashboard"])),
+    ...(await getCustomerAppDictionaryForSplits(locale, ["dashboard", "portalStructure"])),
     ...(await getDictionary(locale, ["branding"])),
   };
   const t = createTranslator(dict);
   const p = "customerApp.presence";
+  const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
   return (
+    <div className="space-y-4">
+      <div className="flex justify-end px-6 pt-6">
+        <HomeKompisHelpButton
+          label={askKompis}
+          query={`${askKompis}: ${t(`${p}.title`)}`}
+        />
+      </div>
     <CustomerPresenceCenterPanel
       locale={locale}
       labels={{
@@ -62,5 +71,6 @@ export default async function PresencePage() {
         },
       }}
     />
+    </div>
   );
 }

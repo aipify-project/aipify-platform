@@ -592,12 +592,19 @@ export const CSP_ONBOARDING_EMAIL_COPY: Readonly<Record<CspOnboardingEmailLocale
 
 const LOCALE_ALIASES: Readonly<Record<string, CspOnboardingEmailLocale>> = { nb: "no", nn: "no" };
 
-/** Maps `nb-NO`, `uk_UA`, `NO` etc. to a supported email locale; unknown values fall back to English. */
-export function resolveCspOnboardingEmailLocale(value: unknown): CspOnboardingEmailLocale {
-  if (typeof value !== "string") return "en";
+/** Maps `nb-NO`, `uk_UA`, `NO` etc. to a stored email locale. Missing or malformed tags stay empty. */
+export function resolveCspOnboardingEmailLocale(value: unknown): string {
+  if (typeof value !== "string") return "";
   const base = value.trim().toLowerCase().split(/[-_]/)[0] ?? "";
+  if (!base) return "";
   const aliased = LOCALE_ALIASES[base] ?? base;
-  return (CSP_ONBOARDING_EMAIL_LOCALES as readonly string[]).includes(aliased)
-    ? (aliased as CspOnboardingEmailLocale)
-    : "en";
+  if ((CSP_ONBOARDING_EMAIL_LOCALES as readonly string[]).includes(aliased)) {
+    return aliased;
+  }
+  if (/^[a-z]{2,3}$/.test(aliased)) return aliased;
+  return "";
+}
+
+export function hasCspOnboardingEmailCopy(locale: string): locale is CspOnboardingEmailLocale {
+  return (CSP_ONBOARDING_EMAIL_LOCALES as readonly string[]).includes(locale);
 }
