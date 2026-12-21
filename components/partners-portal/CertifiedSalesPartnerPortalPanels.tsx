@@ -20,6 +20,13 @@ import { certifiedSellerSignaturePartnerActive } from "@/lib/certified-sales-par
 import { SELLER_ACADEMY_HUB_ROUTE } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
 import { getLocalizedCspCatalogProducts } from "@/lib/certified-sales-partner/product-catalog-display";
+import { ACADEMY_VISIBLE_PRODUCT_TABS } from "@/lib/certified-sales-partner/academy/product-presentation";
+import { fillAcademyTemplate } from "@/lib/certified-sales-partner/academy/fill-template";
+import {
+  academyProductDisplayName,
+  isAcademyProductId,
+  resolveAcademyCatalogTitle,
+} from "@/lib/certified-sales-partner/academy/product-labels";
 import { isCspShareLocale } from "@/lib/certified-sales-partner/share-locale";
 import {
   CSP_SALES_MATERIAL_CATEGORIES,
@@ -102,6 +109,9 @@ export type CspCertificationsLabels = {
   statusCol: string;
   scoreCol: string;
   passedOnCol: string;
+  requirementCol: string;
+  passRequirement: string;
+  notRecorded: string;
   status: CspStatusLabels;
   download: string;
   emptyTitle: string;
@@ -608,12 +618,18 @@ export function CertifiedSalesPartnerCertificationsPanel({
   const names = useMemo(() => {
     const map: Record<string, string> = {};
     for (const p of getLocalizedCspCatalogProducts(locale)) map[p.key] = p.title;
+    for (const key of ACADEMY_VISIBLE_PRODUCT_TABS) {
+      map[key] = academyProductDisplayName(key, locale);
+    }
     return map;
   }, [locale]);
   const [issuerByProductKey, setIssuerByProductKey] = useState<
     Record<string, { kind: "platform" | "company"; name: string }>
   >({});
   const [titleByProductKey, setTitleByProductKey] = useState<Record<string, string>>({});
+  const [requirementByProductKey, setRequirementByProductKey] = useState<
+    Record<string, { passCorrect: number; total: number; pct: number }>
+  >({});
   const [learnerCertificates, setLearnerCertificates] = useState<{
     partnerId: string | null;
     partnerStatus: string | null;
@@ -642,24 +658,49 @@ export function CertifiedSalesPartnerCertificationsPanel({
         if (!res.ok) return;
         const data = (await res.json()) as {
           courses?: {
+            courseKey?: string;
             productKey?: string;
             title?: string;
+            examQuestionCount?: number;
+            passCorrect?: number;
+            passScorePct?: number;
             issuer?: { kind?: string; legalName?: string };
           }[];
         };
         if (cancelled || !Array.isArray(data.courses)) return;
         const next: Record<string, { kind: "platform" | "company"; name: string }> = {};
         const titles: Record<string, string> = {};
+        const requirements: Record<string, { passCorrect: number; total: number; pct: number }> = {};
         for (const course of data.courses) {
           if (!course.productKey || !course.issuer?.legalName) continue;
           next[course.productKey] = {
             kind: course.issuer.kind === "company" ? "company" : "platform",
             name: course.issuer.legalName,
           };
-          if (course.title?.trim()) titles[course.productKey] = course.title.trim();
+          titles[course.productKey] = resolveAcademyCatalogTitle({
+            title: course.title,
+            productKey: course.productKey,
+            courseKey: course.courseKey,
+            locale,
+          });
+          if (
+            typeof course.examQuestionCount === "number" &&
+            course.examQuestionCount > 0 &&
+            typeof course.passCorrect === "number" &&
+            course.passCorrect > 0 &&
+            typeof course.passScorePct === "number" &&
+            course.passScorePct > 0
+          ) {
+            requirements[course.productKey] = {
+              passCorrect: course.passCorrect,
+              total: course.examQuestionCount,
+              pct: course.passScorePct,
+            };
+          }
         }
         setIssuerByProductKey(next);
         setTitleByProductKey(titles);
+        setRequirementByProductKey(requirements);
       } catch {
         // Signature stays on platform badges when catalog is unavailable.
       }
@@ -738,37 +779,83 @@ export function CertifiedSalesPartnerCertificationsPanel({
   const publishedKeys = new Set(
     (portal?.overview.products ?? []).map((product) => product.productKey).filter(Boolean),
   );
-  const rows = portal
-    ? [
-        ...portal.overview.products.map((product) => {
-          const cert = portal.overview.certifications.find(
-            (c) => (product.id !== null && c.productId === product.id) || (product.productKey !== null && c.productKey === product.productKey),
-          );
-          return {
-            key: product.productKey ?? product.id ?? "",
-            status: cert?.status ?? product.certificationStatus,
-            score: cert?.score ?? null,
-            passedAt: cert?.passedAt ?? null,
-            productKey: product.productKey,
-          };
-        }),
-        ...portal.overview.certifications
-          .filter((cert) => cert.productKey && !publishedKeys.has(cert.productKey))
-          .map((cert) => ({
-            key: cert.productKey ?? cert.productId ?? "",
-            status: cert.status,
-            score: cert.score,
-            passedAt: cert.passedAt,
-            productKey: cert.productKey,
-          })),
-      ]
-    : (learnerCertificates?.certificates ?? []).map((cert) => ({
-        key: cert.productKey ?? "",
+  const academyFamilyKeys = [
+    ...ACADEMY_VISIBLE_PRODUCT_TABS,
+    ...Object.keys(titleByProductKey).filter(
+      (key) => !(ACADEMY_VISIBLE_PRODUCT_TABS as readonly string[]).includes(key),
+    ),
+  ];
+  const rows = (() => {
+    const byKey = new Map<
+      string,
+      {
+        key: string;
+        status: string;
+        score: number | null;
+        passedAt: string | null;
+        productKey: string | null;
+      }
+    >();
+    for (const key of academyFamilyKeys) {
+      byKey.set(key, {
+        key,
+        status: "not_started",
+        score: null,
+        passedAt: null,
+        productKey: key,
+      });
+    }
+    if (portal) {
+      for (const product of portal.overview.products) {
+        const key = product.productKey ?? product.id ?? "";
+        if (!key) continue;
+        const cert = portal.overview.certifications.find(
+          (c) =>
+            (product.id !== null && c.productId === product.id) ||
+            (product.productKey !== null && c.productKey === product.productKey),
+        );
+        byKey.set(key, {
+          key,
+          status: cert?.status ?? product.certificationStatus ?? "not_started",
+          score: cert?.score ?? null,
+          passedAt: cert?.passedAt ?? null,
+          productKey: product.productKey,
+        });
+      }
+      for (const cert of portal.overview.certifications) {
+        if (!cert.productKey || publishedKeys.has(cert.productKey) || byKey.has(cert.productKey)) {
+          const existing = cert.productKey ? byKey.get(cert.productKey) : null;
+          if (existing && cert.productKey) {
+            byKey.set(cert.productKey, {
+              ...existing,
+              status: cert.status ?? existing.status,
+              score: cert.score,
+              passedAt: cert.passedAt,
+            });
+          }
+          continue;
+        }
+        byKey.set(cert.productKey, {
+          key: cert.productKey,
+          status: cert.status ?? "not_started",
+          score: cert.score,
+          passedAt: cert.passedAt,
+          productKey: cert.productKey,
+        });
+      }
+    }
+    for (const cert of learnerCertificates?.certificates ?? []) {
+      if (!cert.productKey) continue;
+      byKey.set(cert.productKey, {
+        key: cert.productKey,
         status: cert.status ?? "passed",
         score: cert.score ?? null,
         passedAt: cert.passedAt ?? null,
-        productKey: cert.productKey ?? null,
-      }));
+        productKey: cert.productKey,
+      });
+    }
+    return [...byKey.values()];
+  })();
 
   const certifiedProductKeys = rows
     .filter((row) => row.status === "passed" && typeof row.productKey === "string" && row.productKey.length > 0)
@@ -824,6 +911,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
                 <tr>
                   <th className={TH}>{labels.productCol}</th>
                   <th className={TH}>{labels.statusCol}</th>
+                  <th className={TH}>{labels.requirementCol}</th>
                   <th className={TH}>{labels.scoreCol}</th>
                   <th className={TH}>{labels.passedOnCol}</th>
                   <th className={TH}>
@@ -836,14 +924,31 @@ export function CertifiedSalesPartnerCertificationsPanel({
                   const passed = row.status === "passed";
                   return (
                     <tr key={row.key}>
-                      <td className={TD}>{names[row.key] ?? titleByProductKey[row.key] ?? row.key}</td>
+                      <td className={TD}>
+                        {titleByProductKey[row.key] ??
+                          names[row.key] ??
+                          (isAcademyProductId(row.key)
+                            ? academyProductDisplayName(row.key, locale)
+                            : labels.unknownProduct)}
+                      </td>
                       <td className={TD}>
                         <Pill kind={passed ? "ok" : row.status === "expired" || row.status === "revoked" ? "warn" : "info"}>
-                          {lookup(labels.status, row.status)}
+                          {labels.status[row.status] ?? labels.status.unknown}
                         </Pill>
                       </td>
-                      <td className={TD}>{row.score === null ? "" : `${row.score}%`}</td>
-                      <td className={TD}>{formatDate(row.passedAt, locale)}</td>
+                      <td className={TD}>
+                        {requirementByProductKey[row.key]
+                          ? fillAcademyTemplate(labels.passRequirement, {
+                              passCorrect: String(requirementByProductKey[row.key].passCorrect),
+                              total: String(requirementByProductKey[row.key].total),
+                              pct: String(requirementByProductKey[row.key].pct),
+                            })
+                          : labels.notRecorded}
+                      </td>
+                      <td className={TD}>{row.score === null ? labels.notRecorded : `${row.score}%`}</td>
+                      <td className={TD}>
+                        {row.passedAt ? formatDate(row.passedAt, locale) : labels.notRecorded}
+                      </td>
                       <td className={TD}>
                         {passed && row.productKey ? (
                           <a
@@ -884,7 +989,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
             ? portal?.overview.legalBusinessName ?? portal?.overview.displayName ?? learnerCertificates?.displayName ?? ""
             : "")
         }
-        productLabel={names.kompis_web ?? "Buddy Web"}
+        productLabel={names.kompis_web ?? academyProductDisplayName("kompis_web", locale)}
         certifiedProductKeys={certifiedProductKeys}
         issuerByProductKey={issuerByProductKey}
         productLabelByKey={titleByProductKey}

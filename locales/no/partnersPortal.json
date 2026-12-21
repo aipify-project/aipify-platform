@@ -743,11 +743,14 @@
     },
     "certifications": {
       "title": "Sertifiseringsstatus per produkt",
-      "intro": "En sertifisering vises som bestått først når Aipify har registrert den. Beståttgrensen er 80 %.",
+      "intro": "En sertifisering vises som bestått først når Aipify har registrert den. Beståttkravet følger kursets konfigurasjon.",
       "productCol": "Produkt",
       "statusCol": "Status",
       "scoreCol": "Resultat",
       "passedOnCol": "Bestått",
+      "requirementCol": "Beståttkrav",
+      "passRequirement": "{passCorrect} av {total} ({pct} %)",
+      "notRecorded": "Ikke registrert ennå",
       "status": {
         "not_started": "Ikke startet",
         "in_progress": "Pågår",

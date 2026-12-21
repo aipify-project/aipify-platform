@@ -11,6 +11,7 @@ import {
   ACADEMY_VISIBLE_PRODUCT_TABS,
   buildAcademyProductPresentation,
 } from "./product-presentation";
+import { academyCourseDisplayTitle, resolveAcademyCatalogTitle } from "./product-labels";
 import type { CspAcademyProductId } from "./types";
 
 export type EligibleAcademyCourseIssuer = {
@@ -31,6 +32,7 @@ export type EligibleAcademyCourse = {
   chapterCount: number;
   examQuestionCount: number;
   passCorrect: number;
+  passScorePct: number;
   artworkUrl: string | null;
   issuer: EligibleAcademyCourseIssuer;
   /** Core issuer organization for company courses; null for platform tracks. */
@@ -73,11 +75,12 @@ function builtinFallbackCourses(
     return {
       courseKey: `${productKey}_v1`,
       productKey,
-      title: presentation.productName,
+      title: academyCourseDisplayTitle(productKey, locale),
       summary: blurbs[productKey] ?? "",
       chapterCount: presentation.lessons.length,
       examQuestionCount: presentation.questionsPerAttempt,
       passCorrect: presentation.passCorrect,
+      passScorePct: presentation.passScorePct,
       artworkUrl: COURSE_ART[productKey],
       issuer: platformIssuer(),
       issuerOrganizationId: null,
@@ -104,6 +107,7 @@ function parseCoreCourseRow(row: unknown, locale: string): EligibleAcademyCourse
     const localized = block[locale] ?? block.en;
     if (typeof localized === "string" && localized.trim()) title = localized.trim();
   }
+  title = resolveAcademyCatalogTitle({ title, productKey, courseKey, locale });
 
   const summaryBlocks = o.summary_blocks;
   let summary = typeof o.summary === "string" ? o.summary : "";
@@ -132,6 +136,7 @@ function parseCoreCourseRow(row: unknown, locale: string): EligibleAcademyCourse
     chapterCount: typeof o.chapter_count === "number" ? o.chapter_count : 0,
     examQuestionCount: typeof o.exam_question_count === "number" ? o.exam_question_count : 0,
     passCorrect: typeof o.pass_correct === "number" ? o.pass_correct : 0,
+    passScorePct: typeof o.pass_score === "number" ? o.pass_score : 0,
     artworkUrl: typeof o.artwork_url === "string" ? o.artwork_url : null,
     issuer: {
       kind: issuerKind,

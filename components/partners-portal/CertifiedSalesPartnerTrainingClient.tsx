@@ -36,6 +36,7 @@ import {
   type CspAcademyProductId,
 } from "@/lib/certified-sales-partner/academy";
 import { type EligibleAcademyCourse } from "@/lib/certified-sales-partner/academy/eligible-academy-catalog";
+import { resolveAcademyCatalogTitle } from "@/lib/certified-sales-partner/academy/product-labels";
 import {
   academyHubPassedPendingApproval,
   resolveAcademyHubNextAction,
@@ -528,12 +529,26 @@ export function CertifiedSalesPartnerTrainingClient({
                         {passed
                           ? academyHubPassedPendingApproval(certificatePartnerStatus)
                             ? hubLabels.passedPendingApproval
-                            : fillAcademyTemplate(hubLabels.certifiedForProduct, { product: course.title })
+                            : fillAcademyTemplate(hubLabels.certifiedForProduct, {
+                                product: resolveAcademyCatalogTitle({
+                                  title: course.title,
+                                  productKey: course.productKey,
+                                  courseKey: course.courseKey,
+                                  locale,
+                                }),
+                              })
                           : inProgress
                             ? hubLabels.statusInProgress
                             : hubLabels.statusAvailable}
                       </p>
-                      <h3 className="mt-1 text-xl font-semibold text-[#20283A]">{course.title}</h3>
+                      <h3 className="mt-1 text-xl font-semibold text-[#20283A]">
+                        {resolveAcademyCatalogTitle({
+                          title: course.title,
+                          productKey: course.productKey,
+                          courseKey: course.courseKey,
+                          locale,
+                        })}
+                      </h3>
                       <p className="mt-1 text-sm text-[#667085]">{course.summary}</p>
                       <p className="mt-2 text-sm text-[#667085]">
                         {course.chapterCount > 0
@@ -604,14 +619,24 @@ export function CertifiedSalesPartnerTrainingClient({
                             {course.issuer.legalName}
                           </p>
                           <p className="mt-2 text-center text-2xl font-semibold text-[#20283A]">
-                            {course.title}
+                            {resolveAcademyCatalogTitle({
+                              title: course.title,
+                              productKey: course.productKey,
+                              courseKey: course.courseKey,
+                              locale,
+                            })}
                           </p>
                           <p className="mt-3 inline-flex w-full items-center justify-center gap-1.5 text-sm font-semibold text-[#15803D]">
                             <CheckCircle2 className="h-4 w-4" aria-hidden />
                             {academyHubPassedPendingApproval(certificatePartnerStatus)
                               ? hubLabels.passedPendingApproval
                               : fillAcademyTemplate(hubLabels.certifiedForProduct, {
-                                  product: course.title,
+                                  product: resolveAcademyCatalogTitle({
+                                    title: course.title,
+                                    productKey: course.productKey,
+                                    courseKey: course.courseKey,
+                                    locale,
+                                  }),
                                 })}
                           </p>
                         </div>

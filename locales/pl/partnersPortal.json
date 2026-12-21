@@ -619,11 +619,14 @@
     },
     "certifications": {
       "title": "Status certyfikatu według produktu",
-      "intro": "Certyfikat jest wyświetlany jako zdany dopiero po zarejestrowaniu przez Aipify. Próg zaliczenia to 80%.",
+      "intro": "Certyfikat jest wyświetlany jako zdany dopiero po zarejestrowaniu przez Aipify. Wymóg zaliczenia pochodzi z konfiguracji kursu.",
       "productCol": "Produkt",
       "statusCol": "Status",
       "scoreCol": "Wynik",
       "passedOnCol": "Zdano",
+      "requirementCol": "Wymóg zaliczenia",
+      "passRequirement": "{passCorrect} z {total} ({pct}%)",
+      "notRecorded": "Jeszcze nie zapisano",
       "status": {
         "not_started": "Nierozpoczęty",
         "in_progress": "W toku",
