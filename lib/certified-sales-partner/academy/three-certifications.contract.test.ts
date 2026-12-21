@@ -155,7 +155,7 @@ test("multi-product certificate + multi signature badges", () => {
     productId: "kompis_bedrift",
     certificateId: "kompis_bedrift-00000000-0000-4000-8000-000000000099",
   });
-  assert.match(bedrift.productLabel, /Buddy Business/);
+  assert.match(bedrift.productLabel, /Kompis Bedrift/);
   const badges = buildCertifiedSellerBadges({
     partnerActive: true,
     certifiedProductKeys: ["kompis_web", "kompis_bedrift", "sales_partner", "revoked_noise"],

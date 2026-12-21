@@ -18,7 +18,7 @@ import { isAcademyCertificateProductKey } from "./product-key";
 import type { CspAcademyProductId } from "./types";
 
 /** @deprecated Prefer academyCertificateTitle(productId, locale) — kept for Web regression. */
-export const CSP_CERTIFICATE_PRODUCT_LABEL = "Certified Aipify Sales Partner – Buddy Web" as const;
+export const CSP_CERTIFICATE_PRODUCT_LABEL = "Certified Aipify Sales Partner – Kompis Web" as const;
 export const CSP_CERTIFICATE_VERIFY_PATH_PREFIX = "/partners/academy/verify/" as const;
 
 export const CSP_CERTIFICATE_BLOCKED = {
