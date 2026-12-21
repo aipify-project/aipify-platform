@@ -237,6 +237,22 @@ assert.match(read("locales/no/platform.json"), /"publishMeaning": "Selger-publis
 assert.match(read("locales/sv/platform.json"), /"publishMeaning": "Säljarpublicering styr bara säljarsynlighet/);
 assert.doesNotMatch(read("locales/en/partnerSettlements.json"), /until Core assigns/);
 assert.doesNotMatch(read("locales/no/partnerSettlements.json"), /før Core tildeler/);
+assert.match(read("locales/no/partnersPortal.json"), /"leads": "Potensielle kunder"/);
+assert.match(read("locales/sv/partnersPortal.json"), /"leads": "Potentiella kunder"/);
+assert.match(read("locales/da/partnersPortal.json"), /"leads": "Potentielle kunder"/);
+assert.match(read("locales/es/partnersPortal.json"), /"leads": "Clientes potenciales"/);
+assert.match(read("locales/pl/partnersPortal.json"), /"leads": "Potencjalni klienci"/);
+assert.match(read("locales/uk/partnersPortal.json"), /"leads": "Потенційні клієнти"/);
+assert.doesNotMatch(read("locales/no/partnersPortal.json"), /"leads": "Leads"/);
+assert.doesNotMatch(read("locales/sv/partnersPortal.json"), /"leads": "Leads"/);
+assert.doesNotMatch(read("locales/da/partnersPortal.json"), /"leads": "Leads"/);
+assert.doesNotMatch(read("locales/es/partnersPortal.json"), /"leads": "Leads"/);
+assert.doesNotMatch(read("locales/pl/partnersPortal.json"), /"leads": "Leads"/);
+assert.doesNotMatch(read("locales/uk/partnersPortal.json"), /"leads": "Leads"/);
+assert.match(read("locales/no/partnersPortal.json"), /"emptyTitle": "Ingen potensielle kunder ennå"/);
+assert.match(read("locales/no/partnersPortal.json"), /"dateEmpty": "Ikke rapportert"/);
+assert.match(read("locales/no/partnersPortal.json"), /"loading": "Laster"/);
+
 assert.doesNotMatch(read("locales/sv/platform.json"), /Seller publish controls partner visibility only/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);

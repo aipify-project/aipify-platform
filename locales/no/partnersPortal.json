@@ -2,7 +2,7 @@
   "shell": {
     "portalBadge": "Aipify Partners",
     "portalTitle": "Aipify Partners arbeidsområde",
-    "portalSubtitle": "Bygg partnerforretningen din — administrer leads, kunder, henvisninger og provisjoner med Aipify.",
+    "portalSubtitle": "Bygg partnerforretningen din — administrer potensielle kunder, kunder, henvisninger og provisjoner med Aipify.",
     "governanceNote": "Aipify Partners only · Role-based access · Leads, referrals, and performance actions audited · Never Affiliate",
     "accessDenied": "Partners-tilgang er begrenset til Aipify Partners, Partner Managers og Super Admins.",
     "loading": "Forbereder Aipify Partners…",
@@ -23,7 +23,7 @@
     "overview": "Overview",
     "performanceSummary": "Performance Summary",
     "goals": "Goals",
-    "leads": "Leads",
+    "leads": "Potensielle kunder",
     "pipeline": "Pipeline",
     "prospects": "Prospects",
     "followUps": "Follow-ups",
@@ -390,7 +390,7 @@
       "products": "Produkter",
       "salesLinks": "Salgslenker",
       "salesPage": "Min landingsside",
-      "leads": "Leads",
+      "leads": "Potensielle kunder",
       "customers": "Mine kunder",
       "sales": "Mine salg",
       "commissionPayouts": "Provisjon og utbetalinger",
@@ -495,7 +495,7 @@
         "subtitle": "Godkjente markedsføringsmaler og din personlige salgslenke — aldri en innbakt eksempel-URL."
       },
       "leads": {
-        "title": "Leads",
+        "title": "Potensielle kunder",
         "subtitle": "Registreringer som kom via dine personlige salgslenker i den publiserte tilordningsperioden."
       },
       "customers": {
@@ -1126,9 +1126,9 @@
     },
     "leads": {
       "title": "Dine attribuerte registreringer",
-      "intro": "Hver rad er en registrering som er kreditert en av salgslenkene dine. Kun dine egne leads vises.",
+      "intro": "Hver rad er en registrering som er kreditert en av salgslenkene dine. Kun dine egne potensielle kunder vises.",
       "searchPlaceholder": "Søk på lenkekode, kanal eller produkt",
-      "emptyTitle": "Ingen leads ennå",
+      "emptyTitle": "Ingen potensielle kunder ennå",
       "emptyBody": "Når noen registrerer seg via en av salgslenkene dine, vises registreringen her. Del lenken i kanalen som passer deg.",
       "errorTitle": "Kunne ikke laste data",
       "errorBody": "Noe uventet skjedde. Prøv igjen.",
@@ -1141,10 +1141,10 @@
       "colAmount": "Provisjonsbilde",
       "colPeriods": "Betalte perioder",
       "notReported": "Ikke rapportert",
-      "dateEmpty": "—",
+      "dateEmpty": "Ikke rapportert",
       "dateInvalid": "Ugyldig dato",
       "statusAttributed": "Attribuert",
-      "searchLabel": "Søk i leads",
+      "searchLabel": "Søk i potensielle kunder",
       "filterLabel": "Fase",
       "filterAll": "Alle faser",
       "dateFromLabel": "Fra dato",
@@ -1172,10 +1172,10 @@
       "noSaleYet": "Ikke solgt ennå",
       "resultCount": "Viser {shown} av {total}",
       "emptyCta": "Åpne mine salgslenker",
-      "noMatchTitle": "Ingen leads samsvarer med søket",
+      "noMatchTitle": "Ingen potensielle kunder samsvarer med søket",
       "noMatchBody": "Prøv et annet søk eller vis alle faser.",
       "clearFilters": "Nullstill søk og filter",
-      "loadError": "Leadsene dine kunne ikke lastes akkurat nå. Prøv igjen.",
+      "loadError": "Potensielle kunder kunne ikke lastes akkurat nå. Prøv igjen.",
       "privacyNote": "Av personvernhensyn vises ikke kundenavn og kontaktopplysninger."
     },
     "customers": {
@@ -1490,7 +1490,7 @@
         "recordedBody": "Lenken kan merkes med kanal. Besøk vises bare når de er lagret. Tallet er ikke unike personer. Klikk, registrering, betalt salg og opptjent provisjon er ulike steg.",
         "visitsNote": "Mangler besøkstall, står det som ikke tilgjengelig ennå.",
         "flowTitle": "En nyttig rekkefølge",
-        "flowBody": "Velg produkt, bekreft sertifisering og publisering, velg kanal, kopier godkjent tekst og lenke, og følg status under Leads og Mine salg.",
+        "flowBody": "Velg produkt, bekreft sertifisering og publisering, velg kanal, kopier godkjent tekst og lenke, og følg status under potensielle kunder og Mine salg.",
         "channels": {
           "email": {
             "title": "E-post",
@@ -1760,7 +1760,7 @@
         "salesTitle": "Ingen registrerte salg ennå. Se produktene du kan dele.",
         "salesBody": "Når et salg er registrert på kontoen din, vises det her med status.",
         "salesAction": "Se produkter",
-        "leadsTitle": "Ingen leads ennå.",
+        "leadsTitle": "Ingen potensielle kunder ennå.",
         "leadsBody": "Interesse knyttet til den personlige lenken din vises her. Ingenting importeres for deg.",
         "leadsAction": "Se salgslenkene mine",
         "customersTitle": "Ingen kunder ennå.",
