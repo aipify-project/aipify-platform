@@ -165,6 +165,7 @@
     "customer-app/customerCatalog.json:customerCatalog.quotePlan": "Enterprise Plus",
     "customer-app/growthPartners.json:growthPartnerDashboard.title": "Growth Partner",
     "customer-app/growthPartners.json:partnerCertification.aipifyAcademy": "Aipify Academy",
+    "customer-app/growthPartners.json:salesPartnerCommercial.approvedSeller.helpAcademyTitle": "Academy",
     "customer-app/growthPartners.json:salesPartnerCommercial.grow.items.designPackTitle": "Design Pack",
     "customer-app/growthPartners.json:salesPartnerCommercial.grow.items.kompisBedriftTitle": "Kompis Bedrift",
     "customer-app/growthPartners.json:salesPartnerCommercial.grow.items.rentalTitle": "Aipify Rental",

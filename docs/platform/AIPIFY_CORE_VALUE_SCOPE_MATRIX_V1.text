@@ -531,6 +531,7 @@ APP link help, getting-started, commission renewals, and list search copy use se
 Link deactivate uses an in-page confirmation with confirm and cancel.
 Seller nav for potential customers uses approvedSeller.leadsTitle so English APP nav is not left as Leads. English portalStructure is not changed.
 APP help cards use seller profile and published-terms copy rather than partner profile or attribution jargon.
+APP help cards, shared-app cards, commission refunds/payouts, messages inbox-not-ready copy, and contact account category use localized seller copy in all active APP locales.
 Approved seller pages keep the native host when commercial access is unread instead of a login redirect or a blank page.
 Seller product family headings keep space between the product name and the certification action.
 APP sidebar navigation keeps extra bottom space so the last items remain reachable.

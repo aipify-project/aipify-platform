@@ -27,7 +27,7 @@ export default async function SalesPartnerHelpContactPage() {
   return renderAppSellerSection({
     titleKey: "helpContactTitle",
     subtitleKey: "helpContactIntro",
-    children: ({ t }) => {
+    children: ({ t, tApp }) => {
       const p = "partnersPortal.certifiedSalesPartner.guides.contact";
       return (
         <CertifiedSalesPartnerContactPanel
@@ -56,7 +56,7 @@ export default async function SalesPartnerHelpContactPage() {
             categories: {
               billing: t(`${p}.categories.billing`),
               product: t(`${p}.categories.product`),
-              account: t(`${p}.categories.account`),
+              account: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpContactAccountCategory"),
               technical: t(`${p}.categories.technical`),
               other: t(`${p}.categories.other`),
               partner_commission: t(`${p}.categories.partner_commission`),

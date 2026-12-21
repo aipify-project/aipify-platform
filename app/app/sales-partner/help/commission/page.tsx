@@ -20,7 +20,9 @@ export default async function SalesPartnerHelpCommissionPage() {
                 className="rounded-2xl border border-[#E3E5EF] bg-white p-5 shadow-sm"
               >
                 <h2 className="text-base font-semibold text-[#20283A]">
-                  {t(`${p}.topics.${id}.title`)}
+                  {id === "refunds"
+                    ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRefundsTitle")
+                    : t(`${p}.topics.${id}.title`)}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#667085]">
                   {id === "monthly"
@@ -31,7 +33,11 @@ export default async function SalesPartnerHelpCommissionPage() {
                         ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionOneTimeBody")
                         : id === "renewals"
                           ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRenewalsBody")
-                          : t(`${p}.topics.${id}.body`)}
+                          : id === "refunds"
+                            ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionRefundsBody")
+                            : id === "payout"
+                              ? tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionPayoutBody")
+                              : t(`${p}.topics.${id}.body`)}
                 </p>
               </section>
             ))}
