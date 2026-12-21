@@ -54,10 +54,11 @@ Readonly pre-apply VERIFY on 21.12.2026, reconfirmed after ordinary LIVE:
 Rollback drops the setter and restores the previous Studio row builder.
 Nullable cover columns remain. History is not deleted.
 
-GitHub SQL candidate commit SHA
-  6490d83d17e74a426b3e95d03af2a2b4dce4e644
-  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_YES_PACK.text
+GitHub commit SHA
+  e460fba1340055f1e795554eea6ddb8a41c10f57
+  https://github.com/aipify-project/aipify-platform/blob/e460fba1340055f1e795554eea6ddb8a41c10f57/supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/e460fba1340055f1e795554eea6ddb8a41c10f57/supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/e460fba1340055f1e795554eea6ddb8a41c10f57/supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/e460fba1340055f1e795554eea6ddb8a41c10f57/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/e460fba1340055f1e795554eea6ddb8a41c10f57/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_YES_PACK.text
+Ordinary LIVE merge SHA remains 1564b838aaf1d79ae2faa03132f53a1590542137.
