@@ -62,6 +62,7 @@ Seller decision and confirmation mail keep a stored well-formed recipient locale
 Swedish, Danish, Polish, Ukrainian, and Spanish seller mail status labels are localized.
 Support inbox, create, and detail open Kompis with page context. Seller message empty states open Kompis with the messages title.
 APP email studio and recruitment settings load Global Language Center active locales, with bootstrap fallback when the catalog is unavailable.
+Recruitment preview keeps a well-formed content locale and does not coerce it back to the bootstrap seven.
 Partner communications copy is localized in no/sv/da/pl/uk/es and no longer uses Growth Partner access wording.
 
 NOT DONE
