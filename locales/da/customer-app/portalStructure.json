@@ -1167,7 +1167,7 @@
           "implementationOwner": "Implementeringsansvarlig",
           "distributionChannel": "Distributionskanal",
           "installTarget": "Installationsmål",
-          "provider": "Provider",
+          "provider": "Udbyder",
           "onboardingMode": "Tilslutningsmodel",
           "readiness": "Klarhed",
           "support": "Supportniveau",
@@ -1219,7 +1219,7 @@
           "not_applicable": "Ikke relevant"
         },
         "owners": {
-          "provider": "Provider",
+          "provider": "Udbyder",
           "customer": "Kunde",
           "aipify": "Aipify",
           "shared": "Delt ansvar"
@@ -1293,7 +1293,7 @@
           "standard": "Standardpolitik"
         },
         "apiKey": "API @-@ nøgle",
-        "install": "Install",
+        "install": "Installer",
         "provision": "Provisionér hostet forbindelse",
         "customEffort": "Krævet brugerdefineret ingeniørarbejde",
         "docs": {
@@ -1577,19 +1577,19 @@
     "executiveInsights": {
       "title": "Ledelsesindsigt",
       "subtitle": "En kortfattet oversigt over organisationsmæssig sundhed, prioriteter, risici, muligheder, og anbefalede næste trin af beslutningsstøtte, ikke analytiker.",
-      "loading": "Aipify er ved at forberede din Executive Insights",
-      "principle": "Executive Insights støtter beslutninger. Endelige beslutninger forbliver under menneskelig kontrol.",
+      "loading": "Aipify forbereder din ledelsesindsigt…",
+      "principle": "Ledelsesindsigt støtter beslutninger. Endelige beslutninger forbliver under menneskelig kontrol.",
       "accessDeniedTitle": "Krævet adgang til den daglige drift",
-      "accessDeniedBody": "Executive Insights er tilgængelig for organisationsejere, administratorer og administratorer.",
-      "emptyTitle": "Opbygning af dine Executive Insights",
-      "emptyBody": "Executive Insights bliver mere værdifuld, da Aipify lærer, hvordan din organisation fungerer.",
+      "accessDeniedBody": "Ledelsesindsigt er tilgængelig for organisationsejere, administratorer og administratorer.",
+      "emptyTitle": "Opbygger din ledelsesindsigt",
+      "emptyBody": "Ledelsesindsigt bliver mere værdifuld, da Aipify lærer, hvordan din organisation fungerer.",
       "exploreBusinessPacks": "Udforsk Business Packs",
       "sections": {
         "health": "Organisationshelbred",
         "priorities": "Vigtigste prioriteter",
         "sinceLastLogin": "Siden sidste login",
-        "opportunities": "Opportunities",
-        "risks": "Risks",
+        "opportunities": "Muligheder",
+        "risks": "Risici",
         "recommendations": "Aipify Anbefalinger"
       },
       "health": {
@@ -1598,44 +1598,44 @@
         "status": "Status",
         "factors": "Bidragsfaktorer",
         "trends": {
-          "improving": "Improving",
-          "stable": "Stable",
+          "improving": "Forbedres",
+          "stable": "Stabil",
           "declining": "Kræver opmærksomhed"
         },
         "statuses": {
-          "healthy": "Healthy",
-          "warning": "Warning",
-          "critical": "Critical"
+          "healthy": "Sund",
+          "warning": "Advarsel",
+          "critical": "Kritisk"
         }
       },
       "sinceLastLogin": {
         "newTeamMembers": "Nye teammedlemmer",
-        "integrationsConnected": "Integrations",
+        "integrationsConnected": "Integrationer",
         "businessPacksInstalled": "Installeret Business Packs",
         "tasksCompleted": "Fuldførte opgaver",
         "majorEvents": "Større operationelle begivenheder",
         "billingEvents": "Afbildning"
       },
       "recommendation": {
-        "why": "Why",
+        "why": "Hvorfor",
         "expectedImpact": "Forventede virkninger",
         "suggestedAction": "Foreslået handling"
       },
       "severity": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+        "low": "Lav",
+        "medium": "Mellem",
+        "high": "Høj"
       },
       "faq": {
         "title": "Ofte stillede spørgsmål om ledelsesindsigt",
-        "whatIs": "Hvad er Executive Insights?",
-        "whatIsAnswer": "Executive Insights giver ledere et kortfattet overblik over organisationsmæssig sundhed, prioriteter, risici, muligheder og anbefalede næste trin, der genereres fra aktivitet på tværs af Aipify økosystemet.",
-        "autoDecisions": "Træffer Executive Insights beslutninger automatisk?",
-        "autoDecisionsAnswer": "Nr. Executive Insights støtter beslutninger ved at fremlægge oplysninger og anbefalinger.",
-        "updateFrequency": "Hvor ofte opdateres Executive Insights?",
+        "whatIs": "Hvad er Ledelsesindsigt?",
+        "whatIsAnswer": "Ledelsesindsigt giver ledere et kortfattet overblik over organisationsmæssig sundhed, prioriteter, risici, muligheder og anbefalede næste trin, der genereres fra aktivitet på tværs af Aipify økosystemet.",
+        "autoDecisions": "Træffer Ledelsesindsigt beslutninger automatisk?",
+        "autoDecisionsAnswer": "Nr. Ledelsesindsigt støtter beslutninger ved at fremlægge oplysninger og anbefalinger.",
+        "updateFrequency": "Hvor ofte opdateres Ledelsesindsigt?",
         "updateFrequencyAnswer": "Indsigt er genopfrisket automatisk, da nye begivenheder opstår i hele din organisation."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Ledelsesindsigt"
     },
     "followUps": {
       "title": "Organiseringshukommelsescenter",
@@ -1648,26 +1648,26 @@
       "back": "Tilbage til follow- Ups",
       "notFound": "Opfølgning ikke fundet.",
       "filters": {
-        "title": "Filters",
-        "category": "Category",
+        "title": "Filtre",
+        "category": "Kategori",
         "status": "Status",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "overdueOnly": "Overskridelse",
-        "all": "All"
+        "all": "Alle"
       },
       "card": {
         "owner": "Ansvarlig",
-        "created": "Created",
+        "created": "Oprettet",
         "due": "Forfaldsdato",
         "status": "Status",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "module": "Relateret modul",
         "nextAction": "Foreslåede næste handling",
-        "overdue": "Overdue"
+        "overdue": "Forfalden"
       },
       "detail": {
-        "timeline": "Timeline",
-        "notes": "Notes",
+        "timeline": "Tidslinje",
+        "notes": "Noter",
         "recommendedActions": "Anbefalede foranstaltninger",
         "statusHistory": "Statushistorie",
         "auditHistory": "Revisionshistorik",
@@ -1696,25 +1696,25 @@
       "statuses": {
         "open": "Åbn",
         "inProgress": "I gang",
-        "waiting": "Waiting",
+        "waiting": "Venter",
         "completed": "Fuldført",
-        "cancelled": "Cancelled",
-        "escalated": "Escalated"
+        "cancelled": "Annulleret",
+        "escalated": "Eskaleret"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "medium": "Mellem",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "form": {
         "title": "Ny opfølgning",
         "titlePlaceholder": "Hvad skal der følges op på?",
-        "category": "Category",
-        "priority": "Priority",
+        "category": "Kategori",
+        "priority": "Prioritet",
         "dueDate": "Forfaldsdato",
         "nextAction": "Foreslåede næste handling",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret opfølgning",
         "cancel": "Annuller"
       },
@@ -1741,7 +1741,7 @@
       "readOnly": "Du har kun adgang til beslutningscentret.",
       "filters": {
         "title": "Søgning og filtre",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
         "owner": "Ejer af afgørelsen",
         "impact": "Påvirkningstrin",
@@ -1750,19 +1750,19 @@
         "outcomeRating": "Resultatvurdering",
         "search": "Søg",
         "searchPlaceholder": "Søgebeslutninger",
-        "all": "All"
+        "all": "Alle"
       },
       "card": {
         "owner": "Ejer af afgørelsen",
         "date": "Afgørelsens dato",
         "status": "Status",
-        "impact": "Impact",
+        "impact": "Påvirkning",
         "expectedOutcome": "Forventet resultat",
-        "category": "Category"
+        "category": "Kategori"
       },
       "detail": {
-        "description": "Description",
-        "contributors": "Contributors",
+        "description": "Beskrivelse",
+        "contributors": "Bidragydere",
         "supportingEvidence": "Støtteevidens",
         "relatedApprovals": "Relaterede godkendelser",
         "linkedFollowUps": "Sammenkædede opfølgning",
@@ -1788,24 +1788,24 @@
         "requiresReview": "Anbefalinger kræver menneskelig gennemgang Aipify aldrig foretager organisatoriske beslutninger."
       },
       "categories": {
-        "strategic": "Strategic",
-        "financial": "Financial",
-        "operational": "Operational",
+        "strategic": "Strategisk",
+        "financial": "Finansiel",
+        "operational": "Operationel",
         "customerExperience": "Kundeoplevelse",
         "humanResources": "HR",
-        "security": "Security",
-        "technology": "Technology",
-        "compliance": "Compliance",
-        "marketing": "Marketing",
+        "security": "Sikkerhed",
+        "technology": "Teknologi",
+        "compliance": "Efterlevelse",
+        "marketing": "Markedsføring",
         "growth": "Growth"
       },
       "statuses": {
-        "proposed": "Proposed",
+        "proposed": "Foreslået",
         "underReview": "Under revision",
-        "approved": "Approved",
-        "rejected": "Rejected",
-        "implemented": "Implemented",
-        "evaluated": "Evaluated"
+        "approved": "Godkendt",
+        "rejected": "Afvist",
+        "implemented": "Implementeret",
+        "evaluated": "Evalueret"
       },
       "impactLevels": {
         "low": "Lav effekt",
@@ -1814,15 +1814,15 @@
         "critical": "Kritisk virkning"
       },
       "wouldRepeat": {
-        "yes": "Yes",
-        "partially": "Partially",
-        "no": "No"
+        "yes": "Ja",
+        "partially": "Delvist",
+        "no": "Nej"
       },
       "form": {
         "title": "Registreringsbeslutning",
         "titlePlaceholder": "Hvilken beslutning blev der truffet?",
         "description": "Beskrivelse og sammenhæng",
-        "category": "Category",
+        "category": "Kategori",
         "impact": "Påvirkningstrin",
         "expectedOutcome": "Forventet resultat",
         "status": "Status",
@@ -1849,23 +1849,23 @@
       "filters": {
         "title": "Søgning og filtre",
         "eventType": "Begivenhedstype",
-        "module": "Module",
-        "user": "User",
-        "severity": "Severity",
+        "module": "Modul",
+        "user": "Bruger",
+        "severity": "Alvorlighed",
         "dateFrom": "Fra dato",
         "dateTo": "Til dato",
         "search": "Søg",
         "searchPlaceholder": "Søgeaktivitet",
-        "all": "All"
+        "all": "Alle"
       },
       "timeline": {
-        "today": "Today",
-        "yesterday": "Yesterday",
+        "today": "I dag",
+        "yesterday": "I går",
         "thisWeek": "Denne uge",
-        "earlier": "Earlier"
+        "earlier": "Tidligere"
       },
       "card": {
-        "user": "User",
+        "user": "Bruger",
         "module": "Kildemodul",
         "viewRelated": "Vis relateret element"
       },
@@ -1886,19 +1886,19 @@
       },
       "severities": {
         "info": "Info",
-        "notice": "Notice",
-        "important": "Important",
-        "critical": "Critical"
+        "notice": "Varsel",
+        "important": "Vigtig",
+        "critical": "Kritisk"
       },
       "modules": {
         "followUps": "Opfølgninger",
         "decisionCenter": "Beslutningscenter",
-        "approvals": "Approvals",
-        "tasks": "Tasks",
-        "integrations": "Integrations",
+        "approvals": "Godkendelser",
+        "tasks": "Opgaver",
+        "integrations": "Integrationer",
         "businessPacks": "Business Packs",
-        "billing": "Billing",
-        "security": "Security",
+        "billing": "Fakturering",
+        "security": "Sikkerhed",
         "support": "Kundeservice",
         "system": "System"
       },
@@ -2465,15 +2465,15 @@
       "title": "Opsæt din Aipify-arbejdsplads",
       "subtitle": "Gennemfør vigtige opsætningstrin, så dit team kan tage Aipify i brug med tillid.",
       "loading": "Aipify forbereder opsætningen af dit arbejdsområde…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Velkommen til Aipify.",
+      "emptyBody": "Vi vejleder organisationen gennem opsætningen, så I hurtigt kan begynde at skabe værdi.",
+      "emptyCta": "Start introduktionen",
+      "principle": "Aipify vejleder ibrugtagningen — teamet bestemmer tempo og prioriteter.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Overblik over introduktionen",
+        "checklist": "Tjekliste for introduktion",
+        "recommendations": "Anbefalinger fra Aipify",
+        "milestones": "Markering af milepæle",
         "adoption": "Brug af funktioner",
         "completed": "Fuldførte milepæle",
         "progress": "Fremskridt i opsætningen",
@@ -2482,15 +2482,15 @@
         "understanding": "Forstå opsætningen"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Fuldført opsætning",
+        "status": "Samlet status",
+        "nextSteps": "Anbefalede næste trin",
+        "advisory": "Fremskridtet viser påkrævede opsætningsopgaver. Valgfrie trin hjælper jer med at udforske mere værdi."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Ikke startet",
+        "inProgress": "I gang",
+        "completed": "Fuldført"
       },
       "taskStatuses": {
         "notStarted": "Ikke startet",
@@ -2560,7 +2560,7 @@
       },
       "actions": {
         "markComplete": "Markér som fuldført",
-        "dismissMilestone": "Dismiss",
+        "dismissMilestone": "Afvis",
         "open": "Åbn",
         "hide": "Skjul",
         "startCourse": "Start"
@@ -2633,16 +2633,16 @@
         "advisory": "Bedømmelser er vejledende og designet til at understøtte din organisation egen vækst rejser."
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
+        "improving": "Forbedres",
+        "stable": "Stabil",
         "declining": "Kræver opmærksomhed"
       },
       "levels": {
-        "emerging": "Emerging",
-        "developing": "Developing",
-        "established": "Established",
-        "optimized": "Optimized",
-        "exemplary": "Exemplary"
+        "emerging": "Fremvoksende",
+        "developing": "Under udvikling",
+        "established": "Etableret",
+        "optimized": "Optimeret",
+        "exemplary": "Forbilledlig"
       },
       "levelNumbers": {
         "1": "Niveau 1 Ny",
@@ -2652,13 +2652,13 @@
         "5": "Niveau 5"
       },
       "categories": {
-        "governance": "Governance",
-        "operations": "Operations",
-        "collaboration": "Collaboration",
+        "governance": "Styring",
+        "operations": "Drift",
+        "collaboration": "Samarbejde",
         "knowledgeManagement": "Kundskabsstyring",
         "customerSuccess": "Kundesucces",
-        "security": "Security",
-        "integrations": "Integrations",
+        "security": "Sikkerhed",
+        "integrations": "Integrationer",
         "businessPackAdoption": "Forretningspakadoption",
         "decisionProcesses": "Beslutningsprocesser",
         "organizationalMemory": "Organisationshukommelse"
@@ -2738,7 +2738,7 @@
         "continuedFocus": "Områder, der kræver fortsat fokus"
       },
       "selfAssessment": {
-        "category": "Category",
+        "category": "Kategori",
         "level": "Self @-@ assessed loss",
         "notes": "Valgfrie noter - specifik )",
         "submit": "Indsend selvevaluering",
@@ -2746,7 +2746,7 @@
         "selectCategory": "Vælg en kategori"
       },
       "detail": {
-        "strengths": "Strengths",
+        "strengths": "Styrker",
         "improvements": "Forbedringsmuligheder",
         "actions": "Anbefalede foranstaltninger",
         "capabilities": "Aipify Støtte til hjælpeaktiviteter",
@@ -2776,9 +2776,9 @@
         "search": "Søg efter mål",
         "goalType": "Målsætning",
         "status": "Status",
-        "priority": "Priority",
-        "owner": "Owner",
-        "all": "All"
+        "priority": "Prioritet",
+        "owner": "Ejer",
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktive mål",
@@ -2789,9 +2789,9 @@
       "form": {
         "createTitle": "Opret organisatorisk mål",
         "title": "Måltitel",
-        "description": "Description",
+        "description": "Beskrivelse",
         "goalType": "Målsætning",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "status": "Status",
         "startDate": "Startdato",
         "targetDate": "Måldato",
@@ -2800,15 +2800,15 @@
         "cancel": "Annuller"
       },
       "card": {
-        "progress": "Progress",
-        "owner": "Owner",
+        "progress": "Fremskridt",
+        "owner": "Ejer",
         "targetDate": "Måldato",
         "view": "Vis mål"
       },
       "detail": {
         "overview": "Mål",
         "successCriteria": "Succeskriterier",
-        "contributors": "Contributors",
+        "contributors": "Bidragydere",
         "progressTimeline": "Fremskridtslinje",
         "relatedActions": "Relaterede handlinger",
         "relatedDecisions": "Relaterede beslutninger",
@@ -2822,7 +2822,7 @@
         "updateType": "Opdateringstype",
         "progressPercent": "Progress %",
         "milestoneTitle": "Milestone titel",
-        "notes": "Notes",
+        "notes": "Noter",
         "recordProgress": "Optag fremskridt"
       },
       "goalTypes": {
@@ -2837,18 +2837,18 @@
         "compliance": "Overholdelsesmål"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Kladde",
+        "active": "Aktiv",
         "atRisk": "I risiko",
         "onTrack": "På spor",
-        "achieved": "Achieved",
-        "cancelled": "Cancelled"
+        "achieved": "Opnået",
+        "cancelled": "Annulleret"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "medium": "Mellem",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "progressTypes": {
         "milestoneAchieved": "Milesten opnået",
@@ -2875,24 +2875,24 @@
       }
     },
     "responsibilities": {
-      "title": "Responsibilities",
+      "title": "Ansvar",
       "subtitle": "Klare hvem der ejer hvad på tværs af mål, beslutninger, opfølgning, godkendelser og operationelle områder.",
       "loading": "Aipify gennemgår organisationsejerskab",
       "principle": "Klare ejerforhold reducerer tvetydighed, og menneskelige administratorer tildeler ansvar.",
       "emptyTitle": "Der er ikke tildelt noget ansvar.",
       "emptyBody": "Aipify hjælper din organisation med at afklare ejerskab så vigtigt arbejde ikke falder mellem rolle.",
       "emptyCta": "Opret ansvar",
-      "back": "Responsibilities",
+      "back": "Ansvar",
       "notFound": "Ansvar ikke fastslået.",
       "filters": {
         "search": "Søgeansvar",
-        "area": "Area",
+        "area": "Område",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "hasBackup": "Har backup ejer",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alle",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "assigned": "Formålsbestemte ansvarsområder",
@@ -2904,13 +2904,13 @@
       },
       "form": {
         "createTitle": "Opret ansvar",
-        "title": "Title",
-        "description": "Description",
-        "area": "Area",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "area": "Område",
         "primaryOwner": "Primær ejer",
         "backupOwner": "Backup ejer",
         "reviewFrequency": "Gennemgangsfrekvens",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret ansvar",
         "cancel": "Annuller"
       },
@@ -2918,7 +2918,7 @@
         "primaryOwner": "Primær ejer",
         "backupOwner": "Backup ejer",
         "lastReviewed": "Sidst gennemgået",
-        "view": "View",
+        "view": "Vis",
         "viewOwner": "Vis ejer- profil"
       },
       "detail": {
@@ -2934,38 +2934,38 @@
         "backup": "Sikkerhedspunkter",
         "followUps": "Formålsbestemt opfølgning",
         "goals": "Tildelte mål",
-        "approvals": "Approvals",
+        "approvals": "Godkendelser",
         "support": "Åbne supportanmodninger",
         "workload": "Arbejdsbelastningsindikator"
       },
       "areas": {
-        "goals": "Goals",
+        "goals": "Mål",
         "followUps": "Opfølgninger",
-        "decisions": "Decisions",
-        "approvals": "Approvals",
+        "decisions": "Beslutninger",
+        "approvals": "Godkendelser",
         "supportRequests": "Støtteanmodninger",
-        "integrations": "Integrations",
+        "integrations": "Integrationer",
         "businessPacks": "Business Packs",
-        "billing": "Billing",
-        "security": "Security",
-        "operations": "Operations"
+        "billing": "Fakturering",
+        "security": "Sikkerhed",
+        "operations": "Drift"
       },
       "statuses": {
-        "active": "Active",
+        "active": "Aktiv",
         "needsReview": "Behov",
-        "unassigned": "Unassigned",
-        "inactive": "Inactive"
+        "unassigned": "Ikke tildelt",
+        "inactive": "Inaktiv"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "semiAnnual": "Semi- årlig",
-        "annual": "Annual"
+        "annual": "Årlig"
       },
       "workload": {
-        "balanced": "Balanced",
-        "moderate": "Moderate",
-        "high": "High"
+        "balanced": "Balanceret",
+        "moderate": "Moderat",
+        "high": "Høj"
       },
       "recommendations": {
         "assignOwner": "Tildel en ejer til dette område.",
@@ -2985,28 +2985,28 @@
       }
     },
     "playbooks": {
-      "title": "Playbooks",
+      "title": "Arbejdsguides",
       "subtitle": "Dokumentation, vedligeholdelse og forbedring af gentagelige driftsprocesser på tværs af din organisation. m",
-      "loading": "Aipify er ved at forberede din organisation playbooksName",
-      "principle": "Standardiserede playbooks bevarer institutionel viden og menneskelige hold definerer og vedligeholder procedurer.",
-      "emptyTitle": "Der er ikke oprettet nogen playbooks.",
-      "emptyBody": "Playbooks hjælper organisationer med at standardisere tilbagevendende arbejde og bevare operationel viden.",
-      "emptyCta": "Opret spilbog",
-      "back": "Playbooks",
-      "notFound": "Spillebog er ikke fundet.",
+      "loading": "Aipify forbereder organisationens arbejdsguides…",
+      "principle": "Standardiserede arbejdsguides bevarer institutionel viden og menneskelige hold definerer og vedligeholder procedurer.",
+      "emptyTitle": "Der er ikke oprettet nogen arbejdsguides.",
+      "emptyBody": "Arbejdsguides hjælper organisationer med at standardisere tilbagevendende arbejde og bevare operationel viden.",
+      "emptyCta": "Opret arbejdsguide",
+      "back": "Arbejdsguides",
+      "notFound": "Arbejdsguiden blev ikke fundet.",
       "filters": {
-        "search": "Søg i spillebogholderi",
-        "category": "Category",
+        "search": "Søg i arbejdsguides",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "recentlyUpdated": "Nyligt opdateret",
         "relatedModule": "Relateret modul",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alle",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
-        "active": "Aktive afspilningsbøger",
+        "active": "Aktive arbejdsguides",
         "draft": "Kladdebøger",
         "archived": "Arkiverede spilbøger",
         "needsReview": "Anmoder om revision",
@@ -3015,12 +3015,12 @@
       },
       "form": {
         "createTitle": "Opret afspilningsbog",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
-        "owner": "Owner",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "category": "Kategori",
+        "owner": "Ejer",
         "reviewFrequency": "Gennemgangsfrekvens",
-        "notes": "Notes",
+        "notes": "Noter",
         "stepTitle": "Første trin",
         "stepDescription": "Stedbeskrivelse",
         "responsibleRole": "Ansvarlig rolle",
@@ -3030,26 +3030,26 @@
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "version": "Version",
         "lastReviewed": "Sidst gennemgået",
-        "view": "View",
-        "steps": "Steps"
+        "view": "Vis",
+        "steps": "Trin"
       },
       "detail": {
         "overview": "Oversigt over spillebøger",
         "steps": "Fremgangsmåde ved trin",
         "versionHistory": "Versionshistorik",
-        "contributors": "Contributors",
+        "contributors": "Bidragydere",
         "relatedModules": "Relaterede moduler",
         "relatedArticles": "Artikler om beslægtede videncentre",
         "activity": "Aktivitetstidslinje",
         "audit": "Revisionshistorik",
         "save": "Gem revision",
-        "saved": "Spillebog opdateret.",
+        "saved": "Arbejdsguide opdateret.",
         "recommendations": "Aipify Anbefalinger",
         "changeSummary": "Ændr oversigt",
-        "checklist": "Checklist",
+        "checklist": "Tjekliste",
         "resources": "Relaterede ressourcer"
       },
       "categories": {
@@ -3065,55 +3065,55 @@
         "custom": "Brugerdefinerede spillebøger"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Kladde",
+        "active": "Aktiv",
         "underReview": "Under revision",
-        "archived": "Archived"
+        "archived": "Arkiveret"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "semiAnnual": "Semi- årlig",
-        "annual": "Annual"
+        "annual": "Årlig"
       },
       "recommendations": {
         "reviewOutdated": "Gennemgå forældede spillebøger, der ikke er blevet opdateret for nylig.",
         "addOwnership": "Tilføj ejerskab til ikke @-@ tildelte spiller.",
         "archiveUnused": "Arkivér ubrugte procedurer, der ikke længere afspejler aktuelle operationer. page",
-        "createRecurring": "Opret afspilningsbøger for tilbagevendende aktiviteter, der mangler dokumenterede procedurer.",
-        "updateAfterChanges": "Opdater afspilningsbøger efter større operationelle ændringer. credit",
-        "activateDraft": "Aktivér udkast til playbooks, når procedurerne er klar til teambrug."
+        "createRecurring": "Opret arbejdsguides for tilbagevendende aktiviteter, der mangler dokumenterede procedurer.",
+        "updateAfterChanges": "Opdater arbejdsguides efter større operationelle ændringer. credit",
+        "activateDraft": "Aktivér udkast til arbejdsguides, når procedurerne er klar til teambrug."
       },
       "faq": {
         "title": "Spillebøger",
-        "whatIs": "Hvad er en Playbook?",
-        "whatIsAnswer": "En spillebog er en dokumenteret proces, der hjælper organisationer med at udføre tilbagevendende aktiviteter konsekvent og effektivt.",
+        "whatIs": "Hvad er en Arbejdsguide?",
+        "whatIsAnswer": "En arbejdsguide er en dokumenteret proces, der hjælper organisationer med at udføre tilbagevendende aktiviteter konsekvent og effektivt.",
         "versions": "Hvorfor er versionshistorier vigtige?",
         "versionsAnswer": "Versionshistorier hjælper organisationer med at forstå, hvordan processer udvikler sig over tid og støtte regnskabsevne.",
-        "autoCreate": "Kan Aipify oprette playbooks automatisk?",
-        "autoCreateAnswer": "Aipify kan foreslå områder, der kan drage fordel af playbooks, men organisationer forbliver ansvarlige for at definere og opretholde deres procedurer."
+        "autoCreate": "Kan Aipify oprette arbejdsguides automatisk?",
+        "autoCreateAnswer": "Aipify kan foreslå områder, der kan drage fordel af arbejdsguides, men organisationer forbliver ansvarlige for at definere og opretholde deres procedurer."
       }
     },
     "risks": {
-      "title": "Risks",
+      "title": "Risici",
       "subtitle": "Identificering, dokumentation, gennemgang og styring af operationelle risici med klarhed og regnskablighed. lighed.",
       "loading": "Aipify gennemgår organisationsrisici",
       "principle": "Tilberedt organisationer reagerer med klarhed på menneskelige teams egne risikobeslutninger og mitigaing.",
       "emptyTitle": "Der er ikke registreret nogen organisationsmæssige risici.",
       "emptyBody": "Dokumentering af risici hjælper organisationer med at forberede sig på usikkerhed og styrke modstandsdygtigheden.",
       "emptyCta": "Opret risikorapport",
-      "back": "Risks",
+      "back": "Risici",
       "notFound": "Risikorapport ikke fundet.",
       "filters": {
         "search": "Søg efter risksweather condition",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "overallLevel": "Samlet risikoniveau",
         "recentlyUpdated": "Nyligt opdateret",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alle",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "active": "Samlede aktive risici",
@@ -3125,33 +3125,33 @@
       },
       "form": {
         "createTitle": "Opret risikorapport",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
-        "owner": "Owner",
-        "likelihood": "Likelihood",
-        "impact": "Impact",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "category": "Kategori",
+        "owner": "Ejer",
+        "likelihood": "Sandsynlighed",
+        "impact": "Påvirkning",
         "mitigationStrategy": "Mitigationsstrategi",
         "contingencyPlan": "Beredskabsplan",
         "reviewFrequency": "Gennemgangsfrekvens",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret risikorapport",
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "level": "Samlet niveau",
-        "likelihood": "Likelihood",
-        "impact": "Impact",
+        "likelihood": "Sandsynlighed",
+        "impact": "Påvirkning",
         "nextReview": "Næste gennemgang",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Risikooversigt",
         "mitigation": "Mitigationsstrategi",
         "contingency": "Beredskabsplan",
         "mitigations": "Afhjælpning",
-        "contributors": "Contributors",
+        "contributors": "Bidragydere",
         "relatedFollowUps": "Relateret opfølgning",
         "relatedDecisions": "Relaterede beslutninger",
         "activity": "Aktivitetstidslinje",
@@ -3180,39 +3180,39 @@
         "workforce": "Arbejdsstyrkens risiko"
       },
       "statuses": {
-        "identified": "Identified",
+        "identified": "Identificeret",
         "underReview": "Under revision",
         "mitigationInProgress": "Mitigation i gang",
-        "monitoring": "Monitoring",
-        "accepted": "Accepted",
-        "resolved": "Resolved",
-        "archived": "Archived"
+        "monitoring": "Overvågning",
+        "accepted": "Accepteret",
+        "resolved": "Løst",
+        "archived": "Arkiveret"
       },
       "likelihoods": {
         "veryLow": "Meget lav",
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
         "veryHigh": "Meget høj"
       },
       "impacts": {
-        "negligible": "Negligible",
-        "minor": "Minor",
-        "moderate": "Moderate",
-        "major": "Major",
-        "critical": "Critical"
+        "negligible": "Ubetydelig",
+        "minor": "Mindre",
+        "moderate": "Moderat",
+        "major": "Alvorlig",
+        "critical": "Kritisk"
       },
       "overallLevels": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "medium": "Mellem",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "semiAnnual": "Semi- årlig",
-        "annual": "Annual"
+        "annual": "Årlig"
       },
       "recommendations": {
         "assignOwner": "Tildel en ejer til uforvaltede risici.",
@@ -3232,25 +3232,25 @@
       }
     },
     "compliance": {
-      "title": "Compliance",
+      "title": "Efterlevelse",
       "subtitle": "Dokumentpolitik, anerkendelse af resultater, tidsplaner og vedligeholdelse af organisationernesoverholdelse.",
       "loading": "Aipify gennemgår din overholdelse information",
       "principle": "Klar politik støtte parathed Aipify ikke give juridisk råd.",
       "emptyTitle": "Der er ikke skabt nogen politik.",
       "emptyBody": "Overholdelse begynder med klare forventninger, dokumenterede politikker og regelmæssige vurderinger.",
       "emptyCta": "Opret politik",
-      "back": "Compliance",
+      "back": "Efterlevelse",
       "notFound": "Politik ikke slået fast.",
       "filters": {
         "search": "Søgepolitikker",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
-        "audience": "Audience",
+        "owner": "Ejer",
+        "audience": "Målgruppe",
         "recentlyUpdated": "Nyligt opdateret",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alle",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "active": "Aktive politikker",
@@ -3266,30 +3266,30 @@
       },
       "form": {
         "createTitle": "Opret politik",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
-        "owner": "Owner",
-        "audience": "Audience",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "category": "Kategori",
+        "owner": "Ejer",
+        "audience": "Målgruppe",
         "effectiveDate": "Ikrafttrædelsestidspunkt",
         "reviewDate": "Gennemgangsdato",
         "reviewFrequency": "Gennemgangsfrekvens",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret politik",
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "version": "Version",
         "effectiveDate": "Ikrafttrædelsestidspunkt",
         "reviewDate": "Gennemgangsdato",
         "acknowledgement": "Anerkendelse",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Politisk oversigt",
         "versionHistory": "Versionshistorik",
-        "contributors": "Contributors",
+        "contributors": "Bidragydere",
         "acknowledgements": "Bekræftelse",
         "acknowledge": "Godkendelsespolitik",
         "acknowledged": "De har anerkendt denne politik.",
@@ -3300,7 +3300,7 @@
         "recommendations": "Aipify Anbefalinger",
         "changeSummary": "Sammenfatning af ændringer",
         "completionRate": "Fuldførelsesgrad",
-        "outstanding": "Outstanding"
+        "outstanding": "Udestående"
       },
       "categories": {
         "informationSecurity": "Informationssikkerhed",
@@ -3315,22 +3315,22 @@
         "custom": "Brugerdefineret politik"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Kladde",
+        "active": "Aktiv",
         "underReview": "Under revision",
-        "retired": "Retired"
+        "retired": "Udfaset"
       },
       "audiences": {
         "allMembers": "Alle medlemmer af organisationen",
-        "managers": "Managers",
+        "managers": "Ledere",
         "ownersAdmins": "Ejere og administratorer",
         "custom": "Brugerdefineret publikum"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "semiAnnual": "Semi- årlig",
-        "annual": "Annual"
+        "annual": "Årlig"
       },
       "recommendations": {
         "reviewOverdue": "Revision af forfaldne politikker.",
@@ -3363,11 +3363,11 @@
         "search": "Søgerelationer",
         "type": "Relationstype",
         "status": "Status",
-        "owner": "Owner",
-        "criticality": "Criticality",
-        "country": "Country",
+        "owner": "Ejer",
+        "criticality": "Kritikalitet",
+        "country": "Land",
         "renewalBefore": "Fornyelse før",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktive forhold",
@@ -3383,25 +3383,25 @@
         "type": "Relationstype",
         "primaryContact": "Primær kontakt",
         "secondaryContact": "Sekundær kontakt",
-        "email": "Email",
+        "email": "E-mail",
         "phone": "Telefonnummer",
-        "country": "Country",
+        "country": "Land",
         "criticality": "Kritikalitetsniveau",
         "serviceDescription": "Tjenestebeskrivelse",
         "contractStart": "Kontraktens startdato",
         "contractEnd": "Slutdato for kontrakten",
         "renewalReminder": "Fornyelse af påmindelsesdato",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Tilføj forhold",
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "contact": "Primær kontakt",
-        "country": "Country",
+        "country": "Land",
         "contractEnd": "Kontraktens afslutning",
-        "criticality": "Criticality",
-        "view": "View"
+        "criticality": "Kritikalitet",
+        "view": "Vis"
       },
       "detail": {
         "overview": "Relationsoversigt",
@@ -3420,10 +3420,10 @@
         "recordRenewal": "Beslutning om registrering"
       },
       "types": {
-        "supplier": "Supplier",
+        "supplier": "Leverandør",
         "strategicPartner": "Strategisk partner",
         "technologyVendor": "Teknologiudvikler",
-        "consultant": "Consultant",
+        "consultant": "Konsulent",
         "outsourcingProvider": "Outsourcingudbyder",
         "financialInstitution": "Kontohavers",
         "legalAdvisor": "Juridisk rådgiver",
@@ -3432,16 +3432,16 @@
         "custom": "Brugerdefineret relation"
       },
       "statuses": {
-        "active": "Active",
+        "active": "Aktiv",
         "underReview": "Under revision",
         "pendingRenewal": "Afventer fornyelse",
-        "suspended": "Suspended",
-        "ended": "Ended"
+        "suspended": "Suspenderet",
+        "ended": "Afsluttet"
       },
       "criticality": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
         "missionCritical": "Mission kritisk"
       },
       "recommendations": {
@@ -3475,11 +3475,11 @@
         "search": "Søg i assetsxName",
         "type": "Aktivtype",
         "status": "Status",
-        "owner": "Owner",
-        "vendor": "Vendor",
-        "criticality": "Criticality",
+        "owner": "Ejer",
+        "vendor": "Leverandør",
+        "criticality": "Kritikalitet",
         "renewalBefore": "Fornyelse før",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktieinstrumenter i alt",
@@ -3493,8 +3493,8 @@
         "createTitle": "Tilføj aktiv",
         "assetName": "Aktivnavn",
         "type": "Aktivtype",
-        "description": "Description",
-        "vendor": "Vendor",
+        "description": "Beskrivelse",
+        "vendor": "Leverandør",
         "purchaseDate": "Købsdato",
         "renewalDate": "Fornyelsesdato",
         "renewalReminder": "Fornyelse af påmindelsesdato",
@@ -3505,12 +3505,12 @@
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "backupOwner": "Backup ejer",
-        "vendor": "Vendor",
+        "vendor": "Leverandør",
         "renewalDate": "Fornyelsesdato",
-        "criticality": "Criticality",
-        "view": "View"
+        "criticality": "Kritikalitet",
+        "view": "Vis"
       },
       "detail": {
         "overview": "Oversigt over aktiver",
@@ -3533,7 +3533,7 @@
       "types": {
         "softwareLicense": "Software Licens",
         "hardware": "Hardware",
-        "subscription": "Subscription",
+        "subscription": "Abonnement",
         "domainName": "Domænenavn",
         "apiKeyReference": "API @-@ nøglereference",
         "sharedAccount": "Delte konto",
@@ -3543,16 +3543,16 @@
         "customAsset": "Brugerdefineret aktiv"
       },
       "statuses": {
-        "active": "Active",
+        "active": "Aktiv",
         "underReview": "Under revision",
         "pendingRenewal": "Afventer fornyelse",
-        "retired": "Retired",
-        "archived": "Archived"
+        "retired": "Udfaset",
+        "archived": "Arkiveret"
       },
       "criticality": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
         "missionCritical": "Mission kritisk"
       },
       "recommendations": {
@@ -3573,26 +3573,26 @@
       }
     },
     "meetings": {
-      "title": "Meetings",
+      "title": "Møder",
       "subtitle": "Dokumentdiskussioner, beslutninger og opfølgning fra vigtige møder.",
       "loading": "Aipify forbereder dit møde information",
       "principle": "Mødeeffektivitet kommer fra dokumenterede resultater, og folk udfører aftalte handlinger.",
       "emptyTitle": "Der er ikke blevet registreret nogen møder.",
       "emptyBody": "Aipify hjælper organisationer med at gøre samtaler til outcomes.",
       "emptyCta": "Opret møde",
-      "back": "Meetings",
+      "back": "Møder",
       "notFound": "Mødet er ikke afsluttet.",
       "filters": {
         "search": "Søgemåder",
         "type": "Mødetype",
         "status": "Status",
-        "organizer": "Organizer",
+        "organizer": "Arrangør",
         "dateFrom": "Fra dato",
         "dateTo": "Til dato",
         "outstandingActions": "Udestående handlinger",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alle",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "upcoming": "Kommende møder",
@@ -3604,29 +3604,29 @@
       },
       "form": {
         "createTitle": "Opret møde",
-        "title": "Title",
+        "title": "Titel",
         "type": "Mødetype",
-        "description": "Description",
-        "objectives": "Objectives",
+        "description": "Beskrivelse",
+        "objectives": "Mål",
         "meetingAt": "Dato og tidspunkt",
         "duration": "Varighed af minutes )",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret møde",
         "cancel": "Annuller"
       },
       "card": {
-        "organizer": "Organizer",
+        "organizer": "Arrangør",
         "meetingAt": "Dato og tidspunkt",
-        "duration": "Duration",
+        "duration": "Varighed",
         "openActions": "Åbne handlinger",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Mødeoversigt",
-        "participants": "Participants",
-        "notes": "Notes",
-        "objectives": "Objectives",
-        "decisions": "Decisions",
+        "participants": "Deltagere",
+        "notes": "Noter",
+        "objectives": "Mål",
+        "decisions": "Beslutninger",
         "actionItems": "Handlinger",
         "relatedGoals": "Relaterede mål",
         "relatedFollowUps": "Relateret opfølgning",
@@ -3639,7 +3639,7 @@
         "addDecision": "Registreringsbeslutning",
         "actionTitle": "Aktionens titel",
         "actionDue": "Forfaldsdato",
-        "decisionTitle": "Decision",
+        "decisionTitle": "Beslutning",
         "decisionRationale": "Beslutningsgrundlag"
       },
       "types": {
@@ -3648,29 +3648,29 @@
         "projectMeeting": "Projektmøde",
         "customerMeeting": "Kundemøde",
         "vendorMeeting": "Møder mellem entreprenører",
-        "retrospective": "Retrospective",
+        "retrospective": "Eftergennemgang",
         "planningSession": "Planlægningssession",
         "incidentReview": "Hændelsesgennemgang",
         "complianceReview": "Overensstemmelsesvurdering",
         "customMeeting": "Brugerdefineret møde"
       },
       "statuses": {
-        "scheduled": "Scheduled",
+        "scheduled": "Planlagt",
         "inProgress": "I gang",
         "completed": "Fuldført",
-        "cancelled": "Cancelled"
+        "cancelled": "Annulleret"
       },
       "actionStatuses": {
         "open": "Åbn",
         "inProgress": "I gang",
-        "waiting": "Waiting",
+        "waiting": "Venter",
         "completed": "Fuldført",
-        "cancelled": "Cancelled"
+        "cancelled": "Annulleret"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+        "low": "Lav",
+        "medium": "Mellem",
+        "high": "Høj"
       },
       "recommendations": {
         "assignActionOwners": "Tildel ejere til uløste handlingsområder.",
@@ -3697,17 +3697,17 @@
       "emptyTitle": "Der er ikke udarbejdet nogen kontinuitetsplaner.",
       "emptyBody": "Tilberedt organisationer kommer sig hurtigere og bevarer tilliden under afbrydelser.",
       "emptyCta": "Opret kontinuitetsplan",
-      "back": "Continuity",
+      "back": "Kontinuitet",
       "notFound": "Kontinuitetsplan ikke fastlagt.",
       "filters": {
         "search": "Søg kontinuitet plansName",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
-        "criticality": "Criticality",
+        "owner": "Ejer",
+        "criticality": "Kritikalitet",
         "reviewBefore": "Gennemgang før",
         "exerciseBefore": "Træning før",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktive kontinuitetsplaner",
@@ -3719,22 +3719,22 @@
       },
       "form": {
         "createTitle": "Opret kontinuitetsplan",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "category": "Kategori",
         "criticality": "Kritikalitetsniveau",
         "reviewFrequency": "Gennemgangsfrekvens",
         "recoveryObjectives": "Genoprettelsesmål",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret plan",
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "backupOwner": "Backup ejer",
         "nextReview": "Næste gennemgang",
-        "criticality": "Criticality",
-        "view": "View"
+        "criticality": "Kritikalitet",
+        "view": "Vis"
       },
       "detail": {
         "overview": "Kontinuitetsoversigt",
@@ -3744,7 +3744,7 @@
         "alternativeProcedures": "Alternative procedurer",
         "escalationPaths": "Eskaleringsveje",
         "minimumRequirements": "Mindstekrav til driften",
-        "relatedPlaybooks": "Relaterede afspilningsbøger",
+        "relatedPlaybooks": "Relaterede arbejdsguides",
         "relatedRisks": "Relaterede risici",
         "relatedRelationships": "Relaterede eksterne relationer",
         "exercises": "Kontinuitetsøvelser",
@@ -3773,23 +3773,23 @@
         "customContinuityArea": "Brugerdefineret kontinuerlige område"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Kladde",
+        "active": "Aktiv",
         "underReview": "Under revision",
-        "testing": "Testing",
-        "archived": "Archived"
+        "testing": "Test",
+        "archived": "Arkiveret"
       },
       "criticality": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
         "missionCritical": "Mission kritisk"
       },
       "frequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "semiAnnual": "Semi- årlig",
-        "annual": "Annual"
+        "annual": "Årlig"
       },
       "exerciseTypes": {
         "tabletop": "Tabeltopøvelse",
@@ -3824,16 +3824,16 @@
       "notFound": "Indlæringsresultater ikke fundet.",
       "filters": {
         "search": "Søgeundervisning",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "impact": "Påvirkningstrin",
         "identifiedFrom": "Identificeret fra",
         "identifiedTo": "Identificeret til",
         "recentlyImplemented": "Nyligt implementeret",
-        "all": "All",
-        "yes": "Yes",
-        "no": "No"
+        "all": "Alle",
+        "yes": "Ja",
+        "no": "Nej"
       },
       "dashboard": {
         "recentlyIdentified": "Nyligt identificerede lær",
@@ -3854,21 +3854,21 @@
       },
       "form": {
         "createTitle": "Optag læring",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "category": "Kategori",
         "impact": "Påvirkningstrin",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Optag læring",
         "cancel": "Annuller"
       },
       "card": {
         "submittedBy": "Indsendt af",
-        "owner": "Owner",
-        "impact": "Impact",
+        "owner": "Ejer",
+        "impact": "Påvirkning",
         "dateIdentified": "Dato",
         "dateImplemented": "Gennemført",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Indlæringsoversigt",
@@ -3902,12 +3902,12 @@
         "customLearning": "Brugerdefineret læring"
       },
       "statuses": {
-        "identified": "Identified",
+        "identified": "Identificeret",
         "underReview": "Under revision",
-        "approved": "Approved",
+        "approved": "Godkendt",
         "inProgress": "I gang",
-        "implemented": "Implemented",
-        "archived": "Archived"
+        "implemented": "Implementeret",
+        "archived": "Arkiveret"
       },
       "impact": {
         "minorImprovement": "Mindre forbedring",
@@ -3946,12 +3946,12 @@
       "filters": {
         "search": "Søgekapacitet",
         "team": "Team",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "workload": "Arbejdsbelastning",
         "trend": "Trend retning",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "overview": "Oversigt over arbejdsbyrden",
@@ -3972,25 +3972,25 @@
       },
       "form": {
         "createTitle": "Opret kapacitetskontrol",
-        "title": "Title",
+        "title": "Titel",
         "team": "Team",
-        "category": "Category",
+        "category": "Kategori",
         "currentUtilization": "Nuværende anvendelse )",
         "recommendedUtilization": "Anbefalet anvendelse",
         "trend": "Trend retning",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret gennemgang",
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "team": "Team",
-        "utilization": "Utilization",
-        "recommended": "Recommended",
+        "utilization": "Udnyttelse",
+        "recommended": "Anbefalet",
         "trend": "Trend",
-        "workload": "Workload",
+        "workload": "Arbejdsmængde",
         "lastUpdated": "Senest opdateret",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Kapacitetsoversigt",
@@ -4018,23 +4018,23 @@
         "customCategory": "Brugerdefineret kategori"
       },
       "statuses": {
-        "healthy": "Healthy",
+        "healthy": "Sund",
         "approachingLimit": "Næringsgrænse",
-        "overloaded": "Overloaded",
-        "underutilized": "Underutilized",
+        "overloaded": "Overbelastet",
+        "underutilized": "Underudnyttet",
         "requiresReview": "Kræver revision"
       },
       "workload": {
         "veryLow": "Meget lav",
-        "balanced": "Balanced",
-        "elevated": "Elevated",
-        "high": "High",
-        "critical": "Critical"
+        "balanced": "Balanceret",
+        "elevated": "Forhøjet",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "trends": {
-        "increasing": "Increasing",
-        "stable": "Stable",
-        "decreasing": "Decreasing"
+        "increasing": "Stigende",
+        "stable": "Stabil",
+        "decreasing": "Faldende"
       },
       "recommendations": {
         "reviewOverload": "Gennemgang hold oplever vedvarende overbelastning.",
@@ -4065,14 +4065,14 @@
       "notFound": "Succesinitiativ ikke slået igennem.",
       "filters": {
         "search": "Søg initiativesName",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
         "owner": "Initiativejer",
         "sponsor": "Ledelsessponsor",
         "valueLevel": "Værdi",
         "reviewFrom": "Revision fra",
         "reviewTo": "Revision til",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktive initiativer",
@@ -4084,14 +4084,14 @@
       },
       "form": {
         "createTitle": "Initiativ til registrering af succes",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "category": "Kategori",
         "valueLevel": "Værdi",
         "expectedOutcomes": "Forventede resultater",
         "valueHypothesis": "Værdihypotese",
         "measurementMethod": "Målemetode",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Rekordinitiativ",
         "cancel": "Annuller"
       },
@@ -4102,7 +4102,7 @@
         "expected": "Forventede resultater",
         "actual": "Faktiske resultater",
         "reviewDate": "Gennemgangsdato",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Succesoversigt",
@@ -4137,13 +4137,13 @@
         "customValueCategory": "Brugerdefineret værdikategori"
       },
       "statuses": {
-        "planned": "Planned",
+        "planned": "Planlagt",
         "inProgress": "I gang",
-        "measuring": "Measuring",
-        "successful": "Successful",
+        "measuring": "Måler",
+        "successful": "Vellykket",
         "partiallySuccessful": "Delvis succesfuld",
         "didNotMeetExpectations": "Mødte ikke forventninger",
-        "archived": "Archived"
+        "archived": "Arkiveret"
       },
       "valueLevels": {
         "emergingValue": "Fornyelse af værdi",
@@ -4169,14 +4169,14 @@
       }
     },
     "strategyExecution": {
-      "title": "Strategy",
+      "title": "Strategi",
       "subtitle": "Omforme strategiske ambitioner til målbare initiativer med klart ejerskab og disciplineret gennemførelse.",
       "loading": "Aipify gennemgår dine strategiske initiativer",
       "principle": "Organisationer lykkes, når strategi er omsat til disciplineret udførelse.",
       "emptyTitle": "Der er ikke fastlagt nogen strategiske initiativer.",
       "emptyBody": "Organisationer lykkes, når strategi er omsat til disciplineret udførelse.",
       "emptyCta": "Opret strategisk initiativ",
-      "back": "Strategy",
+      "back": "Strategi",
       "notFound": "Strategisk initiativ ikke fastlagt.",
       "filters": {
         "search": "Søg initiativesName",
@@ -4187,7 +4187,7 @@
         "importance": "Strategisk betydning",
         "targetFrom": "Mål fra",
         "targetTo": "Mål for",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktive strategiske initiativer",
@@ -4199,13 +4199,13 @@
       },
       "form": {
         "createTitle": "Opret strategisk initiativ",
-        "title": "Title",
-        "description": "Description",
+        "title": "Titel",
+        "description": "Beskrivelse",
         "category": "Strategisk kategori",
         "importance": "Strategisk betydning",
         "successDefinition": "Succesdefinition",
         "targetDate": "Måldato",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret initiativ",
         "cancel": "Annuller"
       },
@@ -4213,9 +4213,9 @@
         "owner": "Initiativejer",
         "sponsor": "Ledelsessponsor",
         "importance": "Strategisk betydning",
-        "progress": "Progress",
+        "progress": "Fremskridt",
         "targetDate": "Måldato",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Initiativoversigt",
@@ -4235,7 +4235,7 @@
         "addMilestone": "Tilføj milepæl",
         "milestoneTitle": "Milestone titel",
         "milestoneTarget": "Måldato",
-        "milestoneNotes": "Notes",
+        "milestoneNotes": "Noter",
         "milestoneSubmit": "Tilføj milepæl"
       },
       "categories": {
@@ -4251,26 +4251,26 @@
         "customStrategicTheme": "Brugerdefineret strategisk tema"
       },
       "statuses": {
-        "planning": "Planning",
-        "active": "Active",
+        "planning": "Planlægning",
+        "active": "Aktiv",
         "onTrack": "På spor",
         "needsAttention": "Kræver opmærksomhed",
-        "delayed": "Delayed",
+        "delayed": "Forsinket",
         "completed": "Fuldført",
-        "archived": "Archived"
+        "archived": "Arkiveret"
       },
       "importanceLevels": {
-        "important": "Important",
+        "important": "Vigtig",
         "highPriority": "Høj prioritet",
         "criticalPriority": "Kritisk prioritet",
-        "transformational": "Transformational"
+        "transformational": "Transformativ"
       },
       "milestoneStatuses": {
-        "pending": "Pending",
+        "pending": "Afventer",
         "inProgress": "I gang",
         "completed": "Fuldført",
-        "missed": "Missed",
-        "cancelled": "Cancelled"
+        "missed": "Ikke nået",
+        "cancelled": "Annulleret"
       },
       "insights": {
         "consistentlyDelayed": "Strategiske initiativer er hele tiden blevet forsinket.",
@@ -4297,25 +4297,25 @@
       }
     },
     "prioritizationEngine": {
-      "title": "Prioritization",
+      "title": "Prioritering",
       "subtitle": "Bestem først, hvad der fortjener opmærksomhed ved at balancere urgency, effekt, strategisk betydning og disponibel kapacitet.",
       "loading": "Aipify er at evaluere organisationsmæssige prioriteter",
       "principle": "Organisationer klarer sig bedre, når de fokuserer på det, der betyder mest.",
       "emptyTitle": "Der er ikke skabt nogen prioriterede emner.",
       "emptyBody": "Organisationer klarer sig bedre, når de fokuserer på det, der betyder mest.",
       "emptyCta": "Opret prioriseringselement",
-      "back": "Prioritization",
+      "back": "Prioritering",
       "notFound": "Prioriseringselement ikke fastlagt.",
       "filters": {
         "search": "Søg i stedet for",
-        "category": "Category",
+        "category": "Kategori",
         "priorityStatus": "Prioriteret status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "sponsor": "Ledelsessponsor",
         "alignmentMin": "min strategisk tilpasning",
         "dueFrom": "Beløb fra",
         "dueTo": "På grund af",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "highestPriority": "Højt prioriterede initiativer",
@@ -4327,29 +4327,29 @@
       },
       "matrix": {
         "title": "Prioriseringsmatrix",
-        "impact": "Impact",
-        "effort": "Effort",
+        "impact": "Påvirkning",
+        "effort": "Indsats",
         "quickWins": "Hurtige vinde",
         "majorProjects": "Større projekter",
         "fillIns": "Fill- Ins- Name",
-        "reconsider": "Reconsider"
+        "reconsider": "Genovervej"
       },
       "form": {
         "createTitle": "Opret prioriteringselement",
-        "title": "Title",
-        "description": "Description",
-        "category": "Category",
+        "title": "Titel",
+        "description": "Beskrivelse",
+        "category": "Kategori",
         "dueDate": "Forfaldsdato",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret element",
         "cancel": "Annuller"
       },
       "card": {
-        "owner": "Owner",
+        "owner": "Ejer",
         "sponsor": "Ledelsessponsor",
         "alignment": "Strategisk tilpasning",
-        "impact": "Impact",
-        "urgency": "Urgency",
+        "impact": "Påvirkning",
+        "urgency": "Hast",
         "composite": "Kompositscore",
         "quadrant": "Matrixkvadrant",
         "dueDate": "Forfaldsdato"
@@ -4358,12 +4358,12 @@
         "overview": "Initiativoversigt",
         "scoringBreakdown": "Scoring- opdeling",
         "strategicAlignment": "Strategisk tilpasning",
-        "impact": "Impact",
-        "urgency": "Urgency",
+        "impact": "Påvirkning",
+        "urgency": "Hast",
         "effort": "Indsatsskøn",
         "capacity": "Kapacitetsbehov",
         "capacityConsiderations": "Kapacitetsbetragtninger",
-        "dependencies": "Dependencies",
+        "dependencies": "Afhængigheder",
         "relatedGoals": "Relaterede mål",
         "relatedFollowUps": "Relateret opfølgning",
         "relatedRisks": "Relaterede risici",
@@ -4377,7 +4377,7 @@
         "scored": "Scores provided.",
         "recommendations": "Aipify Anbefalinger",
         "priorityStatus": "Prioriteret status",
-        "notes": "Notes"
+        "notes": "Noter"
       },
       "categories": {
         "strategicInitiative": "Strategisk initiativ",
@@ -4393,18 +4393,18 @@
       },
       "priorityStatuses": {
         "underEvaluation": "Under evaluering",
-        "recommended": "Recommended",
+        "recommended": "Anbefalet",
         "highPriority": "Høj prioritet",
         "mediumPriority": "Middel prioritet",
         "lowPriority": "Lav prioritet",
-        "deferred": "Deferred",
+        "deferred": "Udskudt",
         "completed": "Fuldført"
       },
       "quadrants": {
         "quickWins": "Hurtige vinde",
         "majorProjects": "Større projekter",
         "fillIns": "Fill- Ins- Name",
-        "reconsider": "Reconsider"
+        "reconsider": "Genovervej"
       },
       "recommendations": {
         "elevateStrategic": "Ophøje strategisk vigtige initiativer.",
@@ -4424,25 +4424,25 @@
       }
     },
     "commitmentTracking": {
-      "title": "Commitments",
+      "title": "Forpligtelser",
       "subtitle": "Spor løfter, forpligtelser og forpligtelser til at forbedre ansvarlighedenog følge @-@ gennem.",
       "loading": "Aipify gennemgår organisatoriske forpligtelser",
       "principle": "Tillid vokser, når organisationer konsekvent følger deres forpligtelser.",
       "emptyTitle": "Der er ikke indgået forpligtelser.",
       "emptyBody": "Tillid vokser, når organisationer konsekvent følger deres forpligtelser.",
       "emptyCta": "Opret engagement",
-      "back": "Commitments",
+      "back": "Forpligtelser",
       "notFound": "Forpligtelse ikke fastslået.",
       "filters": {
         "search": "Søgemål",
         "type": "Forpligtelsestype",
         "status": "Status",
-        "owner": "Owner",
-        "recipient": "Recipient",
-        "priority": "Priority",
+        "owner": "Ejer",
+        "recipient": "Modtager",
+        "priority": "Prioritet",
         "dueFrom": "Beløb fra",
         "dueTo": "På grund af",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktive forpligtelser",
@@ -4454,24 +4454,24 @@
       },
       "form": {
         "createTitle": "Opret forpligtelse",
-        "title": "Title",
-        "description": "Description",
+        "title": "Titel",
+        "description": "Beskrivelse",
         "type": "Forpligtelsestype",
         "recipient": "Modtager af tilsagn",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "dueDate": "Forfaldsdato",
         "fulfillmentCriteria": "Kriterier for opfyldelse",
-        "notes": "Notes",
+        "notes": "Noter",
         "submit": "Opret forpligtelse",
         "cancel": "Annuller"
       },
       "card": {
         "owner": "Ejer af forpligtelser",
-        "recipient": "Recipient",
-        "priority": "Priority",
-        "progress": "Progress",
+        "recipient": "Modtager",
+        "priority": "Prioritet",
+        "progress": "Fremskridt",
         "dueDate": "Forfaldsdato",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Oversigt over forpligtelser",
@@ -4497,7 +4497,7 @@
         "progressRecorded": "Fremskridt. kgm",
         "recommendations": "Aipify Anbefalinger",
         "status": "Status",
-        "notes": "Notes"
+        "notes": "Noter"
       },
       "types": {
         "customerCommitment": "Kundeforpligtelse",
@@ -4512,19 +4512,19 @@
         "customCommitment": "Brugerdefineret forpligtelse"
       },
       "statuses": {
-        "proposed": "Proposed",
-        "accepted": "Accepted",
+        "proposed": "Foreslået",
+        "accepted": "Accepteret",
         "inProgress": "I gang",
         "atRisk": "I risiko",
-        "fulfilled": "Fulfilled",
-        "cancelled": "Cancelled",
-        "archived": "Archived"
+        "fulfilled": "Opfyldt",
+        "cancelled": "Annulleret",
+        "archived": "Arkiveret"
       },
       "priorities": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "medium": "Mellem",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "recommendations": {
         "reviewDeadlines": "Revisionstilsagn, der nærmer sig frister.",
@@ -4561,7 +4561,7 @@
         "periodTo": "Periode til",
         "department": "Formand",
         "trend": "Trend retning",
-        "all": "All"
+        "all": "Alle"
       },
       "snapshot": {
         "cultureScore": "Samlet kulturscore",
@@ -4585,7 +4585,7 @@
         "launchTitle": "Start kultur- check",
         "title": "Check @-@ in titel",
         "description": "Varebeskrivelse",
-        "frequency": "Frequency",
+        "frequency": "Frekvens",
         "submit": "Schedule check- in",
         "cancel": "Annuller",
         "voluntaryNote": "Deltagelse i kulturvurderinger er altid frivillig. Reaktionerne forbliver anonyme.",
@@ -4602,27 +4602,27 @@
         "recommendations": "Aipify Anbefalinger"
       },
       "dimensions": {
-        "trust": "Trust",
-        "collaboration": "Collaboration",
-        "communication": "Communication",
-        "recognition": "Recognition",
-        "accountability": "Accountability",
-        "inclusion": "Inclusion",
+        "trust": "Tillid",
+        "collaboration": "Samarbejde",
+        "communication": "Kommunikation",
+        "recognition": "Anerkendelse",
+        "accountability": "Ansvarlighed",
+        "inclusion": "Inklusion",
         "psychologicalSafety": "Psykologisk sikkerhed",
         "leadershipConfidence": "Ledertillid",
         "organizationalAlignment": "Organisationsalignment",
         "learningMindset": "Læring Mindset"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining",
+        "improving": "Forbedres",
+        "stable": "Stabil",
+        "declining": "Faldende",
         "insufficientData": "Utilstrækkelige data"
       },
       "frequencies": {
-        "weekly": "Weekly",
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "weekly": "Ugentlig",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "onDemand": "om efterspørgsel"
       },
       "recommendations": {
@@ -4659,9 +4659,9 @@
         "priority": "Prioriteret niveau",
         "periodFrom": "Periode",
         "periodTo": "Periode til",
-        "audience": "Audience",
+        "audience": "Målgruppe",
         "orgStatus": "Organisatorisk status",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "latest": "Seneste briefing",
@@ -4674,7 +4674,7 @@
       "generate": {
         "title": "Generér briefing",
         "type": "Briefing",
-        "audience": "Audience",
+        "audience": "Målgruppe",
         "periodFrom": "Rapporteringsperiode",
         "periodTo": "Rapporteringsperiode",
         "notes": "Bemærkninger",
@@ -4683,10 +4683,10 @@
       },
       "card": {
         "type": "Briefing",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "orgStatus": "Organisatorisk status",
-        "generatedAt": "Generated",
-        "audience": "Audience",
+        "generatedAt": "Genereret",
+        "audience": "Målgruppe",
         "view": "Vis briefing"
       },
       "detail": {
@@ -4714,14 +4714,14 @@
         "customBriefing": "Brugerdefineret briefing"
       },
       "priorities": {
-        "informational": "Informational",
-        "important": "Important",
+        "informational": "Informativ",
+        "important": "Vigtig",
         "highPriority": "Høj prioritet",
         "criticalAttentionRequired": "Kritisk opmærksomhed påkrævet"
       },
       "orgStatuses": {
-        "stable": "Stable",
-        "improving": "Improving",
+        "stable": "Stabil",
+        "improving": "Forbedres",
         "requiresAttention": "Kræver opmærksomhed",
         "elevatedRisk": "Forhøjet risiko"
       },
@@ -5154,15 +5154,15 @@
       }
     },
     "customerHealth": {
-      "eyebrow": "ORGANISATIONSHELSE",
-      "title": "Kundehelse",
+      "eyebrow": "ORGANISATIONSSUNDHED",
+      "title": "Kundesundhed",
       "subtitle": "Overvåg organisationshelse, adoption og engagement — med tydelig vejledning om, hvad der bør forbedres næste.",
       "loading": "Aipify gennemgår organisationens sundhedsindikatorer…",
       "breadcrumbSupport": "Kundeservice",
-      "breadcrumbCustomerHealth": "Kundehelse",
+      "breadcrumbCustomerHealth": "Kundesundhed",
       "backToSupport": "Tilbage til kundeservice",
-      "accessDenied": "Du har ikke adgang til Kundehelse.",
-      "organizationMissing": "Organisationskontekst mangler. Vælg eller konfigurer arbejdsområdet, før du bruger Kundehelse.",
+      "accessDenied": "Du har ikke adgang til Kundesundhed.",
+      "organizationMissing": "Organisationskontekst mangler. Vælg eller konfigurer arbejdsområdet, før du bruger Kundesundhed.",
       "subscriptionRequired": "Dette område kræver et aktivt organisationsabonnement.",
       "permissionMissing": "Du har ikke adgang til dette område. Kontakt organisationens administrator.",
       "entitlementLocked": "Denne funktion er ikke inkluderet i organisationens aktive Business Packs eller abonnement.",
@@ -5245,25 +5245,25 @@
         "activeUsers": "Aktive brugere",
         "teamSize": "Teamstørrelse",
         "businessPacks": "Business Packs",
-        "integrations": "Tilsluttede integrationer",
-        "openSupport": "Support",
-        "pendingApprovals": "Approvals",
+          "integrations": "Tilsluttede integrationer",
+          "openSupport": "Kundeservice",
+          "pendingApprovals": "Godkendelser",
         "openFollowUps": "Follow-ups"
       },
       "needsAttention": {
         "activeUsers": "Active users",
         "teamSize": "Team size",
         "businessPacks": "Business Packs",
-        "integrations": "Ingen integrationer tilsluttet",
-        "openSupport": "Support",
-        "pendingApprovals": "Approvals",
+          "integrations": "Ingen integrationer tilsluttet",
+          "openSupport": "Kundeservice",
+          "pendingApprovals": "Godkendelser",
         "openFollowUps": "Follow-ups"
       },
       "risks": {
         "openSupportBacklog": "Understøttelse af efterslæb",
-        "pendingApprovals": "Approvals",
-        "securityNotConfigured": "Hul i sikkerhedskonfiguration",
-        "lowEngagement": "Lav teaminvolvering"
+          "pendingApprovals": "Godkendelser",
+          "securityNotConfigured": "Hul i sikkerhedskonfiguration",
+          "lowEngagement": "Lav teaminvolvering"
       },
       "operationalSignals": {
         "teamActivity": "Team aktivitet",
@@ -5283,13 +5283,13 @@
         }
       },
       "filters": {
-        "search": "Search",
+        "search": "Søg",
         "category": "Kategori",
         "priority": "Prioritet",
         "trend": "Udvikling",
         "date": "Date",
         "sortBy": "Sort",
-        "all": "All",
+        "all": "Alle",
         "categories": {
           "support": "Kundeservice",
           "governance": "Styring",
@@ -5300,8 +5300,8 @@
           "operations": "Drift"
         },
         "sortOptions": {
-          "impactDesc": "Impact",
-          "severityDesc": "Severity",
+          "impactDesc": "Påvirkning",
+          "severityDesc": "Alvorlighed",
           "dateDesc": "Newest",
           "dateAsc": "Oldest"
         },
@@ -5320,7 +5320,7 @@
       },
       "understanding": {
         "q1": "Hvad er kundehelse?",
-        "a1": "Kundehelse opsummerer ibrugtagning, engagement, udnyttelse og operationelle signaler for organisationen — med samme scoremetodik som Succescenter.",
+        "a1": "Kundesundhed opsummerer ibrugtagning, engagement, udnyttelse og operationelle signaler for organisationen — med samme scoremetodik som Succescenter.",
         "q2": "Hvordan beregnes helbredsscoren?",
         "a2": "Aipify kombinerer adoption, engagement og udnyttelse og justerer for åbne supportsager, godkendelser og opfølgninger. Tærskler: 85–100 sund, 70–84 moderat, 50–69 svag, under 50 kritisk.",
         "q3": "Dømmer Aipify vores organisation?",
@@ -5332,42 +5332,42 @@
         "inviteTeam": {
           "title": "Invite team",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "explorePacks": {
           "title": "Business Packs",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "enableIntegrations": {
           "title": "Aktivér integrationer",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "reviewSupport": {
-          "title": "Support",
+          "title": "Kundeservice",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "reviewApprovals": {
-          "title": "Approvals",
+          "title": "Godkendelser",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "completeFollowUps": {
           "title": "Follow-ups",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "completeOnboarding": {
-          "title": "Onboarding",
+          "title": "Introduktion",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "configureSecurity": {
           "title": "Konfigurer sikkerhed",
           "reason": "Reason",
-          "action": "Action"
+          "action": "Handling"
         },
         "completeFirstUnonightSync": {
           "title": "Komplet første datasynkronisering",
@@ -5379,7 +5379,7 @@
         "activeUsers": "{count} aktive medlemmer ) inden for de sidste 14 dage",
         "teamSize": "{count} unit description in lists",
         "businessPacks": "{count} Business Packss ) installeret",
-        "integrations": "{count} Integrations ) forbundet",
+        "integrations": "{count} integrationer forbundet",
         "openSupport": "Ingen åbne støtteanmodninger",
         "pendingApprovals": "Ingen udestående godkendelser",
         "openFollowUps": "Opfølgning under kontrol",
@@ -5483,9 +5483,9 @@
         "team": "Team",
         "owner": "Initiativejer",
         "trend": "Trend retning",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "periodFrom": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "momentumScore": "Organisatorisk Momentum Score",
@@ -5512,10 +5512,10 @@
       "initiatives": {
         "title": "Fremdriftsregistreringer",
         "owner": "Initiativejer",
-        "progress": "Progress",
+        "progress": "Fremskridt",
         "status": "Momentum @-@ status",
         "trend": "Trend",
-        "blockers": "Blockers",
+        "blockers": "Blokeringer",
         "nextMilestone": "Næste milepæl",
         "activity": "Nylig aktivitet"
       },
@@ -5529,21 +5529,21 @@
         "title": "Fremdrift i teamgennemførelse"
       },
       "statuses": {
-        "accelerating": "Accelerating",
-        "healthy": "Healthy",
-        "stable": "Stable",
-        "slowing": "Slowing",
-        "stalled": "Stalled"
+        "accelerating": "Accelererer",
+        "healthy": "Sund",
+        "stable": "Stabil",
+        "slowing": "Bremser",
+        "stalled": "Gået i stå"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining"
+        "improving": "Forbedres",
+        "stable": "Stabil",
+        "declining": "Faldende"
       },
       "priorities": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Mulighed",
+        "recommended": "Anbefalet",
+        "important": "Vigtig",
         "immediateAttention": "Omgående opmærksomhed"
       },
       "recommendations": {
@@ -5573,7 +5573,7 @@
       }
     },
     "resilience": {
-      "title": "Resilience",
+      "title": "Robusthed",
       "subtitle": "Forstå din evne til at tilpasse, gendanne og fortsætte med at fungere under forandring, forstyrrelse og usikkerhed.",
       "loading": "Aipify er at gennemgå organisationsmæssig modstandsdygtighed indicatorsName",
       "principle": "Resistensindikatorer er fortsat informationer.Anbefalinger er rådgivende organisationer forbliver ansvarlige for beredskab og nyttiggørelse.",
@@ -5585,11 +5585,11 @@
         "search": "Søg robusthed i sightsName",
         "category": "Restkoncentration",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "trend": "Trend retning",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "periodFrom": "Undersøgelsesperiode fra",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "resilienceScore": "Organisatorisk resistensscore",
@@ -5634,20 +5634,20 @@
       },
       "statuses": {
         "highlyResilient": "Meget resistent",
-        "resilient": "Resilient",
-        "stable": "Stable",
-        "vulnerable": "Vulnerable",
+        "resilient": "Robust",
+        "stable": "Stabil",
+        "vulnerable": "Sårbar",
         "requiresAttention": "Kræver opmærksomhed"
       },
       "trends": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining"
+        "improving": "Forbedres",
+        "stable": "Stabil",
+        "declining": "Faldende"
       },
       "priorities": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Mulighed",
+        "recommended": "Anbefalet",
+        "important": "Vigtig",
         "immediateAttention": "Omgående opmærksomhed"
       },
       "categories": {
@@ -5699,12 +5699,12 @@
       "accessDenied": "Den udøvende magt kræver ledermyndighed.",
       "filters": {
         "search": "Søg executive insightscut",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "strategicArea": "Strategisk område",
         "organizationalArea": "Organisatorisk område",
         "focusCategory": "Eksekutivfokuskategori",
         "periodFrom": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "executiveBriefing": "Ledelsesbriefing",
@@ -5754,16 +5754,16 @@
       },
       "memory": {
         "title": "Executive Hukommelse",
-        "decision": "Decision",
-        "commitment": "Commitment"
+        "decision": "Beslutning",
+        "commitment": "Forpligtelse"
       },
       "timeline": {
         "title": "Ledelsestidslinje"
       },
       "priorityLevels": {
-        "informational": "Informational",
-        "recommended": "Recommended",
-        "important": "Important",
+        "informational": "Informativ",
+        "recommended": "Anbefalet",
+        "important": "Vigtig",
         "immediateAttention": "Omgående opmærksomhed"
       },
       "recommendations": {
@@ -5803,12 +5803,12 @@
       "pageLoadError": "Siden kunne ikke indlæses. Prøv igen om lidt.",
       "filters": {
         "search": "Søg i kommandocenter",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "organizationalArea": "Organisatorisk område",
         "recommendationType": "Anbefalingstype",
         "focusCategory": "Eksekutivfokuskategori",
         "periodFrom": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "executiveBriefing": "Ledelsesbriefing",
@@ -5821,7 +5821,7 @@
         "riskOverview": "Risikooversigt",
         "successOverview": "Succesoverblik",
         "customerHealthOverview": "Kundesundheds oversigt",
-        "recommendations": "Recommendations",
+        "recommendations": "Anbefalinger",
         "executiveTimeline": "Ledelsestidslinje"
       },
       "briefing": {
@@ -5833,9 +5833,9 @@
         "focusPrioritiesToday": "Jeg anbefaler at fokusere på følgende prioriteter i dag."
       },
       "orgStatus": {
-        "thriving": "thriving",
-        "healthy": "healthy",
-        "stable": "stable",
+        "thriving": "blomstrende",
+        "healthy": "sund",
+        "stable": "stabil",
         "requiresAttention": "kræver opmærksomhed",
         "criticalAttentionRequired": "nødvendig kritisk opmærksomhed"
       },
@@ -5869,17 +5869,17 @@
         "importantReview": "Foreligger der ikke en sådan vurdering, skal den kompetente myndighed:"
       },
       "priorityLevels": {
-        "informational": "Informational",
-        "opportunity": "Opportunity",
-        "important": "Important",
+        "informational": "Informativ",
+        "opportunity": "Mulighed",
+        "important": "Vigtig",
         "immediateAttention": "Omgående opmærksomhed"
       },
       "recommendationTypes": {
-        "risk": "Risk",
-        "strategic": "Strategic",
-        "success": "Success",
-        "capacity": "Capacity",
-        "resilience": "Resilience"
+        "risk": "Risiko",
+        "strategic": "Strategisk",
+        "success": "Succes",
+        "capacity": "Kapacitet",
+        "resilience": "Robusthed"
       },
       "recommendations": {
         "reviewCriticalRisks": "Gennemgå kritiske organisationsrisici.",
@@ -5915,10 +5915,10 @@
         "search": "Søgning Business Pack succes inden for",
         "pack": "Business Pack",
         "adoptionStatus": "Adgangsstatus",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "successStatus": "Successtatus",
         "periodFrom": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "installedPacks": "Installeret Business Packs",
@@ -5944,20 +5944,20 @@
       },
       "packStatus": {
         "gettingStarted": "Kom i gang",
-        "active": "Active",
-        "healthy": "Healthy",
-        "optimized": "Optimized",
+        "active": "Aktiv",
+        "healthy": "Sund",
+        "optimized": "Optimeret",
         "requiresAttention": "Kræver opmærksomhed"
       },
       "usageTrends": {
-        "growing": "Growing",
-        "stable": "Stable",
-        "declining": "Declining"
+        "growing": "Voksende",
+        "stable": "Stabil",
+        "declining": "Faldende"
       },
       "priorityLevels": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Mulighed",
+        "recommended": "Anbefalet",
+        "important": "Vigtig",
         "highImpact": "Høj effekt"
       },
       "recommendations": {
@@ -6014,14 +6014,14 @@
       "accessDenied": "Business Pack anbefalinger er ikke tilgængelige for din role.",
       "filters": {
         "search": "Søgeanbefalinger",
-        "industry": "Industry",
+        "industry": "Branche",
         "category": "Anbefalingskategori",
-        "complexity": "Complexity",
+        "complexity": "Kompleksitet",
         "businessImpact": "Forretningspåvirkning",
         "confidenceLevel": "Tillid",
         "installedStatus": "Installeret status",
-        "all": "All",
-        "installed": "Installed",
+        "all": "Alle",
+        "installed": "Installeret",
         "notInstalled": "Ikke installeret"
       },
       "dashboard": {
@@ -6030,7 +6030,7 @@
         "savedRecommendations": "Reddede anbefalinger",
         "recentlyViewed": "Nyligt viste anbefalinger",
         "operationalCategories": "Operationelle kategorier",
-        "comparePacks": "Compare",
+        "comparePacks": "Sammenlign",
         "compare": "Sammenlign"
       },
       "card": {
@@ -6042,8 +6042,8 @@
         "relatedPacks": "Relaterede Business Packs",
         "learnMore": "Læs mere",
         "saveRecommendation": "Gem anbefaling",
-        "dismiss": "Dismiss",
-        "saved": "Saved",
+        "dismiss": "Afvis",
+        "saved": "Gemt",
         "matchBadge": "Anbefalet",
         "accessInstalled": "Installeret",
         "accessAvailable": "Tilgængelig til installation",
@@ -6051,9 +6051,9 @@
       },
       "compare": {
         "title": "Sammenlign Business Packs",
-        "features": "Features",
-        "benefits": "Benefits",
-        "complexity": "Complexity",
+        "features": "Funktioner",
+        "benefits": "Fordele",
+        "complexity": "Kompleksitet",
         "impact": "Estimeret påvirkning",
         "audience": "Anbefalet publikum",
         "related": "Relaterede Business Packs",
@@ -6071,15 +6071,15 @@
         "maturityBased": "Menneskeligheds @-@ baserede anbefalinger"
       },
       "confidenceLevels": {
-        "exploratory": "Exploratory",
-        "suggested": "Suggested",
+        "exploratory": "Udforskende",
+        "suggested": "Foreslået",
         "strongMatch": "Stærk match",
         "highlyRelevant": "Meget relevant"
       },
       "complexityLevels": {
-        "simple": "Simple",
-        "moderate": "Moderate",
-        "advanced": "Advanced"
+        "simple": "Enkel",
+        "moderate": "Moderat",
+        "advanced": "Avanceret"
       },
       "impactLevels": {
         "incrementalImprovement": "Forøgelse",
@@ -6134,11 +6134,11 @@
         "search": "Søg efter pakker",
         "lifecycleStage": "Livscyklusstadie",
         "reviewOwner": "Gennemgå ejer",
-        "department": "Department",
+        "department": "Afdeling",
         "adoptionStatus": "Adgangsstatus",
         "reviewStatus": "Status",
         "periodFrom": "Aktivitet siden",
-        "all": "All",
+        "all": "Alle",
         "lowAdoption": "Lav vedtagelse",
         "healthyAdoption": "Sund vedtagelse",
         "highAdoption": "Høj vedtagelse"
@@ -6193,25 +6193,25 @@
         "saveNotes": "Gem styringsnoter"
       },
       "stages": {
-        "planned": "Planned",
-        "evaluating": "Evaluating",
-        "implementing": "Implementing",
-        "active": "Active",
-        "optimizing": "Optimizing",
-        "mature": "Mature",
+        "planned": "Planlagt",
+        "evaluating": "Evaluerer",
+        "implementing": "Implementerer",
+        "active": "Aktiv",
+        "optimizing": "Optimerer",
+        "mature": "Moden",
         "underReview": "Under revision",
-        "retiring": "Retiring",
-        "retired": "Retired"
+        "retiring": "Udfases",
+        "retired": "Udfaset"
       },
       "reviewStatuses": {
-        "scheduled": "Scheduled",
+        "scheduled": "Planlagt",
         "inProgress": "I gang",
         "completed": "Fuldført",
-        "overdue": "Overdue"
+        "overdue": "Forfalden"
       },
       "reviewFrequencies": {
-        "quarterly": "Quarterly",
-        "annual": "Annual",
+        "quarterly": "Kvartalsvis",
+        "annual": "Årlig",
         "onDemand": "På forespørgsel"
       },
       "timelineEvents": {
@@ -6254,11 +6254,11 @@
         "search": "Søg efter pakker",
         "packKey": "Business Pack",
         "valueCategory": "Værdikategori",
-        "department": "Department",
+        "department": "Afdeling",
         "periodFrom": "Aktivitet siden",
         "roiIndicator": "ROI @-@ indikator",
         "adoptionStatus": "Adgangsstatus",
-        "all": "All",
+        "all": "Alle",
         "lowAdoption": "Lav vedtagelse",
         "healthyAdoption": "Sund vedtagelse",
         "highAdoption": "Høj vedtagelse"
@@ -6269,7 +6269,7 @@
         "highestValuePacks": "Business Packs med højeste værdi",
         "valueTrends": "Værdiudvikling",
         "realizedVsPotential": "Realiseret vs potentiel værdi",
-        "recommendedActions": "Recommendations",
+        "recommendedActions": "Anbefalinger",
         "executiveSummary": "Ledelsesresumé",
         "installedPacks": "Oversigt over forretningspakkens værdi",
         "valueTimeline": "Værdi-tidslinje",
@@ -6359,10 +6359,10 @@
         "healthStatus": "Helbredstilstand",
         "adoptionLevel": "Adoptionsniveau",
         "valueCategory": "Værdikategori",
-        "owner": "Owner",
+        "owner": "Ejer",
         "priorityLevel": "Prioriteret niveau",
         "periodFrom": "Aktivitet siden",
-        "all": "All",
+        "all": "Alle",
         "lowAdoption": "Lav vedtagelse",
         "healthyAdoption": "Sund vedtagelse",
         "highAdoption": "Høj vedtagelse"
@@ -6392,29 +6392,29 @@
         "viewDetails": "Se detaljer"
       },
       "ecosystemStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrende",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "requiresAttention": "Kræver opmærksomhed",
         "criticalReviewNeeded": "Kritisk gennemgang nødvendig"
       },
       "healthStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrende",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "requiresAttention": "Kræver opmærksomhed",
         "atRisk": "I risiko"
       },
       "priorityLevels": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Mulighed",
+        "recommended": "Anbefalet",
+        "important": "Vigtig",
         "immediateAttention": "Øjeblikkelig opmærksomhed"
       },
       "usageTrends": {
-        "growing": "Growing",
-        "stable": "Stable",
-        "declining": "Declining"
+        "growing": "Voksende",
+        "stable": "Stabil",
+        "declining": "Faldende"
       },
       "valueCategories": {
         "productivityValue": "Produktivitetsværdi",
@@ -6477,7 +6477,7 @@
         "relationshipStrength": "Relationsstyrke",
         "priorityLevel": "Prioriteret niveau",
         "periodFrom": "Aktivitet siden",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "healthScore": "Sundhedsscore for økosystemet",
@@ -6500,11 +6500,11 @@
         "coverageStatus": "Dækningsstatus"
       },
       "ecosystemStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrende",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "requiresOptimization": "Kræver optimering",
-        "fragmented": "Fragmented"
+        "fragmented": "Fragmenteret"
       },
       "relationshipStrengths": {
         "strong": "Stærke forhold",
@@ -6521,16 +6521,16 @@
         "growth": "Vækstdækning"
       },
       "coverageStatuses": {
-        "comprehensive": "Comprehensive",
+        "comprehensive": "Omfattende",
         "wellCovered": "Godt dækket",
         "moderateCoverage": "Moderat dækning",
         "limitedCoverage": "Begrænset dækning",
         "coverageGapIdentified": "Dækningsgab identificeret"
       },
       "priorityLevels": {
-        "opportunity": "Opportunity",
-        "recommended": "Recommended",
-        "important": "Important",
+        "opportunity": "Mulighed",
+        "recommended": "Anbefalet",
+        "important": "Vigtig",
         "immediateAttention": "Øjeblikkelig opmærksomhed"
       },
       "opportunities": {
@@ -6584,13 +6584,13 @@
       "accessDenied": "Automation Center er ikke tilgængelig for din role.",
       "filters": {
         "search": "SøgeautomaterName",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "owner": "Owner",
+        "owner": "Ejer",
         "packKey": "Business Pack",
         "healthStatus": "Helbredstilstand",
         "periodFrom": "Aktivitet siden",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "totalAutomations": "Automationer i alt",
@@ -6606,13 +6606,13 @@
         "approvalHistory": "Godkendelseshistorik"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "healthStatus": "Health",
-        "trigger": "Trigger",
-        "action": "Action",
+        "healthStatus": "Sundhed",
+        "trigger": "Udløser",
+        "action": "Handling",
         "estimatedValue": "Estimeret værdi",
-        "owner": "Owner",
+        "owner": "Ejer",
         "lastExecution": "Sidste udførelse",
         "successRate": "Succesrate",
         "improvements": "Anbefalede forbedringer",
@@ -6628,12 +6628,12 @@
         "governanceNote": "Der kræves udtrykkelig godkendelse, før automatiseringen. ne."
       },
       "statuses": {
-        "recommended": "Recommended",
-        "draft": "Draft",
-        "active": "Active",
-        "paused": "Paused",
+        "recommended": "Anbefalet",
+        "draft": "Kladde",
+        "active": "Aktiv",
+        "paused": "Pauset",
         "requiresReview": "Kræver gennemgang",
-        "retired": "Retired"
+        "retired": "Udfaset"
       },
       "categories": {
         "operational": "Operationelle automatiseringer",
@@ -6646,8 +6646,8 @@
         "custom": "Brugerdefinerede automatiseringer"
       },
       "healthStatuses": {
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "requiresAttention": "Kræver opmærksomhed",
         "atRisk": "I risiko"
       },
@@ -6697,12 +6697,12 @@
       "filters": {
         "search": "Søg efter pakker",
         "governanceStatus": "Ledelsesstatus",
-        "department": "Department",
+        "department": "Afdeling",
         "primaryOwner": "Primær ejer",
         "backupOwner": "Backup ejer",
         "reviewFrequency": "Gennemgangsfrekvens",
         "periodFrom": "Aktivitet siden",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "totalPacks": "Forretningsområder i alt",
@@ -6720,9 +6720,9 @@
       "card": {
         "primaryOwner": "Primær ejer",
         "backupOwner": "Backup ejer",
-        "department": "Department",
+        "department": "Afdeling",
         "governanceStatus": "Ledelsesstatus",
-        "healthStatus": "Health",
+        "healthStatus": "Sundhed",
         "lastReview": "Sidste revision",
         "nextReview": "Næste gennemgang",
         "relatedRisks": "Relaterede risici",
@@ -6741,24 +6741,24 @@
       },
       "governanceStatuses": {
         "wellGoverned": "Godt styret",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "requiresReview": "Kræver gennemgang",
         "governanceGapIdentified": "Der er identificeret et styringsunderskud"
       },
       "healthStatuses": {
-        "thriving": "Thriving",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "thriving": "Blomstrende",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "requiresAttention": "Kræver opmærksomhed",
         "criticalGovernanceGap": "Kritisk styring"
       },
       "reviewFrequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "semiAnnually": "Semi- årligt",
-        "annually": "Annually",
-        "custom": "Custom"
+        "annually": "Årligt",
+        "custom": "Tilpasset"
       },
       "recommendations": {
         "assignPrimaryOwner": "Tildel en primær ejer",
@@ -6807,10 +6807,10 @@
         "complianceStatus": "Overholdelsesstatus",
         "packKey": "Business Pack",
         "policyCategory": "Politikkategori",
-        "reviewer": "Reviewer",
+        "reviewer": "Gennemgår",
         "reviewPeriod": "Undersøgelsesperiode",
         "priorityLevel": "Prioriteret niveau",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "complianceHealthScore": "Overholdelse af sundhedsscore",
@@ -6853,8 +6853,8 @@
         "governanceNote": "Organisationer forbliver ansvarlige for overholdelse resultater af denne optegnelser gennemgang kun."
       },
       "complianceStatuses": {
-        "aligned": "Aligned",
-        "healthy": "Healthy",
+        "aligned": "Afstemt",
+        "healthy": "Sund",
         "requiresReview": "Kræver gennemgang",
         "reviewOverdue": "Forsinket revision",
         "immediateAttention": "Øjeblikkelig opmærksomhed"
@@ -6871,17 +6871,17 @@
         "custom": "Brugerdefineret politik"
       },
       "reviewFrequencies": {
-        "monthly": "Monthly",
-        "quarterly": "Quarterly",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
         "semiAnnually": "Semi- årligt",
-        "annually": "Annually",
-        "custom": "Custom"
+        "annually": "Årligt",
+        "custom": "Tilpasset"
       },
       "priorityLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "recommendations": {
         "scheduleOverdueReviews": "Tidsplan for anmeldelser",
@@ -6933,7 +6933,7 @@
         "executiveSponsor": "Ledelsessponsor",
         "priorityLevel": "Prioriteret niveau",
         "reviewPeriod": "Undersøgelsesperiode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "portfolioHealthScore": "Porteføljesundhedsscore",
@@ -6982,8 +6982,8 @@
       },
       "portfolioStatuses": {
         "highPerforming": "Højtydende",
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "requiresOptimization": "Kræver optimering",
         "executiveAttentionRequired": "Det er nødvendigt med en særlig indsats"
       },
@@ -6995,9 +6995,9 @@
         "transformationalPortfolio": "Transformationsportefølje"
       },
       "priorityLevels": {
-        "informational": "Informational",
-        "opportunity": "Opportunity",
-        "important": "Important",
+        "informational": "Informativ",
+        "opportunity": "Mulighed",
+        "important": "Vigtig",
         "executiveAttentionRequired": "Det er nødvendigt med en særlig indsats"
       },
       "reviewTypes": {
@@ -7014,9 +7014,9 @@
         "furtherInvestigationRequired": "Yderligere undersøgelse påkrævet"
       },
       "growthTrends": {
-        "growing": "Growing",
-        "stable": "Stable",
-        "emerging": "Emerging"
+        "growing": "Voksende",
+        "stable": "Stabil",
+        "emerging": "Fremvoksende"
       },
       "recommendations": {
         "expandSuccessfulPacks": "Udvid succesfulde Business Packs",
@@ -7069,7 +7069,7 @@
         "organizationalArea": "Organisatorisk område",
         "priorityLevel": "Prioriteret niveau",
         "timePeriod": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "overallMaturity": "Den samlede organisationsmæssige løbetid",
@@ -7106,16 +7106,16 @@
         "governanceNote": "Anbefalinger er fortsat vejledende og definerer strategiske mål."
       },
       "maturityLevels": {
-        "level1": "Emerging",
-        "level2": "Developing",
-        "level3": "Established",
-        "level4": "Advanced",
-        "level5": "Transformational",
-        "emerging": "Emerging",
-        "developing": "Developing",
-        "established": "Established",
-        "advanced": "Advanced",
-        "transformational": "Transformational"
+        "level1": "Fremvoksende",
+        "level2": "Under udvikling",
+        "level3": "Etableret",
+        "level4": "Avanceret",
+        "level5": "Transformativ",
+        "emerging": "Fremvoksende",
+        "developing": "Under udvikling",
+        "established": "Etableret",
+        "advanced": "Avanceret",
+        "transformational": "Transformativ"
       },
       "dimensions": {
         "leadershipDecisionMaking": "Lederskab beslutning",
@@ -7130,10 +7130,10 @@
         "organizationalIntelligence": "Organisationsintelligens"
       },
       "priorityLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "recommendations": {
         "expandLearningInitiatives": "Udvid indlæringsinitiativer",
@@ -7187,7 +7187,7 @@
         "potentialImpact": "Potentiel påvirkning",
         "reviewStatus": "Status",
         "timePeriod": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "forecastSummary": "Organisatorisk prognose",
@@ -7197,14 +7197,14 @@
         "areasRequiringAttention": "Områder, der kræver opmærksomhed",
         "confidenceLevels": "Forudsigelsesniveauer",
         "preventiveActions": "Anbefalede forebyggende foranstaltninger",
-        "predictions": "Predictions",
+        "predictions": "Forudsigelser",
         "earlyWarnings": "Tidlige varslingsindikatorer",
         "recommendations": "Aipify Orientér",
         "timeline": "Forudsigelsestidspunkt",
         "viewPrediction": "Vis forudsigelsesdetaljer"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "confidence": "Tillid",
         "timeHorizon": "Anslået tidshorisont",
         "impact": "Potentiel påvirkning",
@@ -7236,7 +7236,7 @@
         "businessPack": "Forudsigelser vedrørende Business Packs"
       },
       "confidenceLevels": {
-        "exploratory": "Exploratory",
+        "exploratory": "Udforskende",
         "emergingPattern": "Fornyelse af mønster",
         "moderateConfidence": "Moderat tillid",
         "highConfidence": "Høj tillid"
@@ -7248,14 +7248,14 @@
         "next12Months": "Næste 12 måneder"
       },
       "impactLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "reviewStatuses": {
         "pending": "Indtil videre",
-        "reviewed": "Reviewed",
+        "reviewed": "Gennemgået",
         "needsFollowUp": "Kræver opfølgning"
       },
       "outcomes": {
@@ -7310,14 +7310,14 @@
         "timeHorizon": "Tidshorisont",
         "organizationalArea": "Organisatorisk område",
         "timePeriod": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "planningSummary": "Sammenfatning af scenarieplanlægning",
         "executiveSummary": "Resumé",
         "strategicPriorities": "Strategiske scenarier",
         "riskScenarios": "Risikovurdering",
-        "scenarios": "Scenarios",
+        "scenarios": "Scenarier",
         "comparisons": "Sammenligninger af scenarier",
         "recommendations": "Aipify Orientér",
         "timeline": "Planlægningstidspunkt",
@@ -7327,7 +7327,7 @@
         "markReviewed": "Markér scenario"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "scenarioType": "Type",
         "planningStatus": "Status",
         "timeHorizon": "Tidshorisont",
@@ -7353,25 +7353,25 @@
         "governanceNote": "Anbefalinger er fortsat vejledende og definerer strategiske mål."
       },
       "categories": {
-        "strategic": "Strategic",
-        "operational": "Operational",
-        "capacity": "Capacity",
-        "market": "Market",
-        "governance": "Governance",
-        "risk": "Risk"
+        "strategic": "Strategisk",
+        "operational": "Operationel",
+        "capacity": "Kapacitet",
+        "market": "Marked",
+        "governance": "Styring",
+        "risk": "Risiko"
       },
       "scenarioTypes": {
         "bestCase": "Bedste tilfælde",
-        "expected": "Expected",
-        "challenging": "Challenging",
-        "custom": "Custom"
+        "expected": "Forventet",
+        "challenging": "Udfordrende",
+        "custom": "Tilpasset"
       },
       "planningStatuses": {
-        "draft": "Draft",
-        "active": "Active",
-        "simulated": "Simulated",
-        "reviewed": "Reviewed",
-        "archived": "Archived"
+        "draft": "Kladde",
+        "active": "Aktiv",
+        "simulated": "Simuleret",
+        "reviewed": "Gennemgået",
+        "archived": "Arkiveret"
       },
       "timeHorizons": {
         "next30Days": "De næste 30 dage",
@@ -7422,7 +7422,7 @@
         "executiveOwner": "Ejer af den offentlige sektor",
         "reviewStatus": "Status",
         "timePeriod": "Periode",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "executiveOutlookScore": "Score for ledelsesudsigter",
@@ -7443,7 +7443,7 @@
         "viewObservation": "Vis observationsdetaljer"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "insightType": "Indsigelsestype",
         "strategicPriority": "Strategisk prioritet",
         "timeHorizon": "Tidshorisont",
@@ -7483,15 +7483,15 @@
         "momentumGain": "Momentumsgevinst",
         "momentumLoss": "Momentum tab",
         "dependency": "Kritisk afhængighed",
-        "opportunity": "Opportunity",
+        "opportunity": "Mulighed",
         "blindSpot": "Potentielt blindpunkt",
         "leadershipObservation": "Ledelsesobservation"
       },
       "strategicPriorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "strategic": "Strategic"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "strategic": "Strategisk"
       },
       "timeHorizons": {
         "30Days": "30 dage",
@@ -7502,14 +7502,14 @@
         "36Months": "36 måneder"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Afventer",
         "inReview": "Under revision",
-        "reviewed": "Reviewed",
+        "reviewed": "Gennemgået",
         "needsFollowUp": "Kræver opfølgning"
       },
       "momentumDirections": {
         "gaining": "Opnåelse af momentum",
-        "stable": "Stable",
+        "stable": "Stabil",
         "losing": "Mister momentum"
       },
       "recommendations": {
@@ -7553,13 +7553,13 @@
       "accessDenied": "Strategisk Muligheder adgang kræver ejergodkendelse eller eksplicit støtte.",
       "filters": {
         "search": "Søgemuligheder, deskriptioner...",
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
-        "department": "Department",
+        "department": "Afdeling",
         "strategicPriority": "Strategisk prioritet",
         "executiveOwner": "Ejer af den offentlige sektor",
         "timeHorizon": "Tidshorisont",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "healthScore": "Mulighed for sundhedsscore",
@@ -7568,8 +7568,8 @@
         "requiresExploration": "Kræver udforskning",
         "underReview": "Under revision",
         "inProgress": "I gang",
-        "realized": "Realized",
-        "opportunities": "Opportunities",
+        "realized": "Realiseret",
+        "opportunities": "Muligheder",
         "recommendations": "Anbefalede foranstaltninger",
         "timeline": "Opportunity Tidslinje",
         "reviewQuestions": "Spørgsmål vedrørende mulighederne",
@@ -7578,7 +7578,7 @@
         "updateStatus": "Opdatér status"
       },
       "card": {
-        "category": "Category",
+        "category": "Kategori",
         "status": "Status",
         "strategicPriority": "Strategisk prioritet",
         "estimatedImpact": "Estimeret påvirkning",
@@ -7622,43 +7622,43 @@
         "sustainabilityInitiatives": "Initiativer vedrørende bæredygtighed"
       },
       "statuses": {
-        "identified": "Identified",
+        "identified": "Identificeret",
         "underReview": "Under revision",
-        "approved": "Approved",
-        "planning": "Planning",
+        "approved": "Godkendt",
+        "planning": "Planlægning",
         "inProgress": "I gang",
         "completed": "Fuldført",
-        "archived": "Archived"
+        "archived": "Arkiveret"
       },
       "strategicPriorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "strategic": "Strategic"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "strategic": "Strategisk"
       },
       "estimatedImpacts": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "transformational": "Transformational"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "transformational": "Transformativ"
       },
       "estimatedComplexities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
         "veryHigh": "Meget høj"
       },
       "orgReadiness": {
         "notReady": "Ikke klar",
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj"
       },
       "reviewPriorities": {
-        "low": "Low",
+        "low": "Lav",
         "normal": "Normal",
-        "high": "High",
-        "immediate": "Immediate"
+        "high": "Høj",
+        "immediate": "Øjeblikkelig"
       },
       "timeHorizons": {
         "30Days": "30 dage",
@@ -7717,12 +7717,12 @@
       "filters": {
         "search": "Søgeprognoser, deskriptioner...",
         "category": "Prognosekategori",
-        "department": "Department",
+        "department": "Afdeling",
         "timeHorizon": "Tidshorisont",
         "confidenceLevel": "Tillid",
         "executiveOwner": "Ejer af den offentlige sektor",
         "reviewStatus": "Status",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "forecastScore": "Organisatorisk prognose",
@@ -7733,10 +7733,10 @@
         "customerForecast": "Kundeprognose",
         "revenueForecast": "Indtætsprognose",
         "supportForecast": "Støtte Prognose",
-        "improvingTrends": "Improving",
-        "stableTrends": "Stable",
-        "decliningTrends": "Declining",
-        "emergingTrends": "Emerging",
+        "improvingTrends": "Forbedres",
+        "stableTrends": "Stabil",
+        "decliningTrends": "Faldende",
+        "emergingTrends": "Fremvoksende",
         "capacityView": "Organisatorisk kapacitetsvisning",
         "forecasts": "Alle prognoser",
         "timeline": "Prognose",
@@ -7746,10 +7746,10 @@
       },
       "forecastCard": {
         "currentState": "Nuværende tilstand",
-        "conservative": "Conservative",
-        "expected": "Expected",
-        "optimistic": "Optimistic",
-        "confidence": "Confidence",
+        "conservative": "Forsigtig",
+        "expected": "Forventet",
+        "optimistic": "Optimistisk",
+        "confidence": "Tillid",
         "timeHorizon": "Tidshorisont",
         "trend": "Trend",
         "owner": "Ejer af den offentlige sektor",
@@ -7759,7 +7759,7 @@
         "currentCapacity": "Nuværende kapacitet",
         "estimatedFuture": "Anslået fremtid",
         "bottlenecks": "Potentielle flaskehalse",
-        "constraints": "Constraints",
+        "constraints": "Begrænsninger",
         "requiresAttention": "Kræver opmærksomhed"
       },
       "detail": {
@@ -7788,20 +7788,20 @@
         "organizationalComplexity": "Organisatorisk kompleksitet"
       },
       "confidenceLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj"
       },
       "trendDirections": {
-        "improving": "Improving",
-        "stable": "Stable",
-        "declining": "Declining",
-        "emerging": "Emerging"
+        "improving": "Forbedres",
+        "stable": "Stabil",
+        "declining": "Faldende",
+        "emerging": "Fremvoksende"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Afventer",
         "inReview": "Under revision",
-        "reviewed": "Reviewed",
+        "reviewed": "Gennemgået",
         "needsFollowUp": "Kræver opfølgning"
       },
       "timeHorizons": {
@@ -8007,13 +8007,13 @@
       "accessDenied": "Cross @-@ Functional Intelligence adgang kræver ejergodkendelse eller eksplicitte tilskud.",
       "filters": {
         "search": "Søgeafdelinger, teams, afhængige...",
-        "department": "Department",
+        "department": "Afdeling",
         "team": "Team",
         "dependencyType": "Afhængighedstype",
         "riskLevel": "Risikoniveau",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "reviewStatus": "Status",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "healthScore": "Cross- Functional Health Score",
@@ -8028,7 +8028,7 @@
         "frictionView": "Organisatorisk friktion",
         "heatmap": "Samarbejdskort",
         "recommendations": "Anbefalede foranstaltninger",
-        "timeline": "Timeline",
+        "timeline": "Tidslinje",
         "reviewQuestions": "Cross- Funktionelle spørgsmål",
         "beginReview": "Start samarbejdsgennemgang"
       },
@@ -8036,29 +8036,29 @@
         "from": "Fra",
         "to": "Til",
         "type": "Afhængighedstype",
-        "strength": "Strength",
+        "strength": "Styrke",
         "riskLevel": "Risikoniveau",
-        "owner": "Owner",
+        "owner": "Ejer",
         "recommendedReview": "Anbefalet undersøgelse"
       },
       "collaboration": {
-        "departments": "Departments",
-        "category": "Category",
+        "departments": "Afdelinger",
+        "category": "Kategori",
         "type": "Samarbejdstype",
-        "healthStatus": "Health",
+        "healthStatus": "Sundhed",
         "opportunity": "Forbedringsmulighed",
-        "priority": "Priority"
+        "priority": "Prioritet"
       },
       "friction": {
         "type": "Friktionstype",
-        "severity": "Severity",
+        "severity": "Alvorlighed",
         "affectedDepartments": "Berørte afdelinger",
         "recommendedAction": "Anbefalede foranstaltninger",
         "status": "Status"
       },
       "heatmapLegend": {
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "needsAttention": "Kræver opmærksomhed",
         "highPriority": "Høj prioritet"
       },
@@ -8084,40 +8084,40 @@
         "organizationalDependencies": "Organisatoriske forhold"
       },
       "dependencyTypes": {
-        "operational": "Operational",
-        "informational": "Informational",
-        "approval": "Approval",
-        "resource": "Resource",
+        "operational": "Operationel",
+        "informational": "Informativ",
+        "approval": "Godkendelse",
+        "resource": "Ressource",
         "knowledge": "Viden",
-        "process": "Process",
-        "communication": "Communication"
+        "process": "Proces",
+        "communication": "Kommunikation"
       },
       "dependencyStrengths": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "riskLevels": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "collaborationTypes": {
-        "strong": "Strong",
-        "emerging": "Emerging",
-        "weak": "Weak",
-        "gap": "Gap"
+        "strong": "Stærk",
+        "emerging": "Fremvoksende",
+        "weak": "Svag",
+        "gap": "Hul"
       },
       "healthStatuses": {
-        "healthy": "Healthy",
-        "stable": "Stable",
+        "healthy": "Sund",
+        "stable": "Stabil",
         "needsAttention": "Kræver opmærksomhed",
         "highPriority": "Høj prioritet"
       },
       "frictionTypes": {
-        "bottleneck": "Bottleneck",
+        "bottleneck": "Flaskehals",
         "delayedWorkflow": "Forsinket arbejdsgang",
         "repeatedEscalation": "Gentagne eskaleringer",
         "duplicateEffort": "Duplikering",
@@ -8125,21 +8125,21 @@
         "coordinationChallenge": "Koordineringsudfordring"
       },
       "frictionSeverities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "priorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "critical": "Critical"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "critical": "Kritisk"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Afventer",
         "inReview": "Under revision",
-        "reviewed": "Reviewed",
+        "reviewed": "Gennemgået",
         "needsFollowUp": "Kræver opfølgning"
       },
       "recommendations": {
@@ -8189,12 +8189,12 @@
       "filters": {
         "search": "Søgeprioriteter, handlinger, observationer...",
         "category": "Efterretningskategori",
-        "priority": "Priority",
+        "priority": "Prioritet",
         "timeHorizon": "Tidshorisont",
-        "department": "Department",
+        "department": "Afdeling",
         "executiveOwner": "Ejer af den offentlige sektor",
         "reviewStatus": "Status",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "intelligenceScore": "Virksomhedsindsigtsscore",
@@ -8214,14 +8214,14 @@
         "executiveActions": "Forvaltningsforanstaltninger",
         "intelligenceSources": "Efterretningskilder",
         "briefingMode": "Ledelsesbriefing",
-        "priorities": "Priorities",
+        "priorities": "Prioriteter",
         "timeline": "Indsigtstidslinje",
         "viewModule": "Åbn modul",
         "refreshIntelligence": "Genopfrisk intelligens",
         "markReviewed": "Markér gennemgået"
       },
       "briefing": {
-        "today": "Today",
+        "today": "I dag",
         "thisWeek": "Denne uge",
         "thisMonth": "Denne måned",
         "thisQuarter": "Dette kvartal",
@@ -8232,9 +8232,9 @@
         "generate": "Generér briefing"
       },
       "priority": {
-        "sourceModule": "Source",
-        "priorityLevel": "Priority",
-        "category": "Category",
+        "sourceModule": "Kilde",
+        "priorityLevel": "Prioritet",
+        "category": "Kategori",
         "timeHorizon": "Tidshorisont",
         "recommendedAction": "Anbefalede foranstaltninger",
         "reviewStatus": "Status"
@@ -8247,16 +8247,16 @@
         "24Months": "24 måneder"
       },
       "priorityLevels": {
-        "critical": "Critical",
-        "high": "High",
-        "medium": "Medium",
-        "low": "Low"
+        "critical": "Kritisk",
+        "high": "Høj",
+        "medium": "Mellem",
+        "low": "Lav"
       },
       "reviewStatuses": {
-        "pending": "Pending",
+        "pending": "Afventer",
         "inReview": "Under revision",
-        "reviewed": "Reviewed",
-        "actioned": "Actioned"
+        "reviewed": "Gennemgået",
+        "actioned": "Udført"
       },
       "sourceModules": {
         "enterpriseBenchmarking": "Virksomhedssammenligning",
@@ -8301,13 +8301,13 @@
       "accessDenied": "Fremmedstatsplanlægningkræver ejergodkendelse eller udtrykkelig støtte.",
       "filters": {
         "search": "Søgeplaner, visioner, mål...",
-        "category": "Category",
-        "department": "Department",
+        "category": "Kategori",
+        "department": "Afdeling",
         "strategicPriority": "Strategisk prioritet",
         "timeHorizon": "Tidshorisont",
         "executiveOwner": "Ejer af den offentlige sektor",
         "status": "Status",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "readinessScore": "Fremtids- State Readiness Score",
@@ -8336,30 +8336,30 @@
         "departmentsInvolved": "De involverede afdelinger",
         "estimatedTimeline": "Anslået tidslinje",
         "keyDependencies": "Nøgleafhængigheder",
-        "risks": "Risks",
-        "opportunities": "Opportunities",
+        "risks": "Risici",
+        "opportunities": "Muligheder",
         "currentState": "Nuværende stat",
         "desiredFutureState": "Ønsket fremtidig stat",
         "strategicObjectives": "Strategiske mål",
-        "initiatives": "Initiatives",
+        "initiatives": "Initiativer",
         "successIndicators": "Succesindikatorer",
         "reviewSchedule": "Revisionsplan"
       },
       "alignment": {
-        "department": "Department",
+        "department": "Afdeling",
         "currentAlignment": "Nuværende tilpasning",
         "targetAlignment": "Målindstilling",
-        "progress": "Progress",
-        "owner": "Owner",
+        "progress": "Fremskridt",
+        "owner": "Ejer",
         "reviewDate": "Anmeldelsesdato"
       },
       "milestone": {
-        "planned": "Planned",
+        "planned": "Planlagt",
         "completed": "Fuldført",
-        "delayed": "Delayed",
-        "upcoming": "Upcoming",
+        "delayed": "Forsinket",
+        "upcoming": "Kommende",
         "successIndicator": "Succesindikator",
-        "owner": "Owner",
+        "owner": "Ejer",
         "targetDate": "Måldato"
       },
       "briefing": {
@@ -8375,14 +8375,14 @@
         "back": "Tilbage til fremtiden @-@ State Planning",
         "blueprint": "Fremmed- statsblåtekst",
         "alignment": "Strategisk tilpasning",
-        "milestones": "Milestones",
+        "milestones": "Milepæle",
         "reviewHistory": "Gennemgangshistorik",
         "advisoryNote": "Lederskab er fortsat ansvarlig for strategi og fremtidige retningslinjer."
       },
       "create": {
         "title": "Planens titel",
         "description": "Varebeskrivelse",
-        "category": "Category",
+        "category": "Kategori",
         "horizon": "Planlægningshorisont",
         "vision": "Vision statement",
         "submit": "Opret plan",
@@ -8401,32 +8401,32 @@
         "enterpriseTransformation": "Virksomhedsomformation"
       },
       "statuses": {
-        "draft": "Draft",
-        "active": "Active",
+        "draft": "Kladde",
+        "active": "Aktiv",
         "underReview": "Under revision",
         "onTrack": "På sporet",
         "atRisk": "I risiko",
         "completed": "Fuldført",
-        "archived": "Archived"
+        "archived": "Arkiveret"
       },
       "horizons": {
         "oneYear": "1 år",
         "threeYears": "3 år",
         "fiveYears": "5 år",
         "tenYears": "10 år",
-        "custom": "Custom"
+        "custom": "Tilpasset"
       },
       "priorities": {
-        "low": "Low",
-        "moderate": "Moderate",
-        "high": "High",
-        "strategic": "Strategic"
+        "low": "Lav",
+        "moderate": "Moderat",
+        "high": "Høj",
+        "strategic": "Strategisk"
       },
       "milestoneStatuses": {
-        "planned": "Planned",
+        "planned": "Planlagt",
         "completed": "Fuldført",
-        "delayed": "Delayed",
-        "upcoming": "Upcoming"
+        "delayed": "Forsinket",
+        "upcoming": "Kommende"
       },
       "recommendations": {
         "defineExecutiveOwnership": "Definér det udøvende ejerskab",
@@ -8502,7 +8502,7 @@
     "businessPackResolver": {
       "packs": {
         "aipifyHosts": "Aipify Hosts",
-        "governance": "Governance",
+        "governance": "Styring",
         "commerceIntelligence": "Handelsintelligens",
         "supportOperations": "Støtteforanstaltninger",
         "executiveIntelligence": "Efterretningstjeneste",
@@ -8510,8 +8510,8 @@
         "growth": "Aipify Aipific- vækst"
       },
       "capabilities": {
-        "analytics": "Analytics",
-        "workflows": "Workflows"
+        "analytics": "Analyse",
+        "workflows": "Arbejdsgange"
       },
       "capabilityDetail": {
         "analytics": {
@@ -8531,24 +8531,24 @@
       }
     },
     "communications": {
-      "title": "Communications",
+      "title": "Kommunikation",
       "subtitle": "Udgiv vigtige opdateringer, hold gennemsigtighed og sørg for, at holdene modtager relevante oplysninger.",
       "loading": "Aipify er ved at forberede organisatoriske kommunikationer",
       "principle": "Klar kommunikation styrker gennemsigtighed og menneskergodkender og ejer alle budskaber.",
       "emptyTitle": "Der er ikke offentliggjort nogen meddelelser.",
       "emptyBody": "Aipify hjælper organisationer med at kommunikere klart og konsekvent på tværs af teams.",
       "emptyCta": "Opret kommunikation",
-      "back": "Communications",
+      "back": "Kommunikation",
       "notFound": "Kommunikation ikke fundet.",
       "filters": {
         "search": "SøgningskommunikationComment",
         "type": "Kommunikationstype",
         "status": "Status",
-        "priority": "Priority",
-        "audience": "Audience",
+        "priority": "Prioritet",
+        "audience": "Målgruppe",
         "publishFrom": "Udgiver fra",
         "publishTo": "Udgiver til",
-        "all": "All"
+        "all": "Alle"
       },
       "dashboard": {
         "active": "Aktiv kommunikation",
@@ -8560,35 +8560,35 @@
       },
       "form": {
         "createTitle": "Opret kommunikation",
-        "title": "Title",
-        "summary": "Summary",
+        "title": "Titel",
+        "summary": "Resumé",
         "message": "Fuld besked",
         "type": "Kommunikationstype",
-        "audience": "Audience",
-        "priority": "Priority",
+        "audience": "Målgruppe",
+        "priority": "Prioritet",
         "publishDate": "Offentliggør dato",
         "expirationDate": "Udløbsdato",
         "requiresAck": "Kræver bekræftelse",
         "submit": "Gem udkast",
         "cancel": "Annuller",
-        "publish": "Publish"
+        "publish": "Udgiv"
       },
       "card": {
-        "author": "Author",
+        "author": "Forfatter",
         "publishDate": "Offentliggør dato",
-        "priority": "Priority",
-        "audience": "Audience",
-        "acknowledged": "Acknowledged",
+        "priority": "Prioritet",
+        "audience": "Målgruppe",
+        "acknowledged": "Bekræftet",
         "pending": "Afventer bekræftelse",
-        "view": "View"
+        "view": "Vis"
       },
       "detail": {
         "overview": "Kommunikationsoversigt",
         "message": "Fuld besked",
         "audience": "Publikationsoplysninger",
         "delivery": "Leveringsstatus",
-        "acknowledgements": "Acknowledgements",
-        "acknowledge": "Acknowledge",
+        "acknowledgements": "Bekræftelser",
+        "acknowledge": "Bekræft",
         "acknowledged": "De har anerkendt denne meddelelse.",
         "pendingAck": "Anerkendelse.",
         "relatedPolicies": "Tilknyttede politikker",
@@ -8612,17 +8612,17 @@
         "customCommunication": "Brugerdefineret kommunikation"
       },
       "statuses": {
-        "draft": "Draft",
-        "scheduled": "Scheduled",
-        "published": "Published",
-        "expired": "Expired",
-        "archived": "Archived"
+        "draft": "Kladde",
+        "scheduled": "Planlagt",
+        "published": "Udgivet",
+        "expired": "Udløbet",
+        "archived": "Arkiveret"
       },
       "priorities": {
-        "informational": "Informational",
-        "important": "Important",
+        "informational": "Informativ",
+        "important": "Vigtig",
         "highPriority": "Høj prioritet",
-        "critical": "Critical"
+        "critical": "Kritisk"
       },
       "audiences": {
         "entireOrganization": "Hele organisationen",
@@ -8901,13 +8901,13 @@
         "designThemeAipifyClassic": "Aipify Classic",
         "designThemeMidnightGlass": "Midnatsglas",
         "designThemeNordicLight": "Nordic Light",
-        "designThemeExecutive": "Executive",
+        "designThemeExecutive": "Ledelse",
         "designThemeOceanBlue": "Havblåcolor",
-        "designThemeEmerald": "Emerald",
+        "designThemeEmerald": "Smaragd",
         "designThemeWarmSunset": "Varm solnedgang",
         "designThemeChristmas": "Jul",
         "designThemeWinterFrost": "Vinter Frost",
-        "designThemeCelebration": "Celebration",
+        "designThemeCelebration": "Markering",
         "designStudioBuyDesignPack": "Køb Design Pack",
         "designStudioViewDesignPack": "Se Design Pack",
         "designStudioExplorePremiumThemes": "Udforsk premiumtemaer",
@@ -9256,7 +9256,7 @@
       "payoutTitle": "Bankoplysninger til udbetaling af provision",
       "payoutBody": "Registrer den konto, du vil modtage optjent provision på. Dette er ikke fakturaopsætning og åbner ikke salgsrettigheder.",
       "payoutCta": "Tilføj bankoplysninger til provision",
-      "academyTitle": "Academy",
+      "academyTitle": "Akademi",
       "academyBody": "Gennemfør de nødvendige sælgerkurser og certificering for at åbne produktsalg.",
       "academyBodyPending": "Sælgerkurser åbner, når den rekrutterende virksomhed har godkendt ansøgningen.",
       "academyProgress": "Academy-fremskridt: {progress}",

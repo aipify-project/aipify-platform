@@ -110,14 +110,14 @@
       "pageLoadError": "Nie udało się załadować strony. Spróbuj ponownie za chwilę."
     },
     "executiveInsights": {
-      "title": "Incydent wykonawczy",
+      "title": "Wnioski zarządcze",
       "subtitle": "Zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecił dalsze kroki w zakresie wspierania decyzji, a nie analizy.",
-      "loading": "Aipify przygotowuje swoje wizyty",
-      "principle": "Insights Executive wspiera podejmowanie decyzji. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+      "loading": "Aipify przygotowuje wnioski zarządcze…",
+      "principle": "Wnioski zarządcze wspiera podejmowanie decyzji. Ostateczne decyzje pozostają pod kontrolą człowieka.",
       "accessDeniedTitle": "Wymagany dostęp wykonawczy",
-      "accessDeniedBody": "Invisions Executive jest dostępny dla właścicieli, administratorów i menedżerów.",
-      "emptyTitle": "Tworzenie wniosków zarządczych",
-      "emptyBody": "Executive Insights stanie się bardziej cenne, gdy Aipify dowie się, jak działa Twoja organizacja.",
+      "accessDeniedBody": "Wnioski zarządcze jest dostępny dla właścicieli, administratorów i menedżerów.",
+      "emptyTitle": "Przygotowujemy wnioski zarządcze",
+      "emptyBody": "Wnioski zarządcze stanie się bardziej cenne, gdy Aipify dowie się, jak działa Twoja organizacja.",
       "exploreBusinessPacks": "Poznaj Business Packs",
       "sections": {
         "health": "Zdrowie organizacji",
@@ -164,13 +164,13 @@
       "faq": {
         "title": "FAQ",
         "whatIs": "Co to jest Executive Invisions?",
-        "whatIsAnswer": "Executive Insights zapewnia liderów zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecane kolejne kroki generowane z działalności w całym ekosystemie Aipify.",
-        "autoDecisions": "Czy Executive Insights podejmuje decyzje automatycznie?",
-        "autoDecisionsAnswer": "Nie. Insights Executive wspiera podejmowanie decyzji poprzez przedstawianie informacji i zaleceń. Ostateczne decyzje pozostają pod kontrolą człowieka.",
-        "updateFrequency": "Jak często są aktualizowane Executive Insights?",
+        "whatIsAnswer": "Wnioski zarządcze zapewnia liderów zwięzły przegląd zdrowia organizacyjnego, priorytetów, ryzyk, możliwości i zalecane kolejne kroki generowane z działalności w całym ekosystemie Aipify.",
+        "autoDecisions": "Czy Wnioski zarządcze podejmuje decyzje automatycznie?",
+        "autoDecisionsAnswer": "Nie. Wnioski zarządcze wspiera podejmowanie decyzji poprzez przedstawianie informacji i zaleceń. Ostateczne decyzje pozostają pod kontrolą człowieka.",
+        "updateFrequency": "Jak często są aktualizowane Wnioski zarządcze?",
         "updateFrequencyAnswer": "Insights są odświeżone automatycznie, gdy nowe wydarzenia pojawiają się w trakcie organizacji."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Wnioski zarządcze"
     },
     "nav": {
       "executiveInsights": "Wgląd kierowniczy",
@@ -803,9 +803,9 @@
       "title": "Centrum sukcesu",
       "subtitle": "Śledź adopcję, zaangażowanie i kondycję organizacji — z jasnymi kolejnymi krokami, aby uzyskać większą wartość z Aipify.",
       "loading": "Aipify przegląda wskaźniki sukcesu Twojej organizacji…",
-      "emptyTitle": "Sukcesy się budują.",
+      "emptyTitle": "Wnioski o sukcesie są przygotowywane",
       "emptyBody": "Aipify zacznie generować wnioski o sukcesie, gdy organizacja stanie się aktywna. Zacznij od wdrożenia, aby zbudować fundament.",
-      "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
+      "principle": "Aipify dostarcza doradcze wnioski o sukcesie, które pomagają organizacji rosnąć — ostateczne decyzje zawsze należą do ludzi.",
       "sections": {
         "overview": "Przegląd",
         "recommendations": "Zalecenia",
@@ -930,7 +930,7 @@
           "impact": "Systemy podłączone do przestrzeni roboczej Aipify."
         },
         "openSupport": "Open support requests",
-        "pendingApprovals": "Pending approvals",
+        "pendingApprovals": "Oczekujące zatwierdzenia",
         "openFollowUps": "Open follow-ups",
         "active_users": {
           "label": "Użytkownicy aktywni",
@@ -1031,15 +1031,15 @@
       "title": "Skonfiguruj przestrzeń roboczą Aipify",
       "subtitle": "Dokończ niezbędne kroki konfiguracji, aby zespół mógł pewnie korzystać z Aipify.",
       "loading": "Aipify przygotowuje konfigurację przestrzeni roboczej…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Witamy w Aipify.",
+      "emptyBody": "Poprowadzimy organizację przez konfigurację, aby szybko zacząć tworzyć wartość.",
+      "emptyCta": "Rozpocznij wdrożenie",
+      "principle": "Aipify prowadzi wdrożenie — zespół ustala tempo i priorytety.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Przegląd wdrożenia",
+        "checklist": "Lista kontrolna wdrożenia",
+        "recommendations": "Zalecenia Aipify",
+        "milestones": "Świętowanie kamieni milowych",
         "adoption": "Korzystanie z funkcji",
         "completed": "Ukończone kamienie milowe",
         "progress": "Postęp konfiguracji",
@@ -1048,15 +1048,15 @@
         "understanding": "Zrozumienie konfiguracji"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Ukończona konfiguracja",
+        "status": "Status ogólny",
+        "nextSteps": "Zalecane następne kroki",
+        "advisory": "Postęp odzwierciedla wymagane zadania konfiguracji. Opcjonalne kroki pomagają odkryć dodatkową wartość."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Nie rozpoczęto",
+        "inProgress": "W toku",
+        "completed": "Ukończono"
       },
       "taskStatuses": {
         "notStarted": "Nie rozpoczęto",
@@ -3482,7 +3482,7 @@
       "title": "Przestrzeń sukcesu klienta",
       "subtitle": "Planuj inicjatywy adopcji, śledź mierzalne wyniki i wzmacniaj długoterminową wartość Aipify w całej organizacji.",
       "loading": "Aipify przegląda przestrzeń sukcesu klienta Twojej organizacji…",
-      "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
+      "principle": "Aipify dostarcza zalecenia i wnioski — organizacje pozostają odpowiedzialne za wdrożenie.",
       "emptyTitle": "Brak danych o sukcesie klienta",
       "emptyBody": "Aipify pokaże zweryfikowane sygnały sukcesu klienta, gdy dane staną się dostępne.",
       "emptyAction": "Otwórz Wprowadzenie",
@@ -3555,7 +3555,7 @@
         "highEngagement": "Zespoły o wysokim zaangażowaniu",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
-        "securityRecommendations": "Security recommendations"
+        "securityRecommendations": "Zalecenia dotyczące bezpieczeństwa"
       },
       "timeline": {
         "title": "Oś czasu sukcesu"
@@ -3642,7 +3642,7 @@
         "organizationOverview": "Przegląd sukcesu organizacji",
         "healthScore": "Ocena stanu zdrowia klienta",
         "adoptionScore": "Ocena przyjęcia",
-        "utilizationScore": "Wynik wykorzystania",
+        "utilizationScore": "Wynik wykorzystania funkcji",
         "engagementScore": "Wynik zaangażowania",
         "healthStatus": "Status zdrowotny",
         "advisory": "Wyniki i wskaźniki są doradzone. użyj ich wraz z osądem człowieka podczas planowania kolejnych kroków.",
@@ -3837,7 +3837,7 @@
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
         "adoptionProgress": "Postęp adopcji",
-        "securityCompletion": "Security completion",
+        "securityCompletion": "Ukończenie zabezpieczeń",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },
@@ -8958,7 +8958,7 @@
       "payoutTitle": "Dane bankowe do wypłaty prowizji",
       "payoutBody": "Zarejestruj konto, na które chcesz otrzymywać zarobioną prowizję. To nie jest konfiguracja faktur i nie otwiera praw sprzedaży.",
       "payoutCta": "Dodaj dane bankowe do prowizji",
-      "academyTitle": "Academy",
+      "academyTitle": "Akademia",
       "academyBody": "Ukończ wymagane kursy sprzedażowe i certyfikację, aby otworzyć sprzedaż produktów.",
       "academyBodyPending": "Kursy dla sprzedawców otwierają się po zatwierdzeniu wniosku przez firmę rekrutującą.",
       "academyProgress": "Postęp w Academy: {progress}",

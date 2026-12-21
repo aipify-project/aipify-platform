@@ -1354,7 +1354,7 @@
         "updateFrequency": "How often are Executive Insights updated?",
         "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Wnioski zarządcze"
     },
     "nav": {
       "executiveInsights": "Executive Insights",
@@ -1849,7 +1849,7 @@
       "loading": "Aipify przegląda wskaźniki sukcesu Twojej organizacji…",
       "emptyTitle": "Success insights are building",
       "emptyBody": "Aipify zacznie generować wnioski o sukcesie, gdy organizacja stanie się aktywna. Zacznij od wdrożenia, aby zbudować fundament.",
-      "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
+      "principle": "Aipify dostarcza doradcze wnioski o sukcesie, które pomagają organizacji rosnąć — ostateczne decyzje zawsze należą do ludzi.",
       "sections": {
         "overview": "Przegląd",
         "recommendations": "Recommendations",
@@ -1907,7 +1907,7 @@
         "businessPacks": "Zainstalowane Business Packs",
         "integrations": "Integrations connected",
         "openSupport": "Open support requests",
-        "pendingApprovals": "Pending approvals",
+        "pendingApprovals": "Oczekujące zatwierdzenia",
         "openFollowUps": "Open follow-ups"
       },
       "faq": {
@@ -1924,28 +1924,28 @@
       "title": "Getting Started",
       "subtitle": "Guided onboarding to configure Aipify correctly and accelerate adoption across your organization.",
       "loading": "Aipify is preparing your onboarding experience…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Witamy w Aipify.",
+      "emptyBody": "Poprowadzimy organizację przez konfigurację, aby szybko zacząć tworzyć wartość.",
+      "emptyCta": "Rozpocznij wdrożenie",
+      "principle": "Aipify prowadzi wdrożenie — zespół ustala tempo i priorytety.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Przegląd wdrożenia",
+        "checklist": "Lista kontrolna wdrożenia",
+        "recommendations": "Zalecenia Aipify",
+        "milestones": "Świętowanie kamieni milowych",
         "adoption": "Adoption Insights",
         "completed": "Completed Milestones"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Ukończona konfiguracja",
+        "status": "Status ogólny",
+        "nextSteps": "Zalecane następne kroki",
+        "advisory": "Postęp odzwierciedla wymagane zadania konfiguracji. Opcjonalne kroki pomagają odkryć dodatkową wartość."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Nie rozpoczęto",
+        "inProgress": "W toku",
+        "completed": "Ukończono"
       },
       "taskStatuses": {
         "notStarted": "Not Started",
@@ -4246,7 +4246,7 @@
       "title": "Przestrzeń sukcesu klienta",
       "subtitle": "Planuj inicjatywy adopcji, śledź mierzalne wyniki i wzmacniaj długoterminową wartość Aipify w całej organizacji.",
       "loading": "Aipify przegląda przestrzeń sukcesu klienta Twojej organizacji…",
-      "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
+      "principle": "Aipify dostarcza zalecenia i wnioski — organizacje pozostają odpowiedzialne za wdrożenie.",
       "emptyTitle": "Your customer success journey has not started yet.",
       "emptyBody": "Aipify helps organizations continuously improve and maximize business value.",
       "emptyCta": "Rozpocznij ścieżkę sukcesu",
@@ -4301,7 +4301,7 @@
         "highEngagement": "Zespoły o wysokim zaangażowaniu",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
-        "securityRecommendations": "Security recommendations"
+        "securityRecommendations": "Zalecenia dotyczące bezpieczeństwa"
       },
       "timeline": {
         "title": "Oś czasu sukcesu"
@@ -4370,7 +4370,7 @@
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
         "adoptionProgress": "Postęp adopcji",
-        "securityCompletion": "Security completion",
+        "securityCompletion": "Ukończenie zabezpieczeń",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },

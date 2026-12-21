@@ -4,11 +4,11 @@
       "title": "Insights ejecutivos",
       "subtitle": "Un panorama conciso de la salud organizativa, prioridades, riesgos, oportunidades y las siguientes medidas recomendadas: apoyo a las decisiones, no análisis.",
       "loading": "Aipify está preparando sus visiones ejecutivas...",
-      "principle": "Executive Insights apoya la toma de decisiones. Las decisiones finales permanecen bajo control humano.",
+      "principle": "Insights ejecutivos apoya la toma de decisiones. Las decisiones finales permanecen bajo control humano.",
       "accessDeniedTitle": "Acceso ejecutivo requerido",
-      "accessDeniedBody": "Executive Insights está disponible para los propietarios de organizaciones, administradores y administradores. Los miembros del equipo estándar no pueden acceder a esta área.",
-      "emptyTitle": "Construyendo su Insights Ejecutivo",
-      "emptyBody": "Executive Insights se volverá más valioso ya que Aipify aprende cómo funciona su organización.",
+      "accessDeniedBody": "Insights ejecutivos está disponible para los propietarios de organizaciones, administradores y administradores. Los miembros del equipo estándar no pueden acceder a esta área.",
+      "emptyTitle": "Preparando sus insights ejecutivos",
+      "emptyBody": "Insights ejecutivos se volverá más valioso ya que Aipify aprende cómo funciona su organización.",
       "exploreBusinessPacks": "Explorar Business Packs",
       "sections": {
         "health": "Organización salud",
@@ -53,15 +53,15 @@
         "high": "Alto"
       },
       "faq": {
-        "title": "Executive Insights Preguntas frecuentes",
-        "whatIs": "¿Qué es Insights Executive?",
-        "whatIsAnswer": "Executive Insights ofrece a los líderes un panorama conciso de la salud organizativa, prioridades, riesgos, oportunidades, y recomendó los siguientes pasos generados de la actividad en el ecosistema Aipify.",
-        "autoDecisions": "¿Los Insights Ejecutivos toman decisiones automáticamente?",
-        "autoDecisionsAnswer": "No. Executive Insights apoya la adopción de decisiones presentando información y recomendaciones. Las decisiones finales siguen bajo control humano.",
+        "title": "Insights ejecutivos Preguntas frecuentes",
+        "whatIs": "¿Qué es Insights ejecutivos?",
+        "whatIsAnswer": "Insights ejecutivos ofrece a los líderes un panorama conciso de la salud organizativa, prioridades, riesgos, oportunidades, y recomendó los siguientes pasos generados de la actividad en el ecosistema Aipify.",
+        "autoDecisions": "¿Los Insights ejecutivoss toman decisiones automáticamente?",
+        "autoDecisionsAnswer": "No. Insights ejecutivos apoya la adopción de decisiones presentando información y recomendaciones. Las decisiones finales siguen bajo control humano.",
         "updateFrequency": "¿Con qué frecuencia se actualizan las visiones ejecutivas?",
         "updateFrequencyAnswer": "Las visiones se actualizan automáticamente a medida que ocurren nuevos eventos a través de su organización."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Insights ejecutivos"
     },
     "nav": {
       "executiveInsights": "Perspectivas ejecutivas",
@@ -694,9 +694,9 @@
       "title": "Centro de éxito",
       "subtitle": "Sigue la adopción, el compromiso y la salud de la organización, con próximos pasos claros para obtener más valor de Aipify.",
       "loading": "Aipify está revisando los indicadores de éxito de su organización…",
-      "emptyTitle": "Las ideas de éxito están construyendo",
+      "emptyTitle": "La información de éxito se está generando",
       "emptyBody": "Aipify comenzará a generar información de éxito cuando su organización esté activa. Empiece por la incorporación para establecer su base.",
-      "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
+      "principle": "Aipify ofrece información orientativa de éxito para ayudar a su organización a crecer; las decisiones finales siempre corresponden a las personas.",
       "sections": {
         "overview": "Resumen",
         "recommendations": "Recomendaciones",
@@ -821,7 +821,7 @@
           "impact": "Sistemas vinculados a su espacio de trabajo Aipify."
         },
         "openSupport": "Open support requests",
-        "pendingApprovals": "Pending approvals",
+        "pendingApprovals": "Aprobaciones pendientes",
         "openFollowUps": "Open follow-ups",
         "active_users": {
           "label": "Usuarios activos",
@@ -922,15 +922,15 @@
       "title": "Configura tu espacio de trabajo de Aipify",
       "subtitle": "Completa los pasos esenciales de configuración para que tu equipo pueda adoptar Aipify con confianza.",
       "loading": "Aipify está preparando la configuración de tu espacio de trabajo…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Bienvenido a Aipify.",
+      "emptyBody": "Le guiaremos en la configuración para que pueda empezar a crear valor rápidamente.",
+      "emptyCta": "Iniciar la incorporación",
+      "principle": "Aipify guía la adopción; su equipo decide el ritmo y las prioridades.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Resumen de la incorporación",
+        "checklist": "Lista de comprobación de incorporación",
+        "recommendations": "Recomendaciones de Aipify",
+        "milestones": "Celebración de hitos",
         "adoption": "Uso de funciones",
         "completed": "Hitos completados",
         "progress": "Progreso de la configuración",
@@ -939,15 +939,15 @@
         "understanding": "Comprender la configuración"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Configuración completada",
+        "status": "Estado general",
+        "nextSteps": "Siguientes pasos recomendados",
+        "advisory": "El progreso refleja las tareas de configuración obligatorias. Los pasos opcionales le ayudan a explorar más valor."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "No iniciado",
+        "inProgress": "En curso",
+        "completed": "Completado"
       },
       "taskStatuses": {
         "notStarted": "No iniciado",
@@ -3373,7 +3373,7 @@
       "title": "Espacio de éxito del cliente",
       "subtitle": "Planifique iniciativas de adopción, siga resultados medibles y refuerce el valor a largo plazo de Aipify en toda su organización.",
       "loading": "Aipify está revisando el espacio de éxito del cliente de su organización…",
-      "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
+      "principle": "Aipify ofrece recomendaciones e información; las organizaciones siguen siendo responsables de la implementación.",
       "emptyTitle": "Aún no hay datos de éxito del cliente",
       "emptyBody": "Aipify mostrará aquí señales verificadas de éxito del cliente cuando los datos estén disponibles.",
       "emptyCta": "Comenzar el recorrido de éxito",
@@ -3440,7 +3440,7 @@
         "highEngagement": "Equipos con alto compromiso",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
-        "securityRecommendations": "Security recommendations"
+        "securityRecommendations": "Recomendaciones de seguridad"
       },
       "timeline": {
         "title": "Cronología de éxito"
@@ -3533,7 +3533,7 @@
         "organizationOverview": "Resumen del éxito de la organización",
         "healthScore": "Calidad de salud del éxito del cliente",
         "adoptionScore": "Clasificación de la adopción",
-        "utilizationScore": "Puntuación de utilización",
+        "utilizationScore": "Puntuación de utilización de funciones",
         "engagementScore": "Puntuación de compromiso",
         "healthStatus": "Estado de salud",
         "advisory": "Los puntajes e indicadores son consultivos. Úsalos junto al juicio humano al planificar los próximos pasos.",
@@ -3718,7 +3718,7 @@
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
         "adoptionProgress": "Progreso de adopción",
-        "securityCompletion": "Security completion",
+        "securityCompletion": "Finalización de seguridad",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },
@@ -8182,7 +8182,7 @@
     "webHub": {
       "description": "Administra Buddy Web: preguntas de visitantes, conocimiento y la conexión con tu sitio.",
       "qaDescription": "Revisar las preguntas y comentarios de visitantes de tu sitio web.",
-      "faqDescription": "Publish and maintain public FAQ and knowledge for your website.",
+      "faqDescription": "Publique y mantenga las preguntas frecuentes y el conocimiento públicos de su sitio web.",
       "connectionDescription": "Conectar dominios, instalaciones y acceso de visitantes para Buddy Web.",
       "appearanceDescription": "Abre los lugares que dan forma a la presentación para visitantes: conexión, conocimiento y herramientas avanzadas del sitio.",
       "settingsDescription": "Ajustes web para conexión, apariencia y herramientas avanzadas del sitio web.",
@@ -8724,7 +8724,7 @@
       "payoutTitle": "Datos bancarios para el pago de comisiones",
       "payoutBody": "Registre la cuenta en la que desea recibir la comisión ganada. Esto no es la configuración de facturas y no abre derechos de venta.",
       "payoutCta": "Añadir datos bancarios de comisión",
-      "academyTitle": "Academy",
+      "academyTitle": "Academia",
       "academyBody": "Complete los cursos de vendedor y la certificación necesarios para abrir las ventas de productos.",
       "academyBodyPending": "Los cursos para vendedores se abren cuando la empresa reclutadora aprueba la solicitud.",
       "academyProgress": "Progreso en Academy: {progress}",

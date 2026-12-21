@@ -1343,7 +1343,7 @@
       "severity": {
         "low": "Low",
         "medium": "Medium",
-        "high": "High"
+        "high": "Високий"
       },
       "faq": {
         "title": "Executive Insights FAQ",
@@ -1354,7 +1354,7 @@
         "updateFrequency": "How often are Executive Insights updated?",
         "updateFrequencyAnswer": "Insights are refreshed automatically as new events occur throughout your organization."
       },
-      "executiveInsights": "Executive Insights"
+      "executiveInsights": "Виконавчі висновки"
     },
     "nav": {
       "executiveInsights": "Executive Insights",
@@ -1469,7 +1469,7 @@
         "overdueCommitment": "Overdue Commitments"
       },
       "statuses": {
-        "open": "Open",
+        "open": "Відкрито",
         "inProgress": "In Progress",
         "waiting": "Waiting",
         "completed": "Completed",
@@ -1479,7 +1479,7 @@
       "priorities": {
         "low": "Low",
         "medium": "Medium",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "form": {
@@ -1531,7 +1531,7 @@
         "owner": "Decision owner",
         "date": "Decision date",
         "status": "Status",
-        "impact": "Impact",
+        "impact": "Вплив",
         "expectedOutcome": "Expected outcome",
         "category": "Category"
       },
@@ -1568,7 +1568,7 @@
         "operational": "Operational",
         "customerExperience": "Customer Experience",
         "humanResources": "Human Resources",
-        "security": "Security",
+        "security": "Безпека",
         "technology": "Technology",
         "compliance": "Compliance",
         "marketing": "Marketing",
@@ -1673,9 +1673,9 @@
         "integrations": "Integrations",
         "businessPacks": "Business Packs",
         "billing": "Billing",
-        "security": "Security",
-        "support": "Support",
-        "system": "System"
+        "security": "Безпека",
+        "support": "Підтримка",
+        "system": "Система"
       },
       "faq": {
         "title": "Activity History FAQ",
@@ -1849,7 +1849,7 @@
       "loading": "Aipify переглядає показники успіху вашої організації…",
       "emptyTitle": "Success insights are building",
       "emptyBody": "Aipify почне формувати висновки про успіх, коли організація стане активною. Почніть з онбордингу, щоб закласти основу.",
-      "principle": "Aipify provides advisory success insights to help your organization grow — final decisions always remain with people.",
+      "principle": "Aipify надає дорадчі висновки про успіх, які допомагають організації зростати — остаточні рішення завжди залишаються за людьми.",
       "sections": {
         "overview": "Огляд",
         "recommendations": "Recommendations",
@@ -1907,7 +1907,7 @@
         "businessPacks": "Встановлені Business Packs",
         "integrations": "Integrations connected",
         "openSupport": "Open support requests",
-        "pendingApprovals": "Pending approvals",
+        "pendingApprovals": "Очікувані погодження",
         "openFollowUps": "Open follow-ups"
       },
       "faq": {
@@ -1924,28 +1924,28 @@
       "title": "Getting Started",
       "subtitle": "Guided onboarding to configure Aipify correctly and accelerate adoption across your organization.",
       "loading": "Aipify is preparing your onboarding experience…",
-      "emptyTitle": "Welcome to Aipify.",
-      "emptyBody": "We'll guide your organization through setup so you can begin creating value quickly.",
-      "emptyCta": "Start Onboarding",
-      "principle": "Aipify guides adoption — your team decides pace and priorities.",
+      "emptyTitle": "Ласкаво просимо до Aipify.",
+      "emptyBody": "Ми проведемо організацію через налаштування, щоб ви швидко почали створювати цінність.",
+      "emptyCta": "Почати впровадження",
+      "principle": "Aipify супроводжує впровадження — команда визначає темп і пріоритети.",
       "sections": {
-        "overview": "Onboarding Overview",
-        "checklist": "Onboarding Checklist",
-        "recommendations": "Aipify Recommendations",
-        "milestones": "Milestone Celebrations",
+        "overview": "Огляд впровадження",
+        "checklist": "Контрольний список впровадження",
+        "recommendations": "Рекомендації Aipify",
+        "milestones": "Відзначення етапів",
         "adoption": "Adoption Insights",
         "completed": "Completed Milestones"
       },
       "overview": {
-        "progress": "Setup completion",
-        "status": "Overall status",
-        "nextSteps": "Recommended next steps",
-        "advisory": "Progress reflects required setup tasks. Optional steps help you explore additional value."
+        "progress": "Завершене налаштування",
+        "status": "Загальний статус",
+        "nextSteps": "Рекомендовані наступні кроки",
+        "advisory": "Прогрес відображає обов’язкові завдання налаштування. Необов’язкові кроки допомагають відкрити додаткову цінність."
       },
       "statuses": {
-        "notStarted": "Not Started",
-        "inProgress": "In Progress",
-        "completed": "Completed"
+        "notStarted": "Не розпочато",
+        "inProgress": "В процесі",
+        "completed": "Завершено"
       },
       "taskStatuses": {
         "notStarted": "Not Started",
@@ -2062,7 +2062,7 @@
         "collaboration": "Collaboration",
         "knowledgeManagement": "Knowledge Management",
         "customerSuccess": "Customer Success",
-        "security": "Security",
+        "security": "Безпека",
         "integrations": "Integrations",
         "businessPackAdoption": "Business Pack Adoption",
         "decisionProcesses": "Decision Processes",
@@ -2242,7 +2242,7 @@
         "compliance": "Compliance Goals"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Active",
         "atRisk": "At Risk",
         "onTrack": "On Track",
@@ -2252,7 +2252,7 @@
       "priorities": {
         "low": "Low",
         "medium": "Medium",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "progressTypes": {
@@ -2291,7 +2291,7 @@
       "notFound": "Responsibility not found.",
       "filters": {
         "search": "Search responsibilities…",
-        "area": "Area",
+        "area": "Область",
         "status": "Status",
         "owner": "Owner",
         "hasBackup": "Has backup owner",
@@ -2309,9 +2309,9 @@
       },
       "form": {
         "createTitle": "Create responsibility",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
-        "area": "Area",
+        "area": "Область",
         "primaryOwner": "Primary owner",
         "backupOwner": "Backup owner",
         "reviewFrequency": "Review frequency",
@@ -2352,7 +2352,7 @@
         "integrations": "Integrations",
         "businessPacks": "Business Packs",
         "billing": "Billing",
-        "security": "Security",
+        "security": "Безпека",
         "operations": "Operations"
       },
       "statuses": {
@@ -2370,7 +2370,7 @@
       "workload": {
         "balanced": "Balanced",
         "moderate": "Moderate",
-        "high": "High"
+        "high": "Високий"
       },
       "recommendations": {
         "assignOwner": "Assign an owner to this area.",
@@ -2420,7 +2420,7 @@
       },
       "form": {
         "createTitle": "Create playbook",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Category",
         "owner": "Owner",
@@ -2470,7 +2470,7 @@
         "custom": "Custom Playbooks"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Active",
         "underReview": "Under Review",
         "archived": "Archived"
@@ -2530,12 +2530,12 @@
       },
       "form": {
         "createTitle": "Create risk record",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Category",
         "owner": "Owner",
         "likelihood": "Likelihood",
-        "impact": "Impact",
+        "impact": "Вплив",
         "mitigationStrategy": "Mitigation strategy",
         "contingencyPlan": "Contingency plan",
         "reviewFrequency": "Review frequency",
@@ -2547,7 +2547,7 @@
         "owner": "Owner",
         "level": "Overall level",
         "likelihood": "Likelihood",
-        "impact": "Impact",
+        "impact": "Вплив",
         "nextReview": "Next review",
         "view": "View"
       },
@@ -2597,7 +2597,7 @@
         "veryLow": "Very Low",
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "veryHigh": "Very High"
       },
       "impacts": {
@@ -2610,7 +2610,7 @@
       "overallLevels": {
         "low": "Low",
         "medium": "Medium",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "frequencies": {
@@ -2671,7 +2671,7 @@
       },
       "form": {
         "createTitle": "Create policy",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Category",
         "owner": "Owner",
@@ -2720,7 +2720,7 @@
         "custom": "Custom Policies"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Active",
         "underReview": "Under Review",
         "retired": "Retired"
@@ -2770,7 +2770,7 @@
         "status": "Status",
         "owner": "Owner",
         "criticality": "Criticality",
-        "country": "Country",
+        "country": "Країна",
         "renewalBefore": "Renewal before",
         "all": "All"
       },
@@ -2790,7 +2790,7 @@
         "secondaryContact": "Secondary contact",
         "email": "Email",
         "phone": "Phone number",
-        "country": "Country",
+        "country": "Країна",
         "criticality": "Criticality level",
         "serviceDescription": "Service description",
         "contractStart": "Contract start date",
@@ -2803,7 +2803,7 @@
       "card": {
         "owner": "Owner",
         "contact": "Primary contact",
-        "country": "Country",
+        "country": "Країна",
         "contractEnd": "Contract end",
         "criticality": "Criticality",
         "view": "View"
@@ -2846,7 +2846,7 @@
       "criticality": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "missionCritical": "Mission Critical"
       },
       "recommendations": {
@@ -2881,7 +2881,7 @@
         "type": "Asset type",
         "status": "Status",
         "owner": "Owner",
-        "vendor": "Vendor",
+        "vendor": "Постачальник",
         "criticality": "Criticality",
         "renewalBefore": "Renewal before",
         "all": "All"
@@ -2899,7 +2899,7 @@
         "assetName": "Asset name",
         "type": "Asset type",
         "description": "Description",
-        "vendor": "Vendor",
+        "vendor": "Постачальник",
         "purchaseDate": "Purchase date",
         "renewalDate": "Renewal date",
         "renewalReminder": "Renewal reminder date",
@@ -2912,7 +2912,7 @@
       "card": {
         "owner": "Owner",
         "backupOwner": "Backup owner",
-        "vendor": "Vendor",
+        "vendor": "Постачальник",
         "renewalDate": "Renewal date",
         "criticality": "Criticality",
         "view": "View"
@@ -2957,7 +2957,7 @@
       "criticality": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "missionCritical": "Mission Critical"
       },
       "recommendations": {
@@ -3009,7 +3009,7 @@
       },
       "form": {
         "createTitle": "Create meeting",
-        "title": "Title",
+        "title": "Назва",
         "type": "Meeting type",
         "description": "Description",
         "objectives": "Objectives",
@@ -3066,7 +3066,7 @@
         "cancelled": "Cancelled"
       },
       "actionStatuses": {
-        "open": "Open",
+        "open": "Відкрито",
         "inProgress": "In Progress",
         "waiting": "Waiting",
         "completed": "Completed",
@@ -3075,7 +3075,7 @@
       "priorities": {
         "low": "Low",
         "medium": "Medium",
-        "high": "High"
+        "high": "Високий"
       },
       "recommendations": {
         "assignActionOwners": "Assign owners to unresolved action items.",
@@ -3124,7 +3124,7 @@
       },
       "form": {
         "createTitle": "Create continuity plan",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Category",
         "criticality": "Criticality level",
@@ -3178,7 +3178,7 @@
         "customContinuityArea": "Custom Continuity Area"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Active",
         "underReview": "Under Review",
         "testing": "Testing",
@@ -3187,7 +3187,7 @@
       "criticality": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "missionCritical": "Mission Critical"
       },
       "frequencies": {
@@ -3259,7 +3259,7 @@
       },
       "form": {
         "createTitle": "Record learning",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Category",
         "impact": "Impact level",
@@ -3270,7 +3270,7 @@
       "card": {
         "submittedBy": "Submitted by",
         "owner": "Owner",
-        "impact": "Impact",
+        "impact": "Вплив",
         "dateIdentified": "Date identified",
         "dateImplemented": "Date implemented",
         "view": "View"
@@ -3377,7 +3377,7 @@
       },
       "form": {
         "createTitle": "Create capacity review",
-        "title": "Title",
+        "title": "Назва",
         "team": "Team",
         "category": "Category",
         "currentUtilization": "Current utilization (%)",
@@ -3433,7 +3433,7 @@
         "veryLow": "Very Low",
         "balanced": "Balanced",
         "elevated": "Elevated",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "trends": {
@@ -3489,7 +3489,7 @@
       },
       "form": {
         "createTitle": "Record success initiative",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Category",
         "valueLevel": "Value level",
@@ -3604,7 +3604,7 @@
       },
       "form": {
         "createTitle": "Create strategic initiative",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Strategic category",
         "importance": "Strategic importance",
@@ -3732,7 +3732,7 @@
       },
       "matrix": {
         "title": "Prioritization matrix",
-        "impact": "Impact",
+        "impact": "Вплив",
         "effort": "Effort",
         "quickWins": "Quick Wins",
         "majorProjects": "Major Projects",
@@ -3741,7 +3741,7 @@
       },
       "form": {
         "createTitle": "Create prioritization item",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "category": "Category",
         "dueDate": "Due date",
@@ -3753,7 +3753,7 @@
         "owner": "Owner",
         "sponsor": "Executive sponsor",
         "alignment": "Strategic alignment",
-        "impact": "Impact",
+        "impact": "Вплив",
         "urgency": "Urgency",
         "composite": "Composite score",
         "quadrant": "Matrix quadrant",
@@ -3763,7 +3763,7 @@
         "overview": "Initiative overview",
         "scoringBreakdown": "Scoring breakdown",
         "strategicAlignment": "Strategic alignment",
-        "impact": "Impact",
+        "impact": "Вплив",
         "urgency": "Urgency",
         "effort": "Effort estimate",
         "capacity": "Capacity requirement",
@@ -3859,7 +3859,7 @@
       },
       "form": {
         "createTitle": "Create commitment",
-        "title": "Title",
+        "title": "Назва",
         "description": "Description",
         "type": "Commitment type",
         "recipient": "Commitment recipient",
@@ -3928,7 +3928,7 @@
       "priorities": {
         "low": "Low",
         "medium": "Medium",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "recommendations": {
@@ -4246,7 +4246,7 @@
       "title": "Робочий простір успіху клієнтів",
       "subtitle": "Плануйте ініціативи впровадження, відстежуйте вимірювані результати та зміцнюйте довгострокову цінність Aipify в усій організації.",
       "loading": "Aipify переглядає робочий простір успіху клієнтів вашої організації…",
-      "principle": "Aipify provides recommendations and insights — organizations remain responsible for implementation.",
+      "principle": "Aipify надає рекомендації та висновки — організації залишаються відповідальними за впровадження.",
       "emptyTitle": "Your customer success journey has not started yet.",
       "emptyBody": "Aipify helps organizations continuously improve and maximize business value.",
       "emptyCta": "Почати шлях успіху",
@@ -4301,7 +4301,7 @@
         "highEngagement": "Команди з високою залученістю",
         "requiringSupport": "Teams requiring support",
         "trainingOpportunities": "Training opportunities",
-        "securityRecommendations": "Security recommendations"
+        "securityRecommendations": "Рекомендації з безпеки"
       },
       "timeline": {
         "title": "Хронологія успіху"
@@ -4370,7 +4370,7 @@
         "trainingParticipation": "Training participation",
         "supportInteractions": "Support interactions",
         "adoptionProgress": "Прогрес впровадження",
-        "securityCompletion": "Security completion",
+        "securityCompletion": "Завершеність безпеки",
         "integrationActivity": "Integration activity",
         "recommendationCompletion": "Recommendation completion"
       },
@@ -4841,7 +4841,7 @@
         "risk": "Risk",
         "strategic": "Strategic",
         "success": "Success",
-        "capacity": "Capacity",
+        "capacity": "Потужність",
         "resilience": "Resilience"
       },
       "recommendations": {
@@ -4993,7 +4993,7 @@
         "savedRecommendations": "Saved Recommendations",
         "recentlyViewed": "Recently Viewed Recommendations",
         "operationalCategories": "Operational Categories Covered",
-        "comparePacks": "Compare"
+        "comparePacks": "Порівняти"
       },
       "card": {
         "confidenceScore": "Confidence score",
@@ -5587,7 +5587,7 @@
       },
       "statuses": {
         "recommended": "Recommended",
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Active",
         "paused": "Paused",
         "requiresReview": "Requires review",
@@ -5716,7 +5716,7 @@
         "quarterly": "Quarterly",
         "semiAnnually": "Semi-annually",
         "annually": "Annually",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "recommendations": {
         "assignPrimaryOwner": "Assign a primary owner",
@@ -5833,12 +5833,12 @@
         "quarterly": "Quarterly",
         "semiAnnually": "Semi-annually",
         "annually": "Annually",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "priorityLevels": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "recommendations": {
@@ -6090,7 +6090,7 @@
       "priorityLevels": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "recommendations": {
@@ -6208,7 +6208,7 @@
       "impactLevels": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "reviewStatuses": {
@@ -6286,7 +6286,7 @@
       },
       "card": {
         "category": "Category",
-        "scenarioType": "Type",
+        "scenarioType": "Тип",
         "planningStatus": "Status",
         "timeHorizon": "Time horizon",
         "lastSimulated": "Last simulated",
@@ -6313,8 +6313,8 @@
       "categories": {
         "strategic": "Strategic",
         "operational": "Operational",
-        "capacity": "Capacity",
-        "market": "Market",
+        "capacity": "Потужність",
+        "market": "Ринок",
         "governance": "Governance",
         "risk": "Risk"
       },
@@ -6322,10 +6322,10 @@
         "bestCase": "Best case",
         "expected": "Expected",
         "challenging": "Challenging",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "planningStatuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Active",
         "simulated": "Simulated",
         "reviewed": "Reviewed",
@@ -6448,7 +6448,7 @@
       "strategicPriorities": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "strategic": "Strategic"
       },
       "timeHorizons": {
@@ -6591,31 +6591,31 @@
       "strategicPriorities": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "strategic": "Strategic"
       },
       "estimatedImpacts": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "transformational": "Transformational"
       },
       "estimatedComplexities": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "veryHigh": "Very High"
       },
       "orgReadiness": {
         "notReady": "Not Ready",
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High"
+        "high": "Високий"
       },
       "reviewPriorities": {
         "low": "Low",
         "normal": "Normal",
-        "high": "High",
+        "high": "Високий",
         "immediate": "Immediate"
       },
       "timeHorizons": {
@@ -6748,7 +6748,7 @@
       "confidenceLevels": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High"
+        "high": "Високий"
       },
       "trendDirections": {
         "improving": "Improving",
@@ -6994,7 +6994,7 @@
         "from": "From",
         "to": "To",
         "type": "Dependency type",
-        "strength": "Strength",
+        "strength": "Сила",
         "riskLevel": "Risk level",
         "owner": "Owner",
         "recommendedReview": "Recommended review"
@@ -7053,20 +7053,20 @@
       "dependencyStrengths": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "riskLevels": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "collaborationTypes": {
         "strong": "Strong",
         "emerging": "Emerging",
         "weak": "Weak",
-        "gap": "Gap"
+        "gap": "Прогалина"
       },
       "healthStatuses": {
         "healthy": "Healthy",
@@ -7085,13 +7085,13 @@
       "frictionSeverities": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "priorities": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "critical": "Critical"
       },
       "reviewStatuses": {
@@ -7206,7 +7206,7 @@
       },
       "priorityLevels": {
         "critical": "Critical",
-        "high": "High",
+        "high": "Високий",
         "medium": "Medium",
         "low": "Low"
       },
@@ -7359,7 +7359,7 @@
         "enterpriseTransformation": "Enterprise Transformation"
       },
       "statuses": {
-        "draft": "Draft",
+        "draft": "Чернетка",
         "active": "Active",
         "underReview": "Under review",
         "onTrack": "On track",
@@ -7372,12 +7372,12 @@
         "threeYears": "3 Years",
         "fiveYears": "5 Years",
         "tenYears": "10 Years",
-        "custom": "Custom"
+        "custom": "Власний"
       },
       "priorities": {
         "low": "Low",
         "moderate": "Moderate",
-        "high": "High",
+        "high": "Високий",
         "strategic": "Strategic"
       },
       "milestoneStatuses": {
