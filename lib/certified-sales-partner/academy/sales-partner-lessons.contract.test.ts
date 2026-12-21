@@ -23,12 +23,15 @@ test("Sales Partner lessons stay seller-facing and keep stable ids", () => {
     for (const term of FORBIDDEN) {
       assert.equal(blob.includes(term), false, `${lesson.id} still contains ${term}`);
     }
+    assert.equal(blob.includes("Buddy Web"), false, `${lesson.id} still uses Buddy Web`);
+    assert.equal(blob.includes("Buddy Business"), false, `${lesson.id} still uses Buddy Business`);
   }
 });
 
 test("configured product display names never fall back to raw keys", () => {
   assert.equal(resolveConfiguredProductDisplayName("kompis_web", "no"), "Kompis Web");
-  assert.equal(resolveConfiguredProductDisplayName("kompis_bedrift", "en"), "Buddy Business");
+  assert.equal(resolveConfiguredProductDisplayName("kompis_bedrift", "en"), "Kompis Bedrift");
+  assert.equal(resolveConfiguredProductDisplayName("kompis_web", "en"), "Kompis Web");
   assert.equal(resolveConfiguredProductDisplayName("sales_partner", "en"), "Sales Partner");
   assert.equal(resolveConfiguredProductDisplayName("unknown_sku", "en"), "");
 });

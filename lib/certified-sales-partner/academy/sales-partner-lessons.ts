@@ -489,13 +489,13 @@ export const SALES_PARTNER_LESSONS: readonly CspAcademyLesson[] = [
     ),
     body: [
       L(
-        "Describe Buddy Web, Buddy Business, and Sales Partner from the published product information. Do not invent prices, features, or availability. If a fact is missing, say it is not confirmed.",
+        "Describe Kompis Web, Kompis Bedrift, and Sales Partner from the published product information. Do not invent prices, features, or availability. If a fact is missing, say it is not confirmed.",
         "Beskriv Kompis Web, Kompis Bedrift og Sales Partner ut fra publisert produktinformasjon. Ikke finn opp priser, funksjoner eller tilgjengelighet. Hvis et faktum mangler, si at det ikke er bekreftet.",
         "Beskriv Kompis Web, Kompis Bedrift och Sales Partner utifrån publicerad produktinformation. Hitta inte på priser, funktioner eller tillgänglighet. Om ett fakta saknas, säg att det inte är bekräftat.",
         "Beskriv Kompis Web, Kompis Bedrift og Sales Partner ud fra offentliggjort produktinformation. Opfind ikke priser, funktioner eller tilgængelighed. Hvis et faktum mangler, så sig, at det ikke er bekræftet.",
-        "Opisuj Buddy Web, Buddy Business i Sales Partner na podstawie opublikowanych informacji o produkcie. Nie wymyślaj cen, funkcji ani dostępności. Jeśli faktu brakuje, powiedz, że nie jest potwierdzony.",
-        "Описуйте Buddy Web, Buddy Business і Sales Partner за опублікованою інформацією про продукт. Не вигадуйте ціни, функції чи доступність. Якщо факту немає, скажіть, що його не підтверджено.",
-        "Describa Buddy Web, Buddy Business y Sales Partner a partir de la información publicada del producto. No invente precios, funciones ni disponibilidad. Si falta un dato, diga que no está confirmado.",
+        "Opisuj Kompis Web, Kompis Bedrift i Sales Partner na podstawie opublikowanych informacji o produkcie. Nie wymyślaj cen, funkcji ani dostępności. Jeśli faktu brakuje, powiedz, że nie jest potwierdzony.",
+        "Описуйте Kompis Web, Kompis Bedrift і Sales Partner за опублікованою інформацією про продукт. Не вигадуйте ціни, функції чи доступність. Якщо факту немає, скажіть, що його не підтверджено.",
+        "Describa Kompis Web, Kompis Bedrift y Sales Partner a partir de la información publicada del producto. No invente precios, funciones ni disponibilidad. Si falta un dato, diga que no está confirmado.",
       ),
     ],
   },

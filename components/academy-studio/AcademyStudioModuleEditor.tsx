@@ -206,7 +206,7 @@ export function AcademyStudioModuleEditor({ course, labels, surface, busy, onCen
           />
         </label>
         <a
-          href={surface === "app" ? "/app/settings/employee-knowledge" : "/platform/academy"}
+          href={surface === "app" ? "/app/sales-partner/products" : "/platform/sellers/products"}
           className="text-xs font-medium text-[#7C3AED]"
         >
           {labels.chapterImageLibrary ?? labels.openMaterials}

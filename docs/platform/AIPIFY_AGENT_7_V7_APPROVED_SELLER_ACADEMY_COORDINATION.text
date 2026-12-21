@@ -86,8 +86,8 @@ Certificates page now:
 
 Seller signature fallback uses the localized Kompis product name.
 
-APP i18n against origin/main 18198ebc37d5912fd41290c38ae73cc42752238e:
-  npm run validate:app-i18n:release -- --base 18198ebc37d5912fd41290c38ae73cc42752238e
+APP i18n against origin/main 364bc2988650b3386bdcbfe76cb900dfc92296e4:
+  npm run validate:app-i18n:release -- --base 364bc2988650b3386bdcbfe76cb900dfc92296e4
     PASS · 0 known missing keys · 0 new · 0 resolved
     Global APP completion: PASS
   npm run validate:app-i18n
@@ -95,6 +95,7 @@ APP i18n against origin/main 18198ebc37d5912fd41290c38ae73cc42752238e:
     potential hardcoded English placeholders remain outside this catalog change
     partnersPortal is a partners portal dictionary; the English file changed
     with the earlier catalog localization, so the official APP gate is recorded
+    touched Academy Studio Nordic status and materials labels are localized
 
 A4/QR:
   existing download and public verify contract unchanged
@@ -134,7 +135,10 @@ Ordinary code on the Academy addendum branch, not yet Production LIVE:
   Platform Academy overview uses localized product names and opens Academy Studio
   Learner course and exam headers use localized catalog titles
   Sales Partner lessons rewritten as seller training, ids preserved
+  Seller Academy lesson and exam copy uses Kompis Web and Kompis Bedrift
+  in every active locale, matching the live Academy tabs
   File upload is offered first; without a Studio storage path the image is not persisted
+  The image alternative opens the issuer product register instead of a missing media library
   Merchant exam question count is not shown as saved because Core create does not store it
   Create-time pass mark is sent; later pass-mark changes still need protected SQL
   Product on draft create is validated; Core create still persists product at publish bind
