@@ -7,7 +7,7 @@ It is not the combined V7 RESULT.
 OVERALL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 PROTECTED_SQL_APPLIED=false
-CANDIDATE_COMMIT=PENDING_RESTAMP
+CANDIDATE_COMMIT=edf0d9ad60980ad191ac7dba486d63305f5f5ecb
 
 Owner decision:
   No issuer has a fixed question count or pass mark.
