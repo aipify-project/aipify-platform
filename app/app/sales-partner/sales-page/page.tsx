@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { HomeKompisHelpButton } from "@/components/app/foundation/HomeKompisHelpButton";
 import { CopyLinkButton } from "@/components/personal-sales-page/CopyLinkButton";
 import { ShareLinkButton } from "@/components/personal-sales-page/ShareLinkButton";
+import { AipifyStatusBadge } from "@/components/ui/aipify-status-badge";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import {
@@ -11,6 +12,8 @@ import {
   resolveCspPartnerScope,
 } from "@/lib/certified-sales-partner/partner-scoped-read";
 import { evaluateSalesLinkGates } from "@/lib/certified-sales-partner/partner-overview";
+import { uniqueCspProductKeys } from "@/lib/certified-sales-partner/partner-leads-customers";
+import { cspProductDisplayName } from "@/lib/certified-sales-partner/product-catalog-display";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { buildCspPublicLinkPath, isCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
@@ -66,7 +69,7 @@ export default async function AppSalesPartnerSalesPageAlias() {
   const gate = view && productRef ? evaluateSalesLinkGates(view.overview, productRef) : null;
   const attributionLink = view?.links.find((item) => item.active && isCspLinkCode(item.code)) ?? null;
   const salesPath =
-    attributionLink?.code && gate?.allowed && productRef
+    journey.salesRightsOpen && attributionLink?.code && gate?.allowed && productRef
       ? buildCspPublicLinkPath({
           code: attributionLink.code,
           productKey: productRef,
@@ -86,6 +89,18 @@ export default async function AppSalesPartnerSalesPageAlias() {
   const personalPublicUrl = toPublicPersonalSalesUrl(personalRelative);
   const personalPublished = Boolean(personalPublicUrl);
   const approved = journey.stage === "approved_training" || journey.stage === "certified";
+  const publicAccessOpen = Boolean(
+    personalPublished && personalPublicUrl && personalRelative && journey.salesRightsOpen,
+  );
+  const previewSellerName = view?.overview.displayName || journey.fullName;
+  const previewProductNames = uniqueCspProductKeys(view?.overview.products ?? [])
+    .map((key) => cspProductDisplayName(key, locale))
+    .filter((name): name is string => Boolean(name));
+  const lockedNext = journey.salesRightsOpen
+    ? t(`${ns}.landingPreviewNextPublish`)
+    : approved
+      ? t(`${ns}.landingPreviewNextApproved`)
+      : t(`${ns}.landingPreviewNextPending`);
   let potentialCustomers: number | null = null;
   if (user) {
     const scope = await resolveCspPartnerScope(user.id);
@@ -127,9 +142,24 @@ export default async function AppSalesPartnerSalesPageAlias() {
           <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
         ) : null}
 
-        {personalPublished && personalPublicUrl && personalRelative ? (
+        {publicAccessOpen && personalPublicUrl && personalRelative ? (
           <div className="mt-5 space-y-2 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4">
-            <h2 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{t(`${ns}.landingPersonal`)}</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{t(`${ns}.landingPersonal`)}</h2>
+              <AipifyStatusBadge kind="completed" label={t(`${ns}.landingPublicationOpen`)} />
+            </div>
+            {previewSellerName ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {t(`${ns}.landingPreviewSeller`)}: {previewSellerName}
+              </p>
+            ) : null}
+            {previewProductNames.length > 0 ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {t(`${ns}.landingPreviewProducts`)}: {previewProductNames.join(", ")}
+              </p>
+            ) : view ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingPreviewNoProducts`)}</p>
+            ) : null}
             <p className="break-all text-sm">{personalPublicUrl}</p>
             <div className="flex flex-wrap gap-2">
               <CopyLinkButton value={personalPublicUrl} copyLabel={t(`${ns}.landingCopy`)} copiedLabel={t(`${ns}.landingCopied`)} />
@@ -139,12 +169,31 @@ export default async function AppSalesPartnerSalesPageAlias() {
               </Link>
             </div>
           </div>
-        ) : view && gate?.allowed ? (
+        ) : (
           <div className="mt-5 space-y-2 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4">
-            <h2 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{t(`${ns}.landingPersonal`)}</h2>
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <h2 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{t(`${ns}.landingLockedTitle`)}</h2>
+              <AipifyStatusBadge kind="waiting" label={t(`${ns}.landingPublicationClosed`)} />
+            </div>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingLockedBody`)}</p>
+            {previewSellerName ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {t(`${ns}.landingPreviewSeller`)}: {previewSellerName}
+              </p>
+            ) : null}
+            {previewProductNames.length > 0 ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {t(`${ns}.landingPreviewProducts`)}: {previewProductNames.join(", ")}
+              </p>
+            ) : view ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingPreviewNoProducts`)}</p>
+            ) : null}
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{lockedNext}</p>
+            {view && journey.salesRightsOpen && !personalPublished ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
+            ) : null}
           </div>
-        ) : null}
+        )}
 
         {salesPath ? (
           <div className="mt-4 space-y-2 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4">
