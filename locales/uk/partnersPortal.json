@@ -640,9 +640,9 @@
       "signatureIntro": "Професійний підпис із фото, значком Certified Aipify Sales Partner, брендингом Aipify та особистим посиланням для продажів, коли сертифікація активна.",
       "signatureLockedNote": "Значок, логотип і твердження про сертифікацію належать системі. Фото та посилання беруться з вашого схваленого акаунта.",
       "signatureBadgeActive": "Значок активний для Kompis Web",
-      "signatureBadgeInactive": "Badge appears after you pass and your partner account stays approved.",
-      "signatureCopyHtml": "Copy HTML",
-      "signatureCopied": "Copied",
+      "signatureBadgeInactive": "Значок з’являється після успішного складання, коли обліковий запис партнера залишається схваленим.",
+      "signatureCopyHtml": "Копіювати HTML",
+      "signatureCopied": "Скопійовано",
       "signatureCopyText": "Копіювати текст",
       "signatureCopyLink": "Копіювати особисте посилання",
       "signatureMissing": "Складіть сертифікацію, збережіть схвалений статус партнера та створіть активне посилання перед використанням живого підпису."
