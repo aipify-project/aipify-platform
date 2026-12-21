@@ -18,6 +18,91 @@ function finiteNumber(value: unknown): number | null {
   return null;
 }
 
+const PENDING_SALE_STATUSES = new Set([
+  "registered_awaiting_second_payment",
+  "pending_possible",
+]);
+const EARNED_SALE_STATUSES = new Set([
+  "earned",
+  "approved_for_payout",
+  "queued_for_payout",
+  "paid",
+]);
+const PAYABLE_SALE_STATUSES = new Set(["approved_for_payout", "queued_for_payout"]);
+
+function saleCurrency(row: Record<string, unknown>): string | null {
+  const raw = row.snapshot_currency ?? row.snapshotCurrency;
+  return typeof raw === "string" && /^[A-Z]{3}$/.test(raw.trim()) ? raw.trim() : null;
+}
+
+/**
+ * Live `csp_list_qualified_sales` returns sale rows without stats.
+ * Sum snapshot amounts by Core status. Mixed currency or a missing amount
+ * leaves the money figures unverified instead of inventing a total.
+ */
+function deriveCommissionFromSaleRows(salesRows: unknown[]): {
+  pendingCommission: number | null;
+  earnedCommission: number | null;
+  payableCommission: number | null;
+  currency: string | null;
+} {
+  if (salesRows.length === 0) {
+    return {
+      pendingCommission: 0,
+      earnedCommission: 0,
+      payableCommission: 0,
+      currency: null,
+    };
+  }
+
+  let pending = 0;
+  let earned = 0;
+  let payable = 0;
+  let currency: string | null = null;
+
+  for (const item of salesRows) {
+    const row = asRecord(item);
+    if (!row) {
+      return {
+        pendingCommission: null,
+        earnedCommission: null,
+        payableCommission: null,
+        currency: null,
+      };
+    }
+    const status = typeof row.status === "string" ? row.status.trim() : "";
+    const amount = finiteNumber(row.snapshot_amount ?? row.snapshotAmount);
+    const rowCurrency = saleCurrency(row);
+    if (!status || amount == null || rowCurrency == null) {
+      return {
+        pendingCommission: null,
+        earnedCommission: null,
+        payableCommission: null,
+        currency: null,
+      };
+    }
+    if (currency && currency !== rowCurrency) {
+      return {
+        pendingCommission: null,
+        earnedCommission: null,
+        payableCommission: null,
+        currency: null,
+      };
+    }
+    currency = rowCurrency;
+    if (PENDING_SALE_STATUSES.has(status)) pending += amount;
+    if (EARNED_SALE_STATUSES.has(status)) earned += amount;
+    if (PAYABLE_SALE_STATUSES.has(status)) payable += amount;
+  }
+
+  return {
+    pendingCommission: pending,
+    earnedCommission: earned,
+    payableCommission: payable,
+    currency,
+  };
+}
+
 /**
  * Present existing Core partner economy figures — never recompute commission rules in APP.
  * Fail-closed when partner identity is missing or Core economy payload is unavailable.
@@ -106,13 +191,18 @@ export function buildWorkspacePartnerSummary(input: {
   const registeredSales =
     finiteNumber(stats.registered_sales) ??
     (salesRows ? salesRows.length : null);
-  const pendingCommission = finiteNumber(stats.pending_commissions);
-  const earnedCommission = finiteNumber(stats.earned_commissions);
-  const payableCommission = finiteNumber(stats.payable_commissions);
-  const currency =
+  const derived = salesRows ? deriveCommissionFromSaleRows(salesRows) : null;
+  const pendingCommission =
+    finiteNumber(stats.pending_commissions) ?? derived?.pendingCommission ?? null;
+  const earnedCommission =
+    finiteNumber(stats.earned_commissions) ?? derived?.earnedCommission ?? null;
+  const payableCommission =
+    finiteNumber(stats.payable_commissions) ?? derived?.payableCommission ?? null;
+  const statsCurrency =
     typeof stats.currency === "string" && /^[A-Z]{3}$/.test(stats.currency.trim())
       ? stats.currency.trim()
       : null;
+  const currency = statsCurrency ?? derived?.currency ?? null;
 
   const hasAnyFigure =
     registeredSales != null ||
