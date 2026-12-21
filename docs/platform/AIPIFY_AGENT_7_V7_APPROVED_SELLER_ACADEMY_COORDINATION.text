@@ -194,7 +194,8 @@ Readonly Production recheck after #1366 LIVE:
   no Production course, exam, certificate, or upload write was performed
 
 CANONICAL_ACADEMY_CORE_REUSED=PASS
-PLATFORM_STUDIO_FULL_ADMIN=PARTIAL
+PLATFORM_STUDIO_FULL_ADMIN=PARTIAL until PACK C adoption is applied and the three seller courses are administrable in Studio
+PLATFORM_STUDIO_EMPTY_LIST_CAUSE=seller catalog and Studio currently read different Core tables; Studio has no linked rows for the three published platform courses
 MERCHANT_STUDIO_FULL_ADMIN=PARTIAL
 PRODUCT_FIRST_PLATFORM_AND_MERCHANT=PASS in ordinary Production LIVE code, owner visual QA pending
 OWN_PRODUCT_REGISTER_LINK=PASS in ordinary code
@@ -208,7 +209,7 @@ PERSISTENCE_AND_READBACK=PARTIAL
 ALL_THREE_PRODUCT_COURSES_CONTENT_READY=PARTIAL until Production content publish YES
 A4_QR_CERT_AND_SIGNATURE=PARTIAL
 IMAGE_UPLOAD_LIBRARY_URL=PARTIAL, ordinary upload route ready, private bucket needs protected YES
-MEDIA_STORAGE_AND_ACCESS=PARTIAL, combined Core and media YES pack prepared and not applied
+MEDIA_STORAGE_AND_ACCESS=PARTIAL, combined Core, media, and catalog-adoption YES pack prepared and not applied
 GLC_DYNAMIC_NEW_LOCALE=PARTIAL with Agent 3
 COURSE_TRANSLATION_REVIEW_VERSION=PARTIAL
 CONTEXTUAL_KOMPIS_AND_KNOWLEDGE=PARTIAL with Agent 3

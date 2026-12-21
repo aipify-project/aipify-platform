@@ -32,6 +32,10 @@ import {
   loadLiveAcademyExamRules,
   resolvePublishedPassScore,
 } from "@/lib/certified-sales-partner/academy/live-exam-rules";
+import {
+  loadCompletePlatformCoreExam,
+  loadPlatformCoreAnswerKey,
+} from "@/lib/certified-sales-partner/academy/platform-core-exam";
 import { loadCallerPassedCertificate } from "@/lib/certified-sales-partner/academy/caller-certificate";
 import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
 import { deliverCspOnboardingEmailThrottled } from "@/lib/certified-sales-partner/onboarding-email";
@@ -306,12 +310,28 @@ export async function POST(request: Request) {
       (await resolveCoreAcademyCourseId(product.config.courseKey)) ??
       (typeof body.course_id === "string" && UUID_PATTERN.test(body.course_id) ? body.course_id : null);
 
-    // 1) Server-only local answer key for the exam variant (never Core fasit RPC).
+    // 1) Prefer complete Core keys when the published bank has prompts; otherwise keep the current issued key.
     let answerKey: Record<string, string>;
-    try {
-      answerKey = getAnswerKeyForQuestions(examQuestionIds, product.productId);
-    } catch {
-      return NextResponse.json({ error: "answer_key_unavailable", kompis_help: kompis }, { status: 503 });
+    const coreExam = courseId
+      ? await loadCompletePlatformCoreExam({
+          courseKey: product.config.courseKey,
+          productKey: product.productId,
+          locale: typeof body.locale === "string" ? body.locale : "en",
+          expectedBankSize: product.bank.length,
+        })
+      : null;
+    const coreKey =
+      coreExam != null
+        ? await loadPlatformCoreAnswerKey(coreExam.courseId, product.productId, examQuestionIds)
+        : null;
+    if (coreKey) {
+      answerKey = coreKey;
+    } else {
+      try {
+        answerKey = getAnswerKeyForQuestions(examQuestionIds, product.productId);
+      } catch {
+        return NextResponse.json({ error: "answer_key_unavailable", kompis_help: kompis }, { status: 503 });
+      }
     }
 
     // 2) Always server-score against the full exam (unanswered counts wrong).

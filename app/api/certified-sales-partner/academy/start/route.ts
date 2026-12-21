@@ -20,6 +20,10 @@ import {
   loadLiveAcademyExamRules,
   resolvePublishedPassScore,
 } from "@/lib/certified-sales-partner/academy/live-exam-rules";
+import {
+  loadCompletePlatformCoreExam,
+  publicQuestionsForIssuedIds,
+} from "@/lib/certified-sales-partner/academy/platform-core-exam";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
 
@@ -260,9 +264,29 @@ export async function POST(request: Request) {
     const shuffleSeed = product.config.shuffleOptions
       ? `${issuedVariantId}:${attemptIndex}:${examMode}`
       : null;
-    const questions = buildPublicExamQuestions(issuedQuestionIds, product.bank, locale, {
-      shuffleOptionsSeed: shuffleSeed,
+    const coreExam = await loadCompletePlatformCoreExam({
+      courseKey: product.config.courseKey,
+      productKey: product.productId,
+      locale,
+      expectedBankSize: product.bank.length,
     });
+    const coreIssued = coreExam
+      ? publicQuestionsForIssuedIds(coreExam.questions, issuedQuestionIds)
+      : null;
+    const questions = coreIssued
+      ? coreIssued.map((row) => {
+          const source = product.bank.find((item) => item.id === row.id);
+          return {
+            id: row.id,
+            difficulty: source?.difficulty ?? "medium",
+            lessonId: source?.lessonId ?? "",
+            question: row.prompt,
+            options: row.options,
+          };
+        })
+      : buildPublicExamQuestions(issuedQuestionIds, product.bank, locale, {
+          shuffleOptionsSeed: shuffleSeed,
+        });
 
     return NextResponse.json({
       course_key: product.config.courseKey,

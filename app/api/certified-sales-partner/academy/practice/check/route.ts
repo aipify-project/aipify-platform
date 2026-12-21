@@ -4,7 +4,9 @@ import { checkPracticeAnswer } from "@/lib/certified-sales-partner/academy/pract
 import { getExamKompisLockForUser } from "@/lib/certified-sales-partner/academy/exam-kompis-lock-server";
 import { requireCspAcademyApiAccess } from "@/lib/certified-sales-partner/academy/api-access";
 import { resolveAuthorizedCompanyCourse } from "@/lib/certified-sales-partner/academy/company-exam";
-import { checkCorePracticeAnswer } from "@/lib/certified-sales-partner/academy/core-question-bank";
+import { checkCorePracticeAnswer, loadPublishedCoreCourse } from "@/lib/certified-sales-partner/academy/core-question-bank";
+import { loadCompletePlatformCoreExam } from "@/lib/certified-sales-partner/academy/platform-core-exam";
+import { localQuestionIdToCorePosition } from "@/lib/certified-sales-partner/academy/core-mapping";
 import { isCompanyAcademyProductKey } from "@/lib/certified-sales-partner/academy/product-key";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -104,6 +106,36 @@ export async function POST(request: Request) {
       locale = isLocale(resolved) ? resolved : DEFAULT_LOCALE;
     } else {
       return NextResponse.json({ error: "invalid_locale" }, { status: 400 });
+    }
+
+    const coreExam = await loadCompletePlatformCoreExam({
+      courseKey: product.config.courseKey,
+      productKey: product.productId,
+      locale,
+      expectedBankSize: product.bank.length,
+    });
+    if (coreExam) {
+      const position = localQuestionIdToCorePosition(body.question_id);
+      const coreCourse = await loadPublishedCoreCourse({ courseKey: product.config.courseKey });
+      if (!coreCourse || position == null) {
+        return NextResponse.json({ error: "unknown_question" }, { status: 400 });
+      }
+      const coreResult = await checkCorePracticeAnswer({
+        courseId: coreCourse.id,
+        questionId: `cq_${String(position).padStart(2, "0")}`,
+        selectedOptionId: body.selected_option_id,
+      });
+      if ("error" in coreResult) {
+        return NextResponse.json({ error: coreResult.error }, { status: 400 });
+      }
+      return NextResponse.json({
+        mode: "practice",
+        correct: coreResult.correct,
+        correct_option_id: coreResult.correctOptionId,
+        explanation: "",
+        source_ref: null,
+        issues_certificate: false,
+      });
     }
 
     const result = checkPracticeAnswer({
