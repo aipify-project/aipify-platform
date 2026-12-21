@@ -86,8 +86,11 @@ Certificates page now:
 
 Seller signature fallback uses the localized Kompis product name.
 
-APP i18n against origin/main 364bc2988650b3386bdcbfe76cb900dfc92296e4:
-  npm run validate:app-i18n:release -- --base 364bc2988650b3386bdcbfe76cb900dfc92296e4
+This addendum is updated onto current main
+8c78c805b2a7b125e522b5bef7cbcad91aeb9bd9 by merge, without rebase.
+
+APP i18n against origin/main 8c78c805b2a7b125e522b5bef7cbcad91aeb9bd9:
+  npm run validate:app-i18n:release -- --base 8c78c805b2a7b125e522b5bef7cbcad91aeb9bd9
     PASS · 0 known missing keys · 0 new · 0 resolved
     Global APP completion: PASS
   npm run validate:app-i18n
