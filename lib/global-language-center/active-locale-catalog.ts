@@ -100,6 +100,17 @@ export function listActiveLocaleIds(options?: LocaleRegistryOptions): string[] {
   return listActiveLocaleCatalogOptions(options).map((row) => row.id);
 }
 
+/** Durable GLC sources only. Bootstrap fallback is not dynamic language control. */
+export function isDynamicActiveLocaleCatalogSource(
+  source: string | null | undefined,
+): boolean {
+  return (
+    source === "language_center_bundle" ||
+    source === "customer_active_rpc" ||
+    source === "durable_catalog"
+  );
+}
+
 export function parseLanguageDefinitionRow(raw: unknown): MetadataLocaleInput | null {
   if (!raw || typeof raw !== "object") return null;
   const row = raw as Record<string, unknown>;

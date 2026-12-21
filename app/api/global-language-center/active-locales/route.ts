@@ -18,8 +18,9 @@ export async function GET() {
       {
         languages: loaded.languageIds,
         locales: loaded.locales,
-        source: "global_language_center",
+        source: loaded.dynamicCatalog ? "global_language_center" : "bootstrap_fallback",
         catalog_source: loaded.source,
+        dynamic_catalog: loaded.dynamicCatalog,
       },
       { headers: NO_STORE },
     );
