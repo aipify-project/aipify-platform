@@ -231,7 +231,7 @@ Design changes:
   Kompis help opens in place.
 
 Verification:
-  origin/main d4858027d82b71bddc53da64ab8d7030078cfe8e
+  origin/main ebfabfce07c47f4be6876395070cfcc4cdb32eb0
   Pull request https://github.com/aipify-project/aipify-platform/pull/1461
   tsc --noEmit PASS
   owner-qa-design-v2, exam-rules, studio-media, v6-functional-closure contract tests PASS
