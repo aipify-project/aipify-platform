@@ -165,9 +165,16 @@ Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Kn
 Partner catalog, product media, Knowledge Center video, and approved product-content parse keep the requested or session locale and fail closed when that locale is missing. Later Agent 1 pending-seller help and public sales locale fallback on main stay intact.
 
 #1432 LIVE
-Merge 73ba0317e262de61c2332091f0c375160960e9ca is Production-ready on both Vercel projects: aipify-platform Ready dpl_AE4ezbHH1GimrwTJMiiKNVUJv9Z2 aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_CQMgHDM49Etf1N4TbX8FVy9DJ8ev aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Merge 73ba0317e262de61c2332091f0c375160960e9ca is contained in later Production-ready main SHA e8a269da1f078231bdb00090196bd6f4f7c8b527.
+Both Vercel projects completed on the #1432 merge: aipify-platform Ready dpl_AE4ezbHH1GimrwTJMiiKNVUJv9Z2 aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_CQMgHDM49Etf1N4TbX8FVy9DJ8ev aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
 Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list and article 401; support assistant search 401; seller help 307 to login.
 APP Knowledge Center list and article reads keep a present requested or session locale and fail closed when that locale is missing.
+
+#1436 LIVE
+Merge e8a269da1f078231bdb00090196bd6f4f7c8b527 is Production-ready on both Vercel projects: aipify-platform Ready dpl_FWz2RVUPQETP49QLHqWQxhU3S2kb aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_4A8MWHtxik1UCshhDNNEnAzUzFAM aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list and article 401; support assistant search 401 including locale=es; seller help, support requests, and knowledge 307 to login.
+APP support assistant search keeps Spanish as Spanish. Knowledge Center list and article reads map regional language tags and mark a missing translation. Later Agent 1 Knowledge Center regional mapping on main stays intact.
+Knowledge Center marks a regional article locale as present when it matches the requested language. Support, store, pack knowledge, marketplace, knowledge videos, knowledge search, Email Studio, and public support intake map regional tags and fail closed when a requested locale has no copy. Customer service tells the customer when an active subscription is required and opens License center.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

@@ -7,6 +7,7 @@ import {
 } from "@/lib/tenant/app-portal-route-access";
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { resolveEmailStudioWorkingLocale } from "@/lib/email-studio/working-locale";
 import { createClient } from "@/lib/supabase/server";
 import type { EmailStudioDraft } from "@/lib/email-studio/types";
 import {
@@ -85,10 +86,16 @@ export async function GET(request: Request) {
 
     const url = new URL(request.url);
     const templateKey = (url.searchParams.get("templateKey") ?? "").trim();
-    const locale = (url.searchParams.get("locale") ?? "").trim() || (await getLocale());
+    const locale = resolveEmailStudioWorkingLocale(
+      url.searchParams.get("locale"),
+      await getLocale(),
+    );
     const history = url.searchParams.get("history") === "1";
     if (!templateKey) {
       return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+    }
+    if (!locale) {
+      return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400 });
     }
 
     if (history) {
@@ -172,10 +179,14 @@ export async function POST(request: Request) {
       if (!body.draft) {
         return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
       }
+      const locale = resolveEmailStudioWorkingLocale(body.draft.locale, await getLocale());
+      if (!locale) {
+        return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400 });
+      }
       const saved = await saveEmailStudioDraft({
         organizationId: access.organizationId,
         userId: access.user.id,
-        draft: body.draft,
+        draft: { ...body.draft, locale },
         expectedRevision: body.expectedRevision ?? body.draft.revision,
       });
       if (!saved.ok) {
@@ -190,13 +201,19 @@ export async function POST(request: Request) {
 
     if (action === "activate") {
       const templateKey = typeof body.templateKey === "string" ? body.templateKey.trim() : body.draft?.templateKey;
-      const locale = typeof body.locale === "string" ? body.locale.trim() : body.draft?.locale;
+      const locale = resolveEmailStudioWorkingLocale(
+        typeof body.locale === "string" ? body.locale : body.draft?.locale,
+        await getLocale(),
+      );
       const expectedRevision =
         typeof body.expectedRevision === "string"
           ? body.expectedRevision
           : body.draft?.revision;
-      if (!templateKey || !locale || !expectedRevision || !body.draft) {
+      if (!templateKey || !expectedRevision || !body.draft) {
         return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      if (!locale) {
+        return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400 });
       }
       const validation = validateEmailStudioActivation(body.draft);
       if (!validation.ok) {
@@ -261,10 +278,14 @@ export async function POST(request: Request) {
         | "more_personal"
         | "shorter"
         | "propose_subject";
-      const targetLocale =
-        (typeof body.draft?.locale === "string" && body.draft.locale.trim()) ||
-        (typeof body.locale === "string" && body.locale.trim()) ||
-        (await getLocale());
+      const targetLocale = resolveEmailStudioWorkingLocale(
+        (typeof body.draft?.locale === "string" && body.draft.locale) ||
+          (typeof body.locale === "string" ? body.locale : ""),
+        await getLocale(),
+      );
+      if (!targetLocale) {
+        return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400 });
+      }
 
       if (isEmailStudioKompisPaidRuntimeActivated()) {
         const paid = await completeEmailStudioKompisPaidAssist({
@@ -315,12 +336,15 @@ export async function POST(request: Request) {
 
     if (action === "restore") {
       const templateKey = typeof body.templateKey === "string" ? body.templateKey.trim() : "";
-      const locale =
-        typeof body.locale === "string" && body.locale.trim()
-          ? body.locale.trim()
-          : await getLocale();
+      const locale = resolveEmailStudioWorkingLocale(
+        typeof body.locale === "string" ? body.locale : "",
+        await getLocale(),
+      );
       if (!templateKey) {
         return NextResponse.json({ ok: false, reason: "invalid_input" }, { status: 400 });
+      }
+      if (!locale) {
+        return NextResponse.json({ ok: false, reason: "missing_locale_copy" }, { status: 400 });
       }
       const restored = await restoreEmailStudioOriginal({
         organizationId: access.organizationId,

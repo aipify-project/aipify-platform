@@ -10,6 +10,7 @@ import {
 } from "@/lib/platform-kompis-knowledge-video";
 import { resolvePlatformKompisAskAccess } from "@/lib/platform-kompis/resolve-ask-access";
 import { buildPlatformKompisScope, type PlatformKompisWorkspace } from "@/lib/platform-kompis/scope";
+import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
@@ -41,10 +42,10 @@ export async function POST(request: NextRequest) {
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     const videoId = typeof body?.video_id === "string" ? body.video_id : "";
     const workspaceParam = typeof body?.workspace === "string" ? body.workspace : "app";
-    const locale =
-      typeof body?.locale === "string" && body.locale.trim()
-        ? body.locale.trim()
-        : await getLocale();
+    const requestedRaw = typeof body?.locale === "string" ? body.locale.trim() : "";
+    const locale = requestedRaw
+      ? matchCustomerActiveLocale(requestedRaw)
+      : matchCustomerActiveLocale(await getLocale());
     if (!locale) {
       return NextResponse.json({ ok: false, error: "missing_locale_copy" }, { status: 400 });
     }
