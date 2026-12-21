@@ -144,7 +144,17 @@ assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commission
 assert.match(read("app/app/sales-partner/messages/page.tsx"), /messagesNotReadyBody/);
 assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceNotReadyBody/);
 assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceSuspendedTitle/);
+assert.match(read("lib/app/render-app-seller-section.tsx"), /workspaceApplyCta/);
+assert.match(read("lib/app/render-app-seller-section.tsx"), /workspacePendingReviewTitle/);
 assert.doesNotMatch(read("lib/app/render-app-seller-section.tsx"), /Partner area/);
+assert.match(read("app/app/sales-partner/leads/page.tsx"), /leadsPrivacyNote/);
+assert.match(read("app/app/sales-partner/customers/page.tsx"), /customersConfirmedCol/);
+assert.match(read("app/app/sales-partner/customers/page.tsx"), /customersPeriodsCol/);
+assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /salesPeriodsCol/);
+assert.match(read("app/app/sales-partner/links/page.tsx"), /linksFailClosed/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsPayoutTitle/);
+assert.match(read("app/app/sales-partner/commissions/page.tsx"), /commissionsSettlementsIntro/);
+assert.doesNotMatch(read("app/app/sales-partner/customers/page.tsx"), /First payment confirmed/);
 assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactAccountCategory/);
 assert.doesNotMatch(read("app/app/sales-partner/help/page.tsx"), /@\/app\/partners\//);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /renderAppSellerSection/);

@@ -27,6 +27,8 @@ export default async function SalesPartnerPipelinePage() {
       labels.noMatchTitle = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesNoMatchTitle");
       labels.noMatchBody = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesNoMatchBody");
       labels.clearFilters = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesClearFilters");
+      labels.periodsCol = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesPeriodsCol");
+      labels.loadError = tApp("customerApp.salesPartnerCommercial.approvedSeller.salesLoadError");
       return (
         <CertifiedSalesPartnerSalesPanel
           labels={labels}

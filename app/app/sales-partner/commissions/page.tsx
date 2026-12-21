@@ -62,7 +62,6 @@ export default async function SalesPartnerCommissionsPage() {
   const locale = await getLocale();
   const partnersDict = await getDictionary(locale, ["partnersPortal", "partnerSettlements"]);
   const partnersT = createTranslator(partnersDict);
-  const payoutNs = "partnersPortal.certifiedSalesPartner.settlementLinks";
   const commission = buildCommissionExperience(partnersT);
 
   return renderAppSellerSection({
@@ -105,10 +104,10 @@ export default async function SalesPartnerCommissionsPage() {
             </span>
             <div>
               <p className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">
-                {partnersT(`${payoutNs}.payoutTitle`)}
+                {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsPayoutTitle")}
               </p>
               <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">
-                {partnersT(`${payoutNs}.payoutBody`)}
+                {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsPayoutBannerBody")}
               </p>
             </div>
           </div>
@@ -117,19 +116,23 @@ export default async function SalesPartnerCommissionsPage() {
               href="/app/profile?tab=payout"
               className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#7C3AED] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6D28D9]"
             >
-              {partnersT(`${payoutNs}.editPayoutCta`)}
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsEditPayoutCta")}
             </Link>
             <Link
               href="/app/sales-partner/help/commission"
               className="inline-flex min-h-11 items-center justify-center rounded-xl border border-[color:var(--aipify-border-strong)] px-4 py-2 text-sm font-semibold text-[#7C3AED]"
             >
-              {partnersT(`${payoutNs}.howCommissionCta`)}
+              {tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsHowCta")}
             </Link>
           </div>
         </aside>
 
         <CertifiedSalesPartnerSettlementsPanel
-          labels={buildCspSettlementsLabels(t)}
+          labels={{
+            ...buildCspSettlementsLabels(t),
+            title: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsTitle"),
+            intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.commissionsSettlementsIntro"),
+          }}
           statementLabels={buildSettlementStatementLabels(partnersT)}
           locale={sectionLocale}
         />
