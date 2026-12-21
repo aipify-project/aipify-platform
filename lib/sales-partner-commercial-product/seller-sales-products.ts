@@ -7,6 +7,7 @@ import {
   buildCspPublicLinkPath,
   isCspLinkCode,
 } from "@/lib/certified-sales-partner/attribution-policy";
+import { cspProductDisplayName } from "@/lib/certified-sales-partner/product-catalog-display";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
 import {
@@ -109,6 +110,8 @@ export function resolveSellerFamilyTitle(
   productKey: string,
   locale: string,
 ): string {
+  const catalogName = cspProductDisplayName(productKey, locale);
+  if (catalogName) return catalogName;
   const entry = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === productKey);
   if (!entry) {
     return productKey.replace(/_/g, " ");
