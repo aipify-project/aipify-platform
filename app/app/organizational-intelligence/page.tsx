@@ -3,6 +3,7 @@ import { INSIGHT_SEVERITIES, INSIGHT_TYPES } from "@/lib/aipify/organizational-i
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function OrganizationalIntelligencePage() {
   const locale = await getLocale();
@@ -23,7 +24,7 @@ export default async function OrganizationalIntelligencePage() {
     critical: t("customerApp.insights.healthBands.critical"),
   };
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.insights.title"), (
     <IntelligenceInsightsPanel
       labels={{
         title: t("customerApp.insights.title"),
@@ -60,5 +61,5 @@ export default async function OrganizationalIntelligencePage() {
         },
       }}
     />
-  );
+  ));
 }

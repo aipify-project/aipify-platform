@@ -3,6 +3,7 @@ import { FRICTION_CATEGORIES, FRICTION_SCORE_LEVELS } from "@/lib/aipify/frictio
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function FrictionExecutiveReportPage() {
   const locale = await getLocale();
@@ -16,7 +17,7 @@ export default async function FrictionExecutiveReportPage() {
     FRICTION_CATEGORIES.map((c) => [c, t(`customerApp.friction.categories.${c}`)])
   );
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.friction.title"), (
     <FrictionIntelligencePanel
       executiveReport
       labels={{
@@ -52,5 +53,5 @@ export default async function FrictionExecutiveReportPage() {
         eventCount: t("customerApp.friction.eventCount"),
       }}
     />
-  );
+  ));
 }

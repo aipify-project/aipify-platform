@@ -2,13 +2,14 @@ import { AutomationExecutionsPanel } from "@/components/app/adaptive-automation/
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function AutomationExecutionsPage() {
   const locale = await getLocale();
   const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
   const t = createTranslator(dict);
 
-  return (
+  return wrapAssistantPageWithKompis(t("customerApp.automation.executions.title"), (
     <AutomationExecutionsPanel
       labels={{
         title: t("customerApp.automation.executions.title"),
@@ -27,5 +28,5 @@ export default async function AutomationExecutionsPage() {
         },
       }}
     />
-  );
+  ));
 }

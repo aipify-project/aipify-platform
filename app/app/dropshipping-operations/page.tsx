@@ -4,13 +4,14 @@ import { buildCompanionBriefingLabels } from "@/lib/app/companion-briefing-label
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function DropshippingOperationsPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "dropshippingOperations");
   const t = createTranslator(dict);
   const p = "customerApp.dropshippingOperations";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <CompanionBriefingPageIntro
         title={t(`${p}.title`)}
@@ -59,5 +60,5 @@ export default async function DropshippingOperationsPage() {
         }}
       />
     </div>
-  );
+  ));
 }

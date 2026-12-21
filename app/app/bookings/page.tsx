@@ -3,6 +3,7 @@ import { buildSchedulingOperationsLabels } from "@/lib/scheduling-operations/lab
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function BookingsPage() {
   const locale = await getLocale();
@@ -10,5 +11,8 @@ export default async function BookingsPage() {
   const t = createTranslator(dict);
   const labels = buildSchedulingOperationsLabels(t);
 
-  return <SchedulingOperationsPanel labels={labels} initialTab="bookings" />;
+  return wrapAssistantPageWithKompis(
+    labels.title,
+    <SchedulingOperationsPanel labels={labels} initialTab="bookings" />,
+  );
 }

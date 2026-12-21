@@ -2,13 +2,14 @@ import { GlobalLearningContributionsPanel } from "@/components/app/global-learni
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function GlobalLearningContributionsPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "globalLearning");
   const t = createTranslator(dict);
   const p = "customerApp.globalLearning";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.contributionsTitle`), (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t(`${p}.contributionsTitle`)}</h1>
@@ -25,5 +26,5 @@ export default async function GlobalLearningContributionsPage() {
         }}
       />
     </div>
-  );
+  ));
 }

@@ -57,7 +57,7 @@ export async function notifyCspAdminsOfNewApplication(input: {
     const { outcome } = await deliverCspOnboardingEmailThrottled({
       kind: "admin_new_application",
       to,
-      locale: input.locale ?? "en",
+      locale: input.locale ?? "",
       // Do not greet admins with the applicant name.
       vars: { reason },
       idempotencyKey: `csp-admin_new_application-${input.partnerId}-${to}`,

@@ -12,6 +12,7 @@ import {
 import { FOUNDATION_NAV_BINDINGS } from "@/lib/app-portal/foundation-nav/bindings";
 import { loadAppSoftwareCatalog } from "@/lib/product-catalog/load-app-software-catalog";
 import { buildWebsitePageStudioLabels } from "@/lib/website-page-studio/labels";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 type PageProps = {
   searchParams?: Promise<{ draftId?: string; pageId?: string }>;
@@ -55,7 +56,7 @@ export default async function WebsitePageStudioPage({ searchParams }: PageProps)
     entitled = false;
   }
 
-  return (
+  return wrapAssistantPageWithKompis(labels.title, (
     <AppHubShell
       breadcrumbLabel={common.breadcrumb}
       breadcrumb={[
@@ -84,5 +85,5 @@ export default async function WebsitePageStudioPage({ searchParams }: PageProps)
         />
       </div>
     </AppHubShell>
-  );
+  ));
 }

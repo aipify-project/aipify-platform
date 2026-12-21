@@ -2,6 +2,7 @@ import { ApprovalHumanOversightPanel } from "@/components/app/governance/Approva
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function ApprovalHumanOversightPage() {
   const locale = await getLocale();
@@ -9,7 +10,7 @@ export default async function ApprovalHumanOversightPage() {
   const t = createTranslator(dict);
   const p = "customerApp.approvalHumanOversight";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <ApprovalHumanOversightPanel
       locale={locale}
       labels={{
@@ -73,5 +74,5 @@ export default async function ApprovalHumanOversightPage() {
         privacyNote: t(`${p}.privacyNote`),
       }}
     />
-  );
+  ));
 }

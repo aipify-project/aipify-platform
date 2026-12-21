@@ -2,13 +2,14 @@ import { ProactiveCompanionEngineDashboardPanel } from "@/components/app/proacti
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function ProactiveCompanionEnginePage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "proactiveCompanionEngine");
   const t = createTranslator(dict);
   const p = "customerApp.proactiveCompanionEngine";
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t(`${p}.title`)}</h1>
@@ -82,5 +83,5 @@ export default async function ProactiveCompanionEnginePage() {
         }}
       />
     </div>
-  );
+  ));
 }

@@ -3,6 +3,7 @@ import { buildKnowledgeNetworkLabels } from "@/lib/knowledge-network-operations"
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function KnowledgeNetworkExperiencePage() {
   const locale = await getLocale();
@@ -11,7 +12,7 @@ export default async function KnowledgeNetworkExperiencePage() {
   ]);
   const labels = buildKnowledgeNetworkLabels(createTranslator(dict));
 
-  return (
+  return wrapAssistantPageWithKompis(labels.experiencePage.title, (
     <KnowledgeNetworkPanel
       backHref="/app/knowledge-network"
       initialTab="experience"
@@ -20,5 +21,5 @@ export default async function KnowledgeNetworkExperiencePage() {
       subtitleOverride={labels.experiencePage.subtitle}
       labels={labels}
     />
-  );
+  ));
 }

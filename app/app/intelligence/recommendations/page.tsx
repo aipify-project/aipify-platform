@@ -3,6 +3,7 @@ import { buildStrategicIntelligenceLabels } from "@/lib/strategic-intelligence-o
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function StrategicRecommendationsPage() {
   const locale = await getLocale();
@@ -10,12 +11,12 @@ export default async function StrategicRecommendationsPage() {
   const t = createTranslator(dict);
   const labels = buildStrategicIntelligenceLabels(t);
 
-  return (
+  return wrapAssistantPageWithKompis(labels.recommendationsTitle, (
     <StrategicIntelligencePanel
       labels={labels}
       initialTab="recommendations"
       titleOverride={labels.recommendationsTitle}
       visibleTabs={["overview", "recommendations", "opportunities", "executive_dashboard"]}
     />
-  );
+  ));
 }

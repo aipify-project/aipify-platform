@@ -8,6 +8,7 @@ import {
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function EnterpriseDeploymentPage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "enterpriseDeployment");
@@ -17,7 +18,7 @@ export default async function EnterpriseDeploymentPage() {
   const mapKeys = (keys: readonly string[], prefix: string) =>
     Object.fromEntries(keys.map((k) => [k, t(`${p}.${prefix}.${k}`)]));
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.deploymentTitle`), (
     <EnterpriseDeploymentSettingsPanel
       labels={{
         title: t(`${p}.deploymentTitle`),
@@ -43,5 +44,5 @@ export default async function EnterpriseDeploymentPage() {
       connectivityLabels={mapKeys(CONNECTIVITY_MODES, "connectivityModes")}
       endpointLabels={mapKeys(DESKTOP_ENDPOINT_MODES, "endpointModes")}
     />
-  );
+  ));
 }

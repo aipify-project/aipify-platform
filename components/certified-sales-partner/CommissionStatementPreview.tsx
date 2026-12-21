@@ -19,6 +19,7 @@ export function CommissionStatementPreview({
   previewHref: string;
 }) {
   const model = buildSettlementDocument(source, locale);
+  if (!model) return null;
   const money = formatEconomyMoney({ amount: model.totalAmount, currency: model.currency, locale });
   return (
     <article className="rounded-2xl border border-[color:var(--aipify-border)] bg-white p-5">

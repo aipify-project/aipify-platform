@@ -2,6 +2,7 @@ import { DigitalWorkforceValueEngineDashboardPanel } from "@/components/app/digi
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function DigitalWorkforceValuePage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "digitalWorkforceValueEngine");
@@ -57,7 +58,7 @@ export default async function DigitalWorkforceValuePage() {
     operationalCosts: t(`${p}.operationalCosts`),
   };
 
-  return (
+  return wrapAssistantPageWithKompis(t(`${p}.title`), (
     <div className="mx-auto max-w-6xl space-y-6 p-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">{t(`${p}.title`)}</h1>
@@ -65,5 +66,5 @@ export default async function DigitalWorkforceValuePage() {
       </div>
       <DigitalWorkforceValueEngineDashboardPanel labels={labels} />
     </div>
-  );
+  ));
 }

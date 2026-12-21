@@ -148,6 +148,7 @@ Auth lifecycle mail and newsletter drafts keep a matching locale and fail closed
 APP desktop companion surfaces open Kompis with the visible desktop title.
 Remaining APP operations, business packs, trust, people, search, workforce, quality, automation, briefing, procurement, risk, resilience, scheduling, sales, projects, documents, customers, cases, communications, assets, analytics, compliance, calendar, simulations, proactive, value, and partner certification surfaces open Kompis with the visible center title.
 Activity, tasks, resource center, simulation, since last login, workflows, predictions, workspace, workspaces, welcome, personality, real estate, professional services, product automation, platform install, secure actions, value engines, community admin, subscription required, and Kompis operator pages open Kompis with the visible page title.
+Remaining first-level APP engine and operations pages open Kompis with the visible page title. Nested APP intelligence, governance, marketing, employee, website preview, and integration surfaces also open Kompis with the visible page title. Commission statement previews keep a matching locale and fail closed when localized copy is missing, instead of filling unmarked English. Partner application admin notices use the stored locale and fail closed when localized copy is missing.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

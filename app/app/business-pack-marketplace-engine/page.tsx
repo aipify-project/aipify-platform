@@ -2,6 +2,7 @@ import { BusinessPackMarketplaceEngineDashboardPanel } from "@/components/app/bu
 import { getCustomerAppDictionaryForModule } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
+import { wrapAssistantPageWithKompis } from "@/lib/app/assistant-page-kompis";
 
 export default async function BusinessPackMarketplaceEnginePage() {
   const dict = await getCustomerAppDictionaryForModule(await getLocale(), "businessPackMarketplaceEngine");
@@ -28,7 +29,7 @@ export default async function BusinessPackMarketplaceEnginePage() {
     openMarketplace: t(`${p}.openMarketplace`),
   };
 
-  return (
+  return wrapAssistantPageWithKompis(labels.title, (
     <div className="mx-auto max-w-4xl space-y-6 p-6">
       <header>
         <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
@@ -36,5 +37,5 @@ export default async function BusinessPackMarketplaceEnginePage() {
       </header>
       <BusinessPackMarketplaceEngineDashboardPanel labels={labels} />
     </div>
-  );
+  ));
 }

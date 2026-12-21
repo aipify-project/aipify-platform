@@ -338,6 +338,17 @@ for (const file of [
   "app/app/community/admin/page.tsx",
   "app/app/subscription-required/page.tsx",
   "app/app/kompis/page.tsx",
+  "app/app/aipify-core/page.tsx",
+  "app/app/agents/page.tsx",
+  "app/app/bookings/page.tsx",
+  "app/app/finance/page.tsx",
+  "app/app/employees/page.tsx",
+  "app/app/goals/page.tsx",
+  "app/app/governance/policies/page.tsx",
+  "app/app/intelligence/briefing/page.tsx",
+  "app/app/platform/integrations/page.tsx",
+  "app/app/website/page-studio/page.tsx",
+  "app/app/billing/profile/page.tsx",
 ]) {
   const source = readFileSync(join(process.cwd(), file), "utf8");
   assert.match(source, /wrapAssistantPageWithKompis/);
@@ -398,5 +409,19 @@ const kompisAskRoute = readFileSync(
 );
 assert.match(kompisAskRoute, /getLocale/);
 assert.doesNotMatch(kompisAskRoute, /return "en"/);
+
+const settlementDocument = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/settlement-document.ts"),
+  "utf8",
+);
+assert.doesNotMatch(settlementDocument, /\(locale \?\? "en"\)/);
+assert.match(settlementDocument, /return \(STATEMENT_LOCALES as readonly string\[\]\)\.includes\(code\) \? \(code as StatementLocale\) : "";/);
+
+const cspAdminNotify = readFileSync(
+  join(process.cwd(), "lib/certified-sales-partner/admin-notify.ts"),
+  "utf8",
+);
+assert.doesNotMatch(cspAdminNotify, /input\.locale \?\? "en"/);
+assert.match(cspAdminNotify, /locale: input\.locale \?\? ""/);
 
 console.log("knowledge-center-kompis.test.ts: ok");
