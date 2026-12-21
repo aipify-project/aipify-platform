@@ -492,6 +492,7 @@ Candidate code on PR 1372. Authenticated Platform retest NOT_RUN.
 V7-STORE | APP /app/explore | monthly vs annual
 Canonical store remains /app/explore. Annual savings only on annual interval.
 Unowned published cards with closed checkout show the purchase-closed label, not Available.
+Closed checkout hides disabled Order now buttons and shows the purchase-closed copy.
 Three-product purchase activation is Agent 1 checkout plus protected flag/SQL YES. Checkout remains closed until that gate.
 Agent 2 does not create prices or open checkout.
 

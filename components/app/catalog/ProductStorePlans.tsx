@@ -484,6 +484,10 @@ export function ProductStorePlans({
                 {labels.contactUsCta}
               </a>
             </div>
+          ) : selected && !product.checkoutEnabled ? (
+            <p className="text-sm text-[var(--app-text-muted)]" aria-live="polite">
+              {labels.purchaseClosed}
+            </p>
           ) : selected ? (
             <div className="space-y-2" data-product-order-ctas>
               {oneTimeOnly ? (

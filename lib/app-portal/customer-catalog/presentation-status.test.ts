@@ -99,4 +99,11 @@ const card = readFileSync(
 assert.match(card, /CatalogAvailabilityBadge/);
 assert.match(card, /One primary CTA/);
 
+const plans = readFileSync(
+  join(root, "components/app/catalog/ProductStorePlans.tsx"),
+  "utf8",
+);
+assert.match(plans, /selected && !product\.checkoutEnabled/);
+assert.match(plans, /labels\.purchaseClosed/);
+
 console.log("presentation-status.test.ts: ok");
