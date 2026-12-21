@@ -96,6 +96,7 @@ Success Center, Customer Success, and Customer Health open Kompis with the visib
 Platform Email Studio generates locale drafts for the active language list and keeps the current session locale.
 Communication translation administration accepts a well-formed Global Language Center locale list instead of only the bootstrap seven.
 APP Knowledge Center and Knowledge Gaps open Kompis with the visible page title and keep retry and gap-frequency copy localized.
+Corporate memory, playbooks, organizational memory, organizational learning, knowledge evolution, and Knowledge Center Engine open Kompis with the visible page title.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

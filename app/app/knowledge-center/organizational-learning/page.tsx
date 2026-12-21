@@ -5,7 +5,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function OrganizationalLearningCenterPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["dashboard", "portalStructure"]);
   const t = createTranslator(dict);
   const p = "customerApp.organizationalLearningCenter";
 
@@ -14,6 +14,7 @@ export default async function OrganizationalLearningCenterPage() {
       labels={{
         title: t(`${p}.title`),
         subtitle: t(`${p}.subtitle`),
+        askKompis: t("customerApp.portalStructure.knowledge.askCompanion"),
         loading: t(`${p}.loading`),
         corePrinciple: t(`${p}.corePrinciple`),
         philosophyTitle: t(`${p}.philosophyTitle`),
