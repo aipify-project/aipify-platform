@@ -60,7 +60,6 @@ export async function POST(request: Request) {
         {
           ok: false,
           error: "yes_token_required",
-          expected: KC_DOC_PAID_TRANSLATION_YES.token,
           mockNotAcceptedAsProof: true,
         },
         { status: 403, headers: NO_STORE },
@@ -120,7 +119,6 @@ export async function POST(request: Request) {
           {
             ok: false,
             error: translated.code,
-            detail: translated.detail,
             completedDrafts: drafts,
             usage: getPaidTranslationUsageSnapshot(),
             autoPublished: false,
@@ -145,7 +143,6 @@ export async function POST(request: Request) {
         autoPublished: false,
         mock: false,
         neverAutoPublish: true,
-        yesToken: KC_DOC_PAID_TRANSLATION_YES.token,
         usage: getPaidTranslationUsageSnapshot(),
       },
       { headers: NO_STORE },

@@ -63,4 +63,12 @@ const publicTerms = read("app/api/public/sales-partner/seller-commission-terms/r
 assert.match(publicTerms, /seller_commission_terms_public_failed/);
 assert.doesNotMatch(publicTerms, /error:\s*message/);
 
+const translateStart = read("app/api/app/sales-partner/seller-commission-terms/translate/start/route.ts");
+assert.doesNotMatch(translateStart, /detail:\s*translated\.detail/);
+assert.doesNotMatch(translateStart, /expected:\s*KC_DOC_PAID_TRANSLATION_YES\.token/);
+assert.doesNotMatch(translateStart, /yesToken:\s*KC_DOC_PAID_TRANSLATION_YES\.token/);
+
+const translatePrepare = read("app/api/app/sales-partner/seller-commission-terms/translate/prepare/route.ts");
+assert.doesNotMatch(translatePrepare, /yesToken:\s*prepared\.yesToken/);
+
 console.log("sanitised-commercial-errors.contract.test.ts: ok");
