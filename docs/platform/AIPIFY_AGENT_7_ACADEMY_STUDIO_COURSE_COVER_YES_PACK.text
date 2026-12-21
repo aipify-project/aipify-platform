@@ -49,4 +49,10 @@ Readonly pre-apply VERIFY on 21.12.2026:
 Rollback drops the setter and restores the previous Studio row builder.
 Nullable cover columns remain. History is not deleted.
 
-GitHub commit SHA and direct file links will be stamped after the candidate commit is pushed.
+GitHub SQL candidate commit SHA
+  6490d83d17e74a426b3e95d03af2a2b4dce4e644
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/supabase/candidates/20261221160000_academy_studio_course_cover_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_LAYOUT_AND_CORE_VERIFICATION_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/6490d83d17e74a426b3e95d03af2a2b4dce4e644/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_COURSE_COVER_YES_PACK.text

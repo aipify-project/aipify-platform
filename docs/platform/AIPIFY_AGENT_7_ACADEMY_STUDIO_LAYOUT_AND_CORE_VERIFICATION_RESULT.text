@@ -9,6 +9,7 @@ FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
 PRODUCTION_TEST_WRITES=false
 SQL_REPLAYED=false
+CANDIDATE_COMMIT=6490d83d17e74a426b3e95d03af2a2b4dce4e644
 
 Baseline at work start:
   origin/main 3974bd73d, later merged through 7c3a1ac49e61ee80f192ab65ec8dafbf312e86df
