@@ -10,6 +10,10 @@ import type { PartnerVariantCommissionSlot } from "@/lib/product-catalog/partner
 import type { ProductBillingInterval } from "@/lib/product-catalog/variants";
 import type { MerchantProductVariantsState } from "@/lib/sales-partner-commercial-product/merchant-product-variants";
 import {
+  futurePurchaseDurationConfigured,
+  type FuturePurchasePolicySnapshot,
+} from "@/lib/sales-partner-commercial-product/future-purchase-commission-policy";
+import {
   fillCommissionTermsCopy,
   getCommissionTermsCopy,
 } from "./commission-terms-copy";
@@ -88,6 +92,83 @@ export function coreOneTimeCommissionOnlyFromRules(): boolean {
     paymentCaptured: true,
   });
   return renewal.action === "no_commission" && renewal.reason === "renewal_excluded";
+}
+
+const FUTURE_PURCHASE_UNIT_LABELS: Record<string, Record<"day" | "month" | "year", string>> = {
+  en: { day: "days", month: "months", year: "years" },
+  no: { day: "dager", month: "måneder", year: "år" },
+  sv: { day: "dagar", month: "månader", year: "år" },
+  da: { day: "dage", month: "måneder", year: "år" },
+  pl: { day: "dni", month: "miesięcy", year: "lat" },
+  uk: { day: "днів", month: "місяців", year: "років" },
+};
+
+const FUTURE_PURCHASE_START_LABELS: Record<
+  string,
+  Record<"established_relation" | "first_qualifying_purchase", string>
+> = {
+  en: {
+    established_relation: "the established customer relation",
+    first_qualifying_purchase: "the first qualifying purchase",
+  },
+  no: {
+    established_relation: "den etablerte kunderelasjonen",
+    first_qualifying_purchase: "det første kvalifiserende kjøpet",
+  },
+  sv: {
+    established_relation: "den etablerade kundrelationen",
+    first_qualifying_purchase: "det första kvalificerande köpet",
+  },
+  da: {
+    established_relation: "den etablerede kunderelation",
+    first_qualifying_purchase: "det første kvalificerende køb",
+  },
+  pl: {
+    established_relation: "ustanowionej relacji z klientem",
+    first_qualifying_purchase: "pierwszego kwalifikującego się zakupu",
+  },
+  uk: {
+    established_relation: "встановлених відносин із клієнтом",
+    first_qualifying_purchase: "першої кваліфікованої покупки",
+  },
+};
+
+/** Future-purchase terms from the stored policy only. Never invents a model or duration. */
+export function formatFuturePurchaseTermsSummary(
+  policy: FuturePurchasePolicySnapshot | null | undefined,
+  locale = "en",
+): string {
+  const copy = getCommissionTermsCopy(locale);
+  if (!policy || policy.status === "not_configured" || !policy.model) {
+    return copy.futurePurchaseNotConfigured;
+  }
+  if (policy.status === "invalid") return copy.futurePurchaseInvalid;
+  if (policy.status !== "published") return copy.futurePurchaseDraft;
+
+  const modelText =
+    policy.model === "first_qualifying_purchase_only"
+      ? copy.futurePurchaseFirstOnly
+      : policy.model === "new_products_and_subscriptions"
+        ? copy.futurePurchaseNewProducts
+        : policy.model === "all_qualifying_purchases"
+          ? copy.futurePurchaseAllQualifying
+          : copy.futurePurchaseLinkOnly;
+
+  const normalized = locale.trim().toLowerCase().split("-")[0] ?? "en";
+  const lang = normalized === "nb" || normalized === "nn" ? "no" : normalized;
+  let durationText = copy.futurePurchaseDurationMissing;
+  if (policy.durationOpenEnded) {
+    durationText = copy.futurePurchaseDurationOpenEnded;
+  } else if (futurePurchaseDurationConfigured(policy) && policy.durationValue && policy.durationUnit && policy.durationStart) {
+    durationText = fillCommissionTermsCopy(copy.futurePurchaseDuration, {
+      value: String(policy.durationValue),
+      unit: FUTURE_PURCHASE_UNIT_LABELS[lang]?.[policy.durationUnit] ?? FUTURE_PURCHASE_UNIT_LABELS.en[policy.durationUnit],
+      start:
+        FUTURE_PURCHASE_START_LABELS[lang]?.[policy.durationStart] ??
+        FUTURE_PURCHASE_START_LABELS.en[policy.durationStart],
+    });
+  }
+  return `${modelText} ${durationText}`;
 }
 
 export function coreFreeTrialQualifies(): boolean {
@@ -281,6 +362,7 @@ export function projectCommissionTermsFactsFromCore(input: {
   variantSlots?: readonly PartnerVariantCommissionSlot[];
   payoutPolicySummary?: string | null;
   refundPolicySummary?: string | null;
+  futurePurchasePolicy?: FuturePurchasePolicySnapshot | null;
   rateGap?: CommissionTermsRateGap;
 }): CommissionTermsGenerationFacts {
   const locale = input.sourceLocale;
@@ -310,6 +392,7 @@ export function projectCommissionTermsFactsFromCore(input: {
     refundPolicySummary: input.refundPolicySummary ?? copy.defaultRefund,
     freeTrialQualifies: coreFreeTrialQualifies(),
     oneTimeCommissionOnly: coreOneTimeCommissionOnlyFromRules(),
+    futurePurchaseSummary: formatFuturePurchaseTermsSummary(input.futurePurchasePolicy, locale),
     rateGap,
   };
 }

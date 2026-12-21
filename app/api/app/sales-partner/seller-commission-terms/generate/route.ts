@@ -14,6 +14,11 @@ import {
   type MerchantCommissionFactRow,
 } from "@/lib/kompis-document";
 import { coreProductRowToApiDraft } from "@/lib/sales-partner-commercial-product/product-commission-core";
+import {
+  FUTURE_PURCHASE_COMMISSION_CORE,
+  emptyFuturePurchasePolicySnapshot,
+  parseFuturePurchasePolicySnapshot,
+} from "@/lib/sales-partner-commercial-product/future-purchase-commission-policy";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
@@ -104,6 +109,14 @@ export async function POST(request: Request) {
       );
     }
 
+    const dedicatedPolicy = await supabase.rpc(FUTURE_PURCHASE_COMMISSION_CORE.getMerchant, {
+      p_program_key: "tenant_commercial",
+    });
+    const futurePurchasePolicy =
+      !dedicatedPolicy.error && dedicatedPolicy.data
+        ? parseFuturePurchasePolicySnapshot(dedicatedPolicy.data)
+        : emptyFuturePurchasePolicySnapshot();
+
     const facts: CommissionTermsGenerationFacts = projectCommissionTermsFactsFromCore({
       sourceLocale,
       companyDisplayName,
@@ -114,6 +127,7 @@ export async function POST(request: Request) {
         typeof body?.payoutPolicySummary === "string" ? body.payoutPolicySummary : null,
       refundPolicySummary:
         typeof body?.refundPolicySummary === "string" ? body.refundPolicySummary : null,
+      futurePurchasePolicy,
     });
 
     const result = generateCommissionTermsDocument(facts);
