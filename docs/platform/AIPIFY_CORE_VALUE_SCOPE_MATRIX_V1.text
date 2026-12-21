@@ -530,6 +530,9 @@ APP help cards use seller profile and published-terms copy rather than partner p
 Approved seller pages keep the native host when commercial access is unread instead of a login redirect or a blank page.
 Seller product family headings keep space between the product name and the certification action.
 APP sidebar navigation keeps extra bottom space so the last items remain reachable.
+Leads, customers, and sales lists can filter by product. Sales lists can also search and filter by presented status.
+Recruiting-company filters are not shown on personal seller lists because Core rows do not include company identity.
+PR 1405 recorded the English store and grow-card family-name alignment after PR 1404. OVERALL_COMPLETE remains NO.
 
 V7-SALE | Production csp_sales_products read-only 2026-12-21
 Reconfirmed read-only 2026-12-21 after PR 1372/1402:

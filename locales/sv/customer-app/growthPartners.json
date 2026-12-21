@@ -2118,7 +2118,17 @@
       "materialsTitle": "Säljmaterial",
       "materialsIntro": "Publicerat säljmaterial för din säljarrelation. Endast publicerade objekt visas här.",
       "certificatesTitle": "Certifikat",
-      "certificatesIntro": "Certifieringsstatus för varje säljprodukt. Ett certifikat visas först när kursreglerna säger det."
+      "certificatesIntro": "Certifieringsstatus för varje säljprodukt. Ett certifikat visas först när kursreglerna säger det.",
+      "listProductFilter": "Produkt",
+      "listProductFilterAll": "Alla produkter",
+      "salesSearchLabel": "Sök bland försäljningar",
+      "salesSearchPlaceholder": "Sök efter produkt, status eller datum",
+      "salesFilterStatus": "Försäljningsstatus",
+      "salesFilterAll": "Alla statusar",
+      "salesResultCount": "Visar {shown} av {total}",
+      "salesNoMatchTitle": "Ingen försäljning matchar sökningen",
+      "salesNoMatchBody": "Rensa sökningen eller filtren för att se registrerade försäljningar.",
+      "salesClearFilters": "Rensa filter"
     }
   }
 }

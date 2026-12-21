@@ -809,7 +809,17 @@
       "intervalAnnual": "Annual",
       "intervalOneTime": "One-time",
       "intervalUnknown": "Interval not on record",
-      "periodsUnknown": "Not reported"
+      "periodsUnknown": "Not reported",
+      "searchLabel": "Search sales",
+      "searchPlaceholder": "Search by product, status, or date",
+      "filterStatusLabel": "Status",
+      "filterAllStatuses": "All statuses",
+      "productFilterLabel": "Product",
+      "productFilterAll": "All products",
+      "resultCount": "Showing {shown} of {total}",
+      "noMatchTitle": "No sales match your search",
+      "noMatchBody": "Clear the search or filters to see registered sales.",
+      "clearFilters": "Clear filters"
     },
     "settlements": {
       "title": "Monthly settlements",

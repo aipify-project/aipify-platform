@@ -2118,7 +2118,17 @@
       "materialsTitle": "Salgsmateriell",
       "materialsIntro": "Publisert salgsmateriell for selgerforholdet ditt. Bare publiserte elementer vises her.",
       "certificatesTitle": "Sertifikater",
-      "certificatesIntro": "Sertifiseringsstatus for hvert salgsprodukt. Et sertifikat vises først når kursreglene sier det."
+      "certificatesIntro": "Sertifiseringsstatus for hvert salgsprodukt. Et sertifikat vises først når kursreglene sier det.",
+      "listProductFilter": "Produkt",
+      "listProductFilterAll": "Alle produkter",
+      "salesSearchLabel": "Søk i salg",
+      "salesSearchPlaceholder": "Søk etter produkt, status eller dato",
+      "salesFilterStatus": "Salgsstatus",
+      "salesFilterAll": "Alle statuser",
+      "salesResultCount": "Viser {shown} av {total}",
+      "salesNoMatchTitle": "Ingen salg matcher søket",
+      "salesNoMatchBody": "Tøm søket eller filtrene for å se registrerte salg.",
+      "salesClearFilters": "Tøm filtre"
     }
   }
 }

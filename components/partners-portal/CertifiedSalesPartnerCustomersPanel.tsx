@@ -11,6 +11,7 @@ import {
   deriveCspCommissionQualification,
   filterCspCustomerRows,
   parseCspCustomerRows,
+  uniqueCspProductKeys,
   type CspCommissionQualification,
   type CspCustomerRow,
 } from "@/lib/certified-sales-partner/partner-leads-customers";
@@ -40,6 +41,8 @@ export type CspCustomersLabels = {
   searchPlaceholder: string;
   filterLabel: string;
   filterAll: string;
+  productFilterLabel?: string;
+  productFilterAll?: string;
   qualification: CspStatusLabels;
   /** Sale status labels (reused from the sales list). */
   saleStatus: CspStatusLabels;
@@ -93,6 +96,7 @@ export function CertifiedSalesPartnerCustomersPanel({
   const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [qualification, setQualification] = useState<CspCommissionQualification | "all">("all");
+  const [productKey, setProductKey] = useState<string>("all");
   const { state, reload } = useCspList<CspCustomerRow>(
     "/api/certified-sales-partner/customers",
     parseCspCustomerRows,
@@ -105,15 +109,17 @@ export function CertifiedSalesPartnerCustomersPanel({
       filterCspCustomerRows(rows, {
         query,
         qualification,
+        productKey,
         productNames,
         qualificationLabels: labels.qualification as Partial<Record<CspCommissionQualification, string>>,
         statusLabels: labels.saleStatus,
       }),
-    [rows, query, qualification, productNames, labels.qualification, labels.saleStatus],
+    [rows, query, qualification, productKey, productNames, labels.qualification, labels.saleStatus],
   );
+  const productKeys = useMemo(() => uniqueCspProductKeys(rows), [rows]);
   if (!portal) return <CspPortalUnavailableFallback />;
 
-  const filtering = query.trim() !== "" || qualification !== "all";
+  const filtering = query.trim() !== "" || qualification !== "all" || productKey !== "all";
 
   return (
     <div className="space-y-5">
@@ -143,7 +149,7 @@ export function CertifiedSalesPartnerCustomersPanel({
 
         {state.phase === "ready" && rows.length > 0 ? (
           <div className="space-y-4">
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="grid gap-3 sm:grid-cols-3">
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
                 {labels.searchLabel}
                 <input
@@ -159,12 +165,27 @@ export function CertifiedSalesPartnerCustomersPanel({
                 <select
                   value={qualification}
                   onChange={(event) => setQualification(event.target.value as CspCommissionQualification | "all")}
-                  className={`${INPUT} mt-1`}
+                  className={`${INPUT} mt-1 [color-scheme:light]`}
                 >
                   <option value="all">{labels.filterAll}</option>
                   {CSP_COMMISSION_QUALIFICATIONS.map((key) => (
                     <option key={key} value={key}>
                       {lookup(labels.qualification, key)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
+                {labels.productFilterLabel ?? labels.productCol}
+                <select
+                  value={productKey}
+                  onChange={(event) => setProductKey(event.target.value)}
+                  className={`${INPUT} mt-1 [color-scheme:light]`}
+                >
+                  <option value="all">{labels.productFilterAll ?? labels.filterAll}</option>
+                  {productKeys.map((key) => (
+                    <option key={key} value={key}>
+                      {productNames[key] ?? cspProductDisplayName(key, locale) ?? labels.unknownProduct}
                     </option>
                   ))}
                 </select>
@@ -185,6 +206,7 @@ export function CertifiedSalesPartnerCustomersPanel({
                     onClick={() => {
                       setQuery("");
                       setQualification("all");
+                      setProductKey("all");
                     }}
                     className="mt-4 text-sm font-semibold text-[color:var(--aipify-companion-purple)]"
                   >

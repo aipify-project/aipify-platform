@@ -4,6 +4,7 @@
  * Reads ONLY what `csp_get_partner_overview` returned. Anything Core did not send stays `null`
  * (or empty) so the UI never fabricates numbers or money.
  */
+import { presentSaleEarn } from "./earn-interval-gate";
 import { CSP_LINK_ELIGIBLE_PARTNER_STATUSES, parsePartnerOverview, type CspParsedOverview } from "./partner-overview";
 
 export type CspPortalLink = {
@@ -140,6 +141,41 @@ function n(v: unknown): number | null {
   if (typeof v === "number" && Number.isFinite(v)) return v;
   if (typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v))) return Number(v);
   return null;
+}
+
+export type CspSaleFilter = {
+  query?: string;
+  status?: string | "all";
+  productKey?: string | "all";
+  productNames?: Record<string, string>;
+  statusLabels?: Record<string, string>;
+};
+
+function saleMatchesQuery(row: CspSaleRow, filter: CspSaleFilter): boolean {
+  const query = (filter.query ?? "").trim().toLocaleLowerCase();
+  if (!query) return true;
+  const haystack = [
+    row.productKey,
+    row.productKey ? filter.productNames?.[row.productKey] : null,
+    row.status,
+    row.status ? filter.statusLabels?.[row.status] : null,
+    row.billingInterval,
+    row.attributedAt,
+  ];
+  return haystack.some((part) => typeof part === "string" && part.toLocaleLowerCase().includes(query));
+}
+
+/** Filter partner-visible sale rows without inventing missing product, status, or interval. */
+export function filterCspSaleRows(rows: CspSaleRow[], filter: CspSaleFilter): CspSaleRow[] {
+  return rows.filter((row) => {
+    if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
+    const presentedStatus = presentSaleEarn({ status: row.status, billingInterval: row.billingInterval }).status ?? "unknown";
+    if (filter.status && filter.status !== "all" && presentedStatus !== filter.status) return false;
+    return saleMatchesQuery(
+      { ...row, status: presentedStatus },
+      filter,
+    );
+  });
 }
 
 /** Partner-visible columns only — customer organisation identity is never read. */

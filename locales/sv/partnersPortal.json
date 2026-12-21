@@ -809,7 +809,17 @@
       "intervalAnnual": "Årsvis",
       "intervalOneTime": "Engångs",
       "intervalUnknown": "Intervall saknas",
-      "periodsUnknown": "Inte rapporterat"
+      "periodsUnknown": "Inte rapporterat",
+      "searchLabel": "Sök bland försäljningar",
+      "searchPlaceholder": "Sök efter produkt, status eller datum",
+      "filterStatusLabel": "Försäljningsstatus",
+      "filterAllStatuses": "Alla statusar",
+      "productFilterLabel": "Produkt",
+      "productFilterAll": "Alla produkter",
+      "resultCount": "Visar {shown} av {total}",
+      "noMatchTitle": "Ingen försäljning matchar sökningen",
+      "noMatchBody": "Rensa sökningen eller filtren för att se registrerade försäljningar.",
+      "clearFilters": "Rensa filter"
     },
     "settlements": {
       "title": "Månatliga avräkningar",
