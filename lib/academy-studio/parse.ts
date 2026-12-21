@@ -7,6 +7,7 @@ import {
   WORKFLOW_STEPS,
 } from "./constants";
 import { isolateCompanyAcademyStudioCenter } from "./company-surface";
+import { isolatePlatformAcademyStudioCenter } from "./platform-surface";
 import type {
   AcademyAnalytics,
   AcademyAuditEntry,
@@ -80,6 +81,7 @@ function parseQuestion(raw: unknown): AcademyQuestion | null {
     question_type: parseEnum(row.question_type, QUESTION_TYPES, "multiple_choice"),
     prompt: asString(row.prompt),
     options: Array.isArray(row.options) ? row.options : [],
+    correct_answer: typeof row.correct_answer === "string" ? row.correct_answer : null,
     difficulty_score: asNumber(row.difficulty_score, 50),
   };
 }
@@ -207,5 +209,18 @@ export function parseAcademyStudioCenter(raw: unknown): AcademyStudioCenter {
     video_production_readiness: asStringRecord(row.video_production_readiness),
   };
 
-  return parsed.surface === "app" ? isolateCompanyAcademyStudioCenter(parsed) : parsed;
+  if (parsed.surface === "app") return isolateCompanyAcademyStudioCenter(parsed);
+  if (parsed.surface === "platform" || parsed.surface === "super") {
+    return isolatePlatformAcademyStudioCenter(parsed);
+  }
+  return {
+    ...parsed,
+    courses: (parsed.courses ?? []).map((course) => ({
+      ...course,
+      questions: course.questions.map((question) => ({
+        ...question,
+        correct_answer: null,
+      })),
+    })),
+  };
 }

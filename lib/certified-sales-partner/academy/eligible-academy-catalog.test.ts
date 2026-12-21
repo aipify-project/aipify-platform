@@ -3,34 +3,24 @@ import test from "node:test";
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import { buildEligibleAcademyCatalog } from "./eligible-academy-catalog";
 
-const blurbs = {
-  kompis_web: "Web",
-  kompis_bedrift: "Bedrift",
-  sales_partner: "SP",
-} as const;
+const platformIssuer = {
+  kind: "platform" as const,
+  legal_name: COMPANY_CONFIG.legalCompanyName,
+  organization_number: COMPANY_CONFIG.organizationNumber,
+  country: COMPANY_CONFIG.country,
+};
 
-test("fallback catalog exposes three Aipify tracks with platform issuer", () => {
-  const catalog = buildEligibleAcademyCatalog({ locale: "no", blurbs });
-  assert.equal(catalog.usingFallback, true);
-  assert.equal(catalog.courses.length, 3);
-  assert.ok(catalog.courses.every((c) => c.issuer.kind === "platform"));
-  assert.ok(catalog.courses.every((c) => c.issuer.legalName === COMPANY_CONFIG.legalCompanyName));
-  assert.ok(catalog.courses.every((c) => c.contentAvailable));
-  assert.deepEqual(
-    catalog.courses.map((c) => c.title),
-    [
-      "Kompis Web – Salgssertifisering",
-      "Kompis Bedrift – Salgssertifisering",
-      "Sales Partner – Salgssertifisering",
-    ],
-  );
-  assert.ok(catalog.courses.every((c) => c.examQuestionCount > 0));
+test("missing Core catalog payload fails closed instead of inventing tracks", () => {
+  const catalog = buildEligibleAcademyCatalog({ locale: "no" });
+  assert.equal(catalog.usingFallback, false);
+  assert.equal(catalog.ready, false);
+  assert.equal(catalog.courses.length, 0);
+  assert.equal(catalog.error, "catalog_unavailable");
 });
 
 test("Core denial does not fall back to Aipify tracks", () => {
   const catalog = buildEligibleAcademyCatalog({
     locale: "en",
-    blurbs,
     corePayload: { ok: false, error: "partner_not_eligible", courses: [] },
   });
   assert.equal(catalog.usingFallback, false);
@@ -42,7 +32,6 @@ test("Core denial does not fall back to Aipify tracks", () => {
 test("Core RPC payload maps company issuer without Aipify branding", () => {
   const catalog = buildEligibleAcademyCatalog({
     locale: "en",
-    blurbs,
     corePayload: {
       courses: [
         {
@@ -86,7 +75,6 @@ test("Core RPC payload maps company issuer without Aipify branding", () => {
 test("Core slug titles become localized course names", () => {
   const catalog = buildEligibleAcademyCatalog({
     locale: "no",
-    blurbs,
     corePayload: {
       ok: true,
       courses: [
@@ -99,12 +87,7 @@ test("Core slug titles become localized course names", () => {
           exam_question_count: 0,
           pass_correct: 1,
           content_available: true,
-          issuer: {
-            kind: "platform",
-            legal_name: COMPANY_CONFIG.legalCompanyName,
-            organization_number: COMPANY_CONFIG.organizationNumber,
-            country: COMPANY_CONFIG.country,
-          },
+          issuer: platformIssuer,
         },
       ],
     },
@@ -114,7 +97,32 @@ test("Core slug titles become localized course names", () => {
 });
 
 test("English catalog titles match the live seller Academy Kompis brands", () => {
-  const catalog = buildEligibleAcademyCatalog({ locale: "en", blurbs });
+  const catalog = buildEligibleAcademyCatalog({
+    locale: "en",
+    corePayload: {
+      ok: true,
+      courses: [
+        {
+          course_key: "kompis_web_v1",
+          product_key: "kompis_web",
+          title: "kompis_web",
+          issuer: platformIssuer,
+        },
+        {
+          course_key: "kompis_bedrift_v1",
+          product_key: "kompis_bedrift",
+          title: "kompis_bedrift",
+          issuer: platformIssuer,
+        },
+        {
+          course_key: "sales_partner_v1",
+          product_key: "sales_partner",
+          title: "sales_partner",
+          issuer: platformIssuer,
+        },
+      ],
+    },
+  });
   assert.deepEqual(
     catalog.courses.map((c) => c.title),
     [

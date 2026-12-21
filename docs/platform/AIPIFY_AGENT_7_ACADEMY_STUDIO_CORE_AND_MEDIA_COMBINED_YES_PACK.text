@@ -1,9 +1,9 @@
 AIPIFY — COMBINED PROTECTED YES PACK
-Agent 7 Academy Studio Core exam rules and image storage
+Agent 7 Academy Studio Core exam rules, image storage, and seller-catalog adoption
 21 December 2026 | CANDIDATE ONLY — NOT APPLIED
 
 This document is not a SQL YES and not a storage YES.
-Do not apply either pack without an exact owner YES naming the target,
+Do not apply any pack without an exact owner YES naming the target,
 hashes, and environment.
 
 Do not reuse earlier Academy YES tokens.
@@ -14,12 +14,16 @@ Apply order after an exact owner YES:
   2. Staging exam-rules VERIFY
   3. Staging Studio media storage FORWARD
   4. Staging Studio media storage VERIFY
-  5. Staging authorized isolation checks
-  6. Separate Production YES
-  7. Production exam-rules FORWARD
-  8. Production exam-rules VERIFY
-  9. Production Studio media storage FORWARD
-  10. Production Studio media storage VERIFY
+  5. Staging catalog adoption FORWARD
+  6. Staging catalog adoption VERIFY
+  7. Staging authorized isolation checks
+  8. Separate Production YES
+  9. Production exam-rules FORWARD
+  10. Production exam-rules VERIFY
+  11. Production Studio media storage FORWARD
+  12. Production Studio media storage VERIFY
+  13. Production catalog adoption FORWARD
+  14. Production catalog adoption VERIFY
 
 PACK A — configurable exam rules
 FORWARD
@@ -43,18 +47,37 @@ ROLLBACK
   supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
   SHA256 b35bea4b20e6fe5c57ca6c39560a92d75dba288546b4459b4c652fcba850ecf4
 
+PACK C — adopt the three published platform seller courses into Academy Studio
+FORWARD
+  supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1.sql
+  SHA256 fe06b6a0c3c3d0fd96a11d6f282ea264fcdab25e216c363724d317f041488258
+VERIFY
+  supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_verify.sql
+  SHA256 3af175cc072ad5d3ea7e7b58ed8555c99ac746b0f0691b0987fe3c1fbfc094fd
+ROLLBACK
+  supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_rollback.sql
+  SHA256 bf00a7b708fbed26f9f7db98eced27869d0665e2745a9c40113ec7dcfc711553
+PAYLOAD
+  supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
+  The payload copies existing lesson and question translations.
+  It does not contain answer keys.
+
 GitHub SQL candidate commit SHA
-  edf0d9ad60980ad191ac7dba486d63305f5f5ecb
-  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
-  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221060000_academy_studio_media_storage_v1.sql
-  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221060000_academy_studio_media_storage_v1_verify.sql
-  https://github.com/aipify-project/aipify-platform/blob/edf0d9ad60980ad191ac7dba486d63305f5f5ecb/supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
+  dfca7316dd497eb421d9a48189c0cd8cdfcdb20e
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221050000_academy_configurable_exam_rules_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221060000_academy_studio_media_storage_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221060000_academy_studio_media_storage_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221060000_academy_studio_media_storage_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_verify.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_v1_rollback.sql
+  https://github.com/aipify-project/aipify-platform/blob/dfca7316dd497eb421d9a48189c0cd8cdfcdb20e/supabase/candidates/20261221120000_academy_studio_csp_catalog_adoption_payload.json
 GitHub documentation follow-up commit SHA
-  e73cee9a13b3bfbf6599d18d3d2b3dd4767ad5b1
-  https://github.com/aipify-project/aipify-platform/blob/e73cee9a13b3bfbf6599d18d3d2b3dd4767ad5b1/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
-  https://github.com/aipify-project/aipify-platform/blob/e73cee9a13b3bfbf6599d18d3d2b3dd4767ad5b1/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
+  6d3f8ab09c1613752760622953395fb8c0fa44d4
+  https://github.com/aipify-project/aipify-platform/blob/6d3f8ab09c1613752760622953395fb8c0fa44d4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/6d3f8ab09c1613752760622953395fb8c0fa44d4/docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_CORE_AND_MEDIA_COMBINED_YES_PACK.text
 
 Proposed tokens, unused until the owner quotes them exactly:
   YES_STAGING_ACADEMY_STUDIO_CORE_AND_MEDIA_V1
@@ -67,4 +90,10 @@ The combined pack:
   creates private raster bucket academy-studio-media
   keeps direct browser Storage access closed
   ordinary upload/read routes fail closed until the bucket exists
-  does not seed questions, upload Production test files, or issue certificates
+  adopts the three published platform seller courses into Studio
+  copies existing lessons, question banks, and translations
+  preserves Core question ids, answer keys, attempts, and certificates
+  does not change stored pass_score or exam_question_count
+  adds Studio question administration RPCs
+  copies later Studio question edits into the seller bank without wiping Core
+  does not seed new issued questions, upload Production test files, or issue certificates

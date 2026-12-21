@@ -16,9 +16,14 @@ import {
   type AcademySurface,
 } from "@/lib/academy-studio";
 import { AcademyStudioModuleEditor } from "@/components/academy-studio/AcademyStudioModuleEditor";
+import { AcademyStudioQuestionEditor } from "@/components/academy-studio/AcademyStudioQuestionEditor";
 import { AcademyModuleContentView } from "@/components/app/academy/AcademyModuleContentView";
 import { parseAcademyModuleContent } from "@/lib/academy-studio/module-content";
-import { academyProductDisplayName, isAcademyProductId } from "@/lib/certified-sales-partner/academy/product-labels";
+import {
+  academyCourseDisplayTitle,
+  academyProductDisplayName,
+  isAcademyProductId,
+} from "@/lib/certified-sales-partner/academy/product-labels";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import { isAcademyStudioSeedTitle } from "@/lib/aipify/academy/legacy-seed";
 import { formatLedgerPercent, ledgerNumericText } from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
@@ -1488,7 +1493,11 @@ function CourseRow({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-gray-900">{course.title}</span>
+            <span className="font-semibold text-gray-900">
+              {course.product_key && isAcademyProductId(course.product_key)
+                ? academyCourseDisplayTitle(course.product_key, locale)
+                : course.title}
+            </span>
             <Pill label={labels.courseStatuses[course.status]} className={STATUS_BADGES[course.status]} />
             <Pill label={labels.difficulties[course.difficulty]} className={DIFFICULTY_BADGES[course.difficulty]} />
           </div>
@@ -1571,14 +1580,24 @@ function CourseRow({
             <span>{labels.table.modules}: {course.modules.length}</span>
           </div>
           {canPublish && course.status !== "archived" ? (
-            <AcademyStudioModuleEditor
-              course={course}
-              labels={labels}
-              surface={surface}
-              busy={busyId === course.id}
-              onCenter={onCenter}
-              onNotice={onNotice}
-            />
+            <>
+              <AcademyStudioModuleEditor
+                course={course}
+                labels={labels}
+                surface={surface}
+                busy={busyId === course.id}
+                onCenter={onCenter}
+                onNotice={onNotice}
+              />
+              <AcademyStudioQuestionEditor
+                course={course}
+                labels={labels}
+                surface={surface}
+                busy={busyId === course.id}
+                onCenter={onCenter}
+                onNotice={onNotice}
+              />
+            </>
           ) : course.modules.length > 0 ? (
             <ul className="mt-3 space-y-1 border-t border-gray-100 pt-3">
               {course.modules.map((m) => (

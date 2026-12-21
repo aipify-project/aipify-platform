@@ -12037,6 +12037,17 @@
     "examRulesInvalid": "Enter a positive question count and a pass mark from 0 to 100 percent.",
     "examRulesBankTooSmall": "Add enough questions to the course bank before publishing or starting the exam.",
     "examRulesStoragePending": "The exam rules could not be saved yet. Try again after the course storage update is available.",
-    "productStoragePending": "The selected product could not be saved yet. Try again after the course storage update is available."
+    "productStoragePending": "The selected product could not be saved yet. Try again after the course storage update is available.",
+    "editQuestion": "Edit question",
+    "addQuestion": "Add question",
+    "saveQuestion": "Save question",
+    "removeQuestion": "Remove question",
+    "questionPrompt": "Question",
+    "questionOption": "Answer",
+    "questionCorrectAnswer": "Correct answer",
+    "questionsEmpty": "No questions in this course bank yet.",
+    "questionsUnavailable": "The question bank cannot be updated yet. Try again after the course storage update is available.",
+    "questionSaved": "Question saved.",
+    "questionRemoved": "Question removed."
   }
 }
