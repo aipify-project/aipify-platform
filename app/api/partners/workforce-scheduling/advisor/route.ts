@@ -7,7 +7,7 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_aipify_companion_scheduling_advisor_bundle");
     if (error) return NextResponse.json({ found: false, error: "partners_workforce-scheduling_advisor_read_failed" }, { status: 400 });

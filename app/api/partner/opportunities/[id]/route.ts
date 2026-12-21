@@ -12,7 +12,7 @@ export async function GET(_request: Request, { params }: Params) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const data = await getPartnerOpportunity(supabase, id);
     const parsed = parsePartnerOpportunityDetail(data);
@@ -30,7 +30,7 @@ export async function PATCH(request: Request, { params }: Params) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const payload = (await request.json()) as Record<string, unknown>;
     const data = await updatePartnerOpportunity(supabase, id, payload);

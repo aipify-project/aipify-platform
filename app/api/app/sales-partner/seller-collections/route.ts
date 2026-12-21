@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) {
-      return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401, headers: NO_STORE });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -176,7 +176,7 @@ export async function POST(request: Request) {
     const supabase = await createClient();
     const user = await getAuthenticatedUserFromSession(supabase);
     if (!user) {
-      return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401, headers: NO_STORE });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;

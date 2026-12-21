@@ -36,6 +36,12 @@ for (const rel of routes) {
   assert.doesNotMatch(source, /detail:\s*error\.message/);
   assert.doesNotMatch(source, /detail:\s*err instanceof Error \? err\.message/);
   assert.doesNotMatch(source, /reason:\s*upsert\.error\.message/);
+  if (
+    !rel.includes("/email/") &&
+    !rel.includes("/materials/")
+  ) {
+    assert.doesNotMatch(source, /Unauthorized/);
+  }
 }
 
 const materialsPanel = read("components/app/sales-partner-commercial/SalesPartnerMaterialsLibraryPanel.tsx");
