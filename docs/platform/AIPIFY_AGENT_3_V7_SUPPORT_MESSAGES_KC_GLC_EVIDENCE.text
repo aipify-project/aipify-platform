@@ -224,9 +224,20 @@ Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Kn
 Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale. Support assistant search with an unmatched requested locale also delivered.
 Support assistant search and context fall an unmatched requested locale back to the session locale. Support assistant search, support case create, understand, knowledge, proposal, prioritize, and knowledge retrieve-answer return stable codes instead of raw English failure text.
 
-ORDINARY CONTINUATION AFTER #1489
+#1493 LIVE
+Merge 3e7352dedb09a230e01698f765d7848c4b3a2938 is contained in later Production-ready main SHA f8e4a193f24b03d9be4278a52f7710f0b04eb981.
+The #1493 merge deploy completed on both Vercel projects: aipify-platform Ready dpl_EhHL2MyEnLjm5B8DeFKDenQX34Eb aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_ARRDM92JBPbUaqLmHUUQmykH6D9g aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+A later successor SHA is currently aliased: aipify-platform Ready dpl_EpcsDTVdxfan4jghVPdeE84j86Fx aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_73WU4QqWLfw5G4XVjkBNkCbSe62m aliased aipify.ai, www.aipify.ai, and super.aipify.ai. Merge 3e7352ded is contained in that successor SHA d9bfc21988f9fd1987afc701351c73901661f26c.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; support request context 401; Global Language Center active locales 401; Knowledge Center and support knowledge 307 to login.
+Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale. Support request context with an unmatched requested locale also delivered.
 Support request create context falls an unmatched requested locale back to the session locale. Global Language Center active locales and Language Center return stable codes instead of raw English failure text.
-#1489 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
+
+ORDINARY CONTINUATION AFTER #1493
+Business DNA and Employee Knowledge APIs return stable codes instead of raw database or English failure text.
+Business DNA knowledge and templates fall an unmatched requested locale back to the session locale.
+Business DNA and Employee Knowledge panels show localized load, save, import, approve, ask, search, and email-draft failures, and they do not report success when a write fails.
+APP i18n release against origin/main d9bfc2198: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
+#1493 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

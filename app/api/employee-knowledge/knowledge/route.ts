@@ -10,7 +10,7 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_customer_employee_knowledge_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     const center = data as { knowledge_items?: unknown[]; sources?: unknown[] };
     return NextResponse.json({
@@ -18,7 +18,7 @@ export async function GET() {
       sources: center.sources ?? [],
     });
   } catch {
-    return NextResponse.json({ error: "Knowledge request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
 
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
     };
 
     if (!body.category || !body.title || !body.content) {
-      return NextResponse.json({ error: "category, title, and content required" }, { status: 400 });
+      return NextResponse.json({ error: "fields_required" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("create_employee_knowledge_item", {
@@ -56,10 +56,10 @@ export async function POST(request: Request) {
       p_approved: body.approved ?? false,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
     return NextResponse.json({ id: data, created: true });
   } catch {
-    return NextResponse.json({ error: "Knowledge create failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }
 
@@ -77,12 +77,12 @@ export async function PATCH(request: Request) {
       const { data, error } = await supabase.rpc("approve_employee_knowledge_item", {
         p_item_id: body.id,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
-    return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+    return NextResponse.json({ error: "unsupported_action" }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: "Knowledge update failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

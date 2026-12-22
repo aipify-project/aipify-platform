@@ -12,11 +12,11 @@ export async function GET() {
     const { data: center, error: centerError } = await supabase.rpc(
       "get_customer_employee_knowledge_center"
     );
-    if (centerError) return NextResponse.json({ error: centerError.message }, { status: 400 });
+    if (centerError) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     const health = (center as { health?: unknown })?.health ?? null;
     return NextResponse.json({ health });
   } catch {
-    return NextResponse.json({ error: "Health request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

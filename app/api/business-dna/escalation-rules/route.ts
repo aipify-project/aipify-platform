@@ -10,12 +10,12 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_customer_business_dna_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     const center = data as { escalation_rules?: unknown[] };
     return NextResponse.json({ escalation_rules: center.escalation_rules ?? [] });
   } catch {
-    return NextResponse.json({ error: "Escalation rules request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
 
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     };
 
     if (!body.rule_name || !body.condition) {
-      return NextResponse.json({ error: "rule_name and condition required" }, { status: 400 });
+      return NextResponse.json({ error: "fields_required" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("create_business_escalation_rule", {
@@ -47,9 +47,9 @@ export async function POST(request: Request) {
       p_approval_required: body.approval_required ?? true,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
     return NextResponse.json({ id: data, created: true });
   } catch {
-    return NextResponse.json({ error: "Escalation rule create failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

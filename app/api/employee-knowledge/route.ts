@@ -10,11 +10,11 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_customer_employee_knowledge_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Employee knowledge request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
 
@@ -38,16 +38,16 @@ export async function PATCH(request: Request) {
       p_privacy_settings: body.privacy_settings ?? null,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
 
     const { data: center, error: centerError } = await supabase.rpc(
       "get_customer_employee_knowledge_center"
     );
-    if (centerError) return NextResponse.json({ error: centerError.message }, { status: 400 });
+    if (centerError) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     return NextResponse.json(center);
   } catch {
-    return NextResponse.json({ error: "Employee knowledge update failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }
 
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
         p_confidence_score: body.confidence_score ?? 70,
         p_approved: body.approved ?? false,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json({ id: data });
     }
 
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
       const { data, error } = await supabase.rpc("approve_employee_knowledge_item", {
         p_item_id: body.item_id,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
         p_source_url: body.source_url ?? null,
         p_metadata: body.metadata ?? {},
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json({ id: data });
     }
 
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
         p_module: body.module,
         p_completed: body.completed ?? true,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
@@ -112,12 +112,12 @@ export async function POST(request: Request) {
         p_helpful: body.helpful,
         p_note: body.note ?? null,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
-    return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+    return NextResponse.json({ error: "unsupported_action" }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: "Employee knowledge action failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }
