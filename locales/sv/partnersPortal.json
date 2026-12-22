@@ -767,7 +767,7 @@
       "emptyCta": "Gå till Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Säljarsignatur",
-      "signatureIntro": "Professionell signatur med profilfoto, Certified Aipify Sales Partner-märke, Aipify-varumärke och personlig säljlänk när certifieringen är aktiv.",
+      "signatureIntro": "Professionell signatur med profilfoto, Certifierad Aipify Sales Partner-märke, Aipify-varumärke och personlig säljlänk när certifieringen är aktiv.",
       "signatureLockedNote": "Märke, logotyp och certifieringspåstående ägs av systemet. Profilfoto och säljlänk kommer från ditt godkända konto.",
       "signatureBadgeActive": "Märke aktivt för klarade certifieringar",
       "signatureBadgeInactive": "Märket visas när du har klarat och partnerkontot fortfarande är godkänt.",
@@ -892,7 +892,7 @@
     },
     "verify": {
       "pageTitle": "Certifikatverifiering",
-      "pageSubtitle": "Bekräfta att ett Certified Aipify Sales Partner-certifikat är giltigt.",
+      "pageSubtitle": "Bekräfta att ett Certifierad Aipify Sales Partner-certifikat är giltigt.",
       "pageSubtitleCompany": "Bekräfta att ett företagsutfärdat säljarcertifikat är giltigt.",
       "statusLabel": "Status",
       "validTitle": "Giltigt certifikat",

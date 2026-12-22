@@ -643,7 +643,7 @@
       "emptyCta": "Ir a Aipify Academy",
       "unknownProduct": "Producto",
       "signatureTitle": "Firma del vendedor",
-      "signatureIntro": "Firma profesional con foto, insignia Certified Aipify Sales Partner, marca Aipify y enlace personal de venta cuando la certificación está activa.",
+      "signatureIntro": "Firma profesional con foto, insignia Certificado Aipify Sales Partner, marca Aipify y enlace personal de venta cuando la certificación está activa.",
       "signatureLockedNote": "La insignia, el logotipo y la afirmación de certificación son del sistema. La foto y el enlace provienen de tu cuenta aprobada.",
       "signatureBadgeActive": "Insignia activa para certificaciones aprobadas",
       "signatureBadgeInactive": "La insignia aparece cuando apruebas y tu cuenta de partner sigue aprobada.",
@@ -768,7 +768,7 @@
     },
     "verify": {
       "pageTitle": "Verificación del certificado",
-      "pageSubtitle": "Confirme que un certificado Certified Aipify Sales Partner es válido.",
+      "pageSubtitle": "Confirme que un certificado Certificado Aipify Sales Partner es válido.",
       "pageSubtitleCompany": "Confirme que un certificado de vendedor emitido por la empresa es válido.",
       "statusLabel": "Estado",
       "validTitle": "Certificado válido",

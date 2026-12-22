@@ -34,10 +34,10 @@ test("platform certificate titles follow the requested locale", () => {
   }
 });
 
-test("certificate PDF verify line stays short and QR keeps the public URL", () => {
+test("certificate PDF prints the public verify URL next to the QR", () => {
   const pdf = read("lib/certified-sales-partner/academy/certificate-pdf.ts");
   assert.match(pdf, /copy\.verify/);
-  assert.doesNotMatch(pdf, /\$\{copy\.verify\}: \$\{verifyUrl\}/);
+  assert.match(pdf, /\$\{copy\.verify\}: \$\{verifyUrl\}/);
   assert.match(pdf, /buildCertificateVerifyUrl\(meta\.verifyPath\)/);
 });
 
@@ -80,6 +80,14 @@ test("seller signature preview no longer uses dash placeholders or a Kompis Web-
         dict.certifiedSalesPartner.certifications.overallTitle,
         JSON.parse(read("locales/en/partnersPortal.json")).certifiedSalesPartner.certifications.overallTitle,
       );
+      assert.doesNotMatch(
+        dict.certifiedSalesPartner.certifications.signatureIntro,
+        /Certified Aipify Sales Partner/,
+      );
+      const verify = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
+        certifiedSalesPartner: { verify: { pageSubtitle: string } };
+      };
+      assert.doesNotMatch(verify.certifiedSalesPartner.verify.pageSubtitle, /Certified Aipify Sales Partner/);
     }
   }
 });
