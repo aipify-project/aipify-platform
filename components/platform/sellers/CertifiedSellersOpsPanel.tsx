@@ -25,6 +25,7 @@ import {
   type CspMessageRecipient,
 } from "@/lib/certified-sales-partner/message-recipient-picker";
 import { classifyCspApiResponse } from "@/lib/certified-sales-partner/ui-support";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { formatPlatformDateTimeShort } from "@/lib/platform-presentation-quality/date-time";
 import { toBcp47Locale } from "@/lib/platform-presentation-quality/bcp47";
 import { invalidateCspUnreadBadges } from "@/lib/certified-sales-partner/unread-invalidate";
@@ -98,6 +99,8 @@ export type SellersOpsLabels = {
   sendMessageBlocked: string;
   conversationTitle: string;
   partnerStatusLabels: Record<string, string>;
+  productLabels: Record<string, string>;
+  saleStatusLabels: Record<string, string>;
   registerMaterialTitle: string;
   materialKey: string;
   materialTitle: string;
@@ -700,8 +703,24 @@ export function CertifiedSellersOpsPanel({
                           {str(r.kind) === "qualified_sale" ? l.kindSale : l.kindRegistration}
                         </td>
                         <td className="px-3 py-2">{str(r.partnerName) || l.notReported}</td>
-                        <td className="px-3 py-2">{str(r.productKey) || l.notReported}</td>
-                        <td className="px-3 py-2">{str(r.status) || l.notReported}</td>
+                        <td className="px-3 py-2">
+                          {str(r.productKey)
+                            ? sellerRegisterProductDisplayName(
+                                str(r.productKey),
+                                locale,
+                                l.productLabels.unknown,
+                              )
+                            : l.notReported}
+                        </td>
+                        <td className="px-3 py-2">
+                          {str(r.kind) === "qualified_sale"
+                            ? str(r.status)
+                              ? (l.saleStatusLabels[str(r.status)] ?? l.saleStatusLabels.unknown)
+                              : l.notReported
+                            : str(r.status)
+                              ? l.kindRegistration
+                              : l.notReported}
+                        </td>
                         <td className="px-3 py-2">
                           {r.amount == null
                             ? l.notReported

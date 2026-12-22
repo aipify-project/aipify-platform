@@ -400,6 +400,30 @@ assert.match(
   read("components/platform/sellers/CertifiedSellersMessageDesk.tsx"),
   /item\.count === null \? l\.notReported : item\.count/,
 );
+assert.doesNotMatch(
+  read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
+  /<p>\{l\.notReported\}<\/p>\s*\{line\.productKey \?/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
+  /sellerRegisterProductDisplayName\(\s*line\.productKey/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellersLivePanel.tsx"),
+  /labels\.saleStatusLabels\[line\.status\] \?\? labels\.saleStatusLabels\.unknown/,
+);
+assert.doesNotMatch(
+  read("components/platform/sellers/CertifiedSellersOpsPanel.tsx"),
+  /str\(r\.productKey\) \|\| l\.notReported/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellersOpsPanel.tsx"),
+  /sellerRegisterProductDisplayName\(\s*str\(r\.productKey\)/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellersOpsPanel.tsx"),
+  /l\.saleStatusLabels\[str\(r\.status\)\] \?\? l\.saleStatusLabels\.unknown/,
+);
 assert.match(salesLayoutDenied, /SellerAppDeniedNotice/);
 assert.doesNotMatch(salesLayoutDenied, /AipifySystemNotice/);
 const sellerDeniedNotice = read("components/app/sales-partner-commercial/SellerAppDeniedNotice.tsx");

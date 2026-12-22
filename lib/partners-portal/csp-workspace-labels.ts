@@ -18,7 +18,10 @@ import type { CspCustomersLabels } from "@/components/partners-portal/CertifiedS
 import type { SellersActionLabels } from "@/components/platform/sellers/CertifiedSellersActionPanel";
 import type { ProductShopifyEditorLabels } from "@/components/platform/sellers/ProductShopifyEditor";
 import type { PartnerDetailsDrawerLabels } from "@/components/platform/sellers/CertifiedSellersPartnerDetailsDrawer";
-import { buildSellerProfileLabels } from "@/lib/certified-sales-partner/seller-profile-labels";
+import {
+  buildSellerProfileLabels,
+  SELLER_PROFILE_SALE_STATUS_KEYS,
+} from "@/lib/certified-sales-partner/seller-profile-labels";
 
 export function buildCspWorkspaceLabels(t: Translator, titleKey: string, subtitleKey: string): CspWorkspaceLabels {
   return {
@@ -598,12 +601,18 @@ const SELLERS_PARTNER_STATUS_KEYS = [
 
 const SELLERS_SETTLEMENT_STATUS_KEYS = ["open", "approved", "closed", "paid", "voided", "unknown"] as const;
 
+const SELLERS_DRAWER_PRODUCT_KEYS = ["kompis_web", "kompis_bedrift", "sales_partner", "unknown"] as const;
+
 export type SellersLiveLabels = {
   text: Record<(typeof SELLERS_LIVE_TEXT_KEYS)[number], string>;
   /** Business labels for partner status codes; unknown codes use `unknown`. */
   partnerStatus: Record<string, string>;
   /** Business labels for settlement status codes; unknown codes use `unknown`. */
   settlementStatus: Record<string, string>;
+  /** Family product names for seller-register rows. Unknown keys use `unknown`. */
+  productLabels: Record<string, string>;
+  /** Business labels for qualified-sale status codes; unknown codes use `unknown`. */
+  saleStatusLabels: Record<string, string>;
   sectionTitles: {
     overview: string;
     partners: string;
@@ -631,6 +640,12 @@ export function buildSellersLiveLabels(t: Translator): SellersLiveLabels {
         key,
         key === "unknown" ? k("partnerStatus.unknown") : t(`platform.sellers.actions.settlementStatusOptions.${key}`),
       ]),
+    ),
+    productLabels: Object.fromEntries(
+      SELLERS_DRAWER_PRODUCT_KEYS.map((key) => [key, t(`platform.sellers.drawer.productLabels.${key}`)]),
+    ),
+    saleStatusLabels: Object.fromEntries(
+      SELLER_PROFILE_SALE_STATUS_KEYS.map((key) => [key, t(`platform.sellers.profile.saleStatusLabels.${key}`)]),
     ),
     sectionTitles: {
       overview: t("platform.sellers.overview.title"),
@@ -734,7 +749,6 @@ const SELLERS_DRAWER_ACTIVITY_KEYS = [
   "qualified_sale_recorded",
 ] as const;
 
-const SELLERS_DRAWER_PRODUCT_KEYS = ["kompis_web", "kompis_bedrift", "sales_partner", "unknown"] as const;
 const SELLERS_DRAWER_CERT_STATUS_KEYS = [
   "not_started",
   "in_progress",
