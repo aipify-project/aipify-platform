@@ -46,6 +46,9 @@ export function SupportRequestDetailPanel({
   const [reopenReason, setReopenReason] = useState("");
   const [reopenBusy, setReopenBusy] = useState(false);
   const [reopenSuccess, setReopenSuccess] = useState(false);
+  const [reopenError, setReopenError] = useState<string | null>(null);
+  const [closeBusy, setCloseBusy] = useState(false);
+  const [closeError, setCloseError] = useState<string | null>(null);
   const [replyBody, setReplyBody] = useState("");
   const [replyBusy, setReplyBusy] = useState(false);
   const [replyError, setReplyError] = useState<string | null>(null);
@@ -148,6 +151,7 @@ export function SupportRequestDetailPanel({
   async function reopenCase() {
     if (!reopenReason.trim() || !historyLabels) return;
     setReopenBusy(true);
+    setReopenError(null);
     const res = await fetch(`/api/aipify/support-requests/${requestId}/reopen`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -160,17 +164,26 @@ export function SupportRequestDetailPanel({
       setReopenReason("");
       void load();
       setTimeout(() => setReopenSuccess(false), 3000);
+      return;
     }
+    setReopenError(labels.detail.reopenError);
   }
 
   async function closeCase() {
-    if (!detail?.can_manage) return;
+    if (!detail?.can_manage || closeBusy) return;
+    setCloseBusy(true);
+    setCloseError(null);
     const res = await fetch(`/api/aipify/support-requests/${requestId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ status: "closed" }),
     });
-    if (res.ok) void load();
+    setCloseBusy(false);
+    if (res.ok) {
+      void load();
+      return;
+    }
+    setCloseError(labels.detail.closeError);
   }
 
   if (loading) {
@@ -291,8 +304,9 @@ export function SupportRequestDetailPanel({
           {detail.can_manage && canReply && req.status !== "closed" && req.status !== "resolved" ? (
             <button
               type="button"
+              disabled={closeBusy}
               onClick={() => void closeCase()}
-              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
             >
               {labels.detail.closeCase}
             </button>
@@ -307,6 +321,9 @@ export function SupportRequestDetailPanel({
             </button>
           ) : null}
         </div>
+        {closeError ? (
+          <p className="text-sm text-rose-700" role="alert">{closeError}</p>
+        ) : null}
       </header>
 
       {detail.resolution?.summary ? (
@@ -430,6 +447,9 @@ export function SupportRequestDetailPanel({
                 className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
               />
             </label>
+            {reopenError ? (
+              <p className="mt-3 text-sm text-rose-700" role="alert">{reopenError}</p>
+            ) : null}
             <div className="mt-4 flex justify-end gap-2">
               <button type="button" onClick={() => setShowReopen(false)} className="rounded-lg px-4 py-2 text-sm text-slate-600">
                 {historyLabels.detail.reopenCancel}

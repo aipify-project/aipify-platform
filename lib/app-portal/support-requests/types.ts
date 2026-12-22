@@ -181,7 +181,9 @@ export type SupportRequestsLabels = {
     replyError: string;
     replyHint: string;
     closeCase: string;
+    closeError: string;
     reopenCase: string;
+    reopenError: string;
     reopenBeforeReply: string;
     attachments: string;
     noAttachments: string;

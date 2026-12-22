@@ -11,7 +11,7 @@ type Props = { params: Promise<{ id: string }> };
 export default async function SupportRequestDetailPage({ params }: Props) {
   const { id } = await params;
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "support"]);
   const t = createTranslator(dict);
   return (
     <div className={`${AppLayoutClasses.pagePaddingX} pb-10 pt-6`}>

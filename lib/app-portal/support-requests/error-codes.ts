@@ -6,6 +6,9 @@ export const SUPPORT_REQUEST_ERROR_CODES = [
   "contract_missing",
   "read_failed",
   "create_failed",
+  "update_failed",
+  "reopen_failed",
+  "reopen_reason_required",
 ] as const;
 
 export type SupportRequestErrorCode = (typeof SUPPORT_REQUEST_ERROR_CODES)[number];
@@ -32,6 +35,13 @@ export function classifySupportRpcError(message: string | null | undefined): Sup
 export function supportRpcHttpStatus(code: SupportRequestErrorCode): number {
   if (code === "unauthorized") return 401;
   if (code === "contract_missing" || code === "read_failed") return 503;
-  if (code === "create_failed") return 400;
+  if (
+    code === "create_failed" ||
+    code === "update_failed" ||
+    code === "reopen_failed" ||
+    code === "reopen_reason_required"
+  ) {
+    return 400;
+  }
   return 403;
 }

@@ -25,5 +25,13 @@
     "askError": "Medarbetarfrågan kunde inte besvaras. Försök igen.",
     "searchError": "Medarbetarkunskap kunde inte sökas. Försök igen.",
     "approveError": "Kunskapsposten kunde inte godkännas. Försök igen."
+  },
+  "supportRequestActions": {
+    "closeError": "Ärendet kunde inte stängas. Försök igen.",
+    "reopenError": "Ärendet kunde inte öppnas igen. Försök igen."
+  },
+  "supportAssistantActions": {
+    "searchError": "Hjälpen kunde inte sökas. Försök igen.",
+    "escalateError": "Kundserviceärendet kunde inte förberedas. Försök igen."
   }
 }

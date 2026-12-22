@@ -25,5 +25,13 @@
     "askError": "No se pudo responder la pregunta del empleado. Inténtelo de nuevo.",
     "searchError": "No se pudo buscar en el conocimiento del personal. Inténtelo de nuevo.",
     "approveError": "No se pudo aprobar el elemento de conocimiento. Inténtelo de nuevo."
+  },
+  "supportRequestActions": {
+    "closeError": "No se pudo cerrar el caso. Inténtelo de nuevo.",
+    "reopenError": "No se pudo reabrir el caso. Inténtelo de nuevo."
+  },
+  "supportAssistantActions": {
+    "searchError": "No se pudo buscar la ayuda. Inténtelo de nuevo.",
+    "escalateError": "No se pudo preparar el caso de atención al cliente. Inténtelo de nuevo."
   }
 }

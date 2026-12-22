@@ -7,7 +7,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function SupportRequestsPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["portalStructure", "support"]);
   const t = createTranslator(dict);
   return (
     <div className={`${AppLayoutClasses.pagePaddingX} pb-10 pt-6`}>

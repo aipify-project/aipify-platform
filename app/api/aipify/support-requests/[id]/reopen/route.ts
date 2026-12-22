@@ -20,7 +20,10 @@ export async function POST(request: Request, context: RouteContext) {
 
     const body = (await request.json()) as ReopenBody;
     if (!body.reason?.trim()) {
-      return NextResponse.json({ error: "reopen_reason_required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "reopen_reason_required", error_code: "reopen_reason_required" },
+        { status: 400 },
+      );
     }
 
     const { data, error } = await supabase.rpc("reopen_app_portal_support_request", {
@@ -28,11 +31,11 @@ export async function POST(request: Request, context: RouteContext) {
       p_reason: body.reason.trim(),
     });
 
-    if (error) return supportRpcJsonError(error.message, "create_failed");
+    if (error) return supportRpcJsonError(error.message, "reopen_failed");
 
     const item = parseSupportRequestItem(data);
     return NextResponse.json({ reopened: true, request: item });
   } catch {
-    return NextResponse.json({ error: "create_failed", error_code: "create_failed" }, { status: 500 });
+    return NextResponse.json({ error: "reopen_failed", error_code: "reopen_failed" }, { status: 500 });
   }
 }

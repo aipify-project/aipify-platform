@@ -16,12 +16,12 @@ export async function GET(request: NextRequest) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers: NO_STORE });
     }
 
     const scope = await resolveCspPartnerScope(user.id);
     if (!scope.ok) {
-      return NextResponse.json({ error: "Forbidden", code: "forbidden" }, { status: 403, headers: NO_STORE });
+      return NextResponse.json({ error: "forbidden", code: "forbidden" }, { status: 403, headers: NO_STORE });
     }
 
     const status = request.nextUrl.searchParams.get("status");
@@ -37,10 +37,8 @@ export async function GET(request: NextRequest) {
         /does not exist|schema cache/i.test(error.message || "");
       return NextResponse.json(
         {
-          error: missing
-            ? "Supportsaker er midlertidig utilgjengelige."
-            : "Kunne ikke hente supportsaker.",
-          code: missing ? "core_not_applied" : "unknown",
+          error: missing ? "core_not_applied" : "read_failed",
+          code: missing ? "core_not_applied" : "read_failed",
           ...getSupportIntakeGateState(),
           live: false,
         },
@@ -58,7 +56,7 @@ export async function GET(request: NextRequest) {
     );
   } catch {
     return NextResponse.json(
-      { error: "Kunne ikke hente supportsaker.", code: "unknown" },
+      { error: "read_failed", code: "read_failed" },
       { status: 500, headers: NO_STORE },
     );
   }
