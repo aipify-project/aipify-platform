@@ -202,9 +202,9 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     const user = membershipUser;
     if (user) {
       const profileRead = initialProfileRead;
-      // Allowed seller access already confirmed program rights. A transient
-      // profile read must not replace the seller panel with the unavailable card.
-      if (!profileRead.ok && !keepMerchantSurface && access.kind !== "allowed") {
+      // A failed canonical profile read stays fail-closed. Pending sellers must not
+      // keep operational routes when the profile cannot be verified.
+      if (!profileRead.ok && !keepMerchantSurface) {
         const locale = await getLocale();
         const labels = await getSalesPartnerCommercialLabels(locale);
         return (
