@@ -257,6 +257,15 @@ function periodRange(preset: "all" | "7" | "30" | "90" | "custom", from: string,
   return { from: fmt(start), to: fmt(end) };
 }
 
+function campaignLinkCodeFromUrl(url: string): string | null {
+  try {
+    const parts = new URL(url).pathname.split("/").filter(Boolean);
+    return parts[0] === "p" && parts[1] ? parts[1] : null;
+  } catch {
+    return null;
+  }
+}
+
 function campaignNameValid(raw: string): { ok: true; value: string } | { ok: false } {
   const value = raw.replace(/\s+/g, " ").trim();
   if (!value) return { ok: true, value: "" };
@@ -466,7 +475,7 @@ export function CertifiedSalesPartnerLinkPanel({
         ? otherChannel
         : "referral_link";
     try {
-      const existing = linksState.phase === "ready" ? linksState.links : [];
+      const existing = linksState.phase === "ready" ? [...linksState.links] : [];
       const outcome = await ensureCspSalesLink({ productKey: key, channel, existing });
       if (!outcome.ok) {
         const text =
@@ -486,8 +495,30 @@ export function CertifiedSalesPartnerLinkPanel({
       setMessage({ text: `${fill(labels.success, { url: outcome.url })}${nameNote}`, ok: true });
       reloadLinks();
       reloadStats();
+      const createdCode = campaignLinkCodeFromUrl(outcome.url);
+      if (createdCode && !existing.some((link) => link.active && link.channel === channel && link.code === createdCode)) {
+        existing.push({
+          code: createdCode,
+          channel,
+          productKey: key,
+          active: true,
+          createdAt: null,
+          visits: null,
+        });
+      }
       for (const platform of social.slice(1)) {
-        await ensureCspSalesLink({ productKey: key, channel: platform, existing: [] });
+        const extra = await ensureCspSalesLink({ productKey: key, channel: platform, existing });
+        const extraCode = extra.ok ? campaignLinkCodeFromUrl(extra.url) : null;
+        if (extra.ok && extraCode && !existing.some((link) => link.active && link.channel === platform)) {
+          existing.push({
+            code: extraCode,
+            channel: platform,
+            productKey: key,
+            active: true,
+            createdAt: null,
+            visits: null,
+          });
+        }
       }
       if (social.length > 1) {
         reloadLinks();
@@ -506,7 +537,10 @@ export function CertifiedSalesPartnerLinkPanel({
   }
 
   async function copyExisting(code: string, channel: string | null, storedProductKey: string | null) {
-    const key = storedProductKey?.trim() || "";
+    const key =
+      storedProductKey?.trim() ||
+      productKey.trim() ||
+      (productFilter !== "all" && productFilter !== "unknown" ? productFilter : "");
     if (!key) {
       setMessage({ text: labels.copyLinkNeedProduct, ok: false });
       return;
@@ -544,7 +578,10 @@ export function CertifiedSalesPartnerLinkPanel({
   }
 
   function openExisting(code: string, channel: string | null, storedProductKey: string | null) {
-    const key = storedProductKey?.trim() || "";
+    const key =
+      storedProductKey?.trim() ||
+      productKey.trim() ||
+      (productFilter !== "all" && productFilter !== "unknown" ? productFilter : "");
     const productUrl = key ? buildCspLinkUrl(window.location.origin, { code, channel }, key) : null;
     if (!productUrl) {
       setMessage({ text: labels.copyLinkNeedProduct, ok: false });

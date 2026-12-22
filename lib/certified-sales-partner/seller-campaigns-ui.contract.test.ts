@@ -36,7 +36,9 @@ test("campaign page keeps the canonical route, four tabs, and Core stats reader"
   assert.match(panel, /useCspCampaignStats/);
   assert.match(read("components/partners-portal/csp-campaign-stats-client.ts"), /\/api\/certified-sales-partner\/campaign-stats/);
   assert.match(panel, /labels\.productUnknown/);
-  assert.doesNotMatch(panel, /storedProductKey\?\.trim\(\) \|\| productKey/);
+  assert.match(panel, /storedProductKey\?\.trim\(\)/);
+  assert.match(panel, /productKey\.trim\(\)/);
+  assert.doesNotMatch(panel, /existing: \[\]/);
   assert.match(nav, /approvedSeller\.campaignsNav/);
   assert.doesNotMatch(read("locales/en/customer-app/portalStructure.json"), /"salesPartnerLinks": "Campaigns"/);
   assert.match(panel, /copy\.periodLabel/);
