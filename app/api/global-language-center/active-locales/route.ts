@@ -11,7 +11,7 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
 
     const loaded = await loadAuthoritativeActiveLocales(supabase);
     return NextResponse.json(
@@ -25,6 +25,6 @@ export async function GET() {
       { headers: NO_STORE },
     );
   } catch {
-    return NextResponse.json({ error: "Failed to load languages" }, { status: 500, headers: NO_STORE });
+    return NextResponse.json({ error: "read_failed" }, { status: 500, headers: NO_STORE });
   }
 }

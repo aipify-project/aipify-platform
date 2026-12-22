@@ -19,11 +19,11 @@ async function requirePlatformAdmin() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE }) };
+    return { error: NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE }) };
   }
   const { data: isAdmin, error } = await supabase.rpc("is_platform_admin");
   if (error || !isAdmin) {
-    return { error: NextResponse.json({ error: "Forbidden" }, { status: 403, headers: NO_STORE }) };
+    return { error: NextResponse.json({ error: "forbidden" }, { status: 403, headers: NO_STORE }) };
   }
   return { supabase, user };
 }
@@ -57,7 +57,7 @@ export async function GET() {
     );
   } catch {
     return NextResponse.json(
-      { error: "Failed to load Language Center" },
+      { error: "read_failed" },
       { status: 500, headers: NO_STORE },
     );
   }
@@ -220,6 +220,6 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ error: "unknown_action" }, { status: 400, headers: NO_STORE });
   } catch {
-    return NextResponse.json({ error: "Action failed" }, { status: 500, headers: NO_STORE });
+    return NextResponse.json({ error: "action_failed" }, { status: 500, headers: NO_STORE });
   }
 }

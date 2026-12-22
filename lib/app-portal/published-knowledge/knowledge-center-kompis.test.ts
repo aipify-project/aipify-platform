@@ -338,6 +338,10 @@ const supportEligibleProductsRoute = readFileSync(
 );
 assert.match(languageCenterRoute, /matchCustomerActiveLocale/);
 assert.match(languageCenterRoute, /missing_locale_copy/);
+assert.match(languageCenterRoute, /read_failed/);
+assert.match(languageCenterRoute, /action_failed/);
+assert.doesNotMatch(languageCenterRoute, /Failed to load Language Center/);
+assert.doesNotMatch(languageCenterRoute, /Action failed/);
 assert.match(supportEligibleProductsRoute, /matchCustomerActiveLocale/);
 assert.match(supportEligibleProductsRoute, /missing_locale_copy/);
 
@@ -509,6 +513,10 @@ const supportContextRoute = readFileSync(
 );
 assert.match(supportContextRoute, /matchCustomerActiveLocale/);
 assert.match(supportContextRoute, /missing_locale_copy/);
+assert.match(
+  supportContextRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
 assert.doesNotMatch(supportContextRoute, /aipify_locale=/);
 assert.doesNotMatch(supportContextRoute, /return "en"/);
 
