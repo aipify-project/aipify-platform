@@ -1072,7 +1072,7 @@
       "colAmount": "Commission snapshot",
       "colPeriods": "Paid periods",
       "notReported": "Not reported",
-      "dateEmpty": "—",
+      "dateEmpty": "Недоступно",
       "dateInvalid": "Недійсна дата",
       "statusAttributed": "Attributed",
       "qualificationNote": "Комісія нараховується один раз за кваліфікований продаж, коли виконано опубліковані умови продукту. Статус встановлює Aipify; його не можна змінити тут.",

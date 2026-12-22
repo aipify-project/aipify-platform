@@ -1072,7 +1072,7 @@
       "colAmount": "Commission snapshot",
       "colPeriods": "Paid periods",
       "notReported": "Not reported",
-      "dateEmpty": "—",
+      "dateEmpty": "Niedostępne",
       "dateInvalid": "Nieprawidłowa data",
       "statusAttributed": "Attributed",
       "qualificationNote": "Prowizja jest naliczana raz za każdą kwalifikowaną sprzedaż, gdy spełnione są opublikowane warunki produktu. Status ustala Aipify; nie można go tu zmienić.",

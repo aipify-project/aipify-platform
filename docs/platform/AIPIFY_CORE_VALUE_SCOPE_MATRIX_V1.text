@@ -586,3 +586,5 @@ V7 remaining open gates:
   Platform dashboard latest sales use Kompis Web and Kompis Bedrift, including extra SKUs, rather than leftover family names.
   APP dashboard Sales Partner summary uses seller-panel language rather than partner-portal copy. Unknown module keys stay unavailable rather than a raw slug.
   Seller message dates use Not available rather than a dash when a timestamp is missing.
+  APP home and dashboard plan labels use Kompis Web and Kompis Bedrift rather than leftover family names. Raw plan keys stay hidden.
+  Seller list missing-date copy stays Not available rather than a dash.

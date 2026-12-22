@@ -155,6 +155,7 @@ assert.match(dashPage, /presentWorkspaceLicenseStatusLabel/);
 assert.match(dashPage, /sellerOnlyWithoutPaidPlan/);
 assert.match(dashPage, /personalSellerContext/);
 assert.doesNotMatch(dashPage, /licenseStatusLabel = context\.license_status/);
+assert.match(dashPage, /customerFacingPlanLabel\(context\.plan_name/);
 
 const homeLoading = readFileSync(join(root, "app/app/loading.tsx"), "utf8");
 const dashLoading = readFileSync(join(root, "app/app/dashboard/loading.tsx"), "utf8");
