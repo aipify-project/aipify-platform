@@ -132,6 +132,7 @@ export type CspCertificationsLabels = {
   passedOnCol: string;
   requirementCol: string;
   passRequirement: string;
+  unknownRequirement: string;
   notRecorded: string;
   status: CspStatusLabels;
   download: string;
@@ -152,6 +153,7 @@ export type CspCertificationsLabels = {
   signatureNameMissing: string;
   signatureCompanyMissing: string;
   signatureVerifyLabel: string;
+  signatureSalesPage: string;
   signatureAipifySite: string;
   overallTitle: string;
   overallPassed: string;
@@ -711,6 +713,9 @@ export function CertifiedSalesPartnerCertificationsPanel({
   const [requirementByProductKey, setRequirementByProductKey] = useState<
     Record<string, { passCorrect: number; total: number; pct: number }>
   >({});
+  const [catalogRequirementByProductKey, setCatalogRequirementByProductKey] = useState<
+    Record<string, { passCorrect: number; total: number; pct: number }>
+  >({});
   const [learnerCertificates, setLearnerCertificates] = useState<{
     partnerId: string | null;
     partnerStatus: string | null;
@@ -726,6 +731,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
       issuerName?: string;
       certificateId?: string;
       verifyPath?: string;
+      passRequirement?: { passCorrect?: number; total?: number; pct?: number } | null;
     }[];
   } | null>(null);
   useEffect(() => {
@@ -784,7 +790,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
         }
         setIssuerByProductKey(next);
         setTitleByProductKey(titles);
-        setRequirementByProductKey(requirements);
+        setCatalogRequirementByProductKey(requirements);
       } catch {
         // Signature stays on platform badges when catalog is unavailable.
       }
@@ -816,6 +822,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
             issuerName?: string;
             certificateId?: string;
             verifyPath?: string;
+            passRequirement?: { passCorrect?: number; total?: number; pct?: number } | null;
           }[];
         };
         if (cancelled) return;
@@ -829,12 +836,37 @@ export function CertifiedSalesPartnerCertificationsPanel({
           });
           return;
         }
+        const certificates = Array.isArray(data.certificates) ? data.certificates : [];
         setLearnerCertificates({
           partnerId: typeof data.partnerId === "string" ? data.partnerId : null,
           partnerStatus: typeof data.partnerStatus === "string" ? data.partnerStatus : null,
           partnerActive: data.partnerActive === true,
           displayName: typeof data.displayName === "string" ? data.displayName : null,
-          certificates: Array.isArray(data.certificates) ? data.certificates : [],
+          certificates,
+        });
+        setRequirementByProductKey((current) => {
+          const next = { ...current };
+          for (const cert of certificates) {
+            const key = cert.productKey?.trim();
+            const requirement = cert.passRequirement;
+            if (
+              !key ||
+              !requirement ||
+              typeof requirement.passCorrect !== "number" ||
+              typeof requirement.total !== "number" ||
+              typeof requirement.pct !== "number" ||
+              requirement.total <= 0 ||
+              requirement.pct < 0
+            ) {
+              continue;
+            }
+            next[key] = {
+              passCorrect: requirement.passCorrect,
+              total: requirement.total,
+              pct: requirement.pct,
+            };
+          }
+          return next;
         });
       } catch {
         if (!cancelled) {
@@ -1046,6 +1078,21 @@ export function CertifiedSalesPartnerCertificationsPanel({
               <tbody className="divide-y divide-[color:var(--aipify-border)]">
                 {rows.map((row) => {
                   const passed = row.status === "passed";
+                  const requirement = passed
+                    ? requirementByProductKey[row.key]
+                    : catalogRequirementByProductKey[row.key];
+                  const requirementText = requirement
+                    ? fillAcademyTemplate(labels.passRequirement, {
+                        passCorrect: String(requirement.passCorrect),
+                        total: String(requirement.total),
+                        pct: new Intl.NumberFormat(locale, {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        }).format(requirement.pct),
+                      })
+                    : passed
+                      ? labels.unknownRequirement
+                      : labels.notRecorded;
                   return (
                     <tr key={row.key}>
                       <td className={TD}>
@@ -1063,18 +1110,7 @@ export function CertifiedSalesPartnerCertificationsPanel({
                           icon={<Icon kind={passed ? "ok" : row.status === "expired" || row.status === "revoked" ? "warn" : "info"} />}
                         />
                       </td>
-                      <td className={TD}>
-                        {requirementByProductKey[row.key]
-                          ? fillAcademyTemplate(labels.passRequirement, {
-                              passCorrect: String(requirementByProductKey[row.key].passCorrect),
-                              total: String(requirementByProductKey[row.key].total),
-                              pct: new Intl.NumberFormat(locale, {
-                                minimumFractionDigits: 2,
-                                maximumFractionDigits: 2,
-                              }).format(requirementByProductKey[row.key].pct),
-                            })
-                          : labels.notRecorded}
-                      </td>
+                      <td className={TD}>{requirementText}</td>
                       <td className={TD}>
                         {row.score === null
                           ? labels.notRecorded
@@ -1116,16 +1152,18 @@ export function CertifiedSalesPartnerCertificationsPanel({
           nameMissing: labels.signatureNameMissing,
           companyMissing: labels.signatureCompanyMissing,
           verifyLabel: labels.signatureVerifyLabel,
+          salesPageLabel: labels.signatureSalesPage,
           aipifySite: labels.signatureAipifySite,
         }}
         certificationActive={certifiedProductKeys.length > 0}
         partnerActive={partnerActive}
         partnerName={portal?.overview.displayName ?? learnerCertificates?.displayName ?? ""}
         companyName={
-          companyIssuerName ??
-          (hasPlatformCert
-            ? portal?.overview.legalBusinessName ?? portal?.overview.displayName ?? learnerCertificates?.displayName ?? ""
-            : "")
+          companyIssuerName && !hasPlatformCert
+            ? companyIssuerName
+            : hasPlatformCert
+              ? portal?.overview.legalBusinessName ?? ""
+              : ""
         }
         productLabel={
           salesProductKey

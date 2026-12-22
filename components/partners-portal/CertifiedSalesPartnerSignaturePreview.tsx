@@ -22,6 +22,7 @@ export type CspSignaturePreviewLabels = {
   nameMissing?: string;
   companyMissing?: string;
   verifyLabel?: string;
+  salesPageLabel?: string;
 };
 
 function escapeHtml(value: string): string {
@@ -30,6 +31,11 @@ function escapeHtml(value: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function sameDisplayName(left: string, right: string): boolean {
+  const normalize = (value: string) => value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+  return Boolean(left.trim()) && normalize(left) === normalize(right);
 }
 
 /**
@@ -70,6 +76,7 @@ export function CertifiedSalesPartnerSignaturePreview({
 }) {
   const [notice, setNotice] = useState<string | null>(null);
   const verifyLabel = labels.verifyLabel?.trim() || "";
+  const salesPageLabel = labels.salesPageLabel?.trim() || labels.copyLink || "";
   const badges =
     certifiedProductKeys && certifiedProductKeys.length > 0
       ? buildCertifiedSellerBadges({
@@ -95,23 +102,25 @@ export function CertifiedSalesPartnerSignaturePreview({
     Boolean(certifiedProductKeys?.length) &&
     (certifiedProductKeys ?? []).every((key) => issuerByProductKey?.[key]?.kind === "company");
   const shareLink = salesLink || verifyLinks[0] || null;
+  const shareLabel = salesLink ? salesPageLabel : verifyLabel || salesPageLabel;
   const canOfferLiveSignature = badges.length > 0 && Boolean(shareLink);
   const badgeTextBlock = badges.map((b) => b.text).filter(Boolean).join("\n");
   const badgeHtmlBlock = badges.map((b) => b.html).filter(Boolean).join("");
   const displayName = partnerName.trim() || labels.nameMissing || labels.badgeInactive;
   const displayCompany = companyName.trim();
+  const showCompany = Boolean(displayCompany) && !sameDisplayName(displayCompany, partnerName);
   const siteLabel = labels.aipifySite ?? "aipify.ai";
 
   const plainText = useMemo(() => {
     const lines = [
       partnerName.trim(),
       ...badgeTextBlock.split("\n").filter(Boolean),
-      displayCompany && displayCompany !== partnerName.trim() ? displayCompany : "",
+      showCompany ? displayCompany : "",
       companyOnly ? "" : siteLabel,
-      shareLink || "",
+      shareLink ? `${shareLabel}: ${shareLink}` : "",
     ].filter(Boolean);
     return lines.join("\n");
-  }, [badgeTextBlock, companyOnly, displayCompany, partnerName, shareLink, siteLabel]);
+  }, [badgeTextBlock, companyOnly, displayCompany, partnerName, shareLabel, shareLink, showCompany, siteLabel]);
 
   const html = useMemo(() => {
     if (!canOfferLiveSignature) return "";
@@ -128,15 +137,13 @@ export function CertifiedSalesPartnerSignaturePreview({
       `<td style="vertical-align:top;">` +
       `<div style="font-weight:700;font-size:15px;">${escapeHtml(partnerName.trim())}</div>` +
       (badgeHtmlBlock ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">${badgeHtmlBlock}</div>` : "") +
-      (displayCompany && displayCompany !== partnerName.trim()
-        ? `<div style="margin-top:6px;color:#64748B;">${escapeHtml(displayCompany)}</div>`
-        : "") +
+      (showCompany ? `<div style="margin-top:6px;color:#64748B;">${escapeHtml(displayCompany)}</div>` : "") +
       (logo ? `<div style="margin-top:10px;">${logo}</div>` : "") +
       (companyOnly
         ? ""
         : `<div style="margin-top:8px;"><a href="https://aipify.ai" style="color:#7C3AED;text-decoration:none;">${escapeHtml(siteLabel)}</a></div>`) +
       (shareLink
-        ? `<div style="margin-top:6px;"><a href="${escapeHtml(shareLink)}" style="color:#7C3AED;text-decoration:none;">${escapeHtml(shareLink)}</a></div>`
+        ? `<div style="margin-top:6px;"><a href="${escapeHtml(shareLink)}" style="color:#7C3AED;text-decoration:none;">${escapeHtml(shareLabel)}</a></div>`
         : "") +
       `</td></tr></table>`
     );
@@ -147,7 +154,9 @@ export function CertifiedSalesPartnerSignaturePreview({
     companyOnly,
     displayCompany,
     partnerName,
+    shareLabel,
     shareLink,
+    showCompany,
     siteLabel,
   ]);
 
@@ -204,10 +213,8 @@ export function CertifiedSalesPartnerSignaturePreview({
             ) : (
               <p className="mt-1 text-[color:var(--aipify-text-secondary)]">{labels.badgeInactive}</p>
             )}
-            {displayCompany && displayCompany !== partnerName.trim() ? (
+            {showCompany ? (
               <p className="mt-2 text-[color:var(--aipify-text-secondary)]">{displayCompany}</p>
-            ) : labels.companyMissing && !displayCompany ? (
-              <p className="mt-2 text-[color:var(--aipify-text-secondary)]">{labels.companyMissing}</p>
             ) : null}
             {companyOnly ? null : (
               <>
@@ -221,7 +228,16 @@ export function CertifiedSalesPartnerSignaturePreview({
               </>
             )}
             {shareLink ? (
-              <p className="mt-1 break-all text-xs text-[color:var(--aipify-text-secondary)]">{shareLink}</p>
+              <p className="mt-1">
+                <a
+                  href={shareLink}
+                  className="text-sm font-semibold text-[#7C3AED]"
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {shareLabel}
+                </a>
+              </p>
             ) : null}
           </div>
         </div>

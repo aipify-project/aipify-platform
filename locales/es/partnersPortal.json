@@ -665,7 +665,9 @@
       "heroTitle": "Tu competencia. Tus oportunidades.",
       "heroDescription": "Como Aipify Sales Partner certificado representas a Aipify con conocimiento, calidad y profesionalidad.",
       "heroCta": "Ir a Aipify Academy",
-      "heroImageAlt": "Imagen ilustrativa de cuatro personas con camisetas Aipify que sostienen ejemplos de certificados Academy."
+      "heroImageAlt": "Imagen ilustrativa de cuatro personas con camisetas Aipify que sostienen ejemplos de certificados Academy.",
+      "unknownRequirement": "Desconocido",
+      "signatureSalesPage": "Mi página de ventas"
     },
     "salesList": {
       "title": "Ventas registradas",

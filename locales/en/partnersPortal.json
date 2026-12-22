@@ -789,7 +789,9 @@
       "heroTitle": "Your competence. Your opportunities.",
       "heroDescription": "As a certified Aipify Sales Partner you represent Aipify with knowledge, quality and professionalism.",
       "heroCta": "Go to Aipify Academy",
-      "heroImageAlt": "Illustration of four people in Aipify T-shirts holding example Academy certificates."
+      "heroImageAlt": "Illustration of four people in Aipify T-shirts holding example Academy certificates.",
+      "unknownRequirement": "Unknown",
+      "signatureSalesPage": "My sales page"
     },
     "salesList": {
       "title": "Registered sales",
