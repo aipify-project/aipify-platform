@@ -195,6 +195,12 @@ assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /getti
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /gettingStartedFollowBody/);
 assert.doesNotMatch(read("app/app/sales-partner/help/getting-started/page.tsx"), /partnersPortal/);
 assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactIntro/);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /helpContactIntroClosed/);
+assert.match(read("app/app/sales-partner/help/contact/page.tsx"), /gate\.live/);
+assert.doesNotMatch(read("locales/en/customer-app/growthPartners.json"), /When ticket intake is active/);
+assert.doesNotMatch(read("locales/no/customer-app/growthPartners.json"), /Når saksinntak er aktivt/);
+assert.doesNotMatch(read("locales/en/partnersPortal.json"), /When case intake is active/);
+assert.doesNotMatch(read("locales/no/partnersPortal.json"), /Når mottak av henvendelser er aktivt/);
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionMonthlyTitle/);
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionPayoutTopicTitle/);
 assert.match(

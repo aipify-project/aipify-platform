@@ -156,6 +156,8 @@
       "salesPartnerCommercial.approvedSeller.customersAttributionDurationNote",
       "salesPartnerCommercial.approvedSeller.customersAttributionNoSaleYet",
       "salesPartnerCommercial.approvedSeller.customersAttributionEmpty",
+      "salesPartnerCommercial.approvedSeller.helpContactIntro",
+      "salesPartnerCommercial.approvedSeller.helpContactIntroClosed",
       "salesPartnerCommercial.approvedSeller.commissionRenewalsBody",
       "salesPartnerCommercial.approvedSeller.commissionHeroSupport",
       "salesPartnerCommercial.salesHub.sellerCommissionRow.productUnavailable",
