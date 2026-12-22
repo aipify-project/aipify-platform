@@ -1203,7 +1203,7 @@
       "colAmount": "Provisjonsbilde",
       "colPeriods": "Betalte perioder",
       "notReported": "Ikke rapportert",
-      "dateEmpty": "—",
+      "dateEmpty": "Ikke tilgjengelig",
       "dateInvalid": "Ugyldig dato",
       "statusAttributed": "Attribuert",
       "qualificationNote": "Provisjon opptjenes én gang per kvalifisert salg når de publiserte produktvilkårene er oppfylt. Aipify setter statusen; den kan ikke endres her.",

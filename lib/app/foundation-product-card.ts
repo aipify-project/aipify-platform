@@ -1,3 +1,5 @@
+import { remapKompisFamilyProductNames } from "@/lib/brand/kompis-buddy-display";
+
 /**
  * Home product cards. Kompis Bedrift opens only when Core says the module is usable.
  * Unknown stays distinct from unavailable — same contract as Kompis Web.
@@ -35,5 +37,5 @@ export function customerFacingPlanLabel(value: string | null): string | null {
   const text = value?.trim() ?? "";
   if (!text) return null;
   if (/^[a-z0-9_]+$/.test(text)) return null;
-  return text;
+  return remapKompisFamilyProductNames(text);
 }

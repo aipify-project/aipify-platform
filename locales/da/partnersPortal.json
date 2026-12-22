@@ -1203,7 +1203,7 @@
       "colAmount": "Commission snapshot",
       "colPeriods": "Paid periods",
       "notReported": "Not reported",
-      "dateEmpty": "—",
+      "dateEmpty": "Ikke tilgængelig",
       "dateInvalid": "Ugyldig dato",
       "statusAttributed": "Attributed",
       "qualificationNote": "Provision optjenes én gang pr. kvalificeret salg, når de offentliggjorte produktvilkår er opfyldt. Aipify angiver status; den kan ikke ændres her.",

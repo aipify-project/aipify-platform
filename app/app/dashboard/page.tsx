@@ -23,6 +23,7 @@ import {
   personalSellerJourneyActive,
   resolvePersonalSellerJourney,
 } from "@/lib/app/personal-seller-journey";
+import { customerFacingPlanLabel } from "@/lib/app/foundation-product-card";
 
 function emptyForbiddenBundle(): WorkspaceDashboardBundle {
   return {
@@ -113,7 +114,9 @@ export default async function AppWorkspaceDashboardPage() {
         if (context.state === "ready") {
           organizationName =
             context.workspace_name ?? context.licensed_to ?? sellerWorkspaceName ?? null;
-          planLabel = sellerOnlyWithoutPaidPlan ? null : context.plan_name ?? null;
+          planLabel = sellerOnlyWithoutPaidPlan
+            ? null
+            : customerFacingPlanLabel(context.plan_name ?? null);
           licenseStatusLabel = presentWorkspaceLicenseStatusLabel(context.license_status, t);
           licenseStatusTone = workspaceLicenseStatusTone(context.license_status);
           try {

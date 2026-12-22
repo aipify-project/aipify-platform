@@ -1054,7 +1054,7 @@
       "colAmount": "Commission snapshot",
       "colPeriods": "Paid periods",
       "notReported": "Not reported",
-      "dateEmpty": "—",
+      "dateEmpty": "No disponible",
       "dateInvalid": "Fecha no válida",
       "statusAttributed": "Attributed",
       "qualificationNote": "La comisión se devenga una vez por cada venta cualificada cuando se cumplen los términos publicados del producto. Aipify establece el estado; no se puede cambiar aquí.",
