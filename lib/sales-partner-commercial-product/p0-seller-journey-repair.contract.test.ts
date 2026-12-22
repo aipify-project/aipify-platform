@@ -417,9 +417,21 @@ assert.doesNotMatch(
   read("lib/certified-sales-partner/portal-view.ts"),
   /matchesCspDateRange\(row\.attributedAt/,
 );
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"),
+  /formatDate\(row\.registeredAt, locale, false, labels\.unavailable\)/,
+);
 assert.doesNotMatch(
   read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"),
-  /formatDate\(row\.registeredAt, locale\)/,
+  /registeredAt \?\? row\.attributedAt/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"),
+  /attributedAt \?\? row\.registeredAt/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"),
+  /formatDate\(row\.attributedAt, locale, false, labels\.unavailable\)/,
 );
 assert.doesNotMatch(
   read("components/partners-portal/CertifiedSalesPartnerLinkPanel.tsx"),
