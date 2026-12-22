@@ -13,6 +13,7 @@ import {
 } from "@/lib/certified-sales-partner";
 import { appendAllowlistedShareLocale } from "@/lib/certified-sales-partner/share-locale";
 import { resolvePublicCspReferral } from "@/lib/certified-sales-partner/public-csp-referral";
+import { resolvePublicCspProductKey } from "@/lib/certified-sales-partner/public-link-identity";
 import { createClient } from "@/lib/supabase/server";
 import {
   GROWTH_PARTNER_ATTRIBUTION_COOKIE,
@@ -46,14 +47,24 @@ export async function GET(
   });
 
   if (error || !resolved?.found) {
-    const cspDestination = isCspLinkCode(partnerSlug) ? resolveCspProductDestination(productSlug) : null;
-    if (cspDestination === null) return NextResponse.redirect(new URL("/", request.url));
+    if (!isCspLinkCode(partnerSlug)) {
+      return new NextResponse(null, { status: 404 });
+    }
 
     const resolvedCsp = await resolvePublicCspReferral(partnerSlug);
-    const productKey = productSlug.trim().toLowerCase().replace(/-/g, "_");
-    if (!resolvedCsp.ok || !resolvedCsp.productKeys.includes(productKey)) {
-      return NextResponse.redirect(new URL(`/r/${encodeURIComponent(partnerSlug)}`, request.url));
+    if (!resolvedCsp.ok) {
+      return new NextResponse(null, { status: 404 });
     }
+    const productKey = resolvePublicCspProductKey({
+      urlProductKey: productSlug,
+      storedProductKey: resolvedCsp.storedProductKey,
+      certifiedProductKeys: resolvedCsp.productKeys,
+    });
+    const cspDestination = productKey ? resolveCspProductDestination(productKey) : null;
+    if (!productKey || cspDestination === null) {
+      return new NextResponse(null, { status: 404 });
+    }
+    const storedChannel = resolvedCsp.channel;
 
     const cookieHeader = request.headers.get("cookie") ?? "";
     const existingSession =
@@ -63,10 +74,10 @@ export async function GET(
     if (!botLike) {
       const decision = decideCspPublicCapture({
         code: partnerSlug,
-        productKey: productSlug,
+        productKey,
         sessionKey: existingSession,
         userAgent: request.headers.get("user-agent"),
-        rateKey: `${partnerSlug}:${productSlug}:${request.headers.get("x-forwarded-for") ?? "local"}`,
+        rateKey: `${partnerSlug}:${productKey}:${request.headers.get("x-forwarded-for") ?? "local"}`,
       });
       if (decision.ok) {
         const { data: captured, error: captureError } = await supabase.rpc(CSP_CAPTURE_RPC, {
@@ -81,8 +92,8 @@ export async function GET(
     }
 
     const cspRedirect = new URL(cspDestination, request.url);
-    cspRedirect.searchParams.set("csp_product", productSlug);
-    cspRedirect.searchParams.set("csp_channel", channel);
+    cspRedirect.searchParams.set("csp_product", productKey);
+    cspRedirect.searchParams.set("csp_channel", storedChannel);
     const variant = url.searchParams.get("variant")?.trim();
     const interval = url.searchParams.get("interval")?.trim();
     if (variant) cspRedirect.searchParams.set("csp_variant", variant);
@@ -98,7 +109,7 @@ export async function GET(
         CSP_ATTRIBUTION_COOKIE,
         serializeCspAttributionCookie({
           code: partnerSlug,
-          productKey: productSlug.trim().toLowerCase().replace(/-/g, "_"),
+          productKey,
           sessionKey: existingSession,
           firstTouchAt: now,
           lastTouchAt: now,

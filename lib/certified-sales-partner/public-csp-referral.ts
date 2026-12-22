@@ -2,20 +2,55 @@
  * SERVER-ONLY public CSP referral resolve.
  * A code-format match is never enough to list products or credit a seller.
  * Fail closed when the link, partner, or product certification is missing.
+ * Channel and stored product come from the link row, not from URL parameters.
  */
 import "server-only";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { isCspLinkCode } from "./attribution-policy";
+import { publicCspChannelFromStoredLink, normalizePublicCspProductKey } from "./public-link-identity";
 import { isCspPublicSellingStatus } from "./public-csp-referral-status";
 
 export { isCspPublicSellingStatus } from "./public-csp-referral-status";
 
 export type PublicCspReferralResolve =
-  | { ok: true; productKeys: string[] }
+  | {
+      ok: true;
+      productKeys: string[];
+      channel: string;
+      storedProductKey: string | null;
+    }
   | { ok: false; reason: "invalid_code" | "unavailable" };
 
 function asText(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
+}
+
+type LinkRow = {
+  id?: unknown;
+  partner_id?: unknown;
+  active?: unknown;
+  channel_origin?: unknown;
+  product_id?: unknown;
+};
+
+async function readActiveLink(
+  admin: ReturnType<typeof createServiceRoleClient>,
+  code: string,
+): Promise<LinkRow | null> {
+  const withProduct = await admin
+    .from("csp_attribution_links")
+    .select("id, partner_id, active, channel_origin, product_id")
+    .eq("code", code)
+    .maybeSingle();
+  if (!withProduct.error && withProduct.data) return withProduct.data as LinkRow;
+
+  const withoutProduct = await admin
+    .from("csp_attribution_links")
+    .select("id, partner_id, active, channel_origin")
+    .eq("code", code)
+    .maybeSingle();
+  if (withoutProduct.error || !withoutProduct.data) return null;
+  return withoutProduct.data as LinkRow;
 }
 
 export async function resolvePublicCspReferral(
@@ -31,12 +66,8 @@ export async function resolvePublicCspReferral(
     return { ok: false, reason: "unavailable" };
   }
 
-  const { data: link, error: linkError } = await admin
-    .from("csp_attribution_links")
-    .select("id, partner_id, active")
-    .eq("code", code)
-    .maybeSingle();
-  if (linkError || !link?.partner_id || link.active !== true) {
+  const link = await readActiveLink(admin, code);
+  if (!link?.partner_id || link.active !== true) {
     return { ok: false, reason: "unavailable" };
   }
 
@@ -73,9 +104,37 @@ export async function resolvePublicCspReferral(
 
   const productKeys = products
     .filter((row) => (row as { published?: unknown }).published === true)
-    .map((row) => asText((row as { product_key?: unknown }).product_key).toLowerCase().replace(/-/g, "_"))
+    .map((row) => normalizePublicCspProductKey(asText((row as { product_key?: unknown }).product_key)))
     .filter(Boolean);
 
   if (productKeys.length === 0) return { ok: false, reason: "unavailable" };
-  return { ok: true, productKeys };
+
+  let storedProductKey: string | null = null;
+  const storedProductId = asText(link.product_id);
+  if (storedProductId) {
+    const stored = products.find((row) => asText((row as { id?: unknown }).id) === storedProductId);
+    const key = stored
+      ? normalizePublicCspProductKey(asText((stored as { product_key?: unknown }).product_key))
+      : "";
+    storedProductKey = key || null;
+    if (!storedProductKey) {
+      const { data: storedProduct, error: storedError } = await admin
+        .from("csp_sales_products")
+        .select("id, product_key, published")
+        .eq("id", storedProductId)
+        .maybeSingle();
+      if (storedError || !storedProduct || (storedProduct as { published?: unknown }).published !== true) {
+        return { ok: false, reason: "unavailable" };
+      }
+      storedProductKey =
+        normalizePublicCspProductKey(asText((storedProduct as { product_key?: unknown }).product_key)) || null;
+    }
+  }
+
+  return {
+    ok: true,
+    productKeys,
+    channel: publicCspChannelFromStoredLink(asText(link.channel_origin)),
+    storedProductKey,
+  };
 }

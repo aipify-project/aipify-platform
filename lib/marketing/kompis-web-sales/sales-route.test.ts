@@ -50,10 +50,10 @@ assert.doesNotMatch(labels.hero.secondaryCta, /book demo/i);
 
 const sources = MARKETING_PUBLIC_REDIRECTS.map((r) => r.source);
 assert.ok(sources.includes("/kompis-web"));
-assert.ok(sources.includes("/book-demo"));
+assert.equal(sources.includes("/book-demo"), false);
 assert.ok(sources.includes("/contact"));
-for (const path of ["/kompis-web", "/book-demo"]) {
-  const rule = MARKETING_PUBLIC_REDIRECTS.find((r) => r.source === path);
+{
+  const rule = MARKETING_PUBLIC_REDIRECTS.find((r) => r.source === "/kompis-web");
   assert.equal(rule?.destination, "/");
   assert.equal(rule?.permanent, true);
 }
