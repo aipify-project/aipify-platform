@@ -11,6 +11,7 @@ import {
   loadCspPartnerLeads,
   resolveCspPartnerScope,
 } from "@/lib/certified-sales-partner/partner-scoped-read";
+import { firstEligibleCspSalesProductKey } from "@/lib/certified-sales-partner/copy-link-eligibility";
 import { evaluateSalesLinkGates } from "@/lib/certified-sales-partner/partner-overview";
 import { uniqueCspProductKeys } from "@/lib/certified-sales-partner/partner-leads-customers";
 import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
@@ -65,7 +66,8 @@ export default async function AppSalesPartnerSalesPageAlias() {
       ? (overview.data as Record<string, unknown>)
       : {};
   const salesMeasured = raw.sales_summary != null;
-  const productRef = view?.overview.products[0]?.productKey ?? view?.overview.products[0]?.id ?? "";
+  const eligibleProductKey = view ? firstEligibleCspSalesProductKey(view.overview) : null;
+  const productRef = eligibleProductKey ?? "";
   const gate = view && productRef ? evaluateSalesLinkGates(view.overview, productRef) : null;
   const attributionLink = view?.links.find((item) => item.active && isCspLinkCode(item.code)) ?? null;
   const salesPath =
@@ -97,10 +99,20 @@ export default async function AppSalesPartnerSalesPageAlias() {
     .map((key) => sellerRegisterProductDisplayName(key, locale))
     .filter((name): name is string => Boolean(name));
   const lockedNext = journey.salesRightsOpen
-    ? t(`${ns}.landingPreviewNextPublish`)
+    ? eligibleProductKey
+      ? t(`${ns}.landingPreviewNextPublish`)
+      : t(`${ns}.landingPreviewNextProductCert`)
     : approved
       ? t(`${ns}.landingPreviewNextApproved`)
       : t(`${ns}.landingPreviewNextPending`);
+  const lockedBody = journey.salesRightsOpen
+    ? t(`${ns}.landingLockedBodyCertified`)
+    : t(`${ns}.landingLockedBody`);
+  const gateMessage = !approved
+    ? t(`${ns}.landingGatePending`)
+    : journey.salesRightsOpen
+      ? t(`${ns}.landingGateProductCert`)
+      : t(`${ns}.landingGateApproved`);
   let potentialCustomers: number | null = null;
   if (user) {
     const scope = await resolveCspPartnerScope(user.id);
@@ -135,7 +147,7 @@ export default async function AppSalesPartnerSalesPageAlias() {
         ) : null}
         {view && !gate?.allowed ? (
           <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">
-            {approved ? t(`${ns}.landingGateApproved`) : t(`${ns}.landingGatePending`)}
+            {gateMessage}
           </p>
         ) : null}
         {view && gate?.allowed && !attributionLink ? (
@@ -175,7 +187,7 @@ export default async function AppSalesPartnerSalesPageAlias() {
               <h2 className="text-sm font-semibold text-[color:var(--aipify-text-primary)]">{t(`${ns}.landingLockedTitle`)}</h2>
               <AipifyStatusBadge kind="waiting" label={t(`${ns}.landingPublicationClosed`)} />
             </div>
-            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingLockedBody`)}</p>
+            <p className="text-sm text-[color:var(--aipify-text-secondary)]">{lockedBody}</p>
             {previewSellerName ? (
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
                 {t(`${ns}.landingPreviewSeller`)}: {previewSellerName}
@@ -221,7 +233,7 @@ export default async function AppSalesPartnerSalesPageAlias() {
         ) : null}
 
         <div className="mt-5 flex flex-wrap gap-3">
-          {approved && !journey.salesRightsOpen ? (
+          {(approved && !journey.salesRightsOpen) || (journey.salesRightsOpen && !eligibleProductKey) ? (
             <Link
               href="/app/sales-partner/academy"
               className="inline-flex min-h-10 items-center rounded-xl bg-[#7C3AED] px-4 text-sm font-medium text-white"

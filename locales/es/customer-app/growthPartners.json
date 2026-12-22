@@ -1816,7 +1816,10 @@
       "customersAttributionUnknown": "Ventana de recomendación no disponible",
       "customersAttributionDurationNote": "La ventana de recomendación entre un clic y la primera conversión no es lo mismo que la duración de la atribución del cliente para compras posteriores. La duración de compras posteriores se muestra solo cuando el programa la publica.",
       "customersAttributionNoSaleYet": "Aún no hay venta",
-      "customersAttributionEmpty": "Los clientes vinculados se muestran arriba. Una venta cualificada aparece en la lista inferior cuando se cumplen las condiciones publicadas del producto."
+      "customersAttributionEmpty": "Los clientes vinculados se muestran arriba. Una venta cualificada aparece en la lista inferior cuando se cumplen las condiciones publicadas del producto.",
+      "landingGateProductCert": "Los derechos de venta están abiertos. Un enlace de ventas se abre cuando se completa la certificación de un producto publicado.",
+      "landingLockedBodyCertified": "La página personal permanece cerrada hasta que haya una página de ventas publicada. Las visitas siguen sin medirse hasta que se guarde un recuento verificado.",
+      "landingPreviewNextProductCert": "Siguiente: complete la certificación de un producto publicado. Los enlaces de venta de productos permanecen cerrados hasta entonces."
     },
     "futurePurchaseCommission": {
       "title": "Comisión por compras futuras",

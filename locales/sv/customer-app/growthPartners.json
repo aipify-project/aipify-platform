@@ -2336,7 +2336,10 @@
       "customersAttributionUnknown": "Hänvisningsfönster inte tillgängligt",
       "customersAttributionDurationNote": "Hänvisningsfönstret mellan ett klick och den första konverteringen är inte samma sak som kundkopplingens giltighet för senare köp. Giltighet för senare köp visas först när programmet har publicerat den.",
       "customersAttributionNoSaleYet": "Ingen försäljning ännu",
-      "customersAttributionEmpty": "Kopplade kunder visas ovan. En kvalificerad försäljning visas i listan nedan när de publicerade produktvillkoren är uppfyllda."
+      "customersAttributionEmpty": "Kopplade kunder visas ovan. En kvalificerad försäljning visas i listan nedan när de publicerade produktvillkoren är uppfyllda.",
+      "landingGateProductCert": "Säljrättigheterna är öppna. En säljlänk öppnas när certifieringen för en publicerad produkt är klar.",
+      "landingLockedBodyCertified": "Den personliga landningssidan förblir stängd tills en publicerad säljsida finns. Besök förblir omätta tills ett verifierat antal har sparats.",
+      "landingPreviewNextProductCert": "Nästa: slutför certifieringen för en publicerad produkt. Produktsäljlänkar förblir stängda tills dess."
     },
     "futurePurchaseCommission": {
       "title": "Provision vid framtida köp",

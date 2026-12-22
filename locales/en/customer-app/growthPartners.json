@@ -2335,7 +2335,10 @@
       "customersAttributionUnknown": "Referral window not available",
       "customersAttributionDurationNote": "The referral window between a click and the first conversion is not the same as customer-attribution duration for later purchases. Later-purchase duration is shown only after the program publishes it.",
       "customersAttributionNoSaleYet": "No sale yet",
-      "customersAttributionEmpty": "Linked customers are shown above. A qualified sale appears in the list below when the published product terms are met."
+      "customersAttributionEmpty": "Linked customers are shown above. A qualified sale appears in the list below when the published product terms are met.",
+      "landingGateProductCert": "Sales rights are open. A sales link opens after certification for a published product is complete.",
+      "landingLockedBodyCertified": "The personal landing page stays closed until a published sales page is available. Visits stay unmeasured until a verified count is stored.",
+      "landingPreviewNextProductCert": "Next: complete certification for a published product. Product sales links stay closed until then."
     },
     "futurePurchaseCommission": {
       "title": "Commission on future purchases",
