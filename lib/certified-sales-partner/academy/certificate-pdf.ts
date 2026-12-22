@@ -9,7 +9,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, degrees, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import QRCode from "qrcode";
 import {
   buildCertificateVerifyUrl,
@@ -197,7 +197,7 @@ function drawLaurel(page: PDFPage, cx: number, cy: number, side: 1 | -1): void {
       color: GOLD_SOFT,
       borderColor: GOLD,
       borderWidth: 0.6,
-      rotate: { type: "degrees", angle: side * (28 - i * 8) },
+      rotate: degrees(side * (28 - i * 8)),
     });
   }
 }
