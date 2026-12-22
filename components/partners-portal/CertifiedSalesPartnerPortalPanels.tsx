@@ -49,6 +49,7 @@ import {
 } from "@/lib/certified-sales-partner/social-share";
 import {
   parseCspCustomerRows,
+  sellerListDisplayTimeZone,
   uniqueCspCurrencies,
   uniqueCspProductKeys,
   type CspCustomerRow,
@@ -300,6 +301,29 @@ export function formatEmptyCommissionBalance(currency = "NOK"): string {
   return formatMoney(0, currency, "nb-NO");
 }
 
+function parseSellerListInstant(value: string): Date | null {
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  const normalized =
+    /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)
+      ? `${trimmed.replace(" ", "T")}Z`
+      : trimmed;
+  const date = new Date(normalized);
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+function sellerListDateLocale(locale: string): string {
+  const key = locale.trim().toLowerCase().split("-")[0] ?? "en";
+  if (key === "en") return "en-GB";
+  if (key === "no") return "nb-NO";
+  if (key === "sv") return "sv-SE";
+  if (key === "da") return "da-DK";
+  if (key === "pl") return "pl-PL";
+  if (key === "uk") return "uk-UA";
+  if (key === "es") return "es-ES";
+  return locale;
+}
+
 export function formatDate(
   value: string | null,
   locale: string,
@@ -307,12 +331,17 @@ export function formatDate(
   emptyFallback: string,
 ): string {
   if (!value) return emptyFallback;
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return emptyFallback;
+  const d = parseSellerListInstant(value);
+  if (!d) return emptyFallback;
   try {
-    return new Intl.DateTimeFormat(locale, month ? { year: "numeric", month: "long", timeZone: "UTC" } : { dateStyle: "medium" }).format(d);
+    return new Intl.DateTimeFormat(
+      sellerListDateLocale(locale),
+      month
+        ? { year: "numeric", month: "long", timeZone: "UTC" }
+        : { dateStyle: "medium", timeZone: sellerListDisplayTimeZone() },
+    ).format(d);
   } catch {
-    return value;
+    return emptyFallback;
   }
 }
 
@@ -1383,7 +1412,7 @@ export function CertifiedSalesPartnerSalesPanel({
                           ? formatMoney(row.snapshotAmount, row.snapshotCurrency, locale)
                           : labels.commissionPending}
                       </td>
-                      <td className={TD}>{formatDate(row.attributedAt, locale, false, labels.unavailable)}</td>
+                      <td className={TD}>{formatDate(row.registeredAt, locale, false, labels.unavailable)}</td>
                     </tr>
                   );
                 })}

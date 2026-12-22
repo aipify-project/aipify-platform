@@ -123,6 +123,8 @@ export type CspSaleRow = {
   snapshotCurrency: string | null;
   billingInterval: string | null;
   attributedAt: string | null;
+  /** Core sale registration time. Never substituted from attribution. */
+  registeredAt: string | null;
 };
 
 export type CspSettlementRow = {
@@ -164,6 +166,7 @@ function saleMatchesQuery(row: CspSaleRow, filter: CspSaleFilter): boolean {
     row.status,
     row.status ? filter.statusLabels?.[row.status] : null,
     row.billingInterval,
+    row.registeredAt,
     row.attributedAt,
   ];
   return haystack.some((part) => typeof part === "string" && part.toLocaleLowerCase().includes(query));
@@ -176,7 +179,7 @@ export function filterCspSaleRows(rows: CspSaleRow[], filter: CspSaleFilter): Cs
     const presentedStatus = presentSaleEarn({ status: row.status, billingInterval: row.billingInterval }).status ?? "unknown";
     if (filter.status && filter.status !== "all" && presentedStatus !== filter.status) return false;
     if (filter.currency && filter.currency !== "all" && row.snapshotCurrency !== filter.currency) return false;
-    if (!matchesCspDateRange(row.attributedAt, filter.dateFrom, filter.dateTo)) return false;
+    if (!matchesCspDateRange(row.registeredAt, filter.dateFrom, filter.dateTo)) return false;
     return saleMatchesQuery(
       { ...row, status: presentedStatus },
       filter,
@@ -198,6 +201,7 @@ export function parseCspSaleRows(payload: unknown): CspSaleRow[] {
       snapshotCurrency: s(r.snapshot_currency),
       billingInterval: s(r.billing_interval) ?? s(r.billingInterval),
       attributedAt: s(r.attributed_at),
+      registeredAt: s(r.created_at) ?? s(r.registered_at),
     };
   });
 }

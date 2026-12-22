@@ -897,7 +897,7 @@ export function CertifiedSellerProfile({
                             ? (p.saleStatusLabels[sale.status] ?? p.saleStatusLabels.unknown)
                             : p.saleStatusLabels.unknown}
                         </td>
-                        <td className="px-3 py-2">{formatPlatformDateTimeShort(sale.attributedAt, dateOpts)}</td>
+                        <td className="px-3 py-2">{formatPlatformDateTimeShort(sale.createdAt, dateOpts)}</td>
                         <td className="px-3 py-2">{formatMoney(sale.amount, sale.currency, locale, p.notReported)}</td>
                         <td className="px-3 py-2">
                           {sale.paidPeriodsCount === null ? p.notReported : nf.format(sale.paidPeriodsCount)}
