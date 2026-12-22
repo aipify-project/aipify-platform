@@ -388,7 +388,7 @@
     "nav": {
       "home": "Home",
       "products": "Products",
-      "salesLinks": "My sales links",
+      "salesLinks": "Kampagner",
       "salesPage": "Min landingsside",
       "leads": "Potentielle kunder",
       "customers": "My customers",
@@ -504,17 +504,17 @@
       }
     },
     "links": {
-      "panelTitle": "Opret et salgslink",
+      "panelTitle": "Opret et kampagnelink",
       "productId": "Produkt (nøgle eller id)",
       "channel": "Kanal",
-      "submit": "Opret link",
+      "submit": "Opret kampagnelink",
       "howItWorks": "Tildeling følger den offentliggjorte produktaftale. Provision optjenes kun, når de produktvilkår er opfyldt, aldrig som en universel regel for alle salg.",
-      "success": "Dit salgslink er klar: {url}",
+      "success": "Dit kampagnelink er klar: {url}",
       "gatesHint": "Aipify kontrollerer din godkendelse, det publicerede produkt, din certificering og aftalen, før et aktivt link udstedes.",
       "product": "Produkt",
       "productPlaceholder": "Vælg et produkt",
       "certificationNeeded": "kræver certificering",
-      "noProducts": "Ingen produkter er tilgængelige til salgslinks endnu. Produkter vises her, når Aipify har publiceret dem.",
+      "noProducts": "Ingen produkter er tilgængelige for kampagnelinks endnu. Produkter vises her, når Aipify har udgivet dem.",
       "creating": "Opretter link",
       "copy": "Kopiér link",
       "copied": "Linket er kopieret.",
@@ -532,8 +532,8 @@
         "referral_link": "Personligt henvisningslink",
         "partner_code": "Partnerkode"
       },
-      "existingTitle": "Dine salgslinks",
-      "existingEmpty": "Ingen personlige salgslinks endnu. Opret et nedenfor, når certificering og produktrettigheder tillader det.",
+      "existingTitle": "Dine kampagner",
+      "existingEmpty": "Ingen personlige kampagnelinks endnu. Opret et nedenfor, når certificering og produktrettigheder tillader det.",
       "visitsCol": "Besøg",
       "statusActive": "Aktiv",
       "statusBlocked": "Spærret",
@@ -541,22 +541,24 @@
       "socialSection": "Sociale platforme",
       "otherChannels": "Andre kanaler",
       "deactivate": "Deaktiver",
-      "deactivateOk": "Salgslinket er deaktiveret. Besøg bevares i historikken.",
-      "deactivateError": "Salgslinket kunne ikke deaktiveres. Prøv igen.",
+      "deactivateOk": "Kampagnelinket er deaktiveret. Eksisterende besøg forbliver i historikken.",
+      "deactivateError": "Kampagnelinket kunne ikke deaktiveres. Prøv igen.",
       "codeCol": "Linkkode",
       "copyLink": "Kopiér link",
       "copyLinkOk": "Link kopieret.",
       "copyLinkNeedProduct": "Vælg et produkt nedenfor, før du kopierer et offentligt link.",
       "statusDeactivated": "Deaktiveret",
       "openLink": "Åbn",
-      "tabMine": "Mine salgslinks",
-      "tabCreate": "Opret salgslink",
+      "tabMine": "Mine kampagner",
+      "tabCreate": "Opret kampagne",
       "tabHelp": "Sådan fungerer det",
       "actionsCol": "Handlinger",
       "productCol": "Produkt",
       "allProducts": "Alle produkter",
       "productUnknown": "Produktet er ikke gemt for dette link",
-      "deactivateConfirm": "Deaktiver dette salgslink? Historik bevares."
+      "deactivateConfirm": "Deaktivere dette kampagnelink? Historikken bevares. Nye klik knyttes ikke længere til dette link.",
+      "kompisHelp": "Har du brug for inspiration til din næste kampagne? Kompis kan hjælpe dig med at skrive markedsføringstekst, forstå dine resultater og finde nye salgsmuligheder. Kompis udgiver, deler eller starter ingen kampagne for dig.",
+      "kompisCta": "Få hjælp af Kompis"
     },
     "exam": {
       "title": "Produktcertificering · {product}",
@@ -729,7 +731,7 @@
       "welcomeFallback": "Velkommen",
       "intro": "Her er oversigten over din salgsvirksomhed.",
       "shortcutSales": "Mine salg",
-      "shortcutLinks": "Salgslinks",
+      "shortcutLinks": "Kampagner",
       "shortcutCerts": "Certificeringer",
       "shortcutProfile": "Min profil",
       "customersLabel": "Mine kunder",
@@ -1076,9 +1078,9 @@
           "cta": "Open Academy"
         },
         "salesLinks": {
-          "title": "Sales links",
-          "body": "Create and copy personal links only for products you are certified to sell. Attribution follows the click through paid subscription.",
-          "cta": "Open sales links"
+          "title": "Kampagner",
+          "body": "Opret og kopiér personlige kampagnelinks kun for produkter, du er certificeret til at sælge. Besøg, registreringer og betalte køb er forskellige resultater. Sporing følger de offentliggjorte programvilkår.",
+          "cta": "Åbn kampagner"
         },
         "commission": {
           "title": "How commission works",

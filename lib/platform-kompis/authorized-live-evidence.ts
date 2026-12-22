@@ -159,8 +159,13 @@ export function isSellerEligibleProductsQuery(message: string): boolean {
   const q = message.trim().toLowerCase();
   if (!q) return false;
   const sellCue = /\b(selge|sell|sertifisert|certified|salgsprodukt|sellable)\b/.test(q);
+  const commissionCue =
+    /\b(tjene|earn|commission|provision)\b/.test(q) || /provisjon\w*/.test(q);
   return (
-    (/\b(hvilke produkter|which products|kan jeg selge|can i sell)\b/.test(q) && sellCue) ||
+    (/\b(hvilke produkter|which products|kan jeg selge|can i sell|vilka produkter|hvilke produkter|qué productos|które produkty|які продукти)\b/.test(
+      q,
+    ) &&
+      (sellCue || commissionCue)) ||
     (/\b(selge|sell)\b/.test(q) && /\b(produkt\w*|products?)\b/.test(q))
   );
 }
@@ -812,8 +817,8 @@ export async function loadSellerPartnerEvidence(
         : "I cannot calculate commission without your authorized seller catalog. I will not invent amounts. After approval, configured rates appear under Products.";
     } else {
       draft = isNoFamily(locale)
-        ? "Jeg kunne ikke hente din autoriserte selgerkatalog akkurat nå. Åpne Produkter i selgerportalen for live provisjon og lenker — jeg finner ikke opp beløp."
-        : "I could not load your authorized seller catalog right now. Open Products in the seller portal for live commission and links — I will not invent amounts.";
+        ? "Jeg kunne ikke hente din autoriserte selgerkatalog akkurat nå. Åpne Produkter i selgerportalen for live provisjon og kampanjer — jeg finner ikke opp beløp."
+        : "I could not load your authorized seller catalog right now. Open Products in the seller portal for live commission and campaigns — I will not invent amounts.";
     }
     return pack({
       facts: [
@@ -907,8 +912,8 @@ export async function loadSellerPartnerEvidence(
     );
   } else {
     naturalDraft = isNoFamily(locale)
-      ? `Din selgerstatus er ${view.overview.partnerStatus ?? "ukjent"} med ${products.length} publiserte produkt(er) i Core. Åpne Produkter, Salgslenker og Provisjon for live detaljer.`
-      : `Your seller status is ${view.overview.partnerStatus ?? "unknown"} with ${products.length} published product(s) in Core. Open Products, Sales links, and Commission for live detail.`;
+      ? `Din selgerstatus er ${view.overview.partnerStatus ?? "ukjent"} med ${products.length} publiserte produkt(er) i Core. Åpne Produkter, Kampanjer og Provisjon for live detaljer.`
+      : `Your seller status is ${view.overview.partnerStatus ?? "unknown"} with ${products.length} published product(s) in Core. Open Products, Campaigns, and Commission for live detail.`;
   }
 
   return pack({

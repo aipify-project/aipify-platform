@@ -10990,7 +10990,11 @@
       "galleryPrev": "Forrige bilde",
       "galleryNext": "Neste bilde",
       "companyKnowledgeSource": "Godkjent bedriftskunnskap",
-      "examLockActive": "Kompis er utilgjengelig mens den offisielle eksamenen pågår."
+      "examLockActive": "Kompis er utilgjengelig mens den offisielle eksamenen pågår.",
+      "suggestionAppSalesPartnerCampaignTop": "Hvilken kampanje har gitt meg flest salg?",
+      "suggestionAppSalesPartnerCampaignProducts": "Hvilke produkter kan jeg tjene provisjon på?",
+      "suggestionAppSalesPartnerCampaignLinkedIn": "Kan du hjelpe meg med et innlegg til LinkedIn?",
+      "suggestionAppSalesPartnerCampaignImprove": "Hvordan kan jeg forbedre kampanjen min?"
     },
     "hub": {
       "title": "Plattform {name}",

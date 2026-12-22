@@ -388,7 +388,7 @@
     "nav": {
       "home": "Hjem",
       "products": "Produkter",
-      "salesLinks": "Salgslenker",
+      "salesLinks": "Kampanjer",
       "salesPage": "Min landingsside",
       "leads": "Potensielle kunder",
       "customers": "Mine kunder",
@@ -504,17 +504,17 @@
       }
     },
     "links": {
-      "panelTitle": "Lag en salgslenke",
+      "panelTitle": "Lag en kampanjelenke",
       "productId": "Produkt (nøkkel eller id)",
       "channel": "Kanal",
-      "submit": "Lag lenke",
+      "submit": "Opprett kampanjelenke",
       "howItWorks": "Tilordning følger den publiserte produktavtalen. Provisjon opptjenes bare når de produktvilkårene er oppfylt, aldri som en universell regel for alle salg.",
-      "success": "Salgslenken din er klar: {url}",
+      "success": "Kampanjelenken din er klar: {url}",
       "gatesHint": "Aipify kontrollerer godkjenningen din, det publiserte produktet, sertifiseringen og avtalen før en aktiv lenke utstedes.",
       "product": "Produkt",
       "productPlaceholder": "Velg et produkt",
       "certificationNeeded": "krever sertifisering",
-      "noProducts": "Ingen produkter er tilgjengelige for salgslenker ennå. Produkter vises her når Aipify har publisert dem.",
+      "noProducts": "Ingen produkter er tilgjengelige for kampanjelenker ennå. Produkter vises her når Aipify har publisert dem.",
       "creating": "Lager lenke",
       "copy": "Kopier lenke",
       "copied": "Lenken er kopiert.",
@@ -532,8 +532,8 @@
         "referral_link": "Personlig henvisningslenke",
         "partner_code": "Partnerkode"
       },
-      "existingTitle": "Dine salgslenker",
-      "existingEmpty": "Ingen personlige salgslenker ennå. Opprett en nedenfor når sertifisering og produktrettigheter tillater det.",
+      "existingTitle": "Dine kampanjer",
+      "existingEmpty": "Ingen personlige kampanjelenker ennå. Opprett en nedenfor når sertifisering og produktrettigheter tillater det.",
       "visitsCol": "Besøk",
       "statusActive": "Aktiv",
       "statusBlocked": "Sperret",
@@ -541,22 +541,24 @@
       "socialSection": "Sosiale plattformer",
       "otherChannels": "Andre kanaler",
       "deactivate": "Deaktiver",
-      "deactivateOk": "Salgslenken er deaktivert. Besøk beholdes i historikken.",
-      "deactivateError": "Salgslenken kunne ikke deaktiveres. Prøv igjen.",
+      "deactivateOk": "Kampanjelenken er deaktivert. Besøk beholdes i historikken.",
+      "deactivateError": "Kampanjelenken kunne ikke deaktiveres. Prøv igjen.",
       "codeCol": "Lenkekode",
       "copyLink": "Kopier lenke",
       "copyLinkOk": "Lenke kopiert.",
       "copyLinkNeedProduct": "Velg et produkt nedenfor før du kopierer en offentlig lenke.",
       "statusDeactivated": "Deaktivert",
       "openLink": "Åpne",
-      "tabMine": "Mine salgslenker",
-      "tabCreate": "Opprett salgslenke",
+      "tabMine": "Mine kampanjer",
+      "tabCreate": "Opprett kampanje",
       "tabHelp": "Slik fungerer det",
       "actionsCol": "Handlinger",
       "productCol": "Produkt",
       "allProducts": "Alle produkter",
       "productUnknown": "Produktet er ikke lagret for denne lenken",
-      "deactivateConfirm": "Deaktivere denne salgslenken? Historikk beholdes."
+      "deactivateConfirm": "Deaktivere denne kampanjelenken? Historikk beholdes. Nye klikk blir ikke lenger knyttet til denne lenken.",
+      "kompisHelp": "Trenger du inspirasjon til din neste kampanje? Kompis kan hjelpe deg med å lage engasjerende markedsføringstekster, forstå resultatene dine og finne nye salgsmuligheter. Kompis publiserer, deler eller starter ingen kampanje for deg.",
+      "kompisCta": "Få hjelp av Kompis"
     },
     "exam": {
       "title": "Produktsertifisering · {product}",
@@ -729,7 +731,7 @@
       "welcomeFallback": "Velkommen",
       "intro": "Her er oversikten over din salgsvirksomhet.",
       "shortcutSales": "Mine salg",
-      "shortcutLinks": "Salgslenker",
+      "shortcutLinks": "Kampanjer",
       "shortcutCerts": "Sertifiseringer",
       "shortcutProfile": "Min profil",
       "customersLabel": "Mine kunder",
@@ -1076,9 +1078,9 @@
           "cta": "Åpne Academy"
         },
         "salesLinks": {
-          "title": "Salgslenker",
-          "body": "Opprett og kopier personlige lenker kun for produkter du er sertifisert til å selge. Attribusjon følger klikket gjennom betalt abonnement.",
-          "cta": "Åpne salgslenker"
+          "title": "Kampanjer",
+          "body": "Opprett og kopier personlige kampanjelenker kun for produkter du er sertifisert til å selge. Besøk, registrering og betalt salg er ulike resultater. Sporing følger de publiserte programvilkårene.",
+          "cta": "Åpne kampanjer"
         },
         "commission": {
           "title": "Slik fungerer provisjon",

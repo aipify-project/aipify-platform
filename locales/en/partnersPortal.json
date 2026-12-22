@@ -388,7 +388,7 @@
     "nav": {
       "home": "Home",
       "products": "Products",
-      "salesLinks": "My sales links",
+      "salesLinks": "Campaigns",
       "salesPage": "My landing page",
       "leads": "Leads",
       "customers": "My customers",
@@ -504,17 +504,17 @@
       }
     },
     "links": {
-      "panelTitle": "Generate a sales link",
+      "panelTitle": "Create a campaign link",
       "productId": "Product (key or id)",
       "channel": "Channel",
-      "submit": "Create link",
+      "submit": "Create campaign link",
       "howItWorks": "Attribution follows the published product agreement. Commission is earned only when those product terms are met, never as a universal rule for every sale.",
-      "success": "Your sales link is ready: {url}",
+      "success": "Your campaign link is ready: {url}",
       "gatesHint": "Aipify verifies your approval, the published product, your certification and the agreement before a live link is issued.",
       "product": "Product",
       "productPlaceholder": "Choose a product",
       "certificationNeeded": "certification needed",
-      "noProducts": "No products are available for sales links yet. Products appear here once Aipify has published them.",
+      "noProducts": "No products are available for campaign links yet. Products appear here once Aipify has published them.",
       "creating": "Creating link",
       "copy": "Copy link",
       "copied": "Link copied.",
@@ -532,8 +532,8 @@
         "referral_link": "Personal referral link",
         "partner_code": "Partner code"
       },
-      "existingTitle": "Your sales links",
-      "existingEmpty": "No personal sales links yet. Create one below when certification and product rights allow it.",
+      "existingTitle": "Your campaigns",
+      "existingEmpty": "No personal campaign links yet. Create one below when certification and product rights allow it.",
       "visitsCol": "Visits",
       "statusActive": "Active",
       "statusBlocked": "Blocked",
@@ -541,22 +541,24 @@
       "socialSection": "Social platforms",
       "otherChannels": "Other channels",
       "deactivate": "Deactivate",
-      "deactivateOk": "Sales link deactivated. Existing visits remain in history.",
-      "deactivateError": "The sales link could not be deactivated. Try again.",
+      "deactivateOk": "Campaign link deactivated. Existing visits remain in history.",
+      "deactivateError": "The campaign link could not be deactivated. Try again.",
       "codeCol": "Link code",
       "copyLink": "Copy link",
       "copyLinkOk": "Link copied.",
       "copyLinkNeedProduct": "Choose a product below before copying a public link.",
       "statusDeactivated": "Deactivated",
       "openLink": "Open",
-      "tabMine": "My sales links",
-      "tabCreate": "Create sales link",
+      "tabMine": "My campaigns",
+      "tabCreate": "Create campaign",
       "tabHelp": "How it works",
       "actionsCol": "Actions",
       "productCol": "Product",
       "allProducts": "All products",
       "productUnknown": "Product is not stored for this link",
-      "deactivateConfirm": "Deactivate this sales link? Historic records are kept."
+      "deactivateConfirm": "Deactivate this campaign link? Historic records are kept. New clicks will no longer be attributed through this link.",
+      "kompisHelp": "Need inspiration for your next campaign? Kompis can help you draft marketing text, understand your results, and find new sales opportunities. Kompis will not publish, share, or start a campaign for you.",
+      "kompisCta": "Get help from Kompis"
     },
     "exam": {
       "title": "Product certification · {product}",
@@ -729,7 +731,7 @@
       "welcomeFallback": "Welcome",
       "intro": "Here is an overview of your sales activity.",
       "shortcutSales": "My sales",
-      "shortcutLinks": "Sales links",
+      "shortcutLinks": "Campaigns",
       "shortcutCerts": "Certifications",
       "shortcutProfile": "My profile",
       "customersLabel": "My customers",
@@ -1076,9 +1078,9 @@
           "cta": "Open Academy"
         },
         "salesLinks": {
-          "title": "Sales links",
-          "body": "Create and copy personal links only for products you are certified to sell. Attribution follows the click through paid subscription.",
-          "cta": "Open sales links"
+          "title": "Campaigns",
+          "body": "Create and copy personal campaign links only for products you are certified to sell. Visits, registrations, and paid sales are different results. Tracking follows the published program terms.",
+          "cta": "Open campaigns"
         },
         "commission": {
           "title": "How commission works",
