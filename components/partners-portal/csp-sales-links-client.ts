@@ -4,8 +4,9 @@
  * Shared client helpers for the partner's own sales links (catalog, links page, sales tools).
  *
  * - `useCspSalesLinks` reads `GET /api/certified-sales-partner/links` (own links + visit counts).
- * - `ensureCspSalesLink` reuses an active link for the channel when one exists, otherwise asks the
- *   server to issue one. Gates are NEVER sent from the client; the server derives them from Core.
+ * - `ensureCspSalesLink` reuses an active link only when Core stored the same product and channel.
+ *   A channel-only match is not enough. Unknown product identity never reuses a link.
+ *   Gates are NEVER sent from the client; the server derives them from Core.
  */
 import { useCallback, useEffect, useState } from "react";
 import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attribution-policy";
@@ -13,11 +14,29 @@ import { buildCspPublicLinkPath } from "@/lib/certified-sales-partner/attributio
 export type CspOwnLink = {
   code: string;
   channel: string | null;
+  /** Stored product key. `null` = Core did not return a product; never treat as all products. */
+  productKey: string | null;
   active: boolean;
   createdAt: string | null;
   /** Recorded visits; `null` = not reported (read failed or not available). */
   visits: number | null;
 };
+
+export function reusableCspSalesLink(
+  existing: readonly CspOwnLink[],
+  channel: string,
+  productKey: string,
+): CspOwnLink | undefined {
+  const wanted = productKey.trim().toLowerCase().replace(/-/g, "_");
+  if (!wanted) return undefined;
+  return existing.find(
+    (link) =>
+      link.active &&
+      link.channel === channel &&
+      typeof link.productKey === "string" &&
+      link.productKey === wanted,
+  );
+}
 
 export type CspSalesLinksState =
   | { phase: "loading" }
@@ -37,6 +56,10 @@ function parseLinks(payload: unknown): CspOwnLink[] | null {
       {
         code: l.code,
         channel: typeof l.channel === "string" ? l.channel : null,
+        productKey:
+          typeof l.product_key === "string" && l.product_key.trim()
+            ? l.product_key.trim().toLowerCase().replace(/-/g, "_")
+            : null,
         active: l.active !== false,
         createdAt: typeof l.created_at === "string" ? l.created_at : null,
         visits: typeof l.visits === "number" && Number.isFinite(l.visits) ? l.visits : null,
@@ -92,7 +115,7 @@ export async function ensureCspSalesLink(input: {
   existing: readonly CspOwnLink[];
 }): Promise<CspLinkOutcome> {
   const origin = window.location.origin;
-  const reusable = input.existing.find((l) => l.active && l.channel === input.channel);
+  const reusable = reusableCspSalesLink(input.existing, input.channel, input.productKey);
   if (reusable) {
     const url = buildCspLinkUrl(origin, reusable, input.productKey);
     if (url) return { ok: true, url, reused: true };

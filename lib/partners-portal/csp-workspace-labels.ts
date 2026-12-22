@@ -1350,6 +1350,7 @@ export function buildCspLinkLabels(t: Translator): CspLinkLabels {
     actionsCol: k("actionsCol"),
     productCol: k("productCol"),
     allProducts: k("allProducts"),
+    productUnknown: k("productUnknown"),
     deactivateConfirm: k("deactivateConfirm"),
     deactivateCancel: t(`${CSP_NS}.bank.cancel`),
     unavailable: t(`${CSP_NS}.overview.financialUnavailable`),

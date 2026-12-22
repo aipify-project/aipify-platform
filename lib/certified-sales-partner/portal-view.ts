@@ -12,6 +12,8 @@ export type CspPortalLink = {
   id: string | null;
   code: string | null;
   channel: string | null;
+  /** Stored product key when Core returned it. Null means unknown — never treat as all products. */
+  productKey: string | null;
   active: boolean;
   createdAt: string | null;
 };
@@ -65,6 +67,10 @@ export function parseCspPortalView(data: unknown): CspPortalView {
       id: typeof l.id === "string" ? l.id : null,
       code: typeof l.code === "string" ? l.code : null,
       channel: typeof l.channel_origin === "string" ? l.channel_origin : null,
+      productKey:
+        typeof l.product_key === "string" && l.product_key.trim()
+          ? l.product_key.trim().toLowerCase().replace(/-/g, "_")
+          : null,
       active: l.active !== false,
       createdAt: typeof l.created_at === "string" ? l.created_at : null,
     };

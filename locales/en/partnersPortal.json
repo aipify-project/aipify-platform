@@ -555,6 +555,7 @@
       "actionsCol": "Actions",
       "productCol": "Product",
       "allProducts": "All products",
+      "productUnknown": "Product is not stored for this link",
       "deactivateConfirm": "Deactivate this sales link? Historic records are kept."
     },
     "exam": {
