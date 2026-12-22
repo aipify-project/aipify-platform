@@ -348,6 +348,8 @@
     "sellerPanelTitle": "Панель продавця",
     "sellerPanelDescription": "Підсумок зареєстрованих продажів і комісії з панелі продавця.",
     "openSellerPanel": "Відкрити панель продавця",
+    "salesPartnerSummaryDescription": "Підсумок зареєстрованих продажів і комісії з Sales Partner.",
+    "openSalesPartner": "Відкрити Sales Partner",
     "recruiter": "Компанія, що залучила",
     "certification": "Сертифікація",
     "certificationComplete": "Завершено",

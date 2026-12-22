@@ -348,6 +348,8 @@
     "sellerPanelTitle": "Panel sprzedawcy",
     "sellerPanelDescription": "Podsumowanie zarejestrowanej sprzedaży i prowizji z panelu sprzedawcy.",
     "openSellerPanel": "Otwórz panel sprzedawcy",
+    "salesPartnerSummaryDescription": "Podsumowanie zarejestrowanej sprzedaży i prowizji z Sales Partner.",
+    "openSalesPartner": "Otwórz Sales Partner",
     "recruiter": "Firma rekrutująca",
     "certification": "Certyfikacja",
     "certificationComplete": "Ukończona",

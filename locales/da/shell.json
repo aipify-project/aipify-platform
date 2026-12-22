@@ -348,6 +348,8 @@
     "sellerPanelTitle": "Sælgerpanel",
     "sellerPanelDescription": "Registreret salg og provision fra sælgerpanelet.",
     "openSellerPanel": "Åbn sælgerpanel",
+    "salesPartnerSummaryDescription": "Registreret salg og provision fra Sales Partner.",
+    "openSalesPartner": "Åbn Sales Partner",
     "recruiter": "Rekrutterende virksomhed",
     "certification": "Certificering",
     "certificationComplete": "Fuldført",

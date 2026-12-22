@@ -584,4 +584,5 @@ V7 remaining open gates:
   APP seller leads, customers, sales lists, and landing preview use family product names for extra SKUs rather than unknown or a raw product key.
   Customer 360 product truth and licensed modules use Kompis Web, Kompis Bedrift, and Sales Partner. Website Kompis or Website Buddy stays on the website install layer. Unknown product keys stay unavailable rather than a raw slug.
   Platform dashboard latest sales use Kompis Web and Kompis Bedrift, including extra SKUs, rather than leftover family names.
+  APP dashboard Sales Partner summary uses seller-panel language rather than partner-portal copy. Unknown module keys stay unavailable rather than a raw slug.
   Seller message dates use Not available rather than a dash when a timestamp is missing.

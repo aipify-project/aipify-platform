@@ -348,6 +348,8 @@
     "sellerPanelTitle": "Seller panel",
     "sellerPanelDescription": "Your registered sales and commission summary from the seller panel.",
     "openSellerPanel": "Open seller panel",
+    "salesPartnerSummaryDescription": "Your registered sales and commission summary from Sales Partner.",
+    "openSalesPartner": "Open Sales Partner",
     "recruiter": "Recruiting company",
     "certification": "Certification",
     "certificationComplete": "Complete",
