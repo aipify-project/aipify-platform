@@ -139,10 +139,9 @@ export function buildPlatformKompisSuggestedQuestions(
 
   const campaignPath = pageContext.pathname.toLowerCase();
   if (
-    workspace !== "public" &&
-    (campaignPath.includes("/sales-partner/links") ||
-      campaignPath.includes("/growth-partner/links") ||
-      campaignPath.includes("/partners/referrals/links"))
+    campaignPath.includes("/sales-partner/links") ||
+    campaignPath.includes("/growth-partner/links") ||
+    campaignPath.includes("/partners/referrals/links")
   ) {
     return [
       { id: "campaign-top", prompt: labels.suggestionAppSalesPartnerCampaignTop },
