@@ -51,6 +51,7 @@ export async function GET() {
         .map((l) => ({
           code: l.code,
           channel: l.channel,
+          product_key: l.productKey,
           active: l.active,
           created_at: l.createdAt,
           visits: counts && l.id ? (counts.get(l.id) ?? 0) : null,

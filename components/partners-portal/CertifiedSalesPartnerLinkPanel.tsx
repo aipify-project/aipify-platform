@@ -69,6 +69,7 @@ export type CspLinkLabels = {
   actionsCol: string;
   productCol: string;
   allProducts: string;
+  productUnknown: string;
   deactivateConfirm: string;
   deactivateCancel: string;
   unavailable: string;
@@ -184,8 +185,8 @@ export function CertifiedSalesPartnerLinkPanel({
     setCopied(await writeClipboard(createdUrl));
   }
 
-  async function copyExisting(code: string, channel: string | null) {
-    const key = productKey || options.find((o) => o.certified)?.key || "";
+  async function copyExisting(code: string, channel: string | null, storedProductKey: string | null) {
+    const key = storedProductKey?.trim() || productKey || "";
     if (!key) {
       setMessage({ text: labels.copyLinkNeedProduct, ok: false });
       return;
@@ -221,17 +222,16 @@ export function CertifiedSalesPartnerLinkPanel({
     }
   }
 
-  function openExisting(code: string, channel: string | null) {
-    const key = productKey || options.find((o) => o.certified)?.key || "";
+  function openExisting(code: string, channel: string | null, storedProductKey: string | null) {
+    const key = storedProductKey?.trim() || productKey || "";
     const productUrl = key
       ? buildCspLinkUrl(window.location.origin, { code, channel }, key)
       : null;
-    const url =
-      productUrl ??
-      `${window.location.origin}/r/${encodeURIComponent(code)}${
-        channel ? `?channel=${encodeURIComponent(channel)}` : "?channel=referral_link"
-      }`;
-    window.open(url, "_blank", "noopener,noreferrer");
+    if (!productUrl) {
+      setMessage({ text: labels.copyLinkNeedProduct, ok: false });
+      return;
+    }
+    window.open(productUrl, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -344,7 +344,11 @@ export function CertifiedSalesPartnerLinkPanel({
               <tbody>
                 {linksState.links.map((link) => (
                   <tr key={link.code} className="border-t border-[color:var(--aipify-border)]">
-                    <td className="px-3 py-2">{labels.allProducts}</td>
+                    <td className="px-3 py-2">
+                      {link.productKey
+                        ? (cspProductDisplayName(link.productKey, locale) ?? labels.unavailable)
+                        : labels.productUnknown}
+                    </td>
                     <td className="px-3 py-2">
                       {link.channel
                         ? labels.channels[link.channel] ??
@@ -368,7 +372,7 @@ export function CertifiedSalesPartnerLinkPanel({
                           <button
                             type="button"
                             disabled={pending}
-                            onClick={() => void copyExisting(link.code, link.channel)}
+                            onClick={() => void copyExisting(link.code, link.channel, link.productKey)}
                             className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
                           >
                             {labels.copyLink}
@@ -376,7 +380,7 @@ export function CertifiedSalesPartnerLinkPanel({
                           <button
                             type="button"
                             disabled={pending}
-                            onClick={() => openExisting(link.code, link.channel)}
+                            onClick={() => openExisting(link.code, link.channel, link.productKey)}
                             className="rounded-lg border border-[color:var(--aipify-border)] px-2.5 py-1 text-xs font-semibold disabled:opacity-50"
                           >
                             {labels.openLink}

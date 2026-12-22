@@ -431,6 +431,7 @@
       "actionsCol": "Działania",
       "productCol": "Produkt",
       "allProducts": "Wszystkie produkty",
+      "productUnknown": "Produkt nie jest zapisany dla tego linku",
       "deactivateConfirm": "Dezaktywować ten link sprzedażowy? Historia zostanie zachowana."
     },
     "exam": {

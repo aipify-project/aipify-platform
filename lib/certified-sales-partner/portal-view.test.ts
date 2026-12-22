@@ -34,6 +34,19 @@ test("view: counts only what Core returned", () => {
   assert.deepEqual(listSellableProductKeys(v), ["kompis_web", "kompis_bedrift"]);
 });
 
+test("view: link product stays unknown unless Core returned product_key", () => {
+  const unknown = parseCspPortalView(
+    payload("approved", "passed", [{ id: "l1", code: "csp-abcdefghijkl", channel_origin: "other", active: true }]),
+  );
+  assert.equal(unknown.links[0]?.productKey, null);
+  const stored = parseCspPortalView(
+    payload("approved", "passed", [
+      { id: "l1", code: "csp-abcdefghijkl", channel_origin: "other", product_key: "kompis-web", active: true },
+    ]),
+  );
+  assert.equal(stored.links[0]?.productKey, "kompis_web");
+});
+
 test("view: missing slots stay empty, never zero-faked money", () => {
   const v = parseCspPortalView({ found: true, partner: { id: "p", status: "approved" } });
   assert.deepEqual(v.ledgerByCurrency, {});
@@ -47,7 +60,7 @@ test("next action: approval → train → create link → view sales", () => {
   assert.equal(deriveCspNextAction(parseCspPortalView(payload("suspended", "passed"))).key, "not_active");
   assert.equal(deriveCspNextAction(parseCspPortalView(payload("approved", "not_started"))).key, "train");
   assert.equal(deriveCspNextAction(parseCspPortalView(payload("approved", "passed"))).key, "create_link");
-  const withLink = payload("approved", "passed", [{ id: "l1", code: "csp-abc", channel_origin: "email", active: true }]);
+  const withLink = payload("approved", "passed", [{ id: "l1", code: "csp-abc", channel_origin: "email", product_key: "kompis_web", active: true }]);
   assert.equal(deriveCspNextAction(parseCspPortalView(withLink)).key, "view_sales");
   const inactive = payload("approved", "passed", [{ id: "l1", code: "csp-abc", channel_origin: "email", active: false }]);
   assert.equal(deriveCspNextAction(parseCspPortalView(inactive)).key, "create_link");
