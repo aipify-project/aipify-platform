@@ -241,6 +241,11 @@ test("panel is localized Customer 360 with tabs and never shows raw statuses", (
   assert.match(source, /statusLabel\(/);
   assert.match(source, /emptyLicenses|emptyDomains|emptyEntitlements/);
   assert.match(source, /kind: "unauthorized"|kind: "forbidden"|kind: "notFound"/);
+  assert.match(source, /labels\.truthProductKompisWeb/);
+  assert.match(source, /customer360ProductDisplayName\(moduleKey, labels\)/);
+  assert.doesNotMatch(source, /case "kompis_web":\s*return labels\.truthProductWebsiteKompis/);
+  assert.doesNotMatch(source, /return row\.productKey\.replace\(\/_\/g, " "\)/);
+  assert.doesNotMatch(source, /: moduleKey\.replace\(\/_\/g, " "\)/);
 });
 
 test("locale parity for platform.customers.detail across core locales", () => {

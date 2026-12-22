@@ -200,6 +200,8 @@ for (const locale of ["en", "no", "da", "sv", "pl", "uk", "es"]) {
   assert.ok(kb.productWebsiteKompis, locale);
   assert.ok(kb.productKompisBedrift, locale);
   assert.ok(kb.productEmployeeKnowledgeNote, locale);
+  assert.doesNotMatch(kb.title, /Buddy Business|Kompis Erhverv/);
+  assert.doesNotMatch(kb.serviceName, /Buddy Business|Kompis Erhverv/);
 }
 assert.ok(
   JSON.parse(readFileSync("locales/no/platform.json", "utf8")).customers

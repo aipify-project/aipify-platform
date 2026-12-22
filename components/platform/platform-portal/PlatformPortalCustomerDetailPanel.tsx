@@ -87,6 +87,7 @@ import type { CurrencyAmount, CustomerInvoiceSummary } from "@/lib/platform-port
 import { formatEconomyCount, formatEconomyMoney, moneyText } from "@/lib/platform/economy-display";
 import { toBcp47Locale } from "@/lib/platform-presentation-quality/bcp47";
 import { formatPlatformDateTimeFull } from "@/lib/platform-presentation-quality";
+import { remapKompisFamilyProductNames } from "@/lib/brand/kompis-buddy-display";
 
 type Props = {
   customerId: string;
@@ -196,25 +197,44 @@ function truthStatusLabel(
   return labels.truthStatuses[status] ?? labels.unknownStatus;
 }
 
+function remapCustomer360ProductTitle(title: string): string {
+  return remapKompisFamilyProductNames(title)
+    .replaceAll("Kompis Erhverv", "Kompis Bedrift")
+    .replaceAll("Kompis Business", "Kompis Bedrift");
+}
+
+function customer360ProductDisplayName(
+  productKey: string,
+  labels: PlatformPortalCustomerDetailLabels,
+  title?: string | null,
+): string {
+  const key = productKey.trim().toLowerCase();
+  if (key === "app_license") return labels.truthProductApp;
+  if (key === "website_kompis") return labels.truthProductWebsiteKompis;
+  if (key === "kompis_web") return labels.truthProductKompisWeb;
+  if (key === "kompis_bedrift") return labels.truthProductBedrift;
+  if (key === "sales_partner" || key === "sales_partner_commercial") {
+    return labels.truthProductSalesPartner;
+  }
+  const trimmed = title?.trim();
+  if (
+    trimmed &&
+    trimmed !== productKey &&
+    trimmed !== productKey.replace(/_/g, " ")
+  ) {
+    return remapCustomer360ProductTitle(trimmed);
+  }
+  if (key.startsWith("kompis_web_")) return labels.truthProductKompisWeb;
+  if (key.startsWith("kompis_bedrift_")) return labels.truthProductBedrift;
+  if (key.startsWith("sales_partner_")) return labels.truthProductSalesPartner;
+  return labels.notAvailable;
+}
+
 function productTruthTitle(
   row: CustomerProductTruthRow,
   labels: PlatformPortalCustomerDetailLabels,
 ): string {
-  if (row.title?.trim()) return row.title.trim();
-  switch (row.productKey) {
-    case "app_license":
-      return labels.truthProductApp;
-    case "website_kompis":
-    case "kompis_web":
-      return labels.truthProductWebsiteKompis;
-    case "kompis_bedrift":
-      return labels.truthProductBedrift;
-    case "sales_partner":
-    case "sales_partner_commercial":
-      return labels.truthProductSalesPartner;
-    default:
-      return row.productKey.replace(/_/g, " ");
-  }
+  return customer360ProductDisplayName(row.productKey, labels, row.title);
 }
 
 function ProductTruthLayersCard({
@@ -2029,16 +2049,18 @@ export function PlatformPortalCustomerDetailPanel({
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                     {data.licenses.map((license) => {
-                      const productLabel = mapLicenseProductName(
-                        license.productCode,
-                        license.productName,
-                        Object.fromEntries(
-                          Object.entries(labels.licenseProductNames).map(([code, name]) => [
-                            code,
-                            { name, description: labels.licenseProductDescriptions[code] },
-                          ]),
+                      const productLabel = remapCustomer360ProductTitle(
+                        mapLicenseProductName(
+                          license.productCode,
+                          license.productName,
+                          Object.fromEntries(
+                            Object.entries(labels.licenseProductNames).map(([code, name]) => [
+                              code,
+                              { name, description: labels.licenseProductDescriptions[code] },
+                            ]),
+                          ),
+                          labels.notAvailable,
                         ),
-                        labels.notAvailable,
                       );
                       const provisioningStatus = deriveLicenseProvisioningStatus({
                         domain: license.domain,
@@ -2267,13 +2289,7 @@ export function PlatformPortalCustomerDetailPanel({
                     className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-700"
                   >
                     <span className="text-sm text-slate-800 dark:text-slate-200">
-                      {moduleKey === "website_kompis"
-                        ? labels.truthProductWebsiteKompis
-                        : moduleKey === "kompis_bedrift"
-                          ? labels.truthProductBedrift
-                          : moduleKey === "sales_partner_commercial" || moduleKey === "sales_partner"
-                            ? labels.truthProductSalesPartner
-                            : moduleKey.replace(/_/g, " ")}
+                      {customer360ProductDisplayName(moduleKey, labels)}
                     </span>
                     <StatusBadge
                       label={labels.truthStatuses.active}
@@ -2311,7 +2327,9 @@ export function PlatformPortalCustomerDetailPanel({
                           {entitlement.code}
                         </td>
                         <td className="px-2.5 py-2 text-slate-700 dark:text-slate-300">
-                          {entitlement.name?.trim() ? entitlement.name : labels.notAvailable}
+                          {entitlement.name?.trim()
+                            ? remapCustomer360ProductTitle(entitlement.name.trim())
+                            : labels.notAvailable}
                         </td>
                         <td className="px-2.5 py-2">
                           <StatusBadge
