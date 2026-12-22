@@ -25,5 +25,13 @@
     "askError": "Spørsmålet fra den ansatte kunne ikke besvares. Prøv igjen.",
     "searchError": "Ansattkunnskap kunne ikke søkes i. Prøv igjen.",
     "approveError": "Kunnskapspunktet kunne ikke godkjennes. Prøv igjen."
+  },
+  "supportRequestActions": {
+    "closeError": "Saken kunne ikke lukkes. Prøv igjen.",
+    "reopenError": "Saken kunne ikke gjenåpnes. Prøv igjen."
+  },
+  "supportAssistantActions": {
+    "searchError": "Hjelpen kunne ikke søkes. Prøv igjen.",
+    "escalateError": "Kundeservicesaken kunne ikke klargjøres. Prøv igjen."
   }
 }

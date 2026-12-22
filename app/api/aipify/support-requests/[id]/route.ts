@@ -56,10 +56,10 @@ export async function PATCH(request: Request, context: RouteContext) {
       p_related_module: body.related_module ?? null,
       p_internal_notes: body.internal_notes ?? null,
     });
-    if (error) return supportRpcJsonError(error.message, "create_failed");
+    if (error) return supportRpcJsonError(error.message, "update_failed");
     const item = parseSupportRequestItem(data);
     return NextResponse.json({ updated: true, request: item });
   } catch {
-    return NextResponse.json({ error: "create_failed", error_code: "create_failed" }, { status: 500 });
+    return NextResponse.json({ error: "update_failed", error_code: "update_failed" }, { status: 500 });
   }
 }

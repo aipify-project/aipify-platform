@@ -49,6 +49,8 @@ export type SupportAssistantLabels = {
   relatedTitle: string;
   stillNeedHelp: string;
   createSupportRequest: string;
+  searchError: string;
+  escalateError: string;
   noResults: string;
   principle: string;
   suggested: Record<string, { title: string; summary: string; steps: string[] }>;

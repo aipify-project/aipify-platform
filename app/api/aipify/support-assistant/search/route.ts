@@ -96,6 +96,7 @@ export async function GET(request: Request) {
       "navigation",
       "portalStructure",
       "companionPlatformKnowledge",
+      "support",
     ]);
     const t = createTranslator(dict);
     const labels = buildSupportAssistantLabels(t);

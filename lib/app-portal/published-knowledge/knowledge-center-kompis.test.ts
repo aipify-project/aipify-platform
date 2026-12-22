@@ -1106,10 +1106,14 @@ assert.match(supportCopyEn, /The draft could not be approved/);
 assert.match(supportCopyEn, /The case assessment could not be completed/);
 assert.match(supportCopyEn, /Business DNA could not be loaded/);
 assert.match(supportCopyEn, /Employee knowledge settings could not be saved/);
+assert.match(supportCopyEn, /The case could not be closed/);
+assert.match(supportCopyEn, /The case could not be reopened/);
 assert.match(supportCopyNo, /Supportoperasjoner kunne ikke lastes/);
 assert.match(supportCopyNo, /Saksvurderingen kunne ikke fullføres/);
 assert.match(supportCopyNo, /ForretningsDNA kunne ikke lastes/);
 assert.match(supportCopyNo, /Innstillingene for ansattkunnskap kunne ikke lagres/);
+assert.match(supportCopyNo, /Saken kunne ikke lukkes/);
+assert.match(supportCopyNo, /Saken kunne ikke gjenåpnes/);
 assert.doesNotMatch(supportCopyEn, /Customer service cases could not be loaded/);
 assert.doesNotMatch(supportCopyNo, /Kundeservicesakene kunne ikke lastes/);
 
@@ -1121,12 +1125,16 @@ for (const locale of ["en", "no", "sv", "da", "es", "pl", "uk"]) {
     supportAiEngine: Record<string, string>;
     businessDna: Record<string, string>;
     employeeKnowledge: Record<string, string>;
+    supportRequestActions: Record<string, string>;
+    supportAssistantActions: Record<string, string>;
   };
   for (const value of [
     ...Object.values(supportCopy.supportOperations),
     ...Object.values(supportCopy.supportAiEngine),
     ...Object.values(supportCopy.businessDna),
     ...Object.values(supportCopy.employeeKnowledge),
+    ...Object.values(supportCopy.supportRequestActions),
+    ...Object.values(supportCopy.supportAssistantActions),
   ]) {
     assert.equal(typeof value, "string");
     assert.ok(value.length > 0);
