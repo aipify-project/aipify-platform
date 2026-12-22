@@ -1,0 +1,102 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_1_FUTURE_PURCHASE_COMMISSION_SQL_CANDIDATE_RESULT
+22 December 2026
+AGENT: Agent 1
+SCOPE: Protected SQL candidate for configurable future-purchase commission policy storage
+STATUS: APPLY_BLOCKED · STAGING YES NOT GIVEN · PRODUCTION YES NOT GIVEN
+OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+
+This RESULT covers only the SQL candidate pack. It is not the V7 functional closure RESULT.
+
+ORDINARY CODE ALREADY ON MAIN
+- PR 1485 merge bdd292ed594dd840fb5e5212c00648787898f5aa
+  Four future-purchase models in APP and Platform terms UI.
+  Writes stay fail-closed until dedicated Core RPCs exist.
+- PR 1492 merge 5d90848a53c7c7224d4b4f39292d4ac0844e5af4
+  Spanish generated seller terms keep future-purchase meaning.
+- PR 1497 merge d9bfc21988f9fd1987afc701351c73901661f26c
+  Merchant seller commission rows show stored event, status, amount, and date.
+  Product and billing interval stay unavailable because Core conversion events do not store them.
+
+CANDIDATE FILES ON MAIN 888f4f94c6c6dbb7ef9256005e10a3aaec7ef934
+docs/platform/sql-candidates/sales_partner_future_purchase_commission_v1.sql
+SHA256 2a0b104ae2be90effdf061fef00e89d041117f6a252dc6b5847fedc390b5d556
+docs/platform/sql-candidates/sales_partner_future_purchase_commission_v1_rollback.sql
+SHA256 26ecf69156d4d670a3c200426b64a228a31833cdd2a9146ec2c1534e5c22fade
+docs/platform/sql-candidates/sales_partner_future_purchase_commission_v1_verify.sql
+SHA256 1da4aaf3eeb5f16ea4537cf023bc37069f5711c38eefbd058c1a9a42a24d9fbe
+
+WHAT THE CANDIDATE DOES
+- Adds merchant future-purchase columns on sales_partner_attribution_policy.
+- Creates csp_future_purchase_commission_policy for Aipify's own program.
+- Adds get/upsert RPCs for merchant and Platform.
+- Keeps economic_activation locked to not_activated.
+- Leaves existing programs without a stored model on the already approved policy.
+- Does not replace csp_apply_paid_period_event.
+- Does not invent rates, durations, or Aipify defaults.
+- Does not rewrite historical attributions, sales, or ledger rows.
+- Does not publish binding terms.
+
+AUTHZ IN THE CANDIDATE
+- Merchant get/upsert require auth.uid(), _sp_branding_resolve_organization,
+  _sp_branding_assert_write_actor, and _sp_merchant_resolve_tenant_commercial_program.
+- Aipify get/upsert require is_platform_admin().
+- Table access is revoked from public, anon, and authenticated.
+- RPCs revoke execute from public and anon; grant execute to authenticated.
+
+READONLY BASELINE 22 DECEMBER 2026
+Production qbcqoixhrvhnuwphefvw
+- future_purchase columns: none
+- csp_future_purchase_commission_policy: absent
+- sales_partner_attribution_policy rows: 0
+- csp_attributed_registrations: 0
+- csp_qualified_sales: 0
+- csp_commission_ledger: 0
+- terms documents/versions/acceptances: 0
+- csp_apply_paid_period_event: present
+- csp_qualified_sales.billing_interval: absent
+- sales_partner_attribution_policy primary key: program_id
+- helper RPCs present: _sp_branding_resolve_organization,
+  _sp_branding_assert_write_actor, _sp_merchant_resolve_tenant_commercial_program,
+  is_platform_admin
+
+Staging auedugihkduoaikfusqe
+- future_purchase columns: none
+- csp_future_purchase_commission_policy: absent
+- dedicated future-purchase RPCs: absent
+- csp_attributed_registrations: 83
+- csp_qualified_sales: 82
+- csp_commission_ledger: 106
+- sales_partner_attribution_policy rows: 1
+- orgs with more than one product sale: 0
+- sales without attribution: 0
+- merchant conversion events: 0
+- merchant programs: 4
+- same primary key and helper RPCs as Production
+- pre-apply verify SQL returned the absent-schema baseline above without writes
+
+OWNER SELLER T18
+partner_public_id=partner_a3d612
+partner_status=approved
+certification_status=pending
+updated_at=2026-12-21 00:47:25.584272+00
+Unchanged. This pack does not approve, reject, reverse, or re-approve it.
+
+NOT AUTHORIZED BY THIS RESULT
+- Staging or Production SQL apply
+- economic activation
+- checkout, Stripe, commission engine, ledger writes
+- publishing Aipify future-purchase terms
+- Production backfill
+- real paying test purchases
+
+REMAINING AFTER A LATER STAGING APPLY
+- Staging E2E cases 01-11 still need isolated programs, lawful test payments,
+  and authenticated sessions.
+- Payment qualification still uses the existing paid-period path until a later
+  exact YES covers commission-engine coupling.
+- Aipify customer-attribution duration, upgrade/reactivation, and new-seller
+  conflict remain owner decisions.
+- Production apply remains a separate exact YES after Staging verification.

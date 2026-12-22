@@ -1,0 +1,71 @@
+AIPIFY GROUP AS
+AIPIFY_AGENT_1_FUTURE_PURCHASE_COMMISSION_SQL_CANDIDATE_YES_PACK
+22 December 2026
+AGENT: Agent 1
+STATUS: AWAITING EXACT OWNER YES · NO PROTECTED MUTATIONS UNTIL YES
+FEATURE_OWNER: CORE policy storage · CUSTOMER APP merchant terms · PLATFORM Aipify program
+REPO: aipify-project/aipify-platform
+MAIN AT PACK PREP: 888f4f94c6c6dbb7ef9256005e10a3aaec7ef934
+OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false
+OWNER_PRE_APPROVAL_READY=false
+
+THIS PACK DOES NOT AUTHORIZE
+- Production SQL apply
+- economic activation of future-purchase commission
+- checkout, Stripe LIVE/TEST wiring, commission engine, or ledger writes
+- publishing binding Aipify seller or commission terms
+- changing rates, prices, agreement duration, or previously approved qualification
+- Production replay or backfill of attributions, sales, or commissions
+- real paying test purchases, real mail, or owner-account mutation
+- Aipify duration, upgrade/reactivation, or new-seller conflict defaults
+
+CANDIDATE ARTIFACTS
+1. Forward SQL
+   docs/platform/sql-candidates/sales_partner_future_purchase_commission_v1.sql
+   SHA256 2a0b104ae2be90effdf061fef00e89d041117f6a252dc6b5847fedc390b5d556
+2. Rollback SQL
+   docs/platform/sql-candidates/sales_partner_future_purchase_commission_v1_rollback.sql
+   SHA256 26ecf69156d4d670a3c200426b64a228a31833cdd2a9146ec2c1534e5c22fade
+3. Read-only verify SQL
+   docs/platform/sql-candidates/sales_partner_future_purchase_commission_v1_verify.sql
+   SHA256 1da4aaf3eeb5f16ea4537cf023bc37069f5711c38eefbd058c1a9a42a24d9fbe
+4. RESULT
+   docs/platform/AIPIFY_AGENT_1_FUTURE_PURCHASE_COMMISSION_SQL_CANDIDATE_RESULT.text
+5. This YES PACK
+
+The forward and rollback files remain APPLY_BLOCKED. After an exact Staging YES,
+Agent 1 will apply a copy that removes only the APPLY_BLOCKED guard. Economic
+activation stays not_activated. Direct apply of the blocked file must fail.
+
+EXACT STAGING TOKEN
+YES APPLY sales_partner_future_purchase_commission_v1 TO STAGING auedugihkduoaikfusqe ONLY
+SHA256 2a0b104ae2be90effdf061fef00e89d041117f6a252dc6b5847fedc390b5d556
+
+The Staging token does not authorize Production, economic activation, checkout,
+Stripe, commission qualification changes, or term publishing.
+
+PRODUCTION
+A separate exact Production token is required after Staging verify PASS.
+Do not reuse the Staging token.
+
+ROLLBACK
+If Staging apply must be reversed, use the rollback file after its own exact YES.
+Rollback SHA256 26ecf69156d4d670a3c200426b64a228a31833cdd2a9146ec2c1534e5c22fade
+Rollback drops candidate RPCs and the Aipify policy table. Merchant columns stay
+in place so existing attribution-policy rows remain intact.
+
+APPLY ORDER AFTER STAGING YES
+1. Confirm candidate SHA256 still matches this pack.
+2. Apply Staging only, with the APPLY_BLOCKED guard removed and no other edits.
+3. Run the verify SQL.
+4. Confirm history counts are unchanged.
+5. Confirm ordinary APP/Platform GET can read not_configured and POST can store draft.
+6. Do not activate economic commission.
+7. Stop before Staging E2E payment cases until the required payment/SQL tokens exist.
+
+OWNER DECISIONS STILL OPEN
+- Aipify customer-attribution duration
+- upgrade, extra license, bundle, repurchase, and reactivation treatment
+- conflict between stored customer attribution and a later seller link
+Aipify desired model B is not published by this pack.
