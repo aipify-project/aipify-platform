@@ -2336,7 +2336,10 @@
       "customersAttributionUnknown": "Henvisningsvindue ikke tilgængeligt",
       "customersAttributionDurationNote": "Henvisningsvinduet mellem et klik og den første konvertering er ikke det samme som kundetilknytningens varighed for senere køb. Varighed for senere køb vises først, når programmet har offentliggjort den.",
       "customersAttributionNoSaleYet": "Intet salg endnu",
-      "customersAttributionEmpty": "Tilknyttede kunder vises ovenfor. Et kvalificeret salg vises på listen nedenfor, når de offentliggjorte produktvilkår er opfyldt."
+      "customersAttributionEmpty": "Tilknyttede kunder vises ovenfor. Et kvalificeret salg vises på listen nedenfor, når de offentliggjorte produktvilkår er opfyldt.",
+      "landingGateProductCert": "Salgsrettighederne er åbne. Et salgslink åbner, når certificeringen for et offentliggjort produkt er fuldført.",
+      "landingLockedBodyCertified": "Den personlige landingsside forbliver lukket, indtil en offentliggjort salgsside er tilgængelig. Besøg forbliver umålt, indtil et verificeret tal er gemt.",
+      "landingPreviewNextProductCert": "Næste: gennemfør certificeringen for et offentliggjort produkt. Produktsalgslinks forbliver lukket indtil da."
     },
     "futurePurchaseCommission": {
       "title": "Provision ved fremtidige køb",

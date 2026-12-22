@@ -114,6 +114,10 @@ assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /publicAccessOpe
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /AipifyStatusBadge/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPreviewSeller/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /journey.salesRightsOpen && attributionLink/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /firstEligibleCspSalesProductKey/);
+assert.doesNotMatch(read("app/app/sales-partner/sales-page/page.tsx"), /products\[0\]/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingGateProductCert/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPreviewNextProductCert/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingCountUnavailable/);
 assert.doesNotMatch(
   read("app/app/sales-partner/sales-page/page.tsx"),
