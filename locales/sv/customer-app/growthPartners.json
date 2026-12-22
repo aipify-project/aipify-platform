@@ -2080,6 +2080,7 @@
       "landingGatePending": "Säljlänkar förblir stängda tills ansökan är godkänd, certifieringen är klar och en produkt är publicerad.",
       "landingGateApproved": "Ansökan är godkänd. Säljlänkar förblir stängda tills certifieringen är klar och en produkt är publicerad.",
       "landingNoLink": "Ingen personlig säljlänk har utfärdats ännu.",
+      "landingPersonalLinkInactive": "Den personliga landningssidans länk är inte aktiv. Produktsäljlänkar är separata och kan fortfarande användas för en certifierad produkt.",
       "landingUnavailable": "Säljsidan kunde inte laddas. Försök igen.",
       "landingLeads": "Se potentiella kunder",
       "landingCopy": "Kopiera",

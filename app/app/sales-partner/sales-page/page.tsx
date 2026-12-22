@@ -202,7 +202,11 @@ export default async function AppSalesPartnerSalesPageAlias() {
             ) : null}
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{lockedNext}</p>
             {view && journey.salesRightsOpen && !personalPublished ? (
-              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {attributionLink
+                  ? t(`${ns}.landingPersonalLinkInactive`)
+                  : t(`${ns}.landingNoLink`)}
+              </p>
             ) : null}
           </div>
         )}

@@ -1,7 +1,10 @@
 import "server-only";
 
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
-import { parsePartnerOverview } from "@/lib/certified-sales-partner/partner-overview";
+import {
+  parsePartnerOverview,
+  uniqueCspOverviewCurrency,
+} from "@/lib/certified-sales-partner/partner-overview";
 import {
   createCspListClient,
   countCspPartnerUniqueCustomers,
@@ -73,6 +76,9 @@ export async function loadApprovedSellerOverview(input: {
       kpis.currency = partner.kpis.currency;
     }
     const parsed = parsePartnerOverview(overview);
+    if (!kpis.currency) {
+      kpis.currency = uniqueCspOverviewCurrency(parsed.products);
+    }
     const scope = await resolveCspPartnerScope(input.authUserId);
     const partnerId = scope.ok ? scope.partnerId : parsed.partnerId;
     if (partnerId) {

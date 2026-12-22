@@ -121,6 +121,11 @@ assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /firstEligibleCs
 assert.doesNotMatch(read("app/app/sales-partner/sales-page/page.tsx"), /products\[0\]/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingGateProductCert/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPreviewNextProductCert/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPersonalLinkInactive/);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /ensure_own_growth_partner_app_profile_from_csp|ensureOwnGrowthPartnerAppProfileFromCsp/,
+);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingCountUnavailable/);
 assert.doesNotMatch(
   read("app/app/sales-partner/sales-page/page.tsx"),

@@ -1560,6 +1560,7 @@
       "landingGatePending": "Los enlaces de ventas permanecen cerrados hasta que la solicitud esté aprobada, la certificación esté completa y haya un producto publicado.",
       "landingGateApproved": "La solicitud está aprobada. Los enlaces de ventas permanecen cerrados hasta que la certificación esté completa y haya un producto publicado.",
       "landingNoLink": "Aún no se ha emitido un enlace de ventas personal.",
+      "landingPersonalLinkInactive": "El enlace de la página de destino personal no está activo. Los enlaces de venta de productos son independientes y pueden seguir usándose para un producto certificado.",
       "landingUnavailable": "No se pudo cargar la página de ventas. Inténtalo de nuevo.",
       "landingLeads": "Ver clientes potenciales",
       "landingCopy": "Copiar",
