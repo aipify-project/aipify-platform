@@ -232,7 +232,8 @@ Design changes:
 
 Verification:
   Design PR https://github.com/aipify-project/aipify-platform/pull/1461 merged as dc2403f8a02714956f7f6540bbce491d46b6f8ed
-  Current origin/main at this stamp: 718070fcb4fffc7e68cb4d22007286a124872053
+  Current origin/main at this stamp: 2c675f9e6283020acfe363f97306c6553eb37a3a
+  Current main is not cited as Production LIVE while both Vercel projects are still pending
   Production LIVE at this stamp: 718070fcb4fffc7e68cb4d22007286a124872053
     aipify-platform Ready dpl_Bk516rpLDnJ83YgHMkD5QZDS9Ak5 alias https://app.aipify.ai
     aipify-platform-iz5z Ready dpl_EhYcc3FXVAb5dABAAmo5EiWQdTtX aliases https://aipify.ai and https://www.aipify.ai
