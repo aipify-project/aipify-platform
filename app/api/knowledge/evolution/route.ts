@@ -7,7 +7,7 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_knowledge_evolution_engine");
     if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as {
       action?: string;

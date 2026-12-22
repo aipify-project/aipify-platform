@@ -18,6 +18,18 @@ const assistantPanel = readFileSync(
   join(process.cwd(), "components/app/app-portal/SupportAssistantPanel.tsx"),
   "utf8",
 );
+const assistantSearchRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-assistant/search/route.ts"),
+  "utf8",
+);
+const assistantContextRoute = readFileSync(
+  join(process.cwd(), "app/api/aipify/support-assistant/context/route.ts"),
+  "utf8",
+);
+const companionPanel = readFileSync(
+  join(process.cwd(), "components/app/companion-experience/CompanionPanel.tsx"),
+  "utf8",
+);
 const replyRoute = readFileSync(
   join(process.cwd(), "app/api/aipify/support-requests/[id]/reply/route.ts"),
   "utf8",
@@ -64,5 +76,14 @@ assert.match(detailPanel, /if \(res\.ok\)/);
 assert.match(assistantPanel, /labels\.searchError/);
 assert.match(assistantPanel, /labels\.escalateError/);
 assert.match(assistantPanel, /if \(!res\.ok\)/);
+assert.doesNotMatch(assistantSearchRoute, /Unauthorized/);
+assert.match(assistantSearchRoute, /error_code: "unauthorized"/);
+assert.match(assistantSearchRoute, /error_code: "read_failed"/);
+assert.doesNotMatch(assistantContextRoute, /Unauthorized/);
+assert.match(assistantContextRoute, /error_code: "unauthorized"/);
+assert.match(assistantContextRoute, /error_code: "read_failed"/);
+assert.match(companionPanel, /labels\.supportEscalateError/);
+assert.match(companionPanel, /if \(!res\.ok\)/);
+assert.match(companionPanel, /setSupportEscalateError\(labels\.supportEscalateError\)/);
 
 console.log("detail-route-errors.test.ts: ok");

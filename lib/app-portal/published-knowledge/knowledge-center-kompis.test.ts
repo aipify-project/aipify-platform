@@ -894,6 +894,8 @@ assert.match(
 );
 assert.doesNotMatch(supportAssistantSearchRoute, /requestedLocale \?\? appLocale/);
 assert.doesNotMatch(supportAssistantSearchRoute, /Failed to search knowledge/);
+assert.doesNotMatch(supportAssistantSearchRoute, /Unauthorized/);
+assert.match(supportAssistantSearchRoute, /error_code: "unauthorized"/);
 assert.match(supportAssistantSearchRoute, /read_failed/);
 assert.match(supportAssistantContextRoute, /matchCustomerActiveLocale/);
 assert.match(supportAssistantContextRoute, /missing_locale_copy/);
@@ -904,6 +906,9 @@ assert.match(
 );
 assert.doesNotMatch(supportAssistantContextRoute, /body\.user_language \?\? locale/);
 assert.doesNotMatch(supportAssistantContextRoute, /error\.message/);
+assert.doesNotMatch(supportAssistantContextRoute, /Unauthorized/);
+assert.match(supportAssistantContextRoute, /error_code: "unauthorized"/);
+assert.match(supportAssistantContextRoute, /error_code: "read_failed"/);
 
 const knowledgeCenterRoute = readFileSync(
   join(process.cwd(), "app/api/aipify/knowledge/route.ts"),
@@ -940,10 +945,14 @@ assert.match(knowledgeSearchRoute, /matchCustomerActiveLocale\(requestedRaw\) \|
 assert.match(knowledgeSearchRoute, /getLocale/);
 assert.match(knowledgeSearchRoute, /read_failed/);
 assert.doesNotMatch(knowledgeSearchRoute, /error\.message/);
+assert.doesNotMatch(knowledgeSearchRoute, /Unauthorized/);
+assert.match(knowledgeSearchRoute, /error_code: "unauthorized"/);
 assert.match(knowledgeAnswerRoute, /matchCustomerActiveLocale\(requestedRaw\) \|\|/);
 assert.match(knowledgeAnswerRoute, /getLocale/);
 assert.match(knowledgeAnswerRoute, /read_failed/);
 assert.doesNotMatch(knowledgeAnswerRoute, /error\.message/);
+assert.doesNotMatch(knowledgeAnswerRoute, /Unauthorized/);
+assert.match(knowledgeAnswerRoute, /error_code: "unauthorized"/);
 
 const knowledgeSettingsPanel = readFileSync(
   join(process.cwd(), "components/app/settings/KnowledgeSettingsPanel.tsx"),
@@ -1010,6 +1019,8 @@ assert.match(supportOperationsRoute, /read_failed/);
 assert.match(supportOperationsRoute, /save_failed/);
 assert.match(supportOperationsRoute, /action_failed/);
 assert.doesNotMatch(supportOperationsRoute, /error\.message/);
+assert.doesNotMatch(supportOperationsRoute, /Unauthorized/);
+assert.match(supportOperationsRoute, /error_code: "unauthorized"/);
 assert.match(supportOperationsReadinessRoute, /read_failed/);
 assert.doesNotMatch(supportOperationsReadinessRoute, /error\.message/);
 assert.match(supportResponseActionRoute, /action_failed/);
@@ -1058,6 +1069,8 @@ assert.doesNotMatch(supportAiCore, /Failed to /);
 assert.doesNotMatch(supportAiCore, /Invalid case id/);
 assert.doesNotMatch(supportAiCore, /error: "Case not found"/);
 assert.doesNotMatch(supportAiCore, /error: message/);
+assert.doesNotMatch(supportAiCore, /Unauthorized/);
+assert.match(supportAiCore, /error_code: "unauthorized"/);
 assert.match(supportAiCore, /case_not_found/);
 assert.match(supportAiCore, /invalid_case_id/);
 assert.match(knowledgeAnswerRouteSource, /query_required/);

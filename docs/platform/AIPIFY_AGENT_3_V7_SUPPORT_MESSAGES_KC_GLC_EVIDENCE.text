@@ -242,12 +242,21 @@ Business DNA knowledge and templates with an unmatched requested locale delivere
 Business DNA and Employee Knowledge APIs return stable codes instead of raw database or English failure text. Business DNA knowledge and templates fall an unmatched requested locale back to the session locale. Business DNA and Employee Knowledge panels show localized load, save, import, approve, ask, search, and email-draft failures, and they do not report success when a write fails.
 Global Language Center active locales remain source bootstrap_fallback with dynamic_catalog false and 7 locales.
 
-ORDINARY CONTINUATION AFTER #1500
+#1504 LIVE
+Merge 66c352b57c01e76f8b3d81de6e2fd9c43ad1ef95 is contained in later Production-ready main SHA 4f02f5fdfae19e681848474013394da542ead544.
+The #1504 merge deploy completed on both Vercel projects: aipify-platform Ready dpl_HjJtwETVoGJgVxFk5S6zp7BqiijB aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_Cxd9d9fqThsKkT9y23htVfLtm6td aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+A later successor SHA is currently aliased: aipify-platform Ready dpl_H7ckg3jBwqFkJ8yFNmnU319D5vaK aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_25j2aaq8CAxfhT3AMZ34BhzTjQWS aliased aipify.ai, www.aipify.ai, and super.aipify.ai. Merge 66c352b57 is contained in that successor SHA 4f02f5fdfae19e681848474013394da542ead544.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; support assistant search and context 401; support requests 401; seller support requests 401; Knowledge Center, support requests, and Companion 307 to login. Support request reopen GET 405. Support request PATCH and assistant context POST 401.
+Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale. The same Knowledge Center list, unmatched locale fallback, and marked English article were reconfirmed on the later successor aliases. Support assistant search with an unmatched requested locale also delivered. Support request context with an unmatched requested locale delivered. Support request list returned permission_denied for this personal account.
 Support request close and reopen return stable update_failed and reopen_failed codes instead of create_failed. The case detail panel shows localized close and reopen failures and does not report success when those writes fail.
 Support assistant search and escalate show localized failures when those reads or writes fail.
 Seller support request list returns stable codes instead of hardcoded Norwegian failure text.
-APP i18n release against origin/main 39244ef66: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
-#1500 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
+
+ORDINARY CONTINUATION AFTER #1504
+Support assistant search and context, Knowledge Center search and retrieve-answer, support operations, Support AI, Business DNA, Employee Knowledge, and remaining customer knowledge APIs return stable unauthorized codes instead of English Unauthorized.
+Companion escalate shows the localized support-assistant escalate failure and does not open a new case when context preparation fails.
+APP i18n release against origin/main 0bce15745: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
+#1504 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

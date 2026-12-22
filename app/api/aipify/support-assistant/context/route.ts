@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as ContextBody;
     const requestedLanguage = (body.user_language ?? "").trim();
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       matchCustomerActiveLocale(requestedLanguage) ||
       matchCustomerActiveLocale(await getLocale());
     if (!locale) {
-      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+      return NextResponse.json({ error: "missing_locale_copy", error_code: "missing_locale_copy" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("prepare_app_portal_support_assistant_context", {
@@ -35,9 +35,9 @@ export async function POST(request: Request) {
       p_user_language: locale,
       p_context_payload: {},
     });
-    if (error) return NextResponse.json({ error: "read_failed" }, { status: 403 });
+    if (error) return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 403 });
     return NextResponse.json(parseSupportAssistantContext(data));
   } catch {
-    return NextResponse.json({ error: "read_failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

@@ -169,7 +169,8 @@ async function main() {
 
     const result = await processSupportCaseCreateRequest(supabase, { subject: "Help" });
     assert.equal(result.status, 401);
-    assert.equal(result.body.error, "Unauthorized");
+    assert.equal(result.body.error, "unauthorized");
+    assert.equal(result.body.error_code, "unauthorized");
   });
 
   await test("route uses RPC-only create path without service role or direct table writes", async () => {

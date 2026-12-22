@@ -92,7 +92,8 @@ async function main() {
 
     const result = await processSupportCaseUnderstandRequest(supabase, VALID_CASE_ID);
     assert.equal(result.status, 401);
-    assert.equal(result.body.error, "Unauthorized");
+    assert.equal(result.body.error, "unauthorized");
+    assert.equal(result.body.error_code, "unauthorized");
   });
 
   await test("processSupportCaseUnderstandRequest preserves cached created=false", async () => {

@@ -94,6 +94,7 @@ export function CompanionPanel({
   const handoffInFlightRef = useRef<string | null>(null);
   const submitInFlightRef = useRef(false);
   const [submitting, setSubmitting] = useState(false);
+  const [supportEscalateError, setSupportEscalateError] = useState<string | null>(null);
 
   useEffect(() => traceCompanionMount("CompanionPanel"), []);
 
@@ -431,15 +432,22 @@ export function CompanionPanel({
   async function escalateFromChat() {
     const lastUser = [...messages].reverse().find((m) => m.role === "user");
     if (!lastUser) return;
-    const res = await fetch("/api/aipify/support-assistant/context", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question_asked: lastUser.content }),
-    });
-    if (res.ok) {
+    setSupportEscalateError(null);
+    try {
+      const res = await fetch("/api/aipify/support-assistant/context", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question_asked: lastUser.content }),
+      });
+      if (!res.ok) {
+        setSupportEscalateError(labels.supportEscalateError);
+        return;
+      }
       const ctx = await res.json();
       sessionStorage.setItem(SUPPORT_ASSISTANT_CONTEXT_STORAGE_KEY, JSON.stringify(ctx));
       window.location.href = "/app/support/requests?from=companion";
+    } catch {
+      setSupportEscalateError(labels.supportEscalateError);
     }
   }
 
@@ -793,6 +801,10 @@ export function CompanionPanel({
                 {labels.retry}
               </button>
             </div>
+          ) : null}
+
+          {supportEscalateError ? (
+            <p className="mb-3 text-sm text-rose-700" role="alert">{supportEscalateError}</p>
           ) : null}
 
           <CompanionChat

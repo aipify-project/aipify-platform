@@ -9,7 +9,7 @@ import { getDesktopCompanionPageLabels } from "@/lib/desktop-companion-foundatio
 export default async function DesktopCompanionChatPage() {
   const locale = await getLocale();
   const shellLabels = await getDesktopCompanionPageLabels();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["companion"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["companion", "support"]);
   const companionLabels = buildCompanionExperienceLabels(createTranslator(dict));
 
   return (
