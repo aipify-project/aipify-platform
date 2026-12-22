@@ -14,7 +14,7 @@ export async function POST(
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const { id, action } = await params;
     const body = action === "escalate" ? ((await request.json()) as { reason?: string }) : {};

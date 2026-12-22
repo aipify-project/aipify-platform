@@ -10,7 +10,7 @@ export async function POST(
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const { caseId } = await params;
     const { data, error } = await supabase.rpc("suggest_support_ai_response", { p_case_id: caseId });

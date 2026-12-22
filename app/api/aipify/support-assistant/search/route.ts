@@ -55,7 +55,7 @@ export async function GET(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const { searchParams } = new URL(request.url);
     const query = searchParams.get("q") ?? "";
@@ -84,7 +84,7 @@ export async function GET(request: Request) {
     const appLocale =
       requestedLocale || matchCustomerActiveLocale(await getLocale());
     if (!appLocale) {
-      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
+      return NextResponse.json({ error: "missing_locale_copy", error_code: "missing_locale_copy" }, { status: 400 });
     }
     const answerLocale: Locale = isCoreLocale(appLocale)
       ? query
@@ -223,7 +223,7 @@ export async function GET(request: Request) {
     });
 
     if (artifactContextBundle) {
-      const companionDict = await getCustomerAppDictionaryForSplits(answerLocale, ["companion"]);
+      const companionDict = await getCustomerAppDictionaryForSplits(answerLocale, ["companion", "support"]);
       const companionLabels = buildCompanionExperienceLabels(createTranslator(companionDict));
       const att = companionLabels.attachments;
       const externalApps = companionLabels.externalApplications;
@@ -277,6 +277,6 @@ export async function GET(request: Request) {
       answer_locale: answerLocale,
     });
   } catch {
-    return NextResponse.json({ error: "read_failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

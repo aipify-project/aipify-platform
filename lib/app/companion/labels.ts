@@ -168,6 +168,7 @@ export function buildCompanionExperienceLabels(t: Translator): CompanionExperien
       openConversation: t(`${p}.replyToast.openConversation`),
     },
     supportEscalationHint: t(`${p}.supportEscalationHint`),
+    supportEscalateError: t("customerApp.supportAssistantActions.escalateError"),
     scrollToLatest: t(`${p}.scrollToLatest`),
     scrollToLatestAria: t(`${p}.scrollToLatestAria`),
     queue: {

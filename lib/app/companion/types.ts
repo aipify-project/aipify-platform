@@ -167,6 +167,7 @@ export type CompanionExperienceLabels = {
     openConversation: string;
   };
   supportEscalationHint: string;
+  supportEscalateError: string;
   scrollToLatest: string;
   scrollToLatestAria: string;
   queue: {
