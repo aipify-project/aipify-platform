@@ -73,7 +73,11 @@ test("public certificate verification follows locale without English qualificati
     }
     assert.doesNotMatch(verify.pageSubtitle, /Certified Aipify Sales Partner/);
     assert.doesNotMatch(verify.backToProgram, /Certified Sales Partner/);
-    assert.doesNotMatch(signatureIntro, /Certified Aipify Sales Partner/);
+    if (locale === "en") {
+      assert.match(signatureIntro, /Certified Aipify Sales Partner/);
+    } else {
+      assert.doesNotMatch(signatureIntro, /Certified Aipify Sales Partner/);
+    }
     if (locale !== "en") {
       assert.notEqual(verify.pageSubtitle, JSON.parse(read("locales/en/partnersPortal.json")).certifiedSalesPartner.verify.pageSubtitle);
       assert.notEqual(verify.notFoundBody, JSON.parse(read("locales/en/partnersPortal.json")).certifiedSalesPartner.verify.notFoundBody);
