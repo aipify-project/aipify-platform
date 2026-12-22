@@ -21,6 +21,7 @@ import {
 import { StatusGlyph } from "@/components/app/design/StatusGlyph";
 import { CUSTOMER_CATALOG_ROUTE } from "@/lib/app-portal/customer-catalog/model";
 import { LocalLastUpdated } from "@/components/app/workspace-dashboard/LocalLastUpdated";
+import { workspaceDashboardModuleTitle } from "@/lib/app-workspace-dashboard/module-title";
 import { AppVisualClasses } from "@/lib/design/app-visual-system";
 
 export type WorkspaceDashboardPanelProps = {
@@ -72,11 +73,7 @@ function KpiTile({
 }
 
 function moduleTitle(labels: WorkspaceDashboardLabels, moduleKey: string): string {
-  if (moduleKey === "website_kompis") return labels.moduleKompisWeb;
-  if (moduleKey === "kompis_bedrift") return labels.moduleKompisBedrift;
-  if (moduleKey === "sales_partner") return labels.moduleSalesPartner;
-  if (moduleKey === "growth_partners") return labels.moduleGrowthPartners;
-  return moduleKey;
+  return workspaceDashboardModuleTitle(moduleKey, labels);
 }
 
 function moduleState(
