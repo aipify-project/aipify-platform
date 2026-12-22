@@ -29,6 +29,7 @@ import {
   parseSellerProfileData,
   type SellerProfileData,
 } from "@/lib/certified-sales-partner/seller-profile-view";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { toBcp47Locale } from "@/lib/platform-presentation-quality/bcp47";
 import {
   formatPlatformDateTimeFull,
@@ -884,7 +885,11 @@ export function CertifiedSellerProfile({
                       <tr key={sale.id} className="border-t border-[color:var(--aipify-border)]">
                         <td className="px-3 py-2">
                           {sale.productKey
-                            ? (labels.productLabels[sale.productKey] ?? labels.productLabels.unknown)
+                            ? sellerRegisterProductDisplayName(
+                                sale.productKey,
+                                locale,
+                                labels.productLabels.unknown,
+                              )
                             : labels.productLabels.unknown}
                         </td>
                         <td className="px-3 py-2">
@@ -917,7 +922,11 @@ export function CertifiedSellerProfile({
                       className="rounded-xl border border-[color:var(--aipify-border)] px-3 py-3"
                     >
                       <p className="font-medium text-[#1F2937]">
-                        {labels.productLabels[row.productKey] ?? labels.productLabels.unknown ?? row.productKey}
+                        {sellerRegisterProductDisplayName(
+                          row.productKey,
+                          locale,
+                          labels.productLabels.unknown,
+                        )}
                       </p>
                       <div className="mt-2 space-y-1 text-[color:var(--aipify-text-secondary)]">
                         <p>
