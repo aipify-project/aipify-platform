@@ -13,6 +13,7 @@ import {
   academyProductDisplayName,
   companyCertificateTitle,
   isAcademyProductId,
+  localizePlatformIssuerCountry,
 } from "./product-labels";
 import { isAcademyCertificateProductKey } from "./product-key";
 import type { CspAcademyProductId } from "./types";
@@ -243,7 +244,7 @@ export function buildCertificateMeta(
     passedAt,
     issuer,
     orgNumber,
-    country,
+    country: localizePlatformIssuerCountry(country, locale, issuerKind),
     locale,
     verifyPath: `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${certificateId}`,
     issuerKind,

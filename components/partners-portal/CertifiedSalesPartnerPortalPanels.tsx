@@ -64,6 +64,10 @@ import {
 import { readCspResponse } from "@/lib/certified-sales-partner/ui-support";
 import { classifyBillingInterval, presentSaleEarn } from "@/lib/certified-sales-partner/earn-interval-gate";
 import { AipifyCard, AipifyStatCard, AipifyStatusBadge } from "./design";
+import {
+  formatLedgerPercent,
+  ledgerNumericText,
+} from "@/lib/sales-partner-commercial-product/ledger-numeric-display";
 import { AcademyCertificatesHero } from "@/components/app/sales-partner/AcademyCertificatesHero";
 import { CertifiedSalesPartnerSignaturePreview } from "./CertifiedSalesPartnerSignaturePreview";
 import { CspSocialPlatformPicker } from "./CspSocialPlatformPicker";
@@ -144,6 +148,14 @@ export type CspCertificationsLabels = {
   signatureCopyLink: string;
   signatureMissing: string;
   signatureCopied: string;
+  signatureNameMissing: string;
+  signatureCompanyMissing: string;
+  signatureVerifyLabel: string;
+  signatureAipifySite: string;
+  overallTitle: string;
+  overallPassed: string;
+  overallInProgress: string;
+  overallRemaining: string;
 };
 
 export type CspSalesLabels = {
@@ -740,11 +752,13 @@ export function CertifiedSalesPartnerCertificationsPanel({
         const titles: Record<string, string> = {};
         const requirements: Record<string, { passCorrect: number; total: number; pct: number }> = {};
         for (const course of data.courses) {
-          if (!course.productKey || !course.issuer?.legalName) continue;
-          next[course.productKey] = {
-            kind: course.issuer.kind === "company" ? "company" : "platform",
-            name: course.issuer.legalName,
-          };
+          if (!course.productKey) continue;
+          if (course.issuer?.legalName) {
+            next[course.productKey] = {
+              kind: course.issuer.kind === "company" ? "company" : "platform",
+              name: course.issuer.legalName,
+            };
+          }
           titles[course.productKey] = resolveAcademyCatalogTitle({
             title: course.title,
             productKey: course.productKey,
@@ -950,18 +964,28 @@ export function CertifiedSalesPartnerCertificationsPanel({
       }
     }
   }
-  const hasPlatformCert = certifiedProductKeys.some(
+  const platformCertKeys = certifiedProductKeys.filter(
     (key) => key === "kompis_web" || key === "kompis_bedrift" || key === "sales_partner",
   );
+  const hasPlatformCert = platformCertKeys.length > 0;
+  const salesProductKey =
+    (["kompis_web", "kompis_bedrift", "sales_partner"] as const).find((key) =>
+      platformCertKeys.includes(key),
+    ) ?? null;
   const companyIssuerName =
     certifiedProductKeys
       .map((key) => issuerByProductKey[key])
       .find((issuer) => issuer?.kind === "company")?.name ?? null;
   const activeLink = portal?.links.find((link) => link.active && link.code);
   const salesLink =
-    hasPlatformCert && activeLink?.code
-      ? `https://aipify.ai/p/${encodeURIComponent(activeLink.code)}/kompis_web?channel=referral_link&lang=${encodeURIComponent(locale)}`
+    salesProductKey && activeLink?.code
+      ? `https://aipify.ai/p/${encodeURIComponent(activeLink.code)}/${encodeURIComponent(salesProductKey)}?channel=referral_link&lang=${encodeURIComponent(locale)}`
       : null;
+  const overallPassed = rows.filter((row) => row.status === "passed").length;
+  const overallInProgress = rows.filter((row) => row.status === "in_progress").length;
+  const overallRemaining = rows.filter(
+    (row) => row.status !== "passed" && row.status !== "in_progress",
+  ).length;
 
   return (
     <div className="space-y-6">
@@ -974,6 +998,18 @@ export function CertifiedSalesPartnerCertificationsPanel({
           heroImageAlt: labels.heroImageAlt,
         }}
       />
+      {rows.length > 0 ? (
+        <section aria-labelledby="csp-certs-overall-title" className="space-y-3">
+          <h2 id="csp-certs-overall-title" className="text-base font-semibold text-[color:var(--aipify-text-primary)]">
+            {labels.overallTitle}
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <AipifyStatCard label={labels.overallPassed} value={String(overallPassed)} />
+            <AipifyStatCard label={labels.overallInProgress} value={String(overallInProgress)} />
+            <AipifyStatCard label={labels.overallRemaining} value={String(overallRemaining)} />
+          </div>
+        </section>
+      ) : null}
       <section className={CARD} aria-labelledby="csp-certs-title">
         {hideHeader ? (
           <h2 id="csp-certs-title" className="sr-only">
@@ -1020,20 +1056,29 @@ export function CertifiedSalesPartnerCertificationsPanel({
                             : labels.unknownProduct)}
                       </td>
                       <td className={TD}>
-                        <Pill kind={passed ? "ok" : row.status === "expired" || row.status === "revoked" ? "warn" : "info"}>
-                          {labels.status[row.status] ?? labels.status.unknown}
-                        </Pill>
+                        <AipifyStatusBadge
+                          tone={passed ? "success" : row.status === "expired" || row.status === "revoked" ? "warning" : "info"}
+                          label={labels.status[row.status] ?? labels.status.unknown}
+                          icon={<Icon kind={passed ? "ok" : row.status === "expired" || row.status === "revoked" ? "warn" : "info"} />}
+                        />
                       </td>
                       <td className={TD}>
                         {requirementByProductKey[row.key]
                           ? fillAcademyTemplate(labels.passRequirement, {
                               passCorrect: String(requirementByProductKey[row.key].passCorrect),
                               total: String(requirementByProductKey[row.key].total),
-                              pct: String(requirementByProductKey[row.key].pct),
+                              pct: new Intl.NumberFormat(locale, {
+                                minimumFractionDigits: 2,
+                                maximumFractionDigits: 2,
+                              }).format(requirementByProductKey[row.key].pct),
                             })
                           : labels.notRecorded}
                       </td>
-                      <td className={TD}>{row.score === null ? labels.notRecorded : `${row.score}%`}</td>
+                      <td className={TD}>
+                        {row.score === null
+                          ? labels.notRecorded
+                          : ledgerNumericText(formatLedgerPercent(row.score, locale), labels.notRecorded)}
+                      </td>
                       <td className={TD}>
                         {row.passedAt ? formatDate(row.passedAt, locale, false, labels.notRecorded) : labels.notRecorded}
                       </td>
@@ -1067,6 +1112,10 @@ export function CertifiedSalesPartnerCertificationsPanel({
           copyLink: labels.signatureCopyLink,
           missingRequirements: labels.signatureMissing,
           copied: labels.signatureCopied,
+          nameMissing: labels.signatureNameMissing,
+          companyMissing: labels.signatureCompanyMissing,
+          verifyLabel: labels.signatureVerifyLabel,
+          aipifySite: labels.signatureAipifySite,
         }}
         certificationActive={certifiedProductKeys.length > 0}
         partnerActive={partnerActive}
@@ -1077,7 +1126,14 @@ export function CertifiedSalesPartnerCertificationsPanel({
             ? portal?.overview.legalBusinessName ?? portal?.overview.displayName ?? learnerCertificates?.displayName ?? ""
             : "")
         }
-        productLabel={names.kompis_web ?? academyProductDisplayName("kompis_web", locale)}
+        productLabel={
+          salesProductKey
+            ? names[salesProductKey] ??
+              (isAcademyProductId(salesProductKey)
+                ? academyProductDisplayName(salesProductKey, locale)
+                : "")
+            : ""
+        }
         certifiedProductKeys={certifiedProductKeys}
         issuerByProductKey={issuerByProductKey}
         productLabelByKey={titleByProductKey}

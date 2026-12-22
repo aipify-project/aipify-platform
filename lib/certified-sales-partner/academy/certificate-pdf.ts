@@ -297,9 +297,17 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
   const qrY = MARGIN + 18;
   page.drawImage(qr, { x: qrX, y: qrY, width: qrSize, height: qrSize });
 
-  const verifyLine = `${copy.verify}: ${verifyUrl}`;
-  const verifySize = fitSize(verifyLine, regular, 8, 6, CONTENT_MAX - qrSize - 24);
-  drawCentered(page, verifyLine, verifySize, regular, Math.min(y, qrY + qrSize / 2), MUTED, CONTENT_MAX - qrSize - 24);
+  const verifyLine = `${copy.verify} · ${displayRef}`;
+  const verifySize = fitSize(verifyLine, regular, 9, 7, CONTENT_MAX - qrSize - 36);
+  const verifyWidth = regular.widthOfTextAtSize(verifyLine, verifySize);
+  const verifyMax = CONTENT_MAX - qrSize - 36;
+  page.drawText(verifyLine, {
+    x: Math.max(MARGIN + 20, (PAGE_WIDTH - Math.min(verifyWidth, verifyMax)) / 2 - 12),
+    y: qrY + qrSize / 2 - 4,
+    size: verifySize,
+    font: regular,
+    color: MUTED,
+  });
 
   const saved = await pdfDoc.save();
   return saved instanceof Uint8Array ? saved : new Uint8Array(saved);

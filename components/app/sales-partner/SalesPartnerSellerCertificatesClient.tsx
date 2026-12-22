@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { CertifiedSalesPartnerSignaturePreview } from "@/components/partners-portal/CertifiedSalesPartnerSignaturePreview";
-import type { CspCertificationsLabels } from "@/components/partners-portal/CertifiedSalesPartnerPortalPanels";
+import {
+  formatDate,
+  type CspCertificationsLabels,
+} from "@/components/partners-portal/CertifiedSalesPartnerPortalPanels";
 
 type CertificateRow = {
   productKey: string;
@@ -127,8 +130,8 @@ export function SalesPartnerSellerCertificatesClient({
                       <div className="font-medium">{row.title}</div>
                       <div className="text-xs text-[#667085]">{row.issuerName}</div>
                     </td>
-                    <td className="px-3 py-3 text-sm">{labels.status.passed ?? row.status}</td>
-                    <td className="px-3 py-3 text-sm">{row.passedAt.slice(0, 10)}</td>
+                    <td className="px-3 py-3 text-sm">{labels.status[row.status] ?? labels.status.unknown}</td>
+                    <td className="px-3 py-3 text-sm">{formatDate(row.passedAt, locale, false, labels.notRecorded)}</td>
                     <td className="px-3 py-3 text-sm">
                       <a
                         href={row.downloadPath}
@@ -140,7 +143,7 @@ export function SalesPartnerSellerCertificatesClient({
                         href={row.verifyPath}
                         className="ml-3 font-semibold text-[#7C3AED]"
                       >
-                        {row.certificateId.slice(-8)}
+                        {labels.signatureVerifyLabel}
                       </a>
                     </td>
                   </tr>
@@ -162,6 +165,10 @@ export function SalesPartnerSellerCertificatesClient({
           copyLink: labels.signatureCopyLink,
           missingRequirements: labels.signatureMissing,
           copied: labels.signatureCopied,
+          nameMissing: labels.signatureNameMissing,
+          companyMissing: labels.signatureCompanyMissing,
+          verifyLabel: labels.signatureVerifyLabel,
+          aipifySite: labels.signatureAipifySite,
         }}
         certificationActive={certifiedProductKeys.length > 0}
         partnerActive={partnerActive}
