@@ -160,16 +160,19 @@ async function embedQrPng(pdfDoc: PDFDocument, verifyUrl: string) {
  * Validity / id / verify contracts unchanged — visual + QR + recipient text only.
  */
 export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise<Uint8Array> {
+  const localizedCopy = certificatePdfCopy(
+    meta.locale,
+    meta.productId === "kompis_web" ||
+      meta.productId === "kompis_bedrift" ||
+      meta.productId === "sales_partner"
+      ? meta.productId
+      : "kompis_web",
+  );
   const copy = {
-    ...certificatePdfCopy(
-      meta.locale,
-      meta.productId === "kompis_web" ||
-        meta.productId === "kompis_bedrift" ||
-        meta.productId === "sales_partner"
-        ? meta.productId
-        : "kompis_web",
-    ),
+    ...localizedCopy,
     productName: meta.productName,
+    orgNumberLabel:
+      meta.issuerKind !== "company" && meta.locale === "da" ? "Org.nr." : localizedCopy.orgNumberLabel,
   };
   const verifyUrl = buildCertificateVerifyUrl(meta.verifyPath);
   const displayRef = formatCertificateDisplayRef(meta.certificateId);
@@ -297,17 +300,28 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
   const qrY = MARGIN + 18;
   page.drawImage(qr, { x: qrX, y: qrY, width: qrSize, height: qrSize });
 
-  const verifyLine = `${copy.verify} · ${displayRef}`;
-  const verifySize = fitSize(verifyLine, regular, 9, 7, CONTENT_MAX - qrSize - 36);
-  const verifyWidth = regular.widthOfTextAtSize(verifyLine, verifySize);
-  const verifyMax = CONTENT_MAX - qrSize - 36;
-  page.drawText(verifyLine, {
-    x: Math.max(MARGIN + 20, (PAGE_WIDTH - Math.min(verifyWidth, verifyMax)) / 2 - 12),
-    y: qrY + qrSize / 2 - 4,
-    size: verifySize,
+  const verifyMax = PAGE_WIDTH - MARGIN - 28 - qrSize - 16;
+  const verifyLabelSize = 9;
+  page.drawText(copy.verify, {
+    x: MARGIN + 16,
+    y: qrY + qrSize - 12,
+    size: verifyLabelSize,
     font: regular,
     color: MUTED,
   });
+  const urlSize = fitSize(verifyUrl, regular, 7.5, 6, verifyMax);
+  const urlLines = wrapText(verifyUrl, regular, urlSize, verifyMax);
+  let urlY = qrY + qrSize - 26;
+  for (const line of urlLines) {
+    page.drawText(line, {
+      x: MARGIN + 16,
+      y: urlY,
+      size: urlSize,
+      font: regular,
+      color: MUTED,
+    });
+    urlY -= urlSize + 3;
+  }
 
   const saved = await pdfDoc.save();
   return saved instanceof Uint8Array ? saved : new Uint8Array(saved);

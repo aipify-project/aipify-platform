@@ -643,7 +643,7 @@
       "emptyCta": "Перейти до Aipify Academy",
       "unknownProduct": "Продукт",
       "signatureTitle": "Підпис продавця",
-      "signatureIntro": "Професійний підпис із фото, значком Certified Aipify Sales Partner, оформленням Aipify та особистим посиланням для продажів, коли сертифікація активна.",
+      "signatureIntro": "Професійний підпис із фото, значком сертифікованого Aipify Sales Partner, оформленням Aipify та особистим посиланням для продажів, коли сертифікація активна.",
       "signatureLockedNote": "Значок, логотип і твердження про сертифікацію належать системі. Фото та посилання беруться з вашого схваленого акаунта.",
       "signatureBadgeActive": "Значок активний для складених сертифікацій",
       "signatureBadgeInactive": "Значок з’являється після успішного складання, коли обліковий запис партнера залишається схваленим.",
@@ -768,7 +768,7 @@
     },
     "verify": {
       "pageTitle": "Перевірка сертифіката",
-      "pageSubtitle": "Підтвердіть, що сертифікат Certified Aipify Sales Partner є чинним.",
+      "pageSubtitle": "Підтвердіть, що сертифікат Aipify Sales Partner є чинним.",
       "pageSubtitleCompany": "Підтвердіть, що сертифікат продавця, виданий компанією, є чинним.",
       "statusLabel": "Статус",
       "validTitle": "Чинний сертифікат",
@@ -786,7 +786,7 @@
       "holder": "Власник (ініціали)",
       "issuer": "Видавець",
       "orgNumber": "Орг. №",
-      "backToProgram": "Про програму Certified Sales Partner"
+      "backToProgram": "Про програму Sales Partner Aipify"
     },
     "feedback": {
       "unavailable": "Не вдалося надіслати відгук із порталу продавця. Спробуйте пізніше або зверніться до підтримки Aipify."
