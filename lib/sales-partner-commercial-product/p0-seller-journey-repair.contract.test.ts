@@ -323,6 +323,8 @@ const salesLayout = read("app/app/sales-partner/layout.tsx");
 assert.match(salesLayout, /CspSalesPartnerAppShell/);
 assert.match(salesLayout, /pathname !== "\/app\/sales-partner"/);
 assert.match(salesLayout, /tryLoadPublicSellerCanonicalProfile/);
+assert.match(salesLayout, /access.kind !== "allowed"/);
+assert.match(salesLayout, /Promise.all/);
 assert.match(salesLayout, /publicSellerAwaitingProgramDecision/);
 assert.match(salesLayout, /pendingSellerSupportContentPath/);
 assert.match(salesLayout, /PendingSellerSupportLayout/);
