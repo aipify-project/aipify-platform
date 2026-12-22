@@ -13,9 +13,10 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 async function resolveLocale(request: Request): Promise<Locale | null> {
   const requestedRaw = (new URL(request.url).searchParams.get("locale") ?? "").trim();
-  return requestedRaw
-    ? matchCustomerActiveLocale(requestedRaw)
-    : matchCustomerActiveLocale(await getLocale());
+  return (
+    matchCustomerActiveLocale(requestedRaw) ||
+    matchCustomerActiveLocale(await getLocale())
+  );
 }
 
 async function productLabelsForLocale(locale: Locale): Promise<SupportProductLabelMap> {

@@ -96,6 +96,8 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   );
   assert.match(activeLocalesRoute, /dynamic_catalog: loaded\.dynamicCatalog/);
   assert.match(activeLocalesRoute, /bootstrap_fallback/);
+  assert.match(activeLocalesRoute, /read_failed/);
+  assert.doesNotMatch(activeLocalesRoute, /Failed to load languages/);
   const academyLanguagesRoute = readFileSync(
     join(process.cwd(), "app/api/academy-studio/languages/route.ts"),
     "utf8",

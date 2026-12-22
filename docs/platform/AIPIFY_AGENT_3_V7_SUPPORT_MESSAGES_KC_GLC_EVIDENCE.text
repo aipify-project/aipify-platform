@@ -216,9 +216,17 @@ Authenticated free APP Production at /app/support/knowledge loaded 3 published a
 Support operations and Support AI settings redirected this personal account to the personal workspace, so those admin failure panels were not reachable on this session.
 Support operations, readiness, support AI approve/send, approved email send, suggested-response, and app knowledge APIs return stable codes instead of raw database text. Support operations and Support AI panels show localized load, save, proactive, case-assessment, approve, and send failures that match those actions, and they do not report success when a write fails.
 
-ORDINARY CONTINUATION AFTER #1478
+#1489 LIVE
+Merge 6a5bfc6cfe7d650226d9f380c137d6c35049025b is contained in later Production-ready main SHA bdd292ed594dd840fb5e5212c00648787898f5aa.
+The #1489 merge deploy completed on both Vercel projects: aipify-platform Ready dpl_Hugakq5XDygm2DVHFoU2QCr8dXin aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_6Nay1NFKxjawt2XkA8g8Ns8HeruD aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+A later successor SHA is currently aliased: aipify-platform Ready dpl_DL1DKLQ5PzLspcBNZXnM8kA2JBQ6 aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_C3rFSWuEZB2eg1V87eG7S8YEV5Vw aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; support assistant search 401; Knowledge Center 307 to login.
+Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale. Support assistant search with an unmatched requested locale also delivered.
 Support assistant search and context fall an unmatched requested locale back to the session locale. Support assistant search, support case create, understand, knowledge, proposal, prioritize, and knowledge retrieve-answer return stable codes instead of raw English failure text.
-#1478 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
+
+ORDINARY CONTINUATION AFTER #1489
+Support request create context falls an unmatched requested locale back to the session locale. Global Language Center active locales and Language Center return stable codes instead of raw English failure text.
+#1489 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
