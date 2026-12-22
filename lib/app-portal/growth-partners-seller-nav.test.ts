@@ -72,6 +72,10 @@ assert.equal(
   "customerApp.salesPartnerCommercial.approvedSeller.leadsTitle",
 );
 assert.equal(
+  seller!.items.find((i) => i.id === "growthPartnersLinks")?.label,
+  "customerApp.salesPartnerCommercial.approvedSeller.campaignsNav",
+);
+assert.equal(
   presented.navGroups.some((g) => g.id === "salesPartner"),
   false,
 );

@@ -60,6 +60,9 @@ assert.doesNotMatch(read("app/app/sales-partner/links/page.tsx"), /buildSectionH
 assert.doesNotMatch(read("components/partners-portal/CertifiedSalesPartnerLinkPanel.tsx"), /window\.confirm/);
 assert.match(read("components/partners-portal/CertifiedSalesPartnerLinkPanel.tsx"), /confirmDeactivateCode/);
 assert.match(read("app/app/sales-partner/links/page.tsx"), /linksGuideTitle/);
+assert.match(read("app/app/sales-partner/links/page.tsx"), /campaignsTabOverview/);
+assert.match(read("components/partners-portal/CertifiedSalesPartnerLinkPanel.tsx"), /tabOverview/);
+assert.doesNotMatch(read("components/partners-portal/CertifiedSalesPartnerLinkPanel.tsx"), /<select/);
 assert.match(read("app/app/sales-partner/help/getting-started/page.tsx"), /helpGettingStartedIntro/);
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionRenewalsBody/);
 assert.match(read("app/app/sales-partner/help/commission/page.tsx"), /commissionMonthlyBody/);

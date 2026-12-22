@@ -214,6 +214,12 @@ export function presentAppNavFromCapabilities(
           label: t("customerApp.salesPartnerCommercial.approvedSeller.leadsTitle"),
         };
       }
+      if (item.id === "growthPartnersLinks") {
+        return {
+          ...item,
+          label: t("customerApp.salesPartnerCommercial.approvedSeller.campaignsNav"),
+        };
+      }
       return item;
     });
   const merchantSellerItems: AppPortalNavItem[] = MERCHANT_SELLER_NAV.map((item) => ({
@@ -225,7 +231,11 @@ export function presentAppNavFromCapabilities(
     pendingSellerApplication && merchantSellerAuthorized
       ? linksForItems(merchantSellerItems, allowed, t, {
           forceAllowIds: new Set<string>(MERCHANT_SELLER_NAV_IDS),
-        })
+        }).map((item) =>
+          item.id === "growthPartnersLinks"
+            ? { ...item, label: t("customerApp.salesPartnerCommercial.approvedSeller.campaignsNav") }
+            : item,
+        )
       : [];
 
   const navGroups: AppNavGroupConfig[] = [];
