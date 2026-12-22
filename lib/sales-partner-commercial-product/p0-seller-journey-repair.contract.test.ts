@@ -386,6 +386,34 @@ assert.match(
   read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
   /emptyFallback: string/,
 );
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /formatDate\(row\.registeredAt, locale, false, labels\.unavailable\)/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /timeZone: sellerListDisplayTimeZone\(\)/,
+);
+assert.match(
+  read("lib/certified-sales-partner/partner-leads-customers.ts"),
+  /resolvedOptions\(\)\.timeZone/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /timeZone: "Europe\/Oslo"/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"),
+  /attributedAt \?\? row\.registeredAt/,
+);
+assert.doesNotMatch(
+  read("lib/certified-sales-partner/partner-leads-customers.ts"),
+  /registeredAt \?\? row\.attributedAt/,
+);
+assert.doesNotMatch(
+  read("lib/certified-sales-partner/portal-view.ts"),
+  /matchesCspDateRange\(row\.attributedAt/,
+);
 assert.doesNotMatch(
   read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"),
   /formatDate\(row\.registeredAt, locale\)/,

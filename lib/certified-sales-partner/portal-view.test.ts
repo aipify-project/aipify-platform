@@ -84,16 +84,15 @@ test("sales filter: product and presented status stay distinct from a true empty
 test("sales date and currency filters stay distinct from a true empty list", () => {
   const rows = parseCspSaleRows({
     sales: [
-      { id: "s1", snapshot_currency: "NOK", attributed_at: "2026-12-20T12:00:00.000Z" },
-      { id: "s2", snapshot_currency: "EUR", attributed_at: "2026-12-10T12:00:00.000Z" },
-      { id: "s3" },
+      { id: "s1", snapshot_currency: "NOK", created_at: "2026-12-20T12:00:00.000Z", attributed_at: "2026-12-01T12:00:00.000Z" },
+      { id: "s2", snapshot_currency: "EUR", created_at: "2026-12-10T12:00:00.000Z", attributed_at: "2026-12-19T12:00:00.000Z" },
+      { id: "s3", attributed_at: "2026-12-20T12:00:00.000Z" },
     ],
   });
+  assert.equal(rows[0]?.registeredAt, "2026-12-20T12:00:00.000Z");
+  assert.equal(rows[2]?.registeredAt, null);
   assert.equal(filterCspSaleRows(rows, { currency: "NOK" }).length, 1);
-  const newer = new Date("2026-12-20T12:00:00.000Z");
-  const older = new Date("2026-12-10T12:00:00.000Z");
-  const newerLocal = `${newer.getFullYear()}-${String(newer.getMonth() + 1).padStart(2, "0")}-${String(newer.getDate()).padStart(2, "0")}`;
-  const olderLocal = `${older.getFullYear()}-${String(older.getMonth() + 1).padStart(2, "0")}-${String(older.getDate()).padStart(2, "0")}`;
-  assert.equal(filterCspSaleRows(rows, { dateFrom: newerLocal })[0]?.id, "s1");
-  assert.equal(filterCspSaleRows(rows, { dateTo: olderLocal })[0]?.id, "s2");
+  assert.equal(filterCspSaleRows(rows, { dateFrom: "2026-12-20" })[0]?.id, "s1");
+  assert.equal(filterCspSaleRows(rows, { dateTo: "2026-12-10" })[0]?.id, "s2");
+  assert.equal(filterCspSaleRows(rows, { dateFrom: "2026-12-20" }).some((row) => row.id === "s3"), false);
 });

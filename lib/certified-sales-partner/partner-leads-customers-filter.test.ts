@@ -39,14 +39,17 @@ test("date and currency filters keep missing values out without inventing rows",
     leads: [
       { id: "l1", registered_at: "2026-12-20T12:00:00.000Z", product_key: "kompis_web" },
       { id: "l2", registered_at: "2026-12-10T12:00:00.000Z", product_key: "kompis_web" },
-      { id: "l3", product_key: "kompis_web" },
+      { id: "l3", product_key: "kompis_web", attributed_at: "2026-12-20T12:00:00.000Z" },
     ],
   });
+  assert.equal(cspRowLocalDate("2026-12-20T23:30:00.000Z", "Europe/Oslo"), "2026-12-21");
+  assert.equal(cspRowLocalDate("2026-12-20T23:30:00.000Z", "America/Los_Angeles"), "2026-12-20");
   const newer = cspRowLocalDate("2026-12-20T12:00:00.000Z");
   const older = cspRowLocalDate("2026-12-10T12:00:00.000Z");
   assert.ok(newer && older);
   assert.equal(filterCspLeadRows(leads, { dateFrom: newer }).length, 1);
   assert.equal(filterCspLeadRows(leads, { dateTo: older })[0]?.id, "l2");
+  assert.equal(filterCspLeadRows(leads, { dateFrom: newer }).some((row) => row.id === "l3"), false);
 
   const customers = parseCspCustomerRows({
     customers: [
