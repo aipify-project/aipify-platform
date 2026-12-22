@@ -582,4 +582,5 @@ V7 remaining open gates:
   Platform seller register commission and sales rows use family product names and localized sale status rather than Not reported or a raw product key.
   Platform seller profile sales and certificate rows use family product names for extra SKUs and commercial aliases rather than unknown or a raw product key.
   APP seller leads, customers, sales lists, and landing preview use family product names for extra SKUs rather than unknown or a raw product key.
+  Platform dashboard latest sales use Kompis Web and Kompis Bedrift, including extra SKUs, rather than leftover family names.
   Seller message dates use Not available rather than a dash when a timestamp is missing.

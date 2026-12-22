@@ -10,7 +10,8 @@ assert.equal(normalizeDashboardSaleProductKey("kompis_web"), "kompis_web");
 
 const productLabels = {
   sales_partner: "Sales Partner",
-  kompis_web: "Buddy Web",
+  kompis_web: "Kompis Web",
+  kompis_bedrift: "Kompis Bedrift",
 };
 
 assert.equal(
@@ -29,6 +30,24 @@ assert.equal(
     unknownLabel: "Unknown product",
   }),
   "Unknown product",
+);
+
+assert.equal(
+  localizeDashboardSaleProduct({
+    productKey: "kompis_web_extra_domain",
+    labels: productLabels,
+    unknownLabel: "Unknown product",
+  }),
+  "Kompis Web",
+);
+
+assert.equal(
+  localizeDashboardSaleProduct({
+    productKey: "kompis_bedrift_extra_employee",
+    labels: productLabels,
+    unknownLabel: "Unknown product",
+  }),
+  "Kompis Bedrift",
 );
 
 assert.equal(
