@@ -14,6 +14,9 @@ const APP_NS = "customerApp.salesPartnerCommercial.approvedSeller";
 export async function renderAppSellerSection(input: {
   titleKey: string;
   subtitleKey: string;
+  kompisQuery?: string;
+  kompisLabel?: string;
+  helpText?: string;
   children: (ctx: {
     locale: string;
     t: (key: string) => string;
@@ -82,10 +85,15 @@ export async function renderAppSellerSection(input: {
           </p>
         </div>
         <HomeKompisHelpButton
-          label={askKompis}
-          query={`${askKompis}: ${labels.title}`}
+          label={input.kompisLabel ?? askKompis}
+          query={input.kompisQuery ?? `${askKompis}: ${labels.title}`}
         />
       </header>
+      {input.helpText ? (
+        <p className="max-w-3xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
+          {input.helpText}
+        </p>
+      ) : null}
       <CertifiedSalesPartnerWorkspacePanel labels={labels}>
         {input.children({ locale, t, tApp })}
       </CertifiedSalesPartnerWorkspacePanel>

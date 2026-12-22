@@ -98,6 +98,8 @@ test("preview resolves published templates without a personal sales link", () =>
   if (!resolved.ok) return;
   assert.match(resolved.subject, /Kompis Web/);
   assert.doesNotMatch(resolved.textBody, /https:\/\//);
+  assert.match(resolved.textBody, /Ada "Seller" fra Aipify/);
+  assert.doesNotMatch(resolved.textBody, /Ada "Seller" fra Ada/);
 });
 
 test("send still requires a personal sales link", () => {

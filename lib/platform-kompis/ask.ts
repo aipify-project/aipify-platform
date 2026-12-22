@@ -109,6 +109,8 @@ import {
   preferSellerAuthorizedDraft,
   type LiveEvidencePack,
 } from "./authorized-live-evidence";
+import { loadSellerCampaignEvidence } from "./seller-campaign-evidence-load";
+import { isSellerCampaignQuery } from "./seller-campaign-evidence";
 
 // Live ask uses Core corpus (searchPlatformKnowledge) for all workspaces.
 // KEC FAQ evidence (when persistence=true) is Platform Admin / Platform Support
@@ -650,6 +652,19 @@ export async function askPlatformKompis(
       ],
     };
     preferredActionKeys = ["salesPartnerSettings"];
+  } else if (
+    (input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner" ||
+      input.scope.workspace === "app") &&
+    isSellerCampaignQuery(message)
+  ) {
+    const campaignLive = await loadSellerCampaignEvidence(answerLocale, message);
+    if (campaignLive) {
+      liveEvidencePack = campaignLive;
+      liveNaturalAnswer = campaignLive.naturalDraft;
+      sellerRouteEvidence = campaignLive.toAuthorizedEvidence();
+      sellerNaturalAnswer = campaignLive.naturalDraft;
+    }
   } else if (
     (input.scope.workspace === "growth_partner" ||
       input.scope.workspace === "merchant_sales_partner" ||

@@ -11,6 +11,7 @@ test("seller operations detector covers commission and sales-link phrasing", () 
   assert.equal(isSellerOperationsQuery("Hvor ser jeg provisjon og oppgjør?"), true);
   assert.equal(isSellerOperationsQuery("Når får jeg utbetalt provisjonen?"), true);
   assert.equal(isSellerOperationsQuery("Where are my sales links?"), true);
+  assert.equal(isSellerOperationsQuery("Where are my campaigns?"), true);
   assert.equal(isSellerOperationsQuery("What is the weather?"), false);
   assert.equal(isSellerOperationsQuery("Hva er Aipify Academy, og hvordan starter jeg opplæringen?"), false);
   assert.equal(isSellerOperationsQuery("Hvordan starter jeg Academy som sertifisert selger?"), true);
