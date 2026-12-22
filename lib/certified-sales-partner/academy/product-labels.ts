@@ -34,33 +34,43 @@ const PRODUCT_NAMES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> = {
   ),
 };
 
+const PLATFORM_CERTIFICATION_PREFIX: CspLocaleBlock = L(
+  "Certified Aipify Sales Partner",
+  "Sertifisert Aipify Sales Partner",
+  "Certifierad Aipify Sales Partner",
+  "Certificeret Aipify Sales Partner",
+  "Certyfikowany Aipify Sales Partner",
+  "Сертифікований Aipify Sales Partner",
+  "Certificado Aipify Sales Partner",
+);
+
 const CERTIFICATE_TITLES: Readonly<Record<CspAcademyProductId, CspLocaleBlock>> = {
   kompis_web: L(
     "Certified Aipify Sales Partner – Kompis Web",
-    "Certified Aipify Sales Partner – Kompis Web",
-    "Certified Aipify Sales Partner – Kompis Web",
-    "Certified Aipify Sales Partner – Kompis Web",
-    "Certified Aipify Sales Partner – Kompis Web",
-    "Certified Aipify Sales Partner – Kompis Web",
-    "Certified Aipify Sales Partner – Kompis Web",
+    "Sertifisert Aipify Sales Partner – Kompis Web",
+    "Certifierad Aipify Sales Partner – Kompis Web",
+    "Certificeret Aipify Sales Partner – Kompis Web",
+    "Certyfikowany Aipify Sales Partner – Kompis Web",
+    "Сертифікований Aipify Sales Partner – Kompis Web",
+    "Certificado Aipify Sales Partner – Kompis Web",
   ),
   kompis_bedrift: L(
     "Certified Aipify Sales Partner – Kompis Bedrift",
-    "Certified Aipify Sales Partner – Kompis Bedrift",
-    "Certified Aipify Sales Partner – Kompis Bedrift",
-    "Certified Aipify Sales Partner – Kompis Bedrift",
-    "Certified Aipify Sales Partner – Kompis Bedrift",
-    "Certified Aipify Sales Partner – Kompis Bedrift",
-    "Certified Aipify Sales Partner – Kompis Bedrift",
+    "Sertifisert Aipify Sales Partner – Kompis Bedrift",
+    "Certifierad Aipify Sales Partner – Kompis Bedrift",
+    "Certificeret Aipify Sales Partner – Kompis Bedrift",
+    "Certyfikowany Aipify Sales Partner – Kompis Bedrift",
+    "Сертифікований Aipify Sales Partner – Kompis Bedrift",
+    "Certificado Aipify Sales Partner – Kompis Bedrift",
   ),
   sales_partner: L(
     "Certified Aipify Sales Partner – Sales Partner",
-    "Certified Aipify Sales Partner – Sales Partner",
-    "Certified Aipify Sales Partner – Sales Partner",
-    "Certified Aipify Sales Partner – Sales Partner",
-    "Certified Aipify Sales Partner – Sales Partner",
-    "Certified Aipify Sales Partner – Sales Partner",
-    "Certified Aipify Sales Partner – Sales Partner",
+    "Sertifisert Aipify Sales Partner – Sales Partner",
+    "Certifierad Aipify Sales Partner – Sales Partner",
+    "Certificeret Aipify Sales Partner – Sales Partner",
+    "Certyfikowany Aipify Sales Partner – Sales Partner",
+    "Сертифікований Aipify Sales Partner – Sales Partner",
+    "Certificado Aipify Sales Partner – Sales Partner",
   ),
 };
 
@@ -141,6 +151,23 @@ export function academyCertificateTitle(productId: CspAcademyProductId, locale: 
   return pickLocale(CERTIFICATE_TITLES[productId], locale);
 }
 
+/** Localized platform qualification prefix used on certificates and seller signatures. */
+export function academyCertificationPrefix(locale: string): string {
+  return pickLocale(PLATFORM_CERTIFICATION_PREFIX, locale);
+}
+
+/** Localized Aipify Group issuer country. Company issuer countries stay as stored. */
+export function localizePlatformIssuerCountry(
+  country: string,
+  locale: string,
+  issuerKind: "platform" | "company" = "platform",
+): string {
+  const value = country.trim();
+  if (issuerKind !== "platform") return value;
+  if (value === "Norway" || value === "NO") return pickLocale(PLATFORM_ISSUER_COUNTRY, locale);
+  return value;
+}
+
 export function isAcademyProductId(value: string): value is CspAcademyProductId {
   return value === "kompis_web" || value === "kompis_bedrift" || value === "sales_partner";
 }
@@ -155,6 +182,31 @@ export function resolveConfiguredProductDisplayName(productKey: string, locale: 
   return "";
 }
 
+const PLATFORM_ISSUER_COUNTRY: CspLocaleBlock = L(
+  "Norway",
+  "Norge",
+  "Norge",
+  "Norge",
+  "Norwegia",
+  "Норвегія",
+  "Noruega",
+);
+
+const COMPANY_CERTIFICATION_WORD: CspLocaleBlock = L(
+  "Certified",
+  "Sertifisert",
+  "Certifierad",
+  "Certificeret",
+  "Certyfikowany",
+  "Сертифіковано",
+  "Certificado",
+);
+
+/** Localized company qualification word. Never uses the Aipify Sales Partner qualification. */
+export function companyCertificationWord(locale: string): string {
+  return pickLocale(COMPANY_CERTIFICATION_WORD, locale);
+}
+
 /** Localized company certificate title. Never uses the Aipify Sales Partner qualification. */
 export function companyCertificateTitle(
   productName: string,
@@ -163,12 +215,5 @@ export function companyCertificateTitle(
 ): string {
   const product = productName.trim();
   const issuer = issuerName.trim();
-  const lang = locale.trim().toLowerCase();
-  if (lang === "no") return `Sertifisert – ${product} · ${issuer}`;
-  if (lang === "sv") return `Certifierad – ${product} · ${issuer}`;
-  if (lang === "da") return `Certificeret – ${product} · ${issuer}`;
-  if (lang === "pl") return `Certyfikowany – ${product} · ${issuer}`;
-  if (lang === "uk") return `Сертифіковано – ${product} · ${issuer}`;
-  if (lang === "es") return `Certificado – ${product} · ${issuer}`;
-  return `Certified – ${product} · ${issuer}`;
+  return `${companyCertificationWord(locale)} – ${product} · ${issuer}`;
 }

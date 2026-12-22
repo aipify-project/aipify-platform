@@ -8,6 +8,7 @@ import {
   academyCertificateTitle,
   companyCertificateTitle,
   isAcademyProductId,
+  localizePlatformIssuerCountry,
 } from "./product-labels";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { CSP_CERTIFICATE_ID_PATTERN, parseCspCertificateId } from "./certificate";
@@ -116,7 +117,11 @@ export async function verifyCspCertificatePublic(
     productLabel,
     issuer: issuerLegal,
     orgNumber: issuerOrg,
-    country: issuerCountry,
+    country: localizePlatformIssuerCountry(
+      issuerCountry,
+      locale,
+      issuerKind === "company" ? "company" : "platform",
+    ),
     issuedOn: null as string | null,
     holderInitials: null as string | null,
     issuerKind,
