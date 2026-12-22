@@ -663,18 +663,6 @@
       "truthLayerSetup": "Configuración",
       "truthLayerInstallation": "Instalación",
       "truthLayerRuntime": "Runtime",
-      "truthStatuses": {
-        "active": "Activo",
-        "entitled": "Con derecho",
-        "ready_for_activation": "Listo para activar",
-        "needs_setup": "Necesita configuración",
-        "not_entitled": "Sin licencia",
-        "suspended": "Suspendido",
-        "unavailable": "No disponible",
-        "unknown": "Desconocido",
-        "trial": "Periodo de prueba",
-        "expired": "Caducado"
-      },
       "activatedServicesVerified": "Activaciones verificadas",
       "activatedServicesUnavailable": "Número de activaciones no disponible",
       "useGrantWorkflow": "Use Asignar licencia de producto para conceder acceso antes de la activación.",
@@ -838,6 +826,14 @@
         "errorCoreGatePending": "La actualización de identidad legal está lista en el panel y estará disponible cuando se active el escritor protegido de Core."
       },
       "truthStatuses": {
+        "active": "Activo",
+        "entitled": "Con derecho",
+        "ready_for_activation": "Listo para activar",
+        "needs_setup": "Necesita configuración",
+        "not_entitled": "Sin licencia",
+        "suspended": "Suspendido",
+        "unavailable": "No disponible",
+        "unknown": "Desconocido",
         "trial": "Periodo de prueba",
         "expired": "Caducado"
       },
