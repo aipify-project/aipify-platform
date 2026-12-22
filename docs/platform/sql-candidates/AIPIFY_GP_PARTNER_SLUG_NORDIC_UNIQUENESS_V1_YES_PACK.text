@@ -15,13 +15,19 @@ CANDIDATES
 ======================================================================
 path=docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1.sql
 SHA256=68ccbb04e8940f3c97db4e8027b83a7557aca74a1b80b032d554b28785716528
+url=https://github.com/aipify-project/aipify-platform/blob/930edb6c268374b92c859032677854a410e1ecc1/docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1.sql
 
 rollback=
   docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1_rollback.sql
   SHA256=df542b74154684b24f3ead1c97e46613549d6694a4eb7532aef326ad4933474e
+  url=https://github.com/aipify-project/aipify-platform/blob/930edb6c268374b92c859032677854a410e1ecc1/docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1_rollback.sql
 
 RESULT:
   docs/platform/AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1_RESULT.text
+  url=https://github.com/aipify-project/aipify-platform/blob/930edb6c268374b92c859032677854a410e1ecc1/docs/platform/AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1_RESULT.text
+
+SQL candidate commit:
+  930edb6c268374b92c859032677854a410e1ecc1
 
 Environments:
   Staging first: auedugihkduoaikfusqe
