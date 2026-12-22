@@ -11,5 +11,19 @@
     "retry": "Intentar de nuevo",
     "approveError": "No se pudo aprobar el borrador. Inténtelo de nuevo.",
     "sendError": "No se pudo enviar la respuesta. Inténtelo de nuevo."
+  },
+  "businessDna": {
+    "loadError": "No se pudo cargar el ADN empresarial. Inténtelo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "saveError": "No se pudo guardar el perfil de ADN empresarial. Inténtelo de nuevo.",
+    "seedError": "No se pudo importar la información de instalación. Inténtelo de nuevo.",
+    "approveError": "No se pudo aprobar el perfil de ADN empresarial. Inténtelo de nuevo.",
+    "emailTestError": "No se pudo preparar el borrador de correo. Inténtelo de nuevo."
+  },
+  "employeeKnowledge": {
+    "saveError": "No se pudieron guardar los ajustes de conocimiento del personal. Inténtelo de nuevo.",
+    "askError": "No se pudo responder la pregunta del empleado. Inténtelo de nuevo.",
+    "searchError": "No se pudo buscar en el conocimiento del personal. Inténtelo de nuevo.",
+    "approveError": "No se pudo aprobar el elemento de conocimiento. Inténtelo de nuevo."
   }
 }

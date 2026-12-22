@@ -11,5 +11,19 @@
     "retry": "Prøv igen",
     "approveError": "Kladden kunne ikke godkendes. Prøv igen.",
     "sendError": "Svaret kunne ikke sendes. Prøv igen."
+  },
+  "businessDna": {
+    "loadError": "Forretning DNA kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen",
+    "saveError": "Forretning DNA-profilen kunne ikke gemmes. Prøv igen.",
+    "seedError": "Installationsoplysningerne kunne ikke importeres. Prøv igen.",
+    "approveError": "Forretning DNA-profilen kunne ikke godkendes. Prøv igen.",
+    "emailTestError": "E-mailkladden kunne ikke forberedes. Prøv igen."
+  },
+  "employeeKnowledge": {
+    "saveError": "Indstillingerne for medarbejderviden kunne ikke gemmes. Prøv igen.",
+    "askError": "Medarbejderspørgsmålet kunne ikke besvares. Prøv igen.",
+    "searchError": "Medarbejderviden kunne ikke søges. Prøv igen.",
+    "approveError": "Videnspunktet kunne ikke godkendes. Prøv igen."
   }
 }

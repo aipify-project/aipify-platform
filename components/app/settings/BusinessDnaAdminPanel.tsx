@@ -3,6 +3,7 @@
 import { AipifyLoadingState } from "@/components/ui/aipify-loading-state";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { AppLayoutClasses } from "@/lib/design/app-layout";
 import {
   PROFILE_STATUSES,
   RISK_LEVELS,
@@ -25,6 +26,12 @@ type BusinessDnaAdminPanelProps = {
     privacy: string;
     seedInstall: string;
     approveProfile: string;
+    loadError: string;
+    retry: string;
+    saveError: string;
+    seedError: string;
+    approveError: string;
+    emailTestError: string;
     sections: {
       overview: string;
       profile: string;
@@ -75,21 +82,30 @@ export function BusinessDnaAdminPanel({ labels }: BusinessDnaAdminPanelProps) {
   const [profile, setProfile] = useState<BusinessDnaProfile | null>(null);
   const [settings, setSettings] = useState<BdeSettings | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [emailSubject, setEmailSubject] = useState("Where is my order?");
   const [emailBody, setEmailBody] = useState("");
   const [emailResult, setEmailResult] = useState<Record<string, unknown> | null>(null);
 
   const refresh = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
     const res = await fetch("/api/business-dna/profile");
     if (res.ok) {
       const data = parseBusinessDnaCenter(await res.json());
       setCenter(data);
       if (data.profile) setProfile(data.profile);
       if (data.settings) setSettings(data.settings);
+    } else {
+      setCenter(null);
+      setProfile(null);
+      setSettings(null);
+      setLoadError(labels.loadError);
     }
     setLoading(false);
-  }, []);
+  }, [labels.loadError]);
 
   useEffect(() => {
     void refresh();
@@ -97,42 +113,66 @@ export function BusinessDnaAdminPanel({ labels }: BusinessDnaAdminPanelProps) {
 
   async function saveProfile() {
     if (!profile || !settings) return;
-    await fetch("/api/business-dna/profile", {
+    setActionError(null);
+    const res = await fetch("/api/business-dna/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...profile, settings }),
     });
+    if (!res.ok) {
+      setSaved(false);
+      setActionError(labels.saveError);
+      return;
+    }
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
     await refresh();
   }
 
   async function seedFromInstall() {
-    await fetch("/api/business-dna/profile", {
+    setActionError(null);
+    const res = await fetch("/api/business-dna/profile", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "seed_from_install" }),
     });
+    if (!res.ok) {
+      setActionError(labels.seedError);
+      return;
+    }
     await refresh();
   }
 
   async function approveProfile() {
     if (!profile) return;
-    setProfile({ ...profile, profile_status: "approved" });
-    await fetch("/api/business-dna/profile", {
+    setActionError(null);
+    const previousStatus = profile.profile_status;
+    const res = await fetch("/api/business-dna/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ profile_status: "approved" }),
     });
+    if (!res.ok) {
+      setProfile({ ...profile, profile_status: previousStatus });
+      setActionError(labels.approveError);
+      return;
+    }
+    setProfile({ ...profile, profile_status: "approved" });
     await refresh();
   }
 
   async function testEmailDraft() {
+    setActionError(null);
     const analyzeRes = await fetch("/api/support/email/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ subject: emailSubject, body: emailBody }),
     });
+    if (!analyzeRes.ok) {
+      setEmailResult(null);
+      setActionError(labels.emailTestError);
+      return;
+    }
     const analysis = await analyzeRes.json();
 
     const draftRes = await fetch("/api/support/email/draft", {
@@ -140,6 +180,11 @@ export function BusinessDnaAdminPanel({ labels }: BusinessDnaAdminPanelProps) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ subject: emailSubject, body: emailBody, customer_name: "Customer" }),
     });
+    if (!draftRes.ok) {
+      setEmailResult(null);
+      setActionError(labels.emailTestError);
+      return;
+    }
     const draft = await draftRes.json();
     setEmailResult({ analysis, draft });
     await refresh();
@@ -147,11 +192,30 @@ export function BusinessDnaAdminPanel({ labels }: BusinessDnaAdminPanelProps) {
 
   if (loading) return <AipifyLoadingState message={labels.loading} centered />;
 
+  if (loadError) {
+    return (
+      <div className={`${AppLayoutClasses.pageWidth} space-y-4 px-4 sm:px-6`}>
+        <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">
+          ← {labels.back}
+        </Link>
+        <h1 className="text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => void refresh()}
+          className="rounded-lg bg-[#7C3AED] px-4 py-2 text-sm font-medium text-white hover:bg-[#6D28D9]"
+        >
+          {labels.retry}
+        </button>
+      </div>
+    );
+  }
+
   const health = center?.health;
   const healthLevel = health?.level ?? "not_ready";
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-6">
+    <div className={`${AppLayoutClasses.pageWidth} space-y-6 px-4 sm:px-6`}>
       <div>
         <Link href="/app/settings" className="text-sm text-indigo-600 hover:underline">
           ← {labels.back}
@@ -159,6 +223,11 @@ export function BusinessDnaAdminPanel({ labels }: BusinessDnaAdminPanelProps) {
         <h1 className="mt-2 text-2xl font-bold tracking-tight text-gray-900">{labels.title}</h1>
         <p className="mt-2 text-gray-600">{labels.subtitle}</p>
         <p className="mt-1 text-sm font-medium text-indigo-800">{labels.youControl}</p>
+        {actionError ? (
+          <p className="mt-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800">
+            {actionError}
+          </p>
+        ) : null}
         {(center?.privacy_note || labels.privacy) && (
           <p className="mt-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-sm text-slate-800">
             {center?.privacy_note ?? labels.privacy}

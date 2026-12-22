@@ -11,5 +11,19 @@
     "retry": "Försök igen",
     "approveError": "Utkastet kunde inte godkännas. Försök igen.",
     "sendError": "Svaret kunde inte skickas. Försök igen."
+  },
+  "businessDna": {
+    "loadError": "Business DNA kunde inte laddas. Försök igen.",
+    "retry": "Försök igen",
+    "saveError": "Business DNA-profilen kunde inte sparas. Försök igen.",
+    "seedError": "Installationsinformationen kunde inte importeras. Försök igen.",
+    "approveError": "Business DNA-profilen kunde inte godkännas. Försök igen.",
+    "emailTestError": "E-postutkastet kunde inte förberedas. Försök igen."
+  },
+  "employeeKnowledge": {
+    "saveError": "Inställningarna för medarbetarkunskap kunde inte sparas. Försök igen.",
+    "askError": "Medarbetarfrågan kunde inte besvaras. Försök igen.",
+    "searchError": "Medarbetarkunskap kunde inte sökas. Försök igen.",
+    "approveError": "Kunskapsposten kunde inte godkännas. Försök igen."
   }
 }

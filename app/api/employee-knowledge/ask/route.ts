@@ -12,16 +12,16 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { question?: string; query?: string };
     const question = (body.question ?? body.query ?? "").trim();
     if (!question) {
-      return NextResponse.json({ error: "Question required" }, { status: 400 });
+      return NextResponse.json({ error: "question_required" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("answer_employee_question", {
       p_question: question,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Employee knowledge ask failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

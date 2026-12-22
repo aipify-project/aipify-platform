@@ -12,17 +12,17 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { query?: string; category?: string };
     const query = (body.query ?? "").trim();
     if (!query) {
-      return NextResponse.json({ error: "Query required" }, { status: 400 });
+      return NextResponse.json({ error: "query_required" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("search_employee_knowledge", {
       p_query: query,
       p_category: body.category ?? null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Employee knowledge search failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

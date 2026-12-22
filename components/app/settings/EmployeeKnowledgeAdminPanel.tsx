@@ -108,6 +108,7 @@ export function EmployeeKnowledgeAdminPanel({
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [section, setSection] = useState<WorkspaceSection>(initialSection);
   const [question, setQuestion] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
@@ -163,31 +164,49 @@ export function EmployeeKnowledgeAdminPanel({
 
   async function saveSettings() {
     if (!settings) return;
-    await fetch("/api/employee-knowledge", {
+    setActionError(null);
+    const res = await fetch("/api/employee-knowledge", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(settings),
     });
+    if (!res.ok) {
+      setSaved(false);
+      setActionError(labels.workspace.saveError);
+      return;
+    }
     setSaved(true);
     window.setTimeout(() => setSaved(false), 2000);
     await refresh();
   }
 
   async function runAsk() {
+    setActionError(null);
     const res = await fetch("/api/employee-knowledge/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question }),
     });
+    if (!res.ok) {
+      setAnswer(null);
+      setActionError(labels.workspace.askError);
+      return;
+    }
     setAnswer(parseEmployeeAnswer(await res.json()));
   }
 
   async function runSearch() {
+    setActionError(null);
     const res = await fetch("/api/employee-knowledge/search", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: searchQuery }),
     });
+    if (!res.ok) {
+      setSearchResults([]);
+      setActionError(labels.workspace.searchError);
+      return;
+    }
     const data = (await res.json()) as { results?: Array<Record<string, unknown>> };
     setSearchResults(data.results ?? []);
   }
@@ -294,11 +313,16 @@ export function EmployeeKnowledgeAdminPanel({
   }
 
   async function approveItem(id: string) {
-    await fetch("/api/employee-knowledge", {
+    setActionError(null);
+    const res = await fetch("/api/employee-knowledge", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "approve_item", item_id: id }),
     });
+    if (!res.ok) {
+      setActionError(labels.workspace.approveError);
+      return;
+    }
     await refresh();
   }
 
@@ -359,6 +383,12 @@ export function EmployeeKnowledgeAdminPanel({
           />
         </div>
       )}
+
+      {actionError ? (
+        <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+          {actionError}
+        </p>
+      ) : null}
 
       {center?.privacy_note ? (
         <p className={`${AppVisualClasses.card} text-sm text-[var(--app-text,#202336)]`}>
