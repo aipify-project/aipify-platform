@@ -45,6 +45,7 @@ export type CspLeadSaleRow = {
   productKey: string | null;
   status: string | null;
   attributedAt: string | null;
+  registeredAt: string | null;
   amount: number | null;
   currency: string | null;
   paidPeriodsCount: number | null;
@@ -262,7 +263,8 @@ export async function listCspLeadsAndSales(adminOverride?: CspAdminClient): Prom
           productId,
           productKey: productId ? productKeyById.get(productId) ?? null : null,
           status: str(r.status),
-          attributedAt: str(r.attributed_at) ?? str(r.created_at),
+          attributedAt: str(r.attributed_at),
+          registeredAt: str(r.created_at),
           amount: num(r.snapshot_amount),
           currency: str(r.snapshot_currency),
           paidPeriodsCount: num(r.paid_periods_count),
@@ -284,7 +286,8 @@ export async function listCspLeadsAndSales(adminOverride?: CspAdminClient): Prom
           productId: null,
           productKey: null,
           status: "attributed",
-          attributedAt: str(r.attributed_at) ?? str(r.registered_at) ?? str(r.created_at),
+          attributedAt: str(r.attributed_at),
+          registeredAt: str(r.registered_at),
           amount: null,
           currency: null,
           paidPeriodsCount: null,
@@ -293,8 +296,8 @@ export async function listCspLeadsAndSales(adminOverride?: CspAdminClient): Prom
     });
 
     const merged = [...saleRows, ...regRows].sort((a, b) => {
-      const at = a.attributedAt ?? "";
-      const bt = b.attributedAt ?? "";
+      const at = a.registeredAt ?? "";
+      const bt = b.registeredAt ?? "";
       return bt.localeCompare(at);
     });
 
