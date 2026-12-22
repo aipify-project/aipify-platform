@@ -892,7 +892,7 @@
     },
     "verify": {
       "pageTitle": "Certificate verification",
-      "pageSubtitle": "Confirm that a Certified Aipify Sales Partner certificate is valid.",
+      "pageSubtitle": "Confirm that an Aipify Sales Partner certificate is valid.",
       "pageSubtitleCompany": "Confirm that a company-issued seller certificate is valid.",
       "statusLabel": "Status",
       "validTitle": "Valid certificate",
@@ -910,7 +910,7 @@
       "holder": "Holder (initials)",
       "issuer": "Issuer",
       "orgNumber": "Org. no.",
-      "backToProgram": "About the Certified Sales Partner program"
+      "backToProgram": "About the Aipify Sales Partner program"
     },
     "feedback": {
       "unavailable": "Feedback could not be submitted from the seller portal. Try again later or contact Aipify support."

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AuthLayout from "@/components/auth/AuthLayout";
+import { formatExamPassedAtDisplay } from "@/lib/certified-sales-partner/academy/exam-result-display";
 import { verifyCspCertificatePublic } from "@/lib/certified-sales-partner/academy/verify-certificate";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
@@ -76,14 +77,16 @@ export default async function PublicCertificateVerifyPage({ params }: PageProps)
               <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
                 {t(`${p}.certificateId`)}
               </dt>
-              <dd className="mt-1 break-all font-mono text-sm">{result.certificateId || "—"}</dd>
+              <dd className="mt-1 break-all font-mono text-sm">{result.certificateId}</dd>
             </div>
             {result.issuedOn ? (
               <div>
                 <dt className="text-xs font-medium uppercase tracking-wide opacity-70">
                   {t(`${p}.issuedOn`)}
                 </dt>
-                <dd className="mt-1 text-sm font-medium">{result.issuedOn}</dd>
+                <dd className="mt-1 text-sm font-medium">
+                  {formatExamPassedAtDisplay(`${result.issuedOn}T00:00:00.000Z`, locale)}
+                </dd>
               </div>
             ) : null}
             {result.holderInitials ? (
@@ -103,9 +106,9 @@ export default async function PublicCertificateVerifyPage({ params }: PageProps)
               </dd>
             </div>
           </dl>
-        ) : (
-          <p className="mt-6 break-all font-mono text-sm">{result.certificateId || "—"}</p>
-        )}
+        ) : result.certificateId ? (
+          <p className="mt-6 break-all font-mono text-sm">{result.certificateId}</p>
+        ) : null}
       </div>
 
       <p className="mt-6 text-center text-sm text-[#687086]">

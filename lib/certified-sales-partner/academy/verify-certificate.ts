@@ -39,7 +39,7 @@ function initialsFromName(name: string): string {
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 3);
-  if (parts.length === 0) return "—";
+  if (parts.length === 0) return "";
   return parts.map((p) => p.charAt(0).toUpperCase()).join("·");
 }
 
@@ -208,7 +208,7 @@ export async function verifyCspCertificatePublic(
       ...base,
       status: "valid",
       issuedOn,
-      holderInitials: initialsFromName(displayName),
+      holderInitials: initialsFromName(displayName) || null,
     };
   } catch {
     return { ...base, status: "unavailable" };

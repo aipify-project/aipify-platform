@@ -34,11 +34,13 @@ test("platform certificate titles follow the requested locale", () => {
   }
 });
 
-test("certificate PDF verify line stays short and QR keeps the public URL", () => {
+test("certificate PDF keeps the canonical public verify URL next to the QR", () => {
   const pdf = read("lib/certified-sales-partner/academy/certificate-pdf.ts");
   assert.match(pdf, /copy\.verify/);
-  assert.doesNotMatch(pdf, /\$\{copy\.verify\}: \$\{verifyUrl\}/);
   assert.match(pdf, /buildCertificateVerifyUrl\(meta\.verifyPath\)/);
+  assert.match(pdf, /wrapText\(verifyUrl/);
+  assert.match(pdf, /page\.drawText\(line,/);
+  assert.doesNotMatch(pdf, /\$\{copy\.verify\} · \$\{displayRef\}/);
 });
 
 test("certifications panel reads live pass rules and overall status without issuer gating", () => {
@@ -51,6 +53,41 @@ test("certifications panel reads live pass rules and overall status without issu
   assert.doesNotMatch(panel, /if \(!course\.productKey \|\| !course\.issuer\?\.legalName\) continue;/);
   assert.match(panel, /salesProductKey/);
   assert.doesNotMatch(panel, /\/kompis_web\?channel=referral_link/);
+});
+
+test("public certificate verification follows locale without English qualification leftovers", () => {
+  const page = read("app/partners/academy/verify/[certificateId]/page.tsx");
+  assert.match(page, /formatExamPassedAtDisplay/);
+  assert.doesNotMatch(page, /\|\| "—"/);
+  for (const locale of LOCALES) {
+    const dict = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
+      certifiedSalesPartner: {
+        certifications: Record<string, string>;
+        verify: Record<string, string>;
+      };
+    };
+    const verify = dict.certifiedSalesPartner.verify;
+    const signatureIntro = dict.certifiedSalesPartner.certifications.signatureIntro;
+    for (const key of ["pageSubtitle", "notFoundBody", "backToProgram"]) {
+      assert.ok(verify[key]?.trim(), `${locale} ${key}`);
+    }
+    assert.doesNotMatch(verify.pageSubtitle, /Certified Aipify Sales Partner/);
+    assert.doesNotMatch(verify.backToProgram, /Certified Sales Partner/);
+    if (locale === "en") {
+      assert.match(signatureIntro, /Certified Aipify Sales Partner/);
+    } else {
+      assert.doesNotMatch(signatureIntro, /Certified Aipify Sales Partner/);
+    }
+    if (locale !== "en") {
+      assert.notEqual(verify.pageSubtitle, JSON.parse(read("locales/en/partnersPortal.json")).certifiedSalesPartner.verify.pageSubtitle);
+      assert.notEqual(verify.notFoundBody, JSON.parse(read("locales/en/partnersPortal.json")).certifiedSalesPartner.verify.notFoundBody);
+    }
+  }
+  assert.equal(
+    JSON.parse(read("locales/no/partnersPortal.json")).certifiedSalesPartner.verify.notFoundBody,
+    "Ingen samsvarende sertifikat ble funnet for denne ID-en.",
+  );
+  assert.match(read("lib/certified-sales-partner/academy/certificate-pdf.ts"), /Org\.nr\./);
 });
 
 test("seller signature preview no longer uses dash placeholders or a Kompis Web-only badge label", () => {
