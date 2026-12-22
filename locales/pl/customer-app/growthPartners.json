@@ -555,7 +555,45 @@
       "reportProducts": "Wyniki według produktu",
       "reportRefunds": "Zwroty i wyjątki",
       "kpiUnverifiedValue": "Niezweryfikowane",
-      "kpiPlaceholderNote": "Niezweryfikowany placeholder — nie jest potwierdzonym saldem"
+      "kpiPlaceholderNote": "Niezweryfikowany placeholder — nie jest potwierdzonym saldem",
+      "sellerCommissionRow": {
+        "productUnavailable": "Produkt nie jest zapisany przy tej prowizji",
+        "intervalUnavailable": "Okres rozliczeniowy nie jest zapisany przy tej prowizji",
+        "dateUnavailable": "Data niedostępna",
+        "statusUnknown": "Status nieznany",
+        "eventKindUnknown": "Zdarzenie sprzedaży nieznane",
+        "statuses": {
+          "registered": "Zarejestrowane",
+          "pending_qualification": "Oczekuje na kwalifikację",
+          "awaiting_qualification": "Oczekuje na kwalifikację",
+          "earned": "Naliczone",
+          "approved_for_payout": "Zatwierdzone do wypłaty",
+          "queued_for_payout": "W kolejce do wypłaty",
+          "paid": "Wypłacone",
+          "reversed": "Cofnięte",
+          "rejected": "Odrzucone"
+        },
+        "eventKinds": {
+          "order_paid": "Opłacone zamówienie",
+          "order_refunded": "Zwrócone zamówienie",
+          "order_cancelled": "Anulowane zamówienie",
+          "order_partial_refund": "Częściowy zwrot",
+          "subscription_invoice_paid": "Opłacona faktura subskrypcji",
+          "chargeback": "Obciążenie zwrotne"
+        },
+        "settlementStatuses": {
+          "ready": "Gotowe do wypłaty",
+          "recorded": "Zapisane",
+          "in_progress": "W toku",
+          "approved_for_payout": "Zatwierdzone do wypłaty",
+          "paid": "Wypłacone",
+          "confirmed": "Potwierdzone",
+          "on_hold": "Wstrzymane",
+          "missing_payout_info": "Brak danych do wypłaty",
+          "void": "Unieważnione",
+          "payout_exception": "Wyjątek wypłaty"
+        }
+      }
     },
     "commissionRule": {
       "title": "Zasady prowizji",

@@ -348,6 +348,16 @@ export type SalesPartnerCommercialLabels = {
   salesHubEmptySalesBody: string;
   salesHubEmptyCommissionsTitle: string;
   salesHubEmptyCommissionsBody: string;
+  sellerCommissionRow: {
+    productUnavailable: string;
+    intervalUnavailable: string;
+    dateUnavailable: string;
+    statusUnknown: string;
+    eventKindUnknown: string;
+    statuses: Record<string, string>;
+    eventKinds: Record<string, string>;
+    settlementStatuses: Record<string, string>;
+  };
   salesHubEmptySettlementsTitle: string;
   salesHubEmptySettlementsBody: string;
   salesHubCtaSalesLinks: string;
@@ -1645,6 +1655,46 @@ export function buildSalesPartnerCommercialLabels(t: Translator): SalesPartnerCo
     salesHubEmptySalesBody: t(`${NS}.salesHub.emptySalesBody`),
     salesHubEmptyCommissionsTitle: t(`${NS}.salesHub.emptyCommissionsTitle`),
     salesHubEmptyCommissionsBody: t(`${NS}.salesHub.emptyCommissionsBody`),
+    sellerCommissionRow: {
+      productUnavailable: t(`${NS}.salesHub.sellerCommissionRow.productUnavailable`),
+      intervalUnavailable: t(`${NS}.salesHub.sellerCommissionRow.intervalUnavailable`),
+      dateUnavailable: t(`${NS}.salesHub.sellerCommissionRow.dateUnavailable`),
+      statusUnknown: t(`${NS}.salesHub.sellerCommissionRow.statusUnknown`),
+      eventKindUnknown: t(`${NS}.salesHub.sellerCommissionRow.eventKindUnknown`),
+      statuses: {
+        registered: t(`${NS}.salesHub.sellerCommissionRow.statuses.registered`),
+        pending_qualification: t(`${NS}.salesHub.sellerCommissionRow.statuses.pending_qualification`),
+        awaiting_qualification: t(`${NS}.salesHub.sellerCommissionRow.statuses.awaiting_qualification`),
+        earned: t(`${NS}.salesHub.sellerCommissionRow.statuses.earned`),
+        approved_for_payout: t(`${NS}.salesHub.sellerCommissionRow.statuses.approved_for_payout`),
+        queued_for_payout: t(`${NS}.salesHub.sellerCommissionRow.statuses.queued_for_payout`),
+        paid: t(`${NS}.salesHub.sellerCommissionRow.statuses.paid`),
+        reversed: t(`${NS}.salesHub.sellerCommissionRow.statuses.reversed`),
+        rejected: t(`${NS}.salesHub.sellerCommissionRow.statuses.rejected`),
+      },
+      eventKinds: {
+        order_paid: t(`${NS}.salesHub.sellerCommissionRow.eventKinds.order_paid`),
+        order_refunded: t(`${NS}.salesHub.sellerCommissionRow.eventKinds.order_refunded`),
+        order_cancelled: t(`${NS}.salesHub.sellerCommissionRow.eventKinds.order_cancelled`),
+        order_partial_refund: t(`${NS}.salesHub.sellerCommissionRow.eventKinds.order_partial_refund`),
+        subscription_invoice_paid: t(
+          `${NS}.salesHub.sellerCommissionRow.eventKinds.subscription_invoice_paid`,
+        ),
+        chargeback: t(`${NS}.salesHub.sellerCommissionRow.eventKinds.chargeback`),
+      },
+      settlementStatuses: {
+        ready: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.ready`),
+        recorded: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.recorded`),
+        in_progress: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.in_progress`),
+        approved_for_payout: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.approved_for_payout`),
+        paid: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.paid`),
+        confirmed: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.confirmed`),
+        on_hold: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.on_hold`),
+        missing_payout_info: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.missing_payout_info`),
+        void: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.void`),
+        payout_exception: t(`${NS}.salesHub.sellerCommissionRow.settlementStatuses.payout_exception`),
+      },
+    },
     salesHubEmptySettlementsTitle: t(`${NS}.salesHub.emptySettlementsTitle`),
     salesHubEmptySettlementsBody: t(`${NS}.salesHub.emptySettlementsBody`),
     salesHubCtaSalesLinks: t(`${NS}.salesHub.ctaSalesLinks`),

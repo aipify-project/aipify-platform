@@ -54,6 +54,8 @@ export default async function SalesPartnerCommissionsPage() {
           retry: labels.retry,
           unverified: labels.salesHubDataUnavailable,
           settlementsTitle: labels.salesHubCtaSettlements,
+          settlementsEmptyBody: labels.salesHubEmptySettlementsBody,
+          row: labels.sellerCommissionRow,
         }}
       />
     );

@@ -441,7 +441,45 @@
       "reportProducts": "Resultados por producto",
       "reportRefunds": "Reembolsos y excepciones",
       "kpiUnverifiedValue": "No verificado",
-      "kpiPlaceholderNote": "Marcador no verificado — no es un saldo confirmado"
+      "kpiPlaceholderNote": "Marcador no verificado — no es un saldo confirmado",
+      "sellerCommissionRow": {
+        "productUnavailable": "El producto no está guardado en esta comisión",
+        "intervalUnavailable": "El intervalo de facturación no está guardado en esta comisión",
+        "dateUnavailable": "Fecha no disponible",
+        "statusUnknown": "Estado desconocido",
+        "eventKindUnknown": "Evento de venta desconocido",
+        "statuses": {
+          "registered": "Registrada",
+          "pending_qualification": "Pendiente de calificación",
+          "awaiting_qualification": "Pendiente de calificación",
+          "earned": "Ganada",
+          "approved_for_payout": "Aprobada para pago",
+          "queued_for_payout": "En cola para pago",
+          "paid": "Pagada",
+          "reversed": "Revertida",
+          "rejected": "Rechazada"
+        },
+        "eventKinds": {
+          "order_paid": "Pedido pagado",
+          "order_refunded": "Pedido reembolsado",
+          "order_cancelled": "Pedido cancelado",
+          "order_partial_refund": "Reembolso parcial",
+          "subscription_invoice_paid": "Factura de suscripción pagada",
+          "chargeback": "Contracargo"
+        },
+        "settlementStatuses": {
+          "ready": "Lista para pago",
+          "recorded": "Registrada",
+          "in_progress": "En curso",
+          "approved_for_payout": "Aprobada para pago",
+          "paid": "Pagada",
+          "confirmed": "Confirmada",
+          "on_hold": "En espera",
+          "missing_payout_info": "Faltan datos de pago",
+          "void": "Anulada",
+          "payout_exception": "Excepción de pago"
+        }
+      }
     },
     "commissionRule": {
       "title": "Reglas de comisión",
