@@ -25,7 +25,10 @@ assert.notEqual(resolveSellerFamilyTitle("kompis_web", "no"), "Pro");
 assert.notEqual(resolveSellerFamilyTitle("kompis_bedrift", "no"), "Buddy Business");
 assert.equal(resolveSellerFamilyTitle("kompis_web", "nb-NO"), "Kompis Web");
 assert.notEqual(resolveSellerFamilyTitle("sales_partner_commercial", "fr"), "Sales Partner");
-assert.equal(resolveSellerFamilyTitle("kompis_web", ""), "kompis web");
+assert.equal(resolveSellerFamilyTitle("kompis_web", ""), "Kompis Web");
+assert.equal(resolveSellerFamilyTitle("kompis_web_extra_domain", "no"), "Ekstra domene");
+assert.equal(resolveSellerFamilyTitle("unknown_sku", "no"), "Produkt");
+assert.notEqual(resolveSellerFamilyTitle("unknown_sku", "no"), "unknown sku");
 
 const nav = buildSellerCompanyNavModel([
   {

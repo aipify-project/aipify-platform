@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  cspProductDisplayName,
-  cspProductDisplayNameMap,
-} from "@/lib/certified-sales-partner/product-catalog-display";
+import { cspProductDisplayNameMap } from "@/lib/certified-sales-partner/product-catalog-display";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import {
   CSP_COMMISSION_QUALIFICATIONS,
   cspPaidPeriodProgress,
@@ -232,7 +230,9 @@ export function CertifiedSalesPartnerCustomersPanel({
                           </Pill>
                         </td>
                         <td className={TD}>
-                          {(row.productKey && (productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                          {(row.productKey &&
+                            (productNames[row.productKey] ??
+                              sellerRegisterProductDisplayName(row.productKey, locale, labels.unknownProduct))) ||
                             labels.attributionNoSaleYet}
                         </td>
                         <td className={TD}>
@@ -297,7 +297,7 @@ export function CertifiedSalesPartnerCustomersPanel({
                   <option value="all">{labels.productFilterAll ?? labels.filterAll}</option>
                   {productKeys.map((key) => (
                     <option key={key} value={key}>
-                      {productNames[key] ?? cspProductDisplayName(key, locale) ?? labels.unknownProduct}
+                      {productNames[key] ?? sellerRegisterProductDisplayName(key, locale, labels.unknownProduct)}
                     </option>
                   ))}
                 </select>
@@ -385,7 +385,9 @@ export function CertifiedSalesPartnerCustomersPanel({
                       return (
                         <tr key={row.id ?? index}>
                           <td className={TD}>
-                            {(row.productKey && (productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                            {(row.productKey &&
+                              (productNames[row.productKey] ??
+                                sellerRegisterProductDisplayName(row.productKey, locale, labels.unknownProduct))) ||
                               labels.unknownProduct}
                           </td>
                           <td className={TD}>{lookup(labels.saleStatus, row.status)}</td>

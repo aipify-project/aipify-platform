@@ -13,7 +13,7 @@ import {
 } from "@/lib/certified-sales-partner/partner-scoped-read";
 import { evaluateSalesLinkGates } from "@/lib/certified-sales-partner/partner-overview";
 import { uniqueCspProductKeys } from "@/lib/certified-sales-partner/partner-leads-customers";
-import { cspProductDisplayName } from "@/lib/certified-sales-partner/product-catalog-display";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { buildCspPublicLinkPath, isCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
 import { AppLayoutClasses } from "@/lib/design/app-layout";
@@ -94,7 +94,7 @@ export default async function AppSalesPartnerSalesPageAlias() {
   );
   const previewSellerName = view?.overview.displayName || journey.fullName;
   const previewProductNames = uniqueCspProductKeys(view?.overview.products ?? [])
-    .map((key) => cspProductDisplayName(key, locale))
+    .map((key) => sellerRegisterProductDisplayName(key, locale))
     .filter((name): name is string => Boolean(name));
   const lockedNext = journey.salesRightsOpen
     ? t(`${ns}.landingPreviewNextPublish`)

@@ -28,6 +28,7 @@ import {
   type ProductVariantDefinition,
 } from "@/lib/product-catalog/variants";
 import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import type { ProductCatalogLocaleCode, UnifiedCatalogProduct } from "@/lib/product-catalog/types";
 import { mapPool } from "@/lib/util/map-pool";
@@ -142,7 +143,8 @@ function familyTitle(productKey: string, locale: string, overviewTitle: string |
   if (fromRegistry) return fromRegistry;
   const overview = overviewTitle?.trim();
   if (overview) return overview;
-  return productKey.replace(/_/g, " ");
+  if (code || !locale.trim()) return sellerRegisterProductDisplayName(productKey, locale);
+  return sellerRegisterProductDisplayName("unknown", locale);
 }
 
 function shellDraft(
