@@ -388,7 +388,7 @@
     "nav": {
       "home": "Home",
       "products": "Products",
-      "salesLinks": "My sales links",
+      "salesLinks": "Kampanjer",
       "salesPage": "Min landningssida",
       "leads": "Potentiella kunder",
       "customers": "My customers",
@@ -504,17 +504,17 @@
       }
     },
     "links": {
-      "panelTitle": "Skapa en säljlänk",
+      "panelTitle": "Skapa en kampanjlänk",
       "productId": "Produkt (nyckel eller id)",
       "channel": "Kanal",
-      "submit": "Skapa länk",
+      "submit": "Skapa kampanjlänk",
       "howItWorks": "Tilldelning följer det publicerade produktavtalet. Provision tjänas bara när de produktvillkoren är uppfyllda, aldrig som en universell regel för alla försäljningar.",
-      "success": "Din försäljningslänk är klar: {url}",
+      "success": "Din kampanjlänk är klar: {url}",
       "gatesHint": "Aipify kontrollerar ditt godkännande, den publicerade produkten, din certifiering och avtalet innan en aktiv länk utfärdas.",
       "product": "Produkt",
       "productPlaceholder": "Välj en produkt",
       "certificationNeeded": "kräver certifiering",
-      "noProducts": "Inga produkter är tillgängliga för försäljningslänkar ännu. Produkter visas här när Aipify har publicerat dem.",
+      "noProducts": "Inga produkter är tillgängliga för kampanjlänkar ännu. Produkter visas här när Aipify har publicerat dem.",
       "creating": "Skapar länk",
       "copy": "Kopiera länk",
       "copied": "Länken är kopierad.",
@@ -532,8 +532,8 @@
         "referral_link": "Personlig hänvisningslänk",
         "partner_code": "Partnerkod"
       },
-      "existingTitle": "Dina säljlänkar",
-      "existingEmpty": "Inga personliga säljlänkar ännu. Skapa en nedan när certifiering och produkttillstånd tillåter det.",
+      "existingTitle": "Dina kampanjer",
+      "existingEmpty": "Inga personliga kampanjlänkar ännu. Skapa en nedan när certifiering och produkträttigheter tillåter det.",
       "visitsCol": "Besök",
       "statusActive": "Aktiv",
       "statusBlocked": "Blockerad",
@@ -541,22 +541,24 @@
       "socialSection": "Sociala plattformar",
       "otherChannels": "Andra kanaler",
       "deactivate": "Inaktivera",
-      "deactivateOk": "Säljlänken är inaktiverad. Besök finns kvar i historiken.",
-      "deactivateError": "Säljlänken kunde inte inaktiveras. Försök igen.",
+      "deactivateOk": "Kampanjlänken är inaktiverad. Befintliga besök finns kvar i historiken.",
+      "deactivateError": "Kampanjlänken kunde inte inaktiveras. Försök igen.",
       "codeCol": "Länkkod",
       "copyLink": "Kopiera länk",
       "copyLinkOk": "Länk kopierad.",
       "copyLinkNeedProduct": "Välj en produkt nedan innan du kopierar en offentlig länk.",
       "statusDeactivated": "Inaktiverad",
       "openLink": "Öppna",
-      "tabMine": "Mina säljlänkar",
-      "tabCreate": "Skapa säljlänk",
+      "tabMine": "Mina kampanjer",
+      "tabCreate": "Skapa kampanj",
       "tabHelp": "Så fungerar det",
       "actionsCol": "Åtgärder",
       "productCol": "Produkt",
       "allProducts": "Alla produkter",
       "productUnknown": "Produkten är inte lagrad för den här länken",
-      "deactivateConfirm": "Inaktivera den här säljlänken? Historik behålls."
+      "deactivateConfirm": "Inaktivera den här kampanjlänken? Historiken sparas. Nya klick kopplas inte längre till den här länken.",
+      "kompisHelp": "Behöver du inspiration till din nästa kampanj? Kompis kan hjälpa dig att skriva marknadsföringstext, förstå dina resultat och hitta nya säljmöjligheter. Kompis publicerar, delar eller startar ingen kampanj åt dig.",
+      "kompisCta": "Få hjälp av Kompis"
     },
     "exam": {
       "title": "Produktcertifiering · {product}",
@@ -729,7 +731,7 @@
       "welcomeFallback": "Välkommen",
       "intro": "Här är översikten över din försäljningsverksamhet.",
       "shortcutSales": "Mina försäljningar",
-      "shortcutLinks": "Säljlänkar",
+      "shortcutLinks": "Kampanjer",
       "shortcutCerts": "Certifieringar",
       "shortcutProfile": "Min profil",
       "customersLabel": "Mina kunder",
@@ -1074,9 +1076,9 @@
           "cta": "Open Academy"
         },
         "salesLinks": {
-          "title": "Sales links",
-          "body": "Create and copy personal links only for products you are certified to sell. Attribution follows the click through paid subscription.",
-          "cta": "Open sales links"
+          "title": "Kampanjer",
+          "body": "Skapa och kopiera personliga kampanjlänkar endast för produkter du är certifierad att sälja. Besök, registreringar och betalda köp är olika resultat. Spårningen följer de publicerade programvillkoren.",
+          "cta": "Öppna kampanjer"
         },
         "commission": {
           "title": "How commission works",

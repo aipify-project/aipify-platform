@@ -115,7 +115,9 @@ export function resolveCspEmailTemplate(input: {
           ...input.values,
           seller_display_name: input.values.seller_display_name.trim() || "Aipify",
           seller_company:
-            input.values.seller_company.trim() || input.values.seller_display_name.trim() || "Aipify",
+            input.values.seller_company.trim() ||
+            input.values.company_branding.trim() ||
+            "Aipify",
           product_description: input.values.product_description.trim(),
           referral_url: input.values.referral_url.trim(),
         }

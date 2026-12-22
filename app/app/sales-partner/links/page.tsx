@@ -12,6 +12,8 @@ import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-
 import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { loadSellerMerchantCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-merchant-catalog-load";
 import { getLocale } from "@/lib/i18n/get-locale";
+import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
+import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { buildCspLinkLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import { buildLinkGuide } from "@/lib/partners-portal/sales-experience-content";
@@ -149,10 +151,6 @@ export default async function SalesPartnerLinksPage() {
     const supabase = await createClient();
     const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
     const catalog = await loadSellerMerchantCatalogForPanel({ supabase, companies });
-    const { getCustomerAppDictionaryForSplits } = await import("@/lib/i18n/get-dictionary");
-    const { createTranslator } = await import("@/lib/i18n/translate");
-    const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
-    const tApp = createTranslator(dict);
     const rows = merchantLinkRows({
       companies,
       catalog,
@@ -166,6 +164,8 @@ export default async function SalesPartnerLinksPage() {
       unavailable: row.unavailable,
     }));
 
+    const appDict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+    const tApp = createTranslator(appDict);
     return (
       <SalesPartnerSellerMerchantLinksPanel
         title={tApp("customerApp.salesPartnerCommercial.approvedSeller.linksTitle")}
@@ -180,6 +180,9 @@ export default async function SalesPartnerLinksPage() {
     );
   }
 
+  const locale = await getLocale();
+  const appDict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+  const tApp = createTranslator(appDict);
   const supabase = await createClient();
   const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
   const catalog = await loadSellerMerchantCatalogForPanel({ supabase, companies });
@@ -187,6 +190,9 @@ export default async function SalesPartnerLinksPage() {
   return renderAppSellerSection({
     titleKey: "linksTitle",
     subtitleKey: "linksIntro",
+    kompisLabel: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisCta"),
+    kompisQuery: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisHelp"),
+    helpText: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisHelp"),
     children: ({ locale, t, tApp }) => {
       const labels = buildCspLinkLabels(t);
       labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksCreateTitle");

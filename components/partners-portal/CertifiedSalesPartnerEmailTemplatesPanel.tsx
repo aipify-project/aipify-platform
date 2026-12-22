@@ -13,7 +13,7 @@ import {
   type CspEmailTemplateType,
 } from "@/lib/certified-sales-partner/email-templates";
 import { cspMarketingProductDescription } from "@/lib/certified-sales-partner/email-templates/product-copy";
-import { publicEmailAvatarUrl, buildSalesReferralUrl } from "@/lib/certified-sales-partner/email-crm/signature";
+import { publicEmailAvatarUrl, buildSalesReferralUrl, resolveRecruitingCompany } from "@/lib/certified-sales-partner/email-crm/signature";
 import { LOCALE_LABELS } from "@/lib/i18n/config";
 import { mapPartnersHrefToAppHost } from "@/lib/sales-partner-app-migration/phase-c-shared-surfaces";
 import { AipifyAlert, AipifyCard, AipifyPageHeader, AipifyTabs } from "./design";
@@ -88,9 +88,7 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
       nativeName: LOCALE_LABELS[id] ?? id.toUpperCase(),
     })),
   );
-  const [marketingLocale, setMarketingLocale] = useState<string>(
-    (CSP_EMAIL_TEMPLATE_LOCALES as readonly string[]).includes(portalLocale) ? portalLocale : "en",
-  );
+  const [marketingLocale, setMarketingLocale] = useState<string>(portalLocale);
   const [recipient, setRecipient] = useState("");
   const [consent, setConsent] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -114,9 +112,6 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
           }));
         if (next.length === 0) return;
         setAvailableLocales(next);
-        setMarketingLocale((current) =>
-          next.some((row) => row.id === current) ? current : next[0]!.id,
-        );
       })
       .catch(() => undefined);
     return () => {
@@ -140,7 +135,12 @@ export function CertifiedSalesPartnerEmailTemplatesPanel({
   const values: CspEmailPlaceholderValues = {
     seller_display_name: portal?.overview.displayName || "",
     seller_avatar_url: publicEmailAvatarUrl(avatarUrl),
-    seller_company: companyName.trim(),
+    seller_company: resolveRecruitingCompany({
+      legalBusinessName: portal?.overview.legalBusinessName,
+      metadataCompany: companyName,
+      displayName: portal?.overview.displayName,
+      branding: "Aipify",
+    }),
     seller_contact: contactEmail.trim(),
     product_name: labels.products[product] || product,
     product_description: cspMarketingProductDescription(product, marketingLocale),

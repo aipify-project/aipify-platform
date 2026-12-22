@@ -11232,7 +11232,11 @@
       "galleryPrev": "Poprzednie zdjęcie",
       "galleryNext": "Następne zdjęcie",
       "companyKnowledgeSource": "Zatwierdzona wiedza firmowa",
-      "examLockActive": "Kompis jest niedostępny podczas oficjalnego egzaminu."
+      "examLockActive": "Kompis jest niedostępny podczas oficjalnego egzaminu.",
+      "suggestionAppSalesPartnerCampaignTop": "Która kampania dała mi najwięcej sprzedaży?",
+      "suggestionAppSalesPartnerCampaignProducts": "Na których produktach mogę zarobić prowizję?",
+      "suggestionAppSalesPartnerCampaignLinkedIn": "Czy możesz pomóc mi z wpisem na LinkedIn?",
+      "suggestionAppSalesPartnerCampaignImprove": "Jak mogę ulepszyć swoją kampanię?"
     },
     "hub": {
       "title": "Platform {name}",

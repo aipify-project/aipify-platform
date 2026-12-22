@@ -27,7 +27,7 @@ export function isSellerOperationsQuery(message: string): boolean {
     /provisjon\w*/.test(q) ||
     /\bcommission\b/.test(q);
   const sellerOps =
-    /\b(commission|provision|settlement|oppgjør|payout|sales\s*links?|salgslenk\w*|referral|henvisning|product\s*links?)\b/.test(
+    /\b(commission|provision|settlement|oppgjør|payout|sales\s*links?|salgslenk\w*|kampanje\w*|campaigns?|referral|henvisning|product\s*links?)\b/.test(
       q,
     ) ||
     /provisjon\w*/.test(q) ||
@@ -88,12 +88,12 @@ export function buildSellerWorkspaceGuidanceAnswer(input: {
 
   if (own) {
     const answer = isNo
-      ? "I Aipify Seller-portalen finner du produkter, salgslenker, materiell og provisjonsstatus for ditt Aipify-selgerprogram.\n\nProvisjonskvalifisering følger de publiserte vilkårene for hvert produkt og faktureringsintervall. Åpne Produkter, Salgslenker og Provisjon/Oppgjør i portalen for pending/earned/settled — jeg oppgir ikke beløp uten Core-bevis. Eksamen/svar nøkler deles aldri."
+      ? "I Aipify Seller-portalen finner du produkter, kampanjer, materiell og provisjonsstatus for ditt Aipify-selgerprogram.\n\nProvisjonskvalifisering følger de publiserte vilkårene for hvert produkt og faktureringsintervall. Åpne Produkter, Kampanjer og Provisjon/Oppgjør i portalen for pending/earned/settled — jeg oppgir ikke beløp uten Core-bevis. Eksamen/svar nøkler deles aldri."
       : isSv
-        ? "I Aipify Seller-portalen hittar du produkter, säljlänkar, material och provisionsstatus för ditt Aipify-säljarprogram.\n\nProvisionskvalificering följer de publicerade villkoren för varje produkt och faktureringsintervall. Öppna Produkter, Säljlänkar och Provision/Avräkning för pending/earned/settled — jag anger inga belopp utan Core-bevis. Examenssvar delas aldrig."
+        ? "I Aipify Seller-portalen hittar du produkter, kampanjer, material och provisionsstatus för ditt Aipify-säljarprogram.\n\nProvisionskvalificering följer de publicerade villkoren för varje produkt och faktureringsintervall. Öppna Produkter, Kampanjer och Provision/Avräkning för pending/earned/settled — jag anger inga belopp utan Core-bevis. Examenssvar delas aldrig."
         : isDa
-          ? "I Aipify Seller-portalen finder du produkter, salgslinks, materiale og provisionsstatus for dit Aipify-sælgerprogram.\n\nProvisionskvalificering følger de offentliggjorte vilkår for hvert produkt og faktureringsinterval. Åbn Produkter, Salgslinks og Provision/Afregning for pending/earned/settled — jeg angiver ikke beløb uden Core-bevis. Eksamenssvar deles aldrig."
-          : `In the Aipify Seller portal you can open products, sales links, materials, and commission status for your Aipify seller program.\n\n${AIPIFY_OWN_SELLER_COMMISSION_RULES_EN}\n\nExam answer keys are never shared here.`;
+          ? "I Aipify Seller-portalen finder du produkter, kampagner, materiale og provisionsstatus for dit Aipify-sælgerprogram.\n\nProvisionskvalificering følger de offentliggjorte vilkår for hvert produkt og faktureringsinterval. Åbn Produkter, Kampagner og Provision/Afregning for pending/earned/settled — jeg angiver ikke beløb uden Core-bevis. Eksamenssvar deles aldrig."
+          : `In the Aipify Seller portal you can open products, campaigns, materials, and commission status for your Aipify seller program.\n\n${AIPIFY_OWN_SELLER_COMMISSION_RULES_EN}\n\nExam answer keys are never shared here.`;
 
     return {
       ok: true,

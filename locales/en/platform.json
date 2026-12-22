@@ -11235,7 +11235,11 @@
       "galleryPrev": "Previous image",
       "galleryNext": "Next image",
       "companyKnowledgeSource": "Approved company knowledge",
-      "examLockActive": "Kompis is unavailable while the official exam is in progress."
+      "examLockActive": "Kompis is unavailable while the official exam is in progress.",
+      "suggestionAppSalesPartnerCampaignTop": "Which campaign has given me the most sales?",
+      "suggestionAppSalesPartnerCampaignProducts": "Which products can I earn commission on?",
+      "suggestionAppSalesPartnerCampaignLinkedIn": "Can you help me with a LinkedIn post?",
+      "suggestionAppSalesPartnerCampaignImprove": "How can I improve my campaign?"
     },
     "hub": {
       "title": "Platform {name}",

@@ -4192,7 +4192,11 @@
       "galleryPrev": "Imagen anterior",
       "galleryNext": "Imagen siguiente",
       "companyKnowledgeSource": "Conocimiento aprobado de la empresa",
-      "examLockActive": "Kompis no está disponible mientras el examen oficial está en curso."
+      "examLockActive": "Kompis no está disponible mientras el examen oficial está en curso.",
+      "suggestionAppSalesPartnerCampaignTop": "¿Qué campaña me ha dado más ventas?",
+      "suggestionAppSalesPartnerCampaignProducts": "¿En qué productos puedo ganar comisión?",
+      "suggestionAppSalesPartnerCampaignLinkedIn": "¿Puedes ayudarme con una publicación para LinkedIn?",
+      "suggestionAppSalesPartnerCampaignImprove": "¿Cómo puedo mejorar mi campaña?"
     },
     "hub": {
       "title": "Platform {name}",
