@@ -80,6 +80,13 @@ export default async function AppSalesPartnerSalesPageAlias() {
       : null;
 
   const unified = await getOwnUnifiedSellerSalesLinks(supabase);
+  const personalSlugIssued = Boolean(
+    unified.ready && unified.data.ok && unified.data.primaryLinkSlug,
+  );
+  const personalLinkActive =
+    unified.ready &&
+    unified.data.ok &&
+    (unified.data.linkStatus ?? "").trim().toLowerCase() === "active";
   const personalRelative =
     unified.ready && unified.data.ok
       ? resolvePersonalSalesPath({
@@ -201,12 +208,24 @@ export default async function AppSalesPartnerSalesPageAlias() {
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingPreviewNoProducts`)}</p>
             ) : null}
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{lockedNext}</p>
-            {view && journey.salesRightsOpen && !personalPublished ? (
+            {view &&
+            journey.salesRightsOpen &&
+            !personalPublished &&
+            unified.ready &&
+            unified.data.ok &&
+            personalSlugIssued &&
+            !personalLinkActive ? (
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">
-                {attributionLink
-                  ? t(`${ns}.landingPersonalLinkInactive`)
-                  : t(`${ns}.landingNoLink`)}
+                {t(`${ns}.landingPersonalLinkInactive`)}
               </p>
+            ) : null}
+            {view &&
+            journey.salesRightsOpen &&
+            !personalPublished &&
+            unified.ready &&
+            unified.data.ok &&
+            !personalSlugIssued ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
             ) : null}
           </div>
         )}

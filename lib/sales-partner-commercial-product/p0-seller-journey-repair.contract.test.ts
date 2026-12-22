@@ -122,6 +122,12 @@ assert.doesNotMatch(read("app/app/sales-partner/sales-page/page.tsx"), /products
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingGateProductCert/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPreviewNextProductCert/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPersonalLinkInactive/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /primaryLinkSlug/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /linkStatus/);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /attributionLink\s*\?\s*t\(`\$\{ns\}\.landingPersonalLinkInactive`\)/,
+);
 assert.doesNotMatch(
   read("app/app/sales-partner/sales-page/page.tsx"),
   /ensure_own_growth_partner_app_profile_from_csp|ensureOwnGrowthPartnerAppProfileFromCsp/,
