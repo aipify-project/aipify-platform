@@ -1930,7 +1930,10 @@
       "customersAttributionUnknown": "Okno polecenia niedostępne",
       "customersAttributionDurationNote": "Okno polecenia między kliknięciem a pierwszą konwersją nie jest tym samym co czas powiązania klienta przy późniejszych zakupach. Czas późniejszych zakupów jest pokazywany dopiero po opublikowaniu go przez program.",
       "customersAttributionNoSaleYet": "Brak sprzedaży",
-      "customersAttributionEmpty": "Powiązani klienci są pokazani powyżej. Kwalifikowana sprzedaż pojawi się na liście poniżej, gdy zostaną spełnione opublikowane warunki produktu."
+      "customersAttributionEmpty": "Powiązani klienci są pokazani powyżej. Kwalifikowana sprzedaż pojawi się na liście poniżej, gdy zostaną spełnione opublikowane warunki produktu.",
+      "landingGateProductCert": "Uprawnienia sprzedażowe są otwarte. Link sprzedaży otworzy się po ukończeniu certyfikacji opublikowanego produktu.",
+      "landingLockedBodyCertified": "Osobista strona docelowa pozostaje zamknięta do czasu udostępnienia opublikowanej strony sprzedaży. Wizyty pozostają niepoliczone, dopóki nie zostanie zapisana zweryfikowana liczba.",
+      "landingPreviewNextProductCert": "Następnie: ukończ certyfikację opublikowanego produktu. Linki sprzedaży produktów pozostają zamknięte do tego czasu."
     },
     "futurePurchaseCommission": {
       "title": "Prowizja od przyszłych zakupów",
