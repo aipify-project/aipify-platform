@@ -231,14 +231,15 @@ export default async function PublicReferralTokenPage({
     );
   }
 
-  const channel = (query.channel ?? "referral_link").trim() || "referral_link";
   const resolvedCsp = await resolvePublicCspReferral(token);
   const cards = resolvedCsp.ok
     ? buildCspPublicReferralProductCards({
         code: token,
-        channel,
+        channel: resolvedCsp.channel,
         locale,
-        allowedProductKeys: resolvedCsp.productKeys,
+        allowedProductKeys: resolvedCsp.storedProductKey
+          ? [resolvedCsp.storedProductKey]
+          : resolvedCsp.productKeys,
       })
     : [];
 

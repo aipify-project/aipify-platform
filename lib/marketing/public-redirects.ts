@@ -14,8 +14,6 @@ export const MARKETING_PUBLIC_REDIRECTS: Redirect[] = [
   /** Soft campaign alias /sell is a noindex page with hash-preserving client redirect. */
   /** Former sales alias — one indexable home. */
   { source: "/kompis-web", destination: "/", permanent: true },
-  /** Enterprise demo is not part of the Kompis Web self-serve funnel. */
-  { source: "/book-demo", destination: "/", permanent: true },
   /**
    * Legacy contact hub — keep redirect so old bookmarks do not 404.
    * Working public intake is `/contact/support` (fail-closed until Core LIVE).

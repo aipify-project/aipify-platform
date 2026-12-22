@@ -34,5 +34,6 @@ assert.ok(listProposedLegacyGone().length >= 3);
 const keep = PUBLIC_LEGACY_ACTIVATION_MATRIX_V3.filter((r) => r.disposition.action === "keep");
 assert.ok(keep.some((r) => r.source === "/privacy"));
 assert.ok(keep.some((r) => r.source === "/contact/support"));
+assert.ok(keep.some((r) => r.source === "/book-demo"));
 
 console.log("public-legacy-activation-matrix-v3.test.ts: ok");
