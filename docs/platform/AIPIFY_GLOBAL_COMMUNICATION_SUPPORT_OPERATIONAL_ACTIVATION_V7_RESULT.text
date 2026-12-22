@@ -7,8 +7,11 @@ HEAD at start: 10d87ddf56d32f33649f9c044ad30c69b5f23d91 (V6 #602)
 #584 NOT merged. No SQL apply. Email/mass-send OFF. No Staging login. No Agent 2 layout / Agent 4 templates.
 
 DELIVERY
-PR #608 https://github.com/aipify-project/aipify-platform/pull/608
-Code SHA: 4bcc1fd97 (not merged at first RESULT write)
+PR #608 MERGED 219a5a1128cc92b3e93da69821d06562cb7f3d21
+https://github.com/aipify-project/aipify-platform/pull/608
+Production LIVE deploys (both READY):
+  aipify-platform …… dpl_AqWkUYMA3ybRP2XDvozGhiWMta62
+  aipify-platform-iz5z … dpl_8hXNXYmiJw373RgVBWGJhHg6ci5y
 SQL: none applied
 Mass-send: OFF
 Email send: OFF
