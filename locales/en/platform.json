@@ -118,8 +118,8 @@
       "unknownProduct": "Unknown product",
       "saleProducts": {
         "sales_partner": "Sales Partner",
-        "kompis_web": "Buddy Web",
-        "kompis_bedrift": "Buddy Business",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
         "design_pack": "Design Pack",
         "app_subscription": "APP subscription"
       },

@@ -1710,6 +1710,23 @@
       "latestSalesEmpty": "No hay ventas confirmadas recientemente.",
       "openAllSales": "Ver todas las ventas",
       "unknownProduct": "Producto desconocido",
+      "saleProducts": {
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "design_pack": "Design Pack",
+        "app_subscription": "Suscripción APP"
+      },
+      "salePaymentStatuses": {
+        "paid": "Pagado",
+        "pending": "Pendiente",
+        "failed": "Fallido",
+        "refunded": "Reembolsado",
+        "cancelled": "Cancelado"
+      },
+      "saleProviders": {
+        "stripe": "Pago con tarjeta"
+      },
       "title": "Centro de control de la plataforma",
       "subtitle": "Vista unificada del negocio de Aipify Group AS."
     },
