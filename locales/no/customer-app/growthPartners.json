@@ -961,7 +961,45 @@
       "reportProducts": "Resultater per produkt",
       "reportRefunds": "Refusjoner og avvik",
       "kpiUnverifiedValue": "Ikke verifisert",
-      "kpiPlaceholderNote": "Uverifisert plassholder — ikke bekreftet saldo"
+      "kpiPlaceholderNote": "Uverifisert plassholder — ikke bekreftet saldo",
+      "sellerCommissionRow": {
+        "productUnavailable": "Produktet er ikke lagret på denne provisjonen",
+        "intervalUnavailable": "Faktureringsintervall er ikke lagret på denne provisjonen",
+        "dateUnavailable": "Dato utilgjengelig",
+        "statusUnknown": "Status ukjent",
+        "eventKindUnknown": "Salgshendelse ukjent",
+        "statuses": {
+          "registered": "Registrert",
+          "pending_qualification": "Venter på kvalifisering",
+          "awaiting_qualification": "Venter på kvalifisering",
+          "earned": "Opptjent",
+          "approved_for_payout": "Godkjent for utbetaling",
+          "queued_for_payout": "I kø for utbetaling",
+          "paid": "Utbetalt",
+          "reversed": "Tilbakeført",
+          "rejected": "Avvist"
+        },
+        "eventKinds": {
+          "order_paid": "Betalt ordre",
+          "order_refunded": "Refundert ordre",
+          "order_cancelled": "Kansellert ordre",
+          "order_partial_refund": "Delvis refusjon",
+          "subscription_invoice_paid": "Betalt abonnementsfaktura",
+          "chargeback": "Tilbakebelastning"
+        },
+        "settlementStatuses": {
+          "ready": "Klar til utbetaling",
+          "recorded": "Registrert",
+          "in_progress": "Pågår",
+          "approved_for_payout": "Godkjent for utbetaling",
+          "paid": "Utbetalt",
+          "confirmed": "Bekreftet",
+          "on_hold": "På vent",
+          "missing_payout_info": "Utbetalingsopplysninger mangler",
+          "void": "Annullert",
+          "payout_exception": "Unntak ved utbetaling"
+        }
+      }
     },
     "commissionRule": {
       "title": "Provisjonsregler",

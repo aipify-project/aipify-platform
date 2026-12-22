@@ -961,7 +961,45 @@
       "reportProducts": "Resultat per produkt",
       "reportRefunds": "Återbetalningar och undantag",
       "kpiUnverifiedValue": "Overifierad",
-      "kpiPlaceholderNote": "Overifierad platshållare — inte ett bekräftat saldo"
+      "kpiPlaceholderNote": "Overifierad platshållare — inte ett bekräftat saldo",
+      "sellerCommissionRow": {
+        "productUnavailable": "Produkten är inte lagrad på den här provisionen",
+        "intervalUnavailable": "Faktureringsintervall är inte lagrat på den här provisionen",
+        "dateUnavailable": "Datum saknas",
+        "statusUnknown": "Status okänd",
+        "eventKindUnknown": "Försäljningshändelse okänd",
+        "statuses": {
+          "registered": "Registrerad",
+          "pending_qualification": "Väntar på kvalificering",
+          "awaiting_qualification": "Väntar på kvalificering",
+          "earned": "Intjänad",
+          "approved_for_payout": "Godkänd för utbetalning",
+          "queued_for_payout": "Köad för utbetalning",
+          "paid": "Utbetald",
+          "reversed": "Återförd",
+          "rejected": "Avvisad"
+        },
+        "eventKinds": {
+          "order_paid": "Betald order",
+          "order_refunded": "Återbetald order",
+          "order_cancelled": "Avbruten order",
+          "order_partial_refund": "Delvis återbetalning",
+          "subscription_invoice_paid": "Betald prenumerationsfaktura",
+          "chargeback": "Återkrav"
+        },
+        "settlementStatuses": {
+          "ready": "Redo för utbetalning",
+          "recorded": "Registrerad",
+          "in_progress": "Pågår",
+          "approved_for_payout": "Godkänd för utbetalning",
+          "paid": "Utbetald",
+          "confirmed": "Bekräftad",
+          "on_hold": "Pausad",
+          "missing_payout_info": "Utbetalningsuppgifter saknas",
+          "void": "Makulerad",
+          "payout_exception": "Utbetalningsundantag"
+        }
+      }
     },
     "commissionRule": {
       "title": "Provisionsregler",

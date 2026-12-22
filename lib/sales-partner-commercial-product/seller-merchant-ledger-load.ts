@@ -15,6 +15,7 @@ export type SellerMerchantLedgerEvent = {
   netEligibleMinor: number | null;
   commissionMinor: number | null;
   status: string | null;
+  eventKind: string | null;
   occurredAt: string | null;
 };
 
@@ -118,7 +119,7 @@ export async function loadSellerMerchantLedgerForPanel(input: {
       admin
         .from("sales_partner_merchant_conversion_events")
         .select(
-          "id, currency, net_eligible_minor, commission_minor, status, occurred_at, seller_membership_id",
+          "id, currency, net_eligible_minor, commission_minor, status, event_kind, occurred_at, seller_membership_id",
         )
         .in("seller_membership_id", membershipIds)
         .order("occurred_at", { ascending: false })
@@ -143,6 +144,7 @@ export async function loadSellerMerchantLedgerForPanel(input: {
       netEligibleMinor: asNumber((row as { net_eligible_minor?: unknown }).net_eligible_minor),
       commissionMinor: asNumber((row as { commission_minor?: unknown }).commission_minor),
       status: asString((row as { status?: unknown }).status),
+      eventKind: asString((row as { event_kind?: unknown }).event_kind),
       occurredAt: asString((row as { occurred_at?: unknown }).occurred_at),
     })).filter((row) => row.id),
     settlements: settlements.map((row) => ({
