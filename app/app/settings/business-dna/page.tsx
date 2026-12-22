@@ -7,7 +7,7 @@ import { createTranslator } from "@/lib/i18n/translate";
 
 export default async function BusinessDnaSettingsPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["core", "portalStructure", "support"]);
   const t = createTranslator(dict);
   const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
 
@@ -36,6 +36,12 @@ export default async function BusinessDnaSettingsPage() {
         privacy: t("customerApp.businessDna.privacy"),
         seedInstall: t("customerApp.businessDna.seedInstall"),
         approveProfile: t("customerApp.businessDna.approveProfile"),
+        loadError: t("customerApp.businessDna.loadError"),
+        retry: t("customerApp.businessDna.retry"),
+        saveError: t("customerApp.businessDna.saveError"),
+        seedError: t("customerApp.businessDna.seedError"),
+        approveError: t("customerApp.businessDna.approveError"),
+        emailTestError: t("customerApp.businessDna.emailTestError"),
         youControl: t("customerApp.businessDna.youControl"),
         empty: t("customerApp.businessDna.empty"),
         sections: {

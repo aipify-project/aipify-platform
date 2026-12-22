@@ -10,12 +10,12 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_customer_business_dna_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     const center = data as { workflows?: unknown[] };
     return NextResponse.json({ workflows: center.workflows ?? [] });
   } catch {
-    return NextResponse.json({ error: "Workflows request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
 
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     };
 
     if (!body.name) {
-      return NextResponse.json({ error: "name required" }, { status: 400 });
+      return NextResponse.json({ error: "fields_required" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("create_business_workflow", {
@@ -49,9 +49,9 @@ export async function POST(request: Request) {
       p_risk_level: body.risk_level ?? "medium",
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
     return NextResponse.json({ id: data, created: true });
   } catch {
-    return NextResponse.json({ error: "Workflow create failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

@@ -10,7 +10,7 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data: center, error } = await supabase.rpc("get_customer_business_dna_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     const bundle = center as {
       health?: unknown;
@@ -22,6 +22,6 @@ export async function GET() {
       automation_readiness: bundle.automation_readiness ?? null,
     });
   } catch {
-    return NextResponse.json({ error: "Health score request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

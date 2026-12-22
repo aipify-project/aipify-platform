@@ -24,6 +24,7 @@ export default async function KompisBedriftKnowledgePage() {
   const dict = await getCustomerAppDictionaryForSplits(locale, [
     "portalStructure",
     "core",
+    "support",
   ]);
   const t = createTranslator(dict);
   const common = hubCommon(t);

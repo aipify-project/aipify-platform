@@ -11,5 +11,19 @@
     "retry": "Spróbuj ponownie",
     "approveError": "Nie udało się zatwierdzić szkicu. Spróbuj ponownie.",
     "sendError": "Nie udało się wysłać odpowiedzi. Spróbuj ponownie."
+  },
+  "businessDna": {
+    "loadError": "Nie udało się wczytać DNA przedsiębiorstwa. Spróbuj ponownie.",
+    "retry": "Spróbuj ponownie",
+    "saveError": "Nie udało się zapisać profilu DNA przedsiębiorstwa. Spróbuj ponownie.",
+    "seedError": "Nie udało się zaimportować informacji z instalacji. Spróbuj ponownie.",
+    "approveError": "Nie udało się zatwierdzić profilu DNA przedsiębiorstwa. Spróbuj ponownie.",
+    "emailTestError": "Nie udało się przygotować szkicu e-maila. Spróbuj ponownie."
+  },
+  "employeeKnowledge": {
+    "saveError": "Nie udało się zapisać ustawień wiedzy pracowników. Spróbuj ponownie.",
+    "askError": "Nie udało się odpowiedzieć na pytanie pracownika. Spróbuj ponownie.",
+    "searchError": "Nie udało się przeszukać wiedzy pracowników. Spróbuj ponownie.",
+    "approveError": "Nie udało się zatwierdzić elementu wiedzy. Spróbuj ponownie."
   }
 }

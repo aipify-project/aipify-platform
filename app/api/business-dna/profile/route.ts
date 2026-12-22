@@ -8,6 +8,22 @@ import {
 import { classifyAppPortalError } from "@/lib/tenant/resolve-app-organization-context";
 import { createClient } from "@/lib/supabase/server";
 
+function profileReadFailure(message: string) {
+  const access_state = isDatabaseExecutionError(message)
+    ? "database_execution_error"
+    : classifyAppPortalError(message);
+  const permissionDenied =
+    access_state === "permission_missing" ||
+    access_state === "entitlement_missing" ||
+    /permission|unauthorized|forbidden/i.test(message);
+  const errorCode = permissionDenied ? "permission_denied" : "read_failed";
+  console.error("[business-dna/profile]", message);
+  return NextResponse.json(
+    { error: errorCode, error_code: errorCode, access_state, found: false },
+    { status: rpcErrorStatus(message, access_state) }
+  );
+}
+
 export async function GET() {
   try {
     const supabase = await createClient();
@@ -27,29 +43,12 @@ export async function GET() {
     if (!permission.ok) return permission.response;
 
     const { data, error } = await supabase.rpc("get_customer_business_dna_center");
-    if (error) {
-      const message = error.message;
-      const access_state = isDatabaseExecutionError(message)
-        ? "database_execution_error"
-        : classifyAppPortalError(message);
-      console.error("[business-dna/profile]", message);
-      return NextResponse.json(
-        { error: message, access_state, found: false },
-        { status: rpcErrorStatus(message, access_state) }
-      );
-    }
+    if (error) return profileReadFailure(error.message);
 
     return NextResponse.json(data);
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Business DNA profile request failed";
-    const access_state = isDatabaseExecutionError(message)
-      ? "database_execution_error"
-      : classifyAppPortalError(message);
-    console.error("[business-dna/profile]", message);
-    return NextResponse.json(
-      { error: message, access_state, found: false },
-      { status: rpcErrorStatus(message, access_state) }
-    );
+    const message = err instanceof Error ? err.message : "read_failed";
+    return profileReadFailure(message);
   }
 }
 
@@ -84,7 +83,7 @@ export async function PATCH(request: Request) {
       p_profile_status: body.profile_status ?? null,
     });
 
-    if (profileError) return NextResponse.json({ error: profileError.message }, { status: 400 });
+    if (profileError) return NextResponse.json({ error: "action_failed" }, { status: 400 });
 
     if (body.settings && typeof body.settings === "object") {
       const s = body.settings as Record<string, unknown>;
@@ -100,15 +99,15 @@ export async function PATCH(request: Request) {
         p_fallback_language: s.fallback_language ?? null,
         p_privacy_settings: s.privacy_settings ?? null,
       });
-      if (settingsError) return NextResponse.json({ error: settingsError.message }, { status: 400 });
+      if (settingsError) return NextResponse.json({ error: "action_failed" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("get_customer_business_dna_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Business DNA profile update failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }
 
@@ -132,12 +131,12 @@ export async function POST(request: Request) {
     const body = (await request.json()) as { action?: string };
     if (body.action === "seed_from_install") {
       const { data, error } = await supabase.rpc("seed_business_dna_from_install");
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
-    return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+    return NextResponse.json({ error: "unsupported_action" }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: "Business DNA action failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

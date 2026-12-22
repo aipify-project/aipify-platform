@@ -11,5 +11,19 @@
     "retry": "Try again",
     "approveError": "The draft could not be approved. Try again.",
     "sendError": "The reply could not be sent. Try again."
+  },
+  "businessDna": {
+    "loadError": "Business DNA could not be loaded. Try again.",
+    "retry": "Try again",
+    "saveError": "The Business DNA profile could not be saved. Try again.",
+    "seedError": "Install information could not be imported. Try again.",
+    "approveError": "The Business DNA profile could not be approved. Try again.",
+    "emailTestError": "The email draft could not be prepared. Try again."
+  },
+  "employeeKnowledge": {
+    "saveError": "Employee knowledge settings could not be saved. Try again.",
+    "askError": "The employee question could not be answered. Try again.",
+    "searchError": "Employee knowledge could not be searched. Try again.",
+    "approveError": "The knowledge item could not be approved. Try again."
   }
 }
