@@ -19,7 +19,8 @@ test("reuse requires the same stored product and channel", () => {
   assert.equal(reusableCspSalesLink(existing, "facebook", "kompis_web"), undefined);
 });
 
-test("unknown stored product never reuses a channel-only link", () => {
+test("unknown stored product reuses the active channel link until Core stores scope", () => {
   const existing = [link({ productKey: null })];
-  assert.equal(reusableCspSalesLink(existing, "other", "kompis_web"), undefined);
+  assert.equal(reusableCspSalesLink(existing, "other", "kompis_web")?.code, "csp-abcdefghijkl");
+  assert.equal(reusableCspSalesLink(existing, "facebook", "kompis_web"), undefined);
 });
