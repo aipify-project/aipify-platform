@@ -268,7 +268,7 @@ export function filterCspLeadRows(rows: CspLeadRow[], filter: CspLeadFilter): Cs
     const stage = deriveCspLeadStage(row, now);
     if (filter.stage && filter.stage !== "all" && stage !== filter.stage) return false;
     if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
-    if (!matchesCspDateRange(row.registeredAt ?? row.attributedAt, filter.dateFrom, filter.dateTo)) return false;
+    if (!matchesCspDateRange(row.registeredAt, filter.dateFrom, filter.dateTo)) return false;
     return matchesQuery(
       [
         row.linkCode,
