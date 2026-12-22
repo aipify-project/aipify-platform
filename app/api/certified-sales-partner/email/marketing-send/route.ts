@@ -10,7 +10,7 @@ import {
   sendCspMarketingEmail,
 } from "@/lib/certified-sales-partner/email-outbound/send-gate";
 import { createReplyToken, hashReplyToken, replyTokenLocalPart } from "@/lib/certified-sales-partner/email-crm/token";
-import { readProfileSignature, buildSalesReferralUrl, resolveSellerCompany } from "@/lib/certified-sales-partner/email-crm/signature";
+import { readProfileSignature, buildSalesReferralUrl, resolveRecruitingCompany } from "@/lib/certified-sales-partner/email-crm/signature";
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { requireApprovedCspOperationalApiAccess } from "@/lib/certified-sales-partner/seller-operational-access";
 
@@ -74,9 +74,11 @@ export async function POST(request: Request) {
     const meta = (userData.user?.user_metadata ?? {}) as Record<string, unknown>;
     const signature = readProfileSignature({
       displayName: view.overview.displayName,
-      company: resolveSellerCompany({
+      company: resolveRecruitingCompany({
         legalBusinessName: view.overview.legalBusinessName,
         metadataCompany: metaString(meta, "company_name", "company"),
+        displayName: view.overview.displayName,
+        branding: "Aipify",
       }),
       contactEmail: userData.user?.email ?? null,
       avatarUrl: metaString(meta, "avatar_url", "profile_image_url", "picture"),

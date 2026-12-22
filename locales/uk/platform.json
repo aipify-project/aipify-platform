@@ -11232,7 +11232,11 @@
       "galleryPrev": "Попереднє зображення",
       "galleryNext": "Наступне зображення",
       "companyKnowledgeSource": "Затверджені знання компанії",
-      "examLockActive": "Kompis недоступний, доки триває офіційний іспит."
+      "examLockActive": "Kompis недоступний, доки триває офіційний іспит.",
+      "suggestionAppSalesPartnerCampaignTop": "Яка кампанія дала мені найбільше продажів?",
+      "suggestionAppSalesPartnerCampaignProducts": "На яких продуктах я можу заробити комісію?",
+      "suggestionAppSalesPartnerCampaignLinkedIn": "Чи можете допомогти з дописом для LinkedIn?",
+      "suggestionAppSalesPartnerCampaignImprove": "Як я можу покращити свою кампанію?"
     },
     "hub": {
       "title": "Platform {name}",

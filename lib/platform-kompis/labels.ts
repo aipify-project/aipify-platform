@@ -90,6 +90,10 @@ export type PlatformKompisAssistantLabels = {
   suggestionAppSalesPartnerRecruit: string;
   suggestionAppSalesPartnerCommissions: string;
   suggestionAppSalesPartnerResults: string;
+  suggestionAppSalesPartnerCampaignTop: string;
+  suggestionAppSalesPartnerCampaignProducts: string;
+  suggestionAppSalesPartnerCampaignLinkedIn: string;
+  suggestionAppSalesPartnerCampaignImprove: string;
   suggestionPlatformSellers: string;
   suggestionPlatformOperations: string;
   suggestionPlatformOrgManage: string;
@@ -276,6 +280,10 @@ export function buildPlatformKompisAssistantLabels(
     suggestionAppSalesPartnerRecruit: t(`${p}.suggestionAppSalesPartnerRecruit`),
     suggestionAppSalesPartnerCommissions: t(`${p}.suggestionAppSalesPartnerCommissions`),
     suggestionAppSalesPartnerResults: t(`${p}.suggestionAppSalesPartnerResults`),
+    suggestionAppSalesPartnerCampaignTop: t(`${p}.suggestionAppSalesPartnerCampaignTop`),
+    suggestionAppSalesPartnerCampaignProducts: t(`${p}.suggestionAppSalesPartnerCampaignProducts`),
+    suggestionAppSalesPartnerCampaignLinkedIn: t(`${p}.suggestionAppSalesPartnerCampaignLinkedIn`),
+    suggestionAppSalesPartnerCampaignImprove: t(`${p}.suggestionAppSalesPartnerCampaignImprove`),
     suggestionPlatformSellers: t(`${p}.suggestionPlatformSellers`),
     suggestionPlatformOperations: t(`${p}.suggestionPlatformOperations`),
     suggestionPlatformOrgManage: t(`${p}.suggestionPlatformOrgManage`),

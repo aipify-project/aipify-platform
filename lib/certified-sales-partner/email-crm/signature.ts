@@ -42,6 +42,25 @@ export function resolveSellerCompany(input: {
   return input.metadataCompany?.trim() ?? "";
 }
 
+/**
+ * Recruiting company for marketing preview and send.
+ * Never repeats the seller's personal name as the company.
+ */
+export function resolveRecruitingCompany(input: {
+  legalBusinessName?: string | null;
+  metadataCompany?: string | null;
+  displayName?: string | null;
+  branding?: string | null;
+}): string {
+  const display = input.displayName?.trim() ?? "";
+  const company = resolveSellerCompany(input);
+  if (company && (!display || company.toLowerCase() !== display.toLowerCase())) {
+    return company;
+  }
+  const branding = input.branding?.trim() ?? "";
+  return branding || "Aipify";
+}
+
 export function readProfileSignature(input: {
   displayName: string | null;
   company: string | null;

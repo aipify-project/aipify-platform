@@ -93,6 +93,7 @@ assert.equal(
 );
 assert.equal(isSellerEligibleProductsQuery("Hvilke produkter kan jeg bruke?"), false);
 assert.equal(isSellerEligibleProductsQuery("Hvilke produkter kan jeg selge når jeg er sertifisert?"), true);
+assert.equal(isSellerEligibleProductsQuery("Hvilke produkter kan jeg tjene provisjon på?"), true);
 assert.equal(
   isPlatformCommercialCatalogQuery(
     "Hvilke produkter har konfigurert provisjonssats i Core?",

@@ -1,7 +1,9 @@
-AIPIFY GROUP AS | AGENT 3 | 21.12.2026
+AIPIFY GROUP AS | AGENT 3 | 22.12.2026
 AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE
 Parent: AIPIFY_V7_APPROVED_SELLER_COMPLETE_PRODUCTION_FUNCTIONAL_CLOSURE
 Addendum: AIPIFY_V7_ACADEMY_STUDIO_PRODUCT_LANGUAGE_DESIGN_KOMPIS_COMPLETE_ADDENDUM_V1
+Campaigns: AIPIFY_AGENT_1_2_3_SELLER_CAMPAIGNS_AND_STATISTICS_V1
+Multi-company QA: AIPIFY_AGENT_1_2_3_7_SELLER_PANEL_MULTI_COMPANY_OWNER_QA_ADDENDUM_V1
 Agent 1 collects the shared V7 RESULT. Agent 7 owns the Academy addendum result.
 This file is Agent 3 evidence only.
 
@@ -258,6 +260,21 @@ Companion escalate shows the localized support-assistant escalate failure and do
 APP i18n release against origin/main 0bce15745: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
 #1504 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
+#1511 LIVE
+Merge 2849dd585d26333e2a4f1c21f6c8f4f2cd9616d2.
+The #1511 merge deploy completed on both Vercel projects: aipify-platform Ready dpl_GoF5toVBiL7A4a55TP6sFVxeK1UU aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_BoGeMGx6JzjGtdeKV49EdB7cU9wP aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+A later successor SHA is currently aliased: aipify-platform Ready dpl_EGaMEA4yLJV3NipYyYpqs4fMbJJ9 aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_8AsUszbuoxzBfS3bc4ykZYCv5bsZ aliased aipify.ai, www.aipify.ai, and super.aipify.ai. Merge 2849dd585 is contained in that successor SHA fa486995f8972b9b50a37f34d1f82bea41d8d16f.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai 200. Knowledge Center list 401. Knowledge Center 307 to login.
+Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale. The same Knowledge Center list was reconfirmed on the later successor aliases.
+Global Language Center active locales remain source bootstrap_fallback with dynamic_catalog false and 7 locales.
+
+CAMPAIGNS AND MULTI-COMPANY ADDENDUM — AGENT 3 ORDINARY CODE
+Seller menu label uses Kampanjer / Campaigns on the canonical /app/sales-partner/links route.
+Campaign page copy, Kompis help, and the four owner campaign questions use authorized campaign-stats. Named campaigns are not stored on existing links yet. Current list copy still reports stored visit counts honestly. Clicks are not renamed as visits.
+Email template preview and send use the recruiting company and do not repeat the seller personal name as the company. Marketing locale follows the selected market language and does not silently fall back to English.
+This campaign and addendum increment is not LIVE until a later merge. Agent 2 still owns the four-tab campaign overview UI. Agent 1 still owns public link identity. Product-scope SQL remains YES-gated.
+APP i18n release against origin/main fa486995f8972b9b50a37f34d1f82bea41d8d16f: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
+
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
 Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.
@@ -273,3 +290,10 @@ Owner two-way messaging while inbox count remains 0
 Dynamic GLC catalog while language definitions remain empty
 Norwegian APP FAQ publication
 Guest reply session locale SQL, Staging first
+Campaign overview four-tab UI and named campaign storage
+Product-scope SQL apply
+Certificate PDF language and signature renderer
+Company selector UI and Core multi-company identity
+Campaign scenarios 8–9 Production seller journey
+OVERALL_COMPLETE=false
+FUNCTIONAL_COMPLETE=false

@@ -264,7 +264,7 @@
     "nav": {
       "home": "Home",
       "products": "Products",
-      "salesLinks": "My sales links",
+      "salesLinks": "Campañas",
       "salesPage": "Mi página",
       "leads": "Clientes potenciales",
       "customers": "My customers",
@@ -380,17 +380,17 @@
       }
     },
     "links": {
-      "panelTitle": "Crear un enlace de ventas",
+      "panelTitle": "Crear un enlace de campaña",
       "productId": "Producto (clave o id)",
       "channel": "Canal",
-      "submit": "Crear enlace",
+      "submit": "Crear enlace de campaña",
       "howItWorks": "La atribución sigue el acuerdo de producto publicado. La comisión solo se devenga cuando se cumplen esos términos, nunca como una regla universal para todas las ventas.",
-      "success": "Tu enlace de venta está listo: {url}",
+      "success": "Tu enlace de campaña está listo: {url}",
       "gatesHint": "Aipify verifica su aprobación, el producto publicado, su certificación y el acuerdo antes de emitir un enlace activo.",
       "product": "Producto",
       "productPlaceholder": "Elige un producto",
       "certificationNeeded": "requiere certificación",
-      "noProducts": "Aún no hay productos disponibles para enlaces de venta. Los productos aparecerán aquí cuando Aipify los publique.",
+      "noProducts": "Aún no hay productos disponibles para enlaces de campaña. Los productos aparecen aquí cuando Aipify los publica.",
       "creating": "Creando enlace",
       "copy": "Copiar enlace",
       "copied": "Enlace copiado.",
@@ -408,8 +408,8 @@
         "referral_link": "Enlace personal de recomendación",
         "partner_code": "Código de socio"
       },
-      "existingTitle": "Tus enlaces de venta",
-      "existingEmpty": "Aún no hay enlaces de venta personales. Crea uno abajo cuando la certificación y los derechos de producto lo permitan.",
+      "existingTitle": "Tus campañas",
+      "existingEmpty": "Aún no hay enlaces personales de campaña. Crea uno abajo cuando la certificación y los derechos de producto lo permitan.",
       "visitsCol": "Visitas",
       "statusActive": "Activo",
       "statusBlocked": "Bloqueado",
@@ -417,22 +417,24 @@
       "socialSection": "Plataformas sociales",
       "otherChannels": "Otros canales",
       "deactivate": "Desactivar",
-      "deactivateOk": "Enlace de venta desactivado. Las visitas se conservan en el historial.",
-      "deactivateError": "No se pudo desactivar el enlace de venta. Inténtelo de nuevo.",
+      "deactivateOk": "Enlace de campaña desactivado. Las visitas existentes permanecen en el historial.",
+      "deactivateError": "No se pudo desactivar el enlace de campaña. Inténtalo de nuevo.",
       "codeCol": "Código del enlace",
       "copyLink": "Copiar enlace",
       "copyLinkOk": "Enlace copiado.",
       "copyLinkNeedProduct": "Elija un producto abajo antes de copiar un enlace público.",
       "statusDeactivated": "Desactivado",
       "openLink": "Abrir",
-      "tabMine": "Mis enlaces de venta",
-      "tabCreate": "Crear enlace de venta",
+      "tabMine": "Mis campañas",
+      "tabCreate": "Crear campaña",
       "tabHelp": "Cómo funciona",
       "actionsCol": "Acciones",
       "productCol": "Producto",
       "allProducts": "Todos los productos",
       "productUnknown": "El producto no está guardado para este enlace",
-      "deactivateConfirm": "¿Desactivar este enlace de venta? Se conserva el historial."
+      "deactivateConfirm": "¿Desactivar este enlace de campaña? El historial se conserva. Los clics nuevos ya no se atribuirán mediante este enlace.",
+      "kompisHelp": "¿Necesitas inspiración para tu próxima campaña? Kompis puede ayudarte a redactar textos de marketing, entender tus resultados y encontrar nuevas oportunidades de venta. Kompis no publicará, compartirá ni iniciará una campaña por ti.",
+      "kompisCta": "Pedir ayuda a Kompis"
     },
     "exam": {
       "title": "Certificación de producto · {product}",
@@ -605,7 +607,7 @@
       "welcomeFallback": "Bienvenido/a",
       "intro": "Aquí tienes el resumen de tu actividad de ventas.",
       "shortcutSales": "Mis ventas",
-      "shortcutLinks": "Enlaces de venta",
+      "shortcutLinks": "Campañas",
       "shortcutCerts": "Certificaciones",
       "shortcutProfile": "Mi perfil",
       "customersLabel": "Mis clientes",
@@ -948,9 +950,9 @@
           "cta": "Open Academy"
         },
         "salesLinks": {
-          "title": "Sales links",
-          "body": "Create and copy personal links only for products you are certified to sell. Attribution follows the click through paid subscription.",
-          "cta": "Open sales links"
+          "title": "Campañas",
+          "body": "Crea y copia enlaces personales de campaña solo para productos que estás certificado para vender. Las visitas, los registros y las ventas pagadas son resultados distintos. El seguimiento sigue los términos publicados del programa.",
+          "cta": "Abrir campañas"
         },
         "commission": {
           "title": "How commission works",
