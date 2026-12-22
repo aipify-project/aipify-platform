@@ -269,6 +269,9 @@ assert.doesNotMatch(read("locales/pl/partnersPortal.json"), /"leads": "Leads"/);
 assert.doesNotMatch(read("locales/uk/partnersPortal.json"), /"leads": "Leads"/);
 assert.match(read("locales/no/partnersPortal.json"), /"emptyTitle": "Ingen potensielle kunder ennå"/);
 assert.match(read("locales/no/partnersPortal.json"), /"dateEmpty": "Ikke rapportert"/);
+for (const locale of ["en", "no", "sv", "da", "es", "pl", "uk"] as const) {
+  assert.doesNotMatch(read(`locales/${locale}/partnersPortal.json`), /"dateEmpty": "—"/);
+}
 assert.match(read("locales/no/partnersPortal.json"), /"loading": "Laster"/);
 assert.match(read("locales/no/customer-app/growthPartners.json"), /"customers": "Potensielle kunder og kunder for selgerprogrammet/);
 assert.doesNotMatch(read("locales/no/customer-app/growthPartners.json"), /"customers": "Leads og kunder/);
