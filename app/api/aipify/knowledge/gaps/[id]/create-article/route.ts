@@ -8,7 +8,7 @@ export async function POST(_request: Request, { params }: Ctx) {
     const { id } = await params;
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("create_article_from_knowledge_gap", { p_gap_id: id });
     if (error) return NextResponse.json({ error: "create_failed" }, { status: 400 });

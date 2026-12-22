@@ -264,7 +264,7 @@ export async function processSupportCaseCreateRequest(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { status: 401, body: { error: "Unauthorized" } };
+    return { status: 401, body: { error: "unauthorized", error_code: "unauthorized" } };
   }
 
   const parsed = parseSupportCaseCreateBody(rawBody);
@@ -316,7 +316,7 @@ export async function processSupportCaseUnderstandRequest(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { status: 401, body: { error: "Unauthorized" } };
+    return { status: 401, body: { error: "unauthorized", error_code: "unauthorized" } };
   }
 
   if (!isValidSupportCaseId(caseId)) {
@@ -453,7 +453,7 @@ export async function processSupportCasePrioritizeRequest(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { status: 401, body: { error: "Unauthorized" } };
+    return { status: 401, body: { error: "unauthorized", error_code: "unauthorized" } };
   }
 
   if (!isValidSupportCaseId(caseId)) {
@@ -529,7 +529,7 @@ export async function processSupportCaseKnowledgeRequest(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { status: 401, body: { error: "Unauthorized" } };
+    return { status: 401, body: { error: "unauthorized", error_code: "unauthorized" } };
   }
 
   if (!isValidSupportCaseId(caseId)) {
@@ -577,7 +577,7 @@ export async function processSupportCaseProposalRequest(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { status: 401, body: { error: "Unauthorized" } };
+    return { status: 401, body: { error: "unauthorized", error_code: "unauthorized" } };
   }
 
   if (!isValidSupportCaseId(caseId)) {

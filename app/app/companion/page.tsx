@@ -8,7 +8,7 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 
 export default async function AipifyCompanionPage() {
   const locale = await getLocale();
-  const dict = await getCustomerAppDictionaryForSplits(locale, ["companion"]);
+  const dict = await getCustomerAppDictionaryForSplits(locale, ["companion", "support"]);
   const labels = buildCompanionExperienceLabels(createTranslator(dict));
 
   return (
