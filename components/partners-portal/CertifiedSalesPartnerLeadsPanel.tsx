@@ -252,7 +252,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                       const rowStage = deriveCspLeadStage(row, now);
                       return (
                         <tr key={row.id ?? index}>
-                          <td className={TD}>{formatDate(row.registeredAt ?? row.attributedAt, locale, false, labels.unavailable)}</td>
+                          <td className={TD}>{formatDate(row.registeredAt, locale, false, labels.unavailable)}</td>
                           <td className={TD}>
                             <Pill kind={rowStage === "converted" ? "ok" : rowStage === "window_expired" ? "warn" : "info"}>
                               {lookup(labels.stage, rowStage)}
