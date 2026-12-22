@@ -1560,7 +1560,7 @@
       "termsMissing": "Ta firma nie opublikowała jeszcze warunków sprzedawcy i prowizji. Wnioski są zamknięte do czasu publikacji.",
       "termsUnavailable": "Ładowanie warunków firmy…",
       "staleVersion": "Wersja warunków się zmieniła. Odśwież i zaakceptuj bieżącą opublikowaną wersję.",
-      "kompisPrompt": "Mogę pomóc ustrukturyzować warunki sprzedawcy i prowizji. Powiedz, jak sprzedawcy zarabiają prowizję, kiedy wypłacacie i jakie zasady mają obowiązywać.",
+      "kompisPrompt": "Mogę pomóc ustrukturyzować warunki sprzedawcy i prowizji na podstawie faktów już zapisanych dla tego programu. Wyjaśnij opublikowany model przyszłych zakupów, jeśli istnieje, oddziel powiązanie klienta od późniejszego zakupu bezpośredniego i odróżnij zakup nowego produktu od zwykłego odnowienia. Nie wymyślaj stawek, okresów, danych klienta ani obietnicy, że każdy późniejszy zakup daje prowizję.",
       "kompisOpened": "Buddy jest otwarty obok tej strony. Szkic pozostaje tutaj.",
       "kompisUnavailable": "Buddy jest teraz niedostępny na tym ekranie. Pozostań na stronie i spróbuj ponownie z przycisku Buddy.",
       "draftPreviewTitle": "Podgląd szkicu",
@@ -1669,7 +1669,7 @@
       "leadsEmptyCta": "Otwórz linki sprzedaży",
       "customersTitle": "Moi klienci",
       "customersIntro": "Klienci powiązani z Tobą, ze statusem sprzedaży i kwalifikacją według opublikowanych warunków produktu.",
-      "customersQualificationNote": "Prowizja wynika z opublikowanych warunków wybranego produktu. Statusu nie można zmienić na tej stronie.",
+      "customersQualificationNote": "Klient powiązany z Tobą nie jest Twoją własnością i sam w sobie nie daje prowizji od każdego późniejszego zakupu. Prowizja wynika z opublikowanych warunków dla produktu, okresu rozliczeniowego i rodzaju zakupu. Statusu nie można zmienić na tej stronie.",
       "customersEmptyTitle": "Brak klientów",
       "customersEmptyBody": "Klienci powiązani z Twoją relacją sprzedawcy pojawią się tutaj. Widzisz tylko swoich.",
       "customersEmptyCta": "Otwórz linki sprzedaży",
@@ -1692,7 +1692,7 @@
       "linksFlowBody": "Wybierz produkt, potwierdź certyfikację i publikację, wybierz kanał, skopiuj zatwierdzony tekst i link, a następnie śledź potencjalnych klientów i zarejestrowane sprzedaże.",
       "gettingStartedShareTitle": "Udostępniaj i śledź zainteresowanie",
       "gettingStartedShareBody": "Korzystaj ostrożnie z dozwolonych kanałów i śledź rzeczywiste zainteresowanie potencjalnych klientów.",
-      "commissionRenewalsBody": "Prowizja od odnowienia wynika z opublikowanych warunków produktu. Ta strona nie wymyśla uniwersalnej stawki.",
+      "commissionRenewalsBody": "Zwykłe odnowienie tej samej subskrypcji wynika z opublikowanych warunków. Późniejszy zakup nowego produktu to osobne zdarzenie i daje prowizję tylko wtedy, gdy pozwalają na to opublikowane warunki. Strona nie wymyśla uniwersalnej stawki i nie obiecuje prowizji od wszystkich przyszłych zakupów.",
       "leadsSearchLabel": "Szukaj potencjalnych klientów",
       "leadsNoMatchTitle": "Żaden potencjalny klient nie pasuje do wyszukiwania",
       "leadsLoadError": "Nie udało się teraz wczytać potencjalnych klientów. Spróbuj ponownie.",
@@ -1827,7 +1827,7 @@
       "templatesLocaleNote": "Język marketingowy jest niezależny od języka aplikacji. Niekompletne języki pozostają niedostępne i nigdy nie są zastępowane angielskim.",
       "templatesSendLockedBody": "Podgląd jest dostępny dla zatwierdzonych szablonów. Wysyłka pozostaje zablokowana, dopóki nie będą dostępne bezpieczny transport, zgoda i zatwierdzenie.",
       "commissionHeroTitle": "Zobacz, co jest zarejestrowane, zarobione i gotowe do rozliczenia.",
-      "commissionHeroSupport": "Oś czasu wyjaśnia statusy. Nie wylicza nowej prowizji.",
+      "commissionHeroSupport": "Oś czasu wyjaśnia statusy. Nie wylicza nowej prowizji. Nowe zakupy i odnowienia to różne zdarzenia; tylko opublikowane warunki rozstrzygają, czy którekolwiek z nich może dać prowizję.",
       "commissionTimelineTitle": "Jak przebiega sprzedaż",
       "commissionRegistrationTitle": "Rejestracja sprzedaży",
       "commissionRegistrationBody": "Sprzedaż jest rejestrowana przy pierwszej potwierdzonej udanej płatności.",
@@ -1881,7 +1881,76 @@
       "commissionTimelinePaidBody": "Wypłata następuje ręcznie po weryfikacji.",
       "commissionsStatementIssueBlocked": "Numerowany dokument pozostaje niedostępny, dopóki numer dokumentu nie zostanie nadany, a podstawa podatkowa zweryfikowana.",
       "commissionsStatementRecipientPending": "Zarejestrowane dane prawne sprzedawcy nie znajdują się w tym zapisie rozliczenia.",
-      "commissionsStatementCoreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu."
+      "commissionsStatementCoreActivation": "Wystawianie dokumentu pozostaje zamknięte, dopóki Aipify nie nada numeru dokumentu.",
+      "customersAttributionTitle": "Powiązani klienci",
+      "customersAttributionIntro": "To klienci powiązani z Twoją relacją sprzedawcy. Powiązanie nie oznacza własności, a późniejszy zakup bezpośredni nie daje prowizji, chyba że pozwalają na to opublikowane warunki programu.",
+      "customersAttributionWindowCol": "Okno polecenia kończy się",
+      "customersAttributionStatusCol": "Okno polecenia",
+      "customersAttributionOpen": "Okno polecenia otwarte",
+      "customersAttributionExpired": "Okno polecenia zakończone",
+      "customersAttributionUnknown": "Okno polecenia niedostępne",
+      "customersAttributionDurationNote": "Okno polecenia między kliknięciem a pierwszą konwersją nie jest tym samym co czas powiązania klienta przy późniejszych zakupach. Czas późniejszych zakupów jest pokazywany dopiero po opublikowaniu go przez program.",
+      "customersAttributionNoSaleYet": "Brak sprzedaży",
+      "customersAttributionEmpty": "Powiązani klienci są pokazani powyżej. Kwalifikowana sprzedaż pojawi się na liście poniżej, gdy zostaną spełnione opublikowane warunki produktu."
+    },
+    "futurePurchaseCommission": {
+      "title": "Prowizja od przyszłych zakupów",
+      "subtitle": "Wybierz, jak ten program sprzedawców traktuje późniejsze zakupy klientów, których sprzedawca już pozyskał.",
+      "keepExisting": "Jeśli program nie opublikował modelu przyszłych zakupów, obowiązuje już zatwierdzona polityka prowizji. Brakujący lub nieprawidłowy model nie tworzy nowych przyszłych praw do prowizji.",
+      "modelLegend": "Model prowizji",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "Tylko pierwszy kwalifikujący się zakup",
+          "body": "Prowizję może dać tylko pierwszy kwalifikujący się zakup po ważnym poleceniu klienta. Późniejsze niezależne zakupy i odnowienia nie dają nowej prowizji."
+        },
+        "new_products_and_subscriptions": {
+          "label": "Nowe produkty i subskrypcje",
+          "body": "Pierwotne przypisanie klienta może być użyte przy późniejszych kwalifikujących się zakupach nowych, niezależnych produktów lub subskrypcji. Zwykłe odnowienie albo ponowny zakup tego samego produktu nie daje nowej prowizji."
+        },
+        "all_qualifying_purchases": {
+          "label": "Wszystkie kwalifikujące się zakupy",
+          "body": "Dopóki przypisanie i pozostałe opublikowane warunki pozostają ważne, późniejsze kwalifikujące się zakupy klientów pozyskanych przez sprzedawcę mogą dać prowizję. Nie oznacza to prowizji od każdej faktury."
+        },
+        "valid_seller_link_only": {
+          "label": "Tylko zakupy przez ważny link sprzedawcy",
+          "body": "Każdy nowy kwalifikujący się zakup wymaga ważnego, udokumentowanego polecenia sprzedaży. Samo historyczne przypisanie klienta nie daje prowizji od zakupu bezpośredniego."
+        }
+      },
+      "statusPublished": "Opublikowano",
+      "statusDraft": "Szkic",
+      "statusNotConfigured": "Nie skonfigurowano",
+      "statusInvalid": "Nieprawidłowa polityka",
+      "invalidBody": "Zapisana polityka przyszłych zakupów jest nieprawidłowa. Nowe przyszłe prawa do prowizji pozostają zamknięte, dopóki nie zostanie opublikowany prawidłowy model.",
+      "writerPendingTitle": "Ustawienia przyszłych zakupów nie są jeszcze zapisane",
+      "writerPendingBody": "Możesz przejrzeć cztery modele. Zapis pozostaje zamknięty, dopóki to ustawienie nie będzie mogło zostać zapisane. Istniejące zatwierdzone warunki pozostają bez zmian.",
+      "durationBody": "Czas przypisania klienta jest oddzielony od okna polecenia między kliknięciem a pierwszą konwersją. Nie należy traktować ich jako tego samego okresu.",
+      "durationNotConfigured": "Nie skonfigurowano",
+      "durationOpenEnded": "Ciągłe przypisanie bez daty końcowej",
+      "durationValue": "{value} {unit} od {start}",
+      "durationValueLabel": "Czas trwania",
+      "durationUnitLabel": "Jednostka",
+      "durationStartLabel": "Liczone od",
+      "durationOpenEndedLabel": "Zachowaj przypisanie otwarte bez daty końcowej",
+      "durationUnits": {
+        "day": "dni",
+        "month": "miesięcy",
+        "year": "lat"
+      },
+      "durationStarts": {
+        "established_relation": "ustanowionej relacji z klientem",
+        "first_qualifying_purchase": "pierwszego kwalifikującego się zakupu"
+      },
+      "renewalNone": "Brak prowizji od zwykłego odnowienia",
+      "renewalConfigured": "Prowizja od odnowienia tylko po osobno zatwierdzonej regule",
+      "renewalLabel": "Odnowienie subskrypcji",
+      "ratesStayOnProducts": "Stawki produktów, warianty i warunki naliczania pozostają w produktach i prowizji.",
+      "saveDraft": "Zapisz szkic",
+      "selectRequired": "Wybierz model prowizji przed zapisaniem.",
+      "saveBlocked": "Nie udało się zapisać szkicu przyszłych zakupów. Istniejące zatwierdzone warunki pozostają bez zmian.",
+      "draftSaved": "Szkic przyszłych zakupów został zapisany.",
+      "loadFailed": "Nie udało się wczytać ustawień przyszłych zakupów. Spróbuj ponownie.",
+      "economicInactive": "Nieaktywne",
+      "economicActive": "Aktywne"
     }
   },
   "partnerCertification": {

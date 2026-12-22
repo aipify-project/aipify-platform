@@ -9,6 +9,8 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { buildPlatformSellersHubLabels } from "@/lib/platform/sellers-hub-labels";
+import { PlatformFuturePurchaseCommissionPanel } from "@/components/platform/sellers/PlatformFuturePurchaseCommissionPanel";
+import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 
 function buildOpsLabels(t: (key: string) => string): SellersOpsLabels {
   const live = (k: string) => t(`platform.sellers.live.${k}`);
@@ -250,9 +252,18 @@ export async function renderPlatformSellersOpsPage(input: {
   const locale = await getLocale();
   const dict = await getDictionary(locale, ["platform"]);
   const t = createTranslator(dict);
+  const futurePurchaseLabels =
+    input.section === "attribution"
+      ? await getSalesPartnerCommercialLabels(locale)
+      : null;
 
   return (
     <PlatformSellersHubShell labels={buildPlatformSellersHubLabels(t)}>
+      {futurePurchaseLabels ? (
+        <div className="mb-6">
+          <PlatformFuturePurchaseCommissionPanel labels={futurePurchaseLabels} />
+        </div>
+      ) : null}
       <CertifiedSellersOpsPanel
         section={input.section}
         locale={locale}

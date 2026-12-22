@@ -15,6 +15,7 @@ import {
 import {
   coreAnnualQualificationRuleText,
   coreMonthlyQualificationRuleText,
+  formatFuturePurchaseTermsSummary,
   projectCommissionTermsFactsFromCore,
 } from "./core-commission-facts";
 import { parseMerchantProductVariants } from "@/lib/sales-partner-commercial-product/merchant-product-variants";
@@ -68,6 +69,8 @@ test("generation produces seven professional sections from configured facts only
   assert.match(result.bodyHtml, /configured Core rate/);
   assert.match(result.bodyHtml, /do not qualify for commission/);
   assert.match(result.bodyHtml, /one-time commission only/);
+  assert.match(result.bodyHtml, /future-purchase commission model is not published/);
+  assert.doesNotMatch(result.bodyHtml, /every later purchase earns/i);
   assert.match(result.bodyHtml, /Aipify Group AS/);
   assert.equal(result.legalReviewRecommended, true);
   assert.equal(result.financialSeparation.termsDocumentIsCalculationEngine, false);
@@ -328,6 +331,41 @@ test("document translation prepare stays gated; financial tokens must survive tr
     true,
   );
   assert.equal(financialTokensPreserved("250.00 NOK", "資格後に支払います"), false);
+});
+
+test("future-purchase terms follow the stored published model and never invent a duration", () => {
+  const unpublished = formatFuturePurchaseTermsSummary(null, "en");
+  assert.match(unpublished, /not published/);
+  assert.doesNotMatch(unpublished, /every later purchase earns/i);
+
+  const published = formatFuturePurchaseTermsSummary(
+    {
+      model: "new_products_and_subscriptions",
+      durationValue: null,
+      durationUnit: null,
+      durationStart: null,
+      durationOpenEnded: false,
+      renewalChoice: "no_renewal_commission",
+      status: "published",
+      policyVersion: "terms_v3",
+      economicActivation: "not_activated",
+      persisted: true,
+    },
+    "en",
+  );
+  assert.match(published, /new products and subscriptions/i);
+  assert.match(published, /duration for later purchases is not published/);
+  assert.doesNotMatch(published, /\b90 days\b|\b365 days\b/i);
+
+  const generated = generateCommissionTermsDocument({
+    ...baseFacts(),
+    sourceLocale: "en",
+    futurePurchaseSummary: published,
+  });
+  assert.equal(generated.ok, true);
+  if (!generated.ok) return;
+  assert.match(generated.bodyHtml, /new products and subscriptions/i);
+  assert.match(generated.bodyHtml, /Ordinary renewal/);
 });
 
 test("paid YES hard-cap accounting rejects overspend", async () => {

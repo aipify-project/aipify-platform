@@ -1079,7 +1079,17 @@
       "noMatchBody": "Prueba otra búsqueda o muestra todos los estados.",
       "clearFilters": "Borrar búsqueda y filtro",
       "loadError": "No se pudieron cargar tus clientes en este momento. Inténtalo de nuevo.",
-      "privacyNote": "Solo se muestran la venta, el producto y el estado de la comisión; nunca datos de contacto, facturas ni métodos de pago."
+      "privacyNote": "Solo se muestran la venta, el producto y el estado de la comisión; nunca datos de contacto, facturas ni métodos de pago.",
+      "attributionTitle": "Clientes vinculados",
+      "attributionIntro": "Estos son clientes vinculados a su relación de vendedor. Un vínculo no es propiedad, y una compra directa posterior no genera comisión salvo que las condiciones publicadas del programa lo permitan.",
+      "attributionWindowCol": "La ventana de recomendación termina",
+      "attributionStatusCol": "Ventana de recomendación",
+      "attributionOpen": "Ventana de recomendación abierta",
+      "attributionExpired": "Ventana de recomendación finalizada",
+      "attributionUnknown": "Ventana de recomendación no disponible",
+      "attributionDurationNote": "La ventana de recomendación entre un clic y la primera conversión no es lo mismo que la duración de la atribución del cliente para compras posteriores. La duración de compras posteriores se muestra solo cuando el programa la publica.",
+      "attributionNoSaleYet": "Aún no hay venta",
+      "attributionEmpty": "Los clientes vinculados se muestran arriba. Una venta cualificada aparece en la lista inferior cuando se cumplen las condiciones publicadas del producto."
     },
     "social": {
       "legend": "Compartir en redes sociales",

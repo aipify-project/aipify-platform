@@ -20,6 +20,16 @@ export type CommissionTermsCopy = {
   renewalOneTime: string;
   renewalFollowsRules: string;
   renewalUnknown: string;
+  futurePurchaseNotConfigured: string;
+  futurePurchaseInvalid: string;
+  futurePurchaseDraft: string;
+  futurePurchaseFirstOnly: string;
+  futurePurchaseNewProducts: string;
+  futurePurchaseAllQualifying: string;
+  futurePurchaseLinkOnly: string;
+  futurePurchaseDuration: string;
+  futurePurchaseDurationMissing: string;
+  futurePurchaseDurationOpenEnded: string;
   settlement: string;
   payoutMissing: string;
   paidBy: string;
@@ -67,6 +77,26 @@ const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
       "Renewal commission follows the configured product rules for each billing interval.",
     renewalUnknown:
       "Renewal commission follows the configured product rules; this document does not invent renewal amounts.",
+    futurePurchaseNotConfigured:
+      "A future-purchase commission model is not published for this program. The already approved commission policy stays in force. Customer attribution alone does not earn commission on every later purchase.",
+    futurePurchaseInvalid:
+      "The stored future-purchase policy is invalid. New future commission rights stay closed until a valid model is published.",
+    futurePurchaseDraft:
+      "A future-purchase model is saved as a draft and is not yet published. Existing approved terms stay unchanged.",
+    futurePurchaseFirstOnly:
+      "Published model: first qualifying purchase only. Later independent purchases and ordinary renewals do not earn a new commission.",
+    futurePurchaseNewProducts:
+      "Published model: new products and subscriptions. The original customer attribution can be used for later qualifying purchases of new independent products. Ordinary renewal or a repeat purchase of the same product does not earn a new commission.",
+    futurePurchaseAllQualifying:
+      "Published model: all qualifying purchases, while attribution and the other published conditions remain valid. This does not create commission on every invoice.",
+    futurePurchaseLinkOnly:
+      "Published model: only purchases via a valid seller link. Historical customer attribution alone does not earn commission on a direct purchase.",
+    futurePurchaseDuration:
+      "Published customer-attribution duration for later purchases: {value} {unit} from {start}.",
+    futurePurchaseDurationMissing:
+      "Customer-attribution duration for later purchases is not published. The referral window is a separate period.",
+    futurePurchaseDurationOpenEnded:
+      "Published customer-attribution for later purchases stays open without an end date.",
     settlement: "Settlement and payouts",
     payoutMissing:
       "Payout timing and methods follow the company's settlement configuration in Aipify Core. Missing payout settings must be completed before sellers are paid.",
@@ -122,6 +152,26 @@ const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
       "Fornyelsesprovisjon følger de konfigurerte produktreglene for hver faktureringsperiode.",
     renewalUnknown:
       "Fornyelsesprovisjon følger de konfigurerte produktreglene. Dette dokumentet finner ikke opp fornyelsesbeløp.",
+    futurePurchaseNotConfigured:
+      "En modell for provisjon ved fremtidige kjøp er ikke publisert for dette programmet. Den allerede godkjente provisjonspolitikken gjelder fortsatt. Kundetilknytning alene gir ikke provisjon på hvert senere kjøp.",
+    futurePurchaseInvalid:
+      "Den lagrede politikken for fremtidige kjøp er ugyldig. Nye rettigheter til fremtidig provisjon forblir stengt til en gyldig modell er publisert.",
+    futurePurchaseDraft:
+      "En modell for fremtidige kjøp er lagret som utkast og er ikke publisert ennå. Gjeldende godkjente vilkår endres ikke.",
+    futurePurchaseFirstOnly:
+      "Publisert modell: kun første kvalifiserende kjøp. Senere uavhengige kjøp og vanlige fornyelser gir ikke ny provisjon.",
+    futurePurchaseNewProducts:
+      "Publisert modell: nye produkter og abonnement. Den opprinnelige kundetilknytningen kan brukes ved senere kvalifiserende kjøp av nye uavhengige produkter. Vanlig fornyelse eller gjentatt kjøp av samme produkt gir ikke ny provisjon.",
+    futurePurchaseAllQualifying:
+      "Publisert modell: alle kvalifiserende kjøp, så lenge tilknytningen og de øvrige publiserte vilkårene fortsatt gjelder. Dette gir ikke provisjon på hver faktura.",
+    futurePurchaseLinkOnly:
+      "Publisert modell: bare kjøp via en gyldig selgerlenke. Historisk kundetilknytning alene gir ikke provisjon på et direkte kjøp.",
+    futurePurchaseDuration:
+      "Publisert varighet for kundetilknytning ved senere kjøp: {value} {unit} fra {start}.",
+    futurePurchaseDurationMissing:
+      "Varighet for kundetilknytning ved senere kjøp er ikke publisert. Henvisningsvinduet er en egen periode.",
+    futurePurchaseDurationOpenEnded:
+      "Publisert kundetilknytning for senere kjøp gjelder uten sluttdato.",
     settlement: "Oppgjør og utbetalinger",
     payoutMissing:
       "Utbetalingstidspunkt og metoder følger selskapets oppgjørsoppsett i Aipify Core. Manglende utbetalingsinnstillinger må fullføres før selgere får betalt.",
@@ -178,6 +228,26 @@ const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
       "Förnyelseprovision följer de konfigurerade produktreglerna för varje faktureringsperiod.",
     renewalUnknown:
       "Förnyelseprovision följer de konfigurerade produktreglerna. Detta dokument hittar inte på förnyelsebelopp.",
+    futurePurchaseNotConfigured:
+      "En modell för provision vid framtida köp är inte publicerad för det här programmet. Den redan godkända provisionspolicyn gäller fortfarande. Kundkoppling ensam ger inte provision på varje senare köp.",
+    futurePurchaseInvalid:
+      "Den sparade policyn för framtida köp är ogiltig. Nya rättigheter till framtida provision förblir stängda tills en giltig modell publiceras.",
+    futurePurchaseDraft:
+      "En modell för framtida köp är sparad som utkast och är inte publicerad ännu. Befintliga godkända villkor ändras inte.",
+    futurePurchaseFirstOnly:
+      "Publicerad modell: endast första kvalificerande köp. Senare oberoende köp och vanliga förnyelser ger inte ny provision.",
+    futurePurchaseNewProducts:
+      "Publicerad modell: nya produkter och abonnemang. Den ursprungliga kundkopplingen kan användas vid senare kvalificerande köp av nya oberoende produkter. Vanlig förnyelse eller upprepat köp av samma produkt ger inte ny provision.",
+    futurePurchaseAllQualifying:
+      "Publicerad modell: alla kvalificerande köp, så länge kopplingen och övriga publicerade villkor fortfarande gäller. Detta ger inte provision på varje faktura.",
+    futurePurchaseLinkOnly:
+      "Publicerad modell: endast köp via en giltig säljarlänk. Historisk kundkoppling ensam ger inte provision på ett direktköp.",
+    futurePurchaseDuration:
+      "Publicerad giltighet för kundkoppling vid senare köp: {value} {unit} från {start}.",
+    futurePurchaseDurationMissing:
+      "Giltighet för kundkoppling vid senare köp är inte publicerad. Hänvisningsfönstret är en separat period.",
+    futurePurchaseDurationOpenEnded:
+      "Publicerad kundkoppling för senare köp gäller utan slutdatum.",
     settlement: "Avräkning och utbetalningar",
     payoutMissing:
       "Utbetalningstid och metoder följer företagets avräkningskonfiguration i Aipify Core. Saknade utbetalningsinställningar måste slutföras innan säljare får betalt.",
@@ -234,6 +304,26 @@ const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
       "Fornyelsesprovision følger de konfigurerede produktregler for hver faktureringsperiode.",
     renewalUnknown:
       "Fornyelsesprovision følger de konfigurerede produktregler. Dette dokument opfinder ikke fornyelsesbeløb.",
+    futurePurchaseNotConfigured:
+      "En model for provision ved fremtidige køb er ikke offentliggjort for dette program. Den allerede godkendte provisionspolitik gælder stadig. Kundetilknytning alene giver ikke provision på hvert senere køb.",
+    futurePurchaseInvalid:
+      "Den gemte politik for fremtidige køb er ugyldig. Nye rettigheder til fremtidig provision forbliver lukket, indtil en gyldig model er offentliggjort.",
+    futurePurchaseDraft:
+      "En model for fremtidige køb er gemt som kladde og er ikke offentliggjort endnu. Eksisterende godkendte vilkår ændres ikke.",
+    futurePurchaseFirstOnly:
+      "Offentliggjort model: kun første kvalificerende køb. Senere uafhængige køb og almindelige fornyelser giver ikke ny provision.",
+    futurePurchaseNewProducts:
+      "Offentliggjort model: nye produkter og abonnementer. Den oprindelige kundetilknytning kan bruges ved senere kvalificerende køb af nye uafhængige produkter. Almindelig fornyelse eller gentaget køb af samme produkt giver ikke ny provision.",
+    futurePurchaseAllQualifying:
+      "Offentliggjort model: alle kvalificerende køb, så længe tilknytningen og de øvrige offentliggjorte vilkår stadig gælder. Dette giver ikke provision på hver faktura.",
+    futurePurchaseLinkOnly:
+      "Offentliggjort model: kun køb via et gyldigt sælgerlink. Historisk kundetilknytning alene giver ikke provision på et direkte køb.",
+    futurePurchaseDuration:
+      "Offentliggjort varighed for kundetilknytning ved senere køb: {value} {unit} fra {start}.",
+    futurePurchaseDurationMissing:
+      "Varighed for kundetilknytning ved senere køb er ikke offentliggjort. Henvisningsvinduet er en separat periode.",
+    futurePurchaseDurationOpenEnded:
+      "Offentliggjort kundetilknytning for senere køb gælder uden slutdato.",
     settlement: "Afregning og udbetalinger",
     payoutMissing:
       "Udbetalingstidspunkt og metoder følger virksomhedens afregningsopsætning i Aipify Core. Manglende udbetalingsindstillinger skal fuldføres, før sælgere får betaling.",
@@ -291,6 +381,26 @@ const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
       "Prowizja za odnowienie podlega skonfigurowanym regułom produktu dla każdego okresu rozliczeniowego.",
     renewalUnknown:
       "Prowizja za odnowienie podlega skonfigurowanym regułom produktu. Ten dokument nie wymyśla kwot odnowienia.",
+    futurePurchaseNotConfigured:
+      "Model prowizji od przyszłych zakupów nie jest opublikowany dla tego programu. Nadal obowiązuje już zatwierdzona polityka prowizji. Samo powiązanie klienta nie daje prowizji od każdego późniejszego zakupu.",
+    futurePurchaseInvalid:
+      "Zapisana polityka przyszłych zakupów jest nieprawidłowa. Nowe prawa do przyszłej prowizji pozostają zamknięte, dopóki nie zostanie opublikowany prawidłowy model.",
+    futurePurchaseDraft:
+      "Model przyszłych zakupów jest zapisany jako szkic i nie został jeszcze opublikowany. Istniejące zatwierdzone warunki pozostają bez zmian.",
+    futurePurchaseFirstOnly:
+      "Opublikowany model: tylko pierwszy kwalifikujący się zakup. Późniejsze niezależne zakupy i zwykłe odnowienia nie dają nowej prowizji.",
+    futurePurchaseNewProducts:
+      "Opublikowany model: nowe produkty i subskrypcje. Pierwotne powiązanie klienta może zostać użyte przy późniejszych kwalifikujących się zakupach nowych niezależnych produktów. Zwykłe odnowienie lub ponowny zakup tego samego produktu nie daje nowej prowizji.",
+    futurePurchaseAllQualifying:
+      "Opublikowany model: wszystkie kwalifikujące się zakupy, dopóki powiązanie i pozostałe opublikowane warunki pozostają ważne. Nie oznacza to prowizji od każdej faktury.",
+    futurePurchaseLinkOnly:
+      "Opublikowany model: tylko zakupy przez ważny link sprzedawcy. Samo historyczne powiązanie klienta nie daje prowizji od zakupu bezpośredniego.",
+    futurePurchaseDuration:
+      "Opublikowany czas powiązania klienta przy późniejszych zakupach: {value} {unit} od {start}.",
+    futurePurchaseDurationMissing:
+      "Czas powiązania klienta przy późniejszych zakupach nie jest opublikowany. Okno polecenia to osobny okres.",
+    futurePurchaseDurationOpenEnded:
+      "Opublikowane powiązanie klienta przy późniejszych zakupach obowiązuje bez daty końcowej.",
     settlement: "Rozliczenia i wypłaty",
     payoutMissing:
       "Terminy i metody wypłat wynikają z konfiguracji rozliczeń firmy w Aipify Core. Brakujące ustawienia wypłat muszą zostać uzupełnione, zanim sprzedawcy otrzymają wynagrodzenie.",
@@ -348,6 +458,26 @@ const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
       "Комісія за поновлення підпорядковується налаштованим правилам продукту для кожного розрахункового періоду.",
     renewalUnknown:
       "Комісія за поновлення підпорядковується налаштованим правилам продукту. Цей документ не вигадує суми поновлення.",
+    futurePurchaseNotConfigured:
+      "Модель комісії за майбутні покупки не опублікована для цієї програми. Уже затверджена політика комісії залишається чинною. Сама прив’язка клієнта не дає комісії за кожну подальшу покупку.",
+    futurePurchaseInvalid:
+      "Збережена політика майбутніх покупок недійсна. Нові права на майбутню комісію залишаються закритими, доки не буде опубліковано дійсну модель.",
+    futurePurchaseDraft:
+      "Модель майбутніх покупок збережена як чернетка і ще не опублікована. Чинні затверджені умови не змінюються.",
+    futurePurchaseFirstOnly:
+      "Опублікована модель: лише перша кваліфікована покупка. Подальші незалежні покупки та звичайні поновлення не дають нової комісії.",
+    futurePurchaseNewProducts:
+      "Опублікована модель: нові продукти та підписки. Початкова прив’язка клієнта може використовуватися для подальших кваліфікованих покупок нових незалежних продуктів. Звичайне поновлення або повторна покупка того самого продукту не дає нової комісії.",
+    futurePurchaseAllQualifying:
+      "Опублікована модель: усі кваліфіковані покупки, доки прив’язка та інші опубліковані умови залишаються чинними. Це не означає комісію з кожного рахунка.",
+    futurePurchaseLinkOnly:
+      "Опублікована модель: лише покупки через дійсне посилання продавця. Сама історична прив’язка клієнта не дає комісії за пряму покупку.",
+    futurePurchaseDuration:
+      "Опублікований строк прив’язки клієнта для подальших покупок: {value} {unit} від {start}.",
+    futurePurchaseDurationMissing:
+      "Строк прив’язки клієнта для подальших покупок не опубліковано. Вікно рекомендації — окремий період.",
+    futurePurchaseDurationOpenEnded:
+      "Опублікована прив’язка клієнта для подальших покупок діє без кінцевої дати.",
     settlement: "Розрахунки та виплати",
     payoutMissing:
       "Строки та способи виплат визначаються налаштуваннями розрахунків компанії в Aipify Core. Відсутні параметри виплат потрібно завершити, перш ніж продавці отримають оплату.",

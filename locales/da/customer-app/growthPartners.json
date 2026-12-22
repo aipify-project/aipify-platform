@@ -1966,7 +1966,7 @@
       "termsMissing": "Denne virksomhed har endnu ikke publiceret sælger- og provisionsvilkår. Ansøgninger er lukket, indtil vilkår er publiceret.",
       "termsUnavailable": "Indlæser virksomhedens vilkår…",
       "staleVersion": "Vilkårsversionen er ændret. Opdater og accepter den aktuelle publicerede version.",
-      "kompisPrompt": "Jeg kan hjælpe dig med at strukturere sælger- og provisionsvilkår. Fortæl mig, hvordan sælgere tjener provision, hvornår I udbetaler, og hvilke regler der skal gælde.",
+      "kompisPrompt": "Jeg kan hjælpe dig med at strukturere sælger- og provisionsvilkårene ud fra fakta, der allerede er gemt for dette program. Forklar den offentliggjorte model for fremtidige køb, hvis den findes, hold kundetilknytningen adskilt fra et senere direkte køb, og skeln et nyt produktkøb fra en almindelig fornyelse. Opdigt ikke satser, varigheder, kundeoplysninger eller et løfte om, at hvert senere køb giver provision.",
       "kompisOpened": "Kompis er åben ved siden af denne side. Dit udkast bliver her.",
       "kompisUnavailable": "Kompis er ikke tilgængelig på denne skærm lige nu. Bliv på siden, og prøv igen fra Kompis-knappen.",
       "draftPreviewTitle": "Forhåndsvisning af udkast",
@@ -2075,7 +2075,7 @@
       "leadsEmptyCta": "Åbn salgslinks",
       "customersTitle": "Dine kunder",
       "customersIntro": "Kunder knyttet til dig, med salgsstatus og kvalificering efter de offentliggjorte produktvilkår.",
-      "customersQualificationNote": "Provisionen følger de offentliggjorte vilkår for det valgte produkt. Status kan ikke ændres på denne side.",
+      "customersQualificationNote": "En kunde knyttet til dig er ikke din ejendom og giver ikke i sig selv provision på hvert senere køb. Provisionen følger de offentliggjorte vilkår for produktet, faktureringsperioden og købstypen. Status kan ikke ændres på denne side.",
       "customersEmptyTitle": "Ingen kunder endnu",
       "customersEmptyBody": "Kunder knyttet til dit sælgerforhold vises her. Du ser kun dine egne.",
       "customersEmptyCta": "Åbn salgslinks",
@@ -2098,7 +2098,7 @@
       "linksFlowBody": "Vælg produkt, bekræft certificering og udgivelse, vælg kanal, kopiér godkendt tekst og link, og følg derefter potentielle kunder og registrerede salg.",
       "gettingStartedShareTitle": "Del og følg op på interesse",
       "gettingStartedShareBody": "Brug tilladte kanaler med omtanke, og følg op på reel interesse fra potentielle kunder.",
-      "commissionRenewalsBody": "Provision ved fornyelse følger de offentliggjorte produktvilkår. Siden opfinder ikke en universel sats.",
+      "commissionRenewalsBody": "Almindelig fornyelse af samme abonnement følger de offentliggjorte vilkår. Et senere køb af et nyt produkt er en særskilt hændelse og giver kun provision, når de offentliggjorte vilkår tillader det. Siden opfinder ikke en universel sats og lover ikke provision på alle fremtidige køb.",
       "leadsSearchLabel": "Søg i potentielle kunder",
       "leadsNoMatchTitle": "Ingen potentielle kunder matcher din søgning",
       "leadsLoadError": "Potentielle kunder kunne ikke indlæses lige nu. Prøv igen.",
@@ -2233,7 +2233,7 @@
       "templatesLocaleNote": "Marketingsprog er adskilt fra sproget i appen. Ufuldstændige sprog forbliver utilgængelige og erstattes aldrig af engelsk.",
       "templatesSendLockedBody": "Forhåndsvisning er tilgængelig for godkendte skabeloner. Afsendelse forbliver låst, indtil sikker transport, samtykke og godkendelse er på plads.",
       "commissionHeroTitle": "Se, hvad der er registreret, optjent og klar til afregning.",
-      "commissionHeroSupport": "Tidslinjen forklarer statusserne. Den beregner ikke en ny provision.",
+      "commissionHeroSupport": "Tidslinjen forklarer statusserne. Den beregner ikke en ny provision. Nye køb og fornyelser er forskellige hændelser; kun de offentliggjorte vilkår afgør, om nogen af dem kan give provision.",
       "commissionTimelineTitle": "Sådan bevæger et salg sig",
       "commissionRegistrationTitle": "Registrering af salg",
       "commissionRegistrationBody": "Et salg registreres ved den første bekræftede gennemførte betaling.",
@@ -2287,7 +2287,76 @@
       "commissionTimelinePaidBody": "Udbetaling sker manuelt efter gennemgang.",
       "commissionsStatementIssueBlocked": "Et nummereret dokument forbliver utilgængeligt, indtil dokumentnummeret er tildelt og skattegrundlaget er verificeret.",
       "commissionsStatementRecipientPending": "Sælgerens registrerede juridiske oplysninger ligger ikke på denne afregningspost.",
-      "commissionsStatementCoreActivation": "Dokumentudstedelse forbliver lukket, indtil Aipify kan tildele et dokumentnummer."
+      "commissionsStatementCoreActivation": "Dokumentudstedelse forbliver lukket, indtil Aipify kan tildele et dokumentnummer.",
+      "customersAttributionTitle": "Tilknyttede kunder",
+      "customersAttributionIntro": "Dette er kunder knyttet til dit sælgerforhold. En tilknytning er ikke ejerskab, og et senere direkte køb giver ikke provision, medmindre de offentliggjorte programvilkår tillader det.",
+      "customersAttributionWindowCol": "Henvisningsvindue slutter",
+      "customersAttributionStatusCol": "Henvisningsvindue",
+      "customersAttributionOpen": "Henvisningsvindue åbent",
+      "customersAttributionExpired": "Henvisningsvindue afsluttet",
+      "customersAttributionUnknown": "Henvisningsvindue ikke tilgængeligt",
+      "customersAttributionDurationNote": "Henvisningsvinduet mellem et klik og den første konvertering er ikke det samme som kundetilknytningens varighed for senere køb. Varighed for senere køb vises først, når programmet har offentliggjort den.",
+      "customersAttributionNoSaleYet": "Intet salg endnu",
+      "customersAttributionEmpty": "Tilknyttede kunder vises ovenfor. Et kvalificeret salg vises på listen nedenfor, når de offentliggjorte produktvilkår er opfyldt."
+    },
+    "futurePurchaseCommission": {
+      "title": "Provision ved fremtidige køb",
+      "subtitle": "Vælg, hvordan dette sælgerprogram behandler senere køb fra kunder, en sælger allerede har hentet ind.",
+      "keepExisting": "Hvis programmet ikke har offentliggjort en model for fremtidige køb, gælder den allerede godkendte provisionspolitik. En manglende eller ugyldig model giver ikke nye fremtidige provisionsrettigheder.",
+      "modelLegend": "Provisionsmodel",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "Kun første kvalificerende køb",
+          "body": "Kun det første kvalificerende køb efter en gyldig kundehvervning kan give provision. Senere uafhængige køb og fornyelser giver ikke ny provision."
+        },
+        "new_products_and_subscriptions": {
+          "label": "Nye produkter og abonnementer",
+          "body": "Den oprindelige kundetilknytning kan bruges ved senere kvalificerende køb af nye, uafhængige produkter eller abonnementer. Almindelig fornyelse eller gentaget køb af samme produkt giver ikke ny provision."
+        },
+        "all_qualifying_purchases": {
+          "label": "Alle kvalificerende køb",
+          "body": "Så længe tilknytningen og de øvrige offentliggjorte vilkår gælder, kan senere kvalificerende køb fra kunder, sælgeren har hentet ind, give provision. Dette giver ikke provision på hver faktura."
+        },
+        "valid_seller_link_only": {
+          "label": "Kun køb via gyldigt sælgerlink",
+          "body": "Hvert nyt kvalificerende køb kræver en gyldig dokumenteret salgshenvisning. Historisk kundetilknytning alene giver ikke provision på et direkte køb."
+        }
+      },
+      "statusPublished": "Offentliggjort",
+      "statusDraft": "Kladde",
+      "statusNotConfigured": "Ikke konfigureret",
+      "statusInvalid": "Ugyldig politik",
+      "invalidBody": "Den gemte politik for fremtidige køb er ugyldig. Nye fremtidige provisionsrettigheder forbliver lukket, indtil en gyldig model er offentliggjort.",
+      "writerPendingTitle": "Indstillingerne for fremtidige køb er ikke gemt endnu",
+      "writerPendingBody": "Du kan gennemgå de fire modeller. Gemning forbliver lukket, indtil denne indstilling kan gemmes. Eksisterende godkendte vilkår ændres ikke.",
+      "durationBody": "Kundetilknytningens varighed er adskilt fra henvisningsvinduet mellem klik og første konvertering. De må ikke behandles som samme periode.",
+      "durationNotConfigured": "Ikke konfigureret",
+      "durationOpenEnded": "Løbende tilknytning uden slutdato",
+      "durationValue": "{value} {unit} fra {start}",
+      "durationValueLabel": "Varighed",
+      "durationUnitLabel": "Enhed",
+      "durationStartLabel": "Starter fra",
+      "durationOpenEndedLabel": "Behold tilknytningen åben uden slutdato",
+      "durationUnits": {
+        "day": "dage",
+        "month": "måneder",
+        "year": "år"
+      },
+      "durationStarts": {
+        "established_relation": "den etablerede kunderelation",
+        "first_qualifying_purchase": "det første kvalificerende køb"
+      },
+      "renewalNone": "Ingen provision ved almindelig fornyelse",
+      "renewalConfigured": "Fornyelsesprovision kun efter en særskilt godkendt regel",
+      "renewalLabel": "Abonnementsfornyelse",
+      "ratesStayOnProducts": "Produktsatser, varianter og optjeningsvilkår ligger stadig under produkter og provision.",
+      "saveDraft": "Gem kladde",
+      "selectRequired": "Vælg en provisionsmodel, før du gemmer.",
+      "saveBlocked": "Kladden for fremtidige køb kunne ikke gemmes. Eksisterende godkendte vilkår ændres ikke.",
+      "draftSaved": "Kladde for fremtidige køb er gemt.",
+      "loadFailed": "Indstillingerne for fremtidige køb kunne ikke indlæses. Prøv igen.",
+      "economicInactive": "Ikke aktiveret",
+      "economicActive": "Aktiveret"
     }
   }
 }

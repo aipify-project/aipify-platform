@@ -5,6 +5,7 @@ import {
   createCspListClient,
   CspScopedReadError,
   loadCspPartnerCustomers,
+  loadCspPartnerLeads,
   resolveCspPartnerScope,
 } from "@/lib/certified-sales-partner/partner-scoped-read";
 
@@ -39,12 +40,19 @@ export async function GET() {
 
     try {
       const client = createCspListClient();
-      const [customers, uniqueCustomerCount] = await Promise.all([
+      const [customers, uniqueCustomerCount, attributedCustomers] = await Promise.all([
         loadCspPartnerCustomers(client, scope.partnerId),
         countCspPartnerUniqueCustomers(client, scope.partnerId),
+        loadCspPartnerLeads(client, scope.partnerId),
       ]);
       return NextResponse.json(
-        { found: true, customers, unique_customer_count: uniqueCustomerCount },
+        {
+          found: true,
+          customers,
+          unique_customer_count: uniqueCustomerCount,
+          attributed_customers: attributedCustomers,
+          attributed_customer_count: attributedCustomers.length,
+        },
         { headers: NO_STORE },
       );
     } catch (error) {

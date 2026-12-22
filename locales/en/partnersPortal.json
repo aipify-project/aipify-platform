@@ -1228,7 +1228,17 @@
       "noMatchBody": "Try a different search or show all statuses.",
       "clearFilters": "Clear search and filter",
       "loadError": "Your customers could not be loaded right now. Please try again.",
-      "privacyNote": "Only the sale, product and commission status are shown — never customer contact details, invoices or payment methods."
+      "privacyNote": "Only the sale, product and commission status are shown — never customer contact details, invoices or payment methods.",
+      "attributionTitle": "Linked customers",
+      "attributionIntro": "These are customers linked to your seller relationship. A link is not ownership, and a later direct purchase does not earn commission unless the published program terms allow it.",
+      "attributionWindowCol": "Referral window ends",
+      "attributionStatusCol": "Referral window",
+      "attributionOpen": "Referral window open",
+      "attributionExpired": "Referral window ended",
+      "attributionUnknown": "Referral window not available",
+      "attributionDurationNote": "The referral window between a click and the first conversion is not the same as customer-attribution duration for later purchases. Later-purchase duration is shown only after the program publishes it.",
+      "attributionNoSaleYet": "No sale yet",
+      "attributionEmpty": "Linked customers are shown above. A qualified sale appears in the list below when the published product terms are met."
     },
     "social": {
       "legend": "Share on social platforms",

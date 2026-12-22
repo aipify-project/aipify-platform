@@ -3,6 +3,8 @@ import test from "node:test";
 import {
   filterCspCustomerRows,
   filterCspLeadRows,
+  deriveCspReferralWindowStatus,
+  parseCspAttributedCustomerRows,
   parseCspCustomerRows,
   parseCspLeadRows,
   cspRowLocalDate,
@@ -58,4 +60,30 @@ test("date and currency filters keep missing values out without inventing rows",
   const nextDay = cspRowLocalDate("2026-12-21T12:00:00.000Z");
   assert.ok(nextDay);
   assert.equal(filterCspCustomerRows(customers, { dateFrom: nextDay }).length, 0);
+});
+
+test("attributed customer portfolio keeps referral-window status without private organisation data", () => {
+  const rows = parseCspAttributedCustomerRows({
+    attributed_customers: [
+      {
+        id: "a1",
+        attributed_at: "2026-12-01T00:00:00.000Z",
+        window_expires_at: "2026-12-31T00:00:00.000Z",
+        customer_org_id: "should-not-be-read",
+      },
+      {
+        id: "a2",
+        window_expires_at: "2026-11-01T00:00:00.000Z",
+        sale_status: "earned",
+        product_key: "kompis_web",
+      },
+    ],
+  });
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0]?.id, "a1");
+  assert.equal("customerOrgId" in (rows[0] ?? {}), false);
+  const now = new Date("2026-12-21T00:00:00.000Z");
+  assert.equal(deriveCspReferralWindowStatus(rows[0]?.windowExpiresAt ?? null, now), "open");
+  assert.equal(deriveCspReferralWindowStatus(rows[1]?.windowExpiresAt ?? null, now), "expired");
+  assert.equal(deriveCspReferralWindowStatus(null, now), "unknown");
 });

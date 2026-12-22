@@ -1105,7 +1105,17 @@
       "noMatchBody": "Spróbuj innego wyszukiwania lub pokaż wszystkie statusy.",
       "clearFilters": "Wyczyść wyszukiwanie i filtr",
       "loadError": "Nie udało się teraz wczytać Twoich klientów. Spróbuj ponownie.",
-      "privacyNote": "Pokazujemy tylko sprzedaż, produkt i status prowizji – nigdy danych kontaktowych klienta, faktur ani metod płatności."
+      "privacyNote": "Pokazujemy tylko sprzedaż, produkt i status prowizji – nigdy danych kontaktowych klienta, faktur ani metod płatności.",
+      "attributionTitle": "Powiązani klienci",
+      "attributionIntro": "To klienci powiązani z Twoją relacją sprzedawcy. Powiązanie nie oznacza własności, a późniejszy zakup bezpośredni nie daje prowizji, chyba że pozwalają na to opublikowane warunki programu.",
+      "attributionWindowCol": "Okno polecenia kończy się",
+      "attributionStatusCol": "Okno polecenia",
+      "attributionOpen": "Okno polecenia otwarte",
+      "attributionExpired": "Okno polecenia zakończone",
+      "attributionUnknown": "Okno polecenia niedostępne",
+      "attributionDurationNote": "Okno polecenia między kliknięciem a pierwszą konwersją nie jest tym samym co czas powiązania klienta przy późniejszych zakupach. Czas późniejszych zakupów jest pokazywany dopiero po opublikowaniu go przez program.",
+      "attributionNoSaleYet": "Brak sprzedaży",
+      "attributionEmpty": "Powiązani klienci są pokazani powyżej. Kwalifikowana sprzedaż pojawi się na liście poniżej, gdy zostaną spełnione opublikowane warunki produktu."
     },
     "social": {
       "legend": "Udostępnij w mediach społecznościowych",
