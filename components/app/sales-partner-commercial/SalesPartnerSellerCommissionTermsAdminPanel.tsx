@@ -17,6 +17,7 @@ import {
   type ContentLanguageOption,
 } from "@/components/app/sales-partner-commercial/ContentLanguageCombobox";
 import { SalesPartnerConfirmDialog } from "@/components/app/sales-partner-commercial/SalesPartnerConfirmDialog";
+import { SalesPartnerFuturePurchaseCommissionSection } from "@/components/app/sales-partner-commercial/SalesPartnerFuturePurchaseCommissionSection";
 import type { SalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { dispatchOpenKompis } from "@/lib/platform-kompis/open-event";
 import {
@@ -621,6 +622,7 @@ export function SalesPartnerSellerCommissionTermsAdminPanel({
 
   return (
     <div className="space-y-6">
+      <SalesPartnerFuturePurchaseCommissionSection labels={labels} />
       <SettingsSectionCard>
         <div
           className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-[color:var(--aipify-border)] bg-[#FBF8FF] px-3 py-2.5 text-sm"

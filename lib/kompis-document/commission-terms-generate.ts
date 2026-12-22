@@ -43,6 +43,7 @@ export type CommissionTermsGenerationFacts = {
   refundPolicySummary: string | null;
   freeTrialQualifies: boolean | null;
   oneTimeCommissionOnly: boolean | null;
+  futurePurchaseSummary?: string | null;
   rateGap?: CommissionTermsRateGap;
 };
 
@@ -203,6 +204,7 @@ export function generateCommissionTermsDocument(
       fillCommissionTermsCopy(copy.ratesLead, { rates: rates.join(" · ") }),
       freeTrial,
       renewal,
+      input.futurePurchaseSummary?.trim() || copy.futurePurchaseNotConfigured,
     ]),
     section(copy.settlement, [
       input.payoutPolicySummary ? input.payoutPolicySummary : copy.payoutMissing,

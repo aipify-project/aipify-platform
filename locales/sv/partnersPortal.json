@@ -1228,7 +1228,17 @@
       "noMatchBody": "Prova en annan sökning eller visa alla statusar.",
       "clearFilters": "Rensa sökning och filter",
       "loadError": "Dina kunder kunde inte laddas just nu. Försök igen.",
-      "privacyNote": "Endast försäljning, produkt och provisionsstatus visas – aldrig kundens kontaktuppgifter, fakturor eller betalningssätt."
+      "privacyNote": "Endast försäljning, produkt och provisionsstatus visas – aldrig kundens kontaktuppgifter, fakturor eller betalningssätt.",
+      "attributionTitle": "Kopplade kunder",
+      "attributionIntro": "Det här är kunder kopplade till ditt säljarförhållande. En koppling är inte ägande, och ett senare direktköp ger inte provision om inte de publicerade programvillkoren tillåter det.",
+      "attributionWindowCol": "Hänvisningsfönstret slutar",
+      "attributionStatusCol": "Hänvisningsfönster",
+      "attributionOpen": "Hänvisningsfönster öppet",
+      "attributionExpired": "Hänvisningsfönster avslutat",
+      "attributionUnknown": "Hänvisningsfönster inte tillgängligt",
+      "attributionDurationNote": "Hänvisningsfönstret mellan ett klick och den första konverteringen är inte samma sak som kundkopplingens giltighet för senare köp. Giltighet för senare köp visas först när programmet har publicerat den.",
+      "attributionNoSaleYet": "Ingen försäljning ännu",
+      "attributionEmpty": "Kopplade kunder visas ovan. En kvalificerad försäljning visas i listan nedan när de publicerade produktvillkoren är uppfyllda."
     },
     "social": {
       "legend": "Dela på sociala medier",

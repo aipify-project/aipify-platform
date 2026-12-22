@@ -1966,7 +1966,7 @@
       "termsMissing": "Detta företag har inte publicerat säljar- och provisionsvillkor ännu. Ansökningar är stängda tills villkor publiceras.",
       "termsUnavailable": "Läser in företagets villkor…",
       "staleVersion": "Villkorsversionen har ändrats. Uppdatera och godkänn den aktuella publicerade versionen.",
-      "kompisPrompt": "Jag kan hjälpa dig att strukturera säljar- och provisionsvillkor. Berätta hur säljare tjänar provision, när ni betalar ut och vilka regler som ska gälla.",
+      "kompisPrompt": "Jag kan hjälpa dig att strukturera säljar- och provisionsvillkoren utifrån fakta som redan är sparade för det här programmet. Förklara den publicerade modellen för framtida köp om den finns, håll kundkopplingen åtskild från ett senare direktköp och skilj ett nytt produktköp från en vanlig förnyelse. Hitta inte på satser, giltighetstider, kunduppgifter eller ett löfte om att varje senare köp ger provision.",
       "kompisOpened": "Kompis är öppen bredvid den här sidan. Utkastet stannar här.",
       "kompisUnavailable": "Kompis är inte tillgänglig på den här skärmen just nu. Stanna på sidan och försök igen via Kompis-knappen.",
       "draftPreviewTitle": "Förhandsgranskning av utkast",
@@ -2075,7 +2075,7 @@
       "leadsEmptyCta": "Öppna säljlänkar",
       "customersTitle": "Dina kunder",
       "customersIntro": "Kunder kopplade till dig, med försäljningsstatus och kvalificering enligt de publicerade produktvillkoren.",
-      "customersQualificationNote": "Provisionen följer de publicerade villkoren för vald produkt. Status kan inte ändras på den här sidan.",
+      "customersQualificationNote": "En kund kopplad till dig är inte din egendom och ger inte i sig provision på varje senare köp. Provisionen följer de publicerade villkoren för produkten, faktureringsperioden och köptypen. Status kan inte ändras på den här sidan.",
       "customersEmptyTitle": "Inga kunder ännu",
       "customersEmptyBody": "Kunder kopplade till din säljarrelation visas här. Du ser bara dina egna.",
       "customersEmptyCta": "Öppna säljlänkar",
@@ -2098,7 +2098,7 @@
       "linksFlowBody": "Välj produkt, bekräfta certifiering och publicering, välj kanal, kopiera godkänd text och länk, och följ sedan potentiella kunder och registrerade försäljningar.",
       "gettingStartedShareTitle": "Dela och följ upp intresse",
       "gettingStartedShareBody": "Använd tillåtna kanaler med omtanke och följ upp verkligt intresse från potentiella kunder.",
-      "commissionRenewalsBody": "Provision vid förnyelse följer de publicerade produktvillkoren. Sidan hittar inte på en universell sats.",
+      "commissionRenewalsBody": "Vanlig förnyelse av samma abonnemang följer de publicerade villkoren. Ett senare köp av en ny produkt är en egen händelse och ger provision endast när de publicerade villkoren tillåter det. Sidan hittar inte på en universell sats och lovar inte provision på alla framtida köp.",
       "leadsSearchLabel": "Sök bland potentiella kunder",
       "leadsNoMatchTitle": "Inga potentiella kunder matchar sökningen",
       "leadsLoadError": "Potentiella kunder kunde inte laddas just nu. Försök igen.",
@@ -2233,7 +2233,7 @@
       "templatesLocaleNote": "Marknadsföringsspråk är skilt från språket i appen. Ofullständiga språk förblir otillgängliga och ersätts aldrig av engelska.",
       "templatesSendLockedBody": "Förhandsvisning är tillgänglig för godkända mallar. Utskick förblir låst tills säker transport, samtycke och godkännande finns på plats.",
       "commissionHeroTitle": "Se vad som är registrerat, intjänat och klart för avräkning.",
-      "commissionHeroSupport": "Tidslinjen förklarar statusarna. Den räknar inte fram en ny provision.",
+      "commissionHeroSupport": "Tidslinjen förklarar statusarna. Den räknar inte ut en ny provision. Nya köp och förnyelser är olika händelser; endast de publicerade villkoren avgör om någon av dem kan ge provision.",
       "commissionTimelineTitle": "Så rör sig ett sälj",
       "commissionRegistrationTitle": "Registrering av sälj",
       "commissionRegistrationBody": "Ett sälj registreras vid den första bekräftade lyckade betalningen.",
@@ -2287,7 +2287,76 @@
       "commissionTimelinePaidBody": "Utbetalning sker manuellt efter granskning.",
       "commissionsStatementIssueBlocked": "Ett numrerat dokument förblir otillgängligt tills dokumentnumret är tilldelat och skatteunderlaget är verifierat.",
       "commissionsStatementRecipientPending": "Säljarens registrerade juridiska uppgifter finns inte på den här avräkningsposten.",
-      "commissionsStatementCoreActivation": "Dokumentutfärdande förblir stängt tills Aipify kan tilldela ett dokumentnummer."
+      "commissionsStatementCoreActivation": "Dokumentutfärdande förblir stängt tills Aipify kan tilldela ett dokumentnummer.",
+      "customersAttributionTitle": "Kopplade kunder",
+      "customersAttributionIntro": "Det här är kunder kopplade till ditt säljarförhållande. En koppling är inte ägande, och ett senare direktköp ger inte provision om inte de publicerade programvillkoren tillåter det.",
+      "customersAttributionWindowCol": "Hänvisningsfönstret slutar",
+      "customersAttributionStatusCol": "Hänvisningsfönster",
+      "customersAttributionOpen": "Hänvisningsfönster öppet",
+      "customersAttributionExpired": "Hänvisningsfönster avslutat",
+      "customersAttributionUnknown": "Hänvisningsfönster inte tillgängligt",
+      "customersAttributionDurationNote": "Hänvisningsfönstret mellan ett klick och den första konverteringen är inte samma sak som kundkopplingens giltighet för senare köp. Giltighet för senare köp visas först när programmet har publicerat den.",
+      "customersAttributionNoSaleYet": "Ingen försäljning ännu",
+      "customersAttributionEmpty": "Kopplade kunder visas ovan. En kvalificerad försäljning visas i listan nedan när de publicerade produktvillkoren är uppfyllda."
+    },
+    "futurePurchaseCommission": {
+      "title": "Provision vid framtida köp",
+      "subtitle": "Välj hur det här säljarprogrammet behandlar senare köp från kunder som en säljare redan har tagit in.",
+      "keepExisting": "Om programmet inte har publicerat en modell för framtida köp gäller den redan godkända provisionspolicyn. En saknad eller ogiltig modell skapar inte nya framtida provisionsrättigheter.",
+      "modelLegend": "Provisionsmodell",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "Endast första kvalificerande köpet",
+          "body": "Endast det första kvalificerande köpet efter en giltig kundvärvning kan ge provision. Senare oberoende köp och förnyelser ger ingen ny provision."
+        },
+        "new_products_and_subscriptions": {
+          "label": "Nya produkter och abonnemang",
+          "body": "Den ursprungliga kundkopplingen kan användas vid senare kvalificerande köp av nya, oberoende produkter eller abonnemang. Vanlig förnyelse eller upprepat köp av samma produkt ger ingen ny provision."
+        },
+        "all_qualifying_purchases": {
+          "label": "Alla kvalificerande köp",
+          "body": "Så länge kopplingen och de övriga publicerade villkoren gäller kan senare kvalificerande köp från kunder som säljaren tagit in ge provision. Detta ger inte provision på varje faktura."
+        },
+        "valid_seller_link_only": {
+          "label": "Endast köp via giltig säljarlänk",
+          "body": "Varje nytt kvalificerande köp kräver en giltig dokumenterad säljhänsvisning. Historisk kundkoppling i sig ger inte provision på ett direktköp."
+        }
+      },
+      "statusPublished": "Publicerad",
+      "statusDraft": "Utkast",
+      "statusNotConfigured": "Inte konfigurerad",
+      "statusInvalid": "Ogiltig policy",
+      "invalidBody": "Den sparade policyn för framtida köp är ogiltig. Nya framtida provisionsrättigheter förblir stängda tills en giltig modell publiceras.",
+      "writerPendingTitle": "Inställningarna för framtida köp är inte sparade ännu",
+      "writerPendingBody": "Du kan granska de fyra modellerna. Sparande förblir stängt tills den här inställningen kan lagras. Befintliga godkända villkor ändras inte.",
+      "durationBody": "Kundkopplingens giltighetstid är skild från hänvisningsfönstret mellan klick och första konvertering. De ska inte behandlas som samma period.",
+      "durationNotConfigured": "Inte konfigurerad",
+      "durationOpenEnded": "Löpande koppling utan slutdatum",
+      "durationValue": "{value} {unit} från {start}",
+      "durationValueLabel": "Varaktighet",
+      "durationUnitLabel": "Enhet",
+      "durationStartLabel": "Startar från",
+      "durationOpenEndedLabel": "Behåll kopplingen öppen utan slutdatum",
+      "durationUnits": {
+        "day": "dagar",
+        "month": "månader",
+        "year": "år"
+      },
+      "durationStarts": {
+        "established_relation": "den etablerade kundrelationen",
+        "first_qualifying_purchase": "det första kvalificerande köpet"
+      },
+      "renewalNone": "Ingen provision vid vanlig förnyelse",
+      "renewalConfigured": "Förnyelseprovision endast efter en separat godkänd regel",
+      "renewalLabel": "Abonnemangsförnyelse",
+      "ratesStayOnProducts": "Produktsatser, varianter och intjäningsvillkor finns kvar under produkter och provision.",
+      "saveDraft": "Spara utkast",
+      "selectRequired": "Välj en provisionsmodell innan du sparar.",
+      "saveBlocked": "Utkastet för framtida köp kunde inte sparas. Befintliga godkända villkor ändras inte.",
+      "draftSaved": "Utkast för framtida köp är sparat.",
+      "loadFailed": "Inställningarna för framtida köp kunde inte laddas. Försök igen.",
+      "economicInactive": "Inte aktiverad",
+      "economicActive": "Aktiverad"
     }
   }
 }

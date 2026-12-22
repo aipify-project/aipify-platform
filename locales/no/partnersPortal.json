@@ -1228,7 +1228,17 @@
       "noMatchBody": "Prøv et annet søk eller vis alle statuser.",
       "clearFilters": "Nullstill søk og filter",
       "loadError": "Kundene dine kunne ikke lastes akkurat nå. Prøv igjen.",
-      "privacyNote": "Kun salg, produkt og provisjonsstatus vises – aldri kundens kontaktopplysninger, fakturaer eller betalingsmåter."
+      "privacyNote": "Kun salg, produkt og provisjonsstatus vises – aldri kundens kontaktopplysninger, fakturaer eller betalingsmåter.",
+      "attributionTitle": "Tilknyttede kunder",
+      "attributionIntro": "Dette er kunder knyttet til selgerforholdet ditt. En tilknytning er ikke eierskap, og et senere direkte kjøp gir ikke provisjon med mindre de publiserte programvilkårene tillater det.",
+      "attributionWindowCol": "Henvisningsvindu slutter",
+      "attributionStatusCol": "Henvisningsvindu",
+      "attributionOpen": "Henvisningsvindu åpent",
+      "attributionExpired": "Henvisningsvindu avsluttet",
+      "attributionUnknown": "Henvisningsvindu ikke tilgjengelig",
+      "attributionDurationNote": "Henvisningsvinduet mellom et klikk og første konvertering er ikke det samme som kundetilknytningens varighet for senere kjøp. Varighet for senere kjøp vises først når programmet har publisert den.",
+      "attributionNoSaleYet": "Ingen salg ennå",
+      "attributionEmpty": "Tilknyttede kunder vises over. Et kvalifisert salg vises i listen under når de publiserte produktvilkårene er oppfylt."
     },
     "social": {
       "legend": "Del på sosiale medier",

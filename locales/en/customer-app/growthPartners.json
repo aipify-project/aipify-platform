@@ -1965,7 +1965,7 @@
       "termsMissing": "This company has not published seller and commission terms yet. Applications are closed until terms are published.",
       "termsUnavailable": "Loading company terms…",
       "staleVersion": "The terms version changed. Refresh and accept the current published version.",
-      "kompisPrompt": "I can help you structure seller and commission terms. Tell me how sellers earn commission, when you pay out, and which rules should apply.",
+      "kompisPrompt": "I can help you structure seller and commission terms from the facts already stored for this program. Explain the published future-purchase model if one exists, keep customer attribution separate from a later direct purchase, and distinguish a new product purchase from an ordinary renewal. Do not invent rates, durations, customer details, or a promise that every later purchase earns commission.",
       "kompisOpened": "Buddy is open beside this page. Your draft stays here.",
       "kompisUnavailable": "Buddy is not available on this screen right now. Stay on this page and try again from the Buddy button.",
       "draftPreviewTitle": "Draft preview",
@@ -2076,7 +2076,7 @@
       "leadsEmptyCta": "Open sales links",
       "customersTitle": "My customers",
       "customersIntro": "Customers linked to you, with sale status and qualification from the published product terms.",
-      "customersQualificationNote": "Commission follows the published terms for the selected product. Status cannot be changed on this page.",
+      "customersQualificationNote": "A customer linked to you is not your property and does not by itself earn commission on every later purchase. Commission follows the published terms for that product, billing interval, and purchase type. Status cannot be changed on this page.",
       "customersEmptyTitle": "No customers yet",
       "customersEmptyBody": "Customers linked to your seller relationship will appear here. You only see your own.",
       "customersEmptyCta": "Open sales links",
@@ -2099,7 +2099,7 @@
       "linksFlowBody": "Choose the product, confirm certification and publishing, choose a channel, copy the approved text and link, then follow potential customers and registered sales.",
       "gettingStartedShareTitle": "Share and follow up interest",
       "gettingStartedShareBody": "Use allowed channels carefully and follow up real interest from potential customers.",
-      "commissionRenewalsBody": "Renewal commission follows the published product terms. This page does not invent a universal rate.",
+      "commissionRenewalsBody": "Ordinary renewal of the same subscription follows the published terms. A later purchase of a new product is a separate event and earns commission only when those published terms allow it. This page does not invent a universal rate or promise commission on all future purchases.",
       "leadsSearchLabel": "Search potential customers",
       "leadsNoMatchTitle": "No potential customers match your search",
       "leadsLoadError": "Potential customers could not be loaded right now. Please try again.",
@@ -2232,7 +2232,7 @@
       "templatesLocaleNote": "Marketing language is separate from your App language. Incomplete languages stay unavailable and are never replaced by English.",
       "templatesSendLockedBody": "Preview is available for approved templates. Sending stays locked until secure transport, consent, and approval are in place.",
       "commissionHeroTitle": "See what is registered, earned, and ready for settlement.",
-      "commissionHeroSupport": "The timeline explains the statuses. It does not calculate a new commission.",
+      "commissionHeroSupport": "The timeline explains the statuses. It does not calculate a new commission. New purchases and renewals are different events; only the published terms decide whether either can earn commission.",
       "commissionTimelineTitle": "How a sale moves",
       "commissionRegistrationTitle": "Sale registration",
       "commissionRegistrationBody": "A sale is registered on the first confirmed successful payment.",
@@ -2286,7 +2286,76 @@
       "commissionTimelinePaidBody": "Payout is manual after review.",
       "commissionsStatementIssueBlocked": "A numbered document stays unavailable until the document number is assigned and the tax basis is verified.",
       "commissionsStatementRecipientPending": "The seller's registered legal details are not on this settlement record.",
-      "commissionsStatementCoreActivation": "Document issuing stays closed until Aipify can assign a document number."
+      "commissionsStatementCoreActivation": "Document issuing stays closed until Aipify can assign a document number.",
+      "customersAttributionTitle": "Linked customers",
+      "customersAttributionIntro": "These are customers linked to your seller relationship. A link is not ownership, and a later direct purchase does not earn commission unless the published program terms allow it.",
+      "customersAttributionWindowCol": "Referral window ends",
+      "customersAttributionStatusCol": "Referral window",
+      "customersAttributionOpen": "Referral window open",
+      "customersAttributionExpired": "Referral window ended",
+      "customersAttributionUnknown": "Referral window not available",
+      "customersAttributionDurationNote": "The referral window between a click and the first conversion is not the same as customer-attribution duration for later purchases. Later-purchase duration is shown only after the program publishes it.",
+      "customersAttributionNoSaleYet": "No sale yet",
+      "customersAttributionEmpty": "Linked customers are shown above. A qualified sale appears in the list below when the published product terms are met."
+    },
+    "futurePurchaseCommission": {
+      "title": "Commission on future purchases",
+      "subtitle": "Choose how this seller program treats later purchases from customers a seller already brought in.",
+      "keepExisting": "If this program has not published a future-purchase model, the already approved commission policy stays in force. A missing or invalid model does not create new future commission rights.",
+      "modelLegend": "Commission model",
+      "models": {
+        "first_qualifying_purchase_only": {
+          "label": "First qualifying purchase only",
+          "body": "Only the first qualifying purchase after a valid customer referral can earn commission. Later independent purchases and renewals do not earn a new commission."
+        },
+        "new_products_and_subscriptions": {
+          "label": "New products and subscriptions",
+          "body": "The original customer attribution can be used for later qualifying purchases of new independent products or subscriptions. Ordinary renewal or a repeat purchase of the same product does not earn a new commission."
+        },
+        "all_qualifying_purchases": {
+          "label": "All qualifying purchases",
+          "body": "While attribution and the other published conditions remain valid, later qualifying purchases from customers the seller acquired can earn commission. This does not create commission on every invoice."
+        },
+        "valid_seller_link_only": {
+          "label": "Only purchases via a valid seller link",
+          "body": "Each new qualifying purchase needs a valid documented sales referral. Historical customer attribution alone does not earn commission on a direct purchase."
+        }
+      },
+      "statusPublished": "Published",
+      "statusDraft": "Draft",
+      "statusNotConfigured": "Not configured",
+      "statusInvalid": "Invalid policy",
+      "invalidBody": "The stored future-purchase policy is invalid. New future commission rights stay closed until a valid model is published.",
+      "writerPendingTitle": "Future-purchase settings are not saved yet",
+      "writerPendingBody": "You can review the four models. Saving stays closed until this setting can be stored. Existing approved terms stay unchanged.",
+      "durationBody": "Customer-attribution duration is separate from the referral window between a click and the first conversion. Do not treat them as the same period.",
+      "durationNotConfigured": "Not configured",
+      "durationOpenEnded": "Ongoing attribution without an end date",
+      "durationValue": "{value} {unit} from {start}",
+      "durationValueLabel": "Duration",
+      "durationUnitLabel": "Unit",
+      "durationStartLabel": "Starts from",
+      "durationOpenEndedLabel": "Keep attribution open without an end date",
+      "durationUnits": {
+        "day": "days",
+        "month": "months",
+        "year": "years"
+      },
+      "durationStarts": {
+        "established_relation": "the established customer relation",
+        "first_qualifying_purchase": "the first qualifying purchase"
+      },
+      "renewalNone": "No commission on ordinary renewal",
+      "renewalConfigured": "Renewal commission only after a separately approved rule",
+      "renewalLabel": "Subscription renewal",
+      "ratesStayOnProducts": "Product rates, variants, and earning conditions stay in products and commission.",
+      "saveDraft": "Save draft",
+      "selectRequired": "Choose a commission model before saving.",
+      "saveBlocked": "The future-purchase draft could not be saved. Existing approved terms stay unchanged.",
+      "draftSaved": "Future-purchase draft saved.",
+      "loadFailed": "Future-purchase settings could not be loaded. Try again.",
+      "economicInactive": "Not activated",
+      "economicActive": "Activated"
     }
   }
 }
