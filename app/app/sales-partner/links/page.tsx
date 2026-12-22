@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { CertifiedSalesPartnerLinkPanel } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
+import type { CspCampaignLabels, CspCampaignMerchantLink } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { SalesPartnerSellerMerchantLinksPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSellerMerchantLinksPanel";
@@ -18,6 +19,115 @@ import {
   hasApprovedPersonalSellerHost,
   renderSellerPageUnavailable,
 } from "@/lib/app/approved-seller-native-host";
+
+function campaignLabels(tApp: (key: string) => string): CspCampaignLabels {
+  const k = (key: string) => tApp(`customerApp.salesPartnerCommercial.approvedSeller.${key}`);
+  return {
+    tabOverview: k("campaignsTabOverview"),
+    tabMine: k("campaignsTabMine"),
+    tabCreate: k("campaignsTabCreate"),
+    intro: k("campaignsIntro"),
+    resultsTitle: k("campaignsResultsTitle"),
+    resultsBody: k("campaignsResultsBody"),
+    clicks: k("campaignsClicks"),
+    clicksHint: k("campaignsClicksHint"),
+    registrations: k("campaignsRegistrations"),
+    paidSales: k("campaignsPaidSales"),
+    earnedCommission: k("campaignsEarnedCommission"),
+    registrationConversion: k("campaignsRegistrationConversion"),
+    paidConversion: k("campaignsPaidConversion"),
+    notCalculable: k("campaignsNotCalculable"),
+    notMeasured: k("campaignsNotMeasured"),
+    statsUnavailable: k("campaignsStatsUnavailable"),
+    statsError: k("campaignsStatsError"),
+    retry: k("campaignsRetry"),
+    campaignName: k("campaignsName"),
+    campaignNameHint: k("campaignsNameHint"),
+    campaignNameUnsupported: k("campaignsNameUnsupported"),
+    campaignNameTooLong: k("campaignsNameTooLong"),
+    unnamedCampaign: k("campaignsUnnamed"),
+    chooseCompany: k("campaignsChooseCompany"),
+    chooseProduct: k("campaignsChooseProduct"),
+    companySearch: k("campaignsCompanySearch"),
+    productSearch: k("campaignsProductSearch"),
+    noMatch: k("campaignsNoMatch"),
+    destinationTitle: k("campaignsDestinationTitle"),
+    destinationBody: k("campaignsDestinationBody"),
+    destinationUnknown: k("campaignsDestinationUnknown"),
+    createdCol: k("campaignsCreatedCol"),
+    campaignCol: k("campaignsCampaignCol"),
+    channelCompareTitle: k("campaignsChannelCompare"),
+    periodAll: k("campaignsPeriodAll"),
+    period7: k("campaignsPeriod7"),
+    period30: k("campaignsPeriod30"),
+    period90: k("campaignsPeriod90"),
+    periodCustom: k("campaignsPeriodCustom"),
+    periodLabel: k("campaignsPeriodLabel"),
+    filterAny: k("campaignsFilterAny"),
+    statusLabel: k("campaignsStatusLabel"),
+    filterSearch: k("campaignsFilterSearch"),
+    dateFrom: k("campaignsDateFrom"),
+    dateTo: k("campaignsDateTo"),
+    filterCompanyAll: k("campaignsFilterAll"),
+    filterCompanyAipify: k("campaignsFilterAipify"),
+    filterCompanyOther: k("campaignsFilterOther"),
+    emptyCreateCta: k("campaignsEmptyCta"),
+    academyCta: k("campaignsAcademyCta"),
+    deactivateMeaning: k("campaignsDeactivateMeaning"),
+    nameNotStored: k("campaignsNameNotStored"),
+    generalLink: k("campaignsGeneralLink"),
+    oneCompany: k("campaignsOneCompany"),
+    noCompany: k("campaignsNoCompany"),
+    merchantStatsUnavailable: k("campaignsMerchantStatsUnavailable"),
+  };
+}
+
+function merchantLinkRows(input: {
+  companies: Awaited<ReturnType<typeof loadSellerAuthorizedCompaniesForPanel>>;
+  catalog: Awaited<ReturnType<typeof loadSellerMerchantCatalogForPanel>>;
+  generalLabel: string;
+  unavailable: string;
+  notCertified: string;
+}): CspCampaignMerchantLink[] {
+  const rows: CspCampaignMerchantLink[] = [];
+  for (const company of input.companies) {
+    const token = company.referralToken?.trim() || null;
+    rows.push({
+      id: `general:${company.companyId}`,
+      companyId: company.companyId,
+      companyName: company.displayName,
+      title: input.generalLabel,
+      productKey: null,
+      path: token ? `/r/${encodeURIComponent(token)}` : null,
+      unavailable: token ? null : input.unavailable,
+      general: true,
+    });
+  }
+  const seen = new Set<string>();
+  for (const product of input.catalog.products) {
+    const productKey = product.id.includes("::") ? product.id.split("::")[0] ?? product.id : product.id;
+    const companyId = product.companyId?.trim() || "";
+    const seenKey = `${companyId}::${productKey}`;
+    if (!companyId || seen.has(seenKey)) continue;
+    seen.add(seenKey);
+    const company = input.companies.find((row) => row.companyId === companyId);
+    const token = product.referralToken?.trim() || company?.referralToken?.trim() || null;
+    const certified = input.catalog.promoteAllowedByProductKey[productKey] === true;
+    const path =
+      token && certified ? `/r/${encodeURIComponent(token)}/p/${encodeURIComponent(productKey)}` : null;
+    rows.push({
+      id: seenKey,
+      companyId,
+      companyName: company?.displayName ?? companyId,
+      title: product.draft.productName,
+      productKey,
+      path,
+      unavailable: path ? null : certified ? input.unavailable : input.notCertified,
+      general: false,
+    });
+  }
+  return rows;
+}
 
 export default async function SalesPartnerLinksPage() {
   const access = await resolveCommercialPanelAccess();
@@ -39,50 +149,27 @@ export default async function SalesPartnerLinksPage() {
     const supabase = await createClient();
     const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
     const catalog = await loadSellerMerchantCatalogForPanel({ supabase, companies });
-    const rows: Array<{
-      id: string;
-      title: string;
-      path: string | null;
-      unavailable: string | null;
-    }> = [];
-
-    for (const company of companies) {
-      const token = company.referralToken?.trim() || null;
-      rows.push({
-        id: `general:${company.companyId}`,
-        title: company.displayName,
-        path: token ? `/r/${encodeURIComponent(token)}` : null,
-        unavailable: token ? null : labels.sellerProductsLinkUnavailable,
-      });
-    }
-
-    const seenFamilies = new Set<string>();
-    for (const product of catalog.products) {
-      const productKey = product.id.includes("::") ? product.id.split("::")[0] ?? product.id : product.id;
-      if (seenFamilies.has(productKey)) continue;
-      seenFamilies.add(productKey);
-      const token = product.referralToken?.trim() || null;
-      const certified = catalog.promoteAllowedByProductKey[productKey] === true;
-      const path =
-        token && certified
-          ? `/r/${encodeURIComponent(token)}/p/${encodeURIComponent(productKey)}`
-          : null;
-      rows.push({
-        id: productKey,
-        title: product.draft.productName,
-        path,
-        unavailable: path
-          ? null
-          : certified
-            ? labels.sellerProductsLinkUnavailable
-            : labels.sellerProductsApprovedNotCertified,
-      });
-    }
+    const { getCustomerAppDictionaryForSplits } = await import("@/lib/i18n/get-dictionary");
+    const { createTranslator } = await import("@/lib/i18n/translate");
+    const dict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+    const tApp = createTranslator(dict);
+    const rows = merchantLinkRows({
+      companies,
+      catalog,
+      generalLabel: labels.sellerProductsGeneralLink,
+      unavailable: labels.sellerProductsLinkUnavailable,
+      notCertified: labels.sellerProductsApprovedNotCertified,
+    }).map((row) => ({
+      id: row.id,
+      title: row.general ? row.companyName : row.title,
+      path: row.path,
+      unavailable: row.unavailable,
+    }));
 
     return (
       <SalesPartnerSellerMerchantLinksPanel
-        title={labels.marketingLinksTitle}
-        body={labels.sellerProductsSubtitle}
+        title={tApp("customerApp.salesPartnerCommercial.approvedSeller.linksTitle")}
+        body={tApp("customerApp.salesPartnerCommercial.approvedSeller.linksIntro")}
         empty={labels.sellerProductsEmpty}
         copyLabel={labels.sellerProductsCopy}
         copiedLabel={labels.sellerProductsCopied}
@@ -92,6 +179,10 @@ export default async function SalesPartnerLinksPage() {
       />
     );
   }
+
+  const supabase = await createClient();
+  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+  const catalog = await loadSellerMerchantCatalogForPanel({ supabase, companies });
 
   return renderAppSellerSection({
     titleKey: "linksTitle",
@@ -104,15 +195,29 @@ export default async function SalesPartnerLinksPage() {
       labels.existingEmpty = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksEmpty");
       labels.failClosed = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksFailClosed");
       labels.error = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksLoadError");
+      labels.submit = tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsSubmit");
+      labels.tabMine = tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsTabMine");
+      labels.tabCreate = tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsTabCreate");
       labels.channels = {
         ...labels.channels,
         partner_code: tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsSellerCode"),
       };
+      const merchantLinks = merchantLinkRows({
+        companies,
+        catalog,
+        generalLabel: tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsGeneralLink"),
+        unavailable: tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsMerchantLinkUnavailable"),
+        notCertified: tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsMerchantNotCertified"),
+      });
       const guide = buildLinkGuide(t);
       return (
         <CertifiedSalesPartnerLinkPanel
           labels={labels}
           locale={locale}
+          campaign={campaignLabels(tApp)}
+          companies={companies}
+          merchantLinks={merchantLinks}
+          aipifyProgramName={tApp("customerApp.salesPartnerCommercial.sellerProducts.navAipify")}
           attribution={{
             ...guide,
             title: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksGuideTitle"),
