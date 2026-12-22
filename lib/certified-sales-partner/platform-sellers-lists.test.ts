@@ -105,10 +105,10 @@ test("leads & sales: merges registrations and qualified sales, newest first, amo
   const admin = mockAdmin({
     csp_qualified_sales: {
       rows: [
-        { id: "s1", partner_id: "p1", product_id: "prod1", status: "earned", attributed_at: "2026-03-01T00:00:00Z", snapshot_amount: "500", snapshot_currency: "NOK", paid_periods_count: 2 },
+        { id: "s1", partner_id: "p1", product_id: "prod1", status: "earned", attributed_at: "2026-02-01T00:00:00Z", created_at: "2026-03-01T00:00:00Z", snapshot_amount: "500", snapshot_currency: "NOK", paid_periods_count: 2 },
       ],
     },
-    csp_attributed_registrations: { rows: [{ id: "r1", partner_id: "p1", attributed_at: "2026-04-01T00:00:00Z" }] },
+    csp_attributed_registrations: { rows: [{ id: "r1", partner_id: "p1", attributed_at: "2026-03-15T00:00:00Z", registered_at: "2026-04-01T00:00:00Z" }] },
     csp_sales_products: { rows: [{ id: "prod1", product_key: "kompis_web" }] },
     csp_partner_profiles: { rows: [{ id: "p1", display_name: "Partner One", country: "NO", status: "approved", auth_user_id: null }] },
   });
@@ -119,6 +119,9 @@ test("leads & sales: merges registrations and qualified sales, newest first, amo
   assert.equal(result.rows[0].amount, null, "registrations never carry an amount");
   assert.equal(result.rows[1].amount, 500);
   assert.equal(result.rows[1].productKey, "kompis_web");
+  assert.equal(result.rows[0].registeredAt, "2026-04-01T00:00:00Z");
+  assert.equal(result.rows[1].registeredAt, "2026-03-01T00:00:00Z");
+  assert.equal(result.rows[1].attributedAt, "2026-02-01T00:00:00Z");
 });
 
 test("commission rates: falls back to current product amounts only when no versions exist", async () => {

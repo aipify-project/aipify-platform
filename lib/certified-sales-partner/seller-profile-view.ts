@@ -19,6 +19,7 @@ export type SellerProfileSale = {
   productKey: string | null;
   status: string | null;
   attributedAt: string | null;
+  createdAt: string | null;
   amount: number | null;
   currency: string | null;
   paidPeriodsCount: number | null;
@@ -177,6 +178,7 @@ export function parseSellerProfileData(payload: unknown): SellerProfileData | nu
               productKey: str(r.productKey),
               status: str(r.status),
               attributedAt: str(r.attributedAt),
+              createdAt: str(r.createdAt),
               amount: num(r.amount),
               currency: str(r.currency),
               paidPeriodsCount: nonNegative(r.paidPeriodsCount),

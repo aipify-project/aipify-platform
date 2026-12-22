@@ -726,7 +726,7 @@ export function CertifiedSellersOpsPanel({
                             ? l.notReported
                             : `${num(r.amount).toLocaleString(bcp47)} ${str(r.currency)}`}
                         </td>
-                        <td className="px-3 py-2">{formatPlatformDateTimeShort(str(r.attributedAt) || null, dateOptions)}</td>
+                        <td className="px-3 py-2">{formatPlatformDateTimeShort(str(r.registeredAt) || null, dateOptions)}</td>
                         <td className="px-3 py-2">
                           <Link className="text-sm font-semibold text-[color:var(--aipify-companion-purple)]" href={`/platform/sellers/partners/${str(r.partnerId)}`}>
                             {l.openPartner}

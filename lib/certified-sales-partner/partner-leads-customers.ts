@@ -190,15 +190,30 @@ export function uniqueCspCurrencies(rows: Array<{ snapshotCurrency: string | nul
   return [...new Set(rows.map((row) => row.snapshotCurrency).filter((key): key is string => Boolean(key)))].sort();
 }
 
-/** Local calendar date for a stored UTC timestamp. Missing or invalid dates stay null. */
+const SELLER_LIST_TIME_ZONE = "Europe/Oslo";
+
+function parseSellerListInstant(iso: string): Date | null {
+  const trimmed = iso.trim();
+  if (!trimmed) return null;
+  const normalized =
+    /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(trimmed)
+      ? `${trimmed.replace(" ", "T")}Z`
+      : trimmed;
+  const value = new Date(normalized);
+  return Number.isNaN(value.getTime()) ? null : value;
+}
+
+/** Europe/Oslo calendar date for a stored UTC timestamp. Missing or invalid dates stay null. */
 export function cspRowLocalDate(iso: string | null): string | null {
   if (!iso) return null;
-  const value = new Date(iso);
-  if (Number.isNaN(value.getTime())) return null;
-  const year = value.getFullYear();
-  const month = String(value.getMonth() + 1).padStart(2, "0");
-  const day = String(value.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  const value = parseSellerListInstant(iso);
+  if (!value) return null;
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: SELLER_LIST_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(value);
 }
 
 export function matchesCspDateRange(iso: string | null, from?: string, to?: string): boolean {
@@ -210,6 +225,18 @@ export function matchesCspDateRange(iso: string | null, from?: string, to?: stri
   if (start && local < start) return false;
   if (end && local > end) return false;
   return true;
+}
+
+/** Keep a row when any actual stored date falls in range. Missing dates never invent a match. */
+export function matchesAnyCspDateRange(
+  values: Array<string | null>,
+  from?: string,
+  to?: string,
+): boolean {
+  const start = from?.trim() ?? "";
+  const end = to?.trim() ?? "";
+  if (!start && !end) return true;
+  return values.some((value) => value !== null && matchesCspDateRange(value, from, to));
 }
 
 export type CspLeadFilter = {
@@ -233,7 +260,7 @@ export function filterCspLeadRows(rows: CspLeadRow[], filter: CspLeadFilter): Cs
     const stage = deriveCspLeadStage(row, now);
     if (filter.stage && filter.stage !== "all" && stage !== filter.stage) return false;
     if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
-    if (!matchesCspDateRange(row.registeredAt ?? row.attributedAt, filter.dateFrom, filter.dateTo)) return false;
+    if (!matchesCspDateRange(row.registeredAt, filter.dateFrom, filter.dateTo)) return false;
     return matchesQuery(
       [
         row.linkCode,
@@ -267,7 +294,9 @@ export function filterCspCustomerRows(rows: CspCustomerRow[], filter: CspCustome
     if (filter.qualification && filter.qualification !== "all" && qualification !== filter.qualification) return false;
     if (filter.productKey && filter.productKey !== "all" && row.productKey !== filter.productKey) return false;
     if (filter.currency && filter.currency !== "all" && row.snapshotCurrency !== filter.currency) return false;
-    if (!matchesCspDateRange(row.firstConfirmedAt ?? row.attributedAt, filter.dateFrom, filter.dateTo)) return false;
+    if (!matchesAnyCspDateRange([row.attributedAt, row.firstConfirmedAt], filter.dateFrom, filter.dateTo)) {
+      return false;
+    }
     return matchesQuery(
       [
         row.productKey,
