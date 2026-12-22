@@ -157,9 +157,6 @@ export default async function AppSalesPartnerSalesPageAlias() {
             {gateMessage}
           </p>
         ) : null}
-        {view && gate?.allowed && !attributionLink ? (
-          <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
-        ) : null}
 
         {publicAccessOpen && personalPublicUrl && personalRelative ? (
           <div className="mt-5 space-y-2 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4">
