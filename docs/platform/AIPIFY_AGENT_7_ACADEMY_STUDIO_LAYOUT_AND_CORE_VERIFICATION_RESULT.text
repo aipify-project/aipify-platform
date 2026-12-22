@@ -198,7 +198,7 @@ This addendum polishes the existing Platform and merchant Studio.
 No new Academy engine, queue, or parallel data source was created.
 Course overview, one-course workspace, and the seven tabs remain.
 
-OWNER_QA_DESIGN_V2=PARTIAL, ordinary design code implemented locally; not LIVE; authenticated visual QA BLOCKED
+OWNER_QA_DESIGN_V2=PARTIAL, ordinary design code LIVE via #1461; authenticated visual QA BLOCKED
 COURSE_COVER_SAVE_AND_CORRECT_SELLER_CARD=BLOCKED, Production cover SQL unapplied; authenticated seller-card E2E unverified
 DYNAMIC_GLC_AND_PUBLISHED_LEARNER_LOCALE=BLOCKED, durable GLC catalog empty; Production locale RPC missing; bootstrap is not PASS
 NEW_PLATFORM_AND_MERCHANT_COURSE_E2E=BLOCKED, no authorized Staging admin/seller fixture session
@@ -206,7 +206,7 @@ PROGRESS_EXAM_FAIL_PASS_AND_STATS=BLOCKED
 CERTIFICATE_AND_HISTORICAL_DATA_PRESERVED=PASS on readonly counts; authenticated regression unverified
 AUTHENTICATED_STAGING_E2E=BLOCKED
 AUTHENTICATED_PRODUCTION_READONLY=BLOCKED, /app/academy/studio still resolves to the personal workspace
-ORDINARY_CODE_LIVE=false for this V2 design addendum until CI, merge, and both Production aliases are Ready
+ORDINARY_CODE_LIVE=true for this V2 design addendum on Production aliases currently Ready at bdd292ed594dd840fb5e5212c00648787898f5aa, which contains merge dc2403f8a02714956f7f6540bbce491d46b6f8ed
 PROTECTED_APPROVAL_PENDING=true for Production course-cover pack and Staging progress updated_at pack
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
@@ -231,11 +231,29 @@ Design changes:
   Kompis help opens in place.
 
 Verification:
-  origin/main ebfabfce07c47f4be6876395070cfcc4cdb32eb0
-  Pull request https://github.com/aipify-project/aipify-platform/pull/1461
-  tsc --noEmit PASS
-  owner-qa-design-v2, exam-rules, studio-media, v6-functional-closure contract tests PASS
-  npm run validate:app-i18n:release -- --base 942dbee9592c2de775002c6f62354b5543d5fc4d PASS
-  npm run validate:app-i18n PASS
-  VISUAL_QA_BLOCKED: current browser session is personal; Studio routes do not open.
+  Design PR https://github.com/aipify-project/aipify-platform/pull/1461 merged as dc2403f8a02714956f7f6540bbce491d46b6f8ed
+  Current origin/main at this stamp: bdd292ed594dd840fb5e5212c00648787898f5aa
+  Production LIVE at this stamp: bdd292ed594dd840fb5e5212c00648787898f5aa
+    aipify-platform Ready dpl_DL1DKLQ5PzLspcBNZXnM8kA2JBQ6 alias https://app.aipify.ai
+    aipify-platform-iz5z Ready dpl_C3rFSWuEZB2eg1V87eG7S8YEV5Vw aliases https://aipify.ai and https://www.aipify.ai
+    login HTML data-dpl-id matched those Ready deploys
+    GitHub Production deployments 8756797698 and 8756789863
+    design merge dc2403f8a is an ancestor of current origin/main
+    stamp rechecked 22.12.2026 against the Ready aliases serving this SHA
+  Unauth Production participants GET, certificates GET, and cover POST remain 401
+  Readonly Staging cover VERIFY all true; Production cover VERIFY all false
+  Readonly Staging progress updated_at_column false; Production true
+  Readonly inventory: Staging attempts 4 / certificates 8; Production attempts 1 / certificates 1
+  live three questions 65/65; catalog artwork published 0/0; GLC rows 0
+  Staging locale RPC present; Production locale RPC missing
+  VISUAL_QA_BLOCKED: current browser session is personal; /app/academy/studio and /platform/academy resolve to the personal workspace
+  Owner visual QA remains pending. Do not treat personal workspace as E2E evidence.
+  Remaining functional cases BLOCKED without authorized Platform Admin, merchant issuer, or Staging fixture session:
+    Staging cover upload, save, reload, publish, seller card, replace/remove
+    GLC Staging locale to both Studios and published learner locale
+    new Platform and merchant course browser journeys
+    progress, resume, fail, retry, pass, stats, certificates, sales gates
+    authenticated reload/readback of chapter, question, exam, and language edits
   No Production test writes. No SQL applied. Owner courses and images were not overwritten.
+  YES_PRODUCTION_ACADEMY_STUDIO_COURSE_COVER_V1 remains unissued.
+  YES_STAGING_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_V1 remains unissued.
