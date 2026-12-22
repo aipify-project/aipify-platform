@@ -555,6 +555,7 @@
       "actionsCol": "Handlinger",
       "productCol": "Produkt",
       "allProducts": "Alle produkter",
+      "productUnknown": "Produktet er ikke lagret for denne lenken",
       "deactivateConfirm": "Deaktivere denne salgslenken? Historikk beholdes."
     },
     "exam": {

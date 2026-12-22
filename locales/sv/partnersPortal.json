@@ -555,6 +555,7 @@
       "actionsCol": "Åtgärder",
       "productCol": "Produkt",
       "allProducts": "Alla produkter",
+      "productUnknown": "Produkten är inte lagrad för den här länken",
       "deactivateConfirm": "Inaktivera den här säljlänken? Historik behålls."
     },
     "exam": {

@@ -222,7 +222,7 @@ export function CertifiedSalesPartnerCustomersPanel({
                           : labels.attributionUnknown;
                     return (
                       <tr key={row.id ?? index}>
-                        <td className={TD}>{formatDate(row.attributedAt, locale, false, labels.unavailable)}</td>
+                        <td className={TD}>{formatDate(row.attributedAt ?? row.registeredAt, locale, false, labels.unavailable)}</td>
                         <td className={TD}>{formatDate(row.windowExpiresAt, locale, false, labels.unavailable)}</td>
                         <td className={TD}>
                           <Pill kind={windowStatus === "open" ? "ok" : windowStatus === "expired" ? "warn" : "info"}>
