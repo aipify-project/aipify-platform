@@ -22,15 +22,16 @@ test("metadata takes issuer, org number and country from COMPANY_CONFIG", () => 
   assert.equal(meta.issuer, COMPANY_CONFIG.legalCompanyName);
   assert.equal(meta.orgNumber, COMPANY_CONFIG.organizationNumber);
   assert.ok(meta.orgNumber.length > 0);
-  assert.equal(meta.country, "Norway");
+  assert.equal(meta.country, "Norge");
   assert.equal(meta.fullName, "Kari Nordmann");
   assert.equal(meta.productId, "kompis_web");
   assert.equal(meta.productName, "Kompis Web");
-  assert.equal(meta.productLabel, "Certified Aipify Sales Partner – Kompis Web");
+  assert.equal(meta.productLabel, "Sertifisert Aipify Sales Partner – Kompis Web");
   assert.equal(CSP_CERTIFICATE_PRODUCT_LABEL, "Certified Aipify Sales Partner – Kompis Web");
   const english = buildCertificateMeta({ fullName: "Kari Nordmann", passedAt, locale: "en" });
   assert.equal(english.productName, "Kompis Web");
   assert.equal(english.productLabel, "Certified Aipify Sales Partner – Kompis Web");
+  assert.equal(english.country, "Norway");
   assert.equal(meta.passedAt, passedAt);
   assert.equal(meta.locale, "no");
   assert.equal(meta.verifyPath, `/partners/academy/verify/${meta.certificateId}`);

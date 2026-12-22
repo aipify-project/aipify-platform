@@ -8,7 +8,13 @@
  * product + issuer identity instead.
  */
 
-import { academyProductDisplayName, isAcademyProductId } from "./academy/product-labels";
+import {
+  academyCertificationPrefix,
+  academyProductDisplayName,
+  companyCertificateTitle,
+  companyCertificationWord,
+  isAcademyProductId,
+} from "./academy/product-labels";
 import { isCompanyAcademyProductKey } from "./academy/product-key";
 import type { CspAcademyProductId } from "./academy/types";
 
@@ -28,6 +34,10 @@ export type CspSignatureBadgeInput = {
   issuerName?: string | null;
   /** Public verification URL for this exact certification. */
   verifyUrl?: string | null;
+  /** UI / certificate locale. Defaults to English for older callers. */
+  locale?: string;
+  /** Localized short label for the verification link. */
+  verifyLabel?: string | null;
 };
 
 export type CspSignatureBadge = {
@@ -48,25 +58,30 @@ export type CspMultiCertificationBadgeInput = {
   /** Optional product titles for company badges. */
   productLabelByKey?: Readonly<Record<string, string>>;
   verifyUrlByProductKey?: Readonly<Record<string, string>>;
+  verifyLabel?: string | null;
 };
 
 function qualificationText(input: {
   productLabel?: string | null;
   issuerKind?: "platform" | "company";
   issuerName?: string | null;
+  locale?: string;
 }): string {
+  const locale = input.locale?.trim() || "en";
   const product =
     typeof input.productLabel === "string" && input.productLabel.trim().length > 0
       ? input.productLabel.trim()
       : "";
   if (input.issuerKind === "company") {
     const issuer = (input.issuerName ?? "").trim();
-    if (product && issuer) return `Certified – ${product} · ${issuer}`;
-    if (product) return `Certified – ${product}`;
-    if (issuer) return `Certified · ${issuer}`;
-    return "Certified";
+    if (product && issuer) return companyCertificateTitle(product, issuer, locale);
+    const certified = companyCertificationWord(locale);
+    if (product) return `${certified} – ${product}`;
+    if (issuer) return `${certified} · ${issuer}`;
+    return certified;
   }
-  return product ? `${CSP_CERTIFIED_SELLER_BADGE_TEXT} – ${product}` : CSP_CERTIFIED_SELLER_BADGE_TEXT;
+  const prefix = academyCertificationPrefix(locale);
+  return product ? `${prefix} – ${product}` : prefix;
 }
 
 /** Builds the non-editable certification badge fragment for signatures. */
@@ -79,14 +94,16 @@ export function buildCertifiedSellerBadge(input: CspSignatureBadgeInput): CspSig
     productLabel: input.productLabel,
     issuerKind: input.issuerKind ?? "platform",
     issuerName: input.issuerName,
+    locale: input.locale,
   });
   const verifyUrl = (input.verifyUrl ?? "").trim();
+  const verifyLabel = (input.verifyLabel ?? "").trim() || "Verify";
   const badge =
     `<span data-csp-certified-badge="1" style="display:inline-block;font-weight:600;color:#167A53;` +
     `border:1px solid #7253EA;border-radius:8px;padding:4px 10px;background:#F6F8FC">` +
     `${escapeAttr(text)}</span>`;
   const html = verifyUrl
-    ? `${badge}<a href="${escapeAttr(verifyUrl)}" style="margin-left:8px;color:#7C3AED;text-decoration:none;">${escapeAttr(verifyUrl)}</a>`
+    ? `${badge}<a href="${escapeAttr(verifyUrl)}" style="margin-left:8px;color:#7C3AED;text-decoration:none;">${escapeAttr(verifyLabel)}</a>`
     : badge;
   return { show: true, text, html };
 }
@@ -120,6 +137,8 @@ export function buildCertifiedSellerBadges(
         issuerKind: issuer?.kind ?? "platform",
         issuerName: issuer?.name ?? null,
         verifyUrl: input.verifyUrlByProductKey?.[productKey] ?? null,
+        locale,
+        verifyLabel: input.verifyLabel ?? null,
       }),
     );
   }
@@ -134,6 +153,8 @@ export function buildCertifiedSellerBadges(
         issuerKind: "company",
         issuerName: issuer.name,
         verifyUrl: input.verifyUrlByProductKey?.[productKey] ?? null,
+        locale,
+        verifyLabel: input.verifyLabel ?? null,
       }),
     );
   }

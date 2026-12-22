@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+import { LOCALES } from "@/lib/i18n/config";
+import { buildCertificateMeta } from "./certificate";
+import { academyCertificateTitle, academyCertificationPrefix } from "./product-labels";
+import { certificatePdfCopy } from "./certificate";
+
+const root = process.cwd();
+const read = (rel: string) => readFileSync(join(root, rel), "utf8");
+const passedAt = "2026-11-25T10:30:00.000Z";
+
+test("platform certificate titles follow the requested locale", () => {
+  assert.equal(academyCertificateTitle("kompis_web", "en"), "Certified Aipify Sales Partner – Kompis Web");
+  assert.equal(academyCertificateTitle("kompis_web", "no"), "Sertifisert Aipify Sales Partner – Kompis Web");
+  for (const locale of LOCALES) {
+    const title = academyCertificateTitle("kompis_bedrift", locale);
+    const prefix = academyCertificationPrefix(locale);
+    assert.ok(title.startsWith(prefix), `${locale} title`);
+    assert.match(title, /Kompis Bedrift/);
+    if (locale !== "en") {
+      assert.notEqual(title, academyCertificateTitle("kompis_bedrift", "en"));
+      assert.notEqual(certificatePdfCopy(locale, "kompis_web").title, certificatePdfCopy("en", "kompis_web").title);
+    }
+    const meta = buildCertificateMeta({
+      fullName: "Ada Admin",
+      passedAt,
+      locale,
+      productId: "sales_partner",
+    });
+    assert.equal(meta.productLabel, academyCertificateTitle("sales_partner", locale));
+    assert.equal(meta.locale, locale);
+  }
+});
+
+test("certificate PDF verify line stays short and QR keeps the public URL", () => {
+  const pdf = read("lib/certified-sales-partner/academy/certificate-pdf.ts");
+  assert.match(pdf, /copy\.verify/);
+  assert.doesNotMatch(pdf, /\$\{copy\.verify\}: \$\{verifyUrl\}/);
+  assert.match(pdf, /buildCertificateVerifyUrl\(meta\.verifyPath\)/);
+});
+
+test("certifications panel reads live pass rules and overall status without issuer gating", () => {
+  const panel = read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx");
+  assert.match(panel, /examQuestionCount/);
+  assert.match(panel, /passCorrect/);
+  assert.match(panel, /passScorePct/);
+  assert.match(panel, /overallTitle/);
+  assert.match(panel, /formatLedgerPercent/);
+  assert.doesNotMatch(panel, /if \(!course\.productKey \|\| !course\.issuer\?\.legalName\) continue;/);
+  assert.match(panel, /salesProductKey/);
+  assert.doesNotMatch(panel, /\/kompis_web\?channel=referral_link/);
+});
+
+test("seller signature preview no longer uses dash placeholders or a Kompis Web-only badge label", () => {
+  const preview = read("components/partners-portal/CertifiedSalesPartnerSignaturePreview.tsx");
+  assert.doesNotMatch(preview, /partnerName \|\| "—"/);
+  assert.doesNotMatch(preview, /companyName \|\| "—"/);
+  assert.doesNotMatch(preview, /productLabel = "Kompis Web"/);
+  assert.match(preview, /labels\.nameMissing/);
+  assert.match(preview, /verifyLabel/);
+  for (const locale of LOCALES) {
+    const dict = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
+      certifiedSalesPartner: { certifications: Record<string, string> };
+    };
+    for (const key of [
+      "overallTitle",
+      "overallPassed",
+      "overallInProgress",
+      "overallRemaining",
+      "signatureNameMissing",
+      "signatureCompanyMissing",
+      "signatureVerifyLabel",
+    ]) {
+      assert.ok(dict.certifiedSalesPartner.certifications[key]?.trim(), `${locale} ${key}`);
+    }
+    if (locale !== "en") {
+      assert.notEqual(
+        dict.certifiedSalesPartner.certifications.overallTitle,
+        JSON.parse(read("locales/en/partnersPortal.json")).certifiedSalesPartner.certifications.overallTitle,
+      );
+    }
+  }
+});

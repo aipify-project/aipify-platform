@@ -1126,6 +1126,14 @@ export function buildCspCertificationsLabels(t: Translator): CspCertificationsLa
     signatureCopyLink: k("signatureCopyLink"),
     signatureMissing: k("signatureMissing"),
     signatureCopied: k("signatureCopied"),
+    signatureNameMissing: k("signatureNameMissing"),
+    signatureCompanyMissing: k("signatureCompanyMissing"),
+    signatureVerifyLabel: k("signatureVerifyLabel"),
+    signatureAipifySite: k("signatureAipifySite"),
+    overallTitle: k("overallTitle"),
+    overallPassed: k("overallPassed"),
+    overallInProgress: k("overallInProgress"),
+    overallRemaining: k("overallRemaining"),
   };
 }
 
