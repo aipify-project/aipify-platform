@@ -651,6 +651,21 @@
         "discardUnsavedConfirm": "Descartar cambios",
         "discardUnsavedKeepEditing": "Seguir editando"
       },
+      "productTruthLayersTitle": "Capas del producto",
+      "productTruthLayersNote": "El acuerdo, la licencia, el derecho, el sitio y el runtime son independientes. Una capa en verde no activa las demás.",
+      "truthProductApp": "Licencia APP",
+      "truthProductWebsiteKompis": "Website Buddy",
+      "truthProductKompisWeb": "Kompis Web",
+      "truthProductBedrift": "Kompis Bedrift",
+      "truthProductSalesPartner": "Sales Partner",
+      "truthLayerAgreement": "Acuerdo",
+      "truthLayerEntitlement": "Derecho",
+      "truthLayerSetup": "Configuración",
+      "truthLayerInstallation": "Instalación",
+      "truthLayerRuntime": "Runtime",
+      "activatedServicesVerified": "Activaciones verificadas",
+      "activatedServicesUnavailable": "Número de activaciones no disponible",
+      "useGrantWorkflow": "Use Asignar licencia de producto para conceder acceso antes de la activación.",
       "lifecycle": {
         "title": "Ciclo de vida del cliente",
         "reasonLabel": "Motivo",
@@ -811,6 +826,14 @@
         "errorCoreGatePending": "La actualización de identidad legal está lista en el panel y estará disponible cuando se active el escritor protegido de Core."
       },
       "truthStatuses": {
+        "active": "Activo",
+        "entitled": "Con derecho",
+        "ready_for_activation": "Listo para activar",
+        "needs_setup": "Necesita configuración",
+        "not_entitled": "Sin licencia",
+        "suspended": "Suspendido",
+        "unavailable": "No disponible",
+        "unknown": "Desconocido",
         "trial": "Periodo de prueba",
         "expired": "Caducado"
       },
@@ -1687,6 +1710,23 @@
       "latestSalesEmpty": "No hay ventas confirmadas recientemente.",
       "openAllSales": "Ver todas las ventas",
       "unknownProduct": "Producto desconocido",
+      "saleProducts": {
+        "sales_partner": "Sales Partner",
+        "kompis_web": "Kompis Web",
+        "kompis_bedrift": "Kompis Bedrift",
+        "design_pack": "Design Pack",
+        "app_subscription": "Suscripción APP"
+      },
+      "salePaymentStatuses": {
+        "paid": "Pagado",
+        "pending": "Pendiente",
+        "failed": "Fallido",
+        "refunded": "Reembolsado",
+        "cancelled": "Cancelado"
+      },
+      "saleProviders": {
+        "stripe": "Pago con tarjeta"
+      },
       "title": "Centro de control de la plataforma",
       "subtitle": "Vista unificada del negocio de Aipify Group AS."
     },
