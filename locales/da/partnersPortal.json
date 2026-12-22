@@ -767,7 +767,7 @@
       "emptyCta": "Gå til Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Sælgersignatur",
-      "signatureIntro": "Professionel signatur med profilfoto, Certified Aipify Sales Partner-mærke, Aipifys mærke og personligt salgslink, når certificeringen er aktiv.",
+      "signatureIntro": "Professionel signatur med profilfoto, mærke for certificeret Aipify Sales Partner, Aipifys mærke og personligt salgslink, når certificeringen er aktiv.",
       "signatureLockedNote": "Mærke, logo og certificeringspåstand ejes af systemet. Profilfoto og salgslink kommer fra din godkendte konto.",
       "signatureBadgeActive": "Mærke aktivt for beståede certificeringer",
       "signatureBadgeInactive": "Mærket vises, når du har bestået, og partnerkontoen stadig er godkendt.",
@@ -892,7 +892,7 @@
     },
     "verify": {
       "pageTitle": "Certifikatverifikation",
-      "pageSubtitle": "Bekræft, at et Certified Aipify Sales Partner-certifikat er gyldigt.",
+      "pageSubtitle": "Bekræft, at et certifikat for certificeret Aipify Sales Partner er gyldigt.",
       "pageSubtitleCompany": "Bekræft, at et virksomhedsudstedt sælgercertifikat er gyldigt.",
       "statusLabel": "Status",
       "validTitle": "Gyldigt certifikat",
@@ -901,7 +901,7 @@
       "revokedTitle": "Certifikat tilbagekaldt",
       "revokedBody": "Dette certifikat er ikke længere aktivt.",
       "notFoundTitle": "Certifikat ikke fundet",
-      "notFoundBody": "Ingen matchende certifikat blev fundet for dette ID.",
+      "notFoundBody": "Intet matchende certifikat blev fundet for dette ID.",
       "unavailableTitle": "Verifikation utilgængelig",
       "unavailableBody": "Certifikatverifikation kunne ikke fuldføres lige nu. Prøv igen senere.",
       "product": "Produkt",
@@ -910,7 +910,7 @@
       "holder": "Indehaver (initialer)",
       "issuer": "Udsteder",
       "orgNumber": "CVR/org.nr.",
-      "backToProgram": "Om Certified Sales Partner-programmet"
+      "backToProgram": "Om Aipifys sælgerprogram"
     },
     "feedback": {
       "unavailable": "Feedback kunne ikke sendes fra sælgerportalen. Prøv igen senere, eller kontakt Aipify-support."

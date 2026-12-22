@@ -160,16 +160,19 @@ async function embedQrPng(pdfDoc: PDFDocument, verifyUrl: string) {
  * Validity / id / verify contracts unchanged — visual + QR + recipient text only.
  */
 export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise<Uint8Array> {
+  const localizedCopy = certificatePdfCopy(
+    meta.locale,
+    meta.productId === "kompis_web" ||
+      meta.productId === "kompis_bedrift" ||
+      meta.productId === "sales_partner"
+      ? meta.productId
+      : "kompis_web",
+  );
   const copy = {
-    ...certificatePdfCopy(
-      meta.locale,
-      meta.productId === "kompis_web" ||
-        meta.productId === "kompis_bedrift" ||
-        meta.productId === "sales_partner"
-        ? meta.productId
-        : "kompis_web",
-    ),
+    ...localizedCopy,
     productName: meta.productName,
+    orgNumberLabel:
+      meta.issuerKind !== "company" && meta.locale === "da" ? "Org.nr." : localizedCopy.orgNumberLabel,
   };
   const verifyUrl = buildCertificateVerifyUrl(meta.verifyPath);
   const displayRef = formatCertificateDisplayRef(meta.certificateId);

@@ -767,7 +767,7 @@
       "emptyCta": "Gå til Aipify Academy",
       "unknownProduct": "Produkt",
       "signatureTitle": "Selgersignatur",
-      "signatureIntro": "Profesjonell signatur med profilfoto, merket Certified Aipify Sales Partner, Aipifys merkevare og personlig salgslenke når sertifiseringen er aktiv.",
+      "signatureIntro": "Profesjonell signatur med profilfoto, merket for sertifisert Aipify Sales Partner, Aipifys merkevare og personlig salgslenke når sertifiseringen er aktiv.",
       "signatureLockedNote": "Merke, logo og sertifiseringspåstand eies av systemet. Profilfoto og salgslenke kommer fra din godkjente konto.",
       "signatureBadgeActive": "Merke aktivt for beståtte sertifiseringer",
       "signatureBadgeInactive": "Merket vises når du har bestått og partnerkontoen fortsatt er godkjent.",
@@ -892,7 +892,7 @@
     },
     "verify": {
       "pageTitle": "Sertifikatverifisering",
-      "pageSubtitle": "Bekreft at et sertifikat for Certified Aipify Sales Partner er gyldig.",
+      "pageSubtitle": "Bekreft at et sertifikat for sertifisert Aipify Sales Partner er gyldig.",
       "pageSubtitleCompany": "Bekreft at et selskapsutstedt selgersertifikat er gyldig.",
       "statusLabel": "Status",
       "validTitle": "Gyldig sertifikat",
@@ -901,7 +901,7 @@
       "revokedTitle": "Sertifikat tilbakekalt",
       "revokedBody": "Dette sertifikatet er ikke lenger aktivt. Salgsrett for produktet sperres når tilbakekalling gjelder.",
       "notFoundTitle": "Sertifikat ikke funnet",
-      "notFoundBody": "Ingen matching sertifikat ble funnet for denne ID-en.",
+      "notFoundBody": "Ingen samsvarende sertifikat ble funnet for denne ID-en.",
       "unavailableTitle": "Verifisering utilgjengelig",
       "unavailableBody": "Sertifikatverifisering kunne ikke fullføres akkurat nå. Prøv igjen senere.",
       "product": "Produkt",
@@ -910,7 +910,7 @@
       "holder": "Innehaver (initialer)",
       "issuer": "Utsteder",
       "orgNumber": "Org.nr.",
-      "backToProgram": "Om Certified Sales Partner-programmet"
+      "backToProgram": "Om Aipifys selgerprogram"
     },
     "feedback": {
       "unavailable": "Tilbakemelding kunne ikke sendes fra selgerportalen. Prøv igjen senere eller kontakt Aipify-støtte."
