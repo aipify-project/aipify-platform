@@ -589,3 +589,4 @@ V7 remaining open gates:
   APP home and dashboard plan labels use Kompis Web and Kompis Bedrift rather than leftover family names. Raw plan keys stay hidden.
   Seller list missing-date copy stays Not available rather than a dash.
   Seller list dates use the actual Core registration timestamps in the active locale and user timezone. Missing dates stay unavailable rather than substituted or invented.
+  APP seller menu uses Kampanjer / Campaigns. Canonical route remains /app/sales-partner/links. Campaign overview reads GET /api/certified-sales-partner/campaign-stats. Clicks are Core click events, not unique people. Unknown stored product stays unknown. Campaign names are not stored until Core supports them. OVERALL_COMPLETE remains NO.
