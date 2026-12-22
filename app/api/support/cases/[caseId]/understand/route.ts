@@ -12,6 +12,6 @@ export async function POST(
     const result = await processSupportCaseUnderstandRequest(supabase, caseId);
     return NextResponse.json(result.body, { status: result.status });
   } catch {
-    return NextResponse.json({ error: "Failed to understand support case" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

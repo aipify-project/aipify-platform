@@ -61,9 +61,6 @@ export async function GET(request: Request) {
     const query = searchParams.get("q") ?? "";
     const articleId = searchParams.get("article_id");
     const requestedLocale = matchCustomerActiveLocale(searchParams.get("locale"));
-    if ((searchParams.get("locale") ?? "").trim() && !requestedLocale) {
-      return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
-    }
     const integrationContextParam = searchParams.get("integration_context");
     const integrationContext =
       integrationContextParam && integrationContextParam.trim().length > 0
@@ -84,7 +81,8 @@ export async function GET(request: Request) {
         }
       : undefined;
 
-    const appLocale = matchCustomerActiveLocale(requestedLocale ?? (await getLocale()));
+    const appLocale =
+      requestedLocale || matchCustomerActiveLocale(await getLocale());
     if (!appLocale) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
@@ -278,6 +276,6 @@ export async function GET(request: Request) {
       answer_locale: answerLocale,
     });
   } catch {
-    return NextResponse.json({ error: "Failed to search knowledge" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

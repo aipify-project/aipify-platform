@@ -128,34 +128,34 @@ export function buildSupportCaseCreateRpcParams(params: {
 
 export function parseSupportCaseCreateBody(raw: unknown): ParsedSupportCaseCreateBody {
   if (raw == null || typeof raw !== "object" || Array.isArray(raw)) {
-    return { ok: false, status: 400, error: "subject required" };
+    return { ok: false, status: 400, error: "subject_required" };
   }
 
   const body = raw as Record<string, unknown>;
 
   if ("organization_id" in body && body.organization_id != null && body.organization_id !== "") {
-    return { ok: false, status: 400, error: "organization_id is not allowed" };
+    return { ok: false, status: 400, error: "organization_id_not_allowed" };
   }
 
   const subject = typeof body.subject === "string" ? body.subject.trim() : "";
   if (!subject) {
-    return { ok: false, status: 400, error: "subject required" };
+    return { ok: false, status: 400, error: "subject_required" };
   }
   if (subject.length > SUPPORT_INTAKE_LIMITS.subjectMax) {
-    return { ok: false, status: 400, error: "subject too long" };
+    return { ok: false, status: 400, error: "subject_too_long" };
   }
 
   const message = trimOrNull(body.message);
   if (message != null && message.length > SUPPORT_INTAKE_LIMITS.messageMax) {
-    return { ok: false, status: 400, error: "message too long" };
+    return { ok: false, status: 400, error: "message_too_long" };
   }
 
   const idempotencyKey = trimOrNull(body.idempotency_key);
   if (idempotencyKey != null && idempotencyKey.length > SUPPORT_INTAKE_LIMITS.idempotencyKeyMax) {
-    return { ok: false, status: 400, error: "idempotency_key too long" };
+    return { ok: false, status: 400, error: "idempotency_key_too_long" };
   }
   if (idempotencyKey != null && message == null) {
-    return { ok: false, status: 400, error: "message required when idempotency_key is set" };
+    return { ok: false, status: 400, error: "message_required" };
   }
 
   const customerIdentifier = trimOrNull(body.customer_identifier);
@@ -187,7 +187,10 @@ export function mapSupportCaseCreateRpcError(message: string): { status: number;
   if (message.includes(SUPPORT_INTAKE_IDEMPOTENCY_CONFLICT)) {
     return { status: 409, error: SUPPORT_INTAKE_IDEMPOTENCY_CONFLICT };
   }
-  return { status: 403, error: message };
+  if (/permission|unauthorized|forbidden/i.test(message)) {
+    return { status: 403, error: "permission_denied" };
+  }
+  return { status: 403, error: "create_failed" };
 }
 
 export function isValidSupportCaseId(caseId: string): boolean {
@@ -201,9 +204,12 @@ export function mapSupportCaseUnderstandRpcError(message: string): { status: num
     return { status: 409, error: SUPPORT_UNDERSTANDING_NO_INBOUND };
   }
   if (message.includes("Case not found")) {
-    return { status: 404, error: "Case not found" };
+    return { status: 404, error: "case_not_found" };
   }
-  return { status: 403, error: message };
+  if (/permission|unauthorized|forbidden/i.test(message)) {
+    return { status: 403, error: "permission_denied" };
+  }
+  return { status: 403, error: "action_failed" };
 }
 
 export function mapSupportCaseKnowledgeRpcError(message: string): { status: number; error: string } {
@@ -214,9 +220,12 @@ export function mapSupportCaseKnowledgeRpcError(message: string): { status: numb
     return { status: 409, error: SUPPORT_KNOWLEDGE_UNDERSTANDING_STALE };
   }
   if (message.includes("Case not found")) {
-    return { status: 404, error: "Case not found" };
+    return { status: 404, error: "case_not_found" };
   }
-  return { status: 403, error: message };
+  if (/permission|unauthorized|forbidden/i.test(message)) {
+    return { status: 403, error: "permission_denied" };
+  }
+  return { status: 403, error: "read_failed" };
 }
 
 export function mapSupportCaseProposalRpcError(message: string): { status: number; error: string } {
@@ -233,9 +242,12 @@ export function mapSupportCaseProposalRpcError(message: string): { status: numbe
     return { status: 409, error: SUPPORT_PROPOSAL_KNOWLEDGE_STALE };
   }
   if (message.includes("Case not found")) {
-    return { status: 404, error: "Case not found" };
+    return { status: 404, error: "case_not_found" };
   }
-  return { status: 403, error: message };
+  if (/permission|unauthorized|forbidden/i.test(message)) {
+    return { status: 403, error: "permission_denied" };
+  }
+  return { status: 403, error: "action_failed" };
 }
 
 type SupportCaseCreateClient = SupportRpcClient & {
@@ -308,7 +320,7 @@ export async function processSupportCaseUnderstandRequest(
   }
 
   if (!isValidSupportCaseId(caseId)) {
-    return { status: 400, body: { error: "Invalid case id" } };
+    return { status: 400, body: { error: "invalid_case_id" } };
   }
 
   const { data, error } = await supabase.rpc(SUPPORT_UNDERSTAND_RPC, {
@@ -336,9 +348,12 @@ export function mapSupportCasePrioritizeRpcError(message: string): { status: num
     return { status: 400, error: "invalid_priority" };
   }
   if (message.includes("Case not found")) {
-    return { status: 404, error: "Case not found" };
+    return { status: 404, error: "case_not_found" };
   }
-  return { status: 403, error: message };
+  if (/permission|unauthorized|forbidden/i.test(message)) {
+    return { status: 403, error: "permission_denied" };
+  }
+  return { status: 403, error: "action_failed" };
 }
 
 export type ParsedSupportPrioritizeBody =
@@ -351,7 +366,7 @@ export function parseSupportPrioritizeBody(raw: unknown): ParsedSupportPrioritiz
   }
 
   if (typeof raw !== "object" || Array.isArray(raw)) {
-    return { ok: false, status: 400, error: "invalid action" };
+    return { ok: false, status: 400, error: "invalid_action" };
   }
 
   const body = raw as Record<string, unknown>;
@@ -365,7 +380,7 @@ export function parseSupportPrioritizeBody(raw: unknown): ParsedSupportPrioritiz
         : null;
 
   if (!action) {
-    return { ok: false, status: 400, error: "invalid action" };
+    return { ok: false, status: 400, error: "invalid_action" };
   }
 
   if (action === "assess") {
@@ -382,7 +397,7 @@ export function parseSupportPrioritizeBody(raw: unknown): ParsedSupportPrioritiz
       : null;
 
   if (!priority) {
-    return { ok: false, status: 400, error: "invalid priority" };
+    return { ok: false, status: 400, error: "invalid_priority" };
   }
 
   return { ok: true, action, priority };
@@ -442,7 +457,7 @@ export async function processSupportCasePrioritizeRequest(
   }
 
   if (!isValidSupportCaseId(caseId)) {
-    return { status: 400, body: { error: "Invalid case id" } };
+    return { status: 400, body: { error: "invalid_case_id" } };
   }
 
   const parsed = parseSupportPrioritizeBody(rawBody);
@@ -485,7 +500,7 @@ export async function processSupportCasePrioritizeRequest(
     }
     return { status: 200, body: (data as Record<string, unknown>) ?? {} };
   } catch {
-    return { status: 500, body: { error: "Failed to prioritize support case" } };
+    return { status: 500, body: { error: "action_failed" } };
   }
 }
 
@@ -518,7 +533,7 @@ export async function processSupportCaseKnowledgeRequest(
   }
 
   if (!isValidSupportCaseId(caseId)) {
-    return { status: 400, body: { error: "Invalid case id" } };
+    return { status: 400, body: { error: "invalid_case_id" } };
   }
 
   const trimmedCaseId = caseId.trim();
@@ -533,7 +548,7 @@ export async function processSupportCaseKnowledgeRequest(
     }
     return { status: 200, body: (data as Record<string, unknown>) ?? {} };
   } catch {
-    return { status: 500, body: { error: "Failed to retrieve support case knowledge" } };
+    return { status: 500, body: { error: "read_failed" } };
   }
 }
 
@@ -566,7 +581,7 @@ export async function processSupportCaseProposalRequest(
   }
 
   if (!isValidSupportCaseId(caseId)) {
-    return { status: 400, body: { error: "Invalid case id" } };
+    return { status: 400, body: { error: "invalid_case_id" } };
   }
 
   const trimmedCaseId = caseId.trim();
@@ -581,7 +596,7 @@ export async function processSupportCaseProposalRequest(
     }
     return { status: 200, body: (data as Record<string, unknown>) ?? {} };
   } catch {
-    return { status: 500, body: { error: "Failed to propose support case response" } };
+    return { status: 500, body: { error: "action_failed" } };
   }
 }
 

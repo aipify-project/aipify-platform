@@ -207,9 +207,18 @@ Knowledge Center load, save, publish, gap, and import failures stay localized. K
 Unmatched or omitted organization knowledge search still delivers. An unmatched requested locale falls back to the session locale, and search continues without a language filter when no active locale remains.
 Knowledge Center list, article, search, and retrieve-answer reads also fall an unmatched explicit locale back to the session locale instead of fail-closing that request.
 
-ORDINARY CONTINUATION AFTER #1460
+#1478 LIVE
+Merge 36044d2ebad1887f37de86a717d7a86ab16884ff is contained in later Production-ready main SHA 0d7ec8aa3e805339f6502f4fe40cce97d4525ab3.
+The #1478 merge deploy completed on both Vercel projects: aipify-platform Ready dpl_Boi66SVEt8i42MBgrehkPXYw533a aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_6FVP4UNZC85usocesBKR9VqSGknQ aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+A later successor SHA is currently aliased: aipify-platform Ready dpl_9RkE9msnBEN5ihAMHzTdtinP2UPA aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_HRGYJpmTKSoujHQQqoQtQ425zW5U aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list and article 401; app knowledge 401; support operations 401; Knowledge Center, support knowledge, support operations, and Support AI 307 to login.
+Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale.
+Support operations and Support AI settings redirected this personal account to the personal workspace, so those admin failure panels were not reachable on this session.
 Support operations, readiness, support AI approve/send, approved email send, suggested-response, and app knowledge APIs return stable codes instead of raw database text. Support operations and Support AI panels show localized load, save, proactive, case-assessment, approve, and send failures that match those actions, and they do not report success when a write fails.
-#1460 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
+
+ORDINARY CONTINUATION AFTER #1478
+Support assistant search and context fall an unmatched requested locale back to the session locale. Support assistant search, support case create, understand, knowledge, proposal, prioritize, and knowledge retrieve-answer return stable codes instead of raw English failure text.
+#1478 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

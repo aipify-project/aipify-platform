@@ -209,13 +209,13 @@ async function main() {
 
     const result = await processSupportCasePrioritizeRequest(supabase, VALID_CASE_ID, { action: "assess" });
     assert.equal(result.status, 404);
-    assert.equal(result.body.error, "Case not found");
+    assert.equal(result.body.error, "case_not_found");
   });
 
   await test("mapSupportCasePrioritizeRpcError maps permission errors to 403", async () => {
     const mapped = mapSupportCasePrioritizeRpcError("permission denied for support.view");
     assert.equal(mapped.status, 403);
-    assert.equal(mapped.error, "permission denied for support.view");
+    assert.equal(mapped.error, "permission_denied");
   });
 
   await test("mapSupportCasePrioritizeRpcError maps escalate permission errors to 403", async () => {

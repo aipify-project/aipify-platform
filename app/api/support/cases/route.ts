@@ -8,6 +8,6 @@ export async function POST(request: Request) {
     const result = await processSupportCaseCreateRequest(supabase, await request.json());
     return NextResponse.json(result.body, { status: result.status });
   } catch {
-    return NextResponse.json({ error: "Failed to create support case" }, { status: 500 });
+    return NextResponse.json({ error: "create_failed" }, { status: 500 });
   }
 }

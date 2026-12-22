@@ -113,7 +113,7 @@ async function main() {
 
     const result = await processSupportCaseKnowledgeRequest(supabase, VALID_CASE_ID);
     assert.equal(result.status, 404);
-    assert.equal(result.body.error, "Case not found");
+    assert.equal(result.body.error, "case_not_found");
   });
 
   await test("processSupportCaseKnowledgeRequest returns 401 when unauthenticated", async () => {

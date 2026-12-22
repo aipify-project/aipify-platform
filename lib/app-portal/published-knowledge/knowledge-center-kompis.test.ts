@@ -852,9 +852,21 @@ const supportAssistantContextRoute = readFileSync(
 assert.match(supportAssistantSearchRoute, /matchCustomerActiveLocale/);
 assert.match(supportAssistantSearchRoute, /missing_locale_copy/);
 assert.match(supportAssistantSearchRoute, /isCoreLocale/);
+assert.match(supportAssistantSearchRoute, /getLocale/);
+assert.match(
+  supportAssistantSearchRoute,
+  /requestedLocale \|\| matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
 assert.doesNotMatch(supportAssistantSearchRoute, /requestedLocale \?\? appLocale/);
+assert.doesNotMatch(supportAssistantSearchRoute, /Failed to search knowledge/);
+assert.match(supportAssistantSearchRoute, /read_failed/);
 assert.match(supportAssistantContextRoute, /matchCustomerActiveLocale/);
 assert.match(supportAssistantContextRoute, /missing_locale_copy/);
+assert.match(supportAssistantContextRoute, /getLocale/);
+assert.match(
+  supportAssistantContextRoute,
+  /matchCustomerActiveLocale\(requestedLanguage\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
 assert.doesNotMatch(supportAssistantContextRoute, /body\.user_language \?\? locale/);
 assert.doesNotMatch(supportAssistantContextRoute, /error\.message/);
 
@@ -972,6 +984,49 @@ assert.doesNotMatch(supportSendApprovedRoute, /error\.message/);
 assert.doesNotMatch(supportSendApprovedRoute, /approveError\.message/);
 assert.match(supportSuggestRoute, /suggest_failed/);
 assert.doesNotMatch(supportSuggestRoute, /error\.message/);
+const supportCaseCreateRoute = readFileSync(
+  join(process.cwd(), "app/api/support/cases/route.ts"),
+  "utf8",
+);
+const supportCaseKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/support/cases/[caseId]/knowledge/route.ts"),
+  "utf8",
+);
+const supportCaseUnderstandRoute = readFileSync(
+  join(process.cwd(), "app/api/support/cases/[caseId]/understand/route.ts"),
+  "utf8",
+);
+const supportCaseProposalRoute = readFileSync(
+  join(process.cwd(), "app/api/support/cases/[caseId]/proposal/route.ts"),
+  "utf8",
+);
+const supportCasePrioritizeRoute = readFileSync(
+  join(process.cwd(), "app/api/support/cases/[caseId]/prioritize/route.ts"),
+  "utf8",
+);
+const supportAiCore = readFileSync(join(process.cwd(), "lib/core/support-ai.ts"), "utf8");
+const knowledgeAnswerRouteSource = readFileSync(
+  join(process.cwd(), "app/api/aipify/knowledge/retrieve-answer/route.ts"),
+  "utf8",
+);
+assert.match(supportCaseCreateRoute, /create_failed/);
+assert.doesNotMatch(supportCaseCreateRoute, /Failed to create support case/);
+assert.match(supportCaseKnowledgeRoute, /read_failed/);
+assert.doesNotMatch(supportCaseKnowledgeRoute, /Failed to retrieve support case knowledge/);
+assert.match(supportCaseUnderstandRoute, /action_failed/);
+assert.doesNotMatch(supportCaseUnderstandRoute, /Failed to understand support case/);
+assert.match(supportCaseProposalRoute, /action_failed/);
+assert.doesNotMatch(supportCaseProposalRoute, /Failed to propose support case response/);
+assert.match(supportCasePrioritizeRoute, /action_failed/);
+assert.doesNotMatch(supportCasePrioritizeRoute, /Failed to prioritize support case/);
+assert.doesNotMatch(supportAiCore, /Failed to /);
+assert.doesNotMatch(supportAiCore, /Invalid case id/);
+assert.doesNotMatch(supportAiCore, /error: "Case not found"/);
+assert.doesNotMatch(supportAiCore, /error: message/);
+assert.match(supportAiCore, /case_not_found/);
+assert.match(supportAiCore, /invalid_case_id/);
+assert.match(knowledgeAnswerRouteSource, /query_required/);
+assert.doesNotMatch(knowledgeAnswerRouteSource, /Query required/);
 assert.match(supportOperationsPanel, /labels\.loadError/);
 assert.match(supportOperationsPanel, /labels\.saveError/);
 assert.match(supportOperationsPanel, /labels\.proactiveError/);
