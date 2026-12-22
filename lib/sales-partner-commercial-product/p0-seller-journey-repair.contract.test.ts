@@ -427,6 +427,22 @@ assert.match(
   read("components/platform/sellers/CertifiedSellersOpsPanel.tsx"),
   /l\.saleStatusLabels\[str\(r\.status\)\] \?\? l\.saleStatusLabels\.unknown/,
 );
+assert.doesNotMatch(
+  read("components/platform/sellers/CertifiedSellerProfile.tsx"),
+  /labels\.productLabels\[sale\.productKey\]/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellerProfile.tsx"),
+  /sellerRegisterProductDisplayName\(\s*sale\.productKey/,
+);
+assert.doesNotMatch(
+  read("components/platform/sellers/CertifiedSellerProfile.tsx"),
+  /labels\.productLabels\[row\.productKey\]/,
+);
+assert.match(
+  read("components/platform/sellers/CertifiedSellerProfile.tsx"),
+  /sellerRegisterProductDisplayName\(\s*row\.productKey/,
+);
 assert.match(
   read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"),
   /sellerRegisterProductDisplayName\(\s*row\.productKey,\s*locale,\s*labels\.unknownProduct/,

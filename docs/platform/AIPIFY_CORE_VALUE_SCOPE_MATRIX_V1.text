@@ -580,5 +580,6 @@ V7 remaining open gates:
   Platform seller message-desk folder counts use Not reported rather than a dash when the count is missing.
   Platform seller profile product names use Kompis Web, Kompis Bedrift, and Sales Partner.
   Platform seller register commission and sales rows use family product names and localized sale status rather than Not reported or a raw product key.
+  Platform seller profile sales and certificate rows use family product names for extra SKUs and commercial aliases rather than unknown or a raw product key.
   APP seller leads, customers, sales lists, and landing preview use family product names for extra SKUs rather than unknown or a raw product key.
   Seller message dates use Not available rather than a dash when a timestamp is missing.
