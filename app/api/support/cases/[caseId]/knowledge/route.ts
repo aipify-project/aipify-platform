@@ -12,6 +12,6 @@ export async function POST(
     const result = await processSupportCaseKnowledgeRequest(supabase, caseId);
     return NextResponse.json(result.body, { status: result.status });
   } catch {
-    return NextResponse.json({ error: "Failed to retrieve support case knowledge" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
