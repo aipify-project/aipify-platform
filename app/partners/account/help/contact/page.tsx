@@ -14,6 +14,7 @@ export default async function PartnersHelpContactPage() {
   const p = "partnersPortal.certifiedSalesPartner.guides.contact";
   const labels = buildCspWorkspaceLabels(t, `${p}.title`, `${p}.subtitle`);
   const gate = getSupportIntakeGateState();
+  labels.subtitle = gate.live ? t(`${p}.intro`) : t(`${p}.blockedBody`);
 
   let contactEmail: string | null = null;
   try {
@@ -33,7 +34,7 @@ export default async function PartnersHelpContactPage() {
         contactEmail={contactEmail}
         labels={{
           title: t(`${p}.title`),
-          intro: t(`${p}.intro`),
+          intro: gate.live ? t(`${p}.intro`) : t(`${p}.blockedBody`),
           category: t(`${p}.category`),
           priority: t(`${p}.priority`),
           subject: t(`${p}.subject`),

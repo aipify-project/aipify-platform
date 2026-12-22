@@ -26,7 +26,7 @@ export default async function SalesPartnerHelpContactPage() {
 
   return renderAppSellerSection({
     titleKey: "helpContactTitle",
-    subtitleKey: "helpContactIntro",
+    subtitleKey: gate.live ? "helpContactIntro" : "helpContactIntroClosed",
     children: ({ t, tApp }) => {
       const p = "partnersPortal.certifiedSalesPartner.guides.contact";
       return (
@@ -36,7 +36,11 @@ export default async function SalesPartnerHelpContactPage() {
           contactEmail={contactEmail}
           labels={{
             title: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpContactTitle"),
-            intro: tApp("customerApp.salesPartnerCommercial.approvedSeller.helpContactIntro"),
+            intro: tApp(
+              gate.live
+                ? "customerApp.salesPartnerCommercial.approvedSeller.helpContactIntro"
+                : "customerApp.salesPartnerCommercial.approvedSeller.helpContactIntroClosed",
+            ),
             category: t(`${p}.category`),
             priority: t(`${p}.priority`),
             subject: t(`${p}.subject`),
