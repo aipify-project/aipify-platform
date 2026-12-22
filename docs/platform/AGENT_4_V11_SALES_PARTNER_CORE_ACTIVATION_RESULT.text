@@ -1,0 +1,214 @@
+AGENT 4 — AIPIFY SALES PARTNER CORE ACTIVATION V11 — RESULT
+Date: 2026-11-29
+Repo: aipify-project/aipify-platform
+Worktree: /Users/veltrix/Development/wt-agent4-sp-core-activation-v11-20261129
+Branch: feat/sales-partner-core-activation-v11 (docs RESULT only; no app code)
+Worktree HEAD at apply: 7d2fccab71c64d545ad3bf3fcf57614945363c31
+origin/main at RESULT write: 7da25105255aea31b3ebb1cfdfe83b9ad21caf8e (worktree behind 2; not merged into this RESULT)
+#584: OPEN, mergedAt=null — NOT merged
+#619: merged 0059fb48ec585060d80e224421128d1842fe8a28
+#614: already LIVE (prior)
+Kompis public chain: untouched
+Agents 1/2/3: not adopted
+Subagents: none
+YES used: YES_AGENT4_V11_STAGING_ISOLATION_ATTRIBUTION_ONLY
+Scope of that YES: Staging auedugihkduoaikfusqe; two SQL candidates only; no writer flags, Production, email, seed, DROP, new auth users
+
+STATUS: NOT COMPLETE
+CODE_READY: YES for Growth Partners public registration already on main (#619) + fail-closed flags
+LIVE: YES for public GP/legal pages on aipify.ai (deployments READY)
+INTEGRATION_READY: PARTIAL — Staging isolation+attribution schema/RPC installed; flags remain false; signup E2E not run
+OPERATIONAL: NO — writers/send/embed/branding authenticated save not proven
+E2E_VERIFIED: NO — isolation signup not executed; branding save/reload blocked; email not sent; 7-locale desktop+mobile not fully re-run
+COMPLETE: NO
+
+================================================================
+A — STAGING ISOLATION + ATTRIBUTION
+================================================================
+Env: Staging Core auedugihkduoaikfusqe ONLY
+Production qbcqoixhrvhnuwphefvw: NOT applied (branding function absent, PoA table absent, those ledgers unused)
+
+A1. Existing APP tenant isolation
+Path: supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql
+Repo SHA256: b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37 MATCH YES
+Applied: YES Staging
+Ledger: MCP timestamp 20261129143659 + canonical insert 20261129191000
+Proof (post-apply Staging):
+- complete_growth_partner_public_signup body contains existing_app_tenant
+- update public.companies set name = 0 matches in function body
+- tenant_commercial = 0 matches
+- EXECUTE anon = false; authenticated = true
+- partner_status path remains certification_required (Academy/approval before selling rights)
+Signup E2E: NOT RUN (no authorized test application; no new auth users)
+Therefore not proven at runtime: no duplicate user, no org switch, membership preserve — those are SQL-body guarantees only
+
+A2. Product of Aipify attribution persistence
+Path: supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+Repo SHA256: 006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc MATCH YES
+Colliding 20261129000000: NOT used
+Applied: YES Staging
+Ledger: MCP timestamp 20261129143748 + canonical insert 20261129180000
+Proof:
+- table sales_partner_product_of_aipify_attribution_events exists
+- RLS on; policies = 0
+- anon/authenticated SELECT/INSERT/EXECUTE = false
+- row count = 0 (no forged clicks)
+- ON CONFLICT (organization_id, click_id) idempotent
+- inert until app flag (flag remains false)
+ collides: none
+
+Flags NOT flipped under this YES:
+SALES_PARTNER_BRANDING_WRITES_ACTIVATED = false
+SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED = false
+AIPIFY_PRODUCT_ATTRIBUTION_CLICK_PERSISTENCE_ACTIVATED = false
+
+================================================================
+B — BRANDING
+================================================================
+Staging ledger 20261129133754 SHA256 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+SKIP reapply (already installed)
+
+Authenticated get/upsert/Platform readback: E2E_BLOCKED
+Limitation: no Staging login this job; no JWT impersonation; no new users; no auth bypass.
+Unauth denial E2E: not repeated (V10 42501 already proven)
+
+Production candidate: docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+SHA256 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+Production: ABSENT — not applied
+
+Writer flags: remain false (close writer, keep history; no DROP)
+
+================================================================
+C — MARKETING MATERIALS
+================================================================
+Schema reapply: SKIP (Production ledger 20261129002137 and 20261129002438)
+MARKETING_MATERIALS_WRITES_ACTIVATED = false
+MARKETING_MATERIALS_STORAGE_ACTIVATED = false
+MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED = false (embed-delivery.ts)
+No public bucket exposure. Embed refuses signed TTL img src until public embed YES.
+No fake upload/saves this job.
+7 locales + future locales: central metadata in lib/marketing-materials/material-locales.ts (code; not operational uploads)
+
+================================================================
+D — GLOBAL EMAIL
+================================================================
+Outbox owner: existing_core_outbox (Agent 3)
+SELLER_COMM_EMAIL_TRANSPORT_ALLOWED = false
+No Staging send (no exact owner recipient YES this job)
+No Production send
+Invoice/receipt/commission_paid: not sent (no Agent 1 billing evidence used)
+No mass send
+
+================================================================
+E — GROWTH PARTNERS
+================================================================
+LIVE URL: https://aipify.ai/growth-partners
+EN title: Growth Partners — Represent approved Aipify products
+NO after locale switch: Growth Partners — Representer godkjente Aipify-produkter
+NO Kompis count=2, Buddy count=0 sample: "Kompis Web ... Kompis Bedrift"
+Language selector LIVE options: Norsk, Svenska, Dansk, English, Español, Polski, Українська (7)
+Footer: Privacy/Terms/Cookies/Subscription/DPA + Contact
+Commission copy LIVE: net ex VAT after discounts; monthly second successful paid period; annual first paid period; one-time captured payment; no renewal commission; reversals retained
+Academy/approval before selling: LIVE copy + isolation SQL certification_required
+Design: not redesigned this job
+Mobile viewport: NOT re-run this job (desktop browser canvas only)
+Full sequential 7-locale page body: EN+NO proven LIVE; remaining 5 selector-present, not each full-page this job
+Signup POST not executed (no test applications)
+Prices/checkout: not changed
+
+================================================================
+F — LEGAL
+================================================================
+LIVE /privacy (NO after GP locale cookie): Personvernerklæring
+Draft notice present: "profesjonelt utkast i påvente av juridisk eiergjennomgang"
+Entity LIVE: Aipify Group AS, org 937 978 960, Daniel Hansens gate 7, 5008 Bergen
+Retention: "Eksakte dagsantall publiseres etter juridisk gjennomgang" — not invented
+7 locales legal-public.json: each has 5 draftNotice keys; Group AS + 937 present
+Draft status NOT removed
+Routes exist: /privacy /terms /cookies /subscription-refund /dpa
+
+Missing owner/legal decisions (do not invent):
+- Exact retention day counts
+- Named subprocessors list for public DPA
+- SLA numbers
+- Refund/Stripe approval claims
+- Final legal YES to remove draft notices
+
+================================================================
+G — RELEASE
+================================================================
+#584 not merged
+No protected SQL on Production
+No new Staging logins, secrets, Production testwrites, or payments
+Ordinary app code for GP already LIVE via #619
+This V11 job: Staging Core SQL only + RESULT docs; no writer flag PR
+
+Production Vercel (team_JX0k4xOSmGQlKDxDaka9U6PL):
+- prj_tPgcqwgUAAkGvBy802arVXVYf1fv (app.aipify.ai) READY dpl_9kmJRGUuVHGZ1TS68pY7txyPBJQ6 sha 7d2fccab71c64d545ad3bf3fcf57614945363c31
+- prj_rekqU1SLEr3v2ifYuUkQ5d4fKR7j (aipify.ai) READY dpl_Gw4BDpxzYtjyPLp3EtvRtqNT6GaJ sha 7d2fccab71c64d545ad3bf3fcf57614945363c31
+Aliases verified: app.aipify.ai, aipify.ai, www.aipify.ai, super.aipify.ai (verified=true)
+Note: origin/main later SHA 7da25105 may not yet be the listed READY production SHA at RESULT time.
+
+================================================================
+ROLLBACK CONTAINMENT
+================================================================
+No DROP. No history delete.
+Isolation: restore prior complete_growth_partner_public_signup only with named YES (function replace, not DROP).
+Attribution: keep table; EXECUTE remains revoked; flag false = inert.
+Branding: skip reapply; writer flag false.
+Flags untouched.
+
+================================================================
+REMAINING CONCRETE YES (file/hash/env/dependency)
+================================================================
+1. SALES_PARTNER_BRANDING_STAGING_AUTH_E2E_OWNER_YES
+   Dependency: authorized existing Staging operator session (no new users)
+   Goal: save/reload/Platform readback logo/colors/name/support/terms; tenant isolation; fixed Product of Aipify
+   Then optional: SALES_PARTNER_BRANDING_WRITES_ACTIVATED=true Staging only (separate writer YES)
+
+2. SALES_PARTNER_PROGRAM_BRANDING_PRODUCTION_SQL_OWNER_YES
+   File: docs/platform/sql-candidates/sales_partner_program_branding_v1_executable.sql
+   SHA256: 87ab00da14dbcd7efced5ee3fb1bd4318a3802e482958829abf08fd2402eb2cc
+   Env: Production qbcqoixhrvhnuwphefvw
+   Dependency: Staging authenticated branding proof
+
+3. SALES_PARTNER_BRANDING_WRITES_PRODUCTION_OWNER_YES
+   Flag: SALES_PARTNER_BRANDING_WRITES_ACTIVATED Production only after SQL+proof
+
+4. SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PRODUCTION_SQL_OWNER_YES
+   File: supabase/migrations/candidates/20261129180000_sales_partner_product_of_aipify_attribution_persistence_v1.sql
+   SHA256: 006f1c3fe524e5e00b365af5dc54330243eae4101cabcabe306ab9ebc3548fcc
+   Env: Production; never 20261129000000
+   Dependency: Staging table proof (done) + optional app flag YES
+
+5. SALES_PARTNER_PRODUCT_OF_AIPIFY_ATTRIBUTION_PERSISTENCE_ACTIVATED_STAGING_OWNER_YES
+   Flag flip Staging only after authenticated click path without PII
+
+6. GROWTH_PARTNER_EXISTING_APP_ISOLATION_PRODUCTION_SQL_OWNER_YES
+   File: supabase/migrations/candidates/20261129191000_growth_partner_existing_app_tenant_isolation_v1.sql
+   SHA256: b75d68b5c98d409b0e59a18f772e8f8fac4e548d8ae152bcd3733adaa2404c37
+   Env: Production qbcqoixhrvhnuwphefvw
+   Dependency: Staging SQL installed; runtime signup E2E still unproven
+
+7. GROWTH_PARTNER_ISOLATION_SIGNUP_E2E_OWNER_YES
+   Authorized existing APP user (or named test identity) — no invented applications
+
+8. MARKETING_MATERIALS_PRODUCTION_WRITES_OWNER_YES
+9. MARKETING_MATERIALS_PRODUCTION_STORAGE_OWNER_YES
+10. MARKETING_MATERIALS_PUBLIC_EMBED_ACTIVATED
+    Schema SKIP already LIVE Production ledgers 20261129002137 / 20261129002438
+
+11. GLOBAL_EMAIL_STAGING_SEND_OWNER_YES
+    Exact recipient address required (do not guess)
+    Dependency: Agent 3 Core outbox; SELLER_COMM_EMAIL_TRANSPORT_ALLOWED remains false until this YES
+    Production send: separate YES after Staging provider-accept proof (accept ≠ delivered/read)
+
+12. LEGAL_TEXTS_OWNER_YES
+    Remove draft notices only after real texts approved
+    Open: retention days, subprocessors, SLA, refunds, Stripe
+
+13. GP_MOBILE_7_LOCALE_E2E_OWNER_YES optional
+    Desktop EN+NO LIVE proven; mobile + remaining 5 full-page not this job
+
+END OF RESULT
+Not COMPLETE.
