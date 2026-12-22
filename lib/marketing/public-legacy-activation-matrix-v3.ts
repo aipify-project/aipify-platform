@@ -66,7 +66,10 @@ export const PUBLIC_LEGACY_ACTIVATION_MATRIX_V3: readonly LegacyMatrixRow[] = [
   },
   {
     source: "/book-demo",
-    disposition: { action: "already_301", destination: "/", reason: "Not self-serve funnel" },
+    disposition: {
+      action: "keep",
+      reason: "Kompis Bedrift public destination; must not fold into the Kompis Web homepage",
+    },
     localeNote: LEGACY_LOCALE_POLICY,
   },
   {
