@@ -1053,6 +1053,7 @@ export function buildPlatformPortalCustomerDetailLabels(
     productTruthLayersNote: t(`${d}.productTruthLayersNote`),
     truthProductApp: t(`${d}.truthProductApp`),
     truthProductWebsiteKompis: t(`${d}.truthProductWebsiteKompis`),
+    truthProductKompisWeb: t(`${d}.truthProductKompisWeb`),
     truthProductBedrift: t(`${d}.truthProductBedrift`),
     truthProductSalesPartner: t(`${d}.truthProductSalesPartner`),
     truthLayerAgreement: t(`${d}.truthLayerAgreement`),
