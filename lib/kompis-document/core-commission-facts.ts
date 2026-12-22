@@ -101,6 +101,7 @@ const FUTURE_PURCHASE_UNIT_LABELS: Record<string, Record<"day" | "month" | "year
   da: { day: "dage", month: "måneder", year: "år" },
   pl: { day: "dni", month: "miesięcy", year: "lat" },
   uk: { day: "днів", month: "місяців", year: "років" },
+  es: { day: "días", month: "meses", year: "años" },
 };
 
 const FUTURE_PURCHASE_START_LABELS: Record<
@@ -130,6 +131,10 @@ const FUTURE_PURCHASE_START_LABELS: Record<
   uk: {
     established_relation: "встановлених відносин із клієнтом",
     first_qualifying_purchase: "першої кваліфікованої покупки",
+  },
+  es: {
+    established_relation: "la relación establecida con el cliente",
+    first_qualifying_purchase: "la primera compra cualificada",
   },
 };
 

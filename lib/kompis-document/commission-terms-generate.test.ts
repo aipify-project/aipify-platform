@@ -368,6 +368,46 @@ test("future-purchase terms follow the stored published model and never invent a
   assert.match(generated.bodyHtml, /Ordinary renewal/);
 });
 
+test("Spanish generated terms keep future-purchase meaning and do not fall back to English", () => {
+  const unpublished = formatFuturePurchaseTermsSummary(null, "es-ES");
+  assert.match(unpublished, /no hay un modelo publicado/i);
+  assert.doesNotMatch(unpublished, /not published/);
+  assert.doesNotMatch(unpublished, /every later purchase earns/i);
+
+  const published = formatFuturePurchaseTermsSummary(
+    {
+      model: "new_products_and_subscriptions",
+      durationValue: 12,
+      durationUnit: "month",
+      durationStart: "established_relation",
+      durationOpenEnded: false,
+      renewalChoice: "no_renewal_commission",
+      status: "published",
+      policyVersion: "terms_v3",
+      economicActivation: "not_activated",
+      persisted: true,
+    },
+    "es",
+  );
+  assert.match(published, /productos y suscripciones nuevos/i);
+  assert.match(published, /12 meses/);
+  assert.match(published, /relación establecida con el cliente/);
+  assert.doesNotMatch(published, /new products and subscriptions/i);
+  assert.doesNotMatch(published, /\b90 days\b|\b365 days\b/i);
+
+  const generated = generateCommissionTermsDocument({
+    ...baseFacts(),
+    sourceLocale: "es",
+    futurePurchaseSummary: published,
+  });
+  assert.equal(generated.ok, true);
+  if (!generated.ok) return;
+  assert.match(generated.title, /condiciones de vendedor y comisión/i);
+  assert.match(generated.bodyHtml, /productos y suscripciones nuevos/i);
+  assert.match(generated.bodyHtml, /renovación ordinaria/i);
+  assert.doesNotMatch(generated.bodyHtml, /Seller relationship/);
+});
+
 test("paid YES hard-cap accounting rejects overspend", async () => {
   const { assertWithinHardCap, KC_DOC_PAID_TRANSLATION_YES } = await import(
     "./paid-translation-yes"

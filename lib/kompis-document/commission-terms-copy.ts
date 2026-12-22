@@ -3,7 +3,7 @@
  * Generated prose follows the document language. Never invents rates.
  */
 
-export type CommissionTermsCopyLocale = "en" | "no" | "sv" | "da" | "pl" | "uk";
+export type CommissionTermsCopyLocale = "en" | "no" | "sv" | "da" | "pl" | "uk" | "es";
 
 export type CommissionTermsCopy = {
   title: string;
@@ -512,6 +512,83 @@ const COPY: Record<CommissionTermsCopyLocale, CommissionTermsCopy> = {
     percentOfNet: "{name}: {rate}% налаштованої чистої бази ({trigger})",
     fixedAmount: "{name}: {amount} {currency} фіксована ({trigger})",
   },
+  es: {
+    title: "{company} — condiciones de vendedor y comisión",
+    sellerRelationship: "Relación de vendedor",
+    sellerRelationshipBody:
+      "{company} contrata vendedores independientes a través del programa Aipify Sales Partner para presentar clientes elegibles a los productos configurados.",
+    sellerRelationshipIndependence:
+      "Los vendedores actúan según estas condiciones y los permisos concedidos en el espacio de trabajo del vendedor. Estas condiciones no transfieren la relación laboral.",
+    commission: "Comisión y cualificación",
+    monthlyLead: "Planes mensuales: {rule}",
+    annualLead: "Planes anuales: {rule}",
+    ratesLead: "Tarifas configuradas (solo desde la configuración de comisión del producto): {rates}",
+    freeTrialUnknown:
+      "El registro gratuito o los periodos de prueba siguen las reglas configuradas del producto y no crean comisión salvo que esas reglas los cualifiquen de forma explícita.",
+    freeTrialMayQualify:
+      "El registro gratuito o los periodos de prueba pueden cualificar solo cuando las reglas configuradas del producto lo indican.",
+    freeTrialDoesNotQualify:
+      "El registro gratuito y los periodos de prueba no cualifican para comisión.",
+    renewalOneTime:
+      "No se paga comisión de renovación ordinaria cuando las reglas configuradas del producto especifican solo una comisión única.",
+    renewalFollowsRules:
+      "La comisión de renovación sigue las reglas configuradas del producto para cada intervalo de facturación.",
+    renewalUnknown:
+      "La comisión de renovación sigue las reglas configuradas del producto; este documento no inventa importes de renovación.",
+    futurePurchaseNotConfigured:
+      "No hay un modelo publicado de comisión por compras futuras para este programa. Sigue vigente la política de comisión ya aprobada. La atribución del cliente por sí sola no genera comisión en cada compra posterior.",
+    futurePurchaseInvalid:
+      "La política guardada de compras futuras no es válida. Los nuevos derechos de comisión futura permanecen cerrados hasta que se publique un modelo válido.",
+    futurePurchaseDraft:
+      "Hay un modelo de compras futuras guardado como borrador y aún no publicado. Las condiciones ya aprobadas no cambian.",
+    futurePurchaseFirstOnly:
+      "Modelo publicado: solo la primera compra cualificada. Las compras independientes posteriores y las renovaciones ordinarias no generan una comisión nueva.",
+    futurePurchaseNewProducts:
+      "Modelo publicado: productos y suscripciones nuevos. La atribución original del cliente puede usarse en compras cualificadas posteriores de productos independientes nuevos. Una renovación ordinaria o una recompra del mismo producto no genera una comisión nueva.",
+    futurePurchaseAllQualifying:
+      "Modelo publicado: todas las compras cualificadas, mientras la atribución y las demás condiciones publicadas sigan vigentes. Esto no crea comisión en cada factura.",
+    futurePurchaseLinkOnly:
+      "Modelo publicado: solo compras mediante un enlace de vendedor válido. La atribución histórica del cliente por sí sola no genera comisión en una compra directa.",
+    futurePurchaseDuration:
+      "Duración publicada de la atribución del cliente para compras posteriores: {value} {unit} desde {start}.",
+    futurePurchaseDurationMissing:
+      "La duración de la atribución del cliente para compras posteriores no está publicada. La ventana de referencia es un periodo aparte.",
+    futurePurchaseDurationOpenEnded:
+      "La atribución publicada del cliente para compras posteriores permanece abierta sin fecha de fin.",
+    settlement: "Liquidación y pagos",
+    payoutMissing:
+      "Los plazos y métodos de pago siguen la configuración de liquidación de la empresa en Aipify Core. Faltan ajustes de pago que deben completarse antes de pagar a los vendedores.",
+    paidBy: "La comisión la paga {paying} según la configuración de liquidación verificada.",
+    refunds: "Reembolsos y cancelaciones",
+    refundMissing:
+      "Si un pedido cualificado se reembolsa o cancela según las reglas del producto y de liquidación, la comisión relacionada puede ajustarse o retenerse según lo configurado. Los plazos exactos de reembolso proceden de los ajustes comerciales, no solo de este texto.",
+    marketing: "Reglas de marketing",
+    marketingApproval:
+      "Los vendedores deben usar afirmaciones veraces, respetar las reglas de marca y publicidad, y no presentar los borradores generados por Aipify como asesoramiento jurídico certificado.",
+    marketingMaterials:
+      "Los materiales de marketing siguen sujetos a la aprobación de la empresa cuando el programa lo exige.",
+    termination: "Terminación",
+    terminationBody:
+      "Cualquiera de las partes puede terminar la relación de vendedor según las reglas del programa. La comisión cualificada pendiente sigue la configuración de liquidación vigente en el momento de la terminación.",
+    other: "Condiciones específicas de la empresa",
+    otherBody:
+      "Estas condiciones pertenecen a la empresa. Las tarifas, los disparadores de cualificación y los pagos siguen controlados por la configuración de producto y liquidación en Aipify; este documento no es un motor de cálculo.",
+    otherReview:
+      "Una persona cualificada debe revisar el documento antes de publicarlo. Los borradores generados nunca se publican de forma automática.",
+    monthlyRule:
+      "La comisión pasa a ser elegible después del segundo pago mensual ordinario correcto de la suscripción. El primer pago mensual confirmado solo registra una cualificación pendiente.",
+    annualRule:
+      "La comisión pasa a ser elegible después del primer pago anual correcto de la suscripción.",
+    defaultPayout:
+      "Los pagos siguen los ajustes de liquidación configurados de la empresa en Aipify Core (pago manual salvo otra configuración).",
+    defaultRefund:
+      "Los reembolsos, contracargos y cancelaciones reclasifican la comisión relacionada según las reglas de liquidación de Core; se conserva el historial.",
+    triggerFirst: "primer pago confirmado",
+    triggerSecond: "segundo periodo pagado distinto",
+    triggerEvery: "cada pago cualificado",
+    percentOfNet: "{name}: {rate}% de la base neta configurada ({trigger})",
+    fixedAmount: "{name}: {amount} {currency} fijo ({trigger})",
+  },
 };
 
 export function normalizeCommissionTermsCopyLocale(
@@ -520,7 +597,15 @@ export function normalizeCommissionTermsCopyLocale(
   const raw = (locale ?? "en").trim().toLowerCase();
   const base = raw.split("-")[0] ?? "en";
   if (base === "nb" || base === "nn") return "no";
-  if (base === "en" || base === "no" || base === "sv" || base === "da" || base === "pl" || base === "uk") {
+  if (
+    base === "en" ||
+    base === "no" ||
+    base === "sv" ||
+    base === "da" ||
+    base === "pl" ||
+    base === "uk" ||
+    base === "es"
+  ) {
     return base;
   }
   return "en";
