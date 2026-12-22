@@ -17,6 +17,8 @@ export function buildSupportAssistantLabels(t: Translator): SupportAssistantLabe
     relatedTitle: t(`${p}.relatedTitle`),
     stillNeedHelp: t(`${p}.stillNeedHelp`),
     createSupportRequest: t(`${p}.createSupportRequest`),
+    searchError: t("customerApp.supportAssistantActions.searchError"),
+    escalateError: t("customerApp.supportAssistantActions.escalateError"),
     noResults: t(`${p}.noResults`),
     principle: t(`${p}.principle`),
     suggested: {

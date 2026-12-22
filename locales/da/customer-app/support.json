@@ -25,5 +25,13 @@
     "askError": "Medarbejderspørgsmålet kunne ikke besvares. Prøv igen.",
     "searchError": "Medarbejderviden kunne ikke søges. Prøv igen.",
     "approveError": "Videnspunktet kunne ikke godkendes. Prøv igen."
+  },
+  "supportRequestActions": {
+    "closeError": "Sagen kunne ikke lukkes. Prøv igen.",
+    "reopenError": "Sagen kunne ikke genåbnes. Prøv igen."
+  },
+  "supportAssistantActions": {
+    "searchError": "Hjælpen kunne ikke søges. Prøv igen.",
+    "escalateError": "Kundeservicesagen kunne ikke forberedes. Prøv igen."
   }
 }

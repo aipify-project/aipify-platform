@@ -25,5 +25,13 @@
     "askError": "The employee question could not be answered. Try again.",
     "searchError": "Employee knowledge could not be searched. Try again.",
     "approveError": "The knowledge item could not be approved. Try again."
+  },
+  "supportRequestActions": {
+    "closeError": "The case could not be closed. Try again.",
+    "reopenError": "The case could not be reopened. Try again."
+  },
+  "supportAssistantActions": {
+    "searchError": "Support help could not be searched. Try again.",
+    "escalateError": "The customer service case could not be prepared. Try again."
   }
 }

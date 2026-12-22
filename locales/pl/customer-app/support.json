@@ -25,5 +25,13 @@
     "askError": "Nie udało się odpowiedzieć na pytanie pracownika. Spróbuj ponownie.",
     "searchError": "Nie udało się przeszukać wiedzy pracowników. Spróbuj ponownie.",
     "approveError": "Nie udało się zatwierdzić elementu wiedzy. Spróbuj ponownie."
+  },
+  "supportRequestActions": {
+    "closeError": "Nie udało się zamknąć sprawy. Spróbuj ponownie.",
+    "reopenError": "Nie udało się ponownie otworzyć sprawy. Spróbuj ponownie."
+  },
+  "supportAssistantActions": {
+    "searchError": "Nie udało się przeszukać pomocy. Spróbuj ponownie.",
+    "escalateError": "Nie udało się przygotować sprawy obsługi klienta. Spróbuj ponownie."
   }
 }

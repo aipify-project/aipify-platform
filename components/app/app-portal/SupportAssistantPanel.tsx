@@ -19,21 +19,30 @@ export function SupportAssistantPanel({ labels }: Props) {
   const [articles, setArticles] = useState<SupportAssistantArticle[]>([]);
   const [selected, setSelected] = useState<SupportAssistantArticle | null>(null);
   const [escalating, setEscalating] = useState(false);
+  const [searchFailed, setSearchFailed] = useState(false);
+  const [escalateFailed, setEscalateFailed] = useState(false);
 
   const search = useCallback(async (q: string, articleId?: string) => {
     setLoading(true);
+    setSearchFailed(false);
     const params = new URLSearchParams();
     if (articleId) params.set("article_id", articleId);
     else if (q.trim()) params.set("q", q.trim());
     const res = await fetch(`/api/aipify/support-assistant/search?${params}`);
-    if (res.ok) {
-      const parsed = parseSupportAssistantSearch(await res.json());
-      setArticles(parsed.articles);
-      if (articleId) {
-        setSelected(parsed.articles[0] ?? null);
-      } else if (parsed.articles.length === 1 && q.trim()) {
-        setSelected(parsed.articles[0]);
-      }
+    if (!res.ok) {
+      setArticles([]);
+      setSelected(null);
+      setSearchFailed(true);
+      setLoading(false);
+      setInitialLoading(false);
+      return;
+    }
+    const parsed = parseSupportAssistantSearch(await res.json());
+    setArticles(parsed.articles);
+    if (articleId) {
+      setSelected(parsed.articles[0] ?? null);
+    } else if (parsed.articles.length === 1 && q.trim()) {
+      setSelected(parsed.articles[0]);
     }
     setLoading(false);
     setInitialLoading(false);
@@ -58,6 +67,7 @@ export function SupportAssistantPanel({ labels }: Props) {
   async function escalate() {
     if (!selected) return;
     setEscalating(true);
+    setEscalateFailed(false);
     const res = await fetch("/api/aipify/support-assistant/context", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -72,7 +82,9 @@ export function SupportAssistantPanel({ labels }: Props) {
       const ctx = await res.json();
       sessionStorage.setItem(SUPPORT_ASSISTANT_CONTEXT_STORAGE_KEY, JSON.stringify(ctx));
       window.location.href = "/app/support/requests?from=assistant";
+      return;
     }
+    setEscalateFailed(true);
     setEscalating(false);
   }
 
@@ -135,6 +147,10 @@ export function SupportAssistantPanel({ labels }: Props) {
         </div>
       ) : null}
 
+      {searchFailed ? (
+        <p className="text-center text-sm text-rose-700" role="alert">{labels.searchError}</p>
+      ) : null}
+
       {selected ? (
         <AnswerPanel article={selected} labels={labels} onRelated={(id) => void openArticle(id)} />
       ) : null}
@@ -155,7 +171,7 @@ export function SupportAssistantPanel({ labels }: Props) {
         </section>
       ) : null}
 
-      {!loading && query && articles.length === 0 ? (
+      {!loading && !searchFailed && query && articles.length === 0 ? (
         <p className="text-center text-sm text-slate-600">{labels.noResults}</p>
       ) : null}
 
@@ -170,6 +186,9 @@ export function SupportAssistantPanel({ labels }: Props) {
           >
             {labels.createSupportRequest}
           </button>
+          {escalateFailed ? (
+            <p className="mt-3 text-sm text-rose-700" role="alert">{labels.escalateError}</p>
+          ) : null}
         </section>
       ) : null}
 

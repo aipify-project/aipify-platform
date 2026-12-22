@@ -232,12 +232,22 @@ Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Kn
 Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale. Support request context with an unmatched requested locale also delivered.
 Support request create context falls an unmatched requested locale back to the session locale. Global Language Center active locales and Language Center return stable codes instead of raw English failure text.
 
-ORDINARY CONTINUATION AFTER #1493
-Business DNA and Employee Knowledge APIs return stable codes instead of raw database or English failure text.
-Business DNA knowledge and templates fall an unmatched requested locale back to the session locale.
-Business DNA and Employee Knowledge panels show localized load, save, import, approve, ask, search, and email-draft failures, and they do not report success when a write fails.
-APP i18n release against origin/main d9bfc2198: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
-#1493 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
+#1500 LIVE
+Merge 61d59d2aad2bfbc6de4f79ccf9b27f6e683de64c is contained in later Production-ready main SHA 39244ef66f56b9728d5cc0f5cd4115b5f21ddb5d.
+The #1500 merge deploy completed on both Vercel projects: aipify-platform Ready dpl_2RjGu69RzBoCHaPjmQHUiy8W7LmF aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_DKWNX44gZmsAjDTV9ViwrCdFhd9N aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+A later successor SHA is currently aliased: aipify-platform Ready dpl_G6nDgtFt5jLP4aMYp9xL8AqbJjLQ aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_CMtjFsEx57wCLL1FeWAuTg6UQ6jt aliased aipify.ai, www.aipify.ai, and super.aipify.ai. Merge 61d59d2aa is contained in that successor SHA 39244ef66f56b9728d5cc0f5cd4115b5f21ddb5d.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai and guest-reply 200. Knowledge Center list 401; Business DNA and Employee Knowledge 401; Knowledge Center, Business DNA, and Employee Knowledge 307 to login.
+Authenticated free APP Production at /app/support/knowledge loaded 3 published articles. Swedish and English fallbacks stayed marked with original language. Norsk selected; search for integration returned the matching English article with the missing-translation mark. Opening that article kept Norwegian chrome and Originalspråk: en. An unmatched requested locale fell back to the session locale. The same Knowledge Center list, unmatched locale fallback, and marked English article were reconfirmed on the later successor aliases.
+Business DNA knowledge and templates with an unmatched requested locale delivered. Business DNA profile returned membership_missing for this personal account. Employee Knowledge returned has_customer false. Business DNA and Employee Knowledge settings redirected this personal account to the personal workspace, so those admin failure panels were not reachable on this session.
+Business DNA and Employee Knowledge APIs return stable codes instead of raw database or English failure text. Business DNA knowledge and templates fall an unmatched requested locale back to the session locale. Business DNA and Employee Knowledge panels show localized load, save, import, approve, ask, search, and email-draft failures, and they do not report success when a write fails.
+Global Language Center active locales remain source bootstrap_fallback with dynamic_catalog false and 7 locales.
+
+ORDINARY CONTINUATION AFTER #1500
+Support request close and reopen return stable update_failed and reopen_failed codes instead of create_failed. The case detail panel shows localized close and reopen failures and does not report success when those writes fail.
+Support assistant search and escalate show localized failures when those reads or writes fail.
+Seller support request list returns stable codes instead of hardcoded Norwegian failure text.
+APP i18n release against origin/main 39244ef66: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
+#1500 Production LIVE is recorded above. This continuation is not itself LIVE until a later merge.
 
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.

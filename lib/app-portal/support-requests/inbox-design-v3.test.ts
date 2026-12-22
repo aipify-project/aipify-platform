@@ -27,6 +27,14 @@ function loadPortal(locale: string) {
   };
 }
 
+function loadSupport(locale: string) {
+  return JSON.parse(
+    readFileSync(join(root, `locales/${locale}/customer-app/support.json`), "utf8"),
+  ) as {
+    supportRequestActions: { closeError: string; reopenError: string };
+  };
+}
+
 const forbiddenEnInNo = [
   "Support Request Center",
   "Search & filters",
@@ -55,9 +63,11 @@ const forbiddenEnInNo = [
 }
 
 for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
+  const support = loadSupport(locale);
   const dict = {
     customerApp: {
       portalStructure: loadPortal(locale).portalStructure,
+      supportRequestActions: support.supportRequestActions,
     },
   };
   const labels = buildSupportRequestsLabels(createTranslator(dict));
@@ -68,6 +78,8 @@ for (const locale of ["en", "no", "sv", "da", "pl", "uk", "es"]) {
   assert.ok(labels.askKompis.length > 2, locale);
   assert.ok(labels.detail.sendReply.length > 2, locale);
   assert.ok(labels.form.submit.length > 2, locale);
+  assert.equal(labels.detail.closeError, support.supportRequestActions.closeError, locale);
+  assert.equal(labels.detail.reopenError, support.supportRequestActions.reopenError, locale);
   assert.equal(labels.statuses.open.length > 0, true, locale);
 }
 
