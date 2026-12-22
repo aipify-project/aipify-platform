@@ -24,6 +24,7 @@ import {
   cspProductDisplayNameMap,
   getLocalizedCspCatalogProducts,
 } from "@/lib/certified-sales-partner/product-catalog-display";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { ACADEMY_VISIBLE_PRODUCT_TABS } from "@/lib/certified-sales-partner/academy/product-presentation";
 import { fillAcademyTemplate } from "@/lib/certified-sales-partner/academy/fill-template";
 import {
@@ -1218,7 +1219,7 @@ export function CertifiedSalesPartnerSalesPanel({
                   <option value="all">{labels.productFilterAll}</option>
                   {productKeys.map((key) => (
                     <option key={key} value={key}>
-                      {names[key] ?? cspProductDisplayName(key, locale) ?? labels.unknownProduct}
+                      {names[key] ?? sellerRegisterProductDisplayName(key, locale, labels.unknownProduct)}
                     </option>
                   ))}
                 </select>
@@ -1311,7 +1312,9 @@ export function CertifiedSalesPartnerSalesPanel({
                   return (
                     <tr key={row.id ?? index}>
                       <td className={TD}>
-                        {(row.productKey && (names[row.productKey] ?? cspProductDisplayName(row.productKey, locale))) ||
+                        {(row.productKey &&
+                          (names[row.productKey] ??
+                            sellerRegisterProductDisplayName(row.productKey, locale, labels.unknownProduct))) ||
                           labels.unknownProduct}
                       </td>
                       <td className={TD}>

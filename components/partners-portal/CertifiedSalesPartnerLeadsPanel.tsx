@@ -1,10 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  cspProductDisplayName,
-  cspProductDisplayNameMap,
-} from "@/lib/certified-sales-partner/product-catalog-display";
+import { cspProductDisplayNameMap } from "@/lib/certified-sales-partner/product-catalog-display";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import {
   CSP_LEAD_STAGES,
   deriveCspLeadStage,
@@ -187,7 +185,7 @@ export function CertifiedSalesPartnerLeadsPanel({
                   <option value="all">{labels.productFilterAll ?? labels.filterAll}</option>
                   {productKeys.map((key) => (
                     <option key={key} value={key}>
-                      {productNames[key] ?? cspProductDisplayName(key, locale) ?? labels.unknownProduct}
+                      {productNames[key] ?? sellerRegisterProductDisplayName(key, locale, labels.unknownProduct)}
                     </option>
                   ))}
                 </select>
@@ -263,7 +261,8 @@ export function CertifiedSalesPartnerLeadsPanel({
                           <td className={TD}>
                             {row.productKey ? (
                               <>
-                                {productNames[row.productKey] ?? cspProductDisplayName(row.productKey, locale) ?? labels.unknownProduct}
+                                {productNames[row.productKey] ??
+                                  sellerRegisterProductDisplayName(row.productKey, locale, labels.unknownProduct)}
                                 {row.saleStatus ? (
                                   <span className="block text-xs text-[color:var(--aipify-text-muted)]">
                                     {lookup(labels.saleStatus, row.saleStatus)}

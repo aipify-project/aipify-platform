@@ -427,6 +427,22 @@ assert.match(
   read("components/platform/sellers/CertifiedSellersOpsPanel.tsx"),
   /l\.saleStatusLabels\[str\(r\.status\)\] \?\? l\.saleStatusLabels\.unknown/,
 );
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerLeadsPanel.tsx"),
+  /sellerRegisterProductDisplayName\(\s*row\.productKey,\s*locale,\s*labels\.unknownProduct/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerCustomersPanel.tsx"),
+  /sellerRegisterProductDisplayName\(\s*row\.productKey,\s*locale,\s*labels\.unknownProduct/,
+);
+assert.match(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /sellerRegisterProductDisplayName\(\s*row\.productKey,\s*locale,\s*labels\.unknownProduct/,
+);
+assert.doesNotMatch(
+  read("lib/sales-partner-commercial-product/seller-sales-products.ts"),
+  /productKey\.replace\(\/_\/g, " "\)/,
+);
 assert.match(salesLayoutDenied, /SellerAppDeniedNotice/);
 assert.doesNotMatch(salesLayoutDenied, /AipifySystemNotice/);
 const sellerDeniedNotice = read("components/app/sales-partner-commercial/SellerAppDeniedNotice.tsx");

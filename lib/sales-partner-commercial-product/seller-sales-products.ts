@@ -9,6 +9,7 @@ import {
 } from "@/lib/certified-sales-partner/attribution-policy";
 import { cspProductDisplayNameForLocale } from "@/lib/certified-sales-partner/product-catalog-display";
 import { matchCustomerActiveLocale } from "@/lib/i18n/customer-active-locale-registry";
+import { sellerRegisterProductDisplayName } from "@/lib/marketing-materials/product-names";
 import { CANONICAL_PRODUCT_REGISTRY } from "@/lib/product-catalog/registry";
 import type { ProductCatalogLocaleCode } from "@/lib/product-catalog/types";
 import {
@@ -140,14 +141,11 @@ export function resolveSellerFamilyTitle(
   const catalogName = cspProductDisplayNameForLocale(productKey, locale);
   if (catalogName) return catalogName;
   const entry = CANONICAL_PRODUCT_REGISTRY.find((row) => row.productKey === productKey);
-  if (!entry) {
-    return productKey.replace(/_/g, " ");
-  }
   const code = matchCustomerActiveLocale(locale);
-  if (!code) return productKey.replace(/_/g, " ");
-  const localized = entry.copy[code as ProductCatalogLocaleCode]?.title?.trim();
+  const localized = code ? entry?.copy[code as ProductCatalogLocaleCode]?.title?.trim() : "";
   if (localized) return localized;
-  return productKey.replace(/_/g, " ");
+  if (code || !locale.trim()) return sellerRegisterProductDisplayName(productKey, locale);
+  return sellerRegisterProductDisplayName("unknown", locale);
 }
 
 function parseBillingInterval(productId: string): "month" | "year" | "one_time" | null {
