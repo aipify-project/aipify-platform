@@ -348,6 +348,8 @@
     "sellerPanelTitle": "Panel de vendedor",
     "sellerPanelDescription": "Resumen de ventas registradas y comisiones del panel de vendedor.",
     "openSellerPanel": "Abrir panel de vendedor",
+    "salesPartnerSummaryDescription": "Resumen de ventas registradas y comisiones de Sales Partner.",
+    "openSalesPartner": "Abrir Sales Partner",
     "recruiter": "Empresa reclutadora",
     "certification": "Certificación",
     "certificationComplete": "Completada",

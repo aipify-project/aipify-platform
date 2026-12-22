@@ -348,6 +348,8 @@
     "sellerPanelTitle": "Säljarpanel",
     "sellerPanelDescription": "Registrerad försäljning och provision från säljarpanelen.",
     "openSellerPanel": "Öppna säljarpanel",
+    "salesPartnerSummaryDescription": "Registrerad försäljning och provision från Sales Partner.",
+    "openSalesPartner": "Öppna Sales Partner",
     "recruiter": "Rekryterande företag",
     "certification": "Certifiering",
     "certificationComplete": "Slutförd",
