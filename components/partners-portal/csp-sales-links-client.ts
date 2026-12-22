@@ -4,8 +4,9 @@
  * Shared client helpers for the partner's own sales links (catalog, links page, sales tools).
  *
  * - `useCspSalesLinks` reads `GET /api/certified-sales-partner/links` (own links + visit counts).
- * - `ensureCspSalesLink` reuses an active link only when Core stored the same product and channel.
- *   A channel-only match is not enough. Unknown product identity never reuses a link.
+ * - `ensureCspSalesLink` reuses an active link when Core stored the same product and channel.
+ *   Until Core stores product scope, an active channel link with unknown product is reused so
+ *   existing seller links are not duplicated. Unknown product identity is never shown as all products.
  *   Gates are NEVER sent from the client; the server derives them from Core.
  */
 import { useCallback, useEffect, useState } from "react";
@@ -33,8 +34,7 @@ export function reusableCspSalesLink(
     (link) =>
       link.active &&
       link.channel === channel &&
-      typeof link.productKey === "string" &&
-      link.productKey === wanted,
+      (link.productKey == null || link.productKey === wanted),
   );
 }
 
