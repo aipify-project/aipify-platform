@@ -206,7 +206,7 @@ PROGRESS_EXAM_FAIL_PASS_AND_STATS=BLOCKED
 CERTIFICATE_AND_HISTORICAL_DATA_PRESERVED=PASS on readonly counts; authenticated regression unverified
 AUTHENTICATED_STAGING_E2E=BLOCKED
 AUTHENTICATED_PRODUCTION_READONLY=BLOCKED, /app/academy/studio still resolves to the personal workspace
-ORDINARY_CODE_LIVE=true for this V2 design addendum on Production aliases currently Ready at f8e4a193f24b03d9be4278a52f7710f0b04eb981, which contains merge dc2403f8a02714956f7f6540bbce491d46b6f8ed
+ORDINARY_CODE_LIVE=true for this V2 design addendum on Production aliases currently Ready at d9bfc21988f9fd1987afc701351c73901661f26c, which contains merge dc2403f8a02714956f7f6540bbce491d46b6f8ed
 PROTECTED_APPROVAL_PENDING=true for Production course-cover pack and Staging progress updated_at pack
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
@@ -233,12 +233,13 @@ Design changes:
 Verification:
   Design PR https://github.com/aipify-project/aipify-platform/pull/1461 merged as dc2403f8a02714956f7f6540bbce491d46b6f8ed
   Prior LIVE stamp PR https://github.com/aipify-project/aipify-platform/pull/1488 merged as 8fb144fc504fafd57a8909153f45a972a47c1366
-  Current origin/main at this stamp: f8e4a193f24b03d9be4278a52f7710f0b04eb981
-  Production LIVE at this stamp: f8e4a193f24b03d9be4278a52f7710f0b04eb981
-    aipify-platform Ready dpl_Ab3yN7NVzHXCQ53LEdJM5yzJmEhT alias https://app.aipify.ai
-    aipify-platform-iz5z Ready dpl_2dMaakSWwDoKcqFCkNbbHb6CU2VQ aliases https://aipify.ai and https://www.aipify.ai
+  Prior LIVE stamp PR https://github.com/aipify-project/aipify-platform/pull/1496 merged as 995e2a99602bf41c367bac6e98a0791c4e9e6b4c
+  Current origin/main at this stamp: d9bfc21988f9fd1987afc701351c73901661f26c
+  Production LIVE at this stamp: d9bfc21988f9fd1987afc701351c73901661f26c
+    aipify-platform Ready dpl_EpcsDTVdxfan4jghVPdeE84j86Fx alias https://app.aipify.ai
+    aipify-platform-iz5z Ready dpl_73WU4QqWLfw5G4XVjkBNkCbSe62m aliases https://aipify.ai and https://www.aipify.ai
     login HTML data-dpl-id matched those Ready deploys
-    GitHub Production deployments 8758284526 and 8758302641
+    GitHub Production deployments 8759041153 and 8759028523
     design merge dc2403f8a is an ancestor of current origin/main
     stamp rechecked 22.12.2026 against the Ready aliases serving this SHA
   Unauth Production participants GET, certificates GET, overview GET, and cover POST remain 401
