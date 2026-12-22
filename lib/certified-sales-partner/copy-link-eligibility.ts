@@ -124,3 +124,21 @@ export function evaluateCspCopyLinkEligibility(
     certificationHref: reason === "not_certified" ? certificationHref : null,
   };
 }
+
+/**
+ * First published product whose copy-link gates currently pass.
+ * Core lists published products by product_key, so the first listed product
+ * is not necessarily the certified one.
+ */
+export function firstEligibleCspSalesProductKey(
+  overview: CspParsedOverview,
+): string | null {
+  for (const product of overview.products) {
+    const productKey = product.productKey?.trim();
+    if (!productKey) continue;
+    if (evaluateCspCopyLinkEligibility(overview, productKey).allowed) {
+      return productKey;
+    }
+  }
+  return null;
+}
