@@ -980,7 +980,45 @@
       "reportProducts": "Results by product",
       "reportRefunds": "Refunds and exceptions",
       "kpiUnverifiedValue": "Unverified",
-      "kpiPlaceholderNote": "Unverified placeholder — not a confirmed balance"
+      "kpiPlaceholderNote": "Unverified placeholder — not a confirmed balance",
+      "sellerCommissionRow": {
+        "productUnavailable": "Product is not stored on this commission",
+        "intervalUnavailable": "Billing interval is not stored on this commission",
+        "dateUnavailable": "Date unavailable",
+        "statusUnknown": "Status unknown",
+        "eventKindUnknown": "Sale event unknown",
+        "statuses": {
+          "registered": "Registered",
+          "pending_qualification": "Awaiting qualification",
+          "awaiting_qualification": "Awaiting qualification",
+          "earned": "Earned",
+          "approved_for_payout": "Approved for payout",
+          "queued_for_payout": "Queued for payout",
+          "paid": "Paid",
+          "reversed": "Reversed",
+          "rejected": "Rejected"
+        },
+        "eventKinds": {
+          "order_paid": "Paid order",
+          "order_refunded": "Refunded order",
+          "order_cancelled": "Cancelled order",
+          "order_partial_refund": "Partial refund",
+          "subscription_invoice_paid": "Paid subscription invoice",
+          "chargeback": "Chargeback"
+        },
+        "settlementStatuses": {
+          "ready": "Ready for payout",
+          "recorded": "Recorded",
+          "in_progress": "In progress",
+          "approved_for_payout": "Approved for payout",
+          "paid": "Paid",
+          "confirmed": "Confirmed",
+          "on_hold": "On hold",
+          "missing_payout_info": "Payout details missing",
+          "void": "Voided",
+          "payout_exception": "Payout exception"
+        }
+      }
     },
     "commissionRule": {
       "title": "Commission rules",

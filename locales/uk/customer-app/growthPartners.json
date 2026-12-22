@@ -555,7 +555,45 @@
       "reportProducts": "Результати за продуктом",
       "reportRefunds": "Повернення та винятки",
       "kpiUnverifiedValue": "Не перевірено",
-      "kpiPlaceholderNote": "Неперевірений заповнювач — не підтверджений баланс"
+      "kpiPlaceholderNote": "Неперевірений заповнювач — не підтверджений баланс",
+      "sellerCommissionRow": {
+        "productUnavailable": "Продукт не збережено в цій комісії",
+        "intervalUnavailable": "Платіжний період не збережено в цій комісії",
+        "dateUnavailable": "Дата недоступна",
+        "statusUnknown": "Статус невідомий",
+        "eventKindUnknown": "Подія продажу невідома",
+        "statuses": {
+          "registered": "Зареєстровано",
+          "pending_qualification": "Очікує кваліфікації",
+          "awaiting_qualification": "Очікує кваліфікації",
+          "earned": "Нараховано",
+          "approved_for_payout": "Схвалено до виплати",
+          "queued_for_payout": "У черзі на виплату",
+          "paid": "Виплачено",
+          "reversed": "Скасовано",
+          "rejected": "Відхилено"
+        },
+        "eventKinds": {
+          "order_paid": "Оплачене замовлення",
+          "order_refunded": "Повернене замовлення",
+          "order_cancelled": "Скасоване замовлення",
+          "order_partial_refund": "Часткове повернення",
+          "subscription_invoice_paid": "Оплачений рахунок за підписку",
+          "chargeback": "Повернення платежу"
+        },
+        "settlementStatuses": {
+          "ready": "Готово до виплати",
+          "recorded": "Записано",
+          "in_progress": "В процесі",
+          "approved_for_payout": "Схвалено до виплати",
+          "paid": "Виплачено",
+          "confirmed": "Підтверджено",
+          "on_hold": "Призупинено",
+          "missing_payout_info": "Відсутні дані для виплати",
+          "void": "Анульовано",
+          "payout_exception": "Виняток виплати"
+        }
+      }
     },
     "commissionRule": {
       "title": "Правила комісії",
