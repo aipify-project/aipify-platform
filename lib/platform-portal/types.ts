@@ -433,6 +433,7 @@ export type PlatformPortalCustomerDetailLabels = {
   productTruthLayersNote: string;
   truthProductApp: string;
   truthProductWebsiteKompis: string;
+  truthProductKompisWeb: string;
   truthProductBedrift: string;
   truthProductSalesPartner: string;
   truthLayerAgreement: string;
