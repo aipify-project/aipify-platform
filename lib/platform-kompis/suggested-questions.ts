@@ -47,6 +47,10 @@ type SuggestionLabels = {
   suggestionAppSalesPartnerRecruit: string;
   suggestionAppSalesPartnerCommissions: string;
   suggestionAppSalesPartnerResults: string;
+  suggestionAppSalesPartnerCampaignTop: string;
+  suggestionAppSalesPartnerCampaignProducts: string;
+  suggestionAppSalesPartnerCampaignLinkedIn: string;
+  suggestionAppSalesPartnerCampaignImprove: string;
   suggestionPlatformSellers: string;
   suggestionPlatformOperations: string;
   suggestionPlatformOrgManage: string;
@@ -131,6 +135,21 @@ export function buildPlatformKompisSuggestedQuestions(
       ];
     }
     return publicCards;
+  }
+
+  const campaignPath = pageContext.pathname.toLowerCase();
+  if (
+    workspace !== "public" &&
+    (campaignPath.includes("/sales-partner/links") ||
+      campaignPath.includes("/growth-partner/links") ||
+      campaignPath.includes("/partners/referrals/links"))
+  ) {
+    return [
+      { id: "campaign-top", prompt: labels.suggestionAppSalesPartnerCampaignTop },
+      { id: "campaign-products", prompt: labels.suggestionAppSalesPartnerCampaignProducts },
+      { id: "campaign-linkedin", prompt: labels.suggestionAppSalesPartnerCampaignLinkedIn },
+      { id: "campaign-improve", prompt: labels.suggestionAppSalesPartnerCampaignImprove },
+    ];
   }
 
   if (workspace === "app") {

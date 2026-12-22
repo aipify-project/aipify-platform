@@ -32,7 +32,7 @@ export const GROWTH_PARTNERS_SELLER_NAV: readonly GrowthPartnersSellerNavItem[] 
   {
     id: "growthPartnersLinks",
     href: `${BASE}/links`,
-    labelKey: "customerApp.portalStructure.nav.growthPartnersLinks",
+    labelKey: "customerApp.salesPartnerCommercial.approvedSeller.navCampaigns",
   },
   {
     id: "growthPartnersSalesPage",

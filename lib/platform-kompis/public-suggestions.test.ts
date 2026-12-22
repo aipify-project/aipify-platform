@@ -38,6 +38,10 @@ const labels = {
   suggestionAppSalesPartnerRecruit: "How do I recruit sellers?",
   suggestionAppSalesPartnerCommissions: "How do I manage commissions?",
   suggestionAppSalesPartnerResults: "Where do I find my sales results?",
+  suggestionAppSalesPartnerCampaignTop: "Which campaign has given me the most sales?",
+  suggestionAppSalesPartnerCampaignProducts: "Which products can I earn commission on?",
+  suggestionAppSalesPartnerCampaignLinkedIn: "Can you help me with a LinkedIn post?",
+  suggestionAppSalesPartnerCampaignImprove: "How can I improve my campaign?",
   suggestionPlatformSellers: "How do I review seller status and qualification?",
   suggestionPlatformOperations: "Where do I see measured health and deployment evidence?",
   suggestionPlatformOrgManage: "How do I manage customer organizations?",
@@ -148,6 +152,23 @@ assert.deepEqual(
   appSalesQs.map((q) => q.id),
   ["sales-start", "sales-recruit", "sales-commissions", "sales-results"],
 );
+
+const campaignQs = buildPlatformKompisSuggestedQuestions(
+  {
+    pageId: "sales_partner",
+    pathname: "/app/sales-partner/links",
+    moduleId: "sales_partner",
+    surface: "sales_partner",
+    titleKey: null,
+  },
+  labels,
+  "app",
+);
+assert.deepEqual(
+  campaignQs.map((q) => q.id),
+  ["campaign-top", "campaign-products", "campaign-linkedin", "campaign-improve"],
+);
+assert.equal(campaignQs[0]?.prompt, "Which campaign has given me the most sales?");
 
 const sellersQs = buildPlatformKompisSuggestedQuestions(
   {

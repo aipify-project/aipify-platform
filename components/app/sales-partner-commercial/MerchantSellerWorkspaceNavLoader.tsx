@@ -31,7 +31,7 @@ export async function MerchantSellerWorkspaceNavLoader() {
         },
         {
           href: "/app/sales-partner/links",
-          label: t(`${nav}.growthPartnersLinks`),
+          label: t("customerApp.salesPartnerCommercial.approvedSeller.navCampaigns"),
           icon: "links",
         },
         {

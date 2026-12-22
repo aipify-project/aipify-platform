@@ -6,7 +6,7 @@ import { classifyInboundEvent } from "./classify";
 import { CSP_SALES_EMAIL_RETIRED_ENV, CSP_SALES_EMAIL_SQL_CANDIDATE_PATH } from "./contract";
 import { payloadFromReceivedEmail, prepareInboundEvent } from "./prepare-inbound";
 import { htmlToPlainText, messageTextFromReceived } from "./received-email";
-import { buildSalesReferralUrl, publicEmailAvatarUrl, readProfileSignature, resolveSellerCompany } from "./signature";
+import { buildSalesReferralUrl, publicEmailAvatarUrl, readProfileSignature, resolveRecruitingCompany, resolveSellerCompany } from "./signature";
 import { verifyResendSvixSignature } from "./svix";
 import { createReplyToken, hashReplyToken, inspectReplyToken, replyTokenFitsSmtp, replyTokenLocalPart } from "./token";
 import { evaluateCspMarketingSendGate } from "../email-outbound/send-gate";
@@ -190,6 +190,24 @@ test("prepared inbound uses the fetched message and ignores a spoofed webhook se
   assert.equal(htmlToPlainText("<b>Hei</b>").includes("<b>"), false);
   assert.equal(resolveSellerCompany({ legalBusinessName: "Example AS", metadataCompany: "Other" }), "Example AS");
   assert.equal(resolveSellerCompany({ legalBusinessName: "  ", metadataCompany: "" }), "");
+  assert.equal(
+    resolveRecruitingCompany({
+      legalBusinessName: "",
+      metadataCompany: "Ada Seller",
+      displayName: "Ada Seller",
+      branding: "Aipify",
+    }),
+    "Aipify",
+  );
+  assert.equal(
+    resolveRecruitingCompany({
+      legalBusinessName: "Example AS",
+      metadataCompany: "Ada Seller",
+      displayName: "Ada Seller",
+      branding: "Aipify",
+    }),
+    "Example AS",
+  );
 });
 
 test("SQL candidate hash matches the file bytes and does not write commission", () => {

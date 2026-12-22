@@ -90,9 +90,17 @@ export default async function SalesPartnerMessagesPage() {
     );
     const { renderAppSellerSection } = await import("@/lib/app/render-app-seller-section");
     const { buildPartnersPortalMessagesLabels } = await import("@/lib/partners-portal/shell-labels");
+    const locale = await getLocale();
+    const appDict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
+    const tGrowth = createTranslator(appDict);
+    const messagesHelp = tGrowth(
+      "customerApp.salesPartnerCommercial.approvedSeller.messagesKompisHelp",
+    );
     return renderAppSellerSection({
       titleKey: "messagesTitle",
       subtitleKey: "messagesIntro",
+      kompisQuery: messagesHelp,
+      helpText: messagesHelp,
       children: ({ locale, t, tApp }) => {
         const labels = buildPartnersPortalMessagesLabels(t);
         labels.notReadyBody = tApp(

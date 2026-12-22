@@ -11232,7 +11232,11 @@
       "galleryPrev": "Föregående bild",
       "galleryNext": "Nästa bild",
       "companyKnowledgeSource": "Godkänd företagskunskap",
-      "examLockActive": "Kompis är otillgänglig medan den officiella examen pågår."
+      "examLockActive": "Kompis är otillgänglig medan den officiella examen pågår.",
+      "suggestionAppSalesPartnerCampaignTop": "Vilken kampanj har gett mig flest försäljningar?",
+      "suggestionAppSalesPartnerCampaignProducts": "Vilka produkter kan jag tjäna provision på?",
+      "suggestionAppSalesPartnerCampaignLinkedIn": "Kan du hjälpa mig med ett LinkedIn-inlägg?",
+      "suggestionAppSalesPartnerCampaignImprove": "Hur kan jag förbättra min kampanj?"
     },
     "hub": {
       "title": "Plattform {name}",
