@@ -107,7 +107,7 @@ export function PlatformLanguageCenterPanel({ labels, locale }: Props) {
         result?: { status: string };
       };
       if (!res.ok || data.ok === false) {
-        setFlash(data.error ?? labels.error);
+        setFlash(labels.error);
         return;
       }
       if (data.bundle) setState({ kind: "ready", bundle: data.bundle });
