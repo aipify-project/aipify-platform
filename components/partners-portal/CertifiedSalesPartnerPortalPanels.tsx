@@ -49,6 +49,7 @@ import {
 } from "@/lib/certified-sales-partner/social-share";
 import {
   parseCspCustomerRows,
+  sellerListDisplayTimeZone,
   uniqueCspCurrencies,
   uniqueCspProductKeys,
   type CspCustomerRow,
@@ -337,7 +338,7 @@ export function formatDate(
       sellerListDateLocale(locale),
       month
         ? { year: "numeric", month: "long", timeZone: "UTC" }
-        : { dateStyle: "medium", timeZone: "Europe/Oslo" },
+        : { dateStyle: "medium", timeZone: sellerListDisplayTimeZone() },
     ).format(d);
   } catch {
     return emptyFallback;

@@ -190,8 +190,6 @@ export function uniqueCspCurrencies(rows: Array<{ snapshotCurrency: string | nul
   return [...new Set(rows.map((row) => row.snapshotCurrency).filter((key): key is string => Boolean(key)))].sort();
 }
 
-const SELLER_LIST_TIME_ZONE = "Europe/Oslo";
-
 function parseSellerListInstant(iso: string): Date | null {
   const trimmed = iso.trim();
   if (!trimmed) return null;
@@ -203,13 +201,23 @@ function parseSellerListInstant(iso: string): Date | null {
   return Number.isNaN(value.getTime()) ? null : value;
 }
 
-/** Europe/Oslo calendar date for a stored UTC timestamp. Missing or invalid dates stay null. */
-export function cspRowLocalDate(iso: string | null): string | null {
+/** User timezone for seller-list calendar dates. Stored Core time stays UTC. */
+export function sellerListDisplayTimeZone(): string {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone?.trim();
+    return zone || "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+
+/** Calendar date for a stored UTC timestamp in the user timezone. Missing or invalid dates stay null. */
+export function cspRowLocalDate(iso: string | null, timeZone = sellerListDisplayTimeZone()): string | null {
   if (!iso) return null;
   const value = parseSellerListInstant(iso);
   if (!value) return null;
   return new Intl.DateTimeFormat("en-CA", {
-    timeZone: SELLER_LIST_TIME_ZONE,
+    timeZone,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

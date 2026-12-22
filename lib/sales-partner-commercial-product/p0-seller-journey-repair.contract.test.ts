@@ -388,6 +388,14 @@ assert.match(
 );
 assert.match(
   read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
+  /timeZone: sellerListDisplayTimeZone\(\)/,
+);
+assert.match(
+  read("lib/certified-sales-partner/partner-leads-customers.ts"),
+  /resolvedOptions\(\)\.timeZone/,
+);
+assert.doesNotMatch(
+  read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx"),
   /timeZone: "Europe\/Oslo"/,
 );
 assert.doesNotMatch(
