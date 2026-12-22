@@ -10,7 +10,9 @@ const PRODUCT_KEY_ALIASES: Record<string, string> = {
   sales_partner: "sales_partner",
   kompis_web: "kompis_web",
   website_kompis: "kompis_web",
+  kompis_web_extra_domain: "kompis_web",
   kompis_bedrift: "kompis_bedrift",
+  kompis_bedrift_extra_employee: "kompis_bedrift",
   design_pack: "design_pack",
   app_subscription: "app_subscription",
   app_license: "app_subscription",
@@ -32,7 +34,11 @@ export function normalizeDashboardSaleProductKey(raw: string | null | undefined)
   if (!raw) return null;
   const key = raw.trim().toLowerCase();
   if (!key) return null;
-  return PRODUCT_KEY_ALIASES[key] ?? key;
+  if (PRODUCT_KEY_ALIASES[key]) return PRODUCT_KEY_ALIASES[key];
+  if (key.startsWith("kompis_web_")) return "kompis_web";
+  if (key.startsWith("kompis_bedrift_")) return "kompis_bedrift";
+  if (key.startsWith("sales_partner_")) return "sales_partner";
+  return key;
 }
 
 export function localizeDashboardSaleProduct(input: {
