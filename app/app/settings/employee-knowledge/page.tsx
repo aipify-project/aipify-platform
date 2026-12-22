@@ -20,6 +20,7 @@ export default async function EmployeeKnowledgeSettingsPage() {
   const dict = await getCustomerAppDictionaryForSplits(locale, [
     "core",
     "portalStructure",
+    "support",
   ]);
   const t = createTranslator(dict);
   const common = hubCommon(t);

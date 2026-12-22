@@ -11,5 +11,19 @@
     "retry": "Prøv igjen",
     "approveError": "Utkastet kunne ikke godkjennes. Prøv igjen.",
     "sendError": "Svaret kunne ikke sendes. Prøv igjen."
+  },
+  "businessDna": {
+    "loadError": "ForretningsDNA kunne ikke lastes. Prøv igjen.",
+    "retry": "Prøv igjen",
+    "saveError": "ForretningsDNA-profilen kunne ikke lagres. Prøv igjen.",
+    "seedError": "Installasjonsinformasjonen kunne ikke importeres. Prøv igjen.",
+    "approveError": "ForretningsDNA-profilen kunne ikke godkjennes. Prøv igjen.",
+    "emailTestError": "E-postutkastet kunne ikke klargjøres. Prøv igjen."
+  },
+  "employeeKnowledge": {
+    "saveError": "Innstillingene for ansattkunnskap kunne ikke lagres. Prøv igjen.",
+    "askError": "Spørsmålet fra den ansatte kunne ikke besvares. Prøv igjen.",
+    "searchError": "Ansattkunnskap kunne ikke søkes i. Prøv igjen.",
+    "approveError": "Kunnskapspunktet kunne ikke godkjennes. Prøv igjen."
   }
 }

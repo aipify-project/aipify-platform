@@ -12,7 +12,7 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("get_customer_business_dna_center");
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "read_failed" }, { status: 400 });
 
     const center = data as { templates?: unknown[]; template_suggestions?: unknown[] };
     return NextResponse.json({
@@ -20,7 +20,7 @@ export async function GET() {
       suggestions: center.template_suggestions ?? [],
     });
   } catch {
-    return NextResponse.json({ error: "Templates request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
 
@@ -43,16 +43,13 @@ export async function POST(request: Request) {
     };
 
     if (!body.template_name || !body.category || !body.subject || !body.body) {
-      return NextResponse.json(
-        { error: "template_name, category, subject, and body required" },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: "fields_required" }, { status: 400 });
     }
 
     const requestedRaw = typeof body.language === "string" ? body.language.trim() : "";
-    const language = requestedRaw
-      ? matchCustomerActiveLocale(requestedRaw)
-      : matchCustomerActiveLocale(await getLocale());
+    const language =
+      matchCustomerActiveLocale(requestedRaw) ||
+      matchCustomerActiveLocale(await getLocale());
     if (!language) {
       return NextResponse.json({ error: "missing_locale_copy" }, { status: 400 });
     }
@@ -67,9 +64,9 @@ export async function POST(request: Request) {
       p_approved: body.approved ?? false,
     });
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+    if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
     return NextResponse.json({ id: data, created: true });
   } catch {
-    return NextResponse.json({ error: "Template create failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

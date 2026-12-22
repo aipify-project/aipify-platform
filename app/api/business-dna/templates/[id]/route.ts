@@ -19,12 +19,12 @@ export async function PATCH(
       const { data, error } = await supabase.rpc("approve_business_email_template", {
         p_template_id: id,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 400 });
+      if (error) return NextResponse.json({ error: "action_failed" }, { status: 400 });
       return NextResponse.json(data);
     }
 
-    return NextResponse.json({ error: "No supported update" }, { status: 400 });
+    return NextResponse.json({ error: "unsupported_action" }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: "Template update failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }

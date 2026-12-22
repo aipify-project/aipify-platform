@@ -502,8 +502,29 @@ assert.match(supportOperationsTriageRoute, /getLocale/);
 assert.doesNotMatch(supportOperationsTriageRoute, /error\.message/);
 assert.match(businessDnaKnowledgeRoute, /matchCustomerActiveLocale/);
 assert.match(businessDnaKnowledgeRoute, /missing_locale_copy/);
+assert.match(businessDnaKnowledgeRoute, /getLocale/);
+assert.match(
+  businessDnaKnowledgeRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
+assert.doesNotMatch(businessDnaKnowledgeRoute, /error\.message/);
+assert.doesNotMatch(businessDnaKnowledgeRoute, /Knowledge request failed/);
+assert.doesNotMatch(businessDnaKnowledgeRoute, /Knowledge create failed/);
+assert.doesNotMatch(businessDnaKnowledgeRoute, /category, question, and answer required/);
 assert.match(businessDnaTemplatesRoute, /matchCustomerActiveLocale/);
 assert.match(businessDnaTemplatesRoute, /missing_locale_copy/);
+assert.match(businessDnaTemplatesRoute, /getLocale/);
+assert.match(
+  businessDnaTemplatesRoute,
+  /matchCustomerActiveLocale\(requestedRaw\) \|\|[\s\S]*matchCustomerActiveLocale\(await getLocale\(\)\)/,
+);
+assert.doesNotMatch(businessDnaTemplatesRoute, /error\.message/);
+assert.doesNotMatch(businessDnaTemplatesRoute, /Templates request failed/);
+assert.doesNotMatch(businessDnaTemplatesRoute, /Template create failed/);
+assert.doesNotMatch(
+  businessDnaTemplatesRoute,
+  /template_name, category, subject, and body required/,
+);
 assert.match(assistantGreetingRoute, /matchCustomerActiveLocale/);
 assert.match(assistantGreetingRoute, /missing_locale_copy/);
 assert.match(assistantGreetingRoute, /getLocale/);
@@ -1083,8 +1104,12 @@ const supportCopyNo = readFileSync(join(process.cwd(), "locales/no/customer-app/
 assert.match(supportCopyEn, /Support operations could not be loaded/);
 assert.match(supportCopyEn, /The draft could not be approved/);
 assert.match(supportCopyEn, /The case assessment could not be completed/);
+assert.match(supportCopyEn, /Business DNA could not be loaded/);
+assert.match(supportCopyEn, /Employee knowledge settings could not be saved/);
 assert.match(supportCopyNo, /Supportoperasjoner kunne ikke lastes/);
 assert.match(supportCopyNo, /Saksvurderingen kunne ikke fullføres/);
+assert.match(supportCopyNo, /ForretningsDNA kunne ikke lastes/);
+assert.match(supportCopyNo, /Innstillingene for ansattkunnskap kunne ikke lagres/);
 assert.doesNotMatch(supportCopyEn, /Customer service cases could not be loaded/);
 assert.doesNotMatch(supportCopyNo, /Kundeservicesakene kunne ikke lastes/);
 
@@ -1094,14 +1119,130 @@ for (const locale of ["en", "no", "sv", "da", "es", "pl", "uk"]) {
   ) as {
     supportOperations: Record<string, string>;
     supportAiEngine: Record<string, string>;
+    businessDna: Record<string, string>;
+    employeeKnowledge: Record<string, string>;
   };
   for (const value of [
     ...Object.values(supportCopy.supportOperations),
     ...Object.values(supportCopy.supportAiEngine),
+    ...Object.values(supportCopy.businessDna),
+    ...Object.values(supportCopy.employeeKnowledge),
   ]) {
+    assert.equal(typeof value, "string");
+    assert.ok(value.length > 0);
     assert.doesNotMatch(value, /[Tt]riage|triaje|triażu|тріаж|трієт/);
   }
 }
+
+const businessDnaPanel = readFileSync(
+  join(process.cwd(), "components/app/settings/BusinessDnaAdminPanel.tsx"),
+  "utf8",
+);
+const businessDnaPage = readFileSync(
+  join(process.cwd(), "app/app/settings/business-dna/page.tsx"),
+  "utf8",
+);
+const employeeKnowledgePanel = readFileSync(
+  join(process.cwd(), "components/app/settings/EmployeeKnowledgeAdminPanel.tsx"),
+  "utf8",
+);
+const employeeKnowledgePage = readFileSync(
+  join(process.cwd(), "app/app/settings/employee-knowledge/page.tsx"),
+  "utf8",
+);
+const kompisBedriftKnowledgePage = readFileSync(
+  join(process.cwd(), "app/app/kompis-bedrift/knowledge/page.tsx"),
+  "utf8",
+);
+assert.match(businessDnaPanel, /labels\.loadError/);
+assert.match(businessDnaPanel, /labels\.saveError/);
+assert.match(businessDnaPanel, /labels\.seedError/);
+assert.match(businessDnaPanel, /labels\.approveError/);
+assert.match(businessDnaPanel, /labels\.emailTestError/);
+assert.match(businessDnaPanel, /labels\.retry/);
+assert.match(businessDnaPanel, /if \(!res\.ok\)/);
+assert.match(businessDnaPanel, /if \(!analyzeRes\.ok\)/);
+assert.match(businessDnaPanel, /if \(!draftRes\.ok\)/);
+assert.match(businessDnaPage, /businessDna\.loadError/);
+assert.match(businessDnaPage, /businessDna\.saveError/);
+assert.match(businessDnaPage, /"support"/);
+assert.match(employeeKnowledgePanel, /labels\.workspace\.saveError/);
+assert.match(employeeKnowledgePanel, /labels\.workspace\.askError/);
+assert.match(employeeKnowledgePanel, /labels\.workspace\.searchError/);
+assert.match(employeeKnowledgePanel, /labels\.workspace\.approveError/);
+assert.match(employeeKnowledgePanel, /if \(!res\.ok\)/);
+assert.match(employeeKnowledgePage, /"support"/);
+assert.match(kompisBedriftKnowledgePage, /"support"/);
+
+const businessDnaProfileRoute = readFileSync(
+  join(process.cwd(), "app/api/business-dna/profile/route.ts"),
+  "utf8",
+);
+const businessDnaWorkflowsRoute = readFileSync(
+  join(process.cwd(), "app/api/business-dna/workflows/route.ts"),
+  "utf8",
+);
+const businessDnaHealthRoute = readFileSync(
+  join(process.cwd(), "app/api/business-dna/health/route.ts"),
+  "utf8",
+);
+const businessDnaEscalationRoute = readFileSync(
+  join(process.cwd(), "app/api/business-dna/escalation-rules/route.ts"),
+  "utf8",
+);
+const businessDnaTemplateIdRoute = readFileSync(
+  join(process.cwd(), "app/api/business-dna/templates/[id]/route.ts"),
+  "utf8",
+);
+const employeeKnowledgeRoute = readFileSync(
+  join(process.cwd(), "app/api/employee-knowledge/route.ts"),
+  "utf8",
+);
+const employeeKnowledgeAskRoute = readFileSync(
+  join(process.cwd(), "app/api/employee-knowledge/ask/route.ts"),
+  "utf8",
+);
+const employeeKnowledgeSearchRoute = readFileSync(
+  join(process.cwd(), "app/api/employee-knowledge/search/route.ts"),
+  "utf8",
+);
+const employeeKnowledgeItemsRoute = readFileSync(
+  join(process.cwd(), "app/api/employee-knowledge/knowledge/route.ts"),
+  "utf8",
+);
+const employeeKnowledgeHealthRoute = readFileSync(
+  join(process.cwd(), "app/api/employee-knowledge/health/route.ts"),
+  "utf8",
+);
+for (const source of [
+  businessDnaProfileRoute,
+  businessDnaWorkflowsRoute,
+  businessDnaHealthRoute,
+  businessDnaEscalationRoute,
+  businessDnaTemplateIdRoute,
+  employeeKnowledgeRoute,
+  employeeKnowledgeAskRoute,
+  employeeKnowledgeSearchRoute,
+  employeeKnowledgeItemsRoute,
+  employeeKnowledgeHealthRoute,
+]) {
+  assert.doesNotMatch(source, /error: error\.message/);
+  assert.doesNotMatch(source, /error: profileError\.message/);
+  assert.doesNotMatch(source, /error: settingsError\.message/);
+  assert.doesNotMatch(source, /error: centerError\.message/);
+  assert.doesNotMatch(source, /error: message/);
+  assert.doesNotMatch(source, /Unknown action/);
+  assert.doesNotMatch(source, /Question required/);
+  assert.doesNotMatch(source, /Query required/);
+  assert.doesNotMatch(source, /request failed/);
+  assert.doesNotMatch(source, /create failed/);
+  assert.doesNotMatch(source, /update failed/);
+  assert.doesNotMatch(source, /action failed/);
+}
+assert.match(businessDnaProfileRoute, /read_failed/);
+assert.match(businessDnaProfileRoute, /action_failed/);
+assert.match(employeeKnowledgeAskRoute, /question_required/);
+assert.match(employeeKnowledgeSearchRoute, /query_required/);
 
 const agent3Evidence = readFileSync(
   join(process.cwd(), "docs/platform/AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE.text"),
