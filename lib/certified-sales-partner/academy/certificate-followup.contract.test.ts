@@ -34,11 +34,13 @@ test("platform certificate titles follow the requested locale", () => {
   }
 });
 
-test("certificate PDF verify line stays short and QR keeps the public URL", () => {
+test("certificate PDF keeps the canonical public verify URL next to the QR", () => {
   const pdf = read("lib/certified-sales-partner/academy/certificate-pdf.ts");
   assert.match(pdf, /copy\.verify/);
-  assert.doesNotMatch(pdf, /\$\{copy\.verify\}: \$\{verifyUrl\}/);
   assert.match(pdf, /buildCertificateVerifyUrl\(meta\.verifyPath\)/);
+  assert.match(pdf, /wrapText\(verifyUrl/);
+  assert.match(pdf, /page\.drawText\(line,/);
+  assert.doesNotMatch(pdf, /\$\{copy\.verify\} · \$\{displayRef\}/);
 });
 
 test("certifications panel reads live pass rules and overall status without issuer gating", () => {
