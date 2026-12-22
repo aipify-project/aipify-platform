@@ -206,7 +206,7 @@ PROGRESS_EXAM_FAIL_PASS_AND_STATS=BLOCKED
 CERTIFICATE_AND_HISTORICAL_DATA_PRESERVED=PASS on readonly counts; authenticated regression unverified
 AUTHENTICATED_STAGING_E2E=BLOCKED
 AUTHENTICATED_PRODUCTION_READONLY=BLOCKED, /app/academy/studio still resolves to the personal workspace
-ORDINARY_CODE_LIVE=true for this V2 design addendum on Production aliases currently Ready at bdd292ed594dd840fb5e5212c00648787898f5aa, which contains merge dc2403f8a02714956f7f6540bbce491d46b6f8ed
+ORDINARY_CODE_LIVE=true for this V2 design addendum on Production aliases currently Ready at f8e4a193f24b03d9be4278a52f7710f0b04eb981, which contains merge dc2403f8a02714956f7f6540bbce491d46b6f8ed
 PROTECTED_APPROVAL_PENDING=true for Production course-cover pack and Staging progress updated_at pack
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
@@ -232,20 +232,23 @@ Design changes:
 
 Verification:
   Design PR https://github.com/aipify-project/aipify-platform/pull/1461 merged as dc2403f8a02714956f7f6540bbce491d46b6f8ed
-  Current origin/main at this stamp: bdd292ed594dd840fb5e5212c00648787898f5aa
-  Production LIVE at this stamp: bdd292ed594dd840fb5e5212c00648787898f5aa
-    aipify-platform Ready dpl_DL1DKLQ5PzLspcBNZXnM8kA2JBQ6 alias https://app.aipify.ai
-    aipify-platform-iz5z Ready dpl_C3rFSWuEZB2eg1V87eG7S8YEV5Vw aliases https://aipify.ai and https://www.aipify.ai
+  Prior LIVE stamp PR https://github.com/aipify-project/aipify-platform/pull/1488 merged as 8fb144fc504fafd57a8909153f45a972a47c1366
+  Current origin/main at this stamp: f8e4a193f24b03d9be4278a52f7710f0b04eb981
+  Production LIVE at this stamp: f8e4a193f24b03d9be4278a52f7710f0b04eb981
+    aipify-platform Ready dpl_Ab3yN7NVzHXCQ53LEdJM5yzJmEhT alias https://app.aipify.ai
+    aipify-platform-iz5z Ready dpl_2dMaakSWwDoKcqFCkNbbHb6CU2VQ aliases https://aipify.ai and https://www.aipify.ai
     login HTML data-dpl-id matched those Ready deploys
-    GitHub Production deployments 8756797698 and 8756789863
+    GitHub Production deployments 8758284526 and 8758302641
     design merge dc2403f8a is an ancestor of current origin/main
     stamp rechecked 22.12.2026 against the Ready aliases serving this SHA
-  Unauth Production participants GET, certificates GET, and cover POST remain 401
+  Unauth Production participants GET, certificates GET, overview GET, and cover POST remain 401
   Readonly Staging cover VERIFY all true; Production cover VERIFY all false
   Readonly Staging progress updated_at_column false; Production true
-  Readonly inventory: Staging attempts 4 / certificates 8; Production attempts 1 / certificates 1
+  Readonly inventory rechecked 22.12.2026: Staging attempts 4 / certificates 8; Production attempts 1 / certificates 1
   live three questions 65/65; catalog artwork published 0/0; GLC rows 0
   Staging locale RPC present; Production locale RPC missing
+  Staging Studio: published linked platform 3, published linked merchant 1, leftover drafts remain unpublished
+  Ordinary APP Academy /app/academy remains reachable on the personal session. Catalog empty state is not Studio evidence.
   VISUAL_QA_BLOCKED: current browser session is personal; /app/academy/studio and /platform/academy resolve to the personal workspace
   Owner visual QA remains pending. Do not treat personal workspace as E2E evidence.
   Remaining functional cases BLOCKED without authorized Platform Admin, merchant issuer, or Staging fixture session:

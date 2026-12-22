@@ -342,6 +342,12 @@ assert.match(languageCenterRoute, /read_failed/);
 assert.match(languageCenterRoute, /action_failed/);
 assert.doesNotMatch(languageCenterRoute, /Failed to load Language Center/);
 assert.doesNotMatch(languageCenterRoute, /Action failed/);
+const languageCenterPanel = readFileSync(
+  join(process.cwd(), "components/platform/language-center/PlatformLanguageCenterPanel.tsx"),
+  "utf8",
+);
+assert.match(languageCenterPanel, /setFlash\(labels\.error\)/);
+assert.doesNotMatch(languageCenterPanel, /setFlash\(data\.error \?\? labels\.error\)/);
 assert.match(supportEligibleProductsRoute, /matchCustomerActiveLocale/);
 assert.match(supportEligibleProductsRoute, /missing_locale_copy/);
 
