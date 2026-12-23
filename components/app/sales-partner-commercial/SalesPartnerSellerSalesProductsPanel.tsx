@@ -395,8 +395,8 @@ export function SalesPartnerSellerSalesProductsPanel({
     if (blocked) return blocked;
     if (!cell.variantPresent) {
       return (
-        <span className="text-[color:var(--aipify-text-muted)]">
-          {labels.sellerProductsNoIntervalVariant}
+        <span className="text-[color:var(--aipify-text-muted)]" aria-label={labels.sellerProductsNoIntervalVariant}>
+          —
         </span>
       );
     }
