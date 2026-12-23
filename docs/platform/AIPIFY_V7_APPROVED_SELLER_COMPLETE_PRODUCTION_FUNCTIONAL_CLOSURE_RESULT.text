@@ -10,7 +10,8 @@ This file collects current A1/A2/A3/A7 evidence. It does not declare commercial 
 ================================================================================
 CURRENT MAIN / PRODUCTION
 ================================================================================
-origin/main = 02b94a19f8f9c0efd1091365099cfb70ad371d1c
+origin/main = c4d2e8838707d24396636e979211f7daaf45c605
+#1530 merged as c4d2e8838707d24396636e979211f7daaf45c605
 #1529 merged 2026-12-23T05:15:37Z as 02b94a19f8f9c0efd1091365099cfb70ad371d1c
 #1527 merged as 81844f89e0b38cf1c61d3168ee71b1b2e1d658bf
 #1526 merged as 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
@@ -33,8 +34,8 @@ PR 1521 — seller overview zeros and personal landing truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1521
 Branch: agent1/v7-seller-overview-landing-truth
-HEAD after main refresh: f9c083ffc262cda86b25f2698e2587a2a0a98ca9
-Base: origin/main 02b94a19f8f9c0efd1091365099cfb70ad371d1c
+HEAD after main refresh: 2e2310381d3f0c20c0c0e17080e833bbebe6eb58
+Base: origin/main c4d2e8838707d24396636e979211f7daaf45c605
 State: OPEN
 Technical HOLD released on earlier HEAD 685cb9e903 by Agent 2
 Owner merge approval: OUTSTANDING
@@ -46,7 +47,7 @@ Verified locally on this HEAD:
   merchant isolation contract PASS
   seller-overview-company 4/4 PASS
   tsc --noEmit PASS
-  APP i18n release vs 02b94a19f PASS
+  APP i18n release vs c4d2e8838 PASS
   strict global APP i18n PASS
 
 Landing truth kept:
@@ -57,17 +58,17 @@ Landing truth kept:
   GET remains read-only; no ensure/sync
   product sales links stay separate
 
-Vercel preview on f9c083ffc: both projects still PENDING at this RESULT write
-PR body still names earlier HEAD b49e47a6f; synchronize after checks settle.
+Vercel preview on 2e2310381: pending after this main refresh
+PR body must name this HEAD after push. Visual QA remains NOT_RUN.
 
 ================================================================================
 PR 1528 — authorized company read truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1528
 Branch: agent1/v7-seller-authorized-companies-truth
-Code HEAD: 8dc176e5ff8c23765a58204926eb66ca6a396637
-Previous RESULT restamp: 381e8771808b6937dbd995f71521aa928997cf92
-Base: origin/main 02b94a19f8f9c0efd1091365099cfb70ad371d1c
+Merge HEAD after #1530: 393e0cbb51253f694d536c8d4edfb64f6d632504
+Catalog fail-closed code HEAD: 8dc176e5ff8c23765a58204926eb66ca6a396637
+Base: origin/main c4d2e8838707d24396636e979211f7daaf45c605
 State: OPEN
 No SQL / schema / RPC change
 
@@ -101,12 +102,12 @@ Verified locally:
   Academy learner-access 3/3 PASS
   p0 seller journey contract PASS
   tsc --noEmit PASS
-  APP i18n release vs 02b94a19f PASS
+  APP i18n release vs c4d2e8838 PASS
   strict global APP i18n PASS
 
-Vercel preview on 381e87718: aipify-platform SUCCESS; aipify-platform-iz5z PENDING
-New code HEAD 8dc176e5f requires fresh Vercel checks after push
+Vercel preview on 393e0cbb5: pending after this main refresh
 Authenticated multi-company QA: NOT_RUN
+A2 #1531 OPEN overlaps links/page.tsx; do not compete.
 
 ================================================================================
 PEER / AGENT EVIDENCE
@@ -225,7 +226,8 @@ OWNER_EXISTING_CERTIFICATE_AND_HISTORY_PRESERVED=NOT_RUN
 REQUIRED_TESTS_AND_NEGATIVE_AUTHZ=PARTIAL
 CODE_COMPLETE=false
 CODE_LIVE_BOTH_PROJECTS=PARTIAL
-  Current main 02b94a19f is LIVE on both Production projects.
+  Main 02b94a19f (#1529) was LIVE on both Production projects.
+  Current main c4d2e8838 (#1530 docs) Production LIVE not yet re-verified.
   #1521 and #1528 remain OPEN and are not LIVE.
 FUNCTIONAL_E2E=NOT_RUN
 PROTECTED_CHANGES_PENDING=true
