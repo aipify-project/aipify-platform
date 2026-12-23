@@ -1,0 +1,28 @@
+{
+  "live": {
+    "channel_web_partner": true,
+    "merchant": false,
+    "waiting_internal": false,
+    "critical_urgent_only": true,
+    "high_separate": true,
+    "has_high_key": true,
+    "open_bucket": true,
+    "needs_new": true,
+    "internal_error_json": true,
+    "uuid_default_null": false
+  },
+  "v21Markers": {
+    "channel_web_partner": true,
+    "merchant": false,
+    "waiting_internal": false,
+    "critical_urgent_only": true,
+    "high_separate": true,
+    "has_high_key": true,
+    "open_bucket": true,
+    "needs_new": true,
+    "internal_error_json": true,
+    "uuid_default_null": false
+  },
+  "mineOk": true,
+  "live_def_sha256": "e8ec7752048fc3312e8b1f7e31c85b10321708fdcfeda3f91a60e36d86e77492"
+}

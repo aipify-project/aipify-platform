@@ -1,0 +1,61 @@
+AIPIFY_SUPPORT_COMMUNICATION — PRODUCTION YES EXECUTED FINAL RESULT
+Date: 2026-12-05
+Agent: 3
+Target: production:qbcqoixhrvhnuwphefvw
+Approved pack commit: c2cb6448fe34b9f57c52157f67ee8277e51f2be3
+LIVE release accepted: merge 4233df7f5 (both Production Vercel READY)
+Staging results: accepted (prior PASS)
+
+======================================================================
+PRODUCTION APPLY (order 1 → 2 → 3)
+======================================================================
+1) YES_APPLY_PRODUCTION_GLOBAL_ANNOUNCEMENT_CENTER_READ_ONLY_STABLE_V3
+   SHA256=b223f97b33aad3f91d67ffcde7ae9b494c3d243fb470afce296fc594474cabbd
+   Rollback SHA256=657056f96c4e16c9389e8e96209dab9fd4513cb9b71c57b641a3a1e1e7e94926
+   Result: APPLIED PASS
+
+2) YES_APPLY_PRODUCTION_SUPPORT_MINE_SCOPED_COUNTS_V2_1
+   SHA256=dd7afdc4a05f0faa377bee5f39667262897efe4b49f64bd0441bd8c45932d9f1
+   Rollback SHA256=a39472c820a450eb3d2100481eaee85568c79fed3a6a6473be4445999b799872
+   Result: APPLIED PASS
+   Preflight: Production All markers matched V2.1 (live def_sha256=e8ec7752…)
+
+3) YES_APPLY_PRODUCTION_TCM_SELLER_GROUPS_CORE_V1
+   SHA256=8c058be2c191f8a5492ed4ad31aaba12551bef4ed9f52fed3394d0ead8b0b9ae
+   Rollback SHA256=d2bb23cae6191283b9d1ac0d2eaa82dc916c1d727fbddab42678432950e79beb
+   Result: APPLIED PASS (was not installed; deps present)
+
+VOC SQL: NOT REPLAYED
+Email=NO · Push=NO · Public publication=NO · No fixtures
+
+======================================================================
+PREFLIGHT / POSTFLIGHT
+======================================================================
+Preflight PASS:
+  Mine All match · Announcement writes were present · build_row PUBLIC-open
+  Recovery snapshot saved (defs/ACL)
+Postflight PASS:
+  Announcement GET: no INSERT/UPDATE · delivery non-null count
+  _gacc272_build_row: admin gate · anon/auth/public EXECUTE=false
+  Center: anon/public EXECUTE=false
+  Counts: () + (uuid) present
+  tcm_seller_groups present
+  Data preserved: announcements 0→0 · audit 2→2
+
+Capture: docs/platform/sql-candidates/captures/production_consolidated_apply_20261205/
+Apply script: scripts/production/support-communication-consolidated-production-apply.mjs
+
+======================================================================
+COMPLETION
+======================================================================
+CODE_COMPLETE / LIVE     PASS (prior)
+STAGING_CORE             PASS (accepted)
+PRODUCTION_CORE          PASS (this RESULT)
+OVERALL_COMPLETE         true for authorized Support+Communication SQL scope
+
+Immutable GitHub links (commit 31423a1cfb218fb806018311f37f530e7d1d97fa):
+  https://github.com/aipify-project/aipify-platform/blob/31423a1cfb218fb806018311f37f530e7d1d97fa/docs/platform/AIPIFY_SUPPORT_COMMUNICATION_PRODUCTION_YES_EXECUTED_AGENT3_RESULT.text
+  https://github.com/aipify-project/aipify-platform/blob/31423a1cfb218fb806018311f37f530e7d1d97fa/docs/platform/sql-candidates/captures/production_consolidated_apply_20261205/apply_summary.json
+  https://github.com/aipify-project/aipify-platform/blob/31423a1cfb218fb806018311f37f530e7d1d97fa/docs/platform/sql-candidates/captures/production_consolidated_apply_20261205/postflight.json
+
+STOP — no next assignment.
