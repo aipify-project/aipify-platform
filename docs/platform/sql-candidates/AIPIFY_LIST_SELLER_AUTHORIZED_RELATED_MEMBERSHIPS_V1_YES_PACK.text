@@ -1,0 +1,60 @@
+AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Purpose: list related seller memberships with live Core statuses
+invited / waitlist / inactive / removed, without granting sales rights.
+
+This pack is NOT:
+- SQL-YES
+- a grant of sales, materials, payout, or publication rights
+- checkout, commission, or campaign activation
+- apply authorization before PR #1528 TypeScript is LIVE
+
+======================================================================
+CANDIDATES
+======================================================================
+path=docs/platform/sql-candidates/list_seller_authorized_related_memberships_v1.sql
+SHA256=6f0b1cec39ba36f1459713e862af79f3ba6d6a6d3a9f26bcd4b45644af93bf7a
+url=https://github.com/aipify-project/aipify-platform/blob/56749a21288aab362d38b6b116592c5fa4f12384/docs/platform/sql-candidates/list_seller_authorized_related_memberships_v1.sql
+
+rollback=
+  docs/platform/sql-candidates/list_seller_authorized_related_memberships_v1_rollback.sql
+  SHA256=b09d4eb9df60664d93b2a88edfbe89d35d77be8155574b3778478ed12d836256
+  url=https://github.com/aipify-project/aipify-platform/blob/56749a21288aab362d38b6b116592c5fa4f12384/docs/platform/sql-candidates/list_seller_authorized_related_memberships_v1_rollback.sql
+
+verify_readonly=
+  docs/platform/sql-candidates/list_seller_authorized_related_memberships_v1_verify_readonly.sql
+  SHA256=fb85f2b166d6fce2d54df70d6a119c9224e86a36d2f91f4adc4dd80ab3d9728e
+  url=https://github.com/aipify-project/aipify-platform/blob/56749a21288aab362d38b6b116592c5fa4f12384/docs/platform/sql-candidates/list_seller_authorized_related_memberships_v1_verify_readonly.sql
+
+RESULT:
+  docs/platform/AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_RESULT.text
+  url=https://github.com/aipify-project/aipify-platform/blob/21e894a6dec32597da37ae0fc36b0315c5f7f6a0/docs/platform/AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_RESULT.text
+
+SQL candidate commit:
+  56749a21288aab362d38b6b116592c5fa4f12384
+YES PACK restamp commit:
+  21e894a6dec32597da37ae0fc36b0315c5f7f6a0
+YES PACK url:
+  https://github.com/aipify-project/aipify-platform/blob/21e894a6dec32597da37ae0fc36b0315c5f7f6a0/docs/platform/sql-candidates/AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_YES_PACK.text
+
+Environments:
+  Staging first: auedugihkduoaikfusqe
+  Production: qbcqoixhrvhnuwphefvw only after Staging proof and a separate exact Production YES
+
+Preflight on both cores, read-only 23.12.2026:
+  list_seller_authorized_companies body md5 = 1592332aa3f5d4850c2b6cb8d6a29180
+  live filter remains m.status = 'active'
+  live statuses = active, inactive, invited, removed, waitlist
+
+Apply rules:
+  1) PR #1528 membership_status mapping must already be LIVE on both Production projects
+  2) Verify SHA256 of candidate, rollback, and verify files before apply
+  3) Apply candidate once on the named environment
+  4) Postflight verify_readonly: lists_live_statuses=true, still_filters_active_only=false, tokens_active_only=true
+  5) Do not rewrite memberships, programs, sales links, or history
+  6) Rollback restores the active-only function body
+
+Named YES token after commit SHA and file links are published:
+  YES AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1 STAGING
+  YES AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1 PRODUCTION
