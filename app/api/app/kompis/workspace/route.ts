@@ -14,7 +14,7 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -23,13 +23,13 @@ export async function GET() {
     if (error) {
       const mapped = mapKompisOperatorRpcError(error.message);
       return NextResponse.json(
-        { error: "Unable to load Buddy workspace.", code: mapped.code },
+        { error: "read_failed", code: mapped.code },
         { status: mapped.status, headers },
       );
     }
     const parsed = parseWorkspace(data);
     if (!parsed) {
-      return NextResponse.json({ error: "Unable to load Buddy workspace.", code: "unknown" }, { status: 500, headers });
+      return NextResponse.json({ error: "read_failed", code: "unknown" }, { status: 500, headers });
     }
     let providerState: Record<string, unknown> = {};
     const stateRes = await supabase.rpc("get_app_kompis_ai_provider_state");
@@ -60,6 +60,6 @@ export async function GET() {
       { headers },
     );
   } catch {
-    return NextResponse.json({ error: "Unable to load Buddy workspace.", code: "unknown" }, { status: 500, headers });
+    return NextResponse.json({ error: "read_failed", code: "unknown" }, { status: 500, headers });
   }
 }
