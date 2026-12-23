@@ -10,20 +10,26 @@ This file collects current A1/A2/A3/A7 evidence. It does not declare commercial 
 ================================================================================
 CURRENT MAIN / PRODUCTION
 ================================================================================
-origin/main = c4d2e8838707d24396636e979211f7daaf45c605
+origin/main = 25782f16771e6310c196155ae65462dfbd6781c3
+#1521 merged 2026-12-23T06:48:01Z as 25782f16771e6310c196155ae65462dfbd6781c3
+#1537 merged 2026-12-23T06:47:52Z as 3d125d919d1ce4e2ddeea62e2177675816992da1
+#1536 merged as 08a1a9b7a docs LIVE evidence
+#1535 merged as 234f94b76
+#1534 merged as 8dc1b90a6
+#1533 merged as 27b8b4f14
+#1532 merged as 22ffcfd10
+#1531 merged as 714fc7647
 #1530 merged as c4d2e8838707d24396636e979211f7daaf45c605
-#1529 merged 2026-12-23T05:15:37Z as 02b94a19f8f9c0efd1091365099cfb70ad371d1c
-#1527 merged as 81844f89e0b38cf1c61d3168ee71b1b2e1d658bf
-#1526 merged as 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
-#1520 merged as 1a786d3c87ecfd9bfc24e20cf083490a06494db0
 
-Production LIVE verified for current main 02b94a19f (#1529):
-  aipify-platform dpl_BSo81HzWHvjdZW7DdPvDHibW61fM READY
+Production LIVE verified for current main 25782f16 (#1521):
+  aipify-platform dpl_AJ19r1yjSqD35z42KP2nndt1bRa9 READY
     alias app.aipify.ai
-  aipify-platform-iz5z dpl_G9kefBmb1588QWfpohcdxrddaoZE READY
+  aipify-platform-iz5z dpl_5mPs81PesmWUjfB3E3CpjDUstoHJ READY
     aliases aipify.ai, www.aipify.ai, super.aipify.ai
 
-Earlier #1527 LIVE evidence remains historical; aliases now point at 02b94a19f.
+Unauthenticated Production probes after #1521 LIVE:
+  https://app.aipify.ai/ and https://aipify.ai/ returned 200
+  seller paths returned 307 to login
 
 Authenticated seller visual QA = NOT_RUN
 Transactional commercial E2E = NOT_RUN
@@ -34,21 +40,11 @@ PR 1521 — seller overview zeros and personal landing truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1521
 Branch: agent1/v7-seller-overview-landing-truth
-HEAD after main refresh: 2e2310381d3f0c20c0c0e17080e833bbebe6eb58
-Base: origin/main c4d2e8838707d24396636e979211f7daaf45c605
-State: OPEN
-Technical HOLD released on earlier HEAD 685cb9e903 by Agent 2
-Owner merge approval: OUTSTANDING
+Pre-merge HEAD: 474cee0ec8f77551f886ea0ad73f3b2800523fde
+Merge SHA: 25782f16771e6310c196155ae65462dfbd6781c3
+State: MERGED
+Owner merge approval: GRANTED
 Authenticated visual QA: NOT_RUN
-
-Verified locally on this HEAD:
-  partner-overview 4/4 PASS
-  p0 seller journey / landing contract PASS
-  merchant isolation contract PASS
-  seller-overview-company 4/4 PASS
-  tsc --noEmit PASS
-  APP i18n release vs c4d2e8838 PASS
-  strict global APP i18n PASS
 
 Landing truth kept:
   unified personal slug / linkStatus is source of truth
@@ -58,19 +54,23 @@ Landing truth kept:
   GET remains read-only; no ensure/sync
   product sales links stay separate
 
-Vercel preview on 2e2310381: pending after this main refresh
-PR body must name this HEAD after push. Visual QA remains NOT_RUN.
+Verified empty qualified-sales lists produce zero in a known single
+published product currency. Mixed / unknown / unverified stay unavailable.
 
 ================================================================================
 PR 1528 — authorized company read truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1528
 Branch: agent1/v7-seller-authorized-companies-truth
-Merge HEAD after #1530: 393e0cbb51253f694d536c8d4edfb64f6d632504
+Merge of current main into this branch: a18cf1dc31c373a0390bd77d061c39ad6b2c0924
 Catalog fail-closed code HEAD: 8dc176e5ff8c23765a58204926eb66ca6a396637
-Base: origin/main c4d2e8838707d24396636e979211f7daaf45c605
+Base: origin/main 25782f16771e6310c196155ae65462dfbd6781c3
 State: OPEN
+The GitHub PR HEAD is the commission-currency commit on this branch after push.
+Exact SHA is recorded on the PR after that push.
 No SQL / schema / RPC change
+Owner merge approval: OUTSTANDING
+Authenticated visual QA: NOT_RUN
 
 Implemented ordinary contract:
   map membership_status from existing list_seller_authorized_companies
@@ -86,51 +86,61 @@ Implemented ordinary contract:
   access fail-closes to temporarily unavailable when the company read fails
   ledger / materials no longer treat unauthorized or partial reads as no company
   Academy and messages keep the fail-closed array loader
-  Agent 2 company-scope labels and Suspense from #1527 are preserved
+  Agent 2 company-scope labels, campaign hero, and Suspense from later main are preserved
+
+Empty commission zeros:
+  commissions and settlements no longer invent NOK 0,00
+  verified empty balances use one ledger currency, otherwise one published product currency
+  mixed / unknown / unverified currency stays unavailable
+  overview zeros from #1521 remain the APP overview source
 
 Schema gap remaining:
   Production list_seller_authorized_companies still filters m.status = 'active'
   Live exposure of pending / approved / suspended / revoked therefore needs a
   separate protected SQL YES. No candidate applied.
 
-Verified locally:
+Verified locally after main refresh:
   seller-authorized-companies-load PASS
   seller-authorized-companies-truth contract PASS
   commercial-panel-access PASS
   merchant isolation contract PASS
   seller-overview-company 4/4 PASS
+  partner-overview 5/5 PASS
+  seller dashboard KPI display PASS
   Academy learner-access 3/3 PASS
   p0 seller journey contract PASS
+  campaign UI contract PASS
   tsc --noEmit PASS
-  APP i18n release vs c4d2e8838 PASS
+  APP i18n release vs 25782f16 PASS
   strict global APP i18n PASS
 
-Vercel preview on 393e0cbb5: pending after this main refresh
 Authenticated multi-company QA: NOT_RUN
-A2 #1531 OPEN overlaps links/page.tsx; do not compete.
 
 ================================================================================
 PEER / AGENT EVIDENCE
 ================================================================================
-A2 #1520 LIVE earlier; superseded on aliases by later main
+A2 #1520 LIVE earlier
   Fail-closed seller profile read, one retry, pending seller lock remain on main.
 
-A2 #1527 LIVE on 81844f89e
+A2 #1527 LIVE
   Company scope bar / filters on overview, products, leads, customers, sales,
   commissions, and campaigns. #1528 keeps those labels and adds fail-closed reads.
 
-A3 #1526 LIVE earlier
+A2 #1531 / #1534 LIVE
+  Approved campaign hero is on main. #1528 keeps the hero and fail-closed link reads.
+
+A3 #1526 / #1529 / #1532 / #1533 / #1535 / #1537 LIVE
   Evidence: docs/platform/AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE.text
   Messages page still uses fail-closed company array loader.
-
-A3 #1529 merged as 02b94a19f
-  Privileged Knowledge Center and Platform Support denials localized.
-  Production LIVE on both projects and aliases for this SHA.
+  Production SQL / paid KC translation / real mail remain YES-gated.
 
 A7 #1518 OPEN
-  HEAD at collection: a54b9eb76e4c045b13325d836a4a494b89837cde
+  HEAD at collection: e96452d8cb29e65422a2c4b05d401dd60da02511
+  GitHub Vercel checks on that HEAD were PENDING at collection.
+  Earlier READY previews belonged to the previous HEAD 741053fbb24ae6c3abf9397ee08a854be4ee6fd8.
   Academy coordination: docs/platform/AIPIFY_AGENT_7_V7_APPROVED_SELLER_ACADEMY_COORDINATION.text
   Academy learner access still fail-closes membership from the company array loader.
+  OVERALL_COMPLETE=false. OWNER_CERT_E2E pending. Authenticated Academy QA BLOCKED.
 
 Stale HOLDs not reopened: #1512 #1477 #1456
 
@@ -149,10 +159,9 @@ S02 ISOLATION / NEGATIVE AUTHZ = PARTIAL
   Authenticated UI/API/RPC/URL/cache/Kompis E2E = NOT_RUN
 
 S03 OVERVIEW SIX KPIs = PARTIAL
-  #1521 verified empty qualified-sale zeros in one published currency.
+  #1521 LIVE: verified empty qualified-sale zeros in one published currency.
   Mixed / unknown / unverified stay unavailable.
   Authenticated overview QA = NOT_RUN
-  #1521 not merged; owner merge approval outstanding.
 
 S04 PRODUCTS SCOPE AND ELIGIBILITY = PARTIAL
   #1528 stops failed company/catalog reads from looking empty.
@@ -162,13 +171,13 @@ S04 PRODUCTS SCOPE AND ELIGIBILITY = PARTIAL
   Authenticated products QA = NOT_RUN
 
 S05 CAMPAIGNS EXISTING JOB = PARTIAL
-  #1519 / #1525 campaign scope, destination, and period stats already on main.
+  #1519 / #1525 / #1531 / #1534 campaign scope, destination, period stats,
+  and approved hero already on main.
   Authenticated campaign click -> sale E2E = NOT_RUN
 
 S06 LANDING PUBLICATION TRUTH = PARTIAL
-  #1521 personal landing copy and closed GET path verified in contract tests.
+  #1521 LIVE: personal landing copy and closed GET path verified in contract tests.
   Authenticated landing visual QA = NOT_RUN
-  Owner merge approval outstanding.
 
 S07 LEADS / CUSTOMERS / SALES = PARTIAL
   Failed company reads on leads/customers/sales now stay unavailable.
@@ -178,11 +187,13 @@ S08 FINANCE TRUTH = PARTIAL
   Existing terms / interval / ledger contracts reused.
   Ledger company-read now distinguishes unavailable vs no authorized company.
   Failed company reads on commissions now stay unavailable.
+  Empty commission balances no longer invent NOK when currency is unverified.
   No new financial writer, payout, or payment.
   Authenticated finance E2E = NOT_RUN
 
 S09 ACADEMY LEARNER UX = PARTIAL
   Existing Academy contracts reused. A7 #1518 still OPEN.
+  Overview still labels public-seller training_progress_pct as Academy progress.
   Authenticated Academy E2E = NOT_RUN
 
 S10 CERTIFICATE A4 / QR = NOT_RUN
@@ -195,7 +206,7 @@ S12 SIGNATURE / MATERIALS / EMAIL = PARTIAL
   No real mail send.
 
 S13 MESSAGES / TOOLS = PARTIAL
-  A3 #1526 LIVE. Messages still collapse failed company reads to no_program.
+  A3 LIVE slices remain on main. Messages still collapse failed company reads to no_program.
   Left for Agent 3; no competing messages PR.
 
 S14 PERFORMANCE = NOT_RUN
@@ -226,9 +237,8 @@ OWNER_EXISTING_CERTIFICATE_AND_HISTORY_PRESERVED=NOT_RUN
 REQUIRED_TESTS_AND_NEGATIVE_AUTHZ=PARTIAL
 CODE_COMPLETE=false
 CODE_LIVE_BOTH_PROJECTS=PARTIAL
-  Main 02b94a19f (#1529) was LIVE on both Production projects.
-  Current main c4d2e8838 (#1530 docs) Production LIVE not yet re-verified.
-  #1521 and #1528 remain OPEN and are not LIVE.
+  Main 25782f16 (#1521) is LIVE on both Production projects.
+  #1528 remains OPEN and is not LIVE.
 FUNCTIONAL_E2E=NOT_RUN
 PROTECTED_CHANGES_PENDING=true
 OWNER_QA_REMAINING=true
@@ -236,11 +246,12 @@ OWNER_QA_REMAINING=true
 ================================================================================
 OUTSTANDING YES / GATES
 ================================================================================
-1. Owner merge approval for #1521. This continuation does not waive it.
-2. Review / merge of #1528 after both Vercel previews are green. Ordinary code.
-3. Separate protected SQL YES if live listing of pending/suspended/revoked
+1. Review / merge of #1528 after both Vercel previews are Ready on the new HEAD.
+   Owner merge approval is required. This continuation does not waive it.
+2. Separate protected SQL YES if live listing of pending/suspended/revoked
    memberships is required. Current RPC filters active only. Not applied.
-4. Checkout / SALE / publication remain closed without their exact approvals.
-5. Authenticated seller visual QA and transactional E2E remain NOT_RUN.
+3. Checkout / SALE / publication remain closed without their exact approvals.
+4. Authenticated seller visual QA and transactional E2E remain NOT_RUN.
+5. A7 #1518 remains OPEN. Academy visual / cert E2E remain NOT_RUN.
 
 OVERALL_COMPLETE=false

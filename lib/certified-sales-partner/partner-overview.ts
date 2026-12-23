@@ -160,3 +160,22 @@ export function uniqueCspOverviewCurrency(
   }
   return codes.size === 1 ? [...codes][0] ?? null : null;
 }
+
+/**
+ * Empty commission zeros need one verified ISO currency.
+ * Prefer a single ledger currency; otherwise a single published product currency.
+ * Mixed or missing currencies stay unverified.
+ */
+export function emptyCspCommissionCurrency(input: {
+  products: readonly Pick<CspOverviewProduct, "currency">[];
+  ledgerByCurrency: Record<string, number>;
+}): string | null {
+  const ledgerCodes = new Set<string>();
+  for (const raw of Object.keys(input.ledgerByCurrency)) {
+    const code = raw.trim().toUpperCase();
+    if (/^[A-Z]{3}$/.test(code)) ledgerCodes.add(code);
+  }
+  if (ledgerCodes.size === 1) return [...ledgerCodes][0] ?? null;
+  if (ledgerCodes.size > 1) return null;
+  return uniqueCspOverviewCurrency(input.products);
+}
