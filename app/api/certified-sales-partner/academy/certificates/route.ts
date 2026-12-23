@@ -13,6 +13,7 @@ import {
 import { resolveAuthorizedCompanyIssuerIdentity } from "@/lib/certified-sales-partner/academy/company-issuer-identity";
 import { academyCourseDisplayTitle, companyCertificateTitle, isAcademyProductId } from "@/lib/certified-sales-partner/academy/product-labels";
 import { CSP_CERTIFICATE_VERIFY_PATH_PREFIX } from "@/lib/certified-sales-partner/academy/certificate";
+import { loadCallerCertificatePassRequirements } from "@/lib/certified-sales-partner/academy/pass-requirement-load";
 import { COMPANY_CONFIG } from "@/lib/company/company.config";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/i18n/config";
 
@@ -60,6 +61,12 @@ export async function GET(request: Request) {
       certificationStatus = "passed";
     }
 
+    const passRequirements = await loadCallerCertificatePassRequirements({
+      authUserId: user.id,
+      partnerId: listed.partner.partnerId,
+      productKeys: listed.certificates.map((row) => row.productKey),
+    });
+
     const certificates = [];
     let anyProductSaleOpen = false;
     for (const row of listed.certificates) {
@@ -103,6 +110,7 @@ export async function GET(request: Request) {
         verifyPath: `${CSP_CERTIFICATE_VERIFY_PATH_PREFIX}${row.certificateId}`,
         downloadPath: `/api/certified-sales-partner/academy/certificate?locale=${encodeURIComponent(locale)}&product_key=${encodeURIComponent(row.productKey)}`,
         productSalesRightsGranted,
+        passRequirement: passRequirements[row.productKey] ?? null,
       });
     }
 

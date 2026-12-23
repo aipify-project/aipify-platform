@@ -667,7 +667,9 @@
       "heroTitle": "Twoje kompetencje. Twoje możliwości.",
       "heroDescription": "Jako certyfikowany Aipify Sales Partner reprezentujesz Aipify wiedzą, jakością i profesjonalizmem.",
       "heroCta": "Przejdź do Aipify Academy",
-      "heroImageAlt": "Ilustracja czterech osób w koszulkach Aipify trzymających przykładowe certyfikaty Academy."
+      "heroImageAlt": "Ilustracja czterech osób w koszulkach Aipify trzymających przykładowe certyfikaty Academy.",
+      "unknownRequirement": "Nieznane",
+      "signatureSalesPage": "Moja strona sprzedaży"
     },
     "salesList": {
       "title": "Zarejestrowana sprzedaż",

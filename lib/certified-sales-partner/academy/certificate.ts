@@ -278,7 +278,7 @@ export function certificatePdfCopy(
   switch (locale) {
     case "no":
       return {
-        title: "Sertifikat",
+        title: "Prestasjonsbevis",
         partnerTitle: "Offisiell produktsertifisering",
         certifiesThat: "Dette bekrefter at",
         completedAssessment: "har bestått godkjent produktsertifisering for",
@@ -292,7 +292,7 @@ export function certificatePdfCopy(
       };
     case "sv":
       return {
-        title: "Certifikat",
+        title: "Prestationsbevis",
         partnerTitle: "Officiell produktcertifiering",
         certifiesThat: "Detta intygar att",
         completedAssessment: "har klarat godkänd produktcertifiering för",
@@ -306,7 +306,7 @@ export function certificatePdfCopy(
       };
     case "da":
       return {
-        title: "Certifikat",
+        title: "Præstationsbevis",
         partnerTitle: "Officiel produktcertificering",
         certifiesThat: "Dette bekræfter, at",
         completedAssessment: "har bestået godkendt produktcertificering for",
@@ -320,7 +320,7 @@ export function certificatePdfCopy(
       };
     case "pl":
       return {
-        title: "Certyfikat",
+        title: "Certyfikat osiągnięć",
         partnerTitle: "Oficjalna certyfikacja produktu",
         certifiesThat: "Niniejszym potwierdza się, że",
         completedAssessment: "pomyślnie ukończył(a) certyfikację produktu",
@@ -334,7 +334,7 @@ export function certificatePdfCopy(
       };
     case "uk":
       return {
-        title: "Сертифікат",
+        title: "Сертифікат досягнень",
         partnerTitle: "Офіційна сертифікація продукту",
         certifiesThat: "Цим підтверджується, що",
         completedAssessment: "успішно пройшов(ла) сертифікацію продукту",
@@ -348,7 +348,7 @@ export function certificatePdfCopy(
       };
     case "es":
       return {
-        title: "Certificado",
+        title: "Certificado de logro",
         partnerTitle: "Certificación oficial de producto",
         certifiesThat: "Se certifica que",
         completedAssessment: "ha completado con éxito la certificación de producto de",
@@ -362,7 +362,7 @@ export function certificatePdfCopy(
       };
     default:
       return {
-        title: "Certificate",
+        title: "Certificate of Achievement",
         partnerTitle: "Official product certification",
         certifiesThat: "This certifies that",
         completedAssessment: "has successfully completed the product certification assessment for",

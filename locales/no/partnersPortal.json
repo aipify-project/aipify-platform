@@ -791,7 +791,9 @@
       "heroTitle": "Din kompetanse. Dine muligheter.",
       "heroDescription": "Som sertifisert Aipify Sales Partner representerer du Aipify med kunnskap, kvalitet og profesjonalitet.",
       "heroCta": "Gå til Aipify Academy",
-      "heroImageAlt": "Illustrasjonsbilde av fire personer i Aipify-T-skjorter som holder eksempler på Academy-sertifikater."
+      "heroImageAlt": "Illustrasjonsbilde av fire personer i Aipify-T-skjorter som holder eksempler på Academy-sertifikater.",
+      "unknownRequirement": "Ukjent",
+      "signatureSalesPage": "Min salgsside"
     },
     "salesList": {
       "title": "Registrerte salg",

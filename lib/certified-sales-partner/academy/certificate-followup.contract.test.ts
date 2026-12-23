@@ -43,16 +43,28 @@ test("certificate PDF keeps the canonical public verify URL next to the QR", () 
   assert.doesNotMatch(pdf, /\$\{copy\.verify\} · \$\{displayRef\}/);
 });
 
+test("certificate PDF laurel rotation uses pdf-lib degrees", () => {
+  const pdf = read("lib/certified-sales-partner/academy/certificate-pdf.ts");
+  assert.match(pdf, /import \{ PDFDocument, degrees, rgb/);
+  assert.match(pdf, /rotate: degrees\(side \* \(28 - i \* 8\)\)/);
+  assert.doesNotMatch(pdf, /rotate: ["']degrees["']/);
+});
+
 test("certifications panel reads live pass rules and overall status without issuer gating", () => {
   const panel = read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx");
   assert.match(panel, /examQuestionCount/);
   assert.match(panel, /passCorrect/);
   assert.match(panel, /passScorePct/);
+  assert.match(panel, /passRequirement/);
+  assert.match(panel, /unknownRequirement/);
   assert.match(panel, /overallTitle/);
   assert.match(panel, /formatLedgerPercent/);
   assert.doesNotMatch(panel, /if \(!course\.productKey \|\| !course\.issuer\?\.legalName\) continue;/);
   assert.match(panel, /salesProductKey/);
   assert.doesNotMatch(panel, /\/kompis_web\?channel=referral_link/);
+  assert.match(read("app/api/certified-sales-partner/academy/certificates/route.ts"), /loadCallerCertificatePassRequirements/);
+  assert.doesNotMatch(read("lib/certified-sales-partner/academy/pass-requirement-load.ts"), /live_issued/);
+  assert.match(panel, /catalogRequirementByProductKey/);
 });
 
 test("public certificate verification follows locale without English qualification leftovers", () => {
@@ -97,6 +109,11 @@ test("seller signature preview no longer uses dash placeholders or a Kompis Web-
   assert.doesNotMatch(preview, /productLabel = "Kompis Web"/);
   assert.match(preview, /labels\.nameMissing/);
   assert.match(preview, /verifyLabel/);
+  assert.match(preview, /salesPageLabel/);
+  assert.doesNotMatch(preview, /break-all text-xs/);
+  assert.match(read("lib/certified-sales-partner/academy/certificate-pdf.ts"), /Certificate of Achievement|copy\.title/);
+  assert.match(read("lib/certified-sales-partner/academy/certificate-pdf.ts"), /drawAcademyFrame/);
+  assert.match(read("lib/certified-sales-partner/academy/certificate.ts"), /Certificate of Achievement/);
   for (const locale of LOCALES) {
     const dict = JSON.parse(read(`locales/${locale}/partnersPortal.json`)) as {
       certifiedSalesPartner: { certifications: Record<string, string> };
@@ -109,8 +126,16 @@ test("seller signature preview no longer uses dash placeholders or a Kompis Web-
       "signatureNameMissing",
       "signatureCompanyMissing",
       "signatureVerifyLabel",
+      "signatureSalesPage",
+      "unknownRequirement",
     ]) {
       assert.ok(dict.certifiedSalesPartner.certifications[key]?.trim(), `${locale} ${key}`);
+    }
+    if (locale !== "en") {
+      assert.notEqual(
+        dict.certifiedSalesPartner.certifications.signatureSalesPage,
+        JSON.parse(read("locales/en/partnersPortal.json")).certifiedSalesPartner.certifications.signatureSalesPage,
+      );
     }
     if (locale !== "en") {
       assert.notEqual(

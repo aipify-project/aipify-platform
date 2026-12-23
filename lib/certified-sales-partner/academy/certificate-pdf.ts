@@ -2,13 +2,14 @@
  * Server-only Unicode PDF builder for CSP academy certificates.
  * Do not import from client components — uses node:fs, pdf-lib, and qrcode.
  *
- * A4 landscape 297×210 mm (842×595 pt). Restrained gold double border; issuer logo;
- * QR resolves the canonical public verification URL.
+ * A4 landscape 297×210 mm (842×595 pt). Approved Aipify Academy presentation:
+ * purple/blue frame, diagonal corners, Certificate of Achievement, gold/purple seal.
+ * QR resolves the canonical public verification URL. Same certificate id on reprint.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import { PDFDocument, degrees, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import QRCode from "qrcode";
 import {
   buildCertificateVerifyUrl,
@@ -28,16 +29,19 @@ const ASSETS_DIR = join(
 /** A4 landscape in PDF points (1 pt = 1/72 in). */
 const PAGE_WIDTH = 842;
 const PAGE_HEIGHT = 595;
-const MARGIN = 36; // >= 10 mm (~28.3 pt); use 36 for print-safe essentials
+const MARGIN = 36;
 const CONTENT_MAX = 560;
 
 const INK = rgb(0.118, 0.137, 0.216);
 const MUTED = rgb(0.38, 0.44, 0.54);
 const BRAND = rgb(0.486, 0.227, 0.929);
-const GOLD = rgb(0.72, 0.58, 0.2);
-const GOLD_SOFT = rgb(0.88, 0.76, 0.42);
-const PAPER = rgb(0.988, 0.984, 0.973); // ivory
-const PAPER_INNER = rgb(1, 1, 1);
+const BRAND_DEEP = rgb(0.31, 0.18, 0.66);
+const BLUE = rgb(0.39, 0.4, 0.95);
+const GOLD = rgb(0.76, 0.6, 0.18);
+const GOLD_SOFT = rgb(0.93, 0.82, 0.45);
+const PAPER = rgb(0.995, 0.992, 0.985);
+const WHITE = rgb(1, 1, 1);
+const RIBBON = rgb(0.42, 0.22, 0.78);
 
 function loadAsset(name: string): Uint8Array {
   return new Uint8Array(readFileSync(join(ASSETS_DIR, name)));
@@ -114,45 +118,196 @@ function drawCentered(
   return cursor;
 }
 
-function drawGoldSeal(
+/** pdf-lib SVG paths flip Y; keep drawing in PDF coordinates. */
+function drawPdfPolygon(
+  page: PDFPage,
+  points: Array<[number, number]>,
+  color: ReturnType<typeof rgb>,
+): void {
+  if (points.length < 3) return;
+  const path = points
+    .map(([x, y], index) => `${index === 0 ? "M" : "L"} ${x} ${PAGE_HEIGHT - y}`)
+    .join(" ");
+  page.drawSvgPath(`${path} Z`, {
+    x: 0,
+    y: PAGE_HEIGHT,
+    color,
+    borderWidth: 0,
+  });
+}
+
+function drawAcademyFrame(page: PDFPage): void {
+  page.drawRectangle({ x: 0, y: 0, width: PAGE_WIDTH, height: PAGE_HEIGHT, color: PAPER });
+  page.drawRectangle({
+    x: 18,
+    y: 18,
+    width: PAGE_WIDTH - 36,
+    height: PAGE_HEIGHT - 36,
+    borderColor: BRAND,
+    borderWidth: 8,
+    color: WHITE,
+  });
+  page.drawRectangle({
+    x: 30,
+    y: 30,
+    width: PAGE_WIDTH - 60,
+    height: PAGE_HEIGHT - 60,
+    borderColor: BLUE,
+    borderWidth: 1.4,
+  });
+  page.drawRectangle({
+    x: 36,
+    y: 36,
+    width: PAGE_WIDTH - 72,
+    height: PAGE_HEIGHT - 72,
+    borderColor: BRAND_DEEP,
+    borderWidth: 0.7,
+  });
+
+  const corners: Array<[number, number, number, number, number, number]> = [
+    [18, PAGE_HEIGHT - 18, 78, PAGE_HEIGHT - 18, 18, PAGE_HEIGHT - 78],
+    [PAGE_WIDTH - 18, PAGE_HEIGHT - 18, PAGE_WIDTH - 78, PAGE_HEIGHT - 18, PAGE_WIDTH - 18, PAGE_HEIGHT - 78],
+    [18, 18, 78, 18, 18, 78],
+    [PAGE_WIDTH - 18, 18, PAGE_WIDTH - 78, 18, PAGE_WIDTH - 18, 78],
+  ];
+  for (const [x1, y1, x2, y2, x3, y3] of corners) {
+    drawPdfPolygon(page, [
+      [x1, y1],
+      [x2, y2],
+      [x3, y3],
+    ], BRAND);
+    drawPdfPolygon(page, [
+      [x1, y1],
+      [(x1 + x2) / 2, (y1 + y2) / 2],
+      [(x1 + x3) / 2, (y1 + y3) / 2],
+    ], GOLD);
+  }
+}
+
+function drawLaurel(page: PDFPage, cx: number, cy: number, side: 1 | -1): void {
+  for (let i = 0; i < 7; i += 1) {
+    const t = i / 6;
+    const x = cx + side * (18 + t * 16);
+    const y = cy - 22 + t * 46;
+    page.drawEllipse({
+      x,
+      y,
+      xScale: 5.2,
+      yScale: 2.4,
+      color: GOLD_SOFT,
+      borderColor: GOLD,
+      borderWidth: 0.6,
+      rotate: degrees(side * (28 - i * 8)),
+    });
+  }
+}
+
+function drawAcademySeal(
   page: PDFPage,
   font: PDFFont,
   label: string,
   cx: number,
   cy: number,
 ): void {
-  const outer = 52;
-  page.drawCircle({ x: cx, y: cy, size: outer, color: GOLD_SOFT, borderColor: GOLD, borderWidth: 2 });
+  drawLaurel(page, cx - 34, cy, -1);
+  drawLaurel(page, cx + 34, cy, 1);
+  page.drawCircle({ x: cx, y: cy, size: 34, color: GOLD_SOFT, borderColor: GOLD, borderWidth: 2.2 });
   page.drawCircle({
     x: cx,
     y: cy,
-    size: outer - 7,
+    size: 27,
+    color: BRAND,
     borderColor: GOLD,
-    borderWidth: 1.1,
-    color: PAPER_INNER,
+    borderWidth: 1.2,
   });
-  page.drawCircle({ x: cx, y: cy, size: outer - 14, borderColor: GOLD, borderWidth: 0.75 });
-
-  const sealSize = fitSize(label, font, 8.5, 6, outer * 1.5);
+  page.drawCircle({
+    x: cx,
+    y: cy,
+    size: 22,
+    color: WHITE,
+    borderColor: GOLD_SOFT,
+    borderWidth: 0.8,
+  });
+  const sealSize = fitSize(label, font, 7.2, 5.5, 38);
   const width = font.widthOfTextAtSize(label, sealSize);
   page.drawText(label, {
     x: cx - width / 2,
     y: cy - sealSize / 3,
     size: sealSize,
     font,
-    color: GOLD,
+    color: BRAND_DEEP,
   });
+  drawPdfPolygon(
+    page,
+    [
+      [cx - 16, cy - 28],
+      [cx - 8, cy - 62],
+      [cx, cy - 34],
+      [cx + 8, cy - 62],
+      [cx + 16, cy - 28],
+    ],
+    RIBBON,
+  );
 }
 
 async function embedQrPng(pdfDoc: PDFDocument, verifyUrl: string) {
   const png = await QRCode.toBuffer(verifyUrl, {
     type: "png",
-    width: 160,
+    width: 180,
     margin: 2,
     errorCorrectionLevel: "M",
     color: { dark: "#1e2337", light: "#ffffff" },
   });
   return pdfDoc.embedPng(png);
+}
+
+async function drawIssuerHeader(
+  pdfDoc: PDFDocument,
+  page: PDFPage,
+  meta: CspCertificateMeta,
+  bold: PDFFont,
+): Promise<number> {
+  const logoName = meta.logoAssetName?.trim() || null;
+  const allowAipifyLogo = meta.issuerKind !== "company";
+  let drewLogo = false;
+  if (logoName && (allowAipifyLogo || logoName !== "aipify-logo-dark.png")) {
+    try {
+      const logo = await pdfDoc.embedPng(loadAsset(logoName));
+      const logoWidth = 118;
+      const logoHeight = (logo.height / logo.width) * logoWidth;
+      page.drawImage(logo, {
+        x: (PAGE_WIDTH - logoWidth) / 2,
+        y: PAGE_HEIGHT - 78 - logoHeight,
+        width: logoWidth,
+        height: logoHeight,
+      });
+      drewLogo = true;
+      return PAGE_HEIGHT - 86 - logoHeight;
+    } catch {
+      drewLogo = false;
+    }
+  }
+  if (!drewLogo && meta.issuerKind === "company") {
+    const remote = await loadCompanyCertificateLogo(meta.logoUrl);
+    if (remote) {
+      try {
+        const logo = remote.kind === "png" ? await pdfDoc.embedPng(remote.bytes) : await pdfDoc.embedJpg(remote.bytes);
+        const logoWidth = 118;
+        const logoHeight = Math.min(52, (logo.height / logo.width) * logoWidth);
+        page.drawImage(logo, {
+          x: (PAGE_WIDTH - logoWidth) / 2,
+          y: PAGE_HEIGHT - 78 - logoHeight,
+          width: logoWidth,
+          height: logoHeight,
+        });
+        return PAGE_HEIGHT - 86 - logoHeight;
+      } catch {
+        drewLogo = false;
+      }
+    }
+  }
+  // Issuer name is already in the Academy brand line above.
+  return PAGE_HEIGHT - 92;
 }
 
 /**
@@ -185,103 +340,25 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
   const qr = await embedQrPng(pdfDoc, verifyUrl);
 
   const page = pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+  drawAcademyFrame(page);
 
-  page.drawRectangle({
-    x: 0,
-    y: 0,
-    width: PAGE_WIDTH,
-    height: PAGE_HEIGHT,
-    color: PAPER,
-  });
+  const academyBrand = meta.issuerKind === "company" ? meta.issuer : "Aipify Academy";
+  drawCentered(page, academyBrand, 11, bold, PAGE_HEIGHT - 62, BRAND);
 
-  // Thin gold double border — print-safe inset
-  page.drawRectangle({
-    x: MARGIN - 6,
-    y: MARGIN - 6,
-    width: PAGE_WIDTH - (MARGIN - 6) * 2,
-    height: PAGE_HEIGHT - (MARGIN - 6) * 2,
-    borderColor: GOLD,
-    borderWidth: 1.6,
-    color: PAPER_INNER,
-  });
-  page.drawRectangle({
-    x: MARGIN,
-    y: MARGIN,
-    width: PAGE_WIDTH - MARGIN * 2,
-    height: PAGE_HEIGHT - MARGIN * 2,
-    borderColor: GOLD_SOFT,
-    borderWidth: 0.9,
-  });
+  const headerBottom = await drawIssuerHeader(pdfDoc, page, meta, bold);
+  drawAcademySeal(page, bold, copy.certifiedSeal, PAGE_WIDTH - 92, PAGE_HEIGHT - 118);
 
-  // Small brand accent line (not a heavy purple frame stack)
-  page.drawRectangle({
-    x: PAGE_WIDTH / 2 - 48,
-    y: PAGE_HEIGHT - MARGIN - 14,
-    width: 96,
-    height: 2.5,
-    color: BRAND,
-  });
-
-  // Platform courses use the official Aipify logo. Company issuers use their asset when
-  // provided; otherwise a text-only issuer header (never substitute Aipify logo).
-  let headerBottom = PAGE_HEIGHT - MARGIN - 28;
-  const logoName = meta.logoAssetName?.trim() || null;
-  const allowAipifyLogo = meta.issuerKind !== "company";
-  let drewLogo = false;
-  if (logoName && (allowAipifyLogo || logoName !== "aipify-logo-dark.png")) {
-    try {
-      const logo = await pdfDoc.embedPng(loadAsset(logoName));
-      const logoWidth = 128;
-      const logoHeight = (logo.height / logo.width) * logoWidth;
-      page.drawImage(logo, {
-        x: (PAGE_WIDTH - logoWidth) / 2,
-        y: PAGE_HEIGHT - MARGIN - 28 - logoHeight,
-        width: logoWidth,
-        height: logoHeight,
-      });
-      headerBottom = PAGE_HEIGHT - MARGIN - 28 - logoHeight;
-      drewLogo = true;
-    } catch {
-      drewLogo = false;
-    }
-  }
-  if (!drewLogo && meta.issuerKind === "company") {
-    const remote = await loadCompanyCertificateLogo(meta.logoUrl);
-    if (remote) {
-      try {
-        const logo = remote.kind === "png" ? await pdfDoc.embedPng(remote.bytes) : await pdfDoc.embedJpg(remote.bytes);
-        const logoWidth = 128;
-        const logoHeight = Math.min(56, (logo.height / logo.width) * logoWidth);
-        page.drawImage(logo, {
-          x: (PAGE_WIDTH - logoWidth) / 2,
-          y: PAGE_HEIGHT - MARGIN - 28 - logoHeight,
-          width: logoWidth,
-          height: logoHeight,
-        });
-        headerBottom = PAGE_HEIGHT - MARGIN - 28 - logoHeight;
-        drewLogo = true;
-      } catch {
-        drewLogo = false;
-      }
-    }
-  }
-  if (!drewLogo) {
-    headerBottom = drawCentered(page, meta.issuer, 14, bold, PAGE_HEIGHT - MARGIN - 40, INK);
-  }
-
-  drawGoldSeal(page, bold, copy.certifiedSeal, PAGE_WIDTH - MARGIN - 58, PAGE_HEIGHT - MARGIN - 70);
-
-  let y = headerBottom - 28;
+  let y = headerBottom - 22;
   y = drawCentered(page, copy.title, 28, bold, y, INK) - 2;
-  y = drawCentered(page, copy.partnerTitle, 12, regular, y, MUTED) - 14;
+  y = drawCentered(page, copy.partnerTitle, 12, regular, y, MUTED) - 12;
   y = drawCentered(page, copy.certifiesThat, 12, regular, y, MUTED) - 6;
 
-  const nameSize = fitSize(meta.fullName, bold, 28, 14, CONTENT_MAX);
+  const nameSize = fitSize(meta.fullName, bold, 30, 14, CONTENT_MAX);
   y = drawCentered(page, meta.fullName, nameSize, bold, y, INK) - 8;
 
   y = drawCentered(page, copy.completedAssessment, 12, regular, y, MUTED) - 2;
   y = drawCentered(page, copy.productName, 18, bold, y, BRAND) - 2;
-  y = drawCentered(page, meta.productLabel, 10, regular, y, MUTED) - 14;
+  y = drawCentered(page, meta.productLabel, 10, regular, y, MUTED) - 12;
 
   const dateLine = `${copy.datePassed}: ${passedLabel}`;
   y = drawCentered(page, dateLine, 11, regular, y, INK) - 2;
@@ -295,17 +372,25 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
   const fullIdSize = fitSize(meta.certificateId, regular, 8, 6, CONTENT_MAX - 80);
   y = drawCentered(page, meta.certificateId, fullIdSize, regular, y, MUTED) - 6;
 
-  const qrSize = 72;
-  const qrX = PAGE_WIDTH - MARGIN - 16 - qrSize;
-  const qrY = MARGIN + 18;
+  const qrSize = 74;
+  const qrX = PAGE_WIDTH - MARGIN - 28 - qrSize;
+  const qrY = MARGIN + 16;
+  page.drawRectangle({
+    x: qrX - 6,
+    y: qrY - 6,
+    width: qrSize + 12,
+    height: qrSize + 12,
+    color: WHITE,
+    borderColor: BRAND,
+    borderWidth: 0.8,
+  });
   page.drawImage(qr, { x: qrX, y: qrY, width: qrSize, height: qrSize });
 
-  const verifyMax = PAGE_WIDTH - MARGIN - 28 - qrSize - 16;
-  const verifyLabelSize = 9;
+  const verifyMax = PAGE_WIDTH - MARGIN - 40 - qrSize - 20;
   page.drawText(copy.verify, {
-    x: MARGIN + 16,
+    x: MARGIN + 20,
     y: qrY + qrSize - 12,
-    size: verifyLabelSize,
+    size: 9,
     font: regular,
     color: MUTED,
   });
@@ -314,7 +399,7 @@ export async function buildCertificatePdfText(meta: CspCertificateMeta): Promise
   let urlY = qrY + qrSize - 26;
   for (const line of urlLines) {
     page.drawText(line, {
-      x: MARGIN + 16,
+      x: MARGIN + 20,
       y: urlY,
       size: urlSize,
       font: regular,

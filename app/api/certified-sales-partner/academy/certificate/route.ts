@@ -49,6 +49,8 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const requestedId = url.searchParams.get("id");
     const localeParam = url.searchParams.get("locale");
+    // Core does not yet persist exam locale on attempts or sessions. Do not invent
+    // a historical locale. APP locale remains the download fallback until a snapshot exists.
     const locale =
       localeParam && (LOCALES as readonly string[]).includes(localeParam) ? localeParam : DEFAULT_LOCALE;
     const productParam = (url.searchParams.get("product_key") ?? "").trim().toLowerCase();
