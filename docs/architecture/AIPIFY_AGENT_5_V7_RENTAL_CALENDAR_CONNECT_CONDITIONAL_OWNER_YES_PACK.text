@@ -1,0 +1,115 @@
+AIPIFY AGENT 5 — V7 CONTINUATION — CONSOLIDATED CONDITIONAL OWNER YES PACK
+Date: 2026-12-16
+Agent: 5
+Authority: continue existing V7 (Booking writers ACCEPTED) — no new foundation job
+Status: PREPARED — Staging runtime verification required before Production
+GitHub commit: 4368ce8af091b278e1dfbf40c747fdeaec4d99e0
+PR: https://github.com/aipify-project/aipify-platform/pull/1026
+EXECUTED_TOKEN_C_STAGING=false
+EXECUTED_TOKEN_C_PRODUCTION=false
+EXECUTED_CONNECT_ROBOTS=false
+EXECUTED_WIX_LIVE=false
+EXECUTED_CHECKOUT_OPEN=false
+
+Do NOT reapply Booking overlap SQL or Booking writer SQL.
+Do NOT redo the 24 Stripe price bindings.
+Checkout remains CLOSED.
+
+════════════════════════════════════════════════════════════════════════
+ALREADY COMPLETE (DO NOT RE-RUN)
+════════════════════════════════════════════════════════════════════════
+
+Booking Production overlap (V6): APPLIED
+Booking Staging overlap (V7 Token A): APPLIED
+Booking durable writers Staging+Production (V7 Token B): APPLIED + Staging runtime verified
+Forward writers SHA256: 7d6798ecdf00872bc19dac349aa7b23200c23dcfff05bd1fdc8cbfd776d989c6
+
+════════════════════════════════════════════════════════════════════════
+TOKEN C — RENTAL V1 DURABLE SCHEMA (Staging first, then Production)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V7_RENTAL_DURABLE_SCHEMA_SQL_STAGING_CORE_AIPIFY_GROUP_AS
+YES_BOOKING_RENTAL_V7_RENTAL_DURABLE_SCHEMA_SQL_PRODUCTION_CORE_AIPIFY_GROUP_AS
+
+Order (mandatory):
+  1) Staging Token C FORWARD → VERIFY → authorized runtime smoke
+  2) Only after Staging PASS: Production Token C FORWARD → VERIFY
+  3) Flip RENTAL_DURABLE_SCHEMA_APPLIED=true in code only after Staging runtime PASS
+
+Target Staging: auedugihkduoaikfusqe
+Target Production: qbcqoixhrvhnuwphefvw
+
+Forward Path: supabase/migrations/candidates/20261216140000_rental_v1_durable_runtime_v7.sql
+SHA256: 665fcbe4b6fb439c1a1b84d00aa78a337a29d1ea527f00e5c2e036f683172778
+Rollback Path: …_v7.rollback.sql
+SHA256: 4206b7099a5ffa7cf718d0a2b835d993e20d3478ff7f6c1389bd5fe551b16362
+Verify Path: …_v7.verify.sql
+SHA256: f39d363f26d7ba116d511ff2b331d2355dcebf5218aaa90d80ad3985f338882f
+
+Creates (additive; does not touch booking_v2 writers):
+  rental_v1_assets
+  rental_v1_reservations
+  rental_v1_maintenance_blocks
+  rental_v1_handover_events
+  rental_v1_asset_busy_exists (EXECUTE revoked)
+  rental_v1_upsert_asset / hold_reservation / transition_reservation
+  rental_v1_record_handover_event / add_maintenance_block / list_calendar_blocks
+
+Shared physical lock: when asset.canonical_resource_id set, hold calls booking_v2_resource_overlap_exists.
+
+Staging runtime smoke (authorized non-customer tenant only):
+  upsert active asset → hold → idempotent replay → busy reject → maintenance block
+  → transition handover_ready → handover event → calendar list includes blocks
+  → unauth reject
+
+════════════════════════════════════════════════════════════════════════
+TOKEN D — CONNECT ROBOTS (optional; separate from rental schema)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V7_CONNECT_ROBOTS_ACTIVATION_AIPIFY_GROUP_AS
+
+Prerequisites: Token C Staging PASS recommended; provider credentials authorized separately.
+Does not open checkout. Does not claim Wix LIVE.
+
+════════════════════════════════════════════════════════════════════════
+TOKEN E — WIX LIVE (credentials / webhooks / marketplace — pick exact)
+════════════════════════════════════════════════════════════════════════
+
+YES_BOOKING_RENTAL_V7_WIX_CREDENTIALS_PROVISION_AIPIFY_GROUP_AS
+YES_BOOKING_RENTAL_V7_WIX_LIVE_WEBHOOKS_AIPIFY_GROUP_AS
+YES_BOOKING_RENTAL_V7_WIX_MARKETPLACE_PUBLICATION_AIPIFY_GROUP_AS
+
+Case: 3000519850 — rules clarified; liveActivationAuthorized remains false until these YES tokens.
+Does not open Stripe checkout for Direct Aipify acquisition.
+
+════════════════════════════════════════════════════════════════════════
+NOT INCLUDED / STILL BLOCKED
+════════════════════════════════════════════════════════════════════════
+
+Checkout open · customer entitlement activation · menu LIVE access claims
+Website Kompis public-chain edits · Booking SQL reapply · Stripe rebind
+UnoNight Production test writes · fixture-as-LIVE completion claims
+
+════════════════════════════════════════════════════════════════════════
+PEER COORDINATION (no SQL)
+════════════════════════════════════════════════════════════════════════
+
+Agent 1: purchase / entitlement / menu — buildAgent1FamilyReadinessHandoff()
+Agent 2: Kompis customer workflows — buildAgent2KompisWorkflowHandoff()
+Agent 4: Page Studio blocks — buildAgent4PageStudioHandoff()
+Packet API: GET /api/booking-rental/peer-readiness (auth)
+
+Calendar projection: GET /api/booking-rental/calendar?from=&to=
+Rental durable API: POST /api/rental/v1/reservations (fail-closed until Token C)
+
+════════════════════════════════════════════════════════════════════════
+PREREQUISITES BEFORE ANY TOKEN
+════════════════════════════════════════════════════════════════════════
+
+1. This pack + SQL candidates committed and pushed.
+2. SHA256 match before apply.
+3. Staging before Production for Token C.
+4. No Booking overlap/writer reapply.
+5. Cost Control V2: no subagents / Max Mode.
+
+END.
