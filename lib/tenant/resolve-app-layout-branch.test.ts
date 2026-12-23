@@ -55,6 +55,7 @@ assert.equal(isSellerAppSurface("/app/account/notifications"), true);
 assert.equal(isSellerAppSurface("/app/account/notification-settings"), true);
 assert.equal(isSellerAppSurface("/app/support"), true);
 assert.equal(isSellerAppSurface("/app/support/requests"), true);
+assert.equal(isSellerAppSurface("/app/support/requests/case-1"), true);
 assert.equal(isSellerAppSurface("/app/executive"), false);
 assert.equal(isPersonalWorkspaceSurface("/app"), true);
 assert.equal(isPersonalWorkspaceSurface("/app/store"), true);
