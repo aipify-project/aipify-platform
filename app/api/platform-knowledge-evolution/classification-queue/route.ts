@@ -13,7 +13,7 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc(
       "list_knowledge_evolution_audience_classification_queue",

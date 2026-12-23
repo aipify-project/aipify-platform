@@ -665,18 +665,7 @@ export default function PlatformSupportCenterPanel({
         const mapped =
           labels.detail.writeErrors[json.code ?? "unknown"] ??
           labels.detail.writeErrors.unknown;
-        const detail =
-          typeof json.error === "string" && json.error.trim().length > 0
-            ? json.error.trim()
-            : typeof json.message === "string" && json.message.trim().length > 0
-              ? json.message.trim()
-              : null;
-        const text =
-          json.code === "invalid_transition" && detail
-            ? detail
-            : json.code === "validation" && detail
-              ? `${mapped} (${detail})`
-              : mapped;
+        const text = mapped;
         // Drafts are left untouched so nothing typed is lost.
         setFeedback({ scope, flash: { tone: "error", text } });
         return;

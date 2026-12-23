@@ -50,11 +50,11 @@ async function requirePlatformAdmin() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+    return { error: NextResponse.json({ error: "unauthorized" }, { status: 401 }) };
   }
   const { data: isAdmin, error } = await supabase.rpc("is_platform_admin");
   if (error || isAdmin !== true) {
-    return { error: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
+    return { error: NextResponse.json({ error: "forbidden" }, { status: 403 }) };
   }
   return { supabase };
 }
@@ -171,7 +171,7 @@ export async function POST(request: NextRequest) {
             results.push({
               id: item.id,
               status: "failed",
-              error: confirm.error.message || "classification_confirm_failed",
+              error: knowledgeEvolutionRpcClientError(confirm.error, "action").code,
             });
             continue;
           }
@@ -182,7 +182,7 @@ export async function POST(request: NextRequest) {
         results.push({
           id: item.id,
           status: "failed",
-          error: recorded.error.message || "action_failed",
+          error: knowledgeEvolutionRpcClientError(recorded.error, "action").code,
         });
         continue;
       }

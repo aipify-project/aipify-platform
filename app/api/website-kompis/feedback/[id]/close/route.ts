@@ -18,6 +18,6 @@ export async function POST(_request: Request, context: RouteContext) {
     });
     return NextResponse.json(result.body, { status: result.status });
   } catch {
-    return NextResponse.json({ error: "Review close failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }

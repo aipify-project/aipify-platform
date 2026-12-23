@@ -30,7 +30,10 @@ export async function GET(request: Request) {
   try {
     const access = await resolveCommercialPanelAccess();
     if (access.kind === "unauthorized") {
-      return NextResponse.json({ error: "Unauthorized", found: false }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        { error: "unauthorized", error_code: "unauthorized", found: false },
+        { status: 401, headers: NO_STORE },
+      );
     }
     if (access.kind === "unavailable") {
       return NextResponse.json(
@@ -74,7 +77,7 @@ export async function GET(request: Request) {
       const pendingDenied = await denyPendingCspOperationalAccess(access.userId);
       if (pendingDenied && !learner.membershipOnly) {
         return NextResponse.json(
-          { error: "Forbidden", found: false, access_state: "forbidden" },
+          { error: "forbidden", error_code: "forbidden", found: false, access_state: "forbidden" },
           { status: 403, headers: NO_STORE },
         );
       }
@@ -115,7 +118,7 @@ export async function GET(request: Request) {
 
     if (access.kind !== "allowed") {
       return NextResponse.json(
-        { error: "Forbidden", found: false, access_state: "forbidden" },
+        { error: "forbidden", error_code: "forbidden", found: false, access_state: "forbidden" },
         { status: 403, headers: NO_STORE },
       );
     }
@@ -240,7 +243,10 @@ export async function POST(request: Request) {
   try {
     const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
     if (access.kind === "unauthorized") {
-      return NextResponse.json({ error: "Unauthorized", ok: false }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        { error: "unauthorized", error_code: "unauthorized", ok: false },
+        { status: 401, headers: NO_STORE },
+      );
     }
     if (
       access.kind !== "allowed" ||

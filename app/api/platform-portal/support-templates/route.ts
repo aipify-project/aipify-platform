@@ -19,7 +19,7 @@ async function requireClient() {
 export async function GET(request: NextRequest) {
   const { supabase, user } = await requireClient();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
   }
   try {
     const includeArchived =
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(result, { headers: NO_STORE });
   } catch (error) {
     if (error instanceof Error && error.message === "forbidden") {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403, headers: NO_STORE });
+      return NextResponse.json({ error: "forbidden" }, { status: 403, headers: NO_STORE });
     }
     return NextResponse.json({ error: "list_failed" }, { status: 500, headers: NO_STORE });
   }
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const { supabase, user } = await requireClient();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
   }
 
   const body = (await request.json().catch(() => null)) as Record<

@@ -21,11 +21,11 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
     }
     const { data: isAdmin, error } = await supabase.rpc("is_platform_admin");
     if (error || !isAdmin) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403, headers: NO_STORE });
+      return NextResponse.json({ error: "forbidden" }, { status: 403, headers: NO_STORE });
     }
 
     const url = new URL(request.url);

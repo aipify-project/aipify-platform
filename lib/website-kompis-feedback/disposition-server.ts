@@ -22,16 +22,16 @@ function mapRpcFailure(error: RpcError, rpcName: string): { status: number; erro
     error.code === "42883" ||
     error.code === "PGRST202" ||
     (message.toLowerCase().includes(rpcName) && /does not exist|could not find the function/i.test(message));
-  if (missing) return { status: 501, error: "Review disposition is not available.", code: "disposition_unavailable" };
-  if (/owner or admin|forbidden/i.test(message)) return { status: 403, error: "Forbidden", code: "forbidden" };
-  if (/feedback not found/i.test(message)) return { status: 404, error: "Feedback not found", code: "missing" };
-  if (/not eligible/i.test(message)) return { status: 409, error: "This case cannot take that outcome.", code: "not_eligible" };
-  if (/faq locale mismatch/i.test(message)) return { status: 409, error: "The FAQ language does not match this case.", code: "locale_mismatch" };
-  if (/faq not published/i.test(message)) return { status: 409, error: "The FAQ is not published for this site.", code: "faq_not_published" };
-  if (/batch limit/i.test(message)) return { status: 400, error: "Select at most 25 cases.", code: "batch_limit" };
-  if (/reason/i.test(message)) return { status: 400, error: "A reason is required.", code: "reason" };
-  if (/confirmation required/i.test(message)) return { status: 400, error: "Confirmation is required.", code: "confirmation_required" };
-  return { status: 400, error: "Review disposition failed", code: "failed" };
+  if (missing) return { status: 501, error: "disposition_unavailable", code: "disposition_unavailable" };
+  if (/owner or admin|forbidden/i.test(message)) return { status: 403, error: "forbidden", code: "forbidden" };
+  if (/feedback not found/i.test(message)) return { status: 404, error: "missing", code: "missing" };
+  if (/not eligible/i.test(message)) return { status: 409, error: "not_eligible", code: "not_eligible" };
+  if (/faq locale mismatch/i.test(message)) return { status: 409, error: "locale_mismatch", code: "locale_mismatch" };
+  if (/faq not published/i.test(message)) return { status: 409, error: "faq_not_published", code: "faq_not_published" };
+  if (/batch limit/i.test(message)) return { status: 400, error: "batch_limit", code: "batch_limit" };
+  if (/reason/i.test(message)) return { status: 400, error: "reason", code: "reason" };
+  if (/confirmation required/i.test(message)) return { status: 400, error: "confirmation_required", code: "confirmation_required" };
+  return { status: 400, error: "failed", code: "failed" };
 }
 
 function readDisposition(data: unknown): DispositionAction | "open" | null {
@@ -63,7 +63,7 @@ export async function runFeedbackDisposition(
   ready = FEEDBACK_REVIEW_DISPOSITION_READY,
 ): Promise<{ status: number; body: Record<string, unknown> }> {
   if (ready !== true) {
-    return { status: 501, body: { error: "Review disposition is not available.", code: "disposition_unavailable" } };
+    return { status: 501, body: { error: "disposition_unavailable", code: "disposition_unavailable" } };
   }
 
   if (input.action === "rejected" || input.action === "duplicate") {
@@ -72,7 +72,7 @@ export async function runFeedbackDisposition(
         ? buildRejectDispositionCall(input.feedbackId, input.reason ?? "")
         : buildDuplicateDispositionCall(input.feedbackId, input.reason ?? "");
     if (!call.ok) {
-      return { status: 400, body: { error: "A reason is required.", code: call.reason } };
+      return { status: 400, body: { error: "reason", code: call.reason } };
     }
     const { data, error } = await supabase.rpc(call.rpc, call.args);
     if (error) {
@@ -81,7 +81,7 @@ export async function runFeedbackDisposition(
     }
     const reviewDisposition = readDisposition(data);
     if (reviewDisposition !== input.action) {
-      return { status: 400, body: { error: "The outcome was not confirmed", code: "unconfirmed" } };
+      return { status: 400, body: { error: "unconfirmed", code: "unconfirmed" } };
     }
     return { status: 200, body: { ok: true, id: call.args.p_feedback_id, reviewDisposition } };
   }
@@ -92,7 +92,7 @@ export async function runFeedbackDisposition(
       faqItemId: input.faqItemId ?? "",
       reason: input.reason ?? "",
     });
-    if (!call.ok) return { status: 400, body: { error: "The existing FAQ could not be linked.", code: call.reason } };
+    if (!call.ok) return { status: 400, body: { error: call.reason, code: call.reason } };
     const { data, error } = await supabase.rpc(call.rpc, call.args);
     if (error) {
       const mapped = mapRpcFailure(error, call.rpc);
@@ -100,7 +100,7 @@ export async function runFeedbackDisposition(
     }
     const reviewDisposition = readDisposition(data);
     if (reviewDisposition !== "retrieval_unresolved") {
-      return { status: 400, body: { error: "The follow-up was not confirmed", code: "unconfirmed" } };
+      return { status: 400, body: { error: "unconfirmed", code: "unconfirmed" } };
     }
     return {
       status: 200,
@@ -115,7 +115,7 @@ export async function runFeedbackDisposition(
     faqInstallId: input.faqInstallId ?? "",
     publishStatus: input.publishStatus,
   });
-  if (!call.ok) return { status: 409, body: { error: "The FAQ is not ready to complete this case.", code: call.reason } };
+  if (!call.ok) return { status: 409, body: { error: call.reason, code: call.reason } };
   const { data, error } = await supabase.rpc(call.rpc, call.args);
   if (error) {
     const mapped = mapRpcFailure(error, call.rpc);
@@ -123,7 +123,7 @@ export async function runFeedbackDisposition(
   }
   const reviewDisposition = readDisposition(data);
   if (reviewDisposition !== "published") {
-    return { status: 400, body: { error: "Publication was not confirmed for this case.", code: "unconfirmed" } };
+    return { status: 400, body: { error: "unconfirmed", code: "unconfirmed" } };
   }
   return {
     status: 200,
@@ -182,10 +182,10 @@ export async function runFeedbackBulkDisposition(
   ready = FEEDBACK_REVIEW_DISPOSITION_READY,
 ): Promise<{ status: number; body: Record<string, unknown> }> {
   if (ready !== true) {
-    return { status: 501, body: { error: "Review disposition is not available.", code: "disposition_unavailable" } };
+    return { status: 501, body: { error: "disposition_unavailable", code: "disposition_unavailable" } };
   }
   const call = buildBulkDispositionCall(input);
-  if (!call.ok) return { status: 400, body: { error: "Select at most 25 cases.", code: call.reason } };
+  if (!call.ok) return { status: 400, body: { error: call.reason, code: call.reason } };
   const { data, error } = await supabase.rpc(call.rpc, call.args);
   if (error) {
     const mapped = mapRpcFailure(error, call.rpc);
@@ -194,7 +194,7 @@ export async function runFeedbackBulkDisposition(
   const results = data && typeof data === "object" && Array.isArray((data as { results?: unknown }).results)
     ? (data as { results: unknown[] }).results
     : null;
-  if (!results) return { status: 400, body: { error: "Review disposition failed", code: "unconfirmed" } };
+  if (!results) return { status: 400, body: { error: "unconfirmed", code: "unconfirmed" } };
   return { status: 200, body: { ok: true, results } };
 }
 

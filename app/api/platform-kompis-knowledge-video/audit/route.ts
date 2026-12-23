@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
       .limit(40);
 
     if (error) {
-      return NextResponse.json({ ok: false, error: error.message, events: [] }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "read_failed", events: [] }, { status: 400 });
     }
 
     const events = Array.isArray(data)

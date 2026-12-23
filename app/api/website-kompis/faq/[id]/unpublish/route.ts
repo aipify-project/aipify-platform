@@ -12,13 +12,13 @@ export async function POST(_request: Request, context: RouteContext) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const { id } = await context.params;
     if (
       !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
     ) {
-      return NextResponse.json({ error: "Invalid item id" }, { status: 400 });
+      return NextResponse.json({ error: "invalid_item_id", error_code: "invalid_item_id" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("unpublish_tenant_public_companion_faq_item", {
@@ -26,11 +26,14 @@ export async function POST(_request: Request, context: RouteContext) {
     });
     if (error) {
       const statusCode = /owner or admin/i.test(error.message) ? 403 : 400;
-      return NextResponse.json({ error: error.message }, { status: statusCode });
+      return NextResponse.json(
+        { error: statusCode === 403 ? "forbidden" : "action_failed", error_code: statusCode === 403 ? "forbidden" : "action_failed" },
+        { status: statusCode },
+      );
     }
 
     return NextResponse.json(parseWebsiteKompisFaqActionResult(data));
   } catch {
-    return NextResponse.json({ error: "FAQ unpublish failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }

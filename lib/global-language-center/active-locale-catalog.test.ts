@@ -98,12 +98,25 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   assert.match(activeLocalesRoute, /bootstrap_fallback/);
   assert.match(activeLocalesRoute, /read_failed/);
   assert.doesNotMatch(activeLocalesRoute, /Failed to load languages/);
+  assert.doesNotMatch(activeLocalesRoute, /Unauthorized/);
+  const knowledgeLocalesRoute = readFileSync(
+    join(process.cwd(), "app/api/platform-knowledge-evolution/locales/route.ts"),
+    "utf8",
+  );
+  assert.match(knowledgeLocalesRoute, /error: "unauthorized"/);
+  assert.match(knowledgeLocalesRoute, /error: "forbidden"/);
+  assert.doesNotMatch(knowledgeLocalesRoute, /Unauthorized/);
+  assert.doesNotMatch(knowledgeLocalesRoute, /Forbidden/);
   const academyLanguagesRoute = readFileSync(
     join(process.cwd(), "app/api/academy-studio/languages/route.ts"),
     "utf8",
   );
   assert.match(academyLanguagesRoute, /dynamic_catalog: loaded\.dynamicCatalog/);
   assert.match(academyLanguagesRoute, /bootstrap_fallback/);
+  assert.match(academyLanguagesRoute, /error: "unauthorized"/);
+  assert.match(academyLanguagesRoute, /error: "read_failed"/);
+  assert.doesNotMatch(academyLanguagesRoute, /Unauthorized/);
+  assert.doesNotMatch(academyLanguagesRoute, /Failed to load languages/);
   const emailStudioPanel = readFileSync(
     join(
       process.cwd(),
@@ -152,6 +165,30 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   assert.doesNotMatch(packLanguageParse, /default_language_label \?\? "English"/);
   assert.doesNotMatch(packLanguagePanel, /\?\? "English"/);
   assert.match(packLanguagePanel, /HomeKompisHelpButton/);
+  assert.doesNotMatch(packLanguagePanel, /body\.error/);
+  const packLanguageCenterRoute = readFileSync(
+    join(process.cwd(), "app/api/aipify/business-pack-language-engine/center/route.ts"),
+    "utf8",
+  );
+  const packLanguageActionRoute = readFileSync(
+    join(process.cwd(), "app/api/aipify/business-pack-language-engine/action/route.ts"),
+    "utf8",
+  );
+  const languageAdministrationRoute = readFileSync(
+    join(process.cwd(), "app/api/super-portal/language-administration/route.ts"),
+    "utf8",
+  );
+  assert.match(packLanguageCenterRoute, /error: "unauthorized"/);
+  assert.match(packLanguageCenterRoute, /error: "read_failed"/);
+  assert.doesNotMatch(packLanguageCenterRoute, /Unauthorized/);
+  assert.doesNotMatch(packLanguageCenterRoute, /Failed to load language center/);
+  assert.match(packLanguageActionRoute, /error: "action_failed"/);
+  assert.doesNotMatch(packLanguageActionRoute, /error: message/);
+  assert.match(languageAdministrationRoute, /error: "forbidden"/);
+  assert.match(languageAdministrationRoute, /error: "read_failed"/);
+  assert.match(languageAdministrationRoute, /error: "action_failed"/);
+  assert.doesNotMatch(languageAdministrationRoute, /Failed to load language administration/);
+  assert.doesNotMatch(languageAdministrationRoute, /error: error\.message/);
   assert.match(platformEmailStudio, /fetchClientActiveLocales/);
   assert.doesNotMatch(platformEmailStudio, /locale === "no"/);
   const platformEmailStudioSession = readFileSync(

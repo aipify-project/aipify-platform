@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
       p_video_id: videoId,
     });
     if (error) {
-      return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "read_failed" }, { status: 400 });
     }
 
     const payload = (data ?? {}) as { items?: unknown };

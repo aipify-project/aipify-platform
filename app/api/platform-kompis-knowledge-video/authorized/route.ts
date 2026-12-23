@@ -104,7 +104,7 @@ export async function GET(request: NextRequest) {
     });
     if (error) {
       return NextResponse.json(
-        { ok: false, error: error.message, recommendations: [] },
+        { ok: false, error: "read_failed", recommendations: [] },
         { status: 400 },
       );
     }

@@ -7,16 +7,16 @@ export async function GET(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const packKey = new URL(request.url).searchParams.get("packKey");
-    if (!packKey) return NextResponse.json({ error: "packKey required" }, { status: 400 });
+    if (!packKey) return NextResponse.json({ error: "pack_key_required", error_code: "pack_key_required" }, { status: 400 });
 
     const data = await getBusinessPackLanguageCenter(supabase, packKey);
     const parsed = parseBusinessPackLanguageCenter(data);
     if (!parsed) return NextResponse.json({ found: false });
     return NextResponse.json(parsed);
   } catch {
-    return NextResponse.json({ error: "Failed to load language center" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

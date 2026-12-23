@@ -7,7 +7,9 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const body = (await request.json()) as {
       conversation_id?: string;
@@ -17,7 +19,10 @@ export async function POST(request: Request) {
       improvement_suggestion?: string;
     };
     if (!body.conversation_id || !body.rating) {
-      return NextResponse.json({ error: "conversation_id and rating required" }, { status: 400 });
+      return NextResponse.json(
+        { error: "conversation_and_rating_required", error_code: "conversation_and_rating_required" },
+        { status: 400 },
+      );
     }
 
     const { data, error } = await supabase.rpc("submit_self_support_feedback", {
@@ -27,9 +32,11 @@ export async function POST(request: Request) {
       p_comment: body.comment ?? null,
       p_improvement_suggestion: body.improvement_suggestion ?? null,
     });
-    if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+    if (error) {
+      return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 403 });
+    }
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Failed to submit feedback" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }

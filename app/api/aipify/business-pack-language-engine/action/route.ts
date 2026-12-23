@@ -6,7 +6,7 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as {
       action_type?: string;
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     };
 
     if (!body.action_type) {
-      return NextResponse.json({ error: "action_type required" }, { status: 400 });
+      return NextResponse.json({ error: "action_type_required", error_code: "action_type_required" }, { status: 400 });
     }
 
     const data = await performBusinessPackLanguageAction(supabase, {
@@ -24,8 +24,7 @@ export async function POST(request: Request) {
       payload: body.payload ?? {},
     });
     return NextResponse.json(data);
-  } catch (error) {
-    const message = error instanceof Error ? error.message : "Action failed";
-    return NextResponse.json({ error: message }, { status: 403 });
+  } catch {
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 403 });
   }
 }

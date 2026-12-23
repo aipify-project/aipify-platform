@@ -30,7 +30,10 @@ export async function POST(request: Request) {
   try {
     const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
     if (access.kind === "unauthorized") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        { error: "unauthorized", error_code: "unauthorized" },
+        { status: 401, headers: NO_STORE },
+      );
     }
     if (
       access.kind !== "allowed" ||
@@ -160,7 +163,10 @@ export async function GET(request: Request) {
   try {
     const access = await resolveCommercialPanelAccess({ prefer: "sales_partner_commercial" });
     if (access.kind === "unauthorized") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        { error: "unauthorized", error_code: "unauthorized" },
+        { status: 401, headers: NO_STORE },
+      );
     }
     if (access.kind !== "allowed") {
       return NextResponse.json({ error: "forbidden" }, { status: 403, headers: NO_STORE });

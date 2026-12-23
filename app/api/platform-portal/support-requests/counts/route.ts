@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return jsonError("Unauthorized", 401, { code: "unauthorized" });
+      return jsonError("unauthorized", 401, { code: "unauthorized" });
     }
 
     // Mine scope is server-mapped only — never accept arbitrary client UUIDs.
@@ -42,7 +42,7 @@ export async function GET(request: NextRequest) {
       assignedRaw !== "me" &&
       assignedRaw !== "mine"
     ) {
-      return jsonError("Invalid assigned_to scope.", 400, {
+      return jsonError("invalid_argument", 400, {
         code: "invalid_argument",
       });
     }
@@ -54,14 +54,14 @@ export async function GET(request: NextRequest) {
     });
 
     if (!result.ok) {
-      return jsonError(result.message, httpStatusForSupportTicketsReadDenial(result.code), {
+      return jsonError(result.code, httpStatusForSupportTicketsReadDenial(result.code), {
         code: result.code,
       });
     }
 
     return NextResponse.json(result, { headers: NO_STORE });
   } catch {
-    return jsonError("Unable to load support ticket counts.", 500, {
+    return jsonError("read_failed", 500, {
       code: "unknown",
     });
   }

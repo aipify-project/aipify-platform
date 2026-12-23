@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const form = await request.formData();
     const kind = parseKind(form.get("kind"));
@@ -178,7 +178,7 @@ export async function POST(request: NextRequest) {
         failed.push({
           external_id: row.externalId,
           locale: row.locale,
-          code: error.message || "import_rpc_failed",
+          code: "import_rpc_failed",
         });
         continue;
       }

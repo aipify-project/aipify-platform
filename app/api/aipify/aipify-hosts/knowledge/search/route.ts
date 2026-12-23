@@ -9,13 +9,15 @@ export async function GET(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const { searchParams } = new URL(request.url);
     const query = searchParams.get("q") ?? "";
     const data = await searchAipifyHostsKnowledge(supabase, query);
     return NextResponse.json(parseAipifyHostsKnowledgeSearch(data));
   } catch {
-    return NextResponse.json({ error: "Search failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

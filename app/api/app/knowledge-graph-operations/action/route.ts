@@ -6,12 +6,16 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient();
     const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
     const body = (await request.json()) as { action_type?: string; payload?: Record<string, unknown> };
-    if (!body.action_type) return NextResponse.json({ error: "action_type required" }, { status: 400 });
+    if (!body.action_type) {
+      return NextResponse.json({ error: "action_type_required", error_code: "action_type_required" }, { status: 400 });
+    }
     const result = await performKnowledgeGraphAction(supabase, body.action_type, body.payload ?? {});
     return NextResponse.json(result);
-  } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : "Action failed" }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }
