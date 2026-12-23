@@ -35,6 +35,11 @@ const frozen = read("lib/marketing/website-kompis-domain-settings-server.ts");
 assert.match(summary, /filterOccupyingInstallId/);
 assert.match(sites, /occupyingInstallIdSet/);
 assert.match(route, /filterOccupyingInstallId/);
+assert.match(route, /unauthorized/);
+assert.doesNotMatch(route, /Unauthorized/);
+assert.doesNotMatch(route, /Failed to load Website Buddy settings/);
+assert.doesNotMatch(route, /Failed to update Website Buddy settings/);
+assert.doesNotMatch(route, /error: message/);
 assert.doesNotMatch(frozen, /installationOccupiesLicenseSlot/);
 assert.match(frozen, /if \(installationId\) \{\s*return installationId;\s*\}/);
 

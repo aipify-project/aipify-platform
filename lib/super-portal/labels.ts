@@ -75,6 +75,11 @@ export function buildSuperPortalLabels(t: Translator): SuperPortalLabels {
       saving: t(`${la}.saving`),
       yes: t(`${la}.yes`),
       no: t(`${la}.no`),
+      loadError: t(`${la}.loadError`),
+      actionFailed: t(`${la}.actionFailed`),
+      emptyTitle: t(`${la}.emptyTitle`),
+      emptyBody: t(`${la}.emptyBody`),
+      retry: t(`${la}.retry`),
       locales: Object.fromEntries(
         SUPER_PORTAL_LOCALES.map((key) => [key, t(`${la}.locales.${key}`)])
       ) as SuperPortalLabels["languageAdministration"]["locales"],

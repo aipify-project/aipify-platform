@@ -154,7 +154,7 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     const url = new URL(request.url);
@@ -172,8 +172,7 @@ export async function GET(request: Request) {
     if (err instanceof DomainCenterAccessError) {
       return NextResponse.json({ error: "forbidden", found: false }, { status: 403 });
     }
-    const message = err instanceof Error ? err.message : "Failed to load Website Buddy settings";
-    return NextResponse.json({ error: message, found: false }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", found: false }, { status: 500 });
   }
 }
 
@@ -184,7 +183,7 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     const access = await requireReadyAppPortalContext(supabase);
@@ -333,7 +332,6 @@ export async function POST(request: Request) {
     if (err instanceof DomainCenterAccessError) {
       return NextResponse.json({ error: "forbidden", found: false }, { status: 403 });
     }
-    const message = err instanceof Error ? err.message : "Failed to update Website Buddy settings";
-    return NextResponse.json({ error: message, found: false }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", found: false }, { status: 500 });
   }
 }

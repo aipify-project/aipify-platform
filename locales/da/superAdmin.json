@@ -300,6 +300,11 @@
       "saving": "Anvender…",
       "yes": "Ja",
       "no": "Nej",
+      "loadError": "Sprogadministrationen kunne ikke indlæses. Prøv igen.",
+      "actionFailed": "Sprogændringen kunne ikke gennemføres. Prøv igen.",
+      "emptyTitle": "Ingen sprogdefinitioner er tilgængelige",
+      "emptyBody": "Sprogadministrationen viser sprog kun, når kataloget returnerer definitioner. Et tomt katalog vises som utilgængeligt, ikke som opdigtede sprog.",
+      "retry": "Prøv igen",
       "locales": {
         "en": "Engelsk",
         "no": "Norsk",

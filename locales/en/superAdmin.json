@@ -329,6 +329,11 @@
       "saving": "Applying…",
       "yes": "Yes",
       "no": "No",
+      "loadError": "Language administration could not be loaded. Try again.",
+      "actionFailed": "The language change could not be applied. Try again.",
+      "emptyTitle": "No language definitions are available",
+      "emptyBody": "Language administration lists languages only after the catalog returns definitions. An empty catalog is shown as unavailable, not as invented languages.",
+      "retry": "Try again",
       "locales": {
         "en": "English",
         "no": "Norwegian",
