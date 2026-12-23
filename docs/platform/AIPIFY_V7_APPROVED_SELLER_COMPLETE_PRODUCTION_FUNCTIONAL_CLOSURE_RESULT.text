@@ -16,16 +16,13 @@ origin/main = 02b94a19f8f9c0efd1091365099cfb70ad371d1c
 #1526 merged as 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
 #1520 merged as 1a786d3c87ecfd9bfc24e20cf083490a06494db0
 
-Production LIVE verified for #1527 SHA 81844f89e:
-  aipify-platform dpl_9qcMRCjcb2wRJwkjVY3h46aeebsW READY
+Production LIVE verified for current main 02b94a19f (#1529):
+  aipify-platform dpl_BSo81HzWHvjdZW7DdPvDHibW61fM READY
     alias app.aipify.ai
-  aipify-platform-iz5z dpl_A6eAF2uorvnTqaxrohNSWYV1xjT7 READY
+  aipify-platform-iz5z dpl_G9kefBmb1588QWfpohcdxrddaoZE READY
     aliases aipify.ai, www.aipify.ai, super.aipify.ai
 
-Production for current main 02b94a19f (#1529):
-  aipify-platform dpl_BSo81HzWHvjdZW7DdPvDHibW61fM BUILDING at collection
-  aipify-platform-iz5z dpl_G9kefBmb1588QWfpohcdxrddaoZE BUILDING at collection
-  Aliases still pointed at 81844f89e until those deployments become Ready.
+Earlier #1527 LIVE evidence remains historical; aliases now point at 02b94a19f.
 
 Authenticated seller visual QA = NOT_RUN
 Transactional commercial E2E = NOT_RUN
@@ -60,14 +57,16 @@ Landing truth kept:
   GET remains read-only; no ensure/sync
   product sales links stay separate
 
-Vercel preview on f9c083ffc: not yet collected at this RESULT write
+Vercel preview on f9c083ffc: both projects still PENDING at this RESULT write
+PR body still names earlier HEAD b49e47a6f; synchronize after checks settle.
 
 ================================================================================
 PR 1528 — authorized company read truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1528
 Branch: agent1/v7-seller-authorized-companies-truth
-HEAD: adc974997f4562db1c9c9da034f96b497e60d10b
+Code HEAD: 8dc176e5ff8c23765a58204926eb66ca6a396637
+Previous RESULT restamp: 381e8771808b6937dbd995f71521aa928997cf92
 Base: origin/main 02b94a19f8f9c0efd1091365099cfb70ad371d1c
 State: OPEN
 No SQL / schema / RPC change
@@ -78,6 +77,9 @@ Implemented ordinary contract:
   only active memberships grant sales scope
   pending / suspended / revoked stay on relatedCompanies and do not grant rights
   products and links show unavailable instead of empty catalog on failed reads
+  Aipify catalog temporarily_unavailable stays unavailable after public-seller overlay
+  public-seller profile id does not invent Core catalog readiness
+  products panel does not show empty-catalog copy while Aipify catalog is unavailable
   overview, leads, customers, sales, and commissions show unavailable instead of
     an empty company list on failed reads
   access fail-closes to temporarily unavailable when the company read fails
@@ -102,7 +104,8 @@ Verified locally:
   APP i18n release vs 02b94a19f PASS
   strict global APP i18n PASS
 
-Vercel preview on adc974997: not yet collected at this RESULT write
+Vercel preview on 381e87718: aipify-platform SUCCESS; aipify-platform-iz5z PENDING
+New code HEAD 8dc176e5f requires fresh Vercel checks after push
 Authenticated multi-company QA: NOT_RUN
 
 ================================================================================
@@ -121,7 +124,7 @@ A3 #1526 LIVE earlier
 
 A3 #1529 merged as 02b94a19f
   Privileged Knowledge Center and Platform Support denials localized.
-  Production Ready for this SHA was still BUILDING at collection.
+  Production LIVE on both projects and aliases for this SHA.
 
 A7 #1518 OPEN
   HEAD at collection: a54b9eb76e4c045b13325d836a4a494b89837cde
@@ -152,6 +155,8 @@ S03 OVERVIEW SIX KPIs = PARTIAL
 
 S04 PRODUCTS SCOPE AND ELIGIBILITY = PARTIAL
   #1528 stops failed company/catalog reads from looking empty.
+  Unavailable Aipify catalog is not rewritten by public-seller overlay
+  and is not shown as an empty product list.
   Links stay locked until actual eligibility on existing contracts.
   Authenticated products QA = NOT_RUN
 
@@ -220,6 +225,8 @@ OWNER_EXISTING_CERTIFICATE_AND_HISTORY_PRESERVED=NOT_RUN
 REQUIRED_TESTS_AND_NEGATIVE_AUTHZ=PARTIAL
 CODE_COMPLETE=false
 CODE_LIVE_BOTH_PROJECTS=PARTIAL
+  Current main 02b94a19f is LIVE on both Production projects.
+  #1521 and #1528 remain OPEN and are not LIVE.
 FUNCTIONAL_E2E=NOT_RUN
 PROTECTED_CHANGES_PENDING=true
 OWNER_QA_REMAINING=true
