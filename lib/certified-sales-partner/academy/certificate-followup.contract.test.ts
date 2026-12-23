@@ -43,6 +43,13 @@ test("certificate PDF keeps the canonical public verify URL next to the QR", () 
   assert.doesNotMatch(pdf, /\$\{copy\.verify\} · \$\{displayRef\}/);
 });
 
+test("certificate PDF laurel rotation uses pdf-lib degrees", () => {
+  const pdf = read("lib/certified-sales-partner/academy/certificate-pdf.ts");
+  assert.match(pdf, /import \{ PDFDocument, degrees, rgb/);
+  assert.match(pdf, /rotate: degrees\(side \* \(28 - i \* 8\)\)/);
+  assert.doesNotMatch(pdf, /rotate: ["']degrees["']/);
+});
+
 test("certifications panel reads live pass rules and overall status without issuer gating", () => {
   const panel = read("components/partners-portal/CertifiedSalesPartnerPortalPanels.tsx");
   assert.match(panel, /examQuestionCount/);
