@@ -36,6 +36,8 @@ import { SalesExperienceHero } from "./sales-experience";
 import type { SalesHeroModel } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
 import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
+import { useSellerCompanyScope } from "@/components/app/sales-partner-commercial/use-seller-company-scope";
+import { sellerCompanyInitials } from "@/lib/sales-partner-commercial-product/seller-company-scope";
 
 export type CspLinkLabels = {
   title: string;
@@ -324,7 +326,14 @@ export function CertifiedSalesPartnerLinkPanel({
   const companyNav = useMemo(() => buildSellerCompanyNavModel(companies), [companies]);
   const hasOtherCompanies = companyNav.otherCompanies.length > 0;
   const [companyId, setCompanyId] = useState<string>(SELLER_COMPANY_NAV_AIPIFY_ID);
-  const [filterTab, setFilterTab] = useState<SellerCompanyNavTab>({ kind: "all" });
+  const { companyId: scopeCompanyId, setCompanyId: setScopeCompanyId } = useSellerCompanyScope(companies);
+  const createCompanyId = scopeCompanyId !== "all" ? scopeCompanyId : companyId;
+  const filterTab: SellerCompanyNavTab =
+    scopeCompanyId === "all"
+      ? { kind: "all" }
+      : scopeCompanyId === SELLER_COMPANY_NAV_AIPIFY_ID
+        ? { kind: "aipify" }
+        : { kind: "other", companyId: scopeCompanyId };
   const [period, setPeriod] = useState<"all" | "7" | "30" | "90" | "custom">("all");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -447,7 +456,9 @@ export function CertifiedSalesPartnerLinkPanel({
   }
 
   function onCompanyChange(next: string) {
+    if (next === "all") return;
     setCompanyId(next);
+    setScopeCompanyId(next);
     setProductKey("");
     resetCreateResult();
   }
@@ -460,7 +471,7 @@ export function CertifiedSalesPartnerLinkPanel({
       setMessage({ text: copy.campaignNameTooLong, ok: false });
       return;
     }
-    if (companyId !== SELLER_COMPANY_NAV_AIPIFY_ID) {
+    if (createCompanyId !== SELLER_COMPANY_NAV_AIPIFY_ID) {
       setMessage({ text: copy.merchantStatsUnavailable, ok: false });
       return;
     }
@@ -622,12 +633,19 @@ export function CertifiedSalesPartnerLinkPanel({
       icon: company.logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element -- company logo from Core
         <img src={company.logoUrl} alt="" className="h-5 w-5 rounded object-cover" />
-      ) : undefined,
+      ) : (
+        <span
+          aria-hidden="true"
+          className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#F0EAFE] text-[10px] font-semibold text-[#7C3AED]"
+        >
+          {sellerCompanyInitials(company.displayName)}
+        </span>
+      ),
     })),
   ];
 
   const merchantCreateLinks = merchantLinks.filter(
-    (row) => companyId !== SELLER_COMPANY_NAV_AIPIFY_ID && row.companyId === companyId,
+    (row) => createCompanyId !== SELLER_COMPANY_NAV_AIPIFY_ID && row.companyId === createCompanyId,
   );
 
   return (
@@ -680,9 +698,12 @@ export function CertifiedSalesPartnerLinkPanel({
                 ...companyOptions,
               ]}
               onChange={(id) => {
-                if (id === "all") setFilterTab({ kind: "all" });
-                else if (id === SELLER_COMPANY_NAV_AIPIFY_ID) setFilterTab({ kind: "aipify" });
-                else setFilterTab({ kind: "other", companyId: id });
+                setScopeCompanyId(id);
+                if (id !== "all") {
+                  setCompanyId(id);
+                  setProductKey("");
+                  resetCreateResult();
+                }
               }}
               label={copy.oneCompany}
               placeholder={copy.filterCompanyAll}
@@ -1090,7 +1111,7 @@ export function CertifiedSalesPartnerLinkPanel({
           <div className="mt-5 grid gap-4 md:grid-cols-2">
             {hasOtherCompanies ? (
               <CspCampaignProductCombobox
-                value={companyId}
+                value={createCompanyId}
                 options={companyOptions}
                 onChange={onCompanyChange}
                 label={copy.chooseCompany}
@@ -1104,7 +1125,7 @@ export function CertifiedSalesPartnerLinkPanel({
                 {copy.oneCompany}: {aipifyProgramName?.trim() || copy.filterCompanyAipify}
               </p>
             )}
-            {companyId === SELLER_COMPANY_NAV_AIPIFY_ID ? (
+            {createCompanyId === SELLER_COMPANY_NAV_AIPIFY_ID ? (
               options.length === 0 ? (
                 <p className="text-sm text-[color:var(--aipify-text-secondary)]" role="status">
                   {labels.noProducts}
@@ -1141,17 +1162,17 @@ export function CertifiedSalesPartnerLinkPanel({
               </Link>
             </div>
           ) : null}
-          {companyId === SELLER_COMPANY_NAV_AIPIFY_ID && selectedDestination ? (
+          {createCompanyId === SELLER_COMPANY_NAV_AIPIFY_ID && selectedDestination ? (
             <div className="mt-4 rounded-xl bg-[#F6F4FB] p-4">
               <p className="text-sm font-semibold">{copy.destinationTitle}</p>
               <p className="mt-1 break-all text-sm text-[color:var(--aipify-text-secondary)]">{selectedDestination}</p>
               <p className="mt-1 text-sm text-[color:var(--aipify-text-secondary)]">{copy.destinationBody}</p>
             </div>
-          ) : companyId === SELLER_COMPANY_NAV_AIPIFY_ID && productKey ? (
+          ) : createCompanyId === SELLER_COMPANY_NAV_AIPIFY_ID && productKey ? (
             <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{copy.destinationUnknown}</p>
           ) : null}
 
-          {companyId === SELLER_COMPANY_NAV_AIPIFY_ID ? (
+          {createCompanyId === SELLER_COMPANY_NAV_AIPIFY_ID ? (
             options.length === 0 ? null : (
               <form className="mt-5 space-y-5" onSubmit={onSubmit}>
                 <div>

@@ -1,6 +1,12 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Wallet } from "lucide-react";
 import { redirect } from "next/navigation";
+import { SellerCompanyScopedSection } from "@/components/app/sales-partner-commercial/SellerCompanyScopedSection";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
+import { createClient } from "@/lib/supabase/server";
 import { CertifiedSalesPartnerSettlementsPanel } from "@/components/partners-portal/CertifiedSalesPartnerPortalPanels";
 import { CommissionExplainerCard, CommissionStatusTimeline } from "@/components/partners-portal/sales-experience";
 import { SalesPartnerSellerCommissionLedgerPanel } from "@/components/app/sales-partner-commercial/SalesPartnerSellerCommissionLedgerPanel";
@@ -65,6 +71,8 @@ export default async function SalesPartnerCommissionsPage() {
   const partnersDict = await getDictionary(locale, ["partnersPortal", "partnerSettlements"]);
   const partnersT = createTranslator(partnersDict);
   const commission = buildCommissionExperience(partnersT);
+  const supabase = await createClient();
+  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
 
   return renderAppSellerSection({
     titleKey: "commissionsTitle",
@@ -127,6 +135,23 @@ export default async function SalesPartnerCommissionsPage() {
         return copy ? { ...step, ...copy } : step;
       });
       return (
+      <Suspense
+        fallback={
+          <div className="flex min-h-[200px] items-center justify-center">
+            <AipifyLoader centered />
+          </div>
+        }
+      >
+      <SellerCompanyScopedSection
+        companies={companies}
+        labels={buildSellerCompanyScopeLabels(tApp)}
+        merchantUnavailable={tApp(
+          "customerApp.salesPartnerCommercial.approvedSeller.campaignsMerchantStatsUnavailable",
+        )}
+        allCompaniesNote={tApp(
+          "customerApp.salesPartnerCommercial.approvedSeller.campaignsMerchantStatsUnavailable",
+        )}
+      >
       <div className="space-y-6">
         <aside className="flex flex-col gap-3 rounded-2xl border border-[color:var(--aipify-border)] bg-[color:var(--aipify-surface)] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
@@ -210,6 +235,8 @@ export default async function SalesPartnerCommissionsPage() {
           </div>
         </details>
       </div>
+      </SellerCompanyScopedSection>
+      </Suspense>
       );
     },
   });
