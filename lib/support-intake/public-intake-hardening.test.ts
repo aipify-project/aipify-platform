@@ -169,6 +169,19 @@ test("a missing attempt key is a validation error and stores nothing", async () 
   }
 });
 
+test("an explicit unmatched locale fails closed before a ticket can exist", async () => {
+  setSharedRateLimitBackendForTests(createMemoryRateLimitBackend());
+  try {
+    const result = await post({ ...validBody("attempt-locale"), locale: "fi" }, "203.0.113.22");
+    assert.equal(result.status, 400);
+    assert.equal(result.json.code, "unsupported_locale");
+    assert.equal(result.json.error, "unsupported_locale");
+    assertNoTicket(result.json);
+  } finally {
+    setSharedRateLimitBackendForTests(undefined);
+  }
+});
+
 test("shared rate limit denies the 9th request across two backends", async () => {
   const counts = new Map<string, { count: number; ttl: number }>();
   const fetchImpl: typeof fetch = async (_url, init) => {

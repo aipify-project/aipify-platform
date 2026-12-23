@@ -326,7 +326,7 @@ assert.match(platformEmailStudioRoute, /resolveEmailStudioWorkingLocale/);
 assert.match(platformEmailStudioRoute, /missing_locale_copy/);
 assert.match(supportIntakeWebRoute, /matchCustomerActiveLocale/);
 assert.match(supportIntakeWebRoute, /mappedLocale \|\| \(await getLocale\(\)\)/);
-assert.doesNotMatch(supportIntakeWebRoute, /unsupported_locale/);
+assert.match(supportIntakeWebRoute, /unsupported_locale/);
 assert.doesNotMatch(supportIntakeWebRoute, /mappedLocale \|\| requestedLocale/);
 const languageCenterRoute = readFileSync(
   join(process.cwd(), "app/api/platform/language-center/route.ts"),
