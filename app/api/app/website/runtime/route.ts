@@ -13,7 +13,7 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -21,14 +21,14 @@ export async function GET() {
     const { data, error } = await supabase.rpc("get_customer_website_runtime_status");
     if (error) {
       return NextResponse.json(
-        { error: "Runtime status unavailable.", code: "runtime_status_failed" },
+        { error: "runtime_status_failed", code: "runtime_status_failed" },
         { status: 400, headers },
       );
     }
     return NextResponse.json({ status: parseRuntimeStatusRpc(data) }, { headers });
   } catch {
     return NextResponse.json(
-      { error: "Runtime status unavailable.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }

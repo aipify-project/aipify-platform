@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
+        { error: "rate_limited", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
         { status: 429, headers },
       );
     }
@@ -47,13 +47,13 @@ export async function POST(request: Request) {
     const targetVersionId = typeof body.targetVersionId === "string" ? body.targetVersionId : "";
     if (!targetVersionId) {
       return NextResponse.json(
-        { error: "A target version id is required.", code: "invalid_input" },
+        { error: "invalid_input", code: "invalid_input" },
         { status: 400, headers },
       );
     }
     if (body.confirmation !== true) {
       return NextResponse.json(
-        { error: "Explicit confirmation is required to roll back.", code: "confirmation_required" },
+        { error: "confirmation_required", code: "confirmation_required" },
         { status: 400, headers },
       );
     }
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
       typeof body.internalReason === "string" && body.internalReason.trim() ? body.internalReason.trim() : "";
     if (!internalReason) {
       return NextResponse.json(
-        { error: "An internal reason is required.", code: "invalid_internal_reason" },
+        { error: "invalid_internal_reason", code: "invalid_internal_reason" },
         { status: 400, headers },
       );
     }
@@ -82,7 +82,7 @@ export async function POST(request: Request) {
     if (!result.ok) {
       const mapped = mapKompisOperatorRpcError(result.errorCode);
       return NextResponse.json(
-        { error: "Website rollback could not be completed.", code: result.errorCode },
+        { error: result.errorCode, code: result.errorCode },
         { status: mapped.status === 500 ? 409 : mapped.status, headers },
       );
     }
@@ -90,7 +90,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ rollback: result }, { headers });
   } catch {
     return NextResponse.json(
-      { error: "Website rollback could not be completed.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }

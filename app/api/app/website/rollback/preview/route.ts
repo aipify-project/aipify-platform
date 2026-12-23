@@ -24,7 +24,7 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
+        { error: "rate_limited", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
         { status: 429, headers },
       );
     }
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     const targetVersionId = typeof body.targetVersionId === "string" ? body.targetVersionId : "";
     if (!targetVersionId) {
       return NextResponse.json(
-        { error: "A target version id is required.", code: "invalid_input" },
+        { error: "invalid_input", code: "invalid_input" },
         { status: 400, headers },
       );
     }
@@ -65,14 +65,14 @@ export async function POST(request: Request) {
     if (!result.ok) {
       const mapped = mapKompisOperatorRpcError(result.errorCode);
       return NextResponse.json(
-        { error: "Rollback preview could not be created.", code: result.errorCode },
+        { error: result.errorCode, code: result.errorCode },
         { status: mapped.status === 500 ? 404 : mapped.status, headers },
       );
     }
     return NextResponse.json({ preview: result }, { headers });
   } catch {
     return NextResponse.json(
-      { error: "Rollback preview could not be created.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }

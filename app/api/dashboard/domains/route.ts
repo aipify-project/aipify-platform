@@ -10,18 +10,18 @@ export async function GET() {
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     const { data, error } = await supabase.rpc("get_customer_domains_overview");
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      return NextResponse.json({ error: "read_failed" }, { status: 400 });
     }
 
     return NextResponse.json(parseCustomerDomainsOverview(data));
   } catch {
-    return NextResponse.json({ error: "Failed to load domains" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }
 
@@ -33,14 +33,14 @@ export async function POST(request: Request) {
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     const body = await request.json();
     const domain = typeof body.domain === "string" ? body.domain.trim() : "";
 
     if (!domain) {
-      return NextResponse.json({ error: "Domain is required" }, { status: 400 });
+      return NextResponse.json({ error: "invalid_input" }, { status: 400 });
     }
 
     const { data, error } = await supabase.rpc("add_customer_domain", {
@@ -48,11 +48,11 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 400 });
+      return NextResponse.json({ error: "action_failed" }, { status: 400 });
     }
 
     return NextResponse.json({ domain: data });
   } catch {
-    return NextResponse.json({ error: "Failed to add domain" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed" }, { status: 500 });
   }
 }
