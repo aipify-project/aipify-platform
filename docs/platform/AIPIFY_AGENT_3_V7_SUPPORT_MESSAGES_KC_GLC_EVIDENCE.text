@@ -361,6 +361,28 @@ Unauthenticated Production: app.aipify.ai 200; aipify.ai 200. Seller messages, K
 Authenticated seller Campaigns and email-template preview after LIVE were not re-run in this session.
 APP i18n release against origin/main af1089955a941eacec9c12a06c1c317ec6495c9d: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: completeness PASS; known hardcoded English placeholder samples remain in companion tests.
 
+#1541 EVIDENCE MERGE
+Merge 3def735d320b1659c708b5fbc0b0e6bff70241c6 recorded #1539 LIVE evidence. Both Production deploys for that SHA were canceled by the docs-only ignore step. Live aliases remained on the Ready #1539 deployments until the later functional #1542 release.
+
+#1542 LIVE
+Merge a2a74b1acd1869035c39e393b874734ce5baa44a.
+Both Vercel projects completed on that merge SHA: aipify-platform Ready dpl_GYEMje9K7bL7uaBQkK7hABHk8Grk aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_12jHtkf9j2QmuVrXFEVWu9Yu5hg1 aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai 200; www.aipify.ai 200; super.aipify.ai 200. Support requests and seller messages 307 to login. APP support-requests API 401 with unauthorized.
+Authenticated seller Campaigns and email-template preview after LIVE were not re-run in this session.
+
+P0 SELLER CUSTOMER SUPPORT ACCESS
+Production /app/support/requests still fails for an approved seller because _apsr271_access_context still calls the paid APP license gate. The current seller company has no subscription row and a paused license, so list/create/get/reply raise Active subscription required.
+Ordinary alignment in #1543 keeps canonical /app/support open for pending sellers and keeps both Kontakt kundeservice and Kundeservice on the shared APP support contracts. Support APIs still authenticate, call the shared APP RPCs, and do not grant other sellers' cases.
+Production support without a paid license remains blocked until exact YES_APP_SUPPORT_ACCESS_WITHOUT_PAID_LICENSE_V1_PRODUCTION. That SQL was not applied. Staging already skips the paid gate and has the seller company helper. Production seller helper remains absent.
+Authenticated seller inbox create, read, and reply after LIVE were not re-run in this session.
+
+#1543 LIVE
+Merge d043408d423b20de5c895b93c337a406b3f97aab.
+Both Vercel projects completed on that merge SHA: aipify-platform Ready dpl_AZ498LNjDbGjsi38Y794DuVnKzDe aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_9Z8pZ4HfXNv9GkLZboAZQcoiP6D8 aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai 200; www.aipify.ai 200; super.aipify.ai 200. Support requests 307 to login. aipify.ai support requests 307 to the same path on app.aipify.ai. APP support-requests API 401 with unauthorized.
+APP i18n release against origin/main a2a74b1acd1869035c39e393b874734ce5baa44a: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: completeness PASS; known hardcoded English placeholder samples remain in companion tests.
+Authenticated seller support inbox load after LIVE was not re-run in this session. Production support remains paid-gated.
+
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
 Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.
