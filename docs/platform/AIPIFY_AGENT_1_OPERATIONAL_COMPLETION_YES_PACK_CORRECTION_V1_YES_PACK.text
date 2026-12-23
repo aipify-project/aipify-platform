@@ -1,0 +1,269 @@
+AIPIFY_AGENT_1_OPERATIONAL_COMPLETION_YES_PACK_CORRECTION_V1_YES_PACK
+Agent 1 | Corrected consolidated YES pack
+Date: 2026-11-30
+This file authorizes NOTHING. Reply with one exact token to authorize that item only.
+Staging before Production. One token = one bounded action.
+
+========================================================================
+REVOKED / SUPERSEDED — DO NOT APPROVE
+========================================================================
+YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE
+  File: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25.sql
+  SHA256: 30f6a0c06698110b5269d9651c49ada98339dd34b7d40e6dcfd3f7e464dc2986
+  Sidecar: domain_license_purchase_payment_gate_v25.SUPERSEDED.text
+
+YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT
+  File: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25.sql
+  SHA256: 9f944e75178a482246ecad441a0987e6e9c497c4e6a5281c97b3d583dac420d0
+  (also revoke any approval aimed at historical SHA 3091d0c9a6…)
+  Sidecar: admin_provision_commercial_entitlement_v25.SUPERSEDED.text
+
+Any YES that binds a “SECURE” token to the obsolete non-_secure file SHA is invalid.
+
+Prior pack tokens that requested Production apply before Staging evidence are withdrawn;
+use the Staging-first tokens below.
+
+========================================================================
+BLOCKED — NO SAFE TOKEN OFFERED
+========================================================================
+BLOCKED_STAGING_DOMAIN_LICENSE_FOUNDATION
+  Environment: Staging auedugihkduoaikfusqe
+  Reason: perform_domain_license_action, organization_domain_license_pool, payment_events ABSENT.
+  No verified single foundation candidate identified in this correction to port Production domain-license schema to Staging without inventing migrations.
+  Effect: Staging apply/verify of domain_license_purchase_payment_gate_v25_secure.sql cannot proceed.
+  Next: owner/Agent 1 identify exact foundation migration set + SHA → new YES — not this pack.
+
+BLOCKED_DESIGN_PACK_ADMIN_GRANT_SITE_SCOPE
+  Reason: admin_provision_commercial_entitlement_v25_secure.sql lacks website/installation scope and active Web prerequisite enforcement for design_pack.
+  Org-level design_pack grant would violate approved Design Pack policy (per-site + Web prerequisite).
+  Next: additive secure SQL candidate → new YES. Do not use generic admin grant for Design Pack sites.
+
+BLOCKED_STAGING_TEMPLATE_LOCALE_CORRECTION_REPLAY
+  Reason: Staging platform_support_reply_templates has 0 rows; Production misclassified help_with_logging_in fixture does not exist on Staging.
+  Next: optional YES_STAGING_SUPPORT_TEMPLATE_LOCALE_FIXTURE (seed redacted fixture) then Staging correction — or leave Staging blocked and keep Production template YES gated.
+
+BLOCKED_YES_V25_ADMIN_GRANT_NAMED_ORG (Cursor/agent grant)
+  Named-org grants remain owner UI/RPC only after schema YES + execute unlock. No agent-performed grant token.
+
+========================================================================
+A) COMMERCIAL SCHEMA — STAGING FIRST WHERE POSSIBLE
+========================================================================
+
+------------------------------------------------------------------------
+YES_STAGING_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+------------------------------------------------------------------------
+Environment / project: Staging Core auedugihkduoaikfusqe
+File: docs/platform/sql-candidates/admin_assign_commercial_license_v21.sql
+SHA256: 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Prerequisites: is_platform_admin() present (verified true)
+Installed now: admin_assign_sp = false
+Preflight: to_regprocedure admin_assign_sales_partner_commercial_license … is null
+Bounded effect: create SP admin assign RPC + grants; ZERO tenant licenses written by apply
+Permission tests: anon denied; non-admin authenticated forbidden
+Verification: function exists; apply alone license count unchanged
+Containment: revoke EXECUTE from authenticated; keep history; prefer revoke over DROP
+Rollback: compensating YES only
+
+------------------------------------------------------------------------
+YES_STAGING_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+------------------------------------------------------------------------
+Environment / project: Staging Core auedugihkduoaikfusqe
+File: docs/platform/sql-candidates/admin_provision_commercial_entitlement_v25_secure.sql
+SHA256: 5177545250039a4ac4f7be26ca9e909bd6ef3a4c4ea1ce0291c870a922c9e4dc
+Lineage: PR #706
+Prerequisites:
+  Prefer YES_STAGING_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA before SP routes
+  Extra-site routes remain non-functional until domain capacity RPC exists (BLOCKED on Staging foundation)
+Installed now: admin_provision_commercial = false; admin_entitlements = false
+Preflight: secure functions/tables absent
+Bounded effect: create entitlement ledger + audit + provision/revoke/dispatcher; apply alone ZERO entitlements
+Planes after apply: SP (if v21 present) · Web/Bedrift modules · design_pack org module (site-scope still BLOCKED for use)
+Forbidden: Stripe/revenue; overwrite paid sources; Design Pack site grants until additive candidate
+Verification: v25_secure_post_apply_verification.sql sections applicable to admin (A–B,F–G) on Staging
+Containment: revoke EXECUTE; do not delete entitlement history
+Rollback: compensating YES only
+
+------------------------------------------------------------------------
+YES_PRODUCTION_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+------------------------------------------------------------------------
+Environment / project: Production Core qbcqoixhrvhnuwphefvw
+File: same v21 · SHA256 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894
+Prerequisite: Staging schema YES evidence recorded
+Installed now: false
+Bounded effect: SP RPC + grants only; ZERO licenses
+Do not approve before Staging evidence.
+
+------------------------------------------------------------------------
+YES_PRODUCTION_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+------------------------------------------------------------------------
+Environment / project: Production Core qbcqoixhrvhnuwphefvw
+File: admin_provision_commercial_entitlement_v25_secure.sql
+SHA256: 5177545250039a4ac4f7be26ca9e909bd6ef3a4c4ea1ce0291c870a922c9e4dc
+Prerequisite: Staging admin secure YES evidence; prefer Production SP schema YES first
+Installed now: false
+Bounded effect: same as Staging; apply alone ZERO entitlements
+Design Pack site grants remain BLOCKED (see BLOCKED_DESIGN_PACK…)
+Do not approve before Staging evidence.
+
+------------------------------------------------------------------------
+YES_PRODUCTION_V25_DOMAIN_PURCHASE_PAYMENT_GATE_SECURE
+------------------------------------------------------------------------
+Environment / project: Production Core qbcqoixhrvhnuwphefvw
+File: docs/platform/sql-candidates/domain_license_purchase_payment_gate_v25_secure.sql
+SHA256: b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1
+Lineage: PR #706
+Prerequisites PRESENT on Production (verified): perform_domain_license_action, payment_events, organization_domain_license_pool
+Staging parity: BLOCKED (foundation absent) — Production-only path requires owner acceptance that Staging mutation tests remain unavailable
+Installed now: fulfill=false · admin_domain_capacity=false · ledger=false
+Preflight: secure functions absent; foundation present
+Bounded effect:
+  REPLACE purchase branch → payment_not_confirmed
+  CREATE ledger + fulfill_from_verified_payment + admin_provision_domain_license_capacity
+  Apply alone: no pool capacity change
+Permission tests: anon denied; authenticated non-admin forbidden on admin capacity; fulfill service_role
+Verification: v25_secure_post_apply_verification.sql A–E,H on Production after apply
+Containment: revoke new EXECUTE; restore prior perform_domain_license_action body only via compensating YES
+Rollback: compensating YES only — do not invent DROP of pool/history
+
+NOTE: Prefer resolving BLOCKED_STAGING_DOMAIN_LICENSE_FOUNDATION before this Production token when possible.
+If owner explicitly accepts Production-only with Staging blocked, reply with this exact token plus phrase ACCEPT_STAGING_DOMAIN_GATE_BLOCKED.
+
+========================================================================
+B) SUPPORT TEMPLATE LOCALE — STAGING FIXTURE / PRODUCTION
+========================================================================
+
+------------------------------------------------------------------------
+YES_STAGING_SUPPORT_TEMPLATE_LOCALE_FIXTURE
+------------------------------------------------------------------------
+Environment: Staging auedugihkduoaikfusqe
+Bounded effect: insert ONE redacted synthetic row set for template_key=help_with_logging_in
+  locale=no active English name/subject/body placeholders (no private customer content)
+Prerequisite: none beyond templates table exists (verified)
+Purpose: enable Staging correction rehearsal
+Verification: select counts for that key only
+Containment: delete fixture rows via compensating YES
+Status: optional prerequisite for Staging correction
+
+------------------------------------------------------------------------
+YES_STAGING_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V1
+------------------------------------------------------------------------
+Environment: Staging auedugihkduoaikfusqe
+File: docs/platform/sql-candidates/support_template_locale_correction_v1.sql
+SHA256: ff259a381454bb6d9726192288d19f0ee3c80b44cadb8a0d39042744e47d3a8f
+Prerequisite: YES_STAGING_SUPPORT_TEMPLATE_LOCALE_FIXTURE applied + evidence
+Bounded effect: deactivate active no row; insert active en version; no deletes; no sends
+Expected: help_with_logging_in active en=1, active no=0 for that key
+Idempotency: insert guarded by not exists active en
+Verification: locale filter counts; English filter includes key; Norwegian filter excludes
+Rollback: compensating YES restoring no-active if rejected
+BLOCKED without fixture (see above)
+
+------------------------------------------------------------------------
+YES_PRODUCTION_SUPPORT_TEMPLATE_LOCALE_CORRECTION_V1
+------------------------------------------------------------------------
+Environment: Production qbcqoixhrvhnuwphefvw
+File: same · SHA256 ff259a381454bb6d9726192288d19f0ee3c80b44cadb8a0d39042744e47d3a8f
+Prerequisite: Staging correction evidence OR owner ACCEPT_STAGING_TEMPLATE_CORRECTION_BLOCKED
+Installed/current evidence:
+  help_with_logging_in locale=no v2 active=true English name/subject (misclassified)
+  active locale counts before: en=1, no=11
+Expected after: en active +1 (help_with_logging_in); that key active no=0; no deletes
+No sends. Predicate guards in SQL as written.
+Containment: compensating YES to re-activate archived no row / deactivate en if rejected
+
+========================================================================
+C) COMPANY ADDRESS — STAGING → PRODUCTION → LIVE FLAG → E2E
+========================================================================
+
+------------------------------------------------------------------------
+YES_STAGING_COMPANY_ADDRESS_WRITE_SQL_V1
+------------------------------------------------------------------------
+Environment: Staging auedugihkduoaikfusqe
+File: docs/sql-candidates/20261127_update_platform_portal_customer_company_address_v1.sql
+SHA256: 4937fda41d6c9216d35d2cab12e0e76a82aaf10701e3cecca850b9cea067b768
+Installed now: false
+Bounded effect: CREATE OR REPLACE RPC + grants; no customer row updates by apply
+Verification: to_regprocedure true; anon execute denied
+Containment: revoke EXECUTE; keep LIVE=false in app
+Rollback: prefer revoke; DROP only via separate compensating YES if required
+
+------------------------------------------------------------------------
+YES_STAGING_COMPANY_ADDRESS_BOUNDED_SAVE_RELOAD
+------------------------------------------------------------------------
+Environment: Staging
+Prerequisite: YES_STAGING_COMPANY_ADDRESS_WRITE_SQL_V1 + temporary app flag on Staging only if needed
+Bounded: owner/admin authenticated save+reload on Staging fixture customer only
+Forbidden: Production customer edits; agent edits; legal identity / Stripe changes
+Agent must not perform the edit.
+
+------------------------------------------------------------------------
+YES_PRODUCTION_COMPANY_ADDRESS_WRITE_SQL_V1
+------------------------------------------------------------------------
+Environment: Production qbcqoixhrvhnuwphefvw
+File: same · SHA256 4937fda4…
+Prerequisite: Staging SQL + bounded save/reload evidence
+Installed now: false
+Bounded effect: RPC+grants only; apply writes zero address changes
+Containment: revoke EXECUTE; do not auto-DROP
+
+------------------------------------------------------------------------
+YES_PRODUCTION_COMPANY_ADDRESS_WRITE_CORE_LIVE
+------------------------------------------------------------------------
+Environment: Production app deploy (ordinary code flip)
+Action: set COMPANY_ADDRESS_WRITE_CORE_LIVE=true after Production SQL verified
+Not auto-authorized by SQL YES. Separate ordinary PR after SQL evidence.
+Containment: flip back to false
+
+------------------------------------------------------------------------
+YES_PRODUCTION_COMPANY_ADDRESS_OWNER_E2E
+------------------------------------------------------------------------
+Owner authenticated Platform Firma edit + APP reload on approved customer only
+Agent performs no live edits.
+
+========================================================================
+D) ADMIN EXECUTE UNLOCK / OWNER UI GRANT (AFTER SCHEMA)
+========================================================================
+
+------------------------------------------------------------------------
+YES_PRODUCTION_ADMIN_COMMERCIAL_EXECUTE_UNLOCK
+------------------------------------------------------------------------
+Prerequisite: Production admin secure (+ SP schema; domain secure if extra-site) applied + verified
+Action: unlock Platform UI execute path (ordinary code) — still requires platform admin + reason + idempotency + 2FA policy
+Forbidden: Design Pack site grants until BLOCKED_DESIGN_PACK resolved
+No Cursor-executed grants.
+
+========================================================================
+E) SUPPORT CHANNELS / OUTBOUND — AGENT 3 OWNED (LIST ONLY)
+========================================================================
+Agent 1 does not offer competing activation YES for these. Agent 3 next report should cover:
+
+YES_SUPPORT_MODULE_CUSTOMER_CHANNEL_ACTIVATION (Agent 3)
+YES_SUPPORT_MODULE_CHANNEL_E2E (Agent 3)
+YES_SUPPORT_KOMPIS_HANDOFF_CHANNEL_ACTIVATION (Agent 3)
+YES_SUPPORT_KOMPIS_HANDOFF_E2E (Agent 3)
+YES_SUPPORT_OUTBOUND_EMAIL_REPLY_TRANSPORT_ENABLE (Agent 3) — distinct from send
+YES_SUPPORT_OUTBOUND_EMAIL_REPLY_BOUNDED_TEST_SEND (Agent 3) — distinct from enable
+
+Current Agent 1-observed gates (no secrets):
+  SUPPORT_INTAKE_RPC_CONNECTED=true
+  SUPPORT_INTAKE_FEATURE_GATE=true
+  SUPPORT_EMAIL_SEND_CONFIGURED=false
+  module/kompis channels: not_activated
+Do not repeat bounded Resend transport test; do not change DNS/secrets in this pack.
+
+========================================================================
+SUGGESTED ORDER (WHEN UNBLOCKED)
+========================================================================
+1) Resolve or accept Staging domain foundation BLOCKED
+2) YES_STAGING_V25_ADMIN_ASSIGN_COMMERCIAL_LICENSE_SCHEMA
+3) YES_STAGING_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT_SECURE
+4) Production admin schema tokens after Staging evidence
+5) Domain secure Production only after foundation path decided
+6) Template: fixture → Staging correction → Production correction
+7) Company address Staging SQL → Staging E2E → Production SQL → LIVE flag → owner E2E
+8) Execute unlock ordinary code
+9) Agent 3 channel/outbound tokens separately
+
+END OF YES PACK.
+No item authorized until exact token reply.
+COMPLETE remains false until authorized E2E.

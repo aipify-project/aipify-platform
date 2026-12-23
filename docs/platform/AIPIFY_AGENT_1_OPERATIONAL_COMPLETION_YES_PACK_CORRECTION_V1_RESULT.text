@@ -1,0 +1,168 @@
+AIPIFY_AGENT_1_OPERATIONAL_COMPLETION_YES_PACK_CORRECTION_V1_RESULT
+Agent: 1 | Continuation of operational completion — YES pack correction only
+Helpers used: 0
+Repo: aipify-project/aipify-platform
+origin/main at investigation: 4a25317a9cda26dba701d785c62dc0ba24b64fcd
+Worktree branch: feat/agent1-yes-pack-correction-v1 (from origin/main)
+#718/#719 Production READY — not re-polled for restatement beyond SHA ancestry note
+Protected actions executed: NONE (read-only SQL inspection + local SHA verification only)
+COMPLETE: false
+
+========================================================================
+1) CANDIDATE SHA256 — MAIN vs PR #706 SECURE LINEAGE
+========================================================================
+Verified full SHA256 from repository bytes (2026-11-30):
+
+ON origin/main (obsolete / do not approve under secure tokens)
+  domain_license_purchase_payment_gate_v25.sql
+    SHA256 30f6a0c06698110b5269d9651c49ada98339dd34b7d40e6dcfd3f7e464dc2986
+    SUPERSEDED sidecar: …/domain_license_purchase_payment_gate_v25.SUPERSEDED.text
+  admin_provision_commercial_entitlement_v25.sql
+    SHA256 9f944e75178a482246ecad441a0987e6e9c497c4e6a5281c97b3d583dac420d0
+    SUPERSEDED sidecar: …/admin_provision_commercial_entitlement_v25.SUPERSEDED.text
+    (Earlier pack also revoked pre-alias SHA 3091d0c9a6… — also obsolete.)
+
+SECURE lineage (PR #706 OPEN feat/commercial-v25-sql-security-finalization)
+  Materialized onto this correction branch for path+SHA binding (not applied):
+  domain_license_purchase_payment_gate_v25_secure.sql
+    SHA256 b2fb2e663a22f7b47be59533779c9829d1e2060e79c48d8802e72c9bb2b294e1  MATCH expected
+  admin_provision_commercial_entitlement_v25_secure.sql
+    SHA256 5177545250039a4ac4f7be26ca9e909bd6ef3a4c4ea1ce0291c870a922c9e4dc  MATCH expected
+  v25_secure_post_apply_verification.sql
+    SHA256 6dd32414ec5eea8c8d90c9dc3d10559f0da32be58a96a650d0de0c1682a03243
+  admin_assign_commercial_license_v21.sql (already on main)
+    SHA256 81dcc59eb652ca34208046741d7b86a003ac6a060c0c37fd669a749b13276894  MATCH expected
+
+REVOKED tokens (do not approve; obsolete executable under these names):
+  YES_V25_DOMAIN_PURCHASE_PAYMENT_GATE
+  YES_V25_ADMIN_PROVISION_COMMERCIAL_ENTITLEMENT
+Never bind a secure token to the obsolete file SHA.
+
+Also verified (ordinary pack candidates, unchanged):
+  support_template_locale_correction_v1.sql
+    SHA256 ff259a381454bb6d9726192288d19f0ee3c80b44cadb8a0d39042744e47d3a8f  MATCH
+  20261127_update_platform_portal_customer_company_address_v1.sql
+    SHA256 4937fda41d6c9216d35d2cab12e0e76a82aaf10701e3cecca850b9cea067b768  MATCH
+
+========================================================================
+2) SECURE COMMERCIAL SQL REVIEW (evidence)
+========================================================================
+Auth / definer
+  SECURITY DEFINER + set search_path = public on reviewed RPCs.
+  Authorization uses auth.role() + is_platform_admin() (and service_role for payment fulfill).
+  No current_user privilege proof found in secure purchase/fulfill/admin paths.
+  Actor recorded via auth.uid() in audit/ledger rows.
+
+Domain gate (secure)
+  purchase_domain_license branch → hard refuse payment_not_confirmed (no open increment).
+  fulfill_domain_license_purchase_from_verified_payment binds payment_events (org/product/qty/currency/amount) — not caller-supplied proof alone.
+  admin_provision_domain_license_capacity: authenticated platform admin; creates_revenue=false.
+  Idempotency ledger + unique indexes on org+key / stripe_event_id / invoice+product.
+  EXECUTE: fulfill → service_role; admin capacity → authenticated; revoke from public/anon.
+
+Admin commercial entitlement (secure)
+  Planes:
+    sales_partner_commercial → admin_assign_sales_partner_commercial_license (requires v21 schema)
+    kompis_web + extra_site_capacity → admin_provision_domain_license_capacity (requires domain secure)
+    kompis_web / website_kompis / kompis_bedrift / design_pack → admin_provision_product_entitlement
+  Paid protection: refuses overwrite when tenant_modules source in (paid_subscription, stripe, checkout) with active/lifetime.
+  Free grant metadata creates_revenue=false; no Stripe/payment_events writes from admin path.
+  Durations: expires_at timestamptz + lifetime flag (UI tiles 14/30/90/365/lifetime map to expires_at; SQL rejects past expiry and lifetime+expiry conflict).
+  Idempotency: entitlement ledger + dispatcher audit unique on org+idempotency_key.
+
+REMAINING DEFECT — Design Pack site scope / Web prerequisite
+  Secure SQL grants org-level module_key=design_pack on tenant_modules.
+  Does NOT accept website/installation scope argument.
+  Does NOT assert active Web entitlement prerequisite before design_pack grant.
+  Therefore: Design Pack free-admin grant via this candidate is BLOCKED for owner YES until an additive secure candidate adds website scope + Web prerequisite (or owner explicitly accepts org-level-only with separate token — not offered here).
+
+Negative tests possible without remote writes (local / postflight harness)
+  v25_secure_post_apply_verification.sql sections A–H (after Staging apply only).
+  Local unit tests already green for prepare/UI; execute remains locked in code.
+
+Named-org grant by agent: NOT performed; not authorized.
+
+========================================================================
+3) INSTALLED STATE — READ-ONLY CORE INSPECTION
+========================================================================
+Staging auedugihkduoaikfusqe (ACTIVE_HEALTHY)
+  perform_domain_license_action: false
+  payment_events: false
+  organization_domain_license_pool: false
+  fulfill / admin_domain_capacity / admin_provision_commercial / admin_assign_sp: false
+  company_address RPC: false
+  admin_commercial_product_entitlements / fulfillment_ledger: false
+  platform_support_reply_templates: true but 0 rows
+  is_platform_admin(): true
+  → Domain-gate Staging mutation tests BLOCKED until domain-license foundation exists on Staging.
+  → No verified Staging foundation candidate identified in this correction (BLOCKED — see YES pack).
+
+Production qbcqoixhrvhnuwphefvw (ACTIVE_HEALTHY)
+  perform_domain_license_action: true (args: text, jsonb)
+  payment_events: true
+  organization_domain_license_pool: true
+  fulfill_verified_payment / admin_domain_capacity / admin_provision_commercial / admin_assign_sp: false
+  company_address RPC: false
+  fulfillment_ledger / admin_entitlements: false
+  platform_support_reply_templates: true
+  is_platform_admin(): true
+  → Production has domain foundation prerequisites for secure domain gate apply.
+  → Secure SQL NOT installed. Do not request Production apply before Staging evidence for paths that have Staging parity; for domain gate Staging is BLOCKED on foundation (documented separately).
+
+========================================================================
+4) SUPPORT TEMPLATE LOCALE CORRECTION (read-only)
+========================================================================
+Candidate SHA MATCH ff259a38…
+Production evidence (redacted):
+  locale counts active: en=1, no=11 (totals en=5, no=23)
+  template_key=help_with_logging_in:
+    locale=no version=1 is_active=false name="Help with logging in"
+    locale=no version=2 is_active=true  name="Help with logging in" subject English
+  No active locale=en row for this key.
+  Intended locale=en justified by English name/subject metadata (not title-only inference for UI filter — persistence key is the bug).
+  Candidate effect: deactivate active no row; insert active en copy; preserve history; no deletes; no sends.
+  Expected row delta: 1 UPDATE (is_active false) + 1 INSERT (en active); active en +1; active no for this key → 0.
+Staging: templates table empty (0 rows) — cannot reproduce this misclassified fixture.
+  Staging mutation of this Production-shaped correction is BLOCKED without a separate fixture seed YES.
+  Production template correction must not be approved until Staging evidence path is resolved OR owner opens a Production-only exception token (not requested here).
+
+========================================================================
+5) COMPANY ADDRESS
+========================================================================
+Candidate SHA MATCH 4937fda4…
+Signature: update_platform_portal_customer_company_address(…18 args…) returns jsonb
+  SECURITY DEFINER, search_path=public, is_platform_admin gate, confirmation + reason required
+  Allowed: display name, website, phone, company address fields, invoice address / copy-from-company
+  Forbidden in RPC comments/body: legal company_name, organization_number, auth email, Stripe status
+  Audit via record_platform_admin_audit_event; FOR UPDATE concurrency on customer/reg/payment rows
+  GRANT EXECUTE to authenticated, service_role after revoke from public/anon
+Installed: Staging false · Production false
+COMPANY_ADDRESS_WRITE_CORE_LIVE=false in app code (activation is a separate ordinary PR flip after SQL)
+Containment preference: keep LIVE=false / revoke EXECUTE — not automatic DROP.
+
+========================================================================
+6) SUPPORT CHANNELS / OUTBOUND — AGENT 3 COORDINATION (no code)
+========================================================================
+Agent 1 does not activate or implement. Dependencies for Agent 3 next report:
+  Gates (code, no secrets):
+    SUPPORT_INTAKE_RPC_CONNECTED=true · SUPPORT_INTAKE_FEATURE_GATE=true → intake live for web/partner
+    SUPPORT_EMAIL_SEND_CONFIGURED=false · SUPPORT_EMAIL_DELIVERY_LIVE (existing) off for reply send
+    channel-status: module=not_activated · kompis=not_activated · app=incoming_live
+  Distinctions required: Growth Partners ≠ Sales Partner module customers ≠ merchant↔seller private messaging
+  Kompis handoff: authorized context + consent; one idempotent ticket; must not touch Website Kompis Public Chain freeze
+  Bounded Resend transport test: already accepted historically — do not repeat / do not change DNS/secrets
+  Separate tokens needed (Agent 3 owned): channel activation vs bounded E2E vs outbound transport enable vs actual test send
+  Agent 1 ships only dependency list — no competing routes or activation.
+
+========================================================================
+7) DELIVERABLES
+========================================================================
+Corrected YES PACK:
+  docs/platform/AIPIFY_AGENT_1_OPERATIONAL_COMPLETION_YES_PACK_CORRECTION_V1_YES_PACK.text
+  /Users/veltrix/Downloads/AIPIFY_AGENT_1_OPERATIONAL_COMPLETION_YES_PACK_CORRECTION_V1_YES_PACK.text
+This RESULT + Downloads copy.
+Secure SQL candidates materialized from PR #706 (bytes SHA-verified); obsolete sidecars added.
+No SQL apply. No grants. No activation. No customer edits. No Stripe.
+
+END OF RESULT.
+COMPLETE=false
