@@ -16,7 +16,7 @@ type OperationalAccess = {
 function forbidden(): { ok: false; response: NextResponse } {
   return {
     ok: false,
-    response: NextResponse.json({ error: "Forbidden" }, { status: 403 }),
+    response: NextResponse.json({ error: "forbidden" }, { status: 403 }),
   };
 }
 
@@ -25,7 +25,7 @@ export async function denyPendingCspOperationalAccess(
 ): Promise<NextResponse | null> {
   const status = await fetchCspPartnerStatusForAuthUser(userId);
   if (status && !isCspOperationalSellerStatus(status)) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   return null;
 }
@@ -56,7 +56,7 @@ export async function requireApprovedCspOperationalSessionAccess(): Promise<
   if (!user) {
     return {
       ok: false,
-      response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }),
+      response: NextResponse.json({ error: "unauthorized" }, { status: 401 }),
     };
   }
   const denied = await denyPendingCspOperationalAccess(user.id);

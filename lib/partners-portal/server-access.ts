@@ -149,7 +149,7 @@ export async function requirePartnersPortalApiAccess(): Promise<
 > {
   const access = await resolvePartnersPortalServerAccess();
   if (access.kind === "unauthorized") {
-    return { ok: false, response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+    return { ok: false, response: NextResponse.json({ error: "unauthorized" }, { status: 401 }) };
   }
   if (access.kind === "unavailable") {
     return {
@@ -161,7 +161,7 @@ export async function requirePartnersPortalApiAccess(): Promise<
     };
   }
   if (access.kind === "denied") {
-    return { ok: false, response: NextResponse.json({ error: "Forbidden" }, { status: 403 }) };
+    return { ok: false, response: NextResponse.json({ error: "forbidden" }, { status: 403 }) };
   }
   return { ok: true, access };
 }

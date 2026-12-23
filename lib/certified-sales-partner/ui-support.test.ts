@@ -19,6 +19,8 @@ test("classify: 503 / backend_ready false / found false are not ready", () => {
 
 test("classify: auth and validation statuses", () => {
   assert.equal(classifyCspApiResponse(401, { error: "Unauthorized" }).kind, "unauthorized");
+  assert.equal(classifyCspApiResponse(401, { error: "unauthorized" }).kind, "unauthorized");
+  assert.equal(classifyCspApiResponse(403, { error: "forbidden" }).kind, "forbidden");
   assert.equal(classifyCspApiResponse(403, { error: "sales_link_gates_not_met" }).kind, "forbidden");
   const bad = classifyCspApiResponse(400, { error: "reason_required" });
   assert.equal(bad.kind, "invalid");

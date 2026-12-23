@@ -21,5 +21,9 @@ assert.doesNotMatch(
   /const \[growthResult, cspStatus\] = await Promise\.all\(\[\s*supabase\.rpc\("get_growth_portal_access"\)/,
 );
 assert.doesNotMatch(src, /PARTNERS_PORTAL_GATE_TIMEOUT_MS/);
+assert.match(src, /error: "unauthorized"/);
+assert.match(src, /error: "forbidden"/);
+assert.doesNotMatch(src, /error: "Unauthorized"/);
+assert.doesNotMatch(src, /error: "Forbidden"/);
 
 console.log("partners-portal server-access gate contracts: ok");
