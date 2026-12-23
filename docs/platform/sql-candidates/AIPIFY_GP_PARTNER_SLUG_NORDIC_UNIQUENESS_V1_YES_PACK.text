@@ -1,0 +1,46 @@
+AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1_YES_PACK
+======================================================================
+PREPARED ONLY — not authorization by itself.
+Purpose: keep Nordic letters in NEW partner slugs and allocate unique slugs.
+No SQL apply until the owner sends an exact YES for this pack.
+
+This pack is NOT:
+- SQL-YES
+- a rewrite of existing seller links
+- personal landing activation
+- checkout, commission, or campaign activation
+
+======================================================================
+CANDIDATES
+======================================================================
+path=docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1.sql
+SHA256=68ccbb04e8940f3c97db4e8027b83a7557aca74a1b80b032d554b28785716528
+url=https://github.com/aipify-project/aipify-platform/blob/930edb6c268374b92c859032677854a410e1ecc1/docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1.sql
+
+rollback=
+  docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1_rollback.sql
+  SHA256=df542b74154684b24f3ead1c97e46613549d6694a4eb7532aef326ad4933474e
+  url=https://github.com/aipify-project/aipify-platform/blob/930edb6c268374b92c859032677854a410e1ecc1/docs/platform/sql-candidates/gp_partner_slug_nordic_uniqueness_v1_rollback.sql
+
+RESULT:
+  docs/platform/AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1_RESULT.text
+  url=https://github.com/aipify-project/aipify-platform/blob/930edb6c268374b92c859032677854a410e1ecc1/docs/platform/AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1_RESULT.text
+
+SQL candidate commit:
+  930edb6c268374b92c859032677854a410e1ecc1
+
+Environments:
+  Staging first: auedugihkduoaikfusqe
+  Production: qbcqoixhrvhnuwphefvw only after Staging proof and a separate exact Production YES
+
+Apply rules:
+  1) Verify SHA256 of both SQL files before apply
+  2) Apply candidate once
+  3) Postflight: slugify('Bjørn Hansen') = 'bjorn-hansen'
+  4) Postflight: existing primary_link_slug values unchanged
+  5) Do not regenerate owner or Production seller links as part of apply
+  6) Rollback restores ASCII-only slugify and previous provision/regenerate bodies
+
+Named YES token after commit SHA and file links are published:
+  YES AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1 STAGING
+  YES AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1 PRODUCTION

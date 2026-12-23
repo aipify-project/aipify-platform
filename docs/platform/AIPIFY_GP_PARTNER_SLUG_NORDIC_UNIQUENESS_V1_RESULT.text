@@ -1,0 +1,19 @@
+AIPIFY GROUP AS
+AIPIFY_GP_PARTNER_SLUG_NORDIC_UNIQUENESS_V1_RESULT
+PREPARED_ONLY — APPLY_BLOCKED until exact owner YES.
+
+Production read-only 22.12.2026, project qbcqoixhrvhnuwphefvw:
+- Live `_gp455a_slugify_partner_slug` lowercases, then replaces every non `[a-z0-9]` run with `-`.
+- Read-only examples: `Bjørn Hansen` -> `bj-rn-hansen`; `Åse Ødegård` -> `se-deg-rd`.
+- Unique indexes remain on tracking-link slug, alias slug, and primary_link_slug.
+- Live provision appends a 4-character suffix only when the tracking-link slug exists; it does not re-check aliases or the suffixed slug.
+- Owner profile prefix 056abb6d: name_has_nordic=true, slug_has_nordic=false, slug_len=18, primary slug present, tracking link_status=disabled, partner_status=approved, certification_status=passed. Not mutated.
+
+Candidate:
+- Transliterates æ/ø/å (and ä/ö/ü) before the ASCII slug filter for NEW allocations only.
+- Checks tracking-link slug, alias slug, and primary_link_slug before insert.
+- If the base slug is taken, appends suffix, then the partner public id remainder.
+- Existing stored slugs, aliases, and historical /p /r /s links are not rewritten.
+
+This RESULT is not V7 closure. OVERALL_COMPLETE=false.
+SQL apply remains blocked without exact YES.

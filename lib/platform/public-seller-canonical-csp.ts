@@ -5,6 +5,7 @@
  * promotes that same partner so product links can open after certification.
  */
 import "server-only";
+import { cache } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { callCspRpc } from "@/lib/certified-sales-partner/core-rpc";
 import { isCspPublicSellingStatus } from "@/lib/certified-sales-partner/public-csp-referral-status";
@@ -47,7 +48,7 @@ function asText(value: unknown): string | null {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
-export async function loadPublicSellerCanonicalProfile(
+async function loadPublicSellerCanonicalProfileUncached(
   authUserId: string,
 ): Promise<PublicSellerCanonicalProfile | null> {
   const userId = authUserId.trim();
@@ -129,6 +130,17 @@ export async function loadPublicSellerCanonicalProfile(
     throw new Error("public_seller_profile_read_failed");
   }
 }
+
+/** Request-scoped canonical profile read. One retry absorbs a transient Core blip. */
+export const loadPublicSellerCanonicalProfile = cache(
+  async (authUserId: string): Promise<PublicSellerCanonicalProfile | null> => {
+    try {
+      return await loadPublicSellerCanonicalProfileUncached(authUserId);
+    } catch {
+      return await loadPublicSellerCanonicalProfileUncached(authUserId);
+    }
+  },
+);
 
 export async function tryLoadPublicSellerCanonicalProfile(
   authUserId: string,

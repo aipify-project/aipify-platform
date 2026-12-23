@@ -87,7 +87,14 @@ export const resolvePartnersPortalServerAccess = cache(async (): Promise<Partner
       return { kind: "allowed", source: "growth", userId: user.id, supabase, avatarUrl };
     }
 
-    if (await publicSellerApprovedPortalAccess(user.id)) {
+    let approvedPublicSeller = false;
+    try {
+      approvedPublicSeller = await publicSellerApprovedPortalAccess(user.id);
+    } catch {
+      // Transient canonical-profile failure must not hide a decisive CSP status.
+      approvedPublicSeller = false;
+    }
+    if (approvedPublicSeller) {
       return { kind: "allowed", source: "growth", userId: user.id, supabase, avatarUrl };
     }
 
@@ -99,7 +106,13 @@ export const resolvePartnersPortalServerAccess = cache(async (): Promise<Partner
     if (isCspPartnerPanelStatusAllowed(cspStatus)) {
       return { kind: "allowed", source: "csp", userId: user.id, supabase, avatarUrl };
     }
-    if (await publicSellerApplicantPanelAccess(user.id)) {
+    let applicantPanelAccess = false;
+    try {
+      applicantPanelAccess = await publicSellerApplicantPanelAccess(user.id);
+    } catch {
+      applicantPanelAccess = false;
+    }
+    if (applicantPanelAccess) {
       return { kind: "allowed", source: "growth", userId: user.id, supabase, avatarUrl };
     }
 
