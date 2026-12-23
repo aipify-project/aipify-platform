@@ -11,11 +11,8 @@ const UUID_REGEX =
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
-function jsonError(message: string, status: number, code?: string) {
-  return NextResponse.json(
-    code ? { error: message, code } : { error: message },
-    { status, headers: NO_STORE },
-  );
+function jsonError(code: string, status: number) {
+  return NextResponse.json({ error: code, code }, { status, headers: NO_STORE });
 }
 
 export async function POST(
@@ -26,7 +23,7 @@ export async function POST(
     const { id } = await context.params;
     const customerId = (id ?? "").trim();
     if (!UUID_REGEX.test(customerId)) {
-      return jsonError("Invalid customer id.", 400, "invalid_customer");
+      return jsonError("invalid_customer", 400);
     }
 
     const supabase = await createClient();
@@ -35,19 +32,19 @@ export async function POST(
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return jsonError("Unauthorized", 401, "unauthorized");
+      return jsonError("unauthorized", 401);
     }
 
     let body: unknown;
     try {
       body = await request.json();
     } catch {
-      return jsonError("Invalid JSON body.", 400, "unknown");
+      return jsonError("unknown", 400);
     }
 
     const parsedInput = parseCreateDomainInstallationInput(customerId, body);
     if (!parsedInput.ok) {
-      return jsonError("Invalid domain installation input.", 400, parsedInput.code);
+      return jsonError(parsedInput.code, 400);
     }
 
     const { value } = parsedInput;
@@ -64,22 +61,18 @@ export async function POST(
 
     if (error) {
       const mapped = mapDomainInstallationRpcError(error.message);
-      return jsonError(
-        "Unable to create domain and installation.",
-        mapped.status,
-        mapped.code,
-      );
+      return jsonError(mapped.code, mapped.status);
     }
 
     const parsed = parsePlatformPortalCustomerDomainInstallationResult(data);
     if (!parsed) {
-      return jsonError("Unable to create domain and installation.", 500, "unknown");
+      return jsonError("unknown", 500);
     }
 
     const created = parsed.created.domain || parsed.created.installation;
     const status = parsed.idempotentReplay || !created ? 200 : 201;
     return NextResponse.json(parsed, { status, headers: NO_STORE });
   } catch {
-    return jsonError("Unable to create domain and installation.", 500, "unknown");
+    return jsonError("unknown", 500);
   }
 }

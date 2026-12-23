@@ -1674,6 +1674,7 @@
       "landingGatePending": "Linki sprzedaży pozostają zamknięte, dopóki wniosek nie zostanie zatwierdzony, certyfikacja ukończona, a produkt opublikowany.",
       "landingGateApproved": "Wniosek jest zatwierdzony. Linki sprzedaży pozostają zamknięte, dopóki certyfikacja nie zostanie ukończona, a produkt opublikowany.",
       "landingNoLink": "Nie wydano jeszcze osobistego linku sprzedaży.",
+      "landingPersonalLinkInactive": "Link do osobistej strony docelowej nie jest aktywny. Linki sprzedaży produktów są osobne i nadal mogą być używane dla certyfikowanego produktu.",
       "landingUnavailable": "Nie udało się wczytać strony sprzedaży. Spróbuj ponownie.",
       "landingLeads": "Zobacz potencjalnych klientów",
       "landingCopy": "Kopiuj",
