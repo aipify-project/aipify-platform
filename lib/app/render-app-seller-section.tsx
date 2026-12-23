@@ -17,6 +17,7 @@ export async function renderAppSellerSection(input: {
   kompisQuery?: string;
   kompisLabel?: string;
   helpText?: string;
+  hero?: ReactNode;
   children: (ctx: {
     locale: string;
     t: (key: string) => string;
@@ -75,25 +76,31 @@ export async function renderAppSellerSection(input: {
 
   return (
     <div className="space-y-5">
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
-            {labels.title}
-          </h1>
-          <p className="max-w-3xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
-            {labels.subtitle}
-          </p>
-        </div>
-        <HomeKompisHelpButton
-          label={input.kompisLabel ?? askKompis}
-          query={input.kompisQuery ?? `${askKompis}: ${labels.title}`}
-        />
-      </header>
-      {input.helpText ? (
-        <p className="max-w-3xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
-          {input.helpText}
-        </p>
-      ) : null}
+      {input.hero ? (
+        input.hero
+      ) : (
+        <>
+          <header className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-2">
+              <h1 className="text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]">
+                {labels.title}
+              </h1>
+              <p className="max-w-3xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
+                {labels.subtitle}
+              </p>
+            </div>
+            <HomeKompisHelpButton
+              label={input.kompisLabel ?? askKompis}
+              query={input.kompisQuery ?? `${askKompis}: ${labels.title}`}
+            />
+          </header>
+          {input.helpText ? (
+            <p className="max-w-3xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">
+              {input.helpText}
+            </p>
+          ) : null}
+        </>
+      )}
       <CertifiedSalesPartnerWorkspacePanel labels={labels}>
         {input.children({ locale, t, tApp })}
       </CertifiedSalesPartnerWorkspacePanel>
