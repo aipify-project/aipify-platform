@@ -24,7 +24,7 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
     if (error) {
       const mapped = mapKompisOperatorRpcError(error.message);
       return NextResponse.json(
-        { error: "Publish status could not be loaded.", code: mapped.code },
+        { error: mapped.code, code: mapped.code },
         { status: mapped.status, headers },
       );
     }
@@ -52,12 +52,12 @@ export async function GET(request: Request) {
 
     const operation = operations.find((op) => op.id === operationId);
     if (!operation) {
-      return NextResponse.json({ error: "Operation was not found.", code: "operation_not_found" }, { status: 404, headers });
+      return NextResponse.json({ error: "operation_not_found", code: "operation_not_found" }, { status: 404, headers });
     }
     return NextResponse.json({ operation }, { headers });
   } catch {
     return NextResponse.json(
-      { error: "Publish status could not be loaded.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }

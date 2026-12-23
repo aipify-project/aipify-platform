@@ -62,7 +62,7 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -75,7 +75,7 @@ export async function GET(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited" },
+        { error: "rate_limited", code: "rate_limited" },
         { status: 429, headers },
       );
     }
@@ -88,7 +88,7 @@ export async function GET(request: Request) {
       });
       if (!listed.ok) {
         return NextResponse.json(
-          { error: "Unable to list drafts.", code: listed.errorCode },
+          { error: listed.errorCode, code: listed.errorCode },
           { status: 500, headers },
         );
       }
@@ -107,7 +107,7 @@ export async function GET(request: Request) {
       organizationId,
     });
     if (!loaded.ok) {
-      return NextResponse.json({ error: "Draft not found.", code: loaded.errorCode }, { status: 404, headers });
+      return NextResponse.json({ error: loaded.errorCode, code: loaded.errorCode }, { status: 404, headers });
     }
     return NextResponse.json(
       {
@@ -126,7 +126,7 @@ export async function GET(request: Request) {
   } catch (error) {
     const mapped = mapKompisOperatorRpcError(error instanceof Error ? error.message : "");
     return NextResponse.json(
-      { error: "Unable to load draft.", code: mapped.code },
+      { error: mapped.code, code: mapped.code },
       { status: mapped.status, headers },
     );
   }
@@ -143,7 +143,7 @@ export async function PATCH(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -157,7 +157,7 @@ export async function PATCH(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited" },
+        { error: "rate_limited", code: "rate_limited" },
         { status: 429, headers },
       );
     }
@@ -175,7 +175,7 @@ export async function PATCH(request: Request) {
     const action = typeof body.action === "string" ? body.action : "save";
     if (!draftId || expectedVersion == null) {
       return NextResponse.json(
-        { error: "draftId and expectedVersion required", code: "invalid_input" },
+        { error: "invalid_input", code: "invalid_input" },
         { status: 400, headers },
       );
     }
@@ -186,7 +186,7 @@ export async function PATCH(request: Request) {
       organizationId,
     });
     if (!loaded.ok) {
-      return NextResponse.json({ error: "Draft not found.", code: loaded.errorCode }, { status: 404, headers });
+      return NextResponse.json({ error: loaded.errorCode, code: loaded.errorCode }, { status: 404, headers });
     }
 
     const entitled = await entitlementOk(loaded.document.defaultLocale);
@@ -400,7 +400,7 @@ export async function PATCH(request: Request) {
   } catch (error) {
     const mapped = mapKompisOperatorRpcError(error instanceof Error ? error.message : "");
     return NextResponse.json(
-      { error: "Unable to update draft.", code: mapped.code },
+      { error: mapped.code, code: mapped.code },
       { status: mapped.status, headers },
     );
   }

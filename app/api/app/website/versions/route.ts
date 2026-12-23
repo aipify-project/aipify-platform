@@ -14,7 +14,7 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
+        { error: "rate_limited", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
         { status: 429, headers },
       );
     }
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
       if (error) {
         const mapped = mapKompisOperatorRpcError(error.message);
         return NextResponse.json(
-          { error: "Unable to load website version.", code: mapped.code },
+          { error: mapped.code, code: mapped.code },
           { status: mapped.status, headers },
         );
       }
@@ -55,12 +55,12 @@ export async function GET(request: Request) {
     if (error) {
       const mapped = mapKompisOperatorRpcError(error.message);
       return NextResponse.json(
-        { error: "Unable to load website versions.", code: mapped.code },
+        { error: mapped.code, code: mapped.code },
         { status: mapped.status, headers },
       );
     }
     return NextResponse.json(data, { headers });
   } catch {
-    return NextResponse.json({ error: "Unable to load website versions.", code: "unknown" }, { status: 500, headers });
+    return NextResponse.json({ error: "unknown", code: "unknown" }, { status: 500, headers });
   }
 }

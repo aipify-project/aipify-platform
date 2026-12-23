@@ -21,7 +21,7 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
+        { error: "rate_limited", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
         { status: 429, headers },
       );
     }
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       .filter((l): l is NonNullable<typeof l> => Boolean(l));
     if (requestedLocales.length > 0 && locales.length !== requestedLocales.length) {
       return NextResponse.json(
-        { error: "Locale copy is missing.", code: "missing_locale_copy" },
+        { error: "missing_locale_copy", code: "missing_locale_copy" },
         { status: 400, headers },
       );
     }
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
       typeof body.internalReason === "string" && body.internalReason.trim() ? body.internalReason.trim() : "";
     if (!internalReason) {
       return NextResponse.json(
-        { error: "An internal reason is required.", code: "invalid_internal_reason" },
+        { error: "invalid_internal_reason", code: "invalid_internal_reason" },
         { status: 400, headers },
       );
     }
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
     if (!result.ok) {
       const mapped = mapKompisOperatorRpcError(result.errorCode);
       return NextResponse.json(
-        { error: "Website candidate could not be built.", code: result.errorCode },
+        { error: result.errorCode, code: result.errorCode },
         { status: mapped.status === 500 ? 400 : mapped.status, headers },
       );
     }
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ candidate: result }, { headers });
   } catch {
     return NextResponse.json(
-      { error: "Website candidate could not be built.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }

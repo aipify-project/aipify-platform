@@ -30,8 +30,7 @@ for (const rel of routes) {
   assert.doesNotMatch(source, /Settlement ID and approval statement required/);
   if (
     !rel.startsWith("app/api/partner/academy/") &&
-    !rel.startsWith("app/api/partner/materials/") &&
-    !rel.startsWith("app/api/partner/communications/")
+    !rel.startsWith("app/api/partner/materials/")
   ) {
     assert.doesNotMatch(source, /Unauthorized/);
     if (source.includes("status: 401")) {

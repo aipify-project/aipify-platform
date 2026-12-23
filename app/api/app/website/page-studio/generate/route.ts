@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     } = await supabase.auth.getUser();
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized", code: "unauthorized" },
+        { error: "unauthorized", code: "unauthorized" },
         { status: 401, headers },
       );
     }
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     const organizationId = access.context.organization_id ?? "";
     if (!organizationId) {
       return NextResponse.json(
-        { error: "Organization required.", code: "organization_required" },
+        { error: "organization_required", code: "organization_required" },
         { status: 403, headers },
       );
     }
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
     if (!rate.allowed) {
       return NextResponse.json(
         {
-          error: "Too many requests.",
+          error: "rate_limited",
           code: "rate_limited",
           resetInSeconds: rate.resetInSeconds ?? 60,
         },
@@ -166,7 +166,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           code: persisted.errorCode,
-          error: "Draft could not be persisted.",
+          error: persisted.errorCode,
         },
         { status: mapped.status === 200 ? 500 : mapped.status, headers },
       );
@@ -196,7 +196,7 @@ export async function POST(request: Request) {
     const message = error instanceof Error ? error.message : "";
     const mapped = mapKompisOperatorRpcError(message);
     return NextResponse.json(
-      { ok: false, code: mapped.code, error: "Unable to generate website draft." },
+      { ok: false, code: mapped.code, error: mapped.code },
       { status: mapped.status, headers },
     );
   }
