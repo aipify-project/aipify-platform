@@ -1,5 +1,5 @@
 # Agent 2 evidence for V6 RESULT
-Date: 2026-12-20
+Date: 2026-12-21
 Agent: 2
 Assignment: AIPIFY_V6_OWNER_QA_PENDING_SELLER_APP_PRODUCT_STORE_SUPPORT_KNOWLEDGE_GLC_FINAL
 Parent: AIPIFY_AGENT_1_2_3_7_SHARED_SELLER_LIFECYCLE_CORE_FUNCTIONAL_CLOSURE_V6
@@ -26,26 +26,48 @@ i18n LIVE:
 - PR 1311 merge 508639e6ee34c2b5010aaa002a5b0a967e81fd58 filled remaining APP locale debt
 - Agent 1 PR 1313 merge e7dc72c8d0b995bedc1e33ebf00afea37e116899 restored readable leftover owner-QA labels
 - PR 1314 merge 8b14a2033830f1097bd38e4bfca78bdec4a24e83 left locale-suffixed Unonight display names
-- Agent 1 PR 1315 merge c21d5baed restored the identical Unonight display names
-- Current main 1c60ce14b665052a5dedcb3356033e36bb393c62 Production Vercel checks SUCCESS on both projects
+- Agent 1 PR 1315 merge c21d5baed87cbbf5800d62a223e4f6f1d785c5f1 restored the identical Unonight display names
+- Agent 1 PR 1317 merge 969afe6f26c7f2e511c0119a76f45921da09d03f repaired remaining Academy, support, and Spanish Kompis leftovers
+- PR 1318 merge 1ab31a1e6565b435ef35723dcced234eeaab8fa9 removed leftover locale suffixes and mixed home labels
+- PR 1319 merge 3c5e599c3d280e102cb918cf51ca2644941011a4 repaired remaining mixed Norwegian owner-QA labels
+- Agent 1 PR 1321 merge a1c4335cc307026ebaddf91d4ff4e2960ded680e repaired support copy and Getting Started FAQ leftovers
+- PR 1322 merge cdcfe21cbbbde0e20f670fa29db8c4ec29efcb2a repaired remaining mixed enterprise readiness labels
+- Agent 1 PR 1323 merge 13b7a26269befd6d0c564a4ff8a94e2390f1d865 repaired Ukrainian profile country and address labels
+- Agent 1 PR 1324 merge f91f84868c36c052f33b1b3f8bb6de84c8169207 localized enterprise readiness labels in all active APP languages
+- Agent 1 PR 1325 merge fc889879caf27dfcaec5caf717bf0eb18c2725ab showed approved business-start guidance
+- PR 1326 merge 7591535724d2f5c3c06e44aa17b59b5f221e8d77 localized remaining mixed APP portal labels
+- Agent 1 PR 1327 merge 464f87ccdd4047baf7202d70754241bc32ae9108 localized remaining garbled Academy and readiness labels
+- PR 1328 merge 0881c1e789be0e2159e92ab079388ca2a1ffadd8 localized remaining mixed Success Center and presence labels
+- Agent 1 PR 1329 merge e1f1100374e118e37552c6672d03614a68afdef7 localized remaining mixed Success Center and Customer Health labels
+- Agent 1 PR 1330 merge 083c070cd379e9a6ce4eb64d6ad4d60b0a487487 localized remaining live Customer Health, Success, and knowledge search labels
+- PR 1331 merge 8a1833b4f10af188523e2c332a8f40af59cf7a9b localized remaining mixed APP portal labels and kept Academy as Academy
+- Agent 1 PR 1339 merge f1767f356b387aa718031d33600de2b11b003010 repaired remaining garbled Polish, Ukrainian, and Spanish executive insights FAQ labels
+- PR 1338 merge 43e5f460b2074543d23508fc4a5a03a737775c1d repaired remaining garbled Swedish and Danish executive insights FAQ copy
+- Agent 1 PR 1342 merge dd2405e9dcfd5585ba853e56ab63fe022c2aa91b repaired remaining garbled executive insights labels
+- PR 1345 merge 488d62a26fed75a5bc7bf42f39809db08b537b4f repaired remaining garbled executive insights, mixed engine, and leftover artifact labels
+- Current main 488d62a26fed75a5bc7bf42f39809db08b537b4f Production Vercel checks SUCCESS on both projects
+- APP Production dpl_7HbQHrvAPF8B3kvt618YiKubBTan Ready alias https://app.aipify.ai at 21.12.2026 02:29 CET
+- Marketing Production dpl_4U5prvbJYFzxMSER8LgFR31JhDhA Ready aliases https://aipify.ai and https://www.aipify.ai at 21.12.2026 02:29 CET
 - Active locales verified from CUSTOMER_ACTIVE_LOCALE_ORDER: no, sv, da, en, es, pl, uk
 - Production platform_language_definitions rows=0 customer_active_rows=0; runtime uses the bootstrap registry
-- Official validate:app-i18n:release --base 8b14a2033830f1097bd38e4bfca78bdec4a24e83 PASS · 0 known missing keys
+- Official validate:app-i18n:release --base 488d62a26fed75a5bc7bf42f39809db08b537b4f PASS · 0 known missing keys
 - Strict validate:app-i18n EXIT 0
 - Deletion-only baseline remains empty; no locale removed; validation was not weakened
-- Agent 1 PR 1309 and PR 1313 copy retained
 - Agent 3 Knowledge Center keys present in all active locales, including missingTranslation and originalMarked
 - Kompis used in no/sv/da; Buddy used in es/pl/uk
-- Unonight uniquify leftovers from PR 1314 were restored by Agent 1 PR 1315
-  merge c21d5baed87cbbf5800d62a223e4f6f1d785c5f1, with Unonight listed in brand keys
+- Unonight display names remain identical Unonight after Agent 1 PR 1315
+- Academy brand title remains Academy in active APP locales
+- Owner-QA pending labels Selgersøker, Under behandling, Produktbutikk, and Få hjelp av Kompis remain unchanged
 - Paid KC translation remains closed; paidCallsAllowed=false
 
-Production read-only 2026-12-20 after artifact-repair LIVE:
-- partner_status=certification_required certification_status=pending
+Production read-only 2026-12-21 after PR 1345 LIVE:
+- partner_status=approved certification_status=pending updated_at 2026-12-21 00:47:25.584272+00 (01:47 CET)
 - customer AIP-000167 status active
 - subscriptions for applicant customer_id: 0
-- classified published APP FAQ (app_customer + faq_display): en 2, sv 1
-- Agent did not approve, reject, or rewrite this Production application.
+- classified published APP FAQ (app_customer + faq_display) from knowledge_evolution_articles: en 2, sv 1
+- Norwegian published APP FAQ remains empty; Agent 2 did not seed articles
+- Agent 2 did not approve, reject, or rewrite this Production application
+- Current partner_status=approved is the read-only Production value; Agent 2 did not perform that change
 
 Q14 catalog coverage: official and strict APP dictionary gates PASS for all 7 active locales.
 Q14 content coverage: BLOCKED for published Knowledge Center articles outside the currently published locales.
