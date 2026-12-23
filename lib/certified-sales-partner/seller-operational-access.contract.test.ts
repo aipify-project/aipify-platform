@@ -23,6 +23,10 @@ test("operational seller material and sales-link APIs require program approval",
   const helper = read("lib/certified-sales-partner/seller-operational-access.ts");
   assert.match(helper, /requireApprovedCspOperationalApiAccess/);
   assert.match(helper, /denyPendingCspOperationalAccess/);
+  assert.match(helper, /error: "unauthorized"/);
+  assert.match(helper, /error: "forbidden"/);
+  assert.doesNotMatch(helper, /error: "Unauthorized"/);
+  assert.doesNotMatch(helper, /error: "Forbidden"/);
   for (const route of [
     "app/api/certified-sales-partner/materials/route.ts",
     "app/api/certified-sales-partner/materials/favorites/route.ts",

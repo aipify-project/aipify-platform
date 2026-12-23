@@ -10,7 +10,9 @@ This file collects current A1/A2/A3/A7 evidence. It does not declare commercial 
 ================================================================================
 CURRENT MAIN / PRODUCTION
 ================================================================================
-origin/main = 25782f16771e6310c196155ae65462dfbd6781c3
+origin/main = af1089955a941eacec9c12a06c1c317ec6495c9d
+#1539 merged 2026-12-23T07:15:06Z as af1089955a941eacec9c12a06c1c317ec6495c9d
+#1538 merged 2026-12-23T07:09:15Z as a620a1d8e6ef6e084c6139ef9b3551cad24f0301
 #1521 merged 2026-12-23T06:48:01Z as 25782f16771e6310c196155ae65462dfbd6781c3
 #1537 merged 2026-12-23T06:47:52Z as 3d125d919d1ce4e2ddeea62e2177675816992da1
 #1536 merged as 08a1a9b7a docs LIVE evidence
@@ -21,11 +23,13 @@ origin/main = 25782f16771e6310c196155ae65462dfbd6781c3
 #1531 merged as 714fc7647
 #1530 merged as c4d2e8838707d24396636e979211f7daaf45c605
 
-Production LIVE verified for current main 25782f16 (#1521):
+Last verified Production LIVE SHA in this collection: 25782f16 (#1521)
   aipify-platform dpl_AJ19r1yjSqD35z42KP2nndt1bRa9 READY
     alias app.aipify.ai
   aipify-platform-iz5z dpl_5mPs81PesmWUjfB3E3CpjDUstoHJ READY
     aliases aipify.ai, www.aipify.ai, super.aipify.ai
+#1539 Production LIVE on af1089955 is collected separately and is not
+re-claimed here until both Production projects are Ready on that SHA.
 
 Unauthenticated Production probes after #1521 LIVE:
   https://app.aipify.ai/ and https://aipify.ai/ returned 200
@@ -62,12 +66,14 @@ PR 1528 — authorized company read truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1528
 Branch: agent1/v7-seller-authorized-companies-truth
-Merge of current main into this branch: a18cf1dc31c373a0390bd77d061c39ad6b2c0924
+Previous Ready preview HEAD: 2e816c36a55a400612bb87050cb13398c4e4dd16
+  aipify-platform dpl_F2hS3ofvEnDYuTGN3rqU8F48fpDe READY
+  aipify-platform-iz5z dpl_DcX2RgHnuxENVLT4dutXjGqHUgRU READY
 Catalog fail-closed code HEAD: 8dc176e5ff8c23765a58204926eb66ca6a396637
-Base: origin/main 25782f16771e6310c196155ae65462dfbd6781c3
+Base: origin/main af1089955a941eacec9c12a06c1c317ec6495c9d
 State: OPEN
-The GitHub PR HEAD is the commission-currency commit on this branch after push.
-Exact SHA is recorded on the PR after that push.
+The GitHub PR HEAD after this main refresh is recorded on the PR.
+Authenticated visual QA remains NOT_RUN.
 No SQL / schema / RPC change
 Owner merge approval: OUTSTANDING
 Authenticated visual QA: NOT_RUN
@@ -76,7 +82,8 @@ Implemented ordinary contract:
   map membership_status from existing list_seller_authorized_companies
   distinguish unauthorized / unavailable / partial from verified empty
   only active memberships grant sales scope
-  pending / suspended / revoked stay on relatedCompanies and do not grant rights
+  non-active memberships stay on relatedCompanies and do not grant rights
+  live Core statuses are active / invited / waitlist / inactive / removed
   products and links show unavailable instead of empty catalog on failed reads
   Aipify catalog temporarily_unavailable stays unavailable after public-seller overlay
   public-seller profile id does not invent Core catalog readiness
@@ -95,11 +102,14 @@ Empty commission zeros:
   overview zeros from #1521 remain the APP overview source
 
 Schema gap remaining:
-  Production list_seller_authorized_companies still filters m.status = 'active'
-  Live exposure of pending / approved / suspended / revoked therefore needs a
-  separate protected SQL YES. No candidate applied.
+  Production and Staging list_seller_authorized_companies still filter
+  m.status = 'active' (read-only 23.12.2026).
+  Live membership statuses are active / invited / waitlist / inactive / removed.
+  Live exposure of non-active related companies therefore needs a separate
+  protected SQL YES. Apply only after #1528 TS is LIVE, because current main
+  does not yet map membership_status. No candidate applied.
 
-Verified locally after main refresh:
+Verified locally after main refresh onto af1089955:
   seller-authorized-companies-load PASS
   seller-authorized-companies-truth contract PASS
   commercial-panel-access PASS
@@ -110,9 +120,11 @@ Verified locally after main refresh:
   Academy learner-access 3/3 PASS
   p0 seller journey contract PASS
   campaign UI contract PASS
+  seller-operational-access contract PASS
+  partners-portal server-access gate PASS
+  support-messages-kc-stable-errors contract PASS
   tsc --noEmit PASS
-  APP i18n release vs 25782f16 PASS
-  strict global APP i18n PASS
+  APP i18n release vs af1089955 is run after this merge commit lands locally
 
 Authenticated multi-company QA: NOT_RUN
 
@@ -131,6 +143,8 @@ A2 #1531 / #1534 LIVE
 
 A3 #1526 / #1529 / #1532 / #1533 / #1535 / #1537 LIVE
   Evidence: docs/platform/AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE.text
+  A3 #1538 docs LIVE evidence merged.
+  A3 #1539 merged as af1089955: seller portal and partner message denials localized.
   Messages page still uses fail-closed company array loader.
   Production SQL / paid KC translation / real mail remain YES-gated.
 
@@ -154,7 +168,7 @@ S01 SINGLE SELLER MULTI COMPANY SCOPE = PARTIAL
 
 S02 ISOLATION / NEGATIVE AUTHZ = PARTIAL
   Local negative tests: unauthorized payload does not leak companies;
-  pending/suspended/revoked do not grant sales scope;
+  non-active memberships do not grant sales scope;
   multi-company selection never falls back to first company.
   Authenticated UI/API/RPC/URL/cache/Kompis E2E = NOT_RUN
 
@@ -237,8 +251,8 @@ OWNER_EXISTING_CERTIFICATE_AND_HISTORY_PRESERVED=NOT_RUN
 REQUIRED_TESTS_AND_NEGATIVE_AUTHZ=PARTIAL
 CODE_COMPLETE=false
 CODE_LIVE_BOTH_PROJECTS=PARTIAL
-  Main 25782f16 (#1521) is LIVE on both Production projects.
-  #1528 remains OPEN and is not LIVE.
+  Last verified LIVE SHA in this collection is 25782f16 (#1521).
+  Current main is af1089955 (#1539). #1528 remains OPEN and is not LIVE.
 FUNCTIONAL_E2E=NOT_RUN
 PROTECTED_CHANGES_PENDING=true
 OWNER_QA_REMAINING=true
@@ -248,8 +262,9 @@ OUTSTANDING YES / GATES
 ================================================================================
 1. Review / merge of #1528 after both Vercel previews are Ready on the new HEAD.
    Owner merge approval is required. This continuation does not waive it.
-2. Separate protected SQL YES if live listing of pending/suspended/revoked
-   memberships is required. Current RPC filters active only. Not applied.
+2. Separate protected SQL YES if live listing of invited/waitlist/inactive/
+   removed memberships is required. Current RPC filters active only.
+   Apply only after #1528 TS is LIVE. Not applied.
 3. Checkout / SALE / publication remain closed without their exact approvals.
 4. Authenticated seller visual QA and transactional E2E remain NOT_RUN.
 5. A7 #1518 remains OPEN. Academy visual / cert E2E remain NOT_RUN.

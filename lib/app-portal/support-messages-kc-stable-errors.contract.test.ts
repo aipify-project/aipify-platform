@@ -229,6 +229,31 @@ assert.match(privilegedPlatformGuard, /error: "forbidden"/);
 assert.doesNotMatch(privilegedPlatformGuard, /error: "Unauthorized"/);
 assert.doesNotMatch(privilegedPlatformGuard, /error: "Forbidden"/);
 
+const partnersPortalApiAccess = read("lib/partners-portal/server-access.ts");
+assert.match(partnersPortalApiAccess, /error: "unauthorized"/);
+assert.match(partnersPortalApiAccess, /error: "forbidden"/);
+assert.doesNotMatch(partnersPortalApiAccess, /error: "Unauthorized"/);
+assert.doesNotMatch(partnersPortalApiAccess, /error: "Forbidden"/);
+
+const sellerOperationalAccess = read("lib/certified-sales-partner/seller-operational-access.ts");
+assert.match(sellerOperationalAccess, /error: "unauthorized"/);
+assert.match(sellerOperationalAccess, /error: "forbidden"/);
+assert.doesNotMatch(sellerOperationalAccess, /error: "Unauthorized"/);
+assert.doesNotMatch(sellerOperationalAccess, /error: "Forbidden"/);
+
+const partnerMessageRoutes = [
+  "app/api/certified-sales-partner/messages/route.ts",
+  "app/api/certified-sales-partner/messages/unread-count/route.ts",
+  "app/api/certified-sales-partner/messages/read/route.ts",
+  "app/api/certified-sales-partner/messages/folder/route.ts",
+];
+for (const rel of partnerMessageRoutes) {
+  const source = read(rel);
+  assert.match(source, /requirePartnersPortalApiAccess/, rel);
+  assert.doesNotMatch(source, /Unauthorized/, rel);
+  assert.doesNotMatch(source, /Forbidden/, rel);
+}
+
 const supportWritePanel = read("components/platform/support-center/PlatformSupportCenterPanel.tsx");
 assert.match(supportWritePanel, /labels\.detail\.writeErrors/);
 assert.doesNotMatch(supportWritePanel, /json\.error\.trim/);
