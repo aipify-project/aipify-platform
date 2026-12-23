@@ -130,6 +130,14 @@ const remainingKnowledgeRoutes = [
   "app/api/app/kompis/runs/[id]/reject/route.ts",
   "app/api/app/website-kompis/provision/route.ts",
   "app/api/platform-portal/customers/[id]/website-kompis/route.ts",
+  "app/api/platform-portal/customers/[id]/domains/route.ts",
+  "app/api/platform-portal/customers/[id]/installations/route.ts",
+  "app/api/platform-portal/customers/[id]/domain-installation/route.ts",
+  "app/api/platform-portal/customers/[id]/kompis-bedrift/route.ts",
+  "app/api/platform-portal/customers/[id]/app-kompis-delivery/route.ts",
+  "app/api/platform-portal/customers/[id]/app-kompis-delivery/reconcile/route.ts",
+  "app/api/platform-portal/kompis-ai-status/route.ts",
+  "app/api/platform-portal/kompis-ai-status/check/route.ts",
   "app/api/platform-kompis-knowledge-video/authorized/route.ts",
   "app/api/platform-kompis-knowledge-video/signed-playback/route.ts",
   "app/api/platform-kompis-knowledge-video/audit/route.ts",
@@ -154,6 +162,11 @@ for (const rel of remainingKnowledgeRoutes) {
     !rel.includes("website-kompis/faq") &&
     !rel.includes("website-kompis-feedback/disposition-server") &&
     !rel.includes("platform-portal/customers/[id]/website-kompis") &&
+    !rel.includes("platform-portal/customers/[id]/domains") &&
+    !rel.includes("platform-portal/customers/[id]/installations") &&
+    !rel.includes("platform-portal/customers/[id]/domain-installation") &&
+    !rel.includes("platform-portal/customers/[id]/kompis-bedrift") &&
+    !rel.includes("platform-portal/customers/[id]/app-kompis-delivery") &&
     !rel.includes("app/api/app/kompis")
   ) {
     assert.doesNotMatch(source, /error\.message/, rel);

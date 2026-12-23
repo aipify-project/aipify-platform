@@ -170,6 +170,24 @@ assert.doesNotMatch(route, /Unauthorized/);
 assert.doesNotMatch(route, /Unable to load Website Kompis status/);
 assert.doesNotMatch(route, /Unable to activate Website Kompis/);
 
+const bedriftRoute = readFileSync(
+  "app/api/platform-portal/customers/[id]/kompis-bedrift/route.ts",
+  "utf8",
+);
+assert.match(bedriftRoute, /unauthorized/);
+assert.doesNotMatch(bedriftRoute, /Unauthorized/);
+assert.doesNotMatch(bedriftRoute, /Unable to load Kompis Bedrift status/);
+assert.doesNotMatch(bedriftRoute, /Unable to activate Kompis Bedrift/);
+
+const deliveryRouteStable = readFileSync(
+  "app/api/platform-portal/customers/[id]/app-kompis-delivery/route.ts",
+  "utf8",
+);
+assert.match(deliveryRouteStable, /unauthorized/);
+assert.doesNotMatch(deliveryRouteStable, /Unauthorized/);
+assert.doesNotMatch(deliveryRouteStable, /Unable to load APP \+ Website Kompis delivery status/);
+assert.doesNotMatch(deliveryRouteStable, /Unable to deliver APP and Website Kompis/);
+
 for (const locale of ["en", "no", "da", "sv", "pl", "uk"]) {
   const wk = JSON.parse(readFileSync(`locales/${locale}/platform.json`, "utf8"))
     .customers.websiteKompis;

@@ -393,6 +393,15 @@ describe("domain installation UI and API wiring", () => {
     assert.match(write, /create_platform_portal_customer_domain_installation/);
     assert.match(write, /no-store/);
     assert.match(domains, /no-store/);
+    assert.match(domains, /unauthorized/);
+    assert.doesNotMatch(domains, /Unauthorized/);
+    assert.doesNotMatch(domains, /Unable to load domains/);
+    assert.match(installations, /unauthorized/);
+    assert.doesNotMatch(installations, /Unauthorized/);
+    assert.doesNotMatch(installations, /Unable to load installations/);
+    assert.match(write, /unauthorized/);
+    assert.doesNotMatch(write, /Unauthorized/);
+    assert.doesNotMatch(write, /Unable to create domain and installation/);
     assert.doesNotMatch(write, /generate_installation_token/);
     assert.doesNotMatch(write, /fetch\(/);
   });

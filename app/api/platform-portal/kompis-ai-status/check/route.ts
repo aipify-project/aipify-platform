@@ -21,7 +21,7 @@ function originAllowed(request: Request): boolean {
 export async function POST(request: Request) {
   try {
     if (!originAllowed(request)) {
-      return NextResponse.json({ error: "Invalid origin.", code: "origin_denied" }, { status: 403, headers });
+      return NextResponse.json({ error: "origin_denied", code: "origin_denied" }, { status: 403, headers });
     }
 
     const supabase = await createClient();
@@ -29,11 +29,11 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const profile = await getPlatformProfile(supabase);
     if (!profile || profile.role !== "super_admin") {
-      return NextResponse.json({ error: "Forbidden", code: "forbidden" }, { status: 403, headers });
+      return NextResponse.json({ error: "forbidden", code: "forbidden" }, { status: 403, headers });
     }
 
     const rate = await assertKompisOperatorRateLimit({
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Rate limit exceeded.", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
+        { error: "rate_limited", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
         { status: 429, headers },
       );
     }
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
     );
   } catch {
     return NextResponse.json(
-      { error: "Unable to check provider.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }

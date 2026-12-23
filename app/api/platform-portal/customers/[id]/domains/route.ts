@@ -7,11 +7,8 @@ const UUID_REGEX =
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
-function jsonError(message: string, status: number, code?: string) {
-  return NextResponse.json(
-    code ? { error: message, code } : { error: message },
-    { status, headers: NO_STORE },
-  );
+function jsonError(code: string, status: number) {
+  return NextResponse.json({ error: code, code }, { status, headers: NO_STORE });
 }
 
 export async function GET(
@@ -22,7 +19,7 @@ export async function GET(
     const { id } = await context.params;
     const customerId = (id ?? "").trim();
     if (!UUID_REGEX.test(customerId)) {
-      return jsonError("Invalid customer id.", 400, "invalid_customer");
+      return jsonError("invalid_customer", 400);
     }
 
     const supabase = await createClient();
@@ -31,7 +28,7 @@ export async function GET(
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return jsonError("Unauthorized", 401, "unauthorized");
+      return jsonError("unauthorized", 401);
     }
 
     const { data, error } = await supabase.rpc("get_platform_portal_customer_domains", {
@@ -41,19 +38,19 @@ export async function GET(
     if (error) {
       const message = (error.message ?? "").toLowerCase();
       if (message.includes("access denied")) {
-        return jsonError("Forbidden", 403, "forbidden");
+        return jsonError("forbidden", 403);
       }
-      return jsonError("Unable to load domains.", 500, "unknown");
+      return jsonError("unknown", 500);
     }
 
     if (data == null) {
-      return jsonError("Customer not found.", 404, "customer_not_found");
+      return jsonError("customer_not_found", 404);
     }
 
     return NextResponse.json(parsePlatformPortalCustomerDomainsPayload(data), {
       headers: NO_STORE,
     });
   } catch {
-    return jsonError("Unable to load domains.", 500, "unknown");
+    return jsonError("unknown", 500);
   }
 }
