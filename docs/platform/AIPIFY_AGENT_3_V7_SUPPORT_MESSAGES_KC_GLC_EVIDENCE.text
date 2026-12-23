@@ -314,6 +314,28 @@ Both Vercel projects completed on that merge SHA: aipify-platform Ready dpl_BSo8
 Unauthenticated Production: app.aipify.ai 200; aipify.ai 200. Seller campaigns, seller messages, Knowledge Center, and support knowledge 307 to login. Knowledge Center locales, Knowledge Center evolution overview, Platform Support requests, Platform Support counts, Knowledge Center video list, Academy Studio languages, Global Language Center active locales, seller messages, and tenant seller messages 401 with unauthorized. Seller messages and tenant seller messages also returned error_key tenantSellerMessages.errors.unauthorized.
 Authenticated seller Campaigns and email-template preview after LIVE were not re-run in this session.
 
+ORDINARY CONTINUATION AFTER #1529
+Super language administration now returns stable unauthorized and forbidden codes instead of English Unauthorized and Forbidden. A failed language-administration load no longer presents an invented empty catalog. APP Website Kompis domain settings and provision denials use stable codes, and the domain settings card keeps localized load and save errors. Platform customer Website Kompis status and activation failures return stable codes.
+No language definitions, FAQ publications, or customer messages were invented.
+APP i18n release against origin/main 714fc764796c8c6cafbe96eb466caa05993f4f7a: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
+
+#1532 LIVE
+Merge 22ffcfd103bfb66b02bdc53677ce77f80c033ac2.
+Both Vercel projects completed on that merge SHA: aipify-platform Ready dpl_ChNVEmDsgPqkE13V49eFJQYg3tAS aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_3VZmLrfgyf9ecF2h3wiCn6bGu9cu aliased aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai 200. Seller campaigns, seller messages, Knowledge Center, and support knowledge 307 to login. Super language administration GET and POST, APP Website Kompis domain settings GET and POST, Website Kompis provision POST, Platform customer Website Kompis, Knowledge Center locales, Global Language Center active locales, seller messages, and tenant seller messages 401 with unauthorized. Seller messages and tenant seller messages also returned error_key tenantSellerMessages.errors.unauthorized.
+Authenticated seller Campaigns and email-template preview after LIVE were not re-run in this session.
+
+ORDINARY CONTINUATION AFTER #1532
+APP domain center and APP Kompis operator routes now return stable unauthorized, forbidden, read_failed, action_failed, invalid_input, rate_limited, kompis_unavailable, and invalid_plan codes instead of English Unauthorized and Unable to text.
+No language definitions, FAQ publications, or customer messages were invented.
+APP i18n release against origin/main 27b8b4f1437409a91028dbf6f2965f13626ead93: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
+
+#1535 LIVE
+Merge 234f94b764b875fea64018c1ead206480b669747.
+Both Vercel projects completed on that merge SHA: aipify-platform Ready dpl_6yiqUXDR9LUjWU3k3LMzNqBYutYt aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_DxfwJ8MgSt6brxCTiocdKyZ92o9X aliased aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai 200. Seller messages, Knowledge Center, and support knowledge 307 to login. APP domains, APP Kompis workspace, APP Kompis website, Super language administration, Global Language Center active locales, Knowledge Center locales, seller messages, and tenant seller messages 401 with unauthorized. Seller messages and tenant seller messages also returned error_key tenantSellerMessages.errors.unauthorized.
+Authenticated seller Campaigns and email-template preview after LIVE were not re-run in this session.
+
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
 Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.

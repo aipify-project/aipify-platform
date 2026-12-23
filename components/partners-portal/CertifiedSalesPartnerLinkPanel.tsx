@@ -651,7 +651,6 @@ export function CertifiedSalesPartnerLinkPanel({
   return (
     <div className="w-full space-y-6">
       {guide ? <SalesExperienceHero hero={guide} /> : null}
-      {campaign ? <p className="max-w-3xl text-sm leading-relaxed text-[#475569]">{copy.intro}</p> : null}
       <div
         className="flex flex-wrap gap-4 border-b border-[#E3E5EF] pb-3 text-sm font-semibold"
         role="tablist"
@@ -716,23 +715,25 @@ export function CertifiedSalesPartnerLinkPanel({
               {copy.oneCompany}: {aipifyProgramName?.trim() || copy.filterCompanyAipify}
             </p>
           )}
-          <CspCampaignProductCombobox
-            value={period}
-            options={[
-              { id: "all", label: copy.periodAll },
-              { id: "7", label: copy.period7 },
-              { id: "30", label: copy.period30 },
-              { id: "90", label: copy.period90 },
-              { id: "custom", label: copy.periodCustom },
-            ]}
-            onChange={(id) => setPeriod(id as typeof period)}
-            label={copy.periodLabel}
-            placeholder={copy.periodAll}
-            searchLabel={copy.filterSearch}
-            noMatchLabel={copy.noMatch}
-            listLabel={copy.periodLabel}
-          />
-          {period === "custom" ? (
+          {tab === "overview" || tab === "mine" ? (
+            <CspCampaignProductCombobox
+              value={period}
+              options={[
+                { id: "all", label: copy.periodAll },
+                { id: "7", label: copy.period7 },
+                { id: "30", label: copy.period30 },
+                { id: "90", label: copy.period90 },
+                { id: "custom", label: copy.periodCustom },
+              ]}
+              onChange={(id) => setPeriod(id as typeof period)}
+              label={copy.periodLabel}
+              placeholder={copy.periodAll}
+              searchLabel={copy.filterSearch}
+              noMatchLabel={copy.noMatch}
+              listLabel={copy.periodLabel}
+            />
+          ) : null}
+          {period === "custom" && (tab === "overview" || tab === "mine") ? (
             <>
               <label className="block text-sm font-medium">
                 {copy.dateFrom}

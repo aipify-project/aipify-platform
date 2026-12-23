@@ -300,6 +300,11 @@
       "saving": "Tillämpar…",
       "yes": "Ja",
       "no": "Nej",
+      "loadError": "Språkadministrationen kunde inte läsas in. Försök igen.",
+      "actionFailed": "Språkändringen kunde inte genomföras. Försök igen.",
+      "emptyTitle": "Inga språkdefinitioner är tillgängliga",
+      "emptyBody": "Språkadministrationen visar språk endast när katalogen returnerar definitioner. En tom katalog visas som otillgänglig, inte som påhittade språk.",
+      "retry": "Försök igen",
       "locales": {
         "en": "Engelska",
         "no": "Norska",

@@ -80,6 +80,13 @@ export default async function AppSalesPartnerSalesPageAlias() {
       : null;
 
   const unified = await getOwnUnifiedSellerSalesLinks(supabase);
+  const personalSlugIssued = Boolean(
+    unified.ready && unified.data.ok && unified.data.primaryLinkSlug,
+  );
+  const personalLinkActive =
+    unified.ready &&
+    unified.data.ok &&
+    (unified.data.linkStatus ?? "").trim().toLowerCase() === "active";
   const personalRelative =
     unified.ready && unified.data.ok
       ? resolvePersonalSalesPath({
@@ -150,9 +157,6 @@ export default async function AppSalesPartnerSalesPageAlias() {
             {gateMessage}
           </p>
         ) : null}
-        {view && gate?.allowed && !attributionLink ? (
-          <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
-        ) : null}
 
         {publicAccessOpen && personalPublicUrl && personalRelative ? (
           <div className="mt-5 space-y-2 rounded-2xl border border-[color:var(--aipify-border)] bg-white p-4">
@@ -201,7 +205,23 @@ export default async function AppSalesPartnerSalesPageAlias() {
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingPreviewNoProducts`)}</p>
             ) : null}
             <p className="text-sm text-[color:var(--aipify-text-secondary)]">{lockedNext}</p>
-            {view && journey.salesRightsOpen && !personalPublished ? (
+            {view &&
+            journey.salesRightsOpen &&
+            !personalPublished &&
+            unified.ready &&
+            unified.data.ok &&
+            personalSlugIssued &&
+            !personalLinkActive ? (
+              <p className="text-sm text-[color:var(--aipify-text-secondary)]">
+                {t(`${ns}.landingPersonalLinkInactive`)}
+              </p>
+            ) : null}
+            {view &&
+            journey.salesRightsOpen &&
+            !personalPublished &&
+            unified.ready &&
+            unified.data.ok &&
+            !personalSlugIssued ? (
               <p className="text-sm text-[color:var(--aipify-text-secondary)]">{t(`${ns}.landingNoLink`)}</p>
             ) : null}
           </div>

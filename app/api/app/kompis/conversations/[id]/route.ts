@@ -12,14 +12,14 @@ export async function GET(
   try {
     const { id } = await context.params;
     if (!isUuid(id ?? "")) {
-      return NextResponse.json({ error: "Invalid id.", code: "invalid_input" }, { status: 400, headers });
+      return NextResponse.json({ error: "invalid_input", code: "invalid_input" }, { status: 400, headers });
     }
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -29,12 +29,12 @@ export async function GET(
     if (error) {
       const mapped = mapKompisOperatorRpcError(error.message);
       return NextResponse.json(
-        { error: "Unable to load conversation.", code: mapped.code },
+        { error: "read_failed", code: mapped.code },
         { status: mapped.status, headers },
       );
     }
     return NextResponse.json(data, { headers });
   } catch {
-    return NextResponse.json({ error: "Unable to load conversation.", code: "unknown" }, { status: 500, headers });
+    return NextResponse.json({ error: "read_failed", code: "unknown" }, { status: 500, headers });
   }
 }

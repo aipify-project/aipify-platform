@@ -12,7 +12,7 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -36,6 +36,6 @@ export async function GET() {
       { headers },
     );
   } catch {
-    return NextResponse.json({ error: "Unable to load tools.", code: "unknown" }, { status: 500, headers });
+    return NextResponse.json({ error: "read_failed", code: "unknown" }, { status: 500, headers });
   }
 }
