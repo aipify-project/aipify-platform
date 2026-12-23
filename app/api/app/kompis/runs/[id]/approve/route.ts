@@ -16,20 +16,20 @@ export async function POST(
   try {
     const { id } = await context.params;
     if (!isUuid(id ?? "")) {
-      return NextResponse.json({ error: "Invalid id.", code: "invalid_input" }, { status: 400, headers });
+      return NextResponse.json({ error: "invalid_input", code: "invalid_input" }, { status: 400, headers });
     }
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
     const input = parseApproveInput(await request.json().catch(() => null));
     if (!input.ok) {
-      return NextResponse.json({ error: "Invalid input.", code: input.code }, { status: 400, headers });
+      return NextResponse.json({ error: "invalid_input", code: input.code }, { status: 400, headers });
     }
     const { data, error } = await supabase.rpc("approve_app_kompis_operator_run", {
       p_run_id: id,
@@ -39,7 +39,7 @@ export async function POST(
     if (error) {
       const mapped = mapKompisOperatorRpcError(error.message);
       return NextResponse.json(
-        { error: "Unable to approve run.", code: mapped.code },
+        { error: "action_failed", code: mapped.code },
         { status: mapped.status, headers },
       );
     }
@@ -52,6 +52,6 @@ export async function POST(
     }
     return NextResponse.json(data, { headers });
   } catch {
-    return NextResponse.json({ error: "Unable to approve run.", code: "unknown" }, { status: 500, headers });
+    return NextResponse.json({ error: "action_failed", code: "unknown" }, { status: 500, headers });
   }
 }

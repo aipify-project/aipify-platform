@@ -114,6 +114,22 @@ const remainingKnowledgeRoutes = [
   "app/api/aipify/global-knowledge-exchange-engine/contribution/route.ts",
   "app/api/aipify/digital-twin/route-knowledge/route.ts",
   "app/api/super-portal/language-administration/route.ts",
+  "app/api/app/domains/website-kompis/route.ts",
+  "app/api/app/domains/route.ts",
+  "app/api/app/domains/action/route.ts",
+  "app/api/app/kompis/workspace/route.ts",
+  "app/api/app/kompis/conversations/route.ts",
+  "app/api/app/kompis/conversations/[id]/route.ts",
+  "app/api/app/kompis/conversations/[id]/runs/route.ts",
+  "app/api/app/kompis/website/route.ts",
+  "app/api/app/kompis/tools/route.ts",
+  "app/api/app/kompis/provider-status/route.ts",
+  "app/api/app/kompis/runs/[id]/route.ts",
+  "app/api/app/kompis/runs/[id]/approve/route.ts",
+  "app/api/app/kompis/runs/[id]/execute/route.ts",
+  "app/api/app/kompis/runs/[id]/reject/route.ts",
+  "app/api/app/website-kompis/provision/route.ts",
+  "app/api/platform-portal/customers/[id]/website-kompis/route.ts",
   "app/api/platform-kompis-knowledge-video/authorized/route.ts",
   "app/api/platform-kompis-knowledge-video/signed-playback/route.ts",
   "app/api/platform-kompis-knowledge-video/audit/route.ts",
@@ -127,8 +143,8 @@ for (const rel of remainingKnowledgeRoutes) {
   const source = read(rel);
   assert.doesNotMatch(source, /Unauthorized/, rel);
   assert.doesNotMatch(source, /Failed to/, rel);
+  assert.doesNotMatch(source, /Unable to/, rel);
   if (
-    !rel.includes("super-portal/language-administration") &&
     !rel.includes("platform-kompis-knowledge-video") &&
     !rel.includes("website-kompis-feedback/disposition-server")
   ) {
@@ -136,7 +152,9 @@ for (const rel of remainingKnowledgeRoutes) {
   }
   if (
     !rel.includes("website-kompis/faq") &&
-    !rel.includes("website-kompis-feedback/disposition-server")
+    !rel.includes("website-kompis-feedback/disposition-server") &&
+    !rel.includes("platform-portal/customers/[id]/website-kompis") &&
+    !rel.includes("app/api/app/kompis")
   ) {
     assert.doesNotMatch(source, /error\.message/, rel);
   } else {
@@ -206,5 +224,25 @@ const messagesPanel = read("components/app/tenant-seller-messages/TenantCommerci
 assert.match(messagesPanel, /labels\.loadError/);
 assert.doesNotMatch(messagesPanel, /payload\.error/);
 assert.match(messagesPanel, /dispatchOpenKompis/);
+
+const languageAdministrationRoute = read("app/api/super-portal/language-administration/route.ts");
+assert.match(languageAdministrationRoute, /error: "unauthorized"/);
+assert.match(languageAdministrationRoute, /error: "forbidden"/);
+assert.doesNotMatch(languageAdministrationRoute, /mapSuperPortalDashboardAccessToResponse/);
+assert.doesNotMatch(languageAdministrationRoute, /Unauthorized/);
+
+const languageAdministrationPanel = read(
+  "components/super-admin/super-portal/SuperPortalLanguageAdministrationPanel.tsx",
+);
+assert.match(languageAdministrationPanel, /labels\.loadError/);
+assert.match(languageAdministrationPanel, /labels\.emptyTitle/);
+assert.match(languageAdministrationPanel, /labels\.actionFailed/);
+assert.doesNotMatch(languageAdministrationPanel, /body\.error/);
+
+const domainSettingsCard = read("components/app/domain-license/WebsiteKompisDomainSettingsCard.tsx");
+assert.match(domainSettingsCard, /labels\.loadError/);
+assert.match(domainSettingsCard, /labels\.saveError/);
+assert.doesNotMatch(domainSettingsCard, /setError\(body\.error/);
+assert.doesNotMatch(domainSettingsCard, /body\.error \?\?/);
 
 console.log("support-messages-kc-stable-errors.contract.test.ts: ok");

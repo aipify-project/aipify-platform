@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { CertifiedSalesPartnerLinkPanel } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
+import { SellerCampaignHero } from "@/components/app/sales-partner-commercial/SellerCampaignHero";
 import type { CspCampaignLabels, CspCampaignMerchantLink } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
@@ -194,7 +195,15 @@ export default async function SalesPartnerLinksPage() {
     subtitleKey: "linksIntro",
     kompisLabel: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisCta"),
     kompisQuery: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisHelp"),
-    helpText: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisHelp"),
+    hero: (
+      <SellerCampaignHero
+        title={tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsHeroTitle")}
+        body={tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsHeroBody")}
+        imageAlt={tApp("customerApp.salesPartnerCommercial.approvedSeller.campaignsHeroImageAlt")}
+        kompisLabel={tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisCta")}
+        kompisQuery={tApp("customerApp.salesPartnerCommercial.approvedSeller.linksKompisHelp")}
+      />
+    ),
     children: ({ locale, t, tApp }) => {
       const labels = buildCspLinkLabels(t);
       labels.title = tApp("customerApp.salesPartnerCommercial.approvedSeller.linksCreateTitle");

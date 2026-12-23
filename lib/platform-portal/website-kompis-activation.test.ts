@@ -165,6 +165,10 @@ const route = readFileSync(
 assert.match(route, /get_platform_portal_customer_website_kompis_status/);
 assert.match(route, /activate_platform_portal_customer_website_kompis/);
 assert.match(route, /no-store/);
+assert.match(route, /unauthorized/);
+assert.doesNotMatch(route, /Unauthorized/);
+assert.doesNotMatch(route, /Unable to load Website Kompis status/);
+assert.doesNotMatch(route, /Unable to activate Website Kompis/);
 
 for (const locale of ["en", "no", "da", "sv", "pl", "uk"]) {
   const wk = JSON.parse(readFileSync(`locales/${locale}/platform.json`, "utf8"))

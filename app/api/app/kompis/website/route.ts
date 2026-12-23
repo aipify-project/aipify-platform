@@ -14,7 +14,7 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -22,7 +22,7 @@ export async function GET() {
     const view = await buildAuthoritativeWebsiteWorkspaceView(supabase);
     if (!view.context.organizationId) {
       return NextResponse.json(
-        { error: "Website operations are not available.", code: "kompis_unavailable" },
+        { error: "kompis_unavailable", code: "kompis_unavailable" },
         { status: 403, headers },
       );
     }
@@ -35,7 +35,7 @@ export async function GET() {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
+        { error: "rate_limited", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
         { status: 429, headers },
       );
     }
@@ -64,7 +64,7 @@ export async function GET() {
     const message = error instanceof Error ? error.message : "";
     const mapped = mapKompisOperatorRpcError(message);
     return NextResponse.json(
-      { error: "Unable to load website operations.", code: mapped.code },
+      { error: "read_failed", code: mapped.code },
       { status: mapped.status, headers },
     );
   }
