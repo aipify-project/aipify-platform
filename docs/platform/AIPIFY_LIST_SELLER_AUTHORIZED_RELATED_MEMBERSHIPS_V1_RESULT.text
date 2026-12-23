@@ -1,0 +1,49 @@
+AIPIFY GROUP AS
+AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_RESULT
+PREPARED_ONLY — APPLY_BLOCKED until exact owner YES.
+OVERALL_COMPLETE=false
+
+This pack is not authorization to apply SQL.
+
+Read-only 23.12.2026
+Production Core qbcqoixhrvhnuwphefvw
+Staging Core auedugihkduoaikfusqe
+
+Live function:
+  public.list_seller_authorized_companies()
+  body md5 on both cores: 1592332aa3f5d4850c2b6cb8d6a29180
+  still filters m.status = 'active'
+  still uses public._sp_canonical_auth_user_id(m.seller_user_id)
+  still returns membership_status
+
+Live membership check constraint on both cores:
+  sales_partner_program_memberships_status_check
+  active, inactive, invited, removed, waitlist
+  Addendum pending/suspended/revoked is not the live schema.
+
+Aggregate membership counts, no identities:
+  Production: program_owner/active = 1; seller rows = 0
+  Staging: program_owner/active = 1; seller/active = 7
+  Neither core currently has invited/waitlist/inactive/removed rows.
+
+Why a candidate is still required:
+  PR #1528 maps membership_status and fail-closes non-active rows.
+  Current main does not map membership_status.
+  Apply only after #1528 TypeScript is LIVE on both Production projects.
+  Otherwise older loaders would treat every returned company as sales scope.
+
+Candidate effect:
+  Keep the same function name, identity check, program kind, and active-program filter.
+  Return related seller memberships with live statuses.
+  Keep referral_token and referral_channel only for active memberships.
+  No table rewrite, seed, checkout, payout, or publication.
+
+Apply order:
+  1. #1528 TypeScript LIVE
+  2. Exact Staging YES
+  3. Staging verify
+  4. Separate exact Production YES
+  5. Production verify
+
+Authenticated multi-company QA remains NOT_RUN.
+SQL apply remains blocked without exact YES.
