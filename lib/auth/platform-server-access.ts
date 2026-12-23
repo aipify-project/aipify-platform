@@ -125,9 +125,9 @@ function mapEvaluationToApiResponse(
 ): NextResponse {
   switch (evaluation.reason) {
     case "unauthenticated":
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     case "forbidden":
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
     case "needs_enrollment":
     case "needs_verification":
       return NextResponse.json({ error: "mfa_required" }, { status: 403 });
