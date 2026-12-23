@@ -25,27 +25,27 @@ export function SellerCampaignHero({
       aria-labelledby="seller-campaign-hero-title"
       className="overflow-hidden rounded-2xl border border-[#E4DDF5] bg-[#F6F1FC]"
     >
-      <div className="grid items-center gap-4 p-4 md:min-h-[220px] md:grid-cols-[minmax(0,1fr)_minmax(260px,400px)] md:gap-6 md:p-4">
-        <div className="flex min-w-0 flex-col justify-center gap-3">
+      <div className="grid items-center gap-4 p-4 sm:gap-5 sm:p-5 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-8 lg:p-6">
+        <div className="min-w-0">
           <h1
             id="seller-campaign-hero-title"
-            className="text-2xl font-semibold tracking-tight text-[color:var(--aipify-text-primary)]"
+            className="text-2xl font-semibold text-[color:var(--aipify-text-primary)] sm:text-[1.75rem]"
           >
             {title}
           </h1>
-          <p className="max-w-xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">{body}</p>
-          <div>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[color:var(--aipify-text-secondary)]">{body}</p>
+          <div className="mt-4 sm:mt-5">
             <HomeKompisHelpButton label={kompisLabel} query={kompisQuery} />
           </div>
         </div>
-        <div className="mx-auto w-full max-w-[400px] md:max-w-none">
+        <div className="min-w-0 overflow-hidden rounded-2xl">
           <Image
             src={SELLER_CAMPAIGN_HERO_SRC}
             alt={imageAlt}
             width={SELLER_CAMPAIGN_HERO_WIDTH}
             height={SELLER_CAMPAIGN_HERO_HEIGHT}
-            sizes="(max-width: 768px) 100vw, 400px"
-            className="h-auto max-h-[188px] w-full rounded-xl object-contain md:max-h-[220px]"
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="h-auto w-full object-contain"
             priority
           />
         </div>

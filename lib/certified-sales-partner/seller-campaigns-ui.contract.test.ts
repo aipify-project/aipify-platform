@@ -53,12 +53,23 @@ test("campaign page keeps the canonical route, four tabs, and Core stats reader"
   assert.match(panel, /\{ id: "all", label: copy\.filterAny \}/);
 });
 
-test("campaign hero uses the approved local photo, compact layout, and localized copy", () => {
+test("campaign hero uses the approved local photo, certificates layout, and localized copy", () => {
   const hero = read("components/app/sales-partner-commercial/SellerCampaignHero.tsx");
+  const certificatesHero = read("components/app/sales-partner/AcademyCertificatesHero.tsx");
   const assetPath = join(process.cwd(), "public/brand/sales-partner/campaign-hero.webp");
   assert.match(hero, /\/brand\/sales-partner\/campaign-hero\.webp/);
   assert.match(hero, /object-contain/);
   assert.match(hero, /HomeKompisHelpButton/);
+  assert.match(hero, /lg:grid-cols-\[minmax\(0,0\.42fr\)_minmax\(0,0\.58fr\)\]/);
+  assert.match(hero, /gap-4 p-4 sm:gap-5 sm:p-5/);
+  assert.match(hero, /lg:gap-8 lg:p-6/);
+  assert.match(hero, /rounded-2xl/);
+  assert.match(hero, /sizes="\(min-width: 1024px\) 58vw, 100vw"/);
+  assert.match(hero, /className="h-auto w-full object-contain"/);
+  assert.doesNotMatch(hero, /max-h-\[/);
+  assert.doesNotMatch(hero, /min-h-\[220px\]/);
+  assert.match(certificatesHero, /lg:grid-cols-\[minmax\(0,0\.42fr\)_minmax\(0,0\.58fr\)\]/);
+  assert.match(certificatesHero, /className="h-auto w-full object-contain"/);
   assert.doesNotMatch(hero, /https?:\/\//);
   assert.equal(existsSync(assetPath), true);
   const bytes = readFileSync(assetPath);
