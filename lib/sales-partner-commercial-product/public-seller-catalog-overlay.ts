@@ -25,6 +25,12 @@ export async function overlayPublicSellerCatalog(input: {
   supabase: SupabaseClient;
   catalog: SellerAipifyCatalogLoadResult;
 }): Promise<SellerAipifyCatalogLoadResult> {
+  // A failed Core catalog read must stay unavailable. Do not rewrite it from a
+  // public-seller profile or treat a profile id as Core readiness.
+  if (input.catalog.aipifyLifecycle === "temporarily_unavailable") {
+    return input.catalog;
+  }
+
   const user = await getAuthenticatedUserFromSession(input.supabase);
   if (!user) return input.catalog;
 
@@ -94,7 +100,7 @@ async function applyPublicSellerCatalogProfile(input: {
 
   return {
     ...input.catalog,
-    coreReady: input.catalog.coreReady || Boolean(input.profile.profileId),
+    coreReady: input.catalog.coreReady,
     sellerActive: approved,
     partnerStatus: input.profile.partnerStatus,
     aipifyLifecycle,

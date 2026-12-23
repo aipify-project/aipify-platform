@@ -792,7 +792,7 @@ export function SalesPartnerSellerSalesProductsPanel({
         </p>
       ) : null}
 
-      {!showRecruitment && filteredRows.length === 0 ? (
+      {!showRecruitment && !showTemporaryUnavailable && filteredRows.length === 0 ? (
         <section className={`${AppLayoutClasses.card}`}>
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">
             {labels.sellerProductsEmpty}

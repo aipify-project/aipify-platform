@@ -19,6 +19,20 @@ assert.match(products, /if \(!companiesRead\.ok\)/);
 assert.match(products, /if \(!merchantCatalog\.ok\)/);
 assert.doesNotMatch(products, /loadSellerAuthorizedCompaniesForPanel/);
 
+const overlay = read("lib/sales-partner-commercial-product/public-seller-catalog-overlay.ts");
+assert.match(overlay, /aipifyLifecycle === "temporarily_unavailable"/);
+assert.match(overlay, /coreReady: input\.catalog\.coreReady/);
+assert.doesNotMatch(overlay, /coreReady: input\.catalog\.coreReady \|\| Boolean\(input\.profile\.profileId\)/);
+
+const productsPanel = read(
+  "components/app/sales-partner-commercial/SalesPartnerSellerSalesProductsPanel.tsx",
+);
+assert.match(
+  productsPanel,
+  /!showRecruitment && !showTemporaryUnavailable && filteredRows\.length === 0/,
+);
+assert.match(productsPanel, /sellerAipifyShowsTemporaryUnavailable/);
+
 const links = read("app/app/sales-partner/links/page.tsx");
 assert.match(links, /readSellerAuthorizedCompaniesForPanel/);
 assert.match(links, /if \(!companiesRead\.ok\)/);
