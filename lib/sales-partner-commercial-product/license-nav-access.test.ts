@@ -25,7 +25,10 @@ assert.doesNotMatch(src, /is_tenant_module_enabled/);
 assert.match(src, /growthAuthorized/);
 assert.match(src, /commercialAuthorized/);
 assert.match(src, /merchantSellerAuthorized/);
-assert.match(src, /list_seller_authorized_companies/);
+assert.match(src, /readSellerAuthorizedCompaniesForPanel/);
+assert.match(src, /companiesRead\.ok === true && companiesRead\.companies\.length > 0/);
+assert.doesNotMatch(src, /list_seller_authorized_companies/);
+assert.doesNotMatch(src, /\(data as \{ companies: unknown\[\] \}\)\.companies\.length > 0/);
 assert.match(src, /Dual membership is allowed/);
 assert.match(src, /CSP Growth Partner identity must never mark the commercial product as licensed/);
 

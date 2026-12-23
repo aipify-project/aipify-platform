@@ -64,4 +64,9 @@ assert.doesNotMatch(ledger, /mapSellerAuthorizedCompaniesPayload/);
 const materials = read("lib/sales-partner-commercial-product/seller-merchant-materials-load.ts");
 assert.match(materials, /readSellerAuthorizedCompaniesPayload/);
 
+const nav = read("lib/sales-partner-commercial-product/license-nav-access.ts");
+assert.match(nav, /readSellerAuthorizedCompaniesForPanel/);
+assert.match(nav, /companiesRead\.ok === true && companiesRead\.companies\.length > 0/);
+assert.doesNotMatch(nav, /list_seller_authorized_companies/);
+
 console.log("seller-authorized-companies-truth.contract.test.ts: ok");

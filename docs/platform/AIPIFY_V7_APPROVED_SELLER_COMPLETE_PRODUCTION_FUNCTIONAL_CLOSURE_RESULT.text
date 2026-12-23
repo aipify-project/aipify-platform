@@ -23,17 +23,16 @@ origin/main = af1089955a941eacec9c12a06c1c317ec6495c9d
 #1531 merged as 714fc7647
 #1530 merged as c4d2e8838707d24396636e979211f7daaf45c605
 
-Last verified Production LIVE SHA in this collection: 25782f16 (#1521)
-  aipify-platform dpl_AJ19r1yjSqD35z42KP2nndt1bRa9 READY
+Last verified Production LIVE SHA in this collection: af1089955 (#1539)
+  aipify-platform dpl_HC93tKBLFhMN3kYKog2qfXPVY6DE READY
     alias app.aipify.ai
-  aipify-platform-iz5z dpl_5mPs81PesmWUjfB3E3CpjDUstoHJ READY
+  aipify-platform-iz5z dpl_GMpcrW9Lv3SSKxhugT2nnK8YwwLB READY
     aliases aipify.ai, www.aipify.ai, super.aipify.ai
-#1539 Production LIVE on af1089955 is collected separately and is not
-re-claimed here until both Production projects are Ready on that SHA.
+Authenticated seller visual QA remains NOT_RUN after this LIVE SHA.
 
-Unauthenticated Production probes after #1521 LIVE:
+Unauthenticated Production probes after #1539 LIVE:
   https://app.aipify.ai/ and https://aipify.ai/ returned 200
-  seller paths returned 307 to login
+  seller paths returned 307 to login / aipify.ai seller path 307 to app.aipify.ai
 
 Authenticated seller visual QA = NOT_RUN
 Transactional commercial E2E = NOT_RUN
@@ -66,13 +65,13 @@ PR 1528 — authorized company read truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1528
 Branch: agent1/v7-seller-authorized-companies-truth
-Previous Ready preview HEAD: 2e816c36a55a400612bb87050cb13398c4e4dd16
-  aipify-platform dpl_F2hS3ofvEnDYuTGN3rqU8F48fpDe READY
-  aipify-platform-iz5z dpl_DcX2RgHnuxENVLT4dutXjGqHUgRU READY
-Catalog fail-closed code HEAD: 8dc176e5ff8c23765a58204926eb66ca6a396637
+Previous Ready preview HEAD: e3140b3b3176c180b0b75e2699732dc8591a2b40
+  aipify-platform dpl_GRrDcNxnuFGMUrb65UHfRqAmFEzo READY
+  aipify-platform-iz5z dpl_47gSy2bwEESVCGRcHSc1voFbdgbT READY
+That HEAD is superseded by the merchant-seller nav fail-closed correction.
 Base: origin/main af1089955a941eacec9c12a06c1c317ec6495c9d
 State: OPEN
-The GitHub PR HEAD after this main refresh is recorded on the PR.
+The GitHub PR HEAD after this correction is recorded on the PR.
 Authenticated visual QA remains NOT_RUN.
 No SQL / schema / RPC change
 Owner merge approval: OUTSTANDING
@@ -92,6 +91,7 @@ Implemented ordinary contract:
     an empty company list on failed reads
   access fail-closes to temporarily unavailable when the company read fails
   ledger / materials no longer treat unauthorized or partial reads as no company
+  merchant seller navigation uses the same fail-closed active-membership reader
   Academy and messages keep the fail-closed array loader
   Agent 2 company-scope labels, campaign hero, and Suspense from later main are preserved
 
@@ -123,10 +123,13 @@ Verified locally after main refresh onto af1089955:
   seller-operational-access contract PASS
   partners-portal server-access gate PASS
   support-messages-kc-stable-errors contract PASS
+  license-nav-access contract PASS
+  growth-partners-seller-nav PASS
   tsc --noEmit PASS
   APP i18n release vs af1089955 PASS
   strict global APP i18n PASS
   live membership statuses invited/waitlist/inactive/removed stay fail-closed
+  merchant seller nav no longer authorizes from a raw company array
 
 Authenticated multi-company QA: NOT_RUN
 
@@ -151,9 +154,9 @@ A3 #1526 / #1529 / #1532 / #1533 / #1535 / #1537 LIVE
   Production SQL / paid KC translation / real mail remain YES-gated.
 
 A7 #1518 OPEN
-  HEAD at collection: e96452d8cb29e65422a2c4b05d401dd60da02511
-  GitHub Vercel checks on that HEAD were PENDING at collection.
-  Earlier READY previews belonged to the previous HEAD 741053fbb24ae6c3abf9397ee08a854be4ee6fd8.
+  HEAD at collection: ab691254efcf2c912bc3d2b67fd47cd8b1ca9564
+  GitHub merge state CLEAN. Do not merge from this collection.
+  GitHub Vercel SUCCESS is not Ready proof without Vercel MCP.
   Academy coordination: docs/platform/AIPIFY_AGENT_7_V7_APPROVED_SELLER_ACADEMY_COORDINATION.text
   Academy learner access still fail-closes membership from the company array loader.
   OVERALL_COMPLETE=false. OWNER_CERT_E2E pending. Authenticated Academy QA BLOCKED.
@@ -165,12 +168,13 @@ S01–S15
 ================================================================================
 S01 SINGLE SELLER MULTI COMPANY SCOPE = PARTIAL
   Existing Core list + TS contract now fail-closed and membership-scoped.
+  Merchant seller navigation uses the same verified active-membership reader.
   Live RPC still returns active memberships only.
   Authenticated four-program fixture E2E = NOT_RUN
 
 S02 ISOLATION / NEGATIVE AUTHZ = PARTIAL
   Local negative tests: unauthorized payload does not leak companies;
-  non-active memberships do not grant sales scope;
+  non-active memberships do not grant sales scope or merchant seller nav;
   multi-company selection never falls back to first company.
   Authenticated UI/API/RPC/URL/cache/Kompis E2E = NOT_RUN
 
@@ -253,8 +257,8 @@ OWNER_EXISTING_CERTIFICATE_AND_HISTORY_PRESERVED=NOT_RUN
 REQUIRED_TESTS_AND_NEGATIVE_AUTHZ=PARTIAL
 CODE_COMPLETE=false
 CODE_LIVE_BOTH_PROJECTS=PARTIAL
-  Last verified LIVE SHA in this collection is 25782f16 (#1521).
-  Current main is af1089955 (#1539). #1528 remains OPEN and is not LIVE.
+  Last verified LIVE SHA in this collection is af1089955 (#1539).
+  #1528 remains OPEN and is not LIVE.
 FUNCTIONAL_E2E=NOT_RUN
 PROTECTED_CHANGES_PENDING=true
 OWNER_QA_REMAINING=true
@@ -266,7 +270,9 @@ OUTSTANDING YES / GATES
    Owner merge approval is required. This continuation does not waive it.
 2. Separate protected SQL YES if live listing of invited/waitlist/inactive/
    removed memberships is required. Current RPC filters active only.
-   Apply only after #1528 TS is LIVE. Not applied.
+   Prepared-only pack: PR #1540. APPLY_BLOCKED. Not applied.
+   Apply only after #1528 TS is LIVE, then exact Staging YES, Staging proof,
+   and a separate exact Production YES.
 3. Checkout / SALE / publication remain closed without their exact approvals.
 4. Authenticated seller visual QA and transactional E2E remain NOT_RUN.
 5. A7 #1518 remains OPEN. Academy visual / cert E2E remain NOT_RUN.
