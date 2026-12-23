@@ -78,6 +78,27 @@ begin
         pg_get_functiondef('public._sp_seller_commission_terms_assert_locale(text)'::regprocedure)
         like '%platform_language_definitions%'
       )
+    ),
+    jsonb_build_object(
+      'check', 'ui_aliases_present',
+      'pass', (
+        to_regprocedure('public.get_sales_partner_seller_commission_terms_bundle(text)') is not null
+        and to_regprocedure(
+          'public.upsert_sales_partner_seller_commission_terms_draft(text,text,text,text)'
+        ) is not null
+      )
+    ),
+    jsonb_build_object(
+      'check', 'decide_binds_membership_present',
+      'pass', (
+        to_regprocedure('public.decide_sales_partner_seller_application(uuid,text,boolean,text)') is not null
+        and pg_get_functiondef(
+          'public.decide_sales_partner_seller_application(uuid,text,boolean,text)'::regprocedure
+        ) like '%activate_sales_partner_seller_seat%'
+        and pg_get_functiondef(
+          'public.decide_sales_partner_seller_application(uuid,text,boolean,text)'::regprocedure
+        ) like '%sales_partner_seller_commission_terms_acceptances%'
+      )
     )
   ]
   loop
@@ -96,7 +117,10 @@ begin
       'direct_rpc_save_with_script_html_persists_sanitized_only',
       'seller_membership_can_read_current_and_accepted',
       'anon_apply_rejects_missing_consent_and_stale_version',
-      'concurrent_publish_rejects_stale_application_acceptance'
+      'concurrent_publish_rejects_stale_application_acceptance',
+      'approve_application_creates_membership_and_binds_acceptance',
+      'locale_switch_same_version_number_does_not_require_reaccept',
+      'kompis_reads_published_company_terms_only_never_invents'
     ),
     'checks', v_checks
   );

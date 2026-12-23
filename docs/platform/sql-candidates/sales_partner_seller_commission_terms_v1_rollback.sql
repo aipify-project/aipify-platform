@@ -243,6 +243,13 @@ begin
 end;
 $function$;
 
+-- UI aliases + approval membership chain (additive candidate)
+drop function if exists public.get_sales_partner_seller_commission_terms_bundle(text);
+drop function if exists public.upsert_sales_partner_seller_commission_terms_draft(text, text, text, text);
+-- Note: decide_sales_partner_seller_application remains; restore prior body requires
+-- re-applying supabase/migrations/candidates/20261204180000_sales_partner_merchant_operational_writers_v1.sql
+-- under a separate owner YES if full decide rollback is required.
+
 -- Tables / acceptance evidence retained by default (history preservation).
 -- Optional purge requires a separate owner YES naming destructive purge.
 
