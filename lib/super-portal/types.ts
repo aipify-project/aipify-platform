@@ -157,13 +157,18 @@ export type SuperPortalLabels = {
     locale: string;
     enabled: string;
     completeness: string;
-      missingKeys: string;
-      enable: string;
-      disable: string;
-      saving: string;
-      yes: string;
-      no: string;
-      locales: Record<string, string>;
+    missingKeys: string;
+    enable: string;
+    disable: string;
+    saving: string;
+    yes: string;
+    no: string;
+    loadError: string;
+    actionFailed: string;
+    emptyTitle: string;
+    emptyBody: string;
+    retry: string;
+    locales: Record<string, string>;
   };
   globalAudit: {
     title: string;

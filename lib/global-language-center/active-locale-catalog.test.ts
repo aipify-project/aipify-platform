@@ -192,9 +192,12 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   assert.doesNotMatch(packLanguageCenterRoute, /Failed to load language center/);
   assert.match(packLanguageActionRoute, /error: "action_failed"/);
   assert.doesNotMatch(packLanguageActionRoute, /error: message/);
+  assert.match(languageAdministrationRoute, /error: "unauthorized"/);
   assert.match(languageAdministrationRoute, /error: "forbidden"/);
   assert.match(languageAdministrationRoute, /error: "read_failed"/);
   assert.match(languageAdministrationRoute, /error: "action_failed"/);
+  assert.doesNotMatch(languageAdministrationRoute, /Unauthorized/);
+  assert.doesNotMatch(languageAdministrationRoute, /mapSuperPortalDashboardAccessToResponse/);
   assert.doesNotMatch(languageAdministrationRoute, /Failed to load language administration/);
   assert.doesNotMatch(languageAdministrationRoute, /error: error\.message/);
   assert.match(platformEmailStudio, /fetchClientActiveLocales/);
