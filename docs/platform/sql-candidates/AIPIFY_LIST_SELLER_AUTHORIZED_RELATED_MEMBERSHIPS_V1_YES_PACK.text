@@ -29,10 +29,14 @@ verify_readonly=
 
 RESULT:
   docs/platform/AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_RESULT.text
-  url=https://github.com/aipify-project/aipify-platform/blob/56749a21288aab362d38b6b116592c5fa4f12384/docs/platform/AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_RESULT.text
+  url=https://github.com/aipify-project/aipify-platform/blob/21e894a6dec32597da37ae0fc36b0315c5f7f6a0/docs/platform/AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_RESULT.text
 
 SQL candidate commit:
   56749a21288aab362d38b6b116592c5fa4f12384
+YES PACK restamp commit:
+  21e894a6dec32597da37ae0fc36b0315c5f7f6a0
+YES PACK url:
+  https://github.com/aipify-project/aipify-platform/blob/21e894a6dec32597da37ae0fc36b0315c5f7f6a0/docs/platform/sql-candidates/AIPIFY_LIST_SELLER_AUTHORIZED_RELATED_MEMBERSHIPS_V1_YES_PACK.text
 
 Environments:
   Staging first: auedugihkduoaikfusqe
