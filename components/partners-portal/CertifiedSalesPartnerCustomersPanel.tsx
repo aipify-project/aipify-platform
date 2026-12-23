@@ -35,6 +35,13 @@ import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
 import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
 import { readCspResponse } from "@/lib/certified-sales-partner/ui-support";
+import { CspCampaignProductCombobox } from "./CspCampaignProductCombobox";
+import { useSellerCompanyScope } from "@/components/app/sales-partner-commercial/use-seller-company-scope";
+import {
+  SellerCompanyScopeBar,
+  type SellerCompanyScopeLabels,
+} from "@/components/app/sales-partner-commercial/SellerCompanyScopeBar";
+import type { SellerAuthorizedCompany } from "@/lib/sales-partner-commercial-product/seller-company-nav";
 
 export type CspCustomersLabels = {
   title: string;
@@ -103,18 +110,25 @@ export function CertifiedSalesPartnerCustomersPanel({
   guide,
   emptyModel,
   hideHeader = false,
+  companies = [],
+  companyScopeLabels,
+  merchantScopeUnavailable,
 }: {
   labels: CspCustomersLabels;
   locale: string;
   guide?: import("./sales-experience").SalesHeroModel;
   emptyModel?: import("./sales-experience").EmptyStateModel;
   hideHeader?: boolean;
+  companies?: SellerAuthorizedCompany[];
+  companyScopeLabels?: SellerCompanyScopeLabels;
+  merchantScopeUnavailable?: string;
 }) {
   const portal = useCspPortal();
   const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [qualification, setQualification] = useState<CspCommissionQualification | "all">("all");
   const [productKey, setProductKey] = useState<string>("all");
+  const { companyId, setCompanyId, merchantScope } = useSellerCompanyScope(companies);
   const [currency, setCurrency] = useState<string>("all");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
@@ -191,12 +205,31 @@ export function CertifiedSalesPartnerCustomersPanel({
       )}
       <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.qualificationNote}</p>
       <p className="mt-2 max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.attributionDurationNote}</p>
+      {companyScopeLabels ? (
+        <div className="mt-4">
+          <SellerCompanyScopeBar
+            companies={companies}
+            value={companyId}
+            onChange={(next) => {
+              setCompanyId(next);
+              setProductKey("all");
+              setCurrency("all");
+            }}
+            labels={companyScopeLabels}
+          />
+        </div>
+      ) : null}
+      {merchantScope ? (
+        <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">
+          {merchantScopeUnavailable ?? labels.loadError}
+        </p>
+      ) : null}
 
       <div className="mt-4">
-        {state.phase === "loading" ? <AipifyLoader centered /> : null}
-        {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
+        {state.phase === "loading" && !merchantScope ? <AipifyLoader centered /> : null}
+        {state.phase === "error" && !merchantScope ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
 
-        {state.phase === "ready" && attributed.length > 0 ? (
+        {state.phase === "ready" && attributed.length > 0 && !merchantScope ? (
           <div className="mb-5 space-y-3">
             <h3 className="text-base font-semibold text-[color:var(--aipify-text-primary)]">{labels.attributionTitle}</h3>
             <p className="max-w-3xl text-sm text-[color:var(--aipify-text-secondary)]">{labels.attributionIntro}</p>
@@ -247,7 +280,7 @@ export function CertifiedSalesPartnerCustomersPanel({
           </div>
         ) : null}
 
-        {state.phase === "ready" && rows.length === 0 && attributed.length === 0 ? (
+        {state.phase === "ready" && rows.length === 0 && attributed.length === 0 && !merchantScope ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
@@ -255,11 +288,11 @@ export function CertifiedSalesPartnerCustomersPanel({
           )
         ) : null}
 
-        {state.phase === "ready" && rows.length === 0 && attributed.length > 0 ? (
+        {state.phase === "ready" && rows.length === 0 && attributed.length > 0 && !merchantScope ? (
           <p className="text-sm text-[color:var(--aipify-text-secondary)]">{labels.attributionEmpty}</p>
         ) : null}
 
-        {state.phase === "ready" && rows.length > 0 ? (
+        {state.phase === "ready" && rows.length > 0 && !merchantScope ? (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
@@ -272,51 +305,51 @@ export function CertifiedSalesPartnerCustomersPanel({
                   className={`${INPUT} mt-1`}
                 />
               </label>
-              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                {labels.filterLabel}
-                <select
-                  value={qualification}
-                  onChange={(event) => setQualification(event.target.value as CspCommissionQualification | "all")}
-                  className={`${INPUT} mt-1 [color-scheme:light]`}
-                >
-                  <option value="all">{labels.filterAll}</option>
-                  {CSP_COMMISSION_QUALIFICATIONS.map((key) => (
-                    <option key={key} value={key}>
-                      {lookup(labels.qualification, key)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                {labels.productFilterLabel ?? labels.productCol}
-                <select
-                  value={productKey}
-                  onChange={(event) => setProductKey(event.target.value)}
-                  className={`${INPUT} mt-1 [color-scheme:light]`}
-                >
-                  <option value="all">{labels.productFilterAll ?? labels.filterAll}</option>
-                  {productKeys.map((key) => (
-                    <option key={key} value={key}>
-                      {productNames[key] ?? sellerRegisterProductDisplayName(key, locale, labels.unknownProduct)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                {labels.currencyFilterLabel ?? labels.commissionCol}
-                <select
-                  value={currency}
-                  onChange={(event) => setCurrency(event.target.value)}
-                  className={`${INPUT} mt-1 [color-scheme:light]`}
-                >
-                  <option value="all">{labels.currencyFilterAll ?? labels.filterAll}</option>
-                  {currencies.map((key) => (
-                    <option key={key} value={key}>
-                      {key}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <CspCampaignProductCombobox
+                value={qualification}
+                options={[
+                  { id: "all", label: labels.filterAll },
+                  ...CSP_COMMISSION_QUALIFICATIONS.map((key) => ({
+                    id: key,
+                    label: lookup(labels.qualification, key),
+                  })),
+                ]}
+                onChange={(next) => setQualification(next as CspCommissionQualification | "all")}
+                label={labels.filterLabel}
+                placeholder={labels.filterAll}
+                searchLabel={companyScopeLabels?.search ?? labels.searchLabel}
+                noMatchLabel={companyScopeLabels?.noMatch ?? labels.noMatchTitle}
+                listLabel={labels.filterLabel}
+              />
+              <CspCampaignProductCombobox
+                value={productKey}
+                options={[
+                  { id: "all", label: labels.productFilterAll ?? labels.filterAll },
+                  ...productKeys.map((key) => ({
+                    id: key,
+                    label: productNames[key] ?? sellerRegisterProductDisplayName(key, locale, labels.unknownProduct),
+                  })),
+                ]}
+                onChange={setProductKey}
+                label={labels.productFilterLabel ?? labels.productCol}
+                placeholder={labels.productFilterAll ?? labels.filterAll}
+                searchLabel={companyScopeLabels?.search ?? labels.searchLabel}
+                noMatchLabel={companyScopeLabels?.noMatch ?? labels.noMatchTitle}
+                listLabel={labels.productFilterLabel ?? labels.productCol}
+              />
+              <CspCampaignProductCombobox
+                value={currency}
+                options={[
+                  { id: "all", label: labels.currencyFilterAll ?? labels.filterAll },
+                  ...currencies.map((key) => ({ id: key, label: key })),
+                ]}
+                onChange={setCurrency}
+                label={labels.currencyFilterLabel ?? labels.commissionCol}
+                placeholder={labels.currencyFilterAll ?? labels.filterAll}
+                searchLabel={companyScopeLabels?.search ?? labels.searchLabel}
+                noMatchLabel={companyScopeLabels?.noMatch ?? labels.noMatchTitle}
+                listLabel={labels.currencyFilterLabel ?? labels.commissionCol}
+              />
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
                 {labels.dateFromLabel ?? labels.registeredCol}
                 <input

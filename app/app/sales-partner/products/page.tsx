@@ -15,6 +15,7 @@ import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
 import { renderSellerPageUnavailable } from "@/lib/app/approved-seller-native-host";
+import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
 
 /**
  * Canonical seller sellable-products surface for Aipify CSP sellers.
@@ -103,6 +104,7 @@ export default async function SalesPartnerProductsAdminPage() {
         }}
         aipifyLifecycle={catalog.aipifyLifecycle}
         authorizedCompanies={authorizedCompanies}
+        companyScopeLabels={buildSellerCompanyScopeLabels(t)}
         locale={locale}
         commissionVisible={
           catalog.aipifyLifecycle === "fully_eligible" ||
