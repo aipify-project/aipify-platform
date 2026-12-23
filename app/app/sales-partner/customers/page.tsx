@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { CertifiedSalesPartnerCustomersPanel } from "@/components/partners-portal/CertifiedSalesPartnerCustomersPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
@@ -13,6 +15,9 @@ import {
   hasApprovedPersonalSellerHost,
   renderSellerPageUnavailable,
 } from "@/lib/app/approved-seller-native-host";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function SalesPartnerCustomersPage() {
   const access = await resolveCommercialPanelAccess();
@@ -31,6 +36,9 @@ export default async function SalesPartnerCustomersPage() {
   if (isMerchantSellerAccess(access)) {
     redirect(MERCHANT_SELLER_HOME_PATH);
   }
+
+  const supabase = await createClient();
+  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
 
   return renderAppSellerSection({
     titleKey: "customersTitle",
@@ -89,12 +97,25 @@ export default async function SalesPartnerCustomersPage() {
       labels.currencyFilterLabel = tApp("customerApp.salesPartnerCommercial.approvedSeller.listCurrencyFilter");
       labels.currencyFilterAll = tApp("customerApp.salesPartnerCommercial.approvedSeller.listCurrencyFilterAll");
       return (
-        <CertifiedSalesPartnerCustomersPanel
-          labels={labels}
-          locale={locale}
-          emptyModel={buildAppSellerEmptyModel(tApp, "customers")}
-          hideHeader
-        />
+        <Suspense
+          fallback={
+            <div className="flex min-h-[200px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          }
+        >
+          <CertifiedSalesPartnerCustomersPanel
+            labels={labels}
+            locale={locale}
+            emptyModel={buildAppSellerEmptyModel(tApp, "customers")}
+            hideHeader
+            companies={companies}
+            companyScopeLabels={buildSellerCompanyScopeLabels(tApp)}
+            merchantScopeUnavailable={tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.campaignsMerchantStatsUnavailable",
+            )}
+          />
+        </Suspense>
       );
     },
   });

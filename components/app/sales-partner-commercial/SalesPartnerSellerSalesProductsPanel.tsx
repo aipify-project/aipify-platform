@@ -49,6 +49,8 @@ import {
 import { buildSellerAcademyHref } from "@/lib/certified-sales-partner/academy/seller-academy-journey";
 import { SellerProductActionsMenu } from "@/components/shared/product-admin/SellerProductActionsMenu";
 import { isCspLinkCode as isCoreCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
+import { SellerCompanyScopeBar, type SellerCompanyScopeLabels } from "./SellerCompanyScopeBar";
+import { useSellerCompanyScope } from "./use-seller-company-scope";
 
 type Props = {
   labels: SalesPartnerCommercialLabels;
@@ -65,6 +67,7 @@ type Props = {
   certificationStatusByProductKey?: Record<string, string | null>;
   aipifyLifecycle?: SellerAipifyLifecycleState;
   authorizedCompanies?: SellerAuthorizedCompany[];
+  companyScopeLabels?: SellerCompanyScopeLabels;
   locale?: string;
   commissionVisible?: boolean;
 };
@@ -90,12 +93,6 @@ const SELLER_FAMILY_ICON: Record<string, string> = {
 
 function sellerDetailHref(productKey: string): string {
   return `/app/explore?product=${encodeURIComponent(productKey)}&view=seller`;
-}
-
-function navButtonClass(selected: boolean): string {
-  return selected
-    ? "inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#7C3AED] px-3 text-sm font-semibold text-white shadow-sm"
-    : "inline-flex min-h-11 items-center gap-2 rounded-xl border border-[color:var(--aipify-border)] bg-white px-3 text-sm font-medium text-[color:var(--aipify-text-secondary)] hover:bg-[#F6F7FF]";
 }
 
 /** Canonical company general referral — never hardcode a product landing as “general”. */
@@ -131,6 +128,7 @@ export function SalesPartnerSellerSalesProductsPanel({
   certificationStatusByProductKey = {},
   aipifyLifecycle = "fully_eligible",
   authorizedCompanies = [],
+  companyScopeLabels,
   locale = "",
   commissionVisible = true,
 }: Props) {
@@ -138,9 +136,13 @@ export function SalesPartnerSellerSalesProductsPanel({
     () => buildSellerCompanyNavModel(authorizedCompanies),
     [authorizedCompanies],
   );
-  const [navTab, setNavTab] = useState<SellerCompanyNavTab>({ kind: "all" });
-  const [otherSearch, setOtherSearch] = useState("");
-  const [otherMenuOpen, setOtherMenuOpen] = useState(false);
+  const { companyId, setCompanyId } = useSellerCompanyScope(authorizedCompanies);
+  const navTab: SellerCompanyNavTab =
+    companyId === "all"
+      ? { kind: "all" }
+      : companyId === "aipify"
+        ? { kind: "aipify" }
+        : { kind: "other", companyId };
 
   const model = useMemo(
     () =>
@@ -277,14 +279,6 @@ export function SalesPartnerSellerSalesProductsPanel({
     companyNav.otherCompanies,
     labels.sellerProductsNavAipify,
   ]);
-
-  const filteredOtherCompanies = useMemo(() => {
-    const q = otherSearch.trim().toLowerCase();
-    if (!q) return companyNav.otherCompanies;
-    return companyNav.otherCompanies.filter((c) =>
-      c.displayName.toLowerCase().includes(q),
-    );
-  }, [companyNav.otherCompanies, otherSearch]);
 
   async function copyText(value: string, key: string) {
     try {
@@ -650,104 +644,23 @@ export function SalesPartnerSellerSalesProductsPanel({
         ) : null}
       </header>
 
-      <nav
-        className="flex flex-wrap items-center gap-2"
-        aria-label={labels.sellerProductsCompanyGroup}
-        data-seller-company-nav="v1"
-      >
-        <button
-          type="button"
-          className={navButtonClass(navTab.kind === "all")}
-          aria-pressed={navTab.kind === "all"}
-          onClick={() => setNavTab({ kind: "all" })}
-        >
-          {labels.sellerProductsNavAll}
-        </button>
-        <button
-          type="button"
-          className={navButtonClass(navTab.kind === "aipify")}
-          aria-pressed={navTab.kind === "aipify"}
-          onClick={() => setNavTab({ kind: "aipify" })}
-        >
-          <AipifyIconTile
-            icon={resolveAipifyProductIcon("product.generic")}
-            size={16}
-            variant="compact"
-          />
-          {labels.sellerProductsNavAipify}
-        </button>
-        <div className="relative">
-          <button
-            type="button"
-            className={navButtonClass(navTab.kind === "other")}
-            aria-pressed={navTab.kind === "other"}
-            aria-expanded={otherMenuOpen}
-            onClick={() => setOtherMenuOpen((open) => !open)}
-          >
-            {navTab.kind === "other" && selectedCompany
-              ? selectedCompany.displayName
-              : labels.sellerProductsNavOther}
-            <span aria-hidden="true">▾</span>
-          </button>
-          {otherMenuOpen ? (
-            <div
-              className="absolute z-20 mt-2 w-72 rounded-xl border border-[color:var(--aipify-border)] bg-white p-2 shadow-lg"
-              role="listbox"
-            >
-              {companyNav.useSearchableCompanySelector ||
-              companyNav.otherCompanies.length > 0 ? (
-                <input
-                  type="search"
-                  value={otherSearch}
-                  onChange={(e) => setOtherSearch(e.target.value)}
-                  placeholder={labels.sellerProductsNavOtherSearch}
-                  className="mb-2 w-full rounded-lg border border-[color:var(--aipify-border)] px-3 py-2 text-sm"
-                />
-              ) : null}
-              {filteredOtherCompanies.length === 0 ? (
-                <p className="px-2 py-3 text-sm text-[color:var(--aipify-text-muted)]">
-                  {labels.sellerProductsNavOtherEmpty}
-                </p>
-              ) : (
-                <ul className="max-h-64 space-y-1 overflow-y-auto">
-                  {filteredOtherCompanies.map((company) => (
-                    <li key={company.companyId}>
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={
-                          navTab.kind === "other" && navTab.companyId === company.companyId
-                        }
-                        className="flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm hover:bg-[#F6F7FF]"
-                        onClick={() => {
-                          setNavTab({ kind: "other", companyId: company.companyId });
-                          setOtherMenuOpen(false);
-                        }}
-                      >
-                        {company.logoUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img
-                            src={company.logoUrl}
-                            alt=""
-                            className="h-6 w-6 rounded object-cover"
-                          />
-                        ) : (
-                          <AipifyIconTile
-                            icon={resolveAipifyProductIcon("product.generic")}
-                            size={16}
-                            variant="compact"
-                          />
-                        )}
-                        <span className="truncate font-medium">{company.displayName}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ) : null}
-        </div>
-      </nav>
+      <div data-seller-company-nav="v1">
+        <SellerCompanyScopeBar
+          companies={authorizedCompanies}
+          value={companyId}
+          onChange={setCompanyId}
+          labels={
+            companyScopeLabels ?? {
+              companyLabel: labels.sellerProductsCompanyGroup,
+              companyAll: labels.sellerProductsNavAll,
+              companyAipify: labels.sellerProductsNavAipify,
+              oneCompany: labels.sellerProductsCompanyGroup,
+              search: labels.sellerProductsNavOtherSearch,
+              noMatch: labels.sellerProductsNavOtherEmpty,
+            }
+          }
+        />
+      </div>
 
       {showTemporaryUnavailable ? (
         <section className={`${AppLayoutClasses.card} space-y-2`}>
