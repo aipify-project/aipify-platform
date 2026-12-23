@@ -1,0 +1,44 @@
+# PRODUCTION APPROVAL REQUEST — Finance Center synthetic settlement/alert archival
+Date: 2026-12-05
+Status: AWAITING OWNER YES — PRODUCTION_SQL_APPLY still NO until token below
+Staging prerequisite: STAGING_DRY_RUN_SKIP (PASS gate — tables/seed absent; no fixtures)
+
+## Exact owner token required (Production apply)
+YES_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_PRODUCTION_APPLY_V1_20261205
+
+Alternate accepted if owner reuses prior token with explicit Production scope line:
+YES_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_V1_20261205
++ SCOPE: PRODUCTION APPLY ON qbcqoixhrvhnuwphefvw
+
+## Target
+Production ONLY: qbcqoixhrvhnuwphefvw
+
+## Sealed artifacts (commit 82f426d37d6bc5f32c65978301aab1c7540988b5)
+Forward SQL:
+  docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql
+  SHA256: 93f6700ce0cc240f7630ed47057dde40023f5230049702f99dc5002ec2e4d911
+Rollback SQL:
+  docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql
+  SHA256: a9cf868dcda35e39f9d92b75a0aec559f09528ae0d093039b654fd1554f9093f
+YES pack:
+  docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_YES_PACK.text
+
+Immutable links:
+- https://github.com/aipify-project/aipify-platform/blob/82f426d37d6bc5f32c65978301aab1c7540988b5/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_v1.sql
+- https://github.com/aipify-project/aipify-platform/blob/82f426d37d6bc5f32c65978301aab1c7540988b5/docs/platform/sql-candidates/finance_center_synthetic_settlement_alert_archive_rollback_v1.sql
+- https://github.com/aipify-project/aipify-platform/blob/82f426d37d6bc5f32c65978301aab1c7540988b5/docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_YES_PACK.text
+
+## Exact action on YES
+1. Verify forward/rollback SHA256 match above
+2. Apply forward archive SQL on Production
+3. Postflight: settlements 6→0 · alerts 4→0 · archive 6+4 · preserve Stripe 499 NOK + SPA + AIP-INV-000001 EUR299
+4. Do NOT apply rollback unless separate restore YES
+
+## Hard gates remain until Production YES
+PRODUCTION_SQL_APPLY=NO · STRIPE=NO · REFUNDS=NO · PAYOUTS=NO · EMAIL=NO
+
+## Staging evidence attached
+docs/platform/AIPIFY_PLATFORM_FINANCE_CENTER_SYNTHETIC_CLEANUP_STAGING_DRY_RUN_RESULT.text
+docs/platform/sql-candidates/captures/finance_center_synthetic_cleanup_staging_dry_run_result.json
+
+END.
