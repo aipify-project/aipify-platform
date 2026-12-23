@@ -1,0 +1,28 @@
+{
+  "token": "YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION",
+  "target": "qbcqoixhrvhnuwphefvw",
+  "forward": "supabase/migrations/candidates/20261205133000_email_studio_core_rpcs_v1.sql",
+  "forwardSha": "f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec",
+  "rollbackSha": "fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896",
+  "artifactCommit": "de7608a65755c9d7408d5fa06f539416a15681d9",
+  "appliedAt": "2026-12-05T06:32:18.444Z",
+  "postflight": {
+    "get_ok": true,
+    "list_ok": true,
+    "anon_get": false,
+    "auth_get": true,
+    "service_get": true,
+    "anon_list": false,
+    "auth_list": true,
+    "service_list": true
+  },
+  "tenantScope": {
+    "mode": "raise_unauthorized",
+    "detail": "fail_closed_without_auth"
+  },
+  "ownership": {
+    "table_ok": true,
+    "ownership_cols": 4
+  },
+  "status": "PASS"
+}

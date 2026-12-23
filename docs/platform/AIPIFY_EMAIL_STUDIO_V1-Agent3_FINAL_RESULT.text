@@ -1,0 +1,99 @@
+AIPIFY EMAIL STUDIO V1 — FINAL CONSOLIDATED RESULT
+Date: 2026-12-05
+Agent: 3
+COMPLETE: false for full commercial send/transport; Core studio persistence+RPCs LIVE
+STATUS: Production Core RPCs PASS · #828/#833/#840 LIVE · send/transport closed
+
+======================================================================
+1. ACCEPTED PRIOR WORK
+======================================================================
+#828 LIVE — Email Studio editor (transport gated)
+#833 LIVE — Staging persistence + save/activate/history APIs
+#840 LIVE — Lane A/B evidence + Core RPC read path (merge 032e7f536)
+Lane A Production persistence PASS (table)
+Lane B Staging Core RPCs PASS
+Staging E2E PASS (save/edit/activate/restore/history/isolation/footer)
+No Lane A/B SQL replay this turn
+No repeated suite runs or deployment checks this turn
+
+======================================================================
+2. THIS YES — Production Core RPCs
+======================================================================
+Token:
+  YES EMAIL_STUDIO_CORE_RPCS_V1 PRODUCTION
+  f0ecb9ea99f226dbb2cd01153a9265db8e726c514125994a19bd428e496585ec
+Target: qbcqoixhrvhnuwphefvw
+Artifact commit: de7608a65755c9d7408d5fa06f539416a15681d9
+Rollback SHA256: fcb17537c597d632f0bb9b05b21458f64da2771d0510e6d076ef90e0131dc896
+
+PREFLIGHT: PASS (file SHA + artifact blob + table present)
+APPLY: PASS (CREATE OR REPLACE once this session)
+POSTFLIGHT: PASS
+  get_ok=true · list_ok=true
+  anon EXECUTE denied (get+list)
+  authenticated EXECUTE allowed (tenant-scoped via _presence_tenant_for_auth)
+  service_role EXECUTE allowed
+  unauthenticated call fail-closed (Production raises Unauthorized)
+  ownership columns preserved (template_key, based_on_original_key, sender_display_name, sections)
+Evidence:
+  scripts/production/email-studio-core-rpcs-v1-production-apply-last.json
+
+======================================================================
+3. WHAT IS LIVE NOW
+======================================================================
+APP Email Studio UI
+  /app/sales-partner/settings?tab=communication
+  Customize → edit → desktop/mobile/plain preview
+  Save draft · Activate · Restore · History
+  Locked Aipify footer (UI + server renderer)
+Persistence table: Staging + Production
+Core read RPCs: Staging + Production
+Writes: authorized APP service-role module (tenant-scoped in route)
+Reads: Core RPC preferred, service-role fallback
+
+Flags:
+  EMAIL_STUDIO_PERSISTENCE_ACTIVATED = true
+  EMAIL_STUDIO_PUBLISH_ACTIVATED = true
+  EMAIL_STUDIO_TEST_SEND_ACTIVATED = false
+  salesPartnerEmailSendGates production/staging = false
+
+======================================================================
+4. OWNER VISUAL QA PATHS
+======================================================================
+1) APP → Sales Partner → Settings → Communication (Email Studio)
+2) Select a merchant template → Customize template
+3) Confirm language tiles, editor/preview split, locked footer in preview
+4) Save draft → badge/status shows draft; reopen template reloads draft
+5) Activate template → status active; history lists prior versions
+6) Restore standard → returns to Aipify original (history retained as archived)
+7) Confirm Send test remains disabled / transport blocked copy visible
+8) Confirm no actual email is sent from preview or save/activate
+
+If auth/SSO blocks browser session: VISUAL_QA_BLOCKED (do not claim VISUAL_PASS)
+
+======================================================================
+5. STILL CLOSED / REMAINING ACTIVATION REQUIREMENTS
+======================================================================
+ACTUAL_EMAIL_SEND = NO
+TEST_SEND = NO (needs exact recipient, env, From/Reply-To, attempt limit YES)
+TRANSPORT = NO
+DNS = NO
+PROVIDER_WRITES = NO
+PRODUCTION_FIXTURES = NO
+LANGUAGE_CENTER = NOT_STARTED
+
+Optional next YES examples (not authorized now):
+  - Bounded TEST_SEND with exact parameters
+  - TRANSPORT activation (separate high-risk pack)
+  - Language Center assignment (separate workstream)
+
+======================================================================
+6. COMPLETE FLAG
+======================================================================
+Email Studio Core assignment for persistence + RPCs + APP editor/save/activate:
+  FUNCTIONAL_CORE = PASS
+  COMPLETE (incl. authorized send E2E + owner visual QA) = false until
+    owner visual QA + any authorized delivery YES
+
+END OF FINAL RESULT.
+STOP.
