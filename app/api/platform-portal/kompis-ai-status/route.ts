@@ -24,17 +24,17 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const profile = await getPlatformProfile(supabase);
     if (!profile) {
-      return NextResponse.json({ error: "Forbidden", code: "forbidden" }, { status: 403, headers });
+      return NextResponse.json({ error: "forbidden", code: "forbidden" }, { status: 403, headers });
     }
 
     const { data, error } = await supabase.rpc("get_platform_kompis_ai_status");
     if (error) {
       return NextResponse.json(
-        { error: "Unable to load Kompis AI status.", code: "unknown" },
+        { error: "unknown", code: "unknown" },
         { status: 500, headers },
       );
     }
@@ -67,7 +67,7 @@ export async function GET() {
     );
   } catch {
     return NextResponse.json(
-      { error: "Unable to load Kompis AI status.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }
