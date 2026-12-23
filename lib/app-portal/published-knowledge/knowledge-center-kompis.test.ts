@@ -112,8 +112,8 @@ const sellerSalesPage = readFileSync(
   "utf8",
 );
 assert.match(sellerSectionHost, /HomeKompisHelpButton/);
-assert.match(sellerSectionHost, /query=\{`\$\{askKompis\}: \$\{labels\.title\}`\}/);
-assert.match(sellerSalesPage, /HomeKompisHelpButton/);
+assert.match(sellerSectionHost, /query=\{input\.kompisQuery \?\? `\$\{askKompis\}: \$\{labels\.title\}`\}/);
+assert.match(sellerSalesPage, /HomeKompisHelpButton|renderAppSellerSection/);
 
 const installationWizard = readFileSync(
   join(process.cwd(), "components/app/app-portal/InstallationWizard.tsx"),

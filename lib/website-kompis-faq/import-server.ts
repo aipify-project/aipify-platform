@@ -36,7 +36,7 @@ export async function requireFaqImportUser() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  if (!user) return { error: NextResponse.json({ error: "unauthorized" }, { status: 401 }) };
   return { supabase };
 }
 

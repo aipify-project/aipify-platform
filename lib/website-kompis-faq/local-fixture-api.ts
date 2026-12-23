@@ -142,8 +142,8 @@ export class FaqLocalFixture {
   }
 
   private denied(): FixtureResult | null {
-    if (this.role === "anonymous") return { status: 401, body: { error: "Unauthorized" } };
-    if (this.role === "viewer") return { status: 403, body: { error: "owner or admin required" } };
+    if (this.role === "anonymous") return { status: 401, body: { error: "unauthorized" } };
+    if (this.role === "viewer") return { status: 403, body: { error: "forbidden" } };
     return null;
   }
 
@@ -156,7 +156,7 @@ export class FaqLocalFixture {
     const known = new Set(this.sites().map((site) => site.installId));
     if (this.sitesMode === "single") {
       if (installId && !known.has(installId)) {
-        return { status: 400, body: { error: "Invalid website selection", code: "invalid_site_selection" } };
+        return { status: 400, body: { error: "invalid_site_selection", code: "invalid_site_selection" } };
       }
       return { state: "single_site", selectedInstallId: FIXTURE_SITE_A, requiresSiteSelection: false };
     }
@@ -164,7 +164,7 @@ export class FaqLocalFixture {
       return { state: "multi_site", selectedInstallId: null, requiresSiteSelection: true };
     }
     if (!known.has(installId)) {
-      return { status: 400, body: { error: "Invalid website selection", code: "invalid_site_selection" } };
+      return { status: 400, body: { error: "invalid_site_selection", code: "invalid_site_selection" } };
     }
     return { state: "multi_site", selectedInstallId: installId, requiresSiteSelection: false };
   }
@@ -308,10 +308,10 @@ export class FaqLocalFixture {
   }): FixtureResult {
     const denied = this.denied();
     if (denied) return denied;
-    if (body.confirm !== true) return { status: 400, body: { error: "Confirmation is required", code: "confirmation_required" } };
+    if (body.confirm !== true) return { status: 400, body: { error: "confirmation_required", code: "confirmation_required" } };
     const itemIds = body.itemIds ?? [];
     if (itemIds.length === 0 || itemIds.length > FAQ_PUBLIC_SAFE_BATCH_SIZE) {
-      return { status: 400, body: { error: "Select a limited batch", code: "batch_limit" } };
+      return { status: 400, body: { error: "batch_limit", code: "batch_limit" } };
     }
     const found = this.filtered({
       status: body.status ?? null,
@@ -348,9 +348,9 @@ export class FaqLocalFixture {
     const denied = this.denied();
     if (denied) return denied;
     const row = this.rows.find((entry) => entry.id === id);
-    if (!row) return { status: 404, body: { error: "FAQ item not found" } };
-    if (row.status !== "draft") return { status: 400, body: { error: "Only draft items can be published" } };
-    if (row.publicSafe !== true) return { status: 400, body: { error: "public_safe must be true before publish" } };
+    if (!row) return { status: 404, body: { error: "not_found" } };
+    if (row.status !== "draft") return { status: 400, body: { error: "draft_required" } };
+    if (row.publicSafe !== true) return { status: 400, body: { error: "public_safe_required" } };
     row.status = "published";
     row.publishedAt = nowIso();
     return { status: 200, body: { id: row.id, status: "published" } };
@@ -360,12 +360,12 @@ export class FaqLocalFixture {
     const denied = this.denied();
     if (denied) return denied;
     const lookup = lookupExplicitFaqLocale(this.rows, sourceId, locale);
-    if (lookup.outcome === "not_found") return { status: 404, body: { error: "FAQ item not found" } };
+    if (lookup.outcome === "not_found") return { status: 404, body: { error: "not_found" } };
     if (lookup.outcome === "unlinked") {
-      return { status: 503, body: { error: "FAQ language family is not available", code: "translation_group_unavailable" } };
+      return { status: 503, body: { error: "translation_group_unavailable", code: "translation_group_unavailable" } };
     }
     if (lookup.outcome === "ambiguous") {
-      return { status: 409, body: { error: "FAQ language version could not be loaded", code: "locale_version_failed" } };
+      return { status: 409, body: { error: "locale_version_failed", code: "locale_version_failed" } };
     }
     if (lookup.outcome === "missing") {
       return {
@@ -400,15 +400,15 @@ export class FaqLocalFixture {
     const title = (body.title ?? "").trim();
     const answer = (body.answer ?? "").trim();
     if (!sourceId || !locale || !title || !answer) {
-      return { status: 400, body: { error: "FAQ language version is invalid", code: "invalid_locale_version" } };
+      return { status: 400, body: { error: "invalid_locale_version", code: "invalid_locale_version" } };
     }
     const lookup = lookupExplicitFaqLocale(this.rows, sourceId, locale);
-    if (lookup.outcome === "not_found") return { status: 404, body: { error: "FAQ item not found" } };
+    if (lookup.outcome === "not_found") return { status: 404, body: { error: "not_found" } };
     if (lookup.outcome === "unlinked") {
-      return { status: 503, body: { error: "FAQ language family is not available", code: "translation_group_unavailable" } };
+      return { status: 503, body: { error: "translation_group_unavailable", code: "translation_group_unavailable" } };
     }
     if (lookup.outcome !== "missing") {
-      return { status: 409, body: { error: "FAQ language version already exists", code: "locale_version_exists" } };
+      return { status: 409, body: { error: "locale_version_exists", code: "locale_version_exists" } };
     }
     const source = this.rows.find((row) => row.id === sourceId)!;
     const created: FixtureRow = {
@@ -444,9 +444,9 @@ export class FaqLocalFixture {
     const found = searchExplicitFaqLocaleCandidates(this.rows, sourceId, locale, query);
     if (!Array.isArray(found)) {
       if (found.outcome === "unlinked") {
-        return { status: 503, body: { error: "FAQ language family is not available", code: "translation_group_unavailable" } };
+        return { status: 503, body: { error: "translation_group_unavailable", code: "translation_group_unavailable" } };
       }
-      return { status: 404, body: { error: "FAQ item not found" } };
+      return { status: 404, body: { error: "not_found" } };
     }
     return { status: 200, body: { candidates: found } };
   }
@@ -460,16 +460,16 @@ export class FaqLocalFixture {
     const plan = planExplicitFaqLocaleLink(this.rows, sourceId, candidateId, locale);
     if (!plan.ok) {
       if (plan.reason === "unlinked") {
-        return { status: 503, body: { error: "FAQ language family is not available", code: "translation_group_unavailable" } };
+        return { status: 503, body: { error: "translation_group_unavailable", code: "translation_group_unavailable" } };
       }
-      if (plan.reason === "not_found") return { status: 404, body: { error: "FAQ item not found" } };
-      return { status: 409, body: { error: "FAQ translation was not linked", code: plan.reason } };
+      if (plan.reason === "not_found") return { status: 404, body: { error: "not_found" } };
+      return { status: 409, body: { error: "locale_link_failed", code: plan.reason } };
     }
     if (body.confirmed !== true) {
-      return { status: 400, body: { error: "Confirmation is required", code: "confirmation_required" } };
+      return { status: 400, body: { error: "confirmation_required", code: "confirmation_required" } };
     }
     const applied = applyExplicitFaqLocaleLink(this.rows, sourceId, candidateId, locale);
-    if (!applied.ok) return { status: 409, body: { error: "FAQ translation was not linked", code: applied.reason } };
+    if (!applied.ok) return { status: 409, body: { error: "locale_link_failed", code: applied.reason } };
     const linked = this.rows.find((row) => row.id === applied.candidateId);
     return { status: 200, body: { outcome: applied.outcome, item: linked } };
   }

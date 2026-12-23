@@ -176,11 +176,13 @@ test("knowledge evolution API routes never return raw supabase error.message", (
     "app/api/platform-knowledge-evolution/overview/route.ts",
     "app/api/platform-knowledge-evolution/actions/route.ts",
     "app/api/platform-knowledge-evolution/classification-queue/route.ts",
+    "app/api/platform-knowledge-evolution/bulk/route.ts",
   ];
   for (const rel of paths) {
     const source = readFileSync(join(process.cwd(), rel), "utf8");
     assert.doesNotMatch(source, /error\.message/);
     assert.match(source, /knowledgeEvolutionRpcClientError/);
+    assert.doesNotMatch(source, /Unauthorized/);
   }
 });
 

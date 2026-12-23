@@ -127,7 +127,8 @@ void (async () => {
 
   for (const src of [listRoute, getRoute, countsRoute]) {
     assert.match(src, /getUser\(\)/);
-    assert.match(src, /Unauthorized/);
+    assert.match(src, /unauthorized/);
+    assert.doesNotMatch(src, /Unauthorized/);
     assert.doesNotMatch(src, /createServiceRoleClient/);
     assert.doesNotMatch(src, /service_role/);
     assert.doesNotMatch(src, /isAdmin\s*[:=]/);

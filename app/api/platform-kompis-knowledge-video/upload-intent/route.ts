@@ -36,7 +36,6 @@ export async function POST(request: NextRequest) {
           ok: false,
           error: "storage_pending",
           reason: "storage_env_required",
-          message: "Private MP4 storage is not enabled in this environment.",
         },
         { status: 409 },
       );
@@ -46,7 +45,7 @@ export async function POST(request: NextRequest) {
     const { error: adminError } = await supabase.rpc("list_kompis_knowledge_videos_admin");
     if (adminError) {
       return NextResponse.json(
-        { ok: false, error: "forbidden", detail: adminError.message },
+        { ok: false, error: "forbidden" },
         { status: 403 },
       );
     }
@@ -98,7 +97,6 @@ export async function POST(request: NextRequest) {
         {
           ok: false,
           error: "signed_upload_failed",
-          detail: error?.message ?? "missing_signed_upload",
         },
         { status: 503 },
       );

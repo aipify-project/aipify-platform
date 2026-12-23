@@ -12,6 +12,10 @@ assert.equal(
   "tenantSellerMessages.errors.unavailable",
 );
 assert.equal(
+  tenantSellerMessageErrorKey("unauthorized"),
+  "tenantSellerMessages.errors.unauthorized",
+);
+assert.equal(
   tenantSellerMessageErrorKey("csp_plane_forbidden"),
   "tenantSellerMessages.errors.forbidden",
 );
@@ -29,6 +33,7 @@ for (const locale of CUSTOMER_ACTIVE_LOCALE_ORDER) {
     };
   };
   assert.ok(json.tenantSellerMessages?.errors?.unavailable, `${locale} unavailable`);
+  assert.ok(json.tenantSellerMessages?.errors?.unauthorized, `${locale} unauthorized`);
   assert.ok(json.tenantSellerMessages?.errors?.forbidden, `${locale} forbidden`);
   assert.ok(json.tenantSellerMessages?.actions?.restore, `${locale} restore`);
   assert.ok(json.tenantSellerMessages?.panel?.sellerEmptyBody, `${locale} sellerEmptyBody`);

@@ -49,7 +49,7 @@ async function loadVisibleRows(
     });
     if (error) {
       const status = /owner or admin/i.test(error.message) ? 403 : 400;
-      return { rows: [], error: error.message, status };
+      return { rows: [], error: status === 403 ? "forbidden" : "read_failed", status };
     }
     const parsed = parseWebsiteKompisFaqList(data);
     const visible = filterWebsiteKompisFaqItemsForSiteContext(parsed, siteContext);
@@ -76,30 +76,30 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as Record<string, unknown>;
     if (body.confirm !== true) {
-      return NextResponse.json({ error: "Confirmation is required", code: "confirmation_required" }, { status: 400 });
+      return NextResponse.json({ error: "confirmation_required", code: "confirmation_required" }, { status: 400 });
     }
     if (!Array.isArray(body.itemIds) || body.itemIds.length === 0 || body.itemIds.length > FAQ_PUBLIC_SAFE_BATCH_SIZE) {
-      return NextResponse.json({ error: "Select a limited batch", code: "batch_limit" }, { status: 400 });
+      return NextResponse.json({ error: "batch_limit", code: "batch_limit" }, { status: 400 });
     }
     const itemIds = body.itemIds
       .filter((id): id is string => typeof id === "string")
       .map((id) => id.trim().toLowerCase())
       .filter((id) => UUID.test(id));
     if (itemIds.length !== body.itemIds.length) {
-      return NextResponse.json({ error: "Invalid FAQ selection", code: "invalid_ids" }, { status: 400 });
+      return NextResponse.json({ error: "invalid_ids", code: "invalid_ids" }, { status: 400 });
     }
 
     const requestedInstallId = typeof body.installId === "string" ? body.installId : null;
     const siteContext = await resolveWebsiteKompisSiteContextForRequest(supabase, requestedInstallId);
     if (siteContext.state === "unauthenticated") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     if (siteContext.state === "invalid_selection" || (siteContext.state === "multi_site" && !siteContext.selectedInstallId)) {
-      return NextResponse.json({ error: "Invalid website selection", code: "invalid_site_selection" }, { status: 400 });
+      return NextResponse.json({ error: "invalid_site_selection", code: "invalid_site_selection" }, { status: 400 });
     }
 
     const loaded = await loadVisibleRows(supabase, siteContext, lookupFromBody(body), new Set(itemIds));
@@ -149,6 +149,6 @@ export async function POST(request: Request) {
       manual: plan.manualIds,
     });
   } catch {
-    return NextResponse.json({ error: "Public-safe review failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }

@@ -8,7 +8,9 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const body = (await request.json()) as {
       action?: string;
@@ -18,7 +20,9 @@ export async function POST(request: Request) {
       helpful?: boolean;
     };
 
-    if (!body.slug) return NextResponse.json({ error: "slug required" }, { status: 400 });
+    if (!body.slug) {
+      return NextResponse.json({ error: "slug_required", error_code: "slug_required" }, { status: 400 });
+    }
 
     if (body.action === "view") {
       const data = await recordAipifyHostsKnowledgeView(
@@ -33,6 +37,6 @@ export async function POST(request: Request) {
     const data = await markAipifyHostsKnowledgeHelpful(supabase, body.slug, body.helpful !== false);
     return NextResponse.json(data);
   } catch {
-    return NextResponse.json({ error: "Action failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }

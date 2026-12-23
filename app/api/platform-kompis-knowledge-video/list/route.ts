@@ -36,9 +36,9 @@ export async function GET() {
       return NextResponse.json(
         {
           ok: false,
+          error: "read_failed",
           reason: "rpc_failed",
           persistenceEnabled: true,
-          message: error.message,
           items: [],
         },
         { status: 400 },

@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     } = await supabase.auth.getUser();
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized", code: "unauthorized", ...getSupportIntakeGateState() },
+        { error: "unauthorized", code: "unauthorized", ...getSupportIntakeGateState() },
         { status: 401, headers: NO_STORE },
       );
     }
