@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const raw = (await request.json().catch(() => ({}))) as Record<string, unknown>;
     const confirmPayload = buildClassificationConfirmPayload(raw);

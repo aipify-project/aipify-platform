@@ -29,7 +29,14 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        {
+          error: "unauthorized",
+          error_code: "unauthorized",
+          error_key: tenantSellerMessageErrorKey("unauthorized"),
+        },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     const access = await requireReadyAppPortalContext(supabase);
@@ -39,7 +46,14 @@ export async function GET(request: Request) {
     const programId = url.searchParams.get("program_id")?.trim() ?? "";
     const folder = url.searchParams.get("folder") ?? "inbox";
     if (!programId) {
-      return NextResponse.json({ ok: false, error: "program_id_required" }, { status: 400, headers: NO_STORE });
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "program_id_required",
+          error_key: tenantSellerMessageErrorKey("program_id_required"),
+        },
+        { status: 400, headers: NO_STORE },
+      );
     }
 
     if (!isTenantSellerMessagesCoreApplied()) {
@@ -101,7 +115,14 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        {
+          error: "unauthorized",
+          error_code: "unauthorized",
+          error_key: tenantSellerMessageErrorKey("unauthorized"),
+        },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     const access = await requireReadyAppPortalContext(supabase);
@@ -146,7 +167,7 @@ export async function POST(request: Request) {
     });
     if (!scoped.ok) {
       return NextResponse.json(
-        { ok: false, error: scoped.error, sent: false },
+        { ok: false, error: scoped.error, error_key: tenantSellerMessageErrorKey(scoped.error), sent: false },
         { status: 403, headers: NO_STORE },
       );
     }
@@ -163,7 +184,12 @@ export async function POST(request: Request) {
     });
     if (!membershipGate.ok) {
       return NextResponse.json(
-        { ok: false, error: membershipGate.error, sent: false },
+        {
+          ok: false,
+          error: membershipGate.error,
+          error_key: tenantSellerMessageErrorKey(membershipGate.error),
+          sent: false,
+        },
         { status: 403, headers: NO_STORE },
       );
     }
@@ -173,6 +199,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           error: "tenant_seller_messages_core_not_applied",
+          error_key: tenantSellerMessageErrorKey("core_not_applied"),
           sent: false,
           email: false,
           massSend: false,
@@ -183,7 +210,13 @@ export async function POST(request: Request) {
 
     if (sellerIds.length !== 1) {
       return NextResponse.json(
-        { ok: false, error: "single_seller_required", sent: false, massSend: false },
+        {
+          ok: false,
+          error: "single_seller_required",
+          error_key: tenantSellerMessageErrorKey("single_seller_required"),
+          sent: false,
+          massSend: false,
+        },
         { status: 400, headers: NO_STORE },
       );
     }
@@ -191,7 +224,12 @@ export async function POST(request: Request) {
     const messageBody = (body?.message_body ?? body?.body ?? "").trim();
     if (!messageBody) {
       return NextResponse.json(
-        { ok: false, error: "empty_body", sent: false },
+        {
+          ok: false,
+          error: "empty_body",
+          error_key: tenantSellerMessageErrorKey("empty_body"),
+          sent: false,
+        },
         { status: 400, headers: NO_STORE },
       );
     }
@@ -207,7 +245,14 @@ export async function POST(request: Request) {
 
     if (!sent.ok) {
       return NextResponse.json(
-        { ok: false, error: sent.error, sent: false, email: false, massSend: false },
+        {
+          ok: false,
+          error: sent.error,
+          error_key: tenantSellerMessageErrorKey(sent.error),
+          sent: false,
+          email: false,
+          massSend: false,
+        },
         { status: 403, headers: NO_STORE },
       );
     }
@@ -237,7 +282,14 @@ export async function PATCH(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        {
+          error: "unauthorized",
+          error_code: "unauthorized",
+          error_key: tenantSellerMessageErrorKey("unauthorized"),
+        },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     const access = await requireReadyAppPortalContext(supabase);

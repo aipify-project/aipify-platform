@@ -24,7 +24,12 @@ export async function handleCspPartnerScopedList<T>(input: {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    if (!user) {
+      return NextResponse.json(
+        { error: "unauthorized", error_code: "unauthorized" },
+        { status: 401, headers: NO_STORE },
+      );
+    }
 
     const scope = await resolveCspPartnerScope(user.id);
     if (!scope.ok) {

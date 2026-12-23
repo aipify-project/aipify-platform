@@ -12,7 +12,7 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const { data, error } = await supabase.rpc("list_platform_knowledge_categories", {
       p_include_archived: false,
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as {
       category_key?: string;
@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
       p_sort_order: body.sort_order ?? 100,
     });
     if (error) {
-      return NextResponse.json({ error: error.message || "upsert_failed" }, { status: 400 });
+      return NextResponse.json({ error: "upsert_failed" }, { status: 400 });
     }
     return NextResponse.json({ ok: true, result: data });
   } catch {
@@ -79,14 +79,14 @@ export async function DELETE(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const body = (await request.json()) as { category_key?: string };
     const { data, error } = await supabase.rpc("archive_platform_knowledge_category", {
       p_category_key: body.category_key ?? "",
     });
     if (error) {
-      return NextResponse.json({ error: error.message || "archive_failed" }, { status: 400 });
+      return NextResponse.json({ error: "archive_failed" }, { status: 400 });
     }
     return NextResponse.json({ ok: true, result: data });
   } catch {

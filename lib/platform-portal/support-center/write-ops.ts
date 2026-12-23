@@ -138,7 +138,7 @@ function mapRpcError(message: string): SupportWriteResult {
     return deny("validation", "Kun plattformadministratorer kan tildeles denne saken.");
   }
   if (lower.includes("invalid") || lower.includes("not found")) {
-    return deny("validation", message);
+    return deny("validation", "validation");
   }
   return deny("unknown", "Skriveoperasjon feilet.");
 }

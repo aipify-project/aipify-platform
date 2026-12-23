@@ -191,7 +191,8 @@ assert.equal(report.notes.appUiLocaleDoesNotControlVisitor, true);
 
 const route = readFileSync("app/api/website-kompis/faq/[id]/visibility/route.ts", "utf8");
 assert.match(route, /buildFaqVisibilityDiagnosticForItem/);
-assert.match(route, /Unauthorized/);
+assert.match(route, /unauthorized/);
+assert.doesNotMatch(route, /Unauthorized/);
 assert.match(route, /not_found/);
 assert.doesNotMatch(route, /askPublicPlatformCompanion/);
 

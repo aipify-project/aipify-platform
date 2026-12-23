@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
     } = await supabase.auth.getUser();
     if (!user) {
       return NextResponse.json(
-        { error: "Unauthorized", code: "unauthorized", ...getSupportWriteGateState() },
+        { error: "unauthorized", code: "unauthorized", ...getSupportWriteGateState() },
         { status: 401, headers: NO_STORE },
       );
     }
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       });
       if (!result.ok) {
         return NextResponse.json(
-          { error: result.message, code: result.code, ...getSupportWriteGateState() },
+          { error: result.code, code: result.code, ...getSupportWriteGateState() },
           { status: httpStatusForWriteDenial(result.code), headers: NO_STORE },
         );
       }
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
       });
       if (!result.ok) {
         return NextResponse.json(
-          { error: result.message, code: result.code, ...getSupportWriteGateState() },
+          { error: result.code, code: result.code, ...getSupportWriteGateState() },
           { status: httpStatusForWriteDenial(result.code), headers: NO_STORE },
         );
       }
@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
       });
       if (!result.ok) {
         return NextResponse.json(
-          { error: result.message, code: result.code, ...getSupportWriteGateState() },
+          { error: result.code, code: result.code, ...getSupportWriteGateState() },
           { status: httpStatusForWriteDenial(result.code), headers: NO_STORE },
         );
       }
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
       });
       if (!result.ok) {
         return NextResponse.json(
-          { error: result.message, code: result.code, ...getSupportWriteGateState() },
+          { error: result.code, code: result.code, ...getSupportWriteGateState() },
           { status: httpStatusForWriteDenial(result.code), headers: NO_STORE },
         );
       }
@@ -150,7 +150,7 @@ export async function POST(request: NextRequest) {
       });
       if (!result.ok) {
         return NextResponse.json(
-          { error: result.message, code: result.code, ...getSupportWriteGateState() },
+          { error: result.code, code: result.code, ...getSupportWriteGateState() },
           { status: httpStatusForWriteDenial(result.code), headers: NO_STORE },
         );
       }

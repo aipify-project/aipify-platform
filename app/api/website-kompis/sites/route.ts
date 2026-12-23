@@ -14,12 +14,12 @@ export async function GET() {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     const { context, sites } = await loadWebsiteKompisOwnedSites(supabase);
     if (!context.authenticated || context.state === "unauthenticated") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     return NextResponse.json({
@@ -36,6 +36,6 @@ export async function GET() {
       visitorIsolation: "partial_null_legacy_shared",
     });
   } catch {
-    return NextResponse.json({ error: "Site list failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

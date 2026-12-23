@@ -8,13 +8,15 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const data = await getKnowledgeNetworkMobileSummary(supabase);
     return NextResponse.json(data);
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to load mobile summary" },
+      { error: "read_failed", error_code: "read_failed" },
       { status: 500 }
     );
   }

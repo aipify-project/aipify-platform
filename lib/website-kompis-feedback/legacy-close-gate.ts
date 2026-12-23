@@ -17,14 +17,14 @@ export async function runLegacyFeedbackClose(input: {
   ready?: boolean;
   rpc: (args: { p_feedback_id: string; p_confirmation: true }) => Promise<CloseRpcResult>;
 }): Promise<{ status: number; body: Record<string, unknown> }> {
-  if (!input.userId) return { status: 401, body: { error: "Unauthorized" } };
+  if (!input.userId) return { status: 401, body: { error: "unauthorized" } };
   if (!FEEDBACK_ID_RE.test(input.feedbackId)) {
-    return { status: 400, body: { error: "Invalid feedback id" } };
+    return { status: 400, body: { error: "invalid_feedback_id" } };
   }
   if (legacyFeedbackCloseIsBlocked(input.ready)) {
     return {
       status: 501,
-      body: { error: "Review close is not available.", code: "review_close_unavailable" },
+      body: { error: "review_close_unavailable", code: "review_close_unavailable" },
     };
   }
 
@@ -38,16 +38,16 @@ export async function runLegacyFeedbackClose(input: {
       error.code === "42883" ||
       (/close_website_kompis_answer_feedback_review/i.test(message) && /does not exist/i.test(message));
     if (missing) {
-      return { status: 501, body: { error: "Review close is not available.", code: "review_close_unavailable" } };
+      return { status: 501, body: { error: "review_close_unavailable", code: "review_close_unavailable" } };
     }
-    if (/owner or admin|forbidden/i.test(message)) return { status: 403, body: { error: "Forbidden" } };
-    if (/not found/i.test(message)) return { status: 404, body: { error: "Feedback not found" } };
-    return { status: 400, body: { error: "Review close failed" } };
+    if (/owner or admin|forbidden/i.test(message)) return { status: 403, body: { error: "forbidden" } };
+    if (/not found/i.test(message)) return { status: 404, body: { error: "not_found" } };
+    return { status: 400, body: { error: "action_failed" } };
   }
 
   const row = data && typeof data === "object" ? (data as { review_status?: string }) : null;
   if (row?.review_status !== "closed") {
-    return { status: 400, body: { error: "Review close was not confirmed" } };
+    return { status: 400, body: { error: "action_failed" } };
   }
   return {
     status: 200,

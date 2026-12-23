@@ -170,7 +170,7 @@ export function BusinessPackKnowledgeCenterPanel({
       body: JSON.stringify({ action_type: actionType, pack_key: packKey, payload }),
     });
     const body = (await res.json()) as { message?: string; error?: string };
-    if (!res.ok) setMessage(body.error ?? labels.actionFailed);
+    if (!res.ok) setMessage(labels.actionFailed);
     else setMessage(body.message ?? labels.feedbackThanks);
     setBusy(false);
     await load();

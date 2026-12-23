@@ -11,7 +11,9 @@ export async function GET(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const url = new URL(request.url);
     const data = await getKnowledgeNetworkCenter(
@@ -19,9 +21,9 @@ export async function GET(request: Request) {
       url.searchParams.get("section") ?? undefined
     );
     return NextResponse.json(parseKnowledgeNetworkCenter(data) ?? { found: false });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to load Knowledge Network" },
+      { error: "read_failed", error_code: "read_failed" },
       { status: 500 }
     );
   }

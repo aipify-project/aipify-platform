@@ -10,7 +10,9 @@ export async function POST(
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) {
+      return NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 });
+    }
 
     const { id, action } = await params;
     const body = action === "escalate" ? ((await request.json()) as { reason?: string }) : {};
@@ -20,28 +22,36 @@ export async function POST(
         p_conversation_id: id,
         p_reason: body.reason ?? null,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+      if (error) {
+        return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 403 });
+      }
       return NextResponse.json(data);
     }
     if (action === "close") {
       const { data, error } = await supabase.rpc("close_self_support_conversation", {
         p_conversation_id: id,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+      if (error) {
+        return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 403 });
+      }
       return NextResponse.json(data);
     }
     if (action === "search") {
       const searchBody = (await request.json()) as { query?: string };
-      if (!searchBody.query) return NextResponse.json({ error: "query required" }, { status: 400 });
+      if (!searchBody.query) {
+        return NextResponse.json({ error: "query_required", error_code: "query_required" }, { status: 400 });
+      }
       const { data, error } = await supabase.rpc("search_self_support_knowledge", {
         p_query: searchBody.query,
       });
-      if (error) return NextResponse.json({ error: error.message }, { status: 403 });
+      if (error) {
+        return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 403 });
+      }
       return NextResponse.json(data);
     }
 
-    return NextResponse.json({ error: "Invalid action" }, { status: 400 });
+    return NextResponse.json({ error: "invalid_action", error_code: "invalid_action" }, { status: 400 });
   } catch {
-    return NextResponse.json({ error: "Failed to process self-support action" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }

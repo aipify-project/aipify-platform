@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return jsonError("Unauthorized", 401, { code: "unauthorized" });
+      return jsonError("unauthorized", 401, { code: "unauthorized" });
     }
 
     const sp = request.nextUrl.searchParams;
@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
     });
 
     if (!result.ok) {
-      return jsonError(result.message, httpStatusForSupportTicketsReadDenial(result.code), {
+      return jsonError(result.code, httpStatusForSupportTicketsReadDenial(result.code), {
         code: result.code,
       });
     }
@@ -74,6 +74,6 @@ export async function GET(request: NextRequest) {
       { headers: NO_STORE },
     );
   } catch {
-    return jsonError("Unable to list support tickets.", 500, { code: "unknown" });
+    return jsonError("read_failed", 500, { code: "unknown" });
   }
 }

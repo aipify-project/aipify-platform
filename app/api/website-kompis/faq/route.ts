@@ -42,7 +42,7 @@ async function requireAuthenticatedSupabase() {
   } = await supabase.auth.getUser();
 
   if (!user) {
-    return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+    return { error: NextResponse.json({ error: "unauthorized" }, { status: 401 }) };
   }
 
   return { supabase };
@@ -107,12 +107,12 @@ export async function GET(request: Request) {
     );
 
     if (siteContext.state === "unauthenticated") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     if (siteContext.state === "invalid_selection") {
       return NextResponse.json(
-        { error: "Invalid website selection", code: "invalid_site_selection" },
+        { error: "invalid_site_selection", code: "invalid_site_selection" },
         { status: 400 },
       );
     }
@@ -149,7 +149,10 @@ export async function GET(request: Request) {
 
     if (error) {
       const statusCode = /owner or admin/i.test(error.message) ? 403 : 400;
-      return NextResponse.json({ error: error.message }, { status: statusCode });
+      return NextResponse.json(
+        { error: statusCode === 403 ? "forbidden" : "read_failed", error_code: statusCode === 403 ? "forbidden" : "read_failed" },
+        { status: statusCode },
+      );
     }
 
     const parsed = parseWebsiteKompisFaqList(data);
@@ -239,7 +242,7 @@ export async function GET(request: Request) {
       },
     });
   } catch {
-    return NextResponse.json({ error: "FAQ list request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }
 
@@ -336,7 +339,7 @@ export async function POST(request: Request) {
 
     if (!locale || !title || !answer || !contentType) {
       return NextResponse.json(
-        { error: "locale, title, answer, and contentType are required" },
+        { error: "required_fields", error_code: "required_fields" },
         { status: 400 },
       );
     }
@@ -365,14 +368,17 @@ export async function POST(request: Request) {
         );
         if (existingError) {
           const statusCode = /owner or admin/i.test(existingError.message) ? 403 : 400;
-          return NextResponse.json({ error: existingError.message }, { status: statusCode });
+          return NextResponse.json(
+            { error: statusCode === 403 ? "forbidden" : "read_failed", error_code: statusCode === 403 ? "forbidden" : "read_failed" },
+            { status: statusCode },
+          );
         }
         const rows = parseWebsiteKompisFaqList(existingRows);
         existing = rows.find((row) => row.id === itemId);
         if (existing || rows.length < lookupPageSize) break;
       }
       if (!existing) {
-        return NextResponse.json({ error: "FAQ item not found" }, { status: 404 });
+        return NextResponse.json({ error: "not_found", error_code: "not_found" }, { status: 404 });
       }
       existingInstallId = existing.installId;
       existingLocale = existing.locale;
@@ -380,7 +386,7 @@ export async function POST(request: Request) {
 
     const storedLocale = resolveFaqContentLanguageForSave(locale, existingLocale);
     if (!storedLocale) {
-      return NextResponse.json({ error: "Unsupported FAQ content language" }, { status: 400 });
+      return NextResponse.json({ error: "unsupported_locale", error_code: "unsupported_locale" }, { status: 400 });
     }
 
     const writeGate = requireInstallIdForFaqWrite({
@@ -392,7 +398,7 @@ export async function POST(request: Request) {
 
     if (!writeGate.ok) {
       return NextResponse.json(
-        { error: "Valid website selection is required", code: writeGate.reason },
+        { error: writeGate.reason, code: writeGate.reason },
         { status: 400 },
       );
     }
@@ -430,11 +436,14 @@ export async function POST(request: Request) {
 
     if (error) {
       const statusCode = /owner or admin/i.test(error.message) ? 403 : 400;
-      return NextResponse.json({ error: error.message }, { status: statusCode });
+      return NextResponse.json(
+        { error: statusCode === 403 ? "forbidden" : "action_failed", error_code: statusCode === 403 ? "forbidden" : "action_failed" },
+        { status: statusCode },
+      );
     }
 
     return NextResponse.json(parseWebsiteKompisFaqUpsertResult(data));
   } catch {
-    return NextResponse.json({ error: "FAQ save request failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 500 });
   }
 }

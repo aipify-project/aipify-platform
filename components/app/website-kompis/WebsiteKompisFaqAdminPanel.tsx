@@ -504,7 +504,7 @@ export function WebsiteKompisFaqAdminPanel({
       };
     };
     if (!res.ok) {
-      setError(body.error ?? labels.errorGeneric);
+      setError(labels.errorGeneric);
       setItems([]);
       setLoading(false);
       return;
@@ -1229,7 +1229,7 @@ export function WebsiteKompisFaqAdminPanel({
     const body = (await res.json()) as { error?: string };
 
     if (!res.ok) {
-      setError(body.error ?? labels.errorGeneric);
+      setError(labels.errorGeneric);
       setBusy(false);
       return;
     }
