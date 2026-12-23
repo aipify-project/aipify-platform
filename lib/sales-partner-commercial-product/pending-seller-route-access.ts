@@ -48,6 +48,7 @@ export function isPendingSellerSupportPath(pathname: string | null | undefined):
   if (path === "/app/sales-partner/messages" || path.startsWith("/app/sales-partner/messages/")) return true;
   if (path === "/app/sales-partner/help" || path.startsWith("/app/sales-partner/help/")) return true;
   if (path === "/app/sales-partner/invite" || path.startsWith("/app/sales-partner/invite/")) return true;
+  if (path === "/app/support" || path.startsWith("/app/support/")) return true;
   return false;
 }
 
