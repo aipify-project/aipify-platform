@@ -17,6 +17,7 @@ import {
 } from "@/lib/platform/public-seller-canonical-csp";
 import { publicSellerPendingReview } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { readTenantCommercialLicenseForOwner } from "./commercial-license-read";
+import { readSellerAuthorizedCompaniesForPanel } from "./seller-authorized-companies-load";
 
 export type SalesPartnerNavAccessSource =
   | "csp"
@@ -80,15 +81,11 @@ export async function resolveSalesPartnerNavAccess(
 
   let merchantSellerAuthorized = false;
   try {
-    const { data, error } = await supabase.rpc("list_seller_authorized_companies");
+    const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+    // Only a verified active-membership list grants merchant seller navigation.
+    // Failed, unauthorized, partial, and non-active related companies stay hidden.
     merchantSellerAuthorized =
-      !error &&
-      Boolean(
-        data &&
-          typeof data === "object" &&
-          Array.isArray((data as { companies?: unknown }).companies) &&
-          ((data as { companies: unknown[] }).companies.length > 0),
-      );
+      companiesRead.ok === true && companiesRead.companies.length > 0;
   } catch {
     merchantSellerAuthorized = false;
   }

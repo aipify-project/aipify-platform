@@ -25,7 +25,10 @@ test("overview sales card uses salesTotal as primary value with empty hint", () 
 test("overview balance card uses emptyAsZero and never puts balanceNone as primary value", () => {
   assert.match(overview, /emptyAsZero/);
   assert.match(overview, /formatEmptyCommissionBalance/);
-  assert.match(overview, /return "NOK 0,00"/);
+  assert.match(overview, /emptyCspCommissionCurrency/);
+  assert.match(overview, /formatAppMoney\(0, currency, locale\)/);
+  assert.doesNotMatch(overview, /formatEmptyCommissionBalance\("NOK"\)/);
+  assert.doesNotMatch(overview, /currency = "NOK"/);
   assert.doesNotMatch(
     overview,
     /value=\{<BalanceText balances=\{portal\.ledgerByCurrency\} none=\{labels\.balanceNone\} locale=\{locale\} \/>\}/,

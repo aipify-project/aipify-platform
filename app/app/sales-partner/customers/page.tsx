@@ -15,7 +15,7 @@ import {
   hasApprovedPersonalSellerHost,
   renderSellerPageUnavailable,
 } from "@/lib/app/approved-seller-native-host";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
 import { createClient } from "@/lib/supabase/server";
 
@@ -38,7 +38,11 @@ export default async function SalesPartnerCustomersPage() {
   }
 
   const supabase = await createClient();
-  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+  const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+  if (!companiesRead.ok) {
+    return renderSellerPageUnavailable();
+  }
+  const companies = companiesRead.companies;
 
   return renderAppSellerSection({
     titleKey: "customersTitle",

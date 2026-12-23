@@ -6,14 +6,19 @@ import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { buildCspSalesLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import { buildAppSellerEmptyModel } from "@/lib/app/app-seller-empty-model";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
 import { createClient } from "@/lib/supabase/server";
+import { renderSellerPageUnavailable } from "@/lib/app/approved-seller-native-host";
 
 export default async function SalesPartnerPipelinePage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/pipeline");
   const supabase = await createClient();
-  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+  const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+  if (!companiesRead.ok) {
+    return renderSellerPageUnavailable();
+  }
+  const companies = companiesRead.companies;
   return renderAppSellerSection({
     titleKey: "salesListTitle",
     subtitleKey: "salesListIntro",

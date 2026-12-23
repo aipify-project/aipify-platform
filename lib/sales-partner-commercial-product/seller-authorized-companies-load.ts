@@ -15,12 +15,48 @@ type CoreCompanyRow = {
   referral_channel?: unknown;
   program_id?: unknown;
   membership_id?: unknown;
+  membership_status?: unknown;
 };
+
+export type SellerAuthorizedCompaniesReadResult =
+  | {
+      ok: true;
+      companies: SellerAuthorizedCompany[];
+      relatedCompanies: SellerAuthorizedCompany[];
+    }
+  | {
+      ok: false;
+      reason: "unauthorized" | "unavailable" | "partial";
+      companies: [];
+      relatedCompanies: [];
+    };
 
 function asTrimmedString(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const trimmed = value.trim();
   return trimmed.length > 0 ? trimmed : null;
+}
+
+function asNote(payload: unknown): string | null {
+  if (!payload || typeof payload !== "object") return null;
+  return asTrimmedString((payload as { note?: unknown }).note);
+}
+
+/**
+ * Missing status stays authorized for older Core payloads.
+ * Explicit non-active status is never treated as a sales right.
+ */
+export function isActiveSellerAuthorizedCompany(
+  company: Pick<SellerAuthorizedCompany, "membershipStatus">,
+): boolean {
+  const status = company.membershipStatus?.trim().toLowerCase() ?? "";
+  return status.length === 0 || status === "active";
+}
+
+export function activeSellerAuthorizedCompanies(
+  companies: readonly SellerAuthorizedCompany[],
+): SellerAuthorizedCompany[] {
+  return companies.filter((company) => isActiveSellerAuthorizedCompany(company));
 }
 
 export function mapSellerAuthorizedCompaniesPayload(
@@ -45,9 +81,51 @@ export function mapSellerAuthorizedCompaniesPayload(
       referralChannel: asTrimmedString(r.referral_channel),
       programId: asTrimmedString(r.program_id),
       membershipId: asTrimmedString(r.membership_id),
+      membershipStatus: asTrimmedString(r.membership_status),
     });
   }
   return out;
+}
+
+/**
+ * Distinguish verified empty company lists from unauthorized, unavailable,
+ * and partial Core reads. Never invent companies from a failed payload.
+ */
+export function readSellerAuthorizedCompaniesPayload(
+  payload: unknown,
+): SellerAuthorizedCompaniesReadResult {
+  const empty = {
+    companies: [] as [],
+    relatedCompanies: [] as [],
+  };
+  if (!payload || typeof payload !== "object") {
+    return { ok: false, reason: "unavailable", ...empty };
+  }
+  const root = payload as { ok?: unknown; error?: unknown; companies?: unknown };
+  if (root.ok === false) {
+    const error = asTrimmedString(root.error)?.toLowerCase() ?? "";
+    return {
+      ok: false,
+      reason: error === "unauthorized" ? "unauthorized" : "unavailable",
+      ...empty,
+    };
+  }
+  const note = asNote(payload);
+  if (note === "merchant_membership_tables_unavailable") {
+    return { ok: false, reason: "unavailable", ...empty };
+  }
+  if (note === "authorized_companies_projection_partial") {
+    return { ok: false, reason: "partial", ...empty };
+  }
+  if (root.ok !== true || !Array.isArray(root.companies)) {
+    return { ok: false, reason: "unavailable", ...empty };
+  }
+  const relatedCompanies = mapSellerAuthorizedCompaniesPayload(payload);
+  return {
+    ok: true,
+    companies: activeSellerAuthorizedCompanies(relatedCompanies),
+    relatedCompanies,
+  };
 }
 
 /**
@@ -75,11 +153,30 @@ export function resolveMerchantSellerCompanyId(
 export async function loadSellerAuthorizedCompaniesForPanel(input: {
   supabase: SupabaseClient;
 }): Promise<SellerAuthorizedCompany[]> {
+  const result = await readSellerAuthorizedCompaniesForPanel(input);
+  return result.ok ? result.companies : [];
+}
+
+export async function readSellerAuthorizedCompaniesForPanel(input: {
+  supabase: SupabaseClient;
+}): Promise<SellerAuthorizedCompaniesReadResult> {
   try {
     const { data, error } = await input.supabase.rpc("list_seller_authorized_companies");
-    if (error) return [];
-    return mapSellerAuthorizedCompaniesPayload(data);
+    if (error) {
+      return {
+        ok: false,
+        reason: "unavailable",
+        companies: [],
+        relatedCompanies: [],
+      };
+    }
+    return readSellerAuthorizedCompaniesPayload(data);
   } catch {
-    return [];
+    return {
+      ok: false,
+      reason: "unavailable",
+      companies: [],
+      relatedCompanies: [],
+    };
   }
 }

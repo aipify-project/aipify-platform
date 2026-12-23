@@ -22,6 +22,7 @@ import { resolveMerchantSellerEarningTrigger } from "./seller-earning-trigger";
 import type { SellerSalesProductInput } from "./seller-sales-products";
 
 export type SellerMerchantCatalogLoadResult = {
+  ok: boolean;
   products: SellerSalesProductInput[];
   promoteAllowedByProductKey: Record<string, boolean>;
   certificationStatusByProductKey: Record<string, string | null>;
@@ -115,10 +116,12 @@ export async function loadSellerMerchantCatalogForPanel(input: {
   companies: readonly SellerAuthorizedCompany[];
 }): Promise<SellerMerchantCatalogLoadResult> {
   const empty: SellerMerchantCatalogLoadResult = {
+    ok: true,
     products: [],
     promoteAllowedByProductKey: {},
     certificationStatusByProductKey: {},
   };
+  const unavailable: SellerMerchantCatalogLoadResult = { ...empty, ok: false };
   if (input.companies.length === 0) return empty;
 
   const companyById = new Map(input.companies.map((company) => [company.companyId, company]));
@@ -128,7 +131,7 @@ export async function loadSellerMerchantCatalogForPanel(input: {
   try {
     admin = createServiceRoleClient();
   } catch {
-    return empty;
+    return unavailable;
   }
 
   const selectWithVariants =
@@ -151,7 +154,7 @@ export async function loadSellerMerchantCatalogForPanel(input: {
     : null;
   const data = (fallback ?? withVariants).data as Array<Record<string, unknown>> | null;
   const error = (fallback ?? withVariants).error;
-  if (error || !Array.isArray(data)) return empty;
+  if (error || !Array.isArray(data)) return unavailable;
 
   const sessionUser = await getAuthenticatedUserFromSession(input.supabase);
   const liveStatus = sessionUser
@@ -284,5 +287,5 @@ export async function loadSellerMerchantCatalogForPanel(input: {
     }
   }
 
-  return { products, promoteAllowedByProductKey, certificationStatusByProductKey };
+  return { ok: true, products, promoteAllowedByProductKey, certificationStatusByProductKey };
 }

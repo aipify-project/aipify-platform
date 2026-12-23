@@ -7,7 +7,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
 import { getAuthenticatedUserFromSession } from "@/lib/supabase/session-auth";
-import { mapSellerAuthorizedCompaniesPayload } from "./seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesPayload } from "./seller-authorized-companies-load";
 
 export type SellerMerchantLedgerEvent = {
   id: string;
@@ -52,7 +52,14 @@ export async function loadSellerMerchantLedgerForPanel(input: {
     "list_seller_authorized_companies",
   );
   if (companiesError) return { ok: false, reason: "unavailable" };
-  const companies = mapSellerAuthorizedCompaniesPayload(companiesPayload);
+  const companiesRead = readSellerAuthorizedCompaniesPayload(companiesPayload);
+  if (!companiesRead.ok) {
+    return {
+      ok: false,
+      reason: companiesRead.reason === "unauthorized" ? "unauthorized" : "unavailable",
+    };
+  }
+  const companies = companiesRead.companies;
   if (companies.length === 0) return { ok: false, reason: "no_authorized_company" };
   const companyIds = new Set(companies.map((company) => company.companyId));
 

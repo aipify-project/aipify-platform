@@ -24,7 +24,7 @@ import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-pro
 import { buildApprovedSellerOverviewLabels } from "@/lib/sales-partner-commercial-product/approved-seller-overview-labels";
 import { sellerApplicationPanelView } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { loadApprovedSellerOverview } from "@/lib/sales-partner-commercial-product/load-approved-seller-overview";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { resolvePersonalSellerJourney } from "@/lib/app/personal-seller-journey";
 import {
   sellerApplicationDisplayStatusLabel,
@@ -47,7 +47,14 @@ async function renderSellerOverview(profile: PublicSellerCanonicalProfile, authU
   if (journey.stage === "approved_training" || journey.stage === "certified") {
     const overview = await loadApprovedSellerOverview({ authUserId, profile });
     const supabase = await createClient();
-    const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+    const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+    if (!companiesRead.ok) {
+      const { renderSellerPageUnavailable } = await import(
+        "@/lib/app/approved-seller-native-host"
+      );
+      return renderSellerPageUnavailable();
+    }
+    const companies = companiesRead.companies;
     const labels = buildSalesPartnerCommercialLabels(t);
     const growModel = buildGrowWithAipifyModel({
       audience: "seller",

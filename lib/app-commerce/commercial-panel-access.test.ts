@@ -39,8 +39,10 @@ assert.match(src, /COMMERCIAL_SOFT_WAIT_MS/);
 assert.match(src, /prefer=auto: durable seller identity wins/);
 assert.match(src, /buildSellerAllowed/);
 assert.match(src, /buildMerchantSellerAllowed/);
-assert.match(src, /loadSellerAuthorizedCompaniesForPanel/);
-assert.match(src, /cspBlocked/);
+assert.match(src, /readSellerAuthorizedCompaniesForPanel/);
+assert.match(src, /seller_authorized_companies_temporarily_unavailable/);
+assert.match(src, /cspUnauthorized/);
+assert.match(src, /cspUnavailable/);
 assert.match(src, /source: "tenant_seller"/);
 
 const layout = readFileSync(

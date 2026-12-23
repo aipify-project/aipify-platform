@@ -64,6 +64,8 @@ import {
 } from "@/lib/certified-sales-partner/portal-view";
 import { readCspResponse } from "@/lib/certified-sales-partner/ui-support";
 import { classifyBillingInterval, presentSaleEarn } from "@/lib/certified-sales-partner/earn-interval-gate";
+import { emptyCspCommissionCurrency } from "@/lib/certified-sales-partner/partner-overview";
+import { formatAppMoney } from "@/lib/commercial-packages/format-app-money";
 import { AipifyCard, AipifyStatCard, AipifyStatusBadge } from "./design";
 import {
   formatLedgerPercent,
@@ -295,10 +297,12 @@ export function formatMoney(amount: number, currency: string, locale: string): s
   }
 }
 
-/** Confirmed empty commission balance — Global Design Standard: NOK 0,00. */
-export function formatEmptyCommissionBalance(currency = "NOK"): string {
-  if (currency === "NOK") return "NOK 0,00";
-  return formatMoney(0, currency, "nb-NO");
+/** Confirmed empty commission balance. Missing currency stays unverified. */
+export function formatEmptyCommissionBalance(
+  currency: string | null | undefined,
+  locale: string,
+): string | null {
+  return formatAppMoney(0, currency, locale);
 }
 
 function parseSellerListInstant(value: string): Date | null {
@@ -422,23 +426,26 @@ function BalanceText({
   none,
   locale,
   emptyAsZero = false,
+  emptyCurrency = null,
 }: {
   balances: Record<string, number>;
   none: string;
   locale: string;
-  /** When Core returned a ready portal with no ledger rows — show NOK 0,00 as the value. */
+  /** When Core returned a ready portal with no ledger rows — show a verified zero. */
   emptyAsZero?: boolean;
+  emptyCurrency?: string | null;
 }) {
   const entries = Object.entries(balances);
   if (entries.length === 0) {
-    return <>{emptyAsZero ? formatEmptyCommissionBalance("NOK") : none}</>;
+    const empty = emptyAsZero ? formatEmptyCommissionBalance(emptyCurrency, locale) : null;
+    return <>{empty ?? none}</>;
   }
   return (
     <>
       {entries
         .map(([currency, amount]) =>
-          amount === 0 && currency === "NOK"
-            ? formatEmptyCommissionBalance("NOK")
+          amount === 0
+            ? (formatEmptyCommissionBalance(currency, locale) ?? formatMoney(amount, currency, locale))
             : formatMoney(amount, currency, locale),
         )
         .join(" · ")}
@@ -506,6 +513,11 @@ export function CertifiedSalesPartnerOverviewPanel({
   const paidSaleCount = portal.salesByStatus.paid ?? 0;
   const ledgerEntries = Object.entries(portal.ledgerByCurrency);
   const ledgerEmpty = ledgerEntries.length === 0 || ledgerEntries.every(([, amount]) => amount === 0);
+  const emptyCurrency = emptyCspCommissionCurrency({
+    products: portal.overview.products,
+    ledgerByCurrency: portal.ledgerByCurrency,
+  });
+  const emptyCommission = formatEmptyCommissionBalance(emptyCurrency, locale);
 
   const customersValue =
     customersState.phase === "ready"
@@ -567,7 +579,7 @@ export function CertifiedSalesPartnerOverviewPanel({
           label={labels.awaitingEarningLabel}
           value={
             awaitingSaleCount === 0
-              ? formatEmptyCommissionBalance("NOK")
+              ? (emptyCommission ?? labels.financialUnavailable)
               : labels.financialUnavailable
           }
           icon={<Wallet className="h-5 w-5" aria-hidden />}
@@ -580,6 +592,7 @@ export function CertifiedSalesPartnerOverviewPanel({
               none={labels.balanceNone}
               locale={locale}
               emptyAsZero
+              emptyCurrency={emptyCurrency}
             />
           }
           hint={ledgerEmpty ? labels.balanceNone : undefined}
@@ -588,7 +601,9 @@ export function CertifiedSalesPartnerOverviewPanel({
         <AipifyStatCard
           label={labels.paidCommissionLabel}
           value={
-            paidSaleCount === 0 ? formatEmptyCommissionBalance("NOK") : labels.financialUnavailable
+            paidSaleCount === 0
+              ? (emptyCommission ?? labels.financialUnavailable)
+              : labels.financialUnavailable
           }
           icon={<Wallet className="h-5 w-5" aria-hidden />}
         />
@@ -1447,6 +1462,10 @@ export function CertifiedSalesPartnerSettlementsPanel({
   const [previewId, setPreviewId] = useState<string | null>(null);
   if (!portal) return <CspPortalUnavailableFallback />;
   const preview = state.phase === "ready" ? state.rows.find((row) => row.id === previewId) ?? null : null;
+  const emptyCurrency = emptyCspCommissionCurrency({
+    products: portal.overview.products,
+    ledgerByCurrency: portal.ledgerByCurrency,
+  });
 
   return (
     <div className="space-y-6">
@@ -1460,6 +1479,7 @@ export function CertifiedSalesPartnerSettlementsPanel({
             none={labels.balanceNone}
             locale={locale}
             emptyAsZero
+            emptyCurrency={emptyCurrency}
           />
         </p>
         {Object.keys(portal.ledgerByCurrency).length === 0 ||

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  emptyCspCommissionCurrency,
   evaluateSalesLinkGates,
   parsePartnerOverview,
   uniqueCspOverviewCurrency,
@@ -60,4 +61,35 @@ test("unique overview currency is used only when every published product shares 
     null,
   );
   assert.equal(uniqueCspOverviewCurrency([{ currency: null }]), null);
+});
+
+test("empty commission currency uses one ledger or published product currency", () => {
+  assert.equal(
+    emptyCspCommissionCurrency({
+      products: [{ currency: "EUR" }],
+      ledgerByCurrency: {},
+    }),
+    "EUR",
+  );
+  assert.equal(
+    emptyCspCommissionCurrency({
+      products: [{ currency: "NOK" }, { currency: "EUR" }],
+      ledgerByCurrency: {},
+    }),
+    null,
+  );
+  assert.equal(
+    emptyCspCommissionCurrency({
+      products: [{ currency: "EUR" }],
+      ledgerByCurrency: { NOK: 0 },
+    }),
+    "NOK",
+  );
+  assert.equal(
+    emptyCspCommissionCurrency({
+      products: [{ currency: "NOK" }],
+      ledgerByCurrency: { NOK: 0, EUR: 0 },
+    }),
+    null,
+  );
 });

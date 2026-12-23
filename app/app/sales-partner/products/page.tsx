@@ -8,12 +8,13 @@ import { SALES_PARTNER_OWNER_ROUTE_ALIASES } from "@/lib/sales-partner-commercia
 import { SalesPartnerSellerSalesProductsPanel } from "@/components/app/sales-partner-commercial";
 import { buildSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
 import { loadSellerAipifyCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-aipify-catalog-load";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { loadSellerMerchantCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-merchant-catalog-load";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { createTranslator } from "@/lib/i18n/translate";
 import { createClient } from "@/lib/supabase/server";
+import { renderSellerPageUnavailable } from "@/lib/app/approved-seller-native-host";
 import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
 
 /**
@@ -47,14 +48,21 @@ export default async function SalesPartnerProductsAdminPage() {
   const labels = buildSalesPartnerCommercialLabels(t);
   const askKompis = t("customerApp.portalStructure.knowledge.askCompanion");
   const supabase = await createClient();
-  const [catalog, authorizedCompanies] = await Promise.all([
+  const [catalog, companiesRead] = await Promise.all([
     loadSellerAipifyCatalogForPanel({ supabase, locale }),
-    loadSellerAuthorizedCompaniesForPanel({ supabase }),
+    readSellerAuthorizedCompaniesForPanel({ supabase }),
   ]);
+  if (!companiesRead.ok) {
+    return renderSellerPageUnavailable();
+  }
+  const authorizedCompanies = companiesRead.companies;
   const merchantCatalog = await loadSellerMerchantCatalogForPanel({
     supabase,
     companies: authorizedCompanies,
   });
+  if (!merchantCatalog.ok) {
+    return renderSellerPageUnavailable();
+  }
   const aipifySuspended =
     catalog.aipifyLifecycle === "suspended_or_revoked" ||
     catalog.partnerStatus === "suspended" ||
