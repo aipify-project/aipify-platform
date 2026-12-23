@@ -274,6 +274,7 @@ AUTHENTICATED_PRODUCTION_READONLY=BLOCKED
 OWNER_VISUAL_QA=pending
 PROTECTED_APPROVAL_PENDING=true for Production course-cover pack and Staging progress updated_at pack; Staging cover applied
 ORDINARY_CODE_LIVE=true
+List error-code fail-close LIVE via #1431. Current main 942dbee9592c2de775002c6f62354b5543d5fc4d is still deploying. Production LIVE SHA c17e4aaa12453821f3b414622852a31e9e20e735.
 FUNCTIONAL_COMPLETE=false
 OVERALL_COMPLETE=false
 See docs/platform/AIPIFY_AGENT_7_ACADEMY_STUDIO_PROGRESS_UPDATED_AT_YES_PACK.text

@@ -32,6 +32,13 @@ Ordinary code in this delivery:
   Raw SQL text is no longer sent to the client.
   Studio already treats a failed participants fetch as unavailable,
   not as a verified zero.
+  PR #1431 merged 13876fe03c3a1549ff0e4e9305779e2404024b72.
+  Current main 942dbee9592c2de775002c6f62354b5543d5fc4d is still deploying.
+  Production LIVE SHA c17e4aaa12453821f3b414622852a31e9e20e735 until both projects are Ready on current main.
+  Current Production aliases Ready:
+    aipify-platform Ready dpl_2mUBvHNTtU17cA2gbmuKqTPoMhqH alias https://app.aipify.ai
+    aipify-platform-iz5z Ready dpl_DUiNg5pENGGmx4Lb6NQmMKkMFjvb alias https://aipify.ai
+  Unauthenticated GET remains 401. Staging updated_at is still missing.
 
 Protected pack prepared, not applied:
   FORWARD supabase/candidates/20261221180000_academy_studio_progress_updated_at_v1.sql

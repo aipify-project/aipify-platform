@@ -14,7 +14,10 @@ ORDINARY_MERGE_SHA=1564b838aaf1d79ae2faa03132f53a1590542137
 ORDINARY_PR=https://github.com/aipify-project/aipify-platform/pull/1419
 ILLUSTRATION_RESTORE_PR=https://github.com/aipify-project/aipify-platform/pull/1421
 ILLUSTRATION_RESTORE_SHA=675dffb74
-CURRENT_MAIN_AT_CONTINUATION=76fc2d55d652ddcb110d15c1ff3e0b5064e13f57
+CURRENT_MAIN_AT_CONTINUATION=942dbee9592c2de775002c6f62354b5543d5fc4d
+PRODUCTION_LIVE_SHA=c17e4aaa12453821f3b414622852a31e9e20e735
+LIST_ERROR_CODE_PR=https://github.com/aipify-project/aipify-platform/pull/1431
+LIST_ERROR_CODE_MERGE_SHA=13876fe03c3a1549ff0e4e9305779e2404024b72
 
 Baseline at work start:
   origin/main 3974bd73d, later merged through 7c3a1ac49e61ee80f192ab65ec8dafbf312e86df
@@ -88,6 +91,7 @@ Readonly pre-apply VERIFY, reconfirmed 21.12.2026 after ordinary LIVE:
 
 Ordinary LIVE 21.12.2026:
   PR #1419 merged 1564b838aaf1d79ae2faa03132f53a1590542137
+  Historical Ready IDs at that merge, not current Production LIVE:
   aipify-platform Ready dpl_LSQtautvRuREniBCT6bmc6Aqb5ZG alias https://app.aipify.ai
   aipify-platform-iz5z Ready dpl_8n3ZhdixMf6acxwqKxkZVYPYW1Rw alias https://aipify.ai
   unauthenticated /api/academy-studio/overview 401
@@ -153,9 +157,12 @@ L19 PRODUCTION_AUTHENTICATED_READBACK
   /app/sales-partner/academy showed Sales Partner license required.
 L20 RELEASE_RUNTIME
   Ordinary layout LIVE via #1419. Illustration restore LIVE via #1421.
-  Current main at continuation 76fc2d55d652ddcb110d15c1ff3e0b5064e13f57.
-  aipify-platform Ready dpl_7QmsU44jDepeM7CKfVMWsDj4f8t9 alias https://app.aipify.ai
-  aipify-platform-iz5z Ready dpl_35fhNNwiL48LZbKWb6Wqn93iX3Xq alias https://aipify.ai
+  List error-code fail-close LIVE via #1431 merge 13876fe03c3a1549ff0e4e9305779e2404024b72.
+  Current main 942dbee9592c2de775002c6f62354b5543d5fc4d is still deploying.
+  Production LIVE SHA c17e4aaa12453821f3b414622852a31e9e20e735 until both projects are Ready on current main.
+  aipify-platform Ready dpl_2mUBvHNTtU17cA2gbmuKqTPoMhqH alias https://app.aipify.ai
+  aipify-platform-iz5z Ready dpl_DUiNg5pENGGmx4Lb6NQmMKkMFjvb alias https://aipify.ai
+  Unauthenticated participants and cover POST remain 401.
   Staging cover SQL applied. Production cover SQL unapplied.
   Progress updated_at pack prepared, not applied.
   Functional E2E remains unverified.
