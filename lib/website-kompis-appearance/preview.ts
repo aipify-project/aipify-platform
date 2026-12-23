@@ -16,8 +16,11 @@ export type WebsiteKompisAppearancePreview = {
   accentToken: WebsiteKompisAppearanceAccentToken;
   welcomeMessage: string | null;
   showBranding: boolean;
-  /** Preview is APP-local until Core publish pipeline exists. */
-  bindsPublicWidgetRuntime: false;
+  /**
+   * True after YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1 when APP/public
+   * share projectThemeTokensToCss via published theme DTO (still no draft leak).
+   */
+  bindsPublicWidgetRuntime: boolean;
   publicChainMutation: false;
 };
 

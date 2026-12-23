@@ -1,0 +1,81 @@
+# Sendt til Cursor
+AIPIFY_AGENT_1_THEME_RUNTIME_AND_CROSS_TENANT_EXECUTION_V12_YES_PACK
+Agent 1 | 2026-11-30 | PREPARED_ONLY (next gates)
+Fixture + public-chain YES from V12 WORK ORDER already consumed.
+This pack alone does NOT authorize further protected actions.
+SINGLE AGENT. purchaseCtaAllowed=false.
+
+========================================================================
+CONSUMED THIS ROUND (do not re-send as new authorization)
+========================================================================
+YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1 — EXECUTED · PASS · CLEANED
+YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_THEME_RUNTIME_V1 — EXECUTED (code) · VISUAL_QA_BLOCKED
+
+========================================================================
+NEXT — AUTH / VISUAL (owner SSO; no agent bypass)
+========================================================================
+Owner login Preview/Staging:
+  /app Appearance · Design Studio · Explore
+  Public embed Preview with verified domain + published theme
+Validate: all 10 themes · APP/public parity · mobile/desktop · contrast · reduced motion
+  · revoke fallback · Product of Aipify · chat regression
+
+========================================================================
+PRODUCTION (after visual evidence)
+========================================================================
+Environment: Production qbcqoixhrvhnuwphefvw
+Do NOT apply Staging subscriptions-safe twin.
+
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_SQL
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_v1.sql
+  SHA256: 2bc5ae5be3f52a97af70e6b8f305666d2698f4573e407a7e8abad365cc74f9c5
+YES_PRODUCTION_DESIGN_PACK_APPEARANCE_PER_SITE_GRANTS
+  File: docs/platform/sql-candidates/website_kompis_appearance_per_site_grants_v1.sql
+  SHA256: d10b548c392acf90bddd6606006d5961d6f8f32b388c75004bfef3e8a09963db
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_SQL
+  File: docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1.sql
+  SHA256: 54efc53292d217277fe27ab0a709608461defee5fbeb76f2fc8204055ed339b2
+YES_PRODUCTION_DESIGN_PACK_THEME_CORE_V1_RPCS
+  File: docs/platform/sql-candidates/website_kompis_appearance_theme_core_v1_rpcs.sql
+  SHA256: d0baade3e0a09db00585965c2d689bd9a019189253f56b687e15484775ec0920
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_WRITER_V1
+  File: docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_v1.sql
+  SHA256: de5e56ffb37892175ac4e5d6069b56f6c621dca5ddbc53d304ebec4833ede5e9
+YES_PRODUCTION_DESIGN_PACK_SITE_SCOPED_ENTITLEMENT_GRANTS
+  File: docs/platform/sql-candidates/admin_provision_design_pack_site_entitlement_grants_v1.sql
+  SHA256: 86601afb5c6ab8661137059f416d1d8aa38e21542ccb2764c3ee07c4cdb78fc6
+
+Order: appearance → grants → theme schema → theme RPCs → site writer → grants
+Separate: YES for protected-chain Production deploy/merge after green CI
+
+========================================================================
+STRIPE / CHECKOUT / PUBLISH
+========================================================================
+YES_DESIGN_PACK_STRIPE_TEST_BIND
+YES_DESIGN_PACK_FINANCIAL_TEST
+YES_DESIGN_PACK_STRIPE_BIND
+YES_DESIGN_PACK_CHECKOUT_LIVE
+YES_APPEARANCE_PUBLISH_LIVE
+Terms: 24900 NOK one_time ex VAT · per installation · Kompis Web required
+
+========================================================================
+SALES PARTNER (requires fixture reseed — org …0101 cleaned)
+========================================================================
+YES_STAGING_DESIGN_PACK_CROSS_TENANT_INSTALL_FIXTURE_V1
+  (re-seed if SP target needed — same SHA 950fa38d…)
+YES_STAGING_ADMIN_COMMERCIAL_LICENSE_GRANT_E2E_V1
+  organization_id: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeee0101
+  product: sales_partner_commercial · capacity 10 · admin_manual
+  reason: staging sales partner admin grant e2e v6
+  idempotency_key: sp-admin-grant-e2e-v6-0101
+YES_STAGING_ADMIN_COMMERCIAL_PROVISION_EXECUTE_V1
+
+========================================================================
+SCOPED DIFF HASHES (V12)
+========================================================================
+WebsiteKompisEmbedWidget.tsx  4362d44794bc02788049221d079d8713b94551589cd69f3c38e63dc7f3a7205e
+website-kompis.js (unchanged) 6222ac692ebb36b31ee11a540b2a8bf04b72667486180631e26cec32ad5e7d20
+appearance API route          712d77bbe42ce4f5088ae75e2509344eb76ef6e0913bc2aa8406c9687d6984de
+public-appearance-server.ts   acb7641434f62be16a77d5d4e245de8af32c1ddc4b837e75a9c6256002c97cfc
+
+END.

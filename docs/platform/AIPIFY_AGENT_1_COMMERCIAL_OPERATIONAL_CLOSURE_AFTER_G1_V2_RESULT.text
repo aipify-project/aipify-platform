@@ -88,7 +88,7 @@ R6 P1–P7 reconciliation (safe)
 
 R7 Release constraints
   No G2 · no new products · no P1-P4/B3/G1 reapply · no SQL apply · no Stripe · no email
-  Ordinary code contract updates + candidates prepared for merge this assignment
+  Ordinary code contract updates + candidates merged this assignment
 
 ========================================================================
 TESTS RUN (this assignment)
@@ -99,9 +99,18 @@ PASS v8-operational.test.ts (openYesId → site writer Staging token)
 PASS design-pack-v6.test.ts
 
 ========================================================================
+ORDINARY CODE RELEASE EVIDENCE
+========================================================================
+PR #736 merged → MERGE_SHA 46359957c4287f5cf6a7e38020b0ab9e1751ffd0
+Preview READY on feature HEAD da02cfd42 (both Vercel checks SUCCESS)
+Production READY on merge SHA:
+  aipify-platform: dpl_2jwFQh5MR6QDVWV7ocM88xLjsgZ6 READY
+  aipify-platform-iz5z: dpl_Bda27o4Ns1kdN4vKpCahaUt86mmz READY
+
+========================================================================
 NEXT ACTIONS (priority)
 ========================================================================
-1) Owner send Staging YES pack (appearance + site writer + harness) — see companion YES PACK
+1) Owner send Staging YES pack (appearance + site writer + harness) — see STAGING_YES_PACK
 2) Owner visual Edit company on app.aipify.ai (steps above)
 3) After Staging E2E green: Stripe bind YES then checkout YES
 4) Admin grant E2E YES only with exact synthetic org/product/capacity

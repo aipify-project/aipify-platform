@@ -242,8 +242,8 @@
       "path": "components/embed/WebsiteKompisEmbedWidget.tsx",
       "introducedBy": "c2757397576964709781b86c114a3518d7003786",
       "manifestSha256": "73585a579de9ee5127cb4b4c0cc258202eb7c37ddff243e8ae283325c1134863",
-      "observedSha256": "4aa343c10595a8d39eb06a3badd77ddf1001792cd9dae598dc11fb6806201f4e",
-      "reason": "PR #272 sends the page content locale with the ask and marks the reply bubble. The later manifest refresh did not record this hash."
+      "observedSha256": "4362d44794bc02788049221d079d8713b94551589cd69f3c38e63dc7f3a7205e",
+      "reason": "PR #272 sends the page content locale with the ask and marks the reply bubble. The later manifest refresh did not record this hash. V16 YES_WEBSITE_KOMPIS_PUBLIC_CHAIN_PREVIEW_BRANCH_OBSERVED_DRIFT_LEDGER_V15 updates observed hash to theme_core Preview branch EmbedWidget (commit 87be79098) for draft PR #752 build unblock only — not a freeze rebaseline, not Production merge."
     },
     {
       "path": "lib/marketing/website-kompis-public-answer-policy.ts",
