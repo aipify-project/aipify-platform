@@ -9,7 +9,8 @@ import {
   shouldUseTenantCommercialOwnerSurface,
 } from "@/lib/sales-partner-commercial-product/is-tenant-commercial-access";
 import { getSalesPartnerCommercialLabels } from "@/lib/sales-partner-commercial-product/labels";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import type { SellerAuthorizedCompany } from "@/lib/sales-partner-commercial-product/seller-company-nav";
 import { loadSellerMerchantCatalogForPanel } from "@/lib/sales-partner-commercial-product/seller-merchant-catalog-load";
 import { getLocale } from "@/lib/i18n/get-locale";
 import { getCustomerAppDictionaryForSplits } from "@/lib/i18n/get-dictionary";
@@ -85,7 +86,7 @@ function campaignLabels(tApp: (key: string) => string): CspCampaignLabels {
 }
 
 function merchantLinkRows(input: {
-  companies: Awaited<ReturnType<typeof loadSellerAuthorizedCompaniesForPanel>>;
+  companies: readonly SellerAuthorizedCompany[];
   catalog: Awaited<ReturnType<typeof loadSellerMerchantCatalogForPanel>>;
   generalLabel: string;
   unavailable: string;
@@ -149,8 +150,15 @@ export default async function SalesPartnerLinksPage() {
     const locale = await getLocale();
     const labels = await getSalesPartnerCommercialLabels(locale);
     const supabase = await createClient();
-    const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+    const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+    if (!companiesRead.ok) {
+      return renderSellerPageUnavailable();
+    }
+    const companies = companiesRead.companies;
     const catalog = await loadSellerMerchantCatalogForPanel({ supabase, companies });
+    if (!catalog.ok) {
+      return renderSellerPageUnavailable();
+    }
     const rows = merchantLinkRows({
       companies,
       catalog,
@@ -184,8 +192,15 @@ export default async function SalesPartnerLinksPage() {
   const appDict = await getCustomerAppDictionaryForSplits(locale, ["growthPartners"]);
   const tApp = createTranslator(appDict);
   const supabase = await createClient();
-  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+  const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+  if (!companiesRead.ok) {
+    return renderSellerPageUnavailable();
+  }
+  const companies = companiesRead.companies;
   const catalog = await loadSellerMerchantCatalogForPanel({ supabase, companies });
+  if (!catalog.ok) {
+    return renderSellerPageUnavailable();
+  }
 
   return renderAppSellerSection({
     titleKey: "linksTitle",

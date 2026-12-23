@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+function read(path: string): string {
+  return readFileSync(join(process.cwd(), path), "utf8");
+}
+
+const loader = read("lib/sales-partner-commercial-product/seller-authorized-companies-load.ts");
+assert.match(loader, /membership_status/);
+assert.match(loader, /readSellerAuthorizedCompaniesPayload/);
+assert.match(loader, /authorized_companies_projection_partial/);
+assert.match(loader, /merchant_membership_tables_unavailable/);
+assert.match(loader, /isActiveSellerAuthorizedCompany/);
+
+const products = read("app/app/sales-partner/products/page.tsx");
+assert.match(products, /readSellerAuthorizedCompaniesForPanel/);
+assert.match(products, /if \(!companiesRead\.ok\)/);
+assert.match(products, /if \(!merchantCatalog\.ok\)/);
+assert.doesNotMatch(products, /loadSellerAuthorizedCompaniesForPanel/);
+
+const links = read("app/app/sales-partner/links/page.tsx");
+assert.match(links, /readSellerAuthorizedCompaniesForPanel/);
+assert.match(links, /if \(!companiesRead\.ok\)/);
+assert.match(links, /if \(!catalog\.ok\)/);
+assert.doesNotMatch(links, /loadSellerAuthorizedCompaniesForPanel/);
+
+const access = read("lib/app-commerce/commercial-panel-access.ts");
+assert.match(access, /readSellerAuthorizedCompaniesForPanel/);
+assert.match(access, /seller_authorized_companies_temporarily_unavailable/);
+assert.match(access, /resolveMerchantSellerCompanyId/);
+
+const ledger = read("lib/sales-partner-commercial-product/seller-merchant-ledger-load.ts");
+assert.match(ledger, /readSellerAuthorizedCompaniesPayload/);
+assert.doesNotMatch(ledger, /mapSellerAuthorizedCompaniesPayload/);
+
+const materials = read("lib/sales-partner-commercial-product/seller-merchant-materials-load.ts");
+assert.match(materials, /readSellerAuthorizedCompaniesPayload/);
+
+console.log("seller-authorized-companies-truth.contract.test.ts: ok");

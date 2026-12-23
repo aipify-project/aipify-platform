@@ -24,6 +24,8 @@ export type SellerAuthorizedCompany = {
   /** Core program id for membership-scoped seller messages. */
   programId?: string | null;
   membershipId?: string | null;
+  /** Core membership status when returned. Missing status is treated as active. */
+  membershipStatus?: string | null;
 };
 
 export type SellerCompanyNavModel = {

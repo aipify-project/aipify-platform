@@ -7,7 +7,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createServiceRoleClient } from "@/lib/supabase/service-role";
-import { mapSellerAuthorizedCompaniesPayload } from "./seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesPayload } from "./seller-authorized-companies-load";
 
 export type SellerMerchantMaterialRow = {
   id: string;
@@ -39,7 +39,9 @@ async function loadAuthorizedCompanyIds(
 > {
   const { data, error } = await supabase.rpc("list_seller_authorized_companies");
   if (error) return { ok: false, reason: "unavailable" };
-  const companies = mapSellerAuthorizedCompaniesPayload(data);
+  const companiesRead = readSellerAuthorizedCompaniesPayload(data);
+  if (!companiesRead.ok) return { ok: false, reason: "unavailable" };
+  const companies = companiesRead.companies;
   if (companies.length === 0) return { ok: false, reason: "no_authorized_company" };
   return { ok: true, companyIds: companies.map((company) => company.companyId) };
 }

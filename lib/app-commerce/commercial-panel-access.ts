@@ -29,7 +29,7 @@ import {
 } from "@/lib/sales-partner-commercial-product/commercial-entitlement-state";
 import { getRequestAppOrganizationContext } from "@/lib/tenant/request-organization-context";
 import {
-  loadSellerAuthorizedCompaniesForPanel,
+  readSellerAuthorizedCompaniesForPanel,
   resolveMerchantSellerCompanyId,
 } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { resolveCommerceOrganizationId } from "./resolve-tenant";
@@ -456,7 +456,15 @@ const resolveCommercialPanelAccessCached = cache(
       if (commercialLane.mayOperate) authorizedSources.push("tenant_commercial");
 
       if (authorizedSources.length === 0) {
-        const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+        const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+        if (!companiesRead.ok) {
+          return {
+            kind: "unavailable",
+            reason: "seller_authorized_companies_temporarily_unavailable",
+            entitlementState: "TEMPORARILY_UNAVAILABLE",
+          };
+        }
+        const companies = companiesRead.companies;
         const { context } = await getRequestAppOrganizationContext();
         const selectedCompanyId =
           context.company_id ?? context.organization_id ?? commercialLane.organizationId;
