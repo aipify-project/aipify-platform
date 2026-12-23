@@ -1,0 +1,146 @@
+AIPIFY — PUBLIC HOMEPAGE PRODUCTION REGRESSION RECOVERY
+Date: 2026-12-06
+Agent: Agent 3
+Task: Critical Production regression verification (aipify.ai homepage server error)
+Status: RECOVERED
+OVERALL_COMPLETE: true
+
+================================================================================
+ROOT CAUSE
+================================================================================
+
+Failing class: Next.js App Router Server→Client serialization violation.
+
+PR #914 (71fd17d48, merged 2026-12-06T03:24:35Z) added `resolvePageTitle` as a
+function on `PlatformKompisAssistantLabels`. Public marketing layouts mount
+`PublicAipifyKompisMount` → `PlatformKompisAssistantMount` (Client Component) and
+pass `labels` as props.
+
+Functions cannot cross the RSC Client boundary. Production HTML serialized the
+function as a Flight reference and crashed the marketing layout (homepage and
+all public pages that mount public Kompis).
+
+Smoking gun (captured while LIVE was still broken):
+
+  HTTP/2 500 on https://aipify.ai/
+  Deploy: dpl_B8fqDJyW35Qd5PvvAEibqzMntB9G
+  Payload: "resolvePageTitle":"$1c"
+  Flight error: 1c:E{"digest":"227873439"}
+  Markers: __next_error__ present; owner-reported digest 3278923327 is the same
+  failure class (client/server digest surface can differ from Flight digest).
+
+Same failure observed on https://www.aipify.ai/ while that deploy was active.
+
+================================================================================
+CORRECTION
+================================================================================
+
+Already merged before this Agent 3 verification closed:
+
+  PR #916 — https://github.com/aipify-project/aipify-platform/pull/916
+  Commit: d593e3fd76e56a562d3e69f08e2697383275a148
+  Merge: ceda724fc2b79e2ce3636341bab8f1c232728a60 (2026-12-06T03:45:16Z)
+
+Fix: remove `resolvePageTitle` from serializable labels; resolve titles via
+client-safe helper `resolvePlatformKompisPageTitle()` in
+`PlatformKompisAssistantShell`.
+
+No automatic rollback. No SQL. No Stripe. No env changes. No Website Kompis
+Public Chain changes. No new infrastructure.
+
+This Agent 3 pass did not ship an additional code fix — Production had already
+received #916. Verification + evidence pack only.
+
+================================================================================
+FAILING vs RECOVERY DEPLOYMENTS
+================================================================================
+
+FAILING (observed ~04:31–04:01 CET window):
+  dpl_B8fqDJyW35Qd5PvvAEibqzMntB9G
+  HTTP 500 · resolvePageTitle · digest 227873439 · __next_error__
+
+RECOVERY (verified 2026-12-06 ~05:01 CET / 04:01 UTC):
+  dpl_9X75KBedDsKLG2NrisDuws3JkU2k
+  GitHub Production deployment environment: Production – aipify-platform-iz5z
+  SHA: ceda724fc2b79e2ce3636341bab8f1c232728a60 (#916 merge)
+  HTTP 200 · no digest · no resolvePageTitle · no __next_error__
+
+Vercel CLI runtime log pull was unavailable in this agent environment (no local
+vercel auth token). Evidence instead uses live HTTP headers, rendered HTML,
+GitHub deployment API, and PR #916 check statuses (Vercel SUCCESS on both
+aipify-platform and aipify-platform-iz5z).
+
+================================================================================
+VERIFIED PRODUCTION CONTENT (not HTTP-only)
+================================================================================
+
+Apex https://aipify.ai/
+  HTTP 200 · dpl_9X75KBedDsKLG2NrisDuws3JkU2k
+  Title: Aipify works for you | Buddy Web
+  Rendered copy present: hero, Pricing, Seller, Growth Partners, Buddy Web signup
+  Public Kompis mount: platform_premium present · no Flight crash
+
+www https://www.aipify.ai/
+  HTTP 200 · same deploy · same title · Kompis mount healthy
+
+Pricing https://aipify.ai/pricing
+  HTTP 200 · title Pricing & Business Packs · Kompis mount healthy
+
+Seller recruitment / registration
+  https://aipify.ai/growth-partners → 200
+    Title: Aipify Seller Program — Become an Aipify Seller
+    Application form fields present (full_name, email, phone_number, company_name, …)
+    Design tokens preserved (aipify-companion / #7C3AED)
+  Aliases 308 → /growth-partners then 200:
+    /start-selling · /sell-aipify · /become-a-partner
+  Related seller surfaces 200 + Kompis mount:
+    /sales-partner · /certified-sales-partner
+
+Other public
+  /get-started 200 · /companion 200 · /install 200 · /product 200
+  /contact 308 → /contact/support 200 (Kompis mount healthy)
+
+Public Kompis visibility
+  Confirmed on homepage, pricing, growth-partners, sales-partner, certified-sales-partner,
+  get-started, companion, install, product, contact/support via platform_premium /
+  public workspace mount signals and absence of layout Flight crash.
+
+Seven locales (cookie aipify-locale + html lang)
+  en → 200 · lang=en · Buddy Web · Kompis mount OK
+  no → 200 · lang=no · Kompis Web · Priser · growth-partners NO title OK
+  sv → 200 · lang=sv · Kompis Web · Priser
+  da → 200 · lang=da · Kompis Web · Priser
+  pl → 200 · lang=pl · Buddy Web
+  uk → 200 · lang=uk · Buddy Web
+  es → 200 · lang=es · Buddy Web
+  None of the seven returned digest / __next_error__ / resolvePageTitle.
+
+Approved public design
+  Homepage and growth-partners render approved marketing content (not error shell).
+  Companion purple / aipify design tokens present on recruitment form.
+  No redesign performed in this recovery.
+
+================================================================================
+CONSTRAINTS HONORED
+================================================================================
+
+- No automatic rollback
+- No SQL
+- No Stripe changes
+- No environment changes
+- No Website Kompis Public Chain changes
+- No new infrastructure
+
+================================================================================
+VERDICT
+================================================================================
+
+ROOT_CAUSE: Non-serializable labels.resolvePageTitle function from PR #914 crashed
+public Kompis Client mounts and took down marketing layout (homepage 500).
+
+RECOVERY: PR #916 removed the function prop; Production LIVE on
+dpl_9X75KBedDsKLG2NrisDuws3JkU2k (ceda724fc). Apex, www, pricing, seller
+recruitment/registration, public Kompis, and all seven locales verified with
+rendered content (not READY-only).
+
+STOP.
