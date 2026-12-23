@@ -17,7 +17,7 @@ import { MASTER_REGISTRY_CONTRACT_VERSION } from "@/lib/core/master-registry";
 
 {
   const gate = assertAgent1MasterRegistryContract();
-  assert.equal(gate.contractVersion, "1.0.0");
+  assert.equal(gate.contractVersion, "1.1.0");
   assert.equal(gate.workerActivationInM0, false);
   assert.equal(CONNECT_ROBOTS_ACTIVATED, false);
 }

@@ -19,7 +19,7 @@ import { assertAgent1MasterRegistryContract } from "./master-registry-orchestrat
 // Reuse sealed M0 consumer — do not reimplement.
 {
   const gate = assertAgent1MasterRegistryContract();
-  assert.equal(gate.contractVersion, "1.0.0");
+  assert.equal(gate.contractVersion, "1.1.0");
   assert.equal(gate.workerActivationInM0, false);
 }
 
