@@ -1,56 +1,54 @@
 AIPIFY — P0 CANONICAL PRODUCT REGISTER RESULT V1
 DATE: 2026-12-16
 AGENT: Agent 1
-BRANCH: agent1/p0-canonical-register-execution-v7
-ARTIFACT_COMMIT: 0981c88a7adc7825cf54f0ba05e0284f08dabfc5
 PRODUCTION_PROJECT: qbcqoixhrvhnuwphefvw
+ARTIFACT_COMMIT: 0981c88a7adc7825cf54f0ba05e0284f08dabfc5
+MERGE_COMMIT: cee4622a82b645a8e0425f30e45e8fc62206cfd0
+PR: https://github.com/aipify-project/aipify-platform/pull/1041 (MERGED)
 V7_OVERALL_COMPLETE: false
-STATUS: PRODUCTION_SQL_APPLIED_AND_VERIFIED · CODE_MERGE_PENDING_VERCEL_GREEN
+STATUS: PRODUCTION_SQL_APPLIED · CODE_MERGED · PRODUCTION_DEPLOY_READY · RENDERED_APP_QA_BLOCKED_LOGIN
 
-OWNER FINAL APPLY YES
+OWNER FINAL APPLY YES honored
   YES APPLY_P0_CANONICAL_REGISTER_EXECUTION_V7 ON PRODUCTION qbcqoixhrvhnuwphefvw
-  WITH HASHES IN AIPIFY_P0_CANONICAL_REGISTER_EXECUTION_V7.sha256.txt
-  Artifacts at commit 0981c88a7
+  WITH HASHES IN AIPIFY_P0_CANONICAL_REGISTER_EXECUTION_V7.sha256.txt @ 0981c88a7
 
-PRE-EXECUTION GATE
-  COMMIT_MATCH=OK (HEAD 0981c88a7)
-  HASHES_MATCH=OK (shasum -c + diff vs 0981c88a7 sha256.txt)
-  PROJECT=qbcqoixhrvhnuwphefvw
-  FORWARD/ROLLBACK/VERIFY present for all ops
-  Foundation benefits column already present → skip re-apply foundation
+PRE-EXECUTION
+  COMMIT_MATCH=OK · HASHES_MATCH=OK · PROJECT=qbcqoixhrvhnuwphefvw
+  Foundation benefits already present → skipped re-apply
+  Forward/rollback/verify artifacts present
 
-APPLY ORDER EXECUTED
-  1) production_p0_canonical_register_seed_v1.sql → register_eleven_expected_11=11
-  2) production_p0_storage_stripe_bind_v1.sql → storage_bound_prices_expected_12=12
-     (did NOT re-apply production_live_stripe_catalog_bind_v1; bind_51 remains 51)
-  3) production_p0_canonical_locale_content_v1.sql → approved_locale_rows_expected_77=77
-  4) production_p0_collective_app_publish_v1.sql
-     → app_published_expected_11=11
-     → sale_preserved_web_bedrift=2
-     → sale_unexpected_other=0
+PRODUCTION SQL APPLIED (ordered)
+  1 register seed → 11/11 identities
+  2 storage Stripe bind → 12/12 LIVE prices (purchasable=false)
+     51 commercial binds unchanged (not re-applied)
+  3 locale/media → 77/77 approved locales + logo/hero coalesce
+  4 collective APP publish → publish_app=11 · SALE only web+bedrift · unexpected sale=0
+  Voice preserved (publish_app=false)
+  Checkout fail-closed for new catalog prices (SP Starter month purchasable preserved from prior LIVE bind)
 
-CHANNEL / CHECKOUT
-  publish_app=true for all 11 owner keys
-  publish_sale=true only kompis_web + kompis_bedrift
-  aipify_voice preserved publish_app=false
-  Storage/variants purchasable=false
-  Sales Partner Starter month purchasable preserved true (prior LIVE bind; not reopened by this pack)
-  No new Stripe objects
+CONTENT VERIFY (Core — not row counts only)
+  NO titles: Kompis Web, Kompis Bedrift, Sales Partner, Design Pack, Booking, Utleie,
+             Lagring, FAQ/Product Space Pack, Ekstra domene/ansatt
+  Packages: Booking Solo→Enterprise capacity objects; Storage 5–250 GB; Web Standard/Pro
+  Prices match owner LIVE minor units; Stripe price IDs present; purchasable=false on those rows
+  Media: logo_path set on 11; hero on web/bedrift/design_pack
 
-CONTENT SAMPLE (Production Core)
-  kompis_web en/no: Buddy Web / Kompis Web + approved long description + 3 benefits + logo/hero
-  aipify_booking en/no: commercial titles/descriptions + 3 benefits
-  aipify_storage: 12 LIVE price IDs bound; amounts match owner manifest; purchasable=false
+CODE / DEPLOY
+  Fail-closed APP catalog when Core unavailable
+  Encrypt union narrowing for Shopify/Woo (typecheck unblock)
+  Both Vercel preview green → merged #1041
+  Production deploy SUCCESS on aipify-platform + aipify-platform-iz5z for cee4622a8
+  app.aipify.ai HTTP 200 (dpl_CT1JnU4BeymU5CDnj9KVDdyFu6sJ)
 
-CODE
-  Fail-closed catalog when Core channel unavailable (PR #1041)
-  Unrelated TS fail-closed encrypt narrowing fixed for Shopify/Woo vault routes
-    (blocked both Vercel projects on typecheck)
+AGENT 2
+  Main already includes #1043 Kompis Core catalog consume (load-app-catalog-for-ask +
+  resolveCustomerCatalogAgainstCoreApp). Same Core APP channel as Product Store.
 
-PENDING FOR V7_OVERALL_COMPLETE
-  - Both Vercel projects green on PR #1041
-  - Merge + Production READY
-  - Rendered APP / Seller / Kompis QA (not row-count only)
-  - Agent 2 confirmation on Kompis consume
+RENDERED QA
+  /app/explore redirects to login — authenticated store visual QA blocked in this session
+  (VISUAL_QA_BLOCKED). Owner login required to sign off rendered product cards/images/design.
+
+V7_OVERALL_COMPLETE remains false until authenticated rendered Production store QA
+confirms Platform→Core→APP→Seller→Kompis against live UI (not DB counts alone).
 
 END
