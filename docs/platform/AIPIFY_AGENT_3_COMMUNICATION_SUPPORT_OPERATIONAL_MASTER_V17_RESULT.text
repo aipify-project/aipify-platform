@@ -3,24 +3,25 @@ DATE: 2026-11-29
 REPO: aipify-project/aipify-platform
 WORKTREE: aipify-agent3-communication-support-operational-v17
 BRANCH: agent/communication-support-operational-master-v17-20261129
-BASELINE_AT_START: origin/main 3c76ecd1b (#668 V16 RESULT pin)
-NO SUBAGENTS · #584 NOT MERGED · No SQL applied this order
+HEAD_COMMIT: 6045d4f09dd447b818ee9e65ac047246d4aa6f78
+NO SUBAGENTS · #584 NOT MERGED · No SQL applied this order · COMPLETE=false
 
 ══════════════════════════════════════════════════════════════════
 0 — LIVE STATE RECONCILIATION (supersedes stale V16 blockers)
 ══════════════════════════════════════════════════════════════════
-Production qbcqoixhrvhnuwphefvw (read-only 2026-11-29):
+Production qbcqoixhrvhnuwphefvw (read-only 2026-11-29 post-#671):
   submit_voc_feedback uses_app_resolve=true, uses_presence_tenant=false
   → Agent 2 F1 LIVE — do NOT reapply 7e789faa… / do NOT apply f5a68ff8…
   feedback_rows=0 → zero rows alone ≠ persist failure (no authorized E2E write yet)
-  admin_reply_* columns ABSENT
+  admin_reply_* columns ABSENT; has_reply_customer_action=false
 Commercial / TCM (not stale zero-license assumption):
-  sales_partner_program_licenses=1
+  sales_partner_program_licenses=1 (starter, active, paid_subscription, capacity=10)
   sales_partner_paid_license_activations=1
-  sales_partner_programs=1
+  sales_partner_programs=1 (program_key=tenant_sales_partner_program, kind=tenant_commercial, active=true)
   sales_partner_program_memberships=1
   tcm_program_messages=0
-  Agent 1 owns module/fulfillment reconciliation; Agent 3 does not invent module rows
+  tenant_modules sales_partner_commercial rows=0 (Agent 4 observation confirmed; Agent 1 owns module reconciliation)
+  Agent 3 does not invent module rows or alter license/program
 
 Reply SQL conflict resolution (canonical ONE path):
   SCHEMA (Agent 2 V18-F2): docs/platform/sql-candidates/voc_feedback_admin_reply_text_v1.sql
@@ -28,13 +29,15 @@ Reply SQL conflict resolution (canonical ONE path):
   RPC (Agent 3 V17): docs/sql-candidates/YES_REQUIRED_voc_feedback_reply_customer_rpc_v17.sql
     SHA256 b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765
     action reply_customer; updates _voc273_build_feedback_row + record_voc_feedback_action
-  SUPERSEDED: docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql (8878a263…)
+  SUPERSEDED file (do not apply): docs/sql-candidates/YES_REQUIRED_voc_feedback_admin_reply_v16.sql
+    Current file SHA256 1f15ec90198534a17a4e3bf83db34e46c83a5c1b2d28e258c6b4131508ab9d79
+    (header rewrite; original pre-supersede content hash was 8878a263aeede87af3274a425231d4c0c8c861f71239e75cd7fab68e69830c2a)
   Never apply V16 + V18-F2 together.
 
 ══════════════════════════════════════════════════════════════════
 1 — VoC COMPLETE CHAIN
 ══════════════════════════════════════════════════════════════════
-CODE this PR:
+CODE LIVE via #671:
   Platform reply UI (wants_response) → POST feedback-actions → reply_customer
   Hardened feedback-actions (auth, validation, no-store)
   reply-notification-contract aligned to reply_customer + V18-F2/V17 hashes
@@ -43,7 +46,7 @@ CODE this PR:
 STATUS:
   F1 Core persist path     | LIVE (not E2E_VERIFIED)
   Reply schema+RPC         | BLOCKED on YES (V18-F2 then V17 RPC)
-  Platform reply UX        | CODE_READY → LIVE after merge (shows unavailable until RPC)
+  Platform reply UX        | LIVE (shows unavailable until RPC)
   APP history DTO          | READY (Agent 2 already parses admin_reply_*)
   E2E                      | E2E_BLOCKED — needs owner YES + authorized sessions
   COMPLETE                 | false
@@ -68,43 +71,66 @@ STATUS: LIVE (preview/draft) | OPERATIONAL send=false | COMPLETE=false
 Consumes Agent 1 /api/payment-provider-health/overview when available;
 maps Stripe card → fulfillment signal; canonical vs legacy webhook URL retained.
 No credential/endpoint mutation. Direct fulfillment ≠ webhook success.
+Fixture HealthStatus uses warning (not degraded) — typecheck green.
 
 STATUS: LIVE honesty improved | Stripe OPERATIONAL only if Agent 1 signal proves it
 
 ══════════════════════════════════════════════════════════════════
 4 — TCM / SUPPORT
 ══════════════════════════════════════════════════════════════════
-#645 preserved. Writer true — not replayed. Paid license/program evidence exists (counts above).
+#645 preserved. Writer TENANT_SELLER_MESSAGES_CORE_APPLIED=true — not replayed.
+Paid license/program evidence exists (counts above). Module sales_partner_commercial MISSING — Agent 1.
 tcm_messages=0 — authorized E2E write still requires exact YES (no mass send).
 CSP plane untouched. Attachments remain disabled (prior proposal SHA verify before any YES).
 
-STATUS: INTEGRATION_READY for authorized TCM E2E | E2E_VERIFIED=false
+STATUS: INTEGRATION_READY for license/program | MODULE_GAP Agent 1 | E2E_VERIFIED=false
 
 ══════════════════════════════════════════════════════════════════
 5 — SKILLS / SEO
 ══════════════════════════════════════════════════════════════════
-Skills inventory from V16 retained. Agent 2 owns marketplace hide.
-SEO/GA credentials: no new properties; Kompis public chain untouched.
+skills-runtime-inventory (+test) PASS — Agent 2 owns marketplace hide for guardians.
+SEO/GA credentials: no new properties this order; Kompis public chain untouched.
+GA4 Data API / Search Console access: not claimed (credentials may remain blocked).
+
+STATUS: CODE inventory LIVE | hide/redirect recommendations → Agent 2 | SEO untouched this order
 
 ══════════════════════════════════════════════════════════════════
 TESTS
 ══════════════════════════════════════════════════════════════════
-PASS tsx reply-notification-contract.test.ts
-PASS tsx payment-health-to-system-status.test.ts
-PASS tsx system-health-contract.test.ts
+PASS tsx lib/platform/payment-health-to-system-status.test.ts
+PASS tsx lib/platform/skills-runtime-inventory.test.ts
+PASS tsx lib/platform/system-health-contract.test.ts
+PASS tsx lib/voice-of-the-customer/reply-notification-contract.test.ts
+Preview builds READY after HealthStatus fixture fix.
 
 ══════════════════════════════════════════════════════════════════
 PR / MERGE / DEPLOY
 ══════════════════════════════════════════════════════════════════
-PR: (fill)
-MERGE_SHA: (fill)
-PRODUCTION_READY: (fill both; ancestry must include MERGE_SHA)
+PR: https://github.com/aipify-project/aipify-platform/pull/671 MERGED
+MERGE_SHA: 7ad5c01750b5ecb96fd0beee609d1ed35f16aec6
+HEAD_IN_ANCESTRY: 6045d4f09dd447b818ee9e65ac047246d4aa6f78 (parent of merge)
+PRODUCTION aipify-platform:     dpl_9Fc3J6KSMwFN9MhSbKbwoRVP7VLd READY (main 7ad5c017; app.aipify.ai)
+PRODUCTION aipify-platform-iz5z: dpl_3iMyHQ5GprpK7gkzoUowU5oc5Zhd READY (main 7ad5c017; aipify.ai / www)
+
+══════════════════════════════════════════════════════════════════
+TRACK MATRIX
+══════════════════════════════════════════════════════════════════
+VoC F1 persist              | LIVE | Core submit_voc_feedback | Agent 2 E2E with owner session
+VoC reply schema+RPC        | CODE_READY / BLOCKED YES | V18-F2 then V17 RPC | Owner YES
+VoC Platform UX             | LIVE | #671 | Unavailable until RPC YES
+Systemstatus payment map    | LIVE | payment-health-to-system-status | Agent 1 health honesty
+Global Communication Center | LIVE preview | #662 | Transport YES separate
+TCM commercial messaging    | INTEGRATION_READY | license+program live; module missing | Agent 1 module; TCM E2E YES
+Skills inventory            | LIVE inventory | skills-runtime-inventory | Agent 2 hide
+SEO/analytics               | UNTOUCHED this order | — | Verify GA4 creds separately
+COMPLETE                    | false | E2E evidence missing
 
 ══════════════════════════════════════════════════════════════════
 REMAINING DECISIONS
 ══════════════════════════════════════════════════════════════════
-1) YES V18-F2 schema 3107403072… (Agent 2 / coordinated) if columns still absent
-2) YES Agent 3 V17 reply_customer RPC d34f7395… (after or with F2; idempotent columns)
+1) YES V18-F2 schema 3107403072bb247da33a00ba486acae62e9dbeec63b7536657597ea5134255a2 (if columns still absent)
+2) YES Agent 3 V17 reply_customer RPC b2a09b5db2d98b3c707f58db72eb3ec4cd36f0ce268a0ad7d1c5533141139765
 3) YES TCM E2E one thread (tenant/seller from existing paid program; cleanup plan)
 4) Email transport YES with exact recipient — still OFF
-5) Do NOT reapply F1; do NOT apply superseded V16 8878a263…
+5) Do NOT reapply F1; do NOT apply superseded V16
+6) Agent 1: reconcile sales_partner_commercial tenant_modules for paid tenant (Agent 3 will not invent)
