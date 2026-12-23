@@ -1,0 +1,154 @@
+{
+  "status": "PRODUCTION_APPLY_PASS",
+  "target": "qbcqoixhrvhnuwphefvw",
+  "artifact_commit": "82f426d37d6bc5f32c65978301aab1c7540988b5",
+  "forward_sha256": "93f6700ce0cc240f7630ed47057dde40023f5230049702f99dc5002ec2e4d911",
+  "token": "YES_FINANCE_CENTER_SYNTHETIC_SETTLEMENT_ALERT_CLEANUP_PRODUCTION_APPLY_V1_20261205",
+  "before": {
+    "counts": {
+      "alerts_match": 4,
+      "alerts_total": 4,
+      "settlements_match": 6,
+      "settlements_total": 6,
+      "pending_synthetic_nok": 140200,
+      "alerts_archive_regclass": null,
+      "settlements_archive_regclass": null,
+      "archive_settlements_batch": 0,
+      "archive_alerts_batch": 0
+    },
+    "preserve": {
+      "spa": [
+        {
+          "id": "4909e782-469a-4cfb-9c3c-6799ce9370d2",
+          "license_level_key": "starter",
+          "payment_ref_prefix": "evt_1UhA4zJYPkrdM6"
+        }
+      ],
+      "spa_total": 1,
+      "stripe_499": [
+        {
+          "id": "3e9eeb1b-4423-4380-8993-690d96ee4515",
+          "event_type": "payment_succeeded",
+          "provider_event_prefix": "evt_1UhA4zJYPkrdM6"
+        }
+      ],
+      "invoice_eur299": [
+        {
+          "id": "5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf",
+          "amount": "299.00",
+          "status": "paid",
+          "currency": "EUR",
+          "invoice_number": "AIP-INV-000001"
+        }
+      ],
+      "invoices_total": 1,
+      "payment_events_total": 3
+    },
+    "alerts_match": [
+      {
+        "id": "cd2775fa-bbf2-4ce9-8542-2123934e4ea9",
+        "title": "DNB Invoice channel active"
+      },
+      {
+        "id": "7676b9b8-25bb-48a9-a7eb-2cf462c1a9ed",
+        "title": "Klarna settlement delay"
+      },
+      {
+        "id": "f6e3707f-f0ca-414d-bae3-f3aecdb0cb48",
+        "title": "Stripe operational"
+      },
+      {
+        "id": "e0d1dc40-dae4-4022-917c-bb82c754d93d",
+        "title": "Vipps webhooks receiving"
+      }
+    ],
+    "settlements_match": [
+      {
+        "id": "55c2c960-088a-4115-b511-28a7746c956d",
+        "amount": "95000.00",
+        "status": "pending",
+        "reference": "DNB-SETTLE-TODAY"
+      },
+      {
+        "id": "211e5011-c0a7-48b3-88ca-86f8c90fca2f",
+        "amount": "1200.00",
+        "status": "failed",
+        "reference": "KLARNA-SETTLE-FAILED"
+      },
+      {
+        "id": "9d6aefe9-0ac9-4ac7-a7ac-07217c783675",
+        "amount": "45200.00",
+        "status": "pending",
+        "reference": "KLARNA-SETTLE-TODAY"
+      },
+      {
+        "id": "90ace4f6-60b7-44e9-934c-76ad23f7d1e4",
+        "amount": "128450.00",
+        "status": "completed",
+        "reference": "STRIPE-SETTLE-TODAY"
+      },
+      {
+        "id": "54fff35a-b90f-4bf9-9b4b-890bb2c26437",
+        "amount": "118200.00",
+        "status": "completed",
+        "reference": "STRIPE-SETTLE-YDAY"
+      },
+      {
+        "id": "a60686f2-9be4-4386-8cb8-b6accf417ffb",
+        "amount": "28300.00",
+        "status": "completed",
+        "reference": "VIPPS-SETTLE-TODAY"
+      }
+    ]
+  },
+  "after": {
+    "counts": {
+      "alerts_match": 0,
+      "alerts_total": 0,
+      "settlements_match": 0,
+      "settlements_total": 0,
+      "pending_synthetic_nok": 0,
+      "alerts_archive_regclass": "payment_operations_alerts_archive",
+      "settlements_archive_regclass": "payment_operations_settlements_archive",
+      "archive_settlements_batch": 6,
+      "archive_alerts_batch": 4
+    },
+    "preserve": {
+      "spa": [
+        {
+          "id": "4909e782-469a-4cfb-9c3c-6799ce9370d2",
+          "license_level_key": "starter",
+          "payment_ref_prefix": "evt_1UhA4zJYPkrdM6"
+        }
+      ],
+      "spa_total": 1,
+      "stripe_499": [
+        {
+          "id": "3e9eeb1b-4423-4380-8993-690d96ee4515",
+          "event_type": "payment_succeeded",
+          "provider_event_prefix": "evt_1UhA4zJYPkrdM6"
+        }
+      ],
+      "invoice_eur299": [
+        {
+          "id": "5ddc5fbb-17ee-44c3-a881-1a8f8d5f8ccf",
+          "amount": "299.00",
+          "status": "paid",
+          "currency": "EUR",
+          "invoice_number": "AIP-INV-000001"
+        }
+      ],
+      "invoices_total": 1,
+      "payment_events_total": 3
+    },
+    "alerts_match": [],
+    "settlements_match": []
+  },
+  "expected": {
+    "settlements_match": "6->0",
+    "alerts_match": "4->0",
+    "archive_settlements": "0->6",
+    "archive_alerts": "0->4",
+    "pending_synthetic_nok": "140200->0"
+  }
+}
