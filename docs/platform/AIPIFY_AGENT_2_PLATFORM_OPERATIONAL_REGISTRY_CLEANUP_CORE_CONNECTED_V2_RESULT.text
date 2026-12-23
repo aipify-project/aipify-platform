@@ -46,13 +46,13 @@ Staging unused fixture cleanup and lifecycle writer are applied under YES_STAGIN
 Staging recheck after Production deploy: unused fixture slugs remain absent, lifecycle writer present, free auth without company membership still user_not_provisioned, unused fixture restored to active, auth users still 47.
 Production lifecycle, success, and registry candidates are applied under YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_V1.
 Production recategorize V2 is applied under YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_FOLLOWUP_V1. AIP-000003 is internal and the immutable trigger is enabled.
-Unchanged cleanup V2 failed closed on immutable trust audit rows left by earlier fixture lifecycle checks. Unchanged cleanup V3 failed closed on cascade lock exhaustion. Eight unused customer targets and the leftover identity remain. Three suspended seller relations remain.
+Unchanged cleanup V2 failed closed on immutable trust audit rows left by earlier fixture lifecycle checks. Unchanged cleanup V3 failed closed on cascade lock exhaustion. Leftover-priority cleanup V4 YES was granted and stopped before delete because the live leftover auth/session set changed. Eight unused customer targets and the leftover identity remain. Three suspended seller relations remain.
 Live Production registry summary remains total=3, active=1, new_30d=2, requires_attention=2. Archive payload now includes cancelled rows.
 Agent 3 free-customer writer remains unapplied on both Cores.
 
 14-row matrix
 01 IDENTITY_GRAPH_RECONCILED — PARTIAL. Users tab and registration source are LIVE unauthenticated; authenticated identity graph not owner-verified.
-02 DELETED_TEST_SELLER_CLEANUP_VERIFIED — PARTIAL. Leftover auth has no current CSP cert/attempt; leftover auth/company still present because cleanup V3 failed closed. Remaining cert belongs to a different suspended partner. Clean registration is not ready.
+02 DELETED_TEST_SELLER_CLEANUP_VERIFIED — PARTIAL. Leftover auth has no current CSP cert/attempt; leftover auth/company still present because leftover-priority cleanup V4 stopped before delete. Remaining cert belongs to a different suspended partner. Clean registration is not ready.
 03 CUSTOMER_TEST_FIXTURE_CLEANUP_VERIFIED — PARTIAL. Staging unused fixtures deleted. Production Academy fixtures still present. Ordinary list classification is LIVE in code; Core payload still includes Academy rows until cleanup V4 YES.
 04 SELLER_REGISTER_TOTAL_FILTER_SEARCH_PASS — PARTIAL. Root-cause filter fix is LIVE. Authenticated seller register journey not owner-verified.
 05 SELLER_CERTIFICATION_COUNTERS_CONSISTENT — PARTIAL. Fallback removed in LIVE code. Remaining cert/attempt still counted from a suspended partner until identity decision/cleanup.
@@ -60,14 +60,14 @@ Agent 3 free-customer writer remains unapplied on both Cores.
 07 CUSTOMER_PROFILE_EDIT_PERSIST_PASS — BLOCKED. Authenticated Production edit/save/reload not verified.
 08 CUSTOMER_SUSPEND_REACTIVATE_PASS — PARTIAL. Staging and Production Super Admin persist/restore verified on unused fixtures. Authenticated Platform UI journey not owner-verified.
 09 SELLER_SUSPEND_REACTIVATE_PASS — BLOCKED. Existing seller suspend path not re-verified in this pass.
-10 ARCHIVE_RESTORE_DELETE_GUARD_PASS — PARTIAL. Staging unused delete verified. Production Archive payload is applied. Production recategorize V2 is applied. Production cleanup V3 failed closed. Cleanup V4 YES is required.
+10 ARCHIVE_RESTORE_DELETE_GUARD_PASS — PARTIAL. Staging unused delete verified. Production Archive payload is applied. Production recategorize V2 is applied. Production cleanup V3 failed closed. Leftover-priority cleanup V4 stopped before delete after the live leftover auth/session set changed.
 11 LICENSE_CUSTOMER_REGISTRATION_PARITY_PASS — BLOCKED. Agent 3 free-customer writer absent on Core. Free accounts without company currently stay personal.
 12 GLOBAL_STATUS_SOURCE_FUNCTIONAL_PASS — PARTIAL. Labels are LIVE. Presence writers remain unactivated; visitors stay unmeasured when GA4 is unavailable.
 13 ADMIN_UI_LANGUAGE_DESIGN_FUNCTIONAL_PASS — PARTIAL. Locale short labels are LIVE. Authenticated desktop/mobile admin journey not verified.
 14 TENANT_SECURITY_AUDIT_PASS — PARTIAL. Staging support deny and suspended APP deny verified. Production lifecycle writer is applied; paying customer APP remains ready; free auth remains personal. Authenticated tenant journey not owner-verified.
 
 OPEN
-1. Owner YES for Production cleanup V4 that expands unused fixture row IDs, deletes those child rows leaf-first in replica-role batches, and then deletes the unused customers and leftover identity.
+1. New exact YES for a changed leftover-priority Production cleanup after the live leftover auth/session set changed during V4 apply. Do not delete the new my-company-17 registration. Unrelated Academy/P0 fixtures stay until a later unused-fixture cleanup.
 2. Agent 3 free-customer writer/license and published APP content YES.
 3. Authenticated Production E2E and owner E2E.
 4. Next owner registration after leftover identity deletion, with no inherited memberships, certificates, or workspaces.

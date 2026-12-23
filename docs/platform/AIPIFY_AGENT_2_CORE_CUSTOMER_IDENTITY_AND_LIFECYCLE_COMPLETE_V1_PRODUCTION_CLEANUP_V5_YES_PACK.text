@@ -1,0 +1,165 @@
+AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V5_YES_PACK
+Owner: Agent 2
+Date: 20.12.2026
+This pack is the only current Production leftover-priority cleanup approval request.
+It is not authorized until the owner grants the YES token below.
+YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V4 does not cover this leftover set, V5 state, leftover Auth lock, or this deletion manifest.
+YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V5 does not cover these changed safety-closure artifacts.
+This safety-closure follow-up did not write Production. Stopped V4 state remains.
+
+Environment: Production Core qbcqoixhrvhnuwphefvw
+
+Prior leftover-priority V4 apply committed prepare, seed, and expand only. Jobs were not built. No leftover customer, company, user, auth, or dependent row was deleted. During expansion the leftover identity signed in at 2026-12-20T03:06:59Z. Extra leftover session eb4df46a-8244-4683-9649-8daa9b3114e7 and refresh token 9289 appeared. Apply stopped before delete. Later recheck found the five approved leftover sessions, fifteen approved leftover refresh tokens, five approved leftover MFA claims, and those two extra rows all absent. Leftover flow_state is now 5, including 5b767e95-2682-48e0-844e-260c7bf831e3. auth.audit_log_entries currently contains 0 rows, so the disappearance cause is unknown. This pack does not restore those vanished auth rows.
+
+A later separate auth identity 3ed275a4-37e5-4d28-973f-5fe93979326e, company 6f8b5dac-5ea4-4846-86c9-9eb3b20c4a86 slug my-company-17, and user aa609aba-673d-4f2d-89b9-8ce247966019 were created after the stop and are excluded. They must be preserved.
+
+Commit with candidates, manifest, and RESULT: 8b975ca48954d524aa38a35fd5de5cec54bf6441
+Direct files:
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_prepare.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_seed_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_expand_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_ref_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_freeze_manifest.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_drift_check.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_auth_lock.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_auth_unlock.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_build_jobs.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_delete_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_parent_recheck_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_finalize.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_orphan_recheck_batch.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_orphan_check.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_drop_state.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/sql-candidates/production_unused_test_account_cleanup_v5.recovery.sql
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V5_DELETION_MANIFEST.text
+https://github.com/aipify-project/aipify-platform/blob/8b975ca48954d524aa38a35fd5de5cec54bf6441/docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_RESULT.text
+
+Apply order after a later exact YES only:
+1. Take a fresh complete Production backup, including separate auth schema and auth data dumps. The 2026-12-20T04:11:01Z reconcile backup is evidence, not the apply backup.
+2. Recheck leftover IDs, the 48 approved primary keys, excluded new identity, preserved customers, seller relations, financial history, origin role, and exact V4 stop-state.
+3. Prepare V5 state from the preserved V4 stop-state. Do not drop or reuse stale V4 ID/job state.
+4. Repeat seed batches until scoped_seeded = true.
+5. Repeat expand batches until remaining_to_expand = 0, then one closing expand call.
+6. Repeat reference batches until refs_seeded = true.
+7. If unused IDs grew, return to step 5. Continue until fixed_point = true after a zero-add expand pass and a zero-add reference pass.
+8. Freeze the expanded leftover primary keys against the approved 48-row manifest. Extra leftover IDs discovered after approval fail closed. Do not expand the approved set.
+9. Run the drift check. Simulated or live leftover session/flow_state drift stops apply.
+10. Apply leftover-only Auth lock: lock leftover auth for update, snapshot banned_until, ban leftover auth only, and require leftover sessions/refresh/MFA to remain 0. Do not delete leftover sessions, refresh tokens, or MFA claims. Do not pause Auth globally. Do not change the excluded new identity. A new leftover session, refresh token, or MFA claim stops and rolls back the lock.
+11. Run the drift check again, then build exact primary-key delete jobs.
+12. Before each delete batch, run the drift check. Delete unused child rows by exact primary key on origin role until remaining_to_clean = 0.
+13. Repeat parent recheck batches until parent_rechecked = true. Recheck both leftover companies and leftover customer, organization, user, auth, growth-partner, and exclusive references against the mapped foreign-key and reference catalog. A new leftover parent dependency stops apply.
+14. Run the drift check, then finalize leftover parent and auth deletes. Finalize locks leftover auth, leftover user, leftover customer, leftover organization, and both leftover companies for update before the session-local replica parent deletes.
+15. Repeat orphan recheck batches until orphan_rechecked = true. Any remaining leftover ID reference stops apply.
+16. Run the read-only orphan check.
+17. Drop V5 state tables and preserved V4 stop-evidence tables only after leftover gone, orphan recheck complete, and new identity present.
+
+If apply stops after the leftover Auth lock and before leftover auth deletion, run auth_unlock to restore the snapshotted leftover banned_until. Auth lock does not delete leftover sessions or refresh tokens.
+If apply stops after unused rows were deleted, recover by targeted reinsert of the exact snapshotted leftover primary keys from the fresh pre-apply backup. Omit generated columns on reinsert. Do not restore all of Production over later legitimate writes, including my-company-17.
+Each committed seed/expand/ref/delete/recheck batch is recorded in V5 state. A stopped apply leaves that state as evidence until recovery or completed verify.
+
+YES token requested: YES_PRODUCTION_CORE_CUSTOMER_IDENTITY_LIFECYCLE_CLEANUP_V5_SAFETY_CLOSURE
+
+Review evidence
+- Production recheck after this safety closure remains: customers 11, auth users 19, company users 14, companies 26, seller relations 3, invoices 1, subscriptions 2. Leftover identity remains unbanned. Leftover sessions 0. Leftover refresh tokens 0. Leftover MFA claims 0. Leftover flow_state 5. All 48 approved primary keys present. New identity present. V4 unused IDs 74. V4 jobs 0. V5 state absent. session_replication_role origin. Trust audit immutable trigger enabled.
+- Stopped V4 meta remains scoped_seeded true, refs_seeded false, fixed_point false, jobs_built false, last_id_count 74, expand_pass 3, unexpanded foreign keys 1086, unseeded reference columns 398.
+- Leftover IDs remain auth f010df47-705d-4fd8-84b7-8e4d91f33dae, company 77bdb851-a213-4b4a-9426-9fdfbe8c1321, user b08f60f9-320b-42e3-aecc-42fc24a2c797, cancelled AIP-000048 customer/org 23406714-a07e-46df-a465-7e62c4134bfc / company 91c82947-3e29-4bd1-b9fb-78203e9eab9e, growth-partner profile 3c167b59-06ac-4435-87f9-91aa9db78903 / application SEL-3C167B59, certification_required.
+- Current leftover-priority deletion manifest: 16 tables / 48 rows. Exact primary keys are in the deletion manifest file. Manifest SHA256 is unchanged.
+- Diff against the stopped 72-row V4 manifest: unchanged 47; added leftover flow_state 5b767e95-2682-48e0-844e-260c7bf831e3; removed 25 vanished leftover auth dependent rows:
+  auth.sessions bb5aa470-5438-4124-a502-1c07a47903db, 6555347c-9a22-485d-96e9-16d2117c1e5a, c5179fd2-e894-47c1-9e4a-131c6ab7fb5e, ac59414e-fb71-4d11-91b8-af2f26471b86, 9c47d7e7-7a88-445a-a2bb-f26e9f17630a
+  auth.refresh_tokens 8982, 9285, 9286, 9190, 8894, 8900, 8987, 9040, 9153, 9237, 8991, 9076, 9036, 9031, 9037
+  auth.mfa_amr_claims 4e5367a1-4829-40b8-b234-bba62d58fd41, a9275d84-9a53-43d1-b536-88074976f4c1, 9db2fae4-645c-4981-b6bf-977bf402421c, 78bba546-7d53-43eb-aab1-e5f6988d4b9c, 17a18e5f-cb8f-4f05-b2fe-b863739a46ea
+- The added flow_state row is bound to leftover auth. The two leftover-exclusive growth-partner link-audit rows remain exclusive via leftover actor_auth_user_id with profile_id null. The five Kompis usage rows remain bound to leftover actor_id with organization_id null.
+- No preserved customer, shared seller identity, entitlement, invoice, subscription, certification, or preserved trust audit row is in the leftover-priority set.
+- Excluded new identity has 0 leftover relations, 0 customer rows, 0 organization rows, 0 CSP profiles, 0 growth-partner profiles, and 0 platform-admin rows. Email does not overlap leftover identity.
+- Logout alone is not the concurrency control. Auth-service login/refresh/MFA/flow_state writes and leftover-bound server writers are covered by leftover-only Auth lock plus fail-closed drift checks. Any later leftover session, refresh token, MFA claim, vanished approved primary key, extra leftover flow_state row, or missing new identity stops apply. The approved set is not expanded during apply. Auth lock has no window that deletes a new leftover session, refresh token, or MFA claim: those rows are counted before the ban and again after the ban, and any count other than 0 rolls back the lock.
+- No repository apply driver performs the mapped parent/orphan recheck. Parent recheck uses the mapped V5 foreign-key catalog for leftover parents customers, organizations, companies, users, growth_partner_app_profiles, and auth.users, plus all mapped reference columns. Finalize requires parent_rechecked and then locks leftover auth, leftover user, leftover customer, leftover organization, and both leftover companies for update. Orphan recheck uses the same mapped catalog after parent deletes. A new mapped dependency found before parent delete stops apply. A new mapped dependency found after parent delete stops apply at orphan recheck; recovery is targeted leftover reinsert.
+- Staging is not representative: 308 foreign keys, 21 public-to-auth foreign keys, no kompis_ai_usage_events, leftover auth absent, V4 state absent.
+- Reconcile logical backup completed 2026-12-20T04:11:01Z. Isolated restore returned customers 11, auth users 19, leftover and new identity present, V4 unused IDs 74, V4 jobs 0, public+auth foreign keys 7606, origin.
+- Prior isolated V5 apply reached fixed_point unused_ids 48, froze the approved set, failed closed on a simulated leftover session and a simulated leftover flow_state row, applied leftover Auth lock on the isolated DB only, deleted the 48-row set, and finalized leftover gone, customers 10, auth users 18, seller relations 3, new identity preserved, unrelated fixtures 7. Isolated targeted recovery reinserted the snapshotted leftover rows and preserved a concurrent new-identity session.
+- Targeted isolated safety regression restored that same backup. Freeze matched 48/48. After drift check, a simulated leftover session between drift and auth_lock failed closed. The simulated session remained, leftover auth stayed unbanned, auth_locked stayed false, and the excluded new identity stayed unbanned. After the simulated session was removed, leftover Auth lock applied on the isolated DB only, child deletes completed, a simulated leftover Kompis actor_id reference failed closed at parent recheck before parent_rechecked and before parent deletes, and after that simulated row was removed parent recheck completed. Finalize then removed leftover parents. Orphan recheck completed. Orphan check returned leftover auth 0, leftover customer 0, leftover organization 0, leftover companies 0, leftover user 0, leftover growth-partner 0, new identity present, preserved customers 3, unrelated fixtures 7, seller relations 3, invoices 1, subscriptions 2, origin. Isolated proof did not drop V5 state tables.
+
+1. Prepare V5 state from stopped V4 evidence
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_prepare.sql
+SHA256: f82451a773e38c8b1753b2c466bfbe822c9442e5b43e4b721c5deaad11bf59dc
+
+2. Seed unused IDs
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_seed_batch.sql
+SHA256: 7839d6d5bd81772ab9508f0b33fc39feac24d1581d67ea17c6190848e9d56a1a
+
+3. Expand unused leftover row IDs
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_expand_batch.sql
+SHA256: d528d0baa0630793fa427dbf3b20fdd84143c1de75faef5d794f564e30968c43
+
+4. Collect non-FK identity references
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_ref_batch.sql
+SHA256: 6c4d76db1f4ebd4df8a62019cf5dec6982db95c0d9674444e6dae01a3031b85a
+
+5. Freeze expanded IDs against the approved 48-row manifest
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_freeze_manifest.sql
+SHA256: 4e3afbf1ae2416225b64ea02d7dbb62f3495d715ebea006d48182cd94ff1eec0
+
+6. Fail-closed live leftover drift check
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_drift_check.sql
+SHA256: 8934ccb3b35945783bbdbf714936e234e4b070d76630cdde559f5e68255212f5
+
+7. Leftover-only Auth lock
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_auth_lock.sql
+SHA256: 6dfed10b2cb1c89644dd2a795c85be61d7d1599e313ba114ddc786a127878617
+
+8. Restore leftover Auth lock if apply stops before leftover auth deletion
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_auth_unlock.sql
+SHA256: c0ebda3ea63594759df42f7a2a764ce34faf292d08ffc08319bb99a6007e8526
+
+9. Build delete jobs
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_build_jobs.sql
+SHA256: 4db3e558f37fff75c68e6c9edbd182c5ea837880d26554b17a7ae7658d359830
+
+10. Delete unused child-row batch
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_delete_batch.sql
+SHA256: 3ed8a2518ebaf041c4b46adc81056146028c301b68eb7448a04f6c070877018d
+
+11. Recheck leftover parent foreign keys and exclusive references
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_parent_recheck_batch.sql
+SHA256: d36ccd9cfbe4de58a0c7cb5796db56a6bc9fca05abb1763ff5ac0473c0a81c3e
+
+12. Finalize leftover parent and auth deletes
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_finalize.sql
+SHA256: d3f3bc71d794d6b2e0bf5797f009d80c7eda76b8b84f89440648ed9e999bb816
+
+13. Recheck leftover orphans against mapped foreign keys and exclusive references
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_orphan_recheck_batch.sql
+SHA256: debac75b61c919cbb2d3b9f73105dbb5a5a630f0c46cf887bf706b49aac45f2f
+
+14. Read-only orphan check
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_orphan_check.sql
+SHA256: 7f33b23b691a730a12806212fdb3e83885f1769efe9820dbb640489f3e3cec51
+
+15. Drop V5 state tables and preserved V4 stop-evidence tables
+Forward: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5_drop_state.sql
+SHA256: b39a683f0c10e58ef7c894b38a98a1f4c5c10f2bd7684befbe90d2b485ef5596
+
+Recovery: docs/platform/sql-candidates/production_unused_test_account_cleanup_v5.recovery.sql
+SHA256: 67e2298a81d05e8d896d9aa391985bdf99e77bc8eb92bd02c63c98074d61ec12
+
+Deletion manifest: docs/platform/AIPIFY_AGENT_2_CORE_CUSTOMER_IDENTITY_AND_LIFECYCLE_COMPLETE_V1_PRODUCTION_CLEANUP_V5_DELETION_MANIFEST.text
+SHA256: af8711278f6ee88f82c5e08883885fe844a84223ca03e01b6f56e6d057401007
+
+Effect: leftover-priority delete of the leftover identity and cancelled AIP-000048 after freeze to the approved 48-row set and leftover-only Auth lock. Auth lock bans leftover auth only and does not delete leftover sessions, refresh tokens, or MFA claims. Child deletes keep origin-role foreign-key checks. Parent deletes of customers, organizations, companies, users, and auth.users use a session-local replica role only because those parents have more foreign-key children than max_locks_per_transaction. Parent and orphan rechecks use the mapped foreign-key and reference catalog. This does not change Production database settings and does not disable integrity protections globally. The session is restored to origin before return.
+Verify: leftover auth id absent; leftover cancelled customer absent; leftover organization absent; leftover companies absent; leftover company user absent; leftover growth-partner profile absent; leftover Kompis usage rows absent; excluded new identity and my-company-17 remain; preserved customers remain; unrelated unused fixtures remain; 3 seller relations remain; preserved financial history remains; trust audit immutable trigger enabled; session_replication_role origin; parent_rechecked true before finalize; orphan_rechecked true before orphan check; V4 and V5 state tables absent after drop; orphan check returns 0 leftover references.
+Recovery: targeted reinsert of snapshotted leftover rows from a fresh Production backup taken immediately before apply. If apply stops after leftover Auth lock and before leftover auth deletion, restore leftover banned_until with auth_unlock. Permanent delete is not reconstructable from SQL. Do not restore all of Production over later writes.
+
+Preserved:
+- Paying customer AIP-000001
+- Platform company AIP-000002
+- Internal website verification AIP-000003
+- SUPER/Platform/admin/service/SMTP/work accounts
+- Three seller relations, identified individually
+- Seller auth identities that still hold a CSP partner profile
+- Trust audit history of preserved customers
+- Unrelated unused fixtures AIP-000043 through AIP-000047 and the Academy issuer/seller customers
+- Later auth identity 3ed275a4-37e5-4d28-973f-5fe93979326e, company 6f8b5dac-5ea4-4846-86c9-9eb3b20c4a86, and user aa609aba-673d-4f2d-89b9-8ce247966019
+
+No live mail, payments, global Auth-policy changes, or Production test-account writes are authorized by this pack.
+Take a fresh backup immediately before this Production apply.
+Latest completed Production physical backup at recheck: 2026-12-19T05:26:11Z.
+CLEAN_REGISTRATION_READY remains false until a later approved apply and full verify.

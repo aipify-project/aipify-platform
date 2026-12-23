@@ -1,15 +1,16 @@
--- Production cleanup V4 finalize.
--- Runs only after all queued unused child rows are deleted.
--- Uses replica role so parent deletes do not cascade across thousands of foreign keys.
--- Deletes the eight unused customers, leftover company, leftover growth-partner
--- membership, leftover company user, and leftover auth identity.
--- Preserves seller auth identities that still hold a CSP partner profile.
+-- Production cleanup V4 finalize. Leftover-priority scope.
+-- Child rows must already be gone. Parent deletes of customers, organizations,
+-- companies, users, and auth.users use a session-local replica role only because
+-- those parents have more foreign-key children than max_locks_per_transaction.
+-- This does not change Production database settings and does not disable
+-- integrity protections globally. The session is restored to origin before return.
+-- Academy/P0 unused fixtures are left in place.
 -- Not applied. Requires owner YES.
 
 do $finalize$
 begin
   if to_regclass('public.aipify_unused_cleanup_v4_jobs') is null
-     or not exists (select 1 from public.aipify_unused_cleanup_v4_meta where jobs_built) then
+     or not exists (select 1 from public.aipify_unused_cleanup_v4_meta where jobs_built and fixed_point) then
     raise exception 'GUARD FAIL: cleanup V4 jobs have not been built';
   end if;
 
@@ -27,6 +28,13 @@ begin
 
   if (select count(*) from public.invoices) < 1 then
     raise exception 'GUARD FAIL: preserved invoice history missing';
+  end if;
+
+  if exists (
+    select 1 from public.trust_audit_events
+    where tenant_id = '23406714-a07e-46df-a465-7e62c4134bfc'
+  ) then
+    raise exception 'GUARD FAIL: leftover customer still has trust audit rows';
   end if;
 
   begin
@@ -60,14 +68,8 @@ begin
       raise;
   end;
 
-  if exists (
-    select 1 from public.customers
-    where customer_number in (
-      'AIP-000043','AIP-000044','AIP-000045','AIP-000046','AIP-000047','AIP-000048',
-      'AIP-E2E-ACADEMY-ISSUER','AIP-E2E-ACADEMY-SELLER'
-    )
-  ) then
-    raise exception 'GUARD FAIL: unused customer targets still present';
+  if exists (select 1 from public.customers where customer_number = 'AIP-000048') then
+    raise exception 'GUARD FAIL: leftover cancelled customer still present';
   end if;
 
   if exists (select 1 from auth.users where id = 'f010df47-705d-4fd8-84b7-8e4d91f33dae') then
@@ -85,10 +87,24 @@ begin
     raise exception 'GUARD FAIL: leftover growth-partner profile still present';
   end if;
 
+  if exists (
+    select 1 from public.kompis_ai_usage_events
+    where actor_id = 'f010df47-705d-4fd8-84b7-8e4d91f33dae'
+  ) then
+    raise exception 'GUARD FAIL: leftover Kompis usage rows still present';
+  end if;
+
   if not exists (select 1 from public.customers where customer_number = 'AIP-000001' and status = 'active')
      or not exists (select 1 from public.customers where customer_number = 'AIP-000002' and status = 'active')
      or not exists (select 1 from public.customers where customer_number = 'AIP-000003' and status = 'active') then
     raise exception 'GUARD FAIL: preserved customer missing after cleanup';
+  end if;
+
+  if not exists (select 1 from public.customers where customer_number = 'AIP-E2E-ACADEMY-ISSUER')
+     or not exists (select 1 from public.customers where customer_number = 'AIP-E2E-ACADEMY-SELLER')
+     or not exists (select 1 from public.customers where customer_number = 'AIP-000043')
+     or not exists (select 1 from public.customers where customer_number = 'AIP-000045') then
+    raise exception 'GUARD FAIL: unrelated unused fixtures were removed by leftover-priority cleanup';
   end if;
 
   if (select count(*) from public.csp_partner_profiles) <> 3 then
@@ -98,6 +114,15 @@ begin
   if (select count(*) from public.invoices) <> 1
      or (select count(*) from public.subscriptions) <> 2 then
     raise exception 'GUARD FAIL: preserved financial history changed during cleanup';
+  end if;
+
+  if (select count(*) from public.trust_audit_events e
+      join public.customers c on c.id = e.tenant_id
+      where c.customer_number = 'AIP-000001') <> 162
+     or (select count(*) from public.trust_audit_events e
+      join public.customers c on c.id = e.tenant_id
+      where c.customer_number = 'AIP-000003') <> 3 then
+    raise exception 'GUARD FAIL: preserved trust audit history changed during cleanup';
   end if;
 
   if not exists (
@@ -110,6 +135,10 @@ begin
   ) then
     raise exception 'GUARD FAIL: trust audit immutable trigger is not enabled';
   end if;
+
+  if current_setting('session_replication_role') <> 'origin' then
+    raise exception 'GUARD FAIL: session_replication_role is not origin';
+  end if;
 end;
 $finalize$;
 
@@ -117,4 +146,6 @@ select
   current_setting('session_replication_role') as session_replication_role,
   (select count(*) from public.customers) as customers,
   (select count(*) from auth.users) as auth_users,
-  (select count(*) from public.csp_partner_profiles) as seller_relations;
+  (select count(*) from public.csp_partner_profiles) as seller_relations,
+  (select count(*) from auth.users where id = 'f010df47-705d-4fd8-84b7-8e4d91f33dae') as leftover_auth_remaining,
+  (select count(*) from public.customers where customer_number = 'AIP-000048') as leftover_customer_remaining;
