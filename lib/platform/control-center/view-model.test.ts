@@ -6,7 +6,7 @@ import {
   buildPlatformControlCenterRobotHealth,
 } from "./view-model";
 
-assert.equal(MASTER_REGISTRY_CONTRACT_VERSION, "1.0.0");
+assert.equal(MASTER_REGISTRY_CONTRACT_VERSION, "1.1.0");
 
 const overlays = buildPlatformControlCenterOverlays();
 assert.ok(overlays.some((o) => o.id === "communication.ops"));

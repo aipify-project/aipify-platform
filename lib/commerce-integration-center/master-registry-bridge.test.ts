@@ -20,7 +20,7 @@ test("commerce.cic descriptor available from sealed registry", () => {
   const d = getCicMasterEngineDescriptor();
   assert.ok(d);
   assert.equal(d.id, CIC_MASTER_REGISTRY_ENGINE_ID);
-  assert.equal(CIC_MASTER_REGISTRY_CONSUMER.contractVersion, "1.0.0");
+  assert.equal(CIC_MASTER_REGISTRY_CONSUMER.contractVersion, "1.1.0");
   assert.equal(CIC_MASTER_REGISTRY_CONSUMER.robotsActivatedInM0, false);
   assert.equal(CONNECT_ROBOTS_ACTIVATED, false);
 });
@@ -32,7 +32,8 @@ test("contribution preview succeeds without mutating sealed registry", () => {
     assert.ok(preview.previewIds.includes("commerce.cic"));
   }
   const still = getCicMasterEngineDescriptor();
-  assert.equal(still?.version, "1.0.0");
+  // V2 sealed commerce.cic at 1.0.1 — preview must not mutate further.
+  assert.equal(still?.version, "1.0.1");
 });
 
 test("webhook admit uses master registry when tenant known", () => {

@@ -11649,6 +11649,7 @@
     "kind": {
       "ENGINE": "Silnik",
       "MODULE": "Moduł",
+      "CAPABILITY": "Zdolność",
       "FUTURE": "Przyszły"
     },
     "opsLinks": {

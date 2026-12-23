@@ -1,0 +1,32 @@
+AIPIFY AGENT 4 — INTELLIGENT PAGE STUDIO GENERATION HANDOFF V3
+From: Agent 2 (registry / orchestration / Kompis execution) | 2026-12-15
+Do not build a parallel generation engine. Consume Master Registry 1.1.0 +.
+
+================================================================================
+PRODUCER / CONSUMER
+================================================================================
+Producer: Agent 2 — Kompis capability bridge + orchestration admit/lease contracts
+Consumer: Agent 4 — Website CMS / Page Studio handlers
+Schema: kompis.website.publish_chain @ 1.0.0 (CROSS_DOMAIN_JOB_CONTRACTS)
+Tenant binding: required · Idempotency: required · Risk approval: required
+
+================================================================================
+ALLOWLISTED ACTIONS (A2 bridge)
+================================================================================
+website.draft_prepare · website.preview_request · website.publish_propose · website.rollback_propose
+executionAllowed=false until Trust Action approval + owner YES for live publish credentials.
+
+================================================================================
+A4 OWNS
+================================================================================
+CMS draft/preview/publish/rollback RPCs, Page Studio UI, proof headers, frozen public chain rules.
+Do not edit Website Kompis public chain without named owner approval.
+
+================================================================================
+FAILURE / EVIDENCE
+================================================================================
+Fail closed without entitlement, approval, budget, or Vacation block (risk≥2).
+Fixture F1 validates propose path only — not Production LIVE publish.
+Dependency: trust.action · website.cms · kompis.bedrift
+
+END

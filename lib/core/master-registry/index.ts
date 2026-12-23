@@ -1,12 +1,15 @@
 /**
  * Sealed Master Registry + orchestration contracts (Agent 2).
- * PKG-M0 closed on main (#969). Other agents import from here only.
+ * PKG-M0 closed on main (#969). V2 seals contribution merges + disarmed runtime.
+ * Other agents import from here only.
  * Approved ownership: Agent 1 Business/Commercial · Agent 2 Registry/Orchestration ·
  * Agent 3 Platform/Communication · Agent 4 Website/Page Studio · Agent 5 Booking/Connect.
  */
 
 export {
   MASTER_REGISTRY_CONTRACT_VERSION,
+  MASTER_REGISTRY_COMPATIBLE_CONTRACT_VERSIONS,
+  isCompatibleMasterRegistryContractVersion,
   MASTER_ENGINE_KINDS,
   MASTER_CATALOG_READINESS,
   MASTER_RUNTIME_EVIDENCE,
@@ -75,3 +78,65 @@ export {
   type DeadLetterDecision,
   type DurableOrchestrationRouting,
 } from "./durable-orchestration";
+
+export {
+  ORCHESTRATION_ADAPTER_CONTRACT,
+  createFakeClock,
+  createFixtureMemoryAdapter,
+  type AdmissionInput,
+  type AdmissionResult,
+  type ClaimLeaseInput,
+  type ClaimLeaseResult,
+  type MasterOrchestrationPersistenceAdapter,
+  type OrchestrationClock,
+  type OrchestrationJobRecord,
+} from "./orchestration-adapters";
+
+export {
+  createDisarmedOrchestrationRuntime,
+  prepareOrchestratedAction,
+  runFixtureOrchestrationCycle,
+  runOrchestrationAdmission,
+  type OrchestrationRuntimeConfig,
+  type OrchestrationStepResult,
+} from "./orchestration-runtime";
+
+export {
+  KOMPIS_ALLOWLISTED_ACTIONS,
+  KOMPIS_BRIDGE_CONTRACT_VERSION,
+  KOMPIS_BRIDGE_DESIGN,
+  isKompisAllowlistedAction,
+  proposeKompisDomainCall,
+  type KompisAllowlistedAction,
+  type KompisBridgeAuditRecord,
+  type KompisDomainCallProposal,
+  type KompisDomainCallResult,
+} from "./kompis-capability-bridge";
+
+export {
+  CROSS_DOMAIN_JOB_CONTRACTS,
+  buildOperationalMetric,
+  getRuntimeActivationSequence,
+  type ActivationPrerequisite,
+  type DomainActionResultContract,
+  type DomainJobContract,
+  type MetricTruth,
+  type OperationalMetricReading,
+} from "./cross-domain-contracts";
+
+export {
+  runAllCrossDomainFixtures,
+  runFixtureF1,
+  runFixtureF2,
+  runFixtureF3,
+  runFixtureF4,
+  runFixtureF5,
+  type FixtureFlowId,
+  type FixtureFlowReport,
+} from "./cross-domain-fixtures";
+
+export {
+  getKnowledgeSyncActivationNotes,
+  listOperationalDomainHandoffs,
+  type DomainHandoffSummary,
+} from "./domain-handoffs";

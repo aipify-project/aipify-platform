@@ -11652,6 +11652,7 @@
     "kind": {
       "ENGINE": "Engine",
       "MODULE": "Module",
+      "CAPABILITY": "Capability",
       "FUTURE": "Future"
     },
     "opsLinks": {

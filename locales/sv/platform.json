@@ -11649,6 +11649,7 @@
     "kind": {
       "ENGINE": "Motor",
       "MODULE": "Modul",
+      "CAPABILITY": "Förmåga",
       "FUTURE": "Framtida"
     },
     "opsLinks": {

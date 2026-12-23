@@ -7,6 +7,7 @@
 
 import {
   MASTER_REGISTRY_CONTRACT_VERSION,
+  isCompatibleMasterRegistryContractVersion,
   getMasterEngineDescriptor,
   previewMasterRegistryContribution,
   buildMasterJobMetadata,
@@ -22,14 +23,14 @@ import type { ConnectTenantBinding, ConnectRobotCapability } from "@/lib/aipify-
 
 export const AGENT3_MASTER_REGISTRY_HANDOFF_VERSION = "1.0.0" as const;
 
-/** Must match sealed Agent 2 contract. */
+/** Must match sealed Agent 2 contract (1.0.0 and additive 1.1.0 compatible). */
 export function assertAgent3MasterRegistryContract(): {
   ok: true;
   contractVersion: typeof MASTER_REGISTRY_CONTRACT_VERSION;
 } {
-  if (MASTER_REGISTRY_CONTRACT_VERSION !== "1.0.0") {
+  if (!isCompatibleMasterRegistryContractVersion(MASTER_REGISTRY_CONTRACT_VERSION)) {
     throw new Error(
-      `MASTER_REGISTRY_CONTRACT_VERSION mismatch: expected 1.0.0 got ${MASTER_REGISTRY_CONTRACT_VERSION}`,
+      `MASTER_REGISTRY_CONTRACT_VERSION incompatible: got ${MASTER_REGISTRY_CONTRACT_VERSION}`,
     );
   }
   return { ok: true, contractVersion: MASTER_REGISTRY_CONTRACT_VERSION };
