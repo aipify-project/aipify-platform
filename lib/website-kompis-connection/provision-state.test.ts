@@ -56,6 +56,8 @@ const provisionRequest = readFileSync(
 );
 assert.doesNotMatch(provisionRoute, /customerId|organizationId|p_customer_id/);
 assert.match(provisionRoute, /requestWebsiteKompisSiteProvision/);
+assert.match(provisionRoute, /unauthorized/);
+assert.doesNotMatch(provisionRoute, /Unauthorized/);
 assert.match(provisionGate, /provision_unavailable/);
 assert.match(provisionRequest, /websiteKompisSiteProvisionIsLive\(\)/);
 const liveGuard = provisionRequest.indexOf("websiteKompisSiteProvisionIsLive()");

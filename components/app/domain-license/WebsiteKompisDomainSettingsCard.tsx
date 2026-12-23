@@ -83,7 +83,7 @@ export function WebsiteKompisDomainSettingsCard({
     if (!res.ok || !body.settings) {
       setSettings(null);
       setDraft(null);
-      setError(body.error ?? labels.loadError);
+      setError(labels.loadError);
       setLoading(false);
       return;
     }
@@ -131,7 +131,7 @@ export function WebsiteKompisDomainSettingsCard({
       setError(
         body.error === "invalid_support_contact_url"
           ? labels.supportContactUrlInvalid
-          : (body.error ?? labels.saveError),
+          : labels.saveError,
       );
       return;
     }

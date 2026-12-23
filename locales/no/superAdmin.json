@@ -300,6 +300,11 @@
       "saving": "Bruker…",
       "yes": "Ja",
       "no": "Nei",
+      "loadError": "Språkadministrasjonen kunne ikke lastes. Prøv igjen.",
+      "actionFailed": "Språkendringen kunne ikke gjennomføres. Prøv igjen.",
+      "emptyTitle": "Ingen språkdefinisjoner er tilgjengelige",
+      "emptyBody": "Språkadministrasjonen viser språk bare når katalogen returnerer definisjoner. En tom katalog vises som utilgjengelig, ikke som oppdiktede språk.",
+      "retry": "Prøv igjen",
       "locales": {
         "en": "Engelsk",
         "no": "Norsk",
