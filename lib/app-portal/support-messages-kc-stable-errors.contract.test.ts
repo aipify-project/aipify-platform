@@ -144,6 +144,25 @@ const remainingKnowledgeRoutes = [
   "app/api/platform-kompis-knowledge-video/actions/route.ts",
   "app/api/platform-kompis-knowledge-video/list/route.ts",
   "app/api/platform-kompis-knowledge-video/upload-intent/route.ts",
+  "app/api/dashboard/domains/route.ts",
+  "app/api/partner/communications/route.ts",
+  "app/api/partner/communications/process/route.ts",
+  "app/api/app/website/route.ts",
+  "app/api/app/website/pages/route.ts",
+  "app/api/app/website/versions/route.ts",
+  "app/api/app/website/runtime/route.ts",
+  "app/api/app/website/preview/route.ts",
+  "app/api/app/website/candidates/route.ts",
+  "app/api/app/website/publish/route.ts",
+  "app/api/app/website/publish/status/route.ts",
+  "app/api/app/website/rollback/route.ts",
+  "app/api/app/website/rollback/preview/route.ts",
+  "app/api/app/website/reconcile/route.ts",
+  "app/api/app/website/page-studio/route.ts",
+  "app/api/app/website/page-studio/generate/route.ts",
+  "app/api/app/website/page-studio/candidate/route.ts",
+  "app/api/app/website/page-studio/publish/route.ts",
+  "app/api/app/website/page-studio/rollback/route.ts",
   "lib/website-kompis-faq/import-server.ts",
   "lib/website-kompis-feedback/disposition-server.ts",
 ];
@@ -167,7 +186,8 @@ for (const rel of remainingKnowledgeRoutes) {
     !rel.includes("platform-portal/customers/[id]/domain-installation") &&
     !rel.includes("platform-portal/customers/[id]/kompis-bedrift") &&
     !rel.includes("platform-portal/customers/[id]/app-kompis-delivery") &&
-    !rel.includes("app/api/app/kompis")
+    !rel.includes("app/api/app/kompis") &&
+    !rel.includes("app/api/app/website")
   ) {
     assert.doesNotMatch(source, /error\.message/, rel);
   } else {

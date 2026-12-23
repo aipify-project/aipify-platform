@@ -21,7 +21,7 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited" },
+        { error: "rate_limited", code: "rate_limited" },
         { status: 429, headers },
       );
     }
@@ -96,7 +96,7 @@ export async function POST(request: Request) {
   } catch (error) {
     const mapped = mapKompisOperatorRpcError(error instanceof Error ? error.message : "");
     return NextResponse.json(
-      { ok: false, code: mapped.code, error: "Unable to prepare candidate." },
+      { ok: false, code: mapped.code, error: mapped.code },
       { status: mapped.status, headers },
     );
   }

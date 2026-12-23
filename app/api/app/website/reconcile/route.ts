@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized", code: "unauthorized" }, { status: 401, headers });
+      return NextResponse.json({ error: "unauthorized", code: "unauthorized" }, { status: 401, headers });
     }
     const access = await requireReadyAppPortalContext(supabase);
     if (!access.ok) return access.response;
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     });
     if (!rate.allowed) {
       return NextResponse.json(
-        { error: "Too many requests.", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
+        { error: "rate_limited", code: "rate_limited", resetInSeconds: rate.resetInSeconds ?? 60 },
         { status: 429, headers },
       );
     }
@@ -40,21 +40,21 @@ export async function POST(request: Request) {
     const body = record(await request.json().catch(() => null));
     const operationId = typeof body.operationId === "string" ? body.operationId : "";
     if (!operationId) {
-      return NextResponse.json({ error: "An operation id is required.", code: "invalid_input" }, { status: 400, headers });
+      return NextResponse.json({ error: "invalid_input", code: "invalid_input" }, { status: 400, headers });
     }
 
     const result = await reconcileWebsitePublish(supabase, operationId);
     if (!result.ok) {
       const mapped = mapKompisOperatorRpcError(result.errorCode);
       return NextResponse.json(
-        { error: "Reconciliation could not be completed.", code: result.errorCode },
+        { error: result.errorCode, code: result.errorCode },
         { status: mapped.status === 500 ? 404 : mapped.status, headers },
       );
     }
     return NextResponse.json({ reconcile: result }, { headers });
   } catch {
     return NextResponse.json(
-      { error: "Reconciliation could not be completed.", code: "unknown" },
+      { error: "unknown", code: "unknown" },
       { status: 500, headers },
     );
   }
