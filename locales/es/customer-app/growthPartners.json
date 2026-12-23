@@ -1505,7 +1505,7 @@
       "errorCapacity": "Esta empresa no tiene plazas de vendedor disponibles ahora.",
       "errorInvalid": "Este enlace de invitación no es válido.",
       "errorGeneric": "Ocurrió algo inesperado. Inténtalo de nuevo o contacta al administrador de la empresa.",
-      "waitlistBody": "Tu registro está guardado. Estás en lista de espera hasta que haya un puesto de vendedor. Las herramientas de venta permanecen cerradas mientras esperas.",
+      "waitlistBody": "Tu registro está guardado. Estás en lista de espera hasta que haya un puesto de vendedor. La guía de ventas está disponible como aprendizaje mientras esperas. Las acciones de venta permanecen cerradas.",
       "errorEmailMismatch": "Esta invitación se envió a otra dirección de correo. Inicia sesión con la dirección a la que te invitaron."
     },
     "confirmAction": "Confirmar",
@@ -1725,8 +1725,8 @@
       "helpContactTitle": "Contactar a Aipify",
       "helpContactIntro": "Describa en qué necesita ayuda. Aipify registra su solicitud como un caso de soporte.",
       "helpContactIntroClosed": "Describa en qué necesita ayuda. Use el correo o los mensajes mientras el registro automático de casos no esté disponible.",
-      "toolsTitle": "Herramientas de venta",
-      "toolsIntro": "Textos de venta, banners y uso compartido aprobados para los productos que está certificado para presentar.",
+      "toolsTitle": "Guía de ventas",
+      "toolsIntro": "Aprendizaje práctico sobre clientes, conversaciones, seguimiento y venta responsable. La guía no concede derecho de venta.",
       "materialsTitle": "Materiales de venta",
       "materialsIntro": "Materiales de venta publicados para su relación de vendedor. Aquí solo aparecen los elementos publicados.",
       "certificatesTitle": "Certificados",
@@ -1888,7 +1888,125 @@
       "linksKompisCta": "Pedir ayuda a Kompis",
       "navCampaigns": "Campañas",
       "toolsKompisHelp": "Kompis te ayuda a encontrar el producto adecuado, escribir una buena introducción y ver qué funciona en tus campañas. Kompis no publica, envía ni inicia ninguna campaña por ti.",
-      "messagesKompisHelp": "Los mensajes muestran qué empresa o programa es el remitente. Responde solo en una conversación existente. Kompis puede ayudarte a entender el mensaje. Kompis no envía una respuesta por ti."
+      "messagesKompisHelp": "Los mensajes muestran qué empresa o programa es el remitente. Responde solo en una conversación existente. Kompis puede ayudarte a entender el mensaje. Kompis no envía una respuesta por ti.",
+      "salesGuideHeroTitle": "Las buenas conversaciones crean buenas relaciones con los clientes.",
+      "salesGuideHeroBody": "Aprende a encontrar a los clientes adecuados, presentar soluciones útiles y construir relaciones duraderas. Kompis te ayuda durante todo el proceso de venta.",
+      "salesGuideHeroAlt": "Ilustración de una conversación de venta en una sala de reuniones con la identidad de Aipify. La imagen no muestra un cliente real ni un resultado de venta.",
+      "salesGuideKompisCta": "Pedir ayuda a Kompis",
+      "salesGuideKompisHelp": "¿Cómo puedo encontrar clientes para Kompis Web en mi mercado?",
+      "salesGuideUnavailableTitle": "La guía de ventas no está publicada en este idioma",
+      "salesGuideUnavailableBody": "El contenido no se muestra en otro idioma como si estuviera traducido. Cambia de idioma o vuelve más tarde.",
+      "salesGuide": {
+        "searchLabel": "Buscar en la guía de ventas",
+        "searchPlaceholder": "Busca un tema, por ejemplo hotel u objeciones",
+        "startTitle": "Empieza aquí",
+        "startBody": "Una ruta de lectura recomendada para vendedores nuevos. Es orientación, no un requisito de finalización.",
+        "categoriesTitle": "Temas",
+        "articleCount": "{count} artículos",
+        "faqTitle": "Preguntas frecuentes",
+        "back": "Volver a la guía de ventas",
+        "noResults": "Ningún artículo o pregunta coincide con la búsqueda. Prueba otra palabra o muestra todos los temas.",
+        "intro": "Introducción",
+        "steps": "Cómo proceder",
+        "example": "Ejemplo",
+        "questions": "Preguntas y lista de control",
+        "mistakes": "Errores frecuentes",
+        "next": "Siguiente paso",
+        "related": "Artículos relacionados",
+        "openAction": "Abrir",
+        "filterAll": "Mostrar todos los temas",
+        "productFilter": "Producto",
+        "shortcutsTitle": "Continúa en las herramientas correctas",
+        "materials": "Material de venta aprobado",
+        "email": "Plantillas de correo",
+        "campaigns": "Campañas",
+        "products": "Productos",
+        "academy": "Aipify Academy",
+        "illustrationNote": "La imagen es una ilustración, no un cliente real.",
+        "learningNote": "La guía de ventas es aprendizaje. No concede derecho de venta, certificado ni permiso para enviar.",
+        "processTitle": "El proceso de venta en seis pasos",
+        "suggestionsTitle": "Pregunta a Kompis",
+        "suggestionFind": "¿Cómo puedo encontrar clientes para Kompis Web en mi mercado?",
+        "suggestionPresent": "¿Cómo preparo una presentación para un hotel?",
+        "suggestionPractice": "Practica una conversación ficticia con un cliente que duda del precio.",
+        "suggestionQuestions": "¿Qué preguntas sobre necesidades debo hacer?",
+        "suggestionPrice": "¿Cómo explico el precio vigente y las condiciones del producto?",
+        "suggestionPlan": "Ayúdame a preparar un plan de ventas para la próxima semana.",
+        "process": {
+          "find": "Encuentra clientes adecuados",
+          "contact": "Haz el primer contacto",
+          "listen": "Comprende la necesidad del cliente",
+          "show": "Presenta un valor documentado",
+          "share": "Comparte material aprobado",
+          "follow": "Haz el seguimiento acordado"
+        },
+        "categories": {
+          "find": {
+            "title": "Encuentra a tus clientes",
+            "body": "Elige a quién puede encajar el producto, sin suponer una necesidad."
+          },
+          "prospect": {
+            "title": "Cómo conseguir clientes",
+            "body": "Encuentra empresas de forma legal y ordenada."
+          },
+          "contact": {
+            "title": "El primer contacto",
+            "body": "Prepara una introducción breve y respeta un no."
+          },
+          "needs": {
+            "title": "Comprende la necesidad del cliente",
+            "body": "Haz preguntas antes de proponer una solución."
+          },
+          "present": {
+            "title": "Presenta Aipify",
+            "body": "Explica el valor documentado, el precio y el siguiente paso."
+          },
+          "objections": {
+            "title": "Conversaciones y objeciones",
+            "body": "Escucha, aclara y responde con hechos."
+          },
+          "marketing": {
+            "title": "Marketing y visibilidad",
+            "body": "Usa material aprobado y las campañas correctas."
+          },
+          "convert": {
+            "title": "Del interés a la compra",
+            "body": "Acuerda el seguimiento y deja que el cliente decida."
+          },
+          "retain": {
+            "title": "Construye relaciones duraderas",
+            "body": "Haz seguimiento, pide opinión y cuida la confianza."
+          },
+          "plan": {
+            "title": "Tu plan de ventas personal",
+            "body": "Haz un plan semanal realista y aprende de resultados medidos."
+          },
+          "rules": {
+            "title": "Venta profesional y responsable",
+            "body": "Sigue las reglas de contacto, privacidad y derecho de venta."
+          }
+        },
+        "actions": {
+          "products": "Productos",
+          "academy": "Aipify Academy",
+          "materials": "Material de venta aprobado",
+          "email": "Plantillas de correo",
+          "campaigns": "Campañas",
+          "landing": "Mi página de destino",
+          "leads": "Clientes potenciales",
+          "customers": "Mis clientes",
+          "sales": "Mis ventas",
+          "certificates": "Certificaciones",
+          "commission": "Guía de comisión",
+          "support": "Atención al cliente"
+        },
+        "productsFilter": {
+          "all": "Todos los productos",
+          "kompis_web": "Kompis Web",
+          "kompis_bedrift": "Kompis Bedrift",
+          "sales_partner": "Sales Partner"
+        }
+      }
     },
     "futurePurchaseCommission": {
       "title": "Comisión por compras futuras",

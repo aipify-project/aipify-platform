@@ -100,9 +100,13 @@ const pendingSeller = pendingPresented.navGroups.find((g) => g.id === "growthPar
 assert.ok(pendingSeller);
 assert.deepEqual(
   pendingSeller!.items.map((item) => item.id),
-  ["growthPartnersHome"],
+  ["growthPartnersHome", "growthPartnersTools"],
 );
 assert.equal(pendingSeller!.items[0]?.label, "customerApp.portalStructure.sellerApplication.navPending");
+assert.equal(
+  pendingSeller!.items[1]?.label,
+  "customerApp.salesPartnerCommercial.approvedSeller.toolsTitle",
+);
 assert.equal(
   pendingPresented.navGroups.some((g) => g.id === "salesPartner"),
   false,
@@ -126,7 +130,7 @@ const dualRolePending = presentAppNavFromCapabilities(
 assert.equal(dualRolePending.navGroups.some((g) => g.id === "salesPartner"), true);
 assert.deepEqual(
   dualRolePending.navGroups.find((g) => g.id === "growthPartners")?.items.map((item) => item.id),
-  ["growthPartnersHome"],
+  ["growthPartnersHome", "growthPartnersTools"],
 );
 assert.equal(dualRolePending.navGroups.some((g) => g.id === "merchantSeller"), true);
 

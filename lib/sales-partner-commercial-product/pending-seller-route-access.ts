@@ -51,6 +51,11 @@ export function isPendingSellerSupportPath(pathname: string | null | undefined):
   return false;
 }
 
+/** Pending applicants may open the sales guide as learning. Learning does not unlock sales actions. */
+export function isPendingSellerLearningPath(pathname: string | null | undefined): boolean {
+  return pathOnly(pathname) === "/app/sales-partner/tools";
+}
+
 export function publicSellerAwaitingProgramDecision(profile: PendingSellerRouteProfile): boolean {
   if (registryCancelled(profile)) return false;
   const status = (profile.partnerStatus ?? "").trim().toLowerCase();
@@ -64,7 +69,11 @@ export function pendingSellerOperationalRouteLocked(
   profile: PendingSellerRouteProfile | null,
 ): boolean {
   if (!profile) return false;
-  return publicSellerAwaitingProgramDecision(profile) && !isPendingSellerSupportPath(pathname);
+  return (
+    publicSellerAwaitingProgramDecision(profile) &&
+    !isPendingSellerSupportPath(pathname) &&
+    !isPendingSellerLearningPath(pathname)
+  );
 }
 
 /** Public signup stores certification_required before Platform approval. */

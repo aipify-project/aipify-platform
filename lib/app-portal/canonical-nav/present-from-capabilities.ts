@@ -160,7 +160,7 @@ export function presentAppNavFromCapabilities(
   const merchantSellerAuthorized =
     options.merchantSellerAuthorized === true || bundle.merchantSellerAuthorized === true;
   const growthForce = pendingSellerApplication
-    ? new Set<string>(["growthPartnersHome"])
+    ? new Set<string>(["growthPartnersHome", "growthPartnersTools"])
     : growthAuthorized
       ? new Set<string>(GROWTH_PARTNERS_SELLER_NAV_IDS)
       : merchantSellerAuthorized && !commercialAuthorized
@@ -203,7 +203,12 @@ export function presentAppNavFromCapabilities(
   const growthPartners = linksForItems(growthSellerItems, allowed, t, {
     forceAllowIds: growthForce,
   })
-    .filter((item) => !pendingSellerApplication || item.id === "growthPartnersHome")
+    .filter(
+      (item) =>
+        !pendingSellerApplication ||
+        item.id === "growthPartnersHome" ||
+        item.id === "growthPartnersTools",
+    )
     .map((item) => {
       if (pendingSellerApplication && item.id === "growthPartnersHome") {
         return { ...item, label: t("customerApp.portalStructure.sellerApplication.navPending") };

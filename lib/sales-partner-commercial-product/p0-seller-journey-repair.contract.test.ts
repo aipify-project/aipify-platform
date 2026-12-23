@@ -565,7 +565,9 @@ assert.match(
   /names\[row\.key\] \?\?/,
 );
 assert.match(read("app/app/sales-partner/materials/page.tsx"), /renderAppSellerSection/);
-assert.match(read("app/app/sales-partner/tools/page.tsx"), /renderSalesPartnerMarketingHost/);
+assert.match(read("app/app/sales-partner/tools/page.tsx"), /SellerSalesGuide/);
+assert.match(read("app/app/sales-partner/tools/page.tsx"), /redirectMerchantSellerFromAipifyHost/);
+assert.doesNotMatch(read("app/app/sales-partner/tools/page.tsx"), /renderSalesPartnerMarketingHost/);
 assert.match(read("lib/sales-partner-app-migration/render-marketing-host.tsx"), /renderAppSellerSection/);
 
 const profilePage = read("app/app/profile/page.tsx");

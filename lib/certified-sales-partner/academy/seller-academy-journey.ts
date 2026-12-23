@@ -5,6 +5,7 @@
 
 export const SELLER_ACADEMY_HUB_ROUTE = "/app/sales-partner/academy";
 export const SELLER_ACADEMY_CERTIFICATES_ROUTE = "/app/sales-partner/certificates";
+export const SELLER_SALES_GUIDE_ROUTE = "/app/sales-partner/tools";
 export const SELLER_OVERVIEW_ROUTE = "/app/sales-partner";
 export const SELLER_PRODUCTS_ROUTE = "/app/sales-partner/products";
 
@@ -23,7 +24,8 @@ export function isSellerAcademyLearnerPath(pathname: string | null | undefined):
     path === SELLER_ACADEMY_HUB_ROUTE ||
     path.startsWith(`${SELLER_ACADEMY_HUB_ROUTE}/`) ||
     path === SELLER_ACADEMY_CERTIFICATES_ROUTE ||
-    path.startsWith(`${SELLER_ACADEMY_CERTIFICATES_ROUTE}/`)
+    path.startsWith(`${SELLER_ACADEMY_CERTIFICATES_ROUTE}/`) ||
+    path === SELLER_SALES_GUIDE_ROUTE
   );
 }
 

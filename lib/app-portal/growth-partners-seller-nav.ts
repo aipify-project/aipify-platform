@@ -87,7 +87,7 @@ export const GROWTH_PARTNERS_SELLER_NAV: readonly GrowthPartnersSellerNavItem[] 
   {
     id: "growthPartnersTools",
     href: `${BASE}/tools`,
-    labelKey: "customerApp.portalStructure.nav.growthPartnersTools",
+    labelKey: "customerApp.salesPartnerCommercial.approvedSeller.toolsTitle",
   },
   {
     id: "growthPartnersMessages",
