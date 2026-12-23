@@ -63,6 +63,10 @@ import {
   isSellerOperationsQuery,
 } from "./seller-workspace-guidance";
 import {
+  buildSalesGuideKompisAnswer,
+  isSalesGuideQuery,
+} from "@/lib/sales-guide/kompis-grounding";
+import {
   buildPublicSellerFollowUpAnswer,
   parseBoundedConversationHistory,
   resolveConversationIntent,
@@ -701,6 +705,31 @@ export async function askPlatformKompis(
     liveNaturalAnswer = liveEvidencePack.naturalDraft;
     if (liveEvidencePack.actionKeys.length > 0) {
       preferredActionKeys = liveEvidencePack.actionKeys;
+    }
+  } else if (
+    (input.scope.workspace === "growth_partner" ||
+      input.scope.workspace === "merchant_sales_partner") &&
+    isSalesGuideQuery(message)
+  ) {
+    const guide = buildSalesGuideKompisAnswer({
+      locale: answerLocale,
+      message,
+      workspace: input.scope.workspace,
+    });
+    if (guide) {
+      sellerNaturalAnswer = guide.answer;
+      sellerRouteEvidence = {
+        sourceId: guide.sourceId,
+        sourceLabel: guide.sourceLabel,
+        facts: [
+          input.scope.workspace === "growth_partner"
+            ? "scope=aipify_own_seller_portal"
+            : "scope=tenant_merchant_sales_partner_portal",
+          "rule=sales guide is learning and does not grant sales rights",
+          "rule=do not invent prices, commission, eligibility, or campaign figures",
+          `authorized_route: Sales Guide; href=${guide.href}`,
+        ],
+      };
     }
   } else if (
     (input.scope.workspace === "growth_partner" ||

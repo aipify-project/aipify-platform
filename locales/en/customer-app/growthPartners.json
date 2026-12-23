@@ -2050,7 +2050,7 @@
       "errorCapacity": "This company has no available seller places right now.",
       "errorInvalid": "This invitation link is not valid.",
       "errorGeneric": "Something unexpected happened. Please try again or contact the company admin.",
-      "waitlistBody": "Your registration is saved. You are on the waitlist until a seller place is available. Sales tools stay closed while you wait.",
+      "waitlistBody": "Your registration is saved. You are on the waitlist until a seller place is available. The Sales Guide stays available as learning while you wait. Sales actions stay closed.",
       "errorEmailMismatch": "This invitation was sent to a different email address. Sign in with the address you were invited with."
     },
     "confirmAction": "Confirm",
@@ -2244,8 +2244,8 @@
       "helpContactTitle": "Contact Aipify",
       "helpContactIntro": "Describe what you need help with. Aipify registers your request as a support case.",
       "helpContactIntroClosed": "Describe what you need help with. Use email or messages while automatic case registration is unavailable.",
-      "toolsTitle": "Sales tools",
-      "toolsIntro": "Approved sales copy, banners, and sharing for products you are certified to present.",
+      "toolsTitle": "Sales Guide",
+      "toolsIntro": "Practical learning about customers, conversations, follow-up, and responsible selling. The guide does not grant sales rights.",
       "materialsTitle": "Sales materials",
       "materialsIntro": "Published sales materials for your seller relationship. Only published items appear here.",
       "certificatesTitle": "Certificates",
@@ -2407,7 +2407,125 @@
       "linksKompisCta": "Get help from Kompis",
       "navCampaigns": "Campaigns",
       "toolsKompisHelp": "Kompis helps you find the right product, write a good introduction, and see what works in your campaigns. Kompis does not publish, send, or start a campaign for you.",
-      "messagesKompisHelp": "Messages show the recruiting company or programme that sent them. Reply only in an existing conversation. Kompis can help you understand the message. Kompis does not send a reply for you."
+      "messagesKompisHelp": "Messages show the recruiting company or programme that sent them. Reply only in an existing conversation. Kompis can help you understand the message. Kompis does not send a reply for you.",
+      "salesGuideHeroTitle": "Great conversations build strong customer relationships.",
+      "salesGuideHeroBody": "Learn how to find the right customers, present useful solutions and build lasting relationships. Kompis helps you throughout the sales process.",
+      "salesGuideHeroAlt": "Illustration of a sales conversation in a meeting room with Aipify branding. The image does not show a real customer or a sales result.",
+      "salesGuideKompisCta": "Get help from Kompis",
+      "salesGuideKompisHelp": "How can I find customers for Kompis Web in my market?",
+      "salesGuideUnavailableTitle": "The sales guide is not published in this language",
+      "salesGuideUnavailableBody": "The content is not shown in another language as if it were translated. Switch language, or come back later.",
+      "salesGuide": {
+        "searchLabel": "Search the Sales Guide",
+        "searchPlaceholder": "Search a topic, for example hotel or objections",
+        "startTitle": "Get started",
+        "startBody": "A recommended reading path for new sellers. This is guidance, not a completion requirement.",
+        "categoriesTitle": "Topics",
+        "articleCount": "{count} articles",
+        "faqTitle": "Common questions",
+        "back": "Back to the Sales Guide",
+        "noResults": "No articles or questions match the search. Try another word, or show all topics.",
+        "intro": "Introduction",
+        "steps": "How to proceed",
+        "example": "Example",
+        "questions": "Questions and checklist",
+        "mistakes": "Common mistakes",
+        "next": "Next step",
+        "related": "Related articles",
+        "openAction": "Open",
+        "filterAll": "Show all topics",
+        "productFilter": "Product",
+        "shortcutsTitle": "Continue in the right tools",
+        "materials": "Approved sales materials",
+        "email": "Email templates",
+        "campaigns": "Campaigns",
+        "products": "Products",
+        "academy": "Aipify Academy",
+        "illustrationNote": "The image is an illustration, not a real customer.",
+        "learningNote": "The Sales Guide is learning. It does not grant sales rights, a certificate, or permission to send.",
+        "processTitle": "The sales process in six steps",
+        "suggestionsTitle": "Ask Kompis",
+        "suggestionFind": "How can I find customers for Kompis Web in my market?",
+        "suggestionPresent": "How do I prepare a presentation for a hotel?",
+        "suggestionPractice": "Practise a fictional conversation with a customer who is unsure about the price.",
+        "suggestionQuestions": "Which needs questions should I ask?",
+        "suggestionPrice": "How do I explain the current price and product terms?",
+        "suggestionPlan": "Help me make a sales plan for next week.",
+        "process": {
+          "find": "Find suitable customers",
+          "contact": "Make the first contact",
+          "listen": "Understand the customer’s need",
+          "show": "Present documented value",
+          "share": "Share approved material",
+          "follow": "Follow up what was agreed"
+        },
+        "categories": {
+          "find": {
+            "title": "Find your customers",
+            "body": "Choose who the product may fit, without assuming a need."
+          },
+          "prospect": {
+            "title": "How to find customers",
+            "body": "Find businesses in a lawful and careful way."
+          },
+          "contact": {
+            "title": "The first contact",
+            "body": "Prepare a short introduction and respect a no."
+          },
+          "needs": {
+            "title": "Understand the customer’s need",
+            "body": "Ask questions before you suggest a solution."
+          },
+          "present": {
+            "title": "Present Aipify",
+            "body": "Explain documented value, price, and the next step."
+          },
+          "objections": {
+            "title": "Conversations and objections",
+            "body": "Listen, clarify, and answer with facts."
+          },
+          "marketing": {
+            "title": "Marketing and visibility",
+            "body": "Use approved material and the right campaigns."
+          },
+          "convert": {
+            "title": "From interest to purchase",
+            "body": "Agree follow-up and let the customer decide."
+          },
+          "retain": {
+            "title": "Build lasting customer relationships",
+            "body": "Follow up, ask for feedback, and protect trust."
+          },
+          "plan": {
+            "title": "Your personal sales plan",
+            "body": "Make a realistic week plan and learn from measured results."
+          },
+          "rules": {
+            "title": "Professional and responsible selling",
+            "body": "Follow the rules for contact, privacy, and sales rights."
+          }
+        },
+        "actions": {
+          "products": "Products",
+          "academy": "Aipify Academy",
+          "materials": "Approved sales materials",
+          "email": "Email templates",
+          "campaigns": "Campaigns",
+          "landing": "My landing page",
+          "leads": "Potential customers",
+          "customers": "My customers",
+          "sales": "My sales",
+          "certificates": "Certifications",
+          "commission": "Commission guide",
+          "support": "Customer service"
+        },
+        "productsFilter": {
+          "all": "All products",
+          "kompis_web": "Kompis Web",
+          "kompis_bedrift": "Kompis Bedrift",
+          "sales_partner": "Sales Partner"
+        }
+      }
     },
     "futurePurchaseCommission": {
       "title": "Commission on future purchases",

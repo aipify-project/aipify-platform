@@ -1,0 +1,1842 @@
+{
+  "locale": "en",
+  "sourceLocale": "no",
+  "sourceRevision": "2026-12-23",
+  "publicationState": "published",
+  "reviewState": "reviewed",
+  "articles": {
+    "SG01": {
+      "title": "Who can benefit from what you sell?",
+      "summary": "Start from a concrete need and one product family, not from a long address list.",
+      "synonyms": [
+        "audience",
+        "customer base",
+        "need",
+        "product family",
+        "who fits"
+      ],
+      "intro": "A good customer base is relevant, not merely large. Choose one product family you actually know, read the published product information, and describe which businesses may have a need the product can address. Note what you can see and what is still unknown. Do not assume that every business with a website needs the solution.",
+      "steps": [
+        "Choose one published product family and read the approved product description before you look for customers.",
+        "Write which problem the product may help with, and which businesses may have that problem.",
+        "For Kompis Web, look for businesses with an active website and many repeated questions. Note the questions you actually find.",
+        "Check product, market, and your own sales rights before you present an offer. Mark unknown information as unknown."
+      ],
+      "example": "A local course provider has a website where visitors ask about price, registration, and cancellation. You note the questions and that you do not yet know how they are answered today. That is a possible need, not a confirmed sale.",
+      "questions": [
+        "Which published product do I know well enough to explain honestly?",
+        "Which need can I see, and what have I only guessed?",
+        "May I present this product in this market?"
+      ],
+      "mistakes": [
+        "Collecting a hundred random addresses before you know who the product fits.",
+        "Assuming every business with a website needs Kompis Web.",
+        "Promising features that are not in the published product information."
+      ],
+      "next": "Next step: open Products and read the published information for the product you want to learn first."
+    },
+    "SG02": {
+      "title": "Choose industries and build a simple customer profile",
+      "summary": "Write a short profile with industry, possible needs, and who usually decides.",
+      "synonyms": [
+        "industry",
+        "customer profile",
+        "hotel",
+        "restaurant",
+        "tradesperson",
+        "online shop"
+      ],
+      "intro": "A customer profile helps you search more precisely. Describe industry, likely needs, public business information, and who may be the decision maker. These are hypotheses to confirm in conversation, not gaps you claim to have found. Start with an industry you understand.",
+      "steps": [
+        "Choose one industry you know or want to learn well.",
+        "Write three signs of a good match and two signs that you should prioritise differently.",
+        "Use industry examples as hypotheses: an online shop may have questions about products and delivery, a hotel about facilities, a restaurant about menu and opening hours, a tradesperson about services and area.",
+        "Confirm the need in a legitimate conversation before you treat the profile as fact."
+      ],
+      "example": "You choose hotels because you understand guest questions. The profile says: a hotel with its own website, repeated questions about check-in and facilities, and a manager who can approve a purchase. You also note that a hotel without a website may be less relevant now.",
+      "questions": [
+        "Which industry do I understand well enough to ask good questions?",
+        "What are three signs of a good match?",
+        "What must the customer confirm before I call this a need?"
+      ],
+      "mistakes": [
+        "Treating an industry hypothesis as a discovered problem.",
+        "Starting with too many industries at once.",
+        "Putting private personal data in the profile."
+      ],
+      "next": "Next step: read SG06 and find a few relevant businesses through web search."
+    },
+    "SG03": {
+      "title": "Customer needs for Kompis Web",
+      "summary": "Read the website as a visitor, and compare what you see with the approved product description.",
+      "synonyms": [
+        "Kompis Web",
+        "website",
+        "visitor",
+        "questions",
+        "hotel",
+        "salon"
+      ],
+      "intro": "Present Kompis Web from the approved product description about visitor information and the business’s approved content. Read the website as a visitor would. Find common questions the business already has information about, and see how easy the answers are to find. Ask how the information is handled today.",
+      "steps": [
+        "Open the website and note questions a visitor may have about services, opening hours, products, or delivery.",
+        "See whether the answers exist, and how many clicks it takes to find them.",
+        "Treat a shop, salon, course provider, gym, hotel, or local service business as possible situations, not as proof.",
+        "Show only real available product information or a demo. Do not promise booking, integration, more sales, or replacement of staff unless that exact function is documented."
+      ],
+      "example": "On a hotel website you find questions about parking and breakfast, but the answers sit far down a long page. You ask: “How do you help guests with questions like these today?” You do not promise booking or higher occupancy.",
+      "questions": [
+        "Which questions do I actually find on the website?",
+        "How does the business handle this today?",
+        "What does the published Kompis Web description say, and what does it not say?"
+      ],
+      "mistakes": [
+        "Promising bookings, integrations, or more sales without documentation.",
+        "Using a simulated demo as if it were the customer’s own data.",
+        "Presenting Kompis Web before you have read the product information."
+      ],
+      "next": "Next step: open the Kompis Web product information, or Academy if you need formal training."
+    },
+    "SG04": {
+      "title": "Customer needs for Kompis Bedrift",
+      "summary": "Check whether the business needs the published product, not merely whether it uses many tools.",
+      "synonyms": [
+        "Kompis Bedrift",
+        "internal information",
+        "employees",
+        "work process",
+        "need"
+      ],
+      "intro": "Assess Kompis Bedrift against published functions, packages, and terms. Ask how employees find correct internal information, which work processes create friction, and who owns the need. If something is unsupported or unknown, say so and get authorised information.",
+      "steps": [
+        "Ask how employees find current internal information today.",
+        "Map who uses the information and who owns the need.",
+        "Compare the answers with published Kompis Bedrift functions, packages, and terms.",
+        "If another published product fits better, or no solution fits now, say so openly."
+      ],
+      "example": "A manager says new employees ask the same routine questions every week. You ask where the routines live, and whether the manager wants the information to be easier to find. You do not promise integration, automation, or a specific security level.",
+      "questions": [
+        "Who looks for internal information, and what happens when it is hard to find?",
+        "Which published functions are actually relevant?",
+        "What do I not know yet, and where do I get an authorised answer?"
+      ],
+      "mistakes": [
+        "Assuming a need only because the business uses many tools.",
+        "Promising integration, automation, a security level, or a financial effect without a basis.",
+        "Continuing the sale when another product, or no solution, fits better."
+      ],
+      "next": "Next step: open the relevant product information and Academy before you present Kompis Bedrift."
+    },
+    "SG05": {
+      "title": "The right audience for Sales Partner and related products",
+      "summary": "Separate a customer who buys a product from a person who wants to sell approved products.",
+      "synonyms": [
+        "Sales Partner",
+        "seller program",
+        "certification",
+        "terms",
+        "recruitment"
+      ],
+      "intro": "An end customer buys a product. A Sales Partner is a person or business that wants to sell approved products. Map interest, role, understanding of the requirements, and which program actually applies. Describe terms, training, certification, and sales rights only from authoritative information.",
+      "steps": [
+        "Clarify whether the person wants to buy a product or sell in a program.",
+        "Explain that the role is not employment, guaranteed income, or an automatic right to commission.",
+        "Point to current terms, training, and certification in Academy and Products.",
+        "Introduce other products only if they are published, fit the need, and can actually be sold in this program."
+      ],
+      "example": "An acquaintance asks about “becoming a seller at Aipify”. You explain that this is a seller program with requirements, not a job, and that commission follows current terms after a qualifying sale. You point to current information, not to an income promise.",
+      "questions": [
+        "Does the person want to buy, or to sell?",
+        "Have I pointed to current terms instead of my own estimates?",
+        "Is the product published and sellable in this program?"
+      ],
+      "mistakes": [
+        "Presenting Sales Partner as employment or guaranteed income.",
+        "Saying that one certificate gives the right to sell every product.",
+        "Introducing products that are not published in the program."
+      ],
+      "next": "Next step: open Academy, the product information, and the current terms before you continue."
+    },
+    "SG06": {
+      "title": "Find businesses through web search",
+      "summary": "Choose an industry and area, check the business’s own website, and prefer a few relevant hits.",
+      "synonyms": [
+        "web search",
+        "find customers",
+        "prospecting",
+        "hotel",
+        "area"
+      ],
+      "intro": "Web search is a way to find businesses, not permission to collect personal lists. Choose an industry and an area, open the businesses’ own websites, and note only necessary business information. Five relevant businesses are more useful than a hundred random hits.",
+      "steps": [
+        "Choose an industry and an area, for example hotels in a named market.",
+        "Search, open the business’s own website, and check that it is relevant.",
+        "Note only necessary business information and whether there is an observable possible need.",
+        "Do not collect hidden addresses or large personal lists. Ask Kompis what you should examine, but do not ask Kompis to invent businesses or contacts."
+      ],
+      "example": "You search for hotels in a chosen area, open five of their own websites, and note which ones describe facilities clearly. You do not save private email addresses from comment fields.",
+      "questions": [
+        "Is the business relevant to the product I chose?",
+        "Have I seen a possible need, or only a name in a search result?",
+        "Have I noted only what I need?"
+      ],
+      "mistakes": [
+        "Preferring the number of hits over relevance.",
+        "Collecting personal data that search does not give you a right to use for advertising.",
+        "Letting Kompis invent businesses or results."
+      ],
+      "next": "Next step: assess the hits with SG10 before you make contact."
+    },
+    "SG07": {
+      "title": "Use business registers and local trade networks",
+      "summary": "Public registers and local networks can give an overview. Registration is not consent to advertising.",
+      "synonyms": [
+        "business register",
+        "trade association",
+        "industry directory",
+        "event"
+      ],
+      "intro": "Public business registers, industry directories, trade associations, and local events can show which businesses exist. Choose active enterprises and confirm the industry on the business’s own site. A register entry is not permission to contact named people with advertising.",
+      "steps": [
+        "Use public registers or local networks only to find businesses.",
+        "Confirm that the enterprise is active and that the industry matches its own website.",
+        "Do not scrape data, buy lists, or collect personal data automatically.",
+        "Register leads only where the existing authorised function and privacy rules allow it."
+      ],
+      "example": "You find an active enterprise in a public register, open the website, and see that the industry matches. You do not record the manager’s private contact details, and you send no advertising merely because the name is in the register.",
+      "questions": [
+        "Is this business information, or personal data?",
+        "Have I confirmed the industry on the business’s own site?",
+        "Do I have a lawful basis before any contact?"
+      ],
+      "mistakes": [
+        "Treating a register entry as consent.",
+        "Using bought lists or scraping.",
+        "Creating leads outside the authorised function."
+      ],
+      "next": "Next step: read SG51 on lawful contact, and use Potential customers only when you have the right to do so."
+    },
+    "SG08": {
+      "title": "Use your own network and warm introductions",
+      "summary": "Ask for a voluntary introduction or forward. Do not ask for private contact lists.",
+      "synonyms": [
+        "network",
+        "introduction",
+        "referral",
+        "warm contacts"
+      ],
+      "intro": "Your professional network can open a conversation when the context fits. Explain briefly what you do. You may ask a contact to forward an approved product link, or to make an introduction if the other person wants it. Give the contact freedom to say no.",
+      "steps": [
+        "Make a short list of professional settings where the product knowledge is relevant.",
+        "Explain your role clearly, without pretending to be an Aipify employee.",
+        "Ask for a forward or introduction only when it is natural, and accept a no.",
+        "When someone asks for more information, agree the next step in a permitted channel."
+      ],
+      "example": "You tell a former colleague: “If you know a business that wants to see approved product information, you can forward the link. If not, that is completely fine.” You do not ask for the colleague’s customer list.",
+      "questions": [
+        "Does the context fit mentioning my work?",
+        "Is the contact free to say no?",
+        "Has the recipient asked for more information?"
+      ],
+      "mistakes": [
+        "Asking for private contact lists.",
+        "Pressing the network to sell for you.",
+        "Treating the whole network as an advertising list."
+      ],
+      "next": "Next step: when someone wants to know more, use SG11 and approved materials."
+    },
+    "SG09": {
+      "title": "Find sales opportunities through LinkedIn and professional communities",
+      "summary": "Take part factually, explain what you can help with, and avoid mass messages.",
+      "synonyms": [
+        "LinkedIn",
+        "social media",
+        "professional community",
+        "post"
+      ],
+      "intro": "Professional communities can create visibility when you share something useful. Choose a topic and industry, follow public updates, and take part factually. Be clear about your role and any commercial relationship. A good post should be useful even before anyone buys.",
+      "steps": [
+        "Choose one or two professional settings where the relevant buyers actually are.",
+        "Share a useful post about a problem businesses may recognise.",
+        "When someone shows interest, invite a further conversation in a suitable channel with the necessary basis.",
+        "Avoid mass DMs, automated connecting, empty comments, and scraping."
+      ],
+      "example": "You write a short post about how a hotel can make practical guest questions easier to find, mark the commercial relationship, and reply only when someone asks for more information.",
+      "questions": [
+        "Is the post useful even if nobody buys?",
+        "Have I been clear about my role?",
+        "Has the person shown interest before I invite a conversation?"
+      ],
+      "mistakes": [
+        "Sending the same advert in many groups or private messages.",
+        "Hiding that the content is commercial.",
+        "Collecting participant lists from a professional community."
+      ],
+      "next": "Next step: read SG32 before you share approved material publicly."
+    },
+    "SG10": {
+      "title": "Prioritise and qualify opportunities",
+      "summary": "Use a simple manual assessment. A click is not a qualified customer.",
+      "synonyms": [
+        "qualification",
+        "prioritising",
+        "opportunity",
+        "relevant"
+      ],
+      "intro": "Not every hit is equally relevant. Assess fit for a specific product, confirmed need, the right decision role, priority, and whether there is an agreed way forward. Use relevant, needs clarification, or not relevant now. Do not invent an automatic score.",
+      "steps": [
+        "Tie the opportunity to one published product.",
+        "Separate a confirmed need from an assumption.",
+        "Clarify whether you are speaking with the right role, or whether an introduction is needed.",
+        "Keep the actual state in Potential customers and Campaigns. Review the priority regularly."
+      ],
+      "example": "A hotel has confirmed that guests often ask about parking, and the manager wants a short conversation. That is more relevant than a random click on a campaign link with no further dialogue.",
+      "questions": [
+        "Is the need confirmed, or only possible?",
+        "Am I speaking with someone who can take the matter forward?",
+        "What is the next agreed step, if the customer wants one?"
+      ],
+      "mistakes": [
+        "Calling a link click a qualified customer.",
+        "Using an invented score.",
+        "Continuing when need or authority is missing, without asking a question."
+      ],
+      "next": "Next step: open Potential customers and update only what you actually know."
+    },
+    "SG11": {
+      "title": "Prepare a short introduction",
+      "summary": "Say who you are, why the contact may be relevant, and ask one simple question.",
+      "synonyms": [
+        "introduction",
+        "first contact",
+        "opening",
+        "role"
+      ],
+      "intro": "A short introduction helps the recipient understand why you are making contact. It should not assume a problem or claim that you are an Aipify employee. Adapt it to your actual role and the other person’s situation. Use only a lawful contact method.",
+      "steps": [
+        "Write who you are and the role you actually have.",
+        "Say briefly why the topic may be relevant, without claiming a problem you have not confirmed.",
+        "Ask one open question about how the business does this today.",
+        "Use approved texts from sales materials when you need wording that can be shared."
+      ],
+      "example": "In a conversation with a relevant business you can say: “I work as an Aipify Sales Partner. I can see that your website has a lot of useful information. How do you help visitors find answers today?”",
+      "questions": [
+        "Have I stated the role I actually have?",
+        "Have I assumed a problem?",
+        "Is the contact method lawful in this market?"
+      ],
+      "mistakes": [
+        "Saying you are an Aipify employee when you are an independent Sales Partner.",
+        "Opening with a long product pitch before the other person has answered.",
+        "Using a contact channel you have no basis to use."
+      ],
+      "next": "Next step: open Approved sales materials and choose an approved text before you share anything."
+    },
+    "SG12": {
+      "title": "The first conversation by phone or in a meeting",
+      "summary": "State the purpose, ask whether it is a good time, and stop when the answer is no.",
+      "synonyms": [
+        "phone",
+        "meeting",
+        "first conversation",
+        "opt-out"
+      ],
+      "intro": "The first conversation should be short and clear. Ask whether it is a good time to talk. Listen to how the business works. Ask permission before you take more time or share material. Follow the rules for phone contact and opt-outs in the relevant market.",
+      "steps": [
+        "Introduce yourself and the purpose at once.",
+        "Ask whether the time suits, and keep the opening short.",
+        "If the person is not the right one, ask respectfully who is responsible, without demanding contact details.",
+        "Stop if the answer is no. Write only factual necessary notes after a legitimate conversation."
+      ],
+      "example": "You call a hotel, say who you are, and ask whether the manager has two minutes. When the answer is no, you thank them and end the call. You do not add the number to a new call list.",
+      "questions": [
+        "Was it a suitable time to talk?",
+        "Is this the right person, or should I ask who is responsible?",
+        "Have I respected a no or an opt-out?"
+      ],
+      "mistakes": [
+        "Continuing the conversation after a no.",
+        "Demanding the name and number of another employee.",
+        "Ignoring a marketing opt-out in the relevant market."
+      ],
+      "next": "Next step: if the conversation continues, use SG16 and map the situation before you suggest anything."
+    },
+    "SG13": {
+      "title": "Email the recipient has asked for",
+      "summary": "When the recipient has asked for information and a basis exists, use an approved template.",
+      "synonyms": [
+        "email",
+        "template",
+        "request",
+        "signature"
+      ],
+      "intro": "An email is relevant when the recipient has asked for product information and a relevant basis exists. Choose an approved template, the right market language, product, and company. A public email address is not itself a request. Sending follows its own gates in Email templates.",
+      "steps": [
+        "Confirm that the recipient asked for the information and that a contact basis exists.",
+        "Choose the approved template, market language, product, and company in Email templates.",
+        "Check the signature and a personal product link only where the link is allowed.",
+        "Keep the option to decline further marketing. No mass distribution."
+      ],
+      "example": "A customer writes that they want to see product information. You open Email templates, choose the right template and language, and check the signature. You do not send the same text to other addresses you found online.",
+      "questions": [
+        "Has the recipient actually asked for this?",
+        "Are template, language, product, and company correct?",
+        "Can the recipient easily decline further marketing?"
+      ],
+      "mistakes": [
+        "Sending because the address is public.",
+        "Using a template for the wrong product or company.",
+        "Adding promises that are not in the approved template."
+      ],
+      "next": "Next step: open Email templates. Preview, copy, and any sending follow the existing gates."
+    },
+    "SG14": {
+      "title": "When the customer contacts you",
+      "summary": "Answer the question first. A request is not automatic consent to later advertising.",
+      "synonyms": [
+        "inbound",
+        "enquiry",
+        "reply",
+        "interest"
+      ],
+      "intro": "When the customer contacts you, answer the enquiry before you try to sell more. Clarify which product or question the interest concerns, and what the recipient wants clarified. A clear answer and one simple next step are better than sending all available information.",
+      "steps": [
+        "Read the enquiry and answer what was actually asked.",
+        "Clarify the product, the question, and what the recipient wants next.",
+        "Send documented information or an approved product link only when it is relevant and allowed.",
+        "Agree any follow-up with the recipient. Do not treat the enquiry as lasting advertising consent."
+      ],
+      "example": "A visitor asks what Kompis Web is. You answer with the published description and ask what they want clarified. You do not add campaigns for other products in the same reply.",
+      "questions": [
+        "What did the customer actually ask?",
+        "Have I answered before suggesting anything more?",
+        "Does the customer want follow-up?"
+      ],
+      "mistakes": [
+        "Answering with all product information at once.",
+        "Treating an enquiry as consent to future advertising.",
+        "Sending a link the customer has no right or basis to receive."
+      ],
+      "next": "Next step: if the customer wants to see the product, open Products and use only a link you are actually allowed to share."
+    },
+    "SG15": {
+      "title": "Arrange a useful product presentation",
+      "summary": "The aim is to clarify the need, not to press for a purchase.",
+      "synonyms": [
+        "presentation",
+        "meeting",
+        "demo",
+        "appointment"
+      ],
+      "intro": "A product presentation should help the customer understand whether the solution fits. Agree the topic, participants, and time. Prepare one real product, a safe demonstration, and a few questions. Do not promise a free consultation, trial, or a specific result unless an approved offer actually exists.",
+      "steps": [
+        "Ask whether the customer wants a presentation, and agree the topic and participants.",
+        "Prepare one published product and an authorised view.",
+        "Agree how any material will be shared afterwards.",
+        "If the answer is no, close professionally without further pressure."
+      ],
+      "example": "You suggest a short meeting about common website questions, ask who should attend, and say that you will show the published product view. You do not promise a trial period.",
+      "questions": [
+        "Does the customer want the presentation?",
+        "Who should attend?",
+        "What should be shared afterwards, and through which channel?"
+      ],
+      "mistakes": [
+        "Pressing for a meeting the customer has not asked for.",
+        "Promising a free trial or a specific result.",
+        "Showing a product the customer has not asked about."
+      ],
+      "next": "Next step: read SG22 before you run the demonstration."
+    },
+    "SG16": {
+      "title": "Map the situation before you suggest a solution",
+      "summary": "Ask how the task is handled today, and summarise before you suggest a product.",
+      "synonyms": [
+        "need",
+        "discovery",
+        "situation",
+        "listening"
+      ],
+      "intro": "Discovery comes before the solution. Ask how the customer handles the task today, who does it, what information is used, and what already works. Clarify what the business itself wants to improve. Do not ask for passwords, private information, or confidential customer data.",
+      "steps": [
+        "Ask how the customer handles the task today.",
+        "Ask who does the work, and what information is used.",
+        "Listen, and summarise in your own words.",
+        "Ask the customer to confirm your understanding before you suggest a product."
+      ],
+      "example": "For Kompis Web you can ask: “How do customers find answers to questions about your services today?” Then repeat the answer and ask whether you understood correctly.",
+      "questions": [
+        "What already works?",
+        "What does the customer want to improve?",
+        "Have I avoided asking for sensitive information?"
+      ],
+      "mistakes": [
+        "Suggesting the product before the customer has described the situation.",
+        "Asking for passwords or customer data in the conversation.",
+        "Imposing a need the customer has not confirmed."
+      ],
+      "next": "Next step: use SG17 for needs questions, and open Products only when the need is understood."
+    },
+    "SG17": {
+      "title": "Four kinds of good needs questions",
+      "summary": "Ask about situation, problem, consequence, and desired improvement. Let the answers decide.",
+      "synonyms": [
+        "needs questions",
+        "SPIN",
+        "situation",
+        "consequence"
+      ],
+      "intro": "Needs-based selling uses four kinds of questions: situation, problem, consequence, and the value of an improvement. Use them naturally, not as a rigid checklist or manipulation. Do not put words in the customer’s mouth. The answers should decide whether a product is right.",
+      "steps": [
+        "Situation: ask how it works now.",
+        "Problem: ask what is difficult, if the customer describes it.",
+        "Consequence: ask what it means when it happens.",
+        "Value: ask what would be useful to make easier. Summarise and ask for confirmation."
+      ],
+      "example": "You can ask: “How do you answer today?”, “Which questions keep coming back?”, “What does this mean for your time?”, and “What would be useful to make easier?”",
+      "questions": [
+        "Has the customer described the situation in their own words?",
+        "Have I inserted a problem the customer has not mentioned?",
+        "Do the answers decide whether the product fits?"
+      ],
+      "mistakes": [
+        "Using the questions as a script to force a yes.",
+        "Skipping the summary and confirmation.",
+        "Suggesting the product regardless of the answer."
+      ],
+      "next": "Next step: when the need is confirmed, read SG21 and explain value before features."
+    },
+    "SG18": {
+      "title": "Speak with the right decision maker",
+      "summary": "Separate the person who uses the solution from the person who approves a purchase.",
+      "synonyms": [
+        "decision maker",
+        "authority",
+        "purchasing",
+        "role"
+      ],
+      "intro": "An employee can be a useful specialist contact without authority to buy. Find out who uses the solution, who is responsible for the website or the business, and who approves a purchase. Do not bypass the purchasing process or use internal information without permission.",
+      "steps": [
+        "Ask who uses the solution day to day.",
+        "Ask who is responsible, and who approves a purchase.",
+        "Ask for the right people to be invited when the contact wants that.",
+        "Ask what documentation the customer needs, and how a decision is usually made."
+      ],
+      "example": "A receptionist explains guest questions well, but says the manager approves new services. You ask the receptionist to invite the manager only if that suits, and you do not ask for the manager’s private number.",
+      "questions": [
+        "Who uses the solution?",
+        "Who can approve a purchase?",
+        "How does the customer want other people involved?"
+      ],
+      "mistakes": [
+        "Treating a specialist contact as if they can sign.",
+        "Going around the customer’s purchasing process.",
+        "Demanding internal contact details."
+      ],
+      "next": "Next step: when the right person is involved, use SG19 and ask about priority and constraints."
+    },
+    "SG19": {
+      "title": "Ask about priority and constraints",
+      "summary": "A real need is not always the most important thing right now. Do not press for a budget.",
+      "synonyms": [
+        "priority",
+        "budget",
+        "constraints",
+        "timing"
+      ],
+      "intro": "A business can have a real need without it being the most important thing now. Ask what they prioritise, what kind of solution they are looking for, and what constraints they have. Check whether the solution fits the constraints using published prices and terms. Do not press the customer to state a budget or choose a more expensive option.",
+      "steps": [
+        "Ask what the business is prioritising now.",
+        "Ask what kind of solution they are looking for.",
+        "Compare published price and terms with what the customer has said about constraints.",
+        "If it does not fit, keep the trust and agree follow-up only if the customer wants it."
+      ],
+      "example": "The customer says the website will be updated next quarter. You ask whether they want the information now or later. You do not offer a discount to speed up the decision.",
+      "questions": [
+        "Is the need important now, or later?",
+        "Do published price and terms fit what the customer has said?",
+        "Does the customer want follow-up?"
+      ],
+      "mistakes": [
+        "Pressing the customer to state a budget.",
+        "Recommending a more expensive option when the need does not call for it.",
+        "Acting as if timing does not matter."
+      ],
+      "next": "Next step: open Products and use only the published price if the customer wants to consider the constraints."
+    },
+    "SG20": {
+      "title": "Choose the right solution, including when the answer is no",
+      "summary": "Compare the customer’s need with actual functions. Say so when the product does not fit.",
+      "synonyms": [
+        "right solution",
+        "no",
+        "product choice",
+        "not a fit"
+      ],
+      "intro": "The right advice can be that the product does not fit. Compare what the customer has said with actual functions in the right product and variant. Explain what is relevant, what is not included, and what must be clarified. Do not bypass certification, price, or agreement gates.",
+      "steps": [
+        "Write down the confirmed need in the customer’s words.",
+        "Compare it with published functions for the right product and variant.",
+        "Say openly what is not included.",
+        "If another published Aipify product may be relevant, introduce it only when you have the right sales permission."
+      ],
+      "example": "The customer needs online-shop payment, and the published product does not describe that. You say this product does not solve that need, and you do not pretend a planned function is live.",
+      "questions": [
+        "What has the customer actually asked for?",
+        "What is included in the published variant?",
+        "Is no the honest answer?"
+      ],
+      "mistakes": [
+        "Stretching the product to cover a need it does not cover.",
+        "Introducing another product you have no right to sell.",
+        "Bypassing certification or price gates."
+      ],
+      "next": "Next step: open the right product information, Academy, or close the dialogue if the customer does not want to continue."
+    },
+    "SG21": {
+      "title": "Explain value before features",
+      "summary": "Connect the customer’s confirmed need to a documented use. Do not list every feature.",
+      "synonyms": [
+        "value",
+        "benefit",
+        "features",
+        "presentation"
+      ],
+      "intro": "The customer needs to understand why the solution may be relevant before you show features. Translate the confirmed need into a documented use. Separate possible benefit from a guaranteed gain. Use real product images and approved material.",
+      "steps": [
+        "Repeat the confirmed need in the customer’s own words.",
+        "Connect the need to one documented use in the approved product description.",
+        "Say what the customer can examine, and what is not guaranteed.",
+        "Do not present simulated results as real customer data."
+      ],
+      "example": "The customer has said that guests cannot find the breakfast times. You explain that Kompis Web, according to the approved description, can present the business’s approved website information. You do not say that occupancy will increase.",
+      "questions": [
+        "Which need has the customer confirmed?",
+        "Which documented use matches it?",
+        "Have I separated possible benefit from a guarantee?"
+      ],
+      "mistakes": [
+        "Listing every feature before the need is understood.",
+        "Promising a sales result.",
+        "Using other customers’ results as proof."
+      ],
+      "next": "Next step: open Approved sales materials and use real product images if the customer wants to see more."
+    },
+    "SG22": {
+      "title": "How to run a good demonstration",
+      "summary": "Show one simple relevant task in an authorised demo, and end with an agreed next step.",
+      "synonyms": [
+        "demonstration",
+        "demo",
+        "walkthrough",
+        "product view"
+      ],
+      "intro": "A good demonstration starts with the customer’s confirmed question. Say what you will show. Use an authorised demo, approved material, or the published product view. Do not use other customers’ data, internal screenshots, or invented functions.",
+      "steps": [
+        "Say which question the demonstration should address.",
+        "Show one simple relevant task.",
+        "Explain assumptions and limits, and let the customer ask.",
+        "Do not change the customer’s website, data, or subscription during the demo without permission. End with an agreed next step."
+      ],
+      "example": "You show how a visitor can find approved opening-hours information in an authorised view. You say this is a demonstration, not the customer’s live website, and ask whether the customer wants to see the product information.",
+      "questions": [
+        "Have I said what I will show?",
+        "Is the view authorised and free of other people’s data?",
+        "What next step does the customer want?"
+      ],
+      "mistakes": [
+        "Showing internal screenshots or other customers’ data.",
+        "Demonstrating functions that are not published.",
+        "Changing something for the customer without permission."
+      ],
+      "next": "Next step: open Products and let the customer examine the published information."
+    },
+    "SG23": {
+      "title": "Presenting to different industries",
+      "summary": "Use the same product facts, but choose examples that fit the industry.",
+      "synonyms": [
+        "industry",
+        "hotel",
+        "online shop",
+        "tradesperson",
+        "course"
+      ],
+      "intro": "Product facts should stay the same, while examples can be adapted. A hotel example may concern practical stay questions from approved content. An online shop may concern product information or delivery terms. A tradesperson may concern service area. These are learning examples, not promises of booking, payment, or case handling.",
+      "steps": [
+        "Start with the same published product facts for every industry.",
+        "Choose one example that resembles the customer’s day.",
+        "Ask what actually matters to this business.",
+        "Do not use fictional reference businesses or logos."
+      ],
+      "example": "With a hotel you talk about questions about facilities. With an online shop you talk about delivery information. In both cases you say only what the approved product description covers.",
+      "questions": [
+        "Is the example relevant to this industry?",
+        "Have I changed the product facts to fit the example?",
+        "Have I asked what the customer cares about?"
+      ],
+      "mistakes": [
+        "Promising industry booking or payment that is not documented.",
+        "Using invented customer logos.",
+        "Assuming everyone in the same industry has the same need."
+      ],
+      "next": "Next step: open Products and check that the example matches published information."
+    },
+    "SG24": {
+      "title": "Explain price and business value honestly",
+      "summary": "Use only the published price, currency, variant, and interval for the relevant market.",
+      "synonyms": [
+        "price",
+        "currency",
+        "terms",
+        "value",
+        "commission"
+      ],
+      "intro": "Price must come from the current published source. Explain what is included, and where the customer finds the current terms. If the customer wants to consider time, you may use the customer’s own hypothetical estimates with clear assumptions. Do not state a standard gain percentage. Do not mix the customer’s price with your commission.",
+      "steps": [
+        "Find the published price, currency, variant, and interval for the market.",
+        "Explain what is included, and show where the terms are.",
+        "If the customer wants to estimate time, mark the customer’s own figures as assumptions.",
+        "If you are unsure, read the product source or ask Kompis. Do not guess."
+      ],
+      "example": "The customer asks what it costs. You open the published product page for the right market and read the price there. You do not quote a price you remember from another market, and you do not present your commission as the customer’s cost.",
+      "questions": [
+        "Is the price taken from the current published source?",
+        "Have I said what is included?",
+        "Have I avoided promising a return?"
+      ],
+      "mistakes": [
+        "Quoting a price from memory or from another market.",
+        "Promising a specific percentage gain.",
+        "Mixing commission into the customer’s price."
+      ],
+      "next": "Next step: open Products and use the published price for the right variant."
+    },
+    "SG25": {
+      "title": "Make it easy for the customer to examine the product",
+      "summary": "Share only a real active and permitted link. Never create your own payment address.",
+      "synonyms": [
+        "product link",
+        "campaign link",
+        "landing page",
+        "checkout"
+      ],
+      "intro": "After the conversation, the customer should be able to see real terms and decide. Share an active personal product or campaign link only when sales rights, agreement, certification, and channel allow it. Separate it from a general referral, landing page, and checkout. Do not copy a raw payment address.",
+      "steps": [
+        "Choose the right published product and variant.",
+        "Check that you may share the link in this channel.",
+        "Use the existing active link from Campaigns or Products.",
+        "If the right link is unavailable, explain why and the next lawful action."
+      ],
+      "example": "The customer wants to read the terms. You share the active product link you are allowed to use. You do not send a copied checkout address, and you do not create your own tracking link.",
+      "questions": [
+        "May I share this link now?",
+        "Is this a product link, a landing page, or something else?",
+        "Can the customer see price and terms before deciding?"
+      ],
+      "mistakes": [
+        "Creating a homemade link when the right one is missing.",
+        "Sending a raw checkout address.",
+        "Mixing a personal landing page with a product link."
+      ],
+      "next": "Next step: open Campaigns and use only an active link you are allowed to share."
+    },
+    "SG26": {
+      "title": "Handle objections without arguing",
+      "summary": "Listen, acknowledge, clarify, and answer with documented facts.",
+      "synonyms": [
+        "objection",
+        "objections",
+        "uncertainty",
+        "resistance"
+      ],
+      "intro": "An objection is often a question, not an attack. Listen, acknowledge, clarify, answer with documented facts, and ask whether the answer was useful. Find out whether the uncertainty concerns price, timing, function, security, or something else. If you do not know the answer, say so.",
+      "steps": [
+        "Let the customer finish speaking.",
+        "Acknowledge the uncertainty without dismissing it.",
+        "Ask what the customer is most unsure about.",
+        "Answer only with documented facts, or say that you need to check."
+      ],
+      "example": "The customer says “I am unsure”. You reply: “I understand. What are you most unsure about?” Then you answer the actual question, not one you guessed.",
+      "questions": [
+        "What is the customer actually unsure about?",
+        "Do I have documentation for the answer?",
+        "Was the answer useful to the customer?"
+      ],
+      "mistakes": [
+        "Arguing before you understand the objection.",
+        "Using a script to persuade.",
+        "Guessing when you do not know the answer."
+      ],
+      "next": "Next step: if the uncertainty is about price, read SG27. Otherwise open Academy for more practice."
+    },
+    "SG27": {
+      "title": "The customer thinks the price is too high",
+      "summary": "Clarify whether the concern is total price, ongoing cost, or expected value.",
+      "synonyms": [
+        "price objection",
+        "too expensive",
+        "cost",
+        "value"
+      ],
+      "intro": "When the customer thinks the price is too high, ask what the uncertainty concerns. Compare it with the actual price and functions. Show a cheaper qualified alternative if one exists, or recommend waiting. Do not promise a discount, free months, or a financial gain that is not approved.",
+      "steps": [
+        "Ask whether the customer means total price, ongoing cost, or value.",
+        "Show the current published price and what is included.",
+        "If a cheaper published alternative fits the need, explain it.",
+        "Respect the decision if the customer wants to wait or say no."
+      ],
+      "example": "The customer says it is expensive. You ask whether the ongoing cost is the difficulty. Then you say: “Then it matters that we look at whether the solution covers what you actually need.”",
+      "questions": [
+        "What about the price is the customer unsure about?",
+        "Is there a cheaper published alternative that fits?",
+        "Have I avoided promising a discount?"
+      ],
+      "mistakes": [
+        "Giving a discount that is not approved.",
+        "Pressing the customer toward a more expensive choice.",
+        "Dismissing the price concern as unimportant."
+      ],
+      "next": "Next step: open Products and show only the published price and variant."
+    },
+    "SG28": {
+      "title": "The customer already uses another solution",
+      "summary": "Ask what works today. Do not criticise a competitor without documentation.",
+      "synonyms": [
+        "competitor",
+        "another solution",
+        "existing tool"
+      ],
+      "intro": "An existing solution may be good enough. Ask what works, and what the customer may want to improve. Show only documented differences that matter to the need. If the customer is satisfied, acknowledge that. It can be a right no.",
+      "steps": [
+        "Ask what works well in the current solution.",
+        "Ask whether there is something the customer wants to improve.",
+        "Show only differences you can document and that are relevant.",
+        "Do not promise compatibility, migration, or integration you cannot confirm."
+      ],
+      "example": "The customer says they already have a chat on the website. You ask what works. If the customer is satisfied, you say that is fine, and you do not criticise the other solution.",
+      "questions": [
+        "What works in the current solution?",
+        "Has the customer mentioned something they want to improve?",
+        "Can I document the difference I want to mention?"
+      ],
+      "mistakes": [
+        "Criticising a competitor with undocumented claims.",
+        "Promising migration or integration without a basis.",
+        "Treating the customer’s satisfaction as a failure."
+      ],
+      "next": "Next step: if the need does not fit, read SG20 and close or clarify further dialogue."
+    },
+    "SG29": {
+      "title": "The customer is unsure about technology, privacy, or security",
+      "summary": "Find approved documentation. Do not make absolute security promises.",
+      "synonyms": [
+        "privacy",
+        "security",
+        "technology",
+        "documentation"
+      ],
+      "intro": "Security questions should be answered with current approved documentation for the right product. Ask what the customer is unsure about. Do not make absolute promises about encryption, data security, storage, legal compliance, or zero errors without actual documentation. Do not ask for personal data or secrets in Kompis.",
+      "steps": [
+        "Ask what the customer is specifically unsure about.",
+        "Find approved technical, security, and privacy documentation for the product.",
+        "Say so if the documentation does not answer the question.",
+        "Refer to Customer service when the question needs authorised clarification."
+      ],
+      "example": "The customer asks where data is stored. You say you will check the approved documentation, and you do not guess a country or a security level.",
+      "questions": [
+        "What is the customer unsure about?",
+        "Is there approved documentation for this exact point?",
+        "Does the question need Customer service?"
+      ],
+      "mistakes": [
+        "Promising zero errors or full legal compliance without documentation.",
+        "Asking the customer to paste passwords or personal data into Kompis.",
+        "Guessing a technical answer."
+      ],
+      "next": "Next step: open Customer service if the question cannot be answered from approved documentation."
+    },
+    "SG30": {
+      "title": "The customer wants to think, or says no",
+      "summary": "Clarify whether the customer wants more information. Respect a no and an opt-out.",
+      "synonyms": [
+        "think about it",
+        "no",
+        "refusal",
+        "follow-up"
+      ],
+      "intro": "A wish to think is not an invitation to more pressure. Clarify whether the customer wants the information you discussed, or whether the matter should rest. Respect the answer and any marketing opt-out. Do not create false urgency, and do not put the customer into an automatic follow-up sequence.",
+      "steps": [
+        "Say that it is fine to think or to say no.",
+        "Ask whether the customer wants the information, or whether you should leave it.",
+        "If the customer wants follow-up, agree the channel and time.",
+        "If the answer is no or an opt-out, stop."
+      ],
+      "example": "You say: “That is completely fine. Would you like me to send the information we discussed, or shall we leave it?” If the answer is to leave it, you stop.",
+      "questions": [
+        "Does the customer want more information?",
+        "Have I created time pressure?",
+        "Has the customer said no or opted out?"
+      ],
+      "mistakes": [
+        "Treating a no as a cue to push harder.",
+        "Starting automatic follow-up without an agreement.",
+        "Contacting the customer again in another channel after an opt-out."
+      ],
+      "next": "Next step: if the customer wants follow-up, read SG36. Otherwise update Potential customers only with what was actually agreed."
+    },
+    "SG31": {
+      "title": "Build a professional presence",
+      "summary": "Be clear about your role, and use only approved profile material.",
+      "synonyms": [
+        "profile",
+        "role",
+        "presence",
+        "certification"
+      ],
+      "intro": "A professional presence starts with an honest role. Use the correct authorised signature and approved profile material. Present yourself as an independent Sales Partner when that is correct, not as an employee. When sales rights are missing, use Academy and knowledge, not locked sales material.",
+      "steps": [
+        "Write a short description of who you help and the role you have.",
+        "Use the approved signature and profile material.",
+        "Share only useful, correct, and clearly marked commercial content.",
+        "If sales rights are missing, go to certification and learning instead of active sales material."
+      ],
+      "example": "Your profile says you are an Aipify Sales Partner and help businesses understand published products. It does not say that you are an employee or can approve agreements.",
+      "questions": [
+        "Is my role clear?",
+        "Am I using approved profile material?",
+        "Do I have sales rights, or should I complete Academy first?"
+      ],
+      "mistakes": [
+        "Presenting yourself as an Aipify employee.",
+        "Using locked sales material before sales rights exist.",
+        "Sharing unmarked advertising as if it were neutral professional content."
+      ],
+      "next": "Next step: open Certifications and see what is actually approved for your account."
+    },
+    "SG32": {
+      "title": "Share useful content on social media",
+      "summary": "Choose channels where the buyers are, mark advertising, and follow actual results.",
+      "synonyms": [
+        "social media",
+        "post",
+        "advertising label",
+        "channel"
+      ],
+      "intro": "Social media can be used to share useful content. Choose one or two channels where the relevant buyers are. Separate a public professional post from direct advertising to individuals. Follow group rules, ad rules, and advertising-label requirements.",
+      "steps": [
+        "Choose the channel from where the relevant buyers actually are.",
+        "Write a post about a relevant problem, using approved text or image when you show the product.",
+        "Use a real personal link only when it is allowed.",
+        "Do not repeat the same advert in many groups, buy engagement, or use a false profile. Look at your own actual results."
+      ],
+      "example": "You publish one post about how businesses can make common questions easier to find, mark the commercial purpose, and use an approved image. You do not send the post as a private message to strangers.",
+      "questions": [
+        "Is the channel right for this audience?",
+        "Is the commercial purpose clear?",
+        "Am I looking at actual results, not assumed views?"
+      ],
+      "mistakes": [
+        "Repeating the same advert in many groups.",
+        "Buying engagement or using a false profile.",
+        "Sharing a link you have no right to share."
+      ],
+      "next": "Next step: open Approved sales materials before you publish a product image or text."
+    },
+    "SG33": {
+      "title": "Use approved banners, texts, and videos",
+      "summary": "Find the right company, product, language, and channel in the existing library.",
+      "synonyms": [
+        "sales materials",
+        "banner",
+        "video",
+        "approved text"
+      ],
+      "intro": "Approved sales materials are the canonical source for banners, images, videos, texts, files, and links. Choose the right company, product, market language, and channel. Use the material unchanged where the terms require it. Missing material must not be replaced with an invented published asset.",
+      "steps": [
+        "Open Approved sales materials.",
+        "Choose company, product, market language, and a format that actually exists.",
+        "Check product information, any advertising label, and the correct link.",
+        "If you want a draft adapted to a conversation, use Kompis only on approved facts and follow the review rules."
+      ],
+      "example": "You need to share an image for Kompis Web in English. You open the library, choose the right product and language, and use the approved file. You do not make your own banner with a price you have not checked.",
+      "questions": [
+        "Does the material exist for the right company, product, and language?",
+        "Must the text be used unchanged?",
+        "Is the link the correct active link?"
+      ],
+      "mistakes": [
+        "Creating your own published material when the approved item is missing.",
+        "Changing approved text where the terms require unchanged use.",
+        "Using material for the wrong company or product."
+      ],
+      "next": "Next step: open Approved sales materials and use the actual file or text."
+    },
+    "SG34": {
+      "title": "Create focused campaigns",
+      "summary": "Use existing Campaigns for channel and personal link. Do not promise tracking that does not exist.",
+      "synonyms": [
+        "campaign",
+        "campaign link",
+        "channel",
+        "tracking"
+      ],
+      "intro": "A campaign should have a purpose and a product. Use existing Campaigns for channel choice and personal campaign links in the correct scope. Give the campaign a recognisable name only if storage supports it. Measure with actual recorded visits, registrations, and sales.",
+      "steps": [
+        "Choose a purpose and a published product.",
+        "Open Campaigns and create or choose a link only if you have the rights.",
+        "Share the same correct link in the chosen channel.",
+        "Do not create or change campaigns automatically with Kompis. Do not promise separate tracking if it does not exist."
+      ],
+      "example": "You want to share Kompis Web in one channel. You open Campaigns, use the active link for the right product, and later look at the actual recorded figures. You do not claim that unknown visits came from the campaign.",
+      "questions": [
+        "Do I have the right to create or use this campaign?",
+        "Is the link for the right company and product?",
+        "Which figures are actually measured?"
+      ],
+      "mistakes": [
+        "Promising tracking the backend does not support.",
+        "Letting Kompis create the campaign for you.",
+        "Measuring success with assumed views."
+      ],
+      "next": "Next step: open Campaigns and use only actions that are actually available."
+    },
+    "SG35": {
+      "title": "Use QR codes, meetings, and event opportunities",
+      "summary": "Use the existing QR or active link. Do not put private tokens in the code.",
+      "synonyms": [
+        "QR",
+        "event",
+        "meeting",
+        "link"
+      ],
+      "intro": "At a relevant event or meeting, an approved QR code or sales link can make information easier to find. Use the existing QR function when it exists. Check that the destination is the right company and product, and that it is publicly available.",
+      "steps": [
+        "Check whether the event allows this kind of sharing.",
+        "Use the existing QR function or the correct active link.",
+        "Check the destination before you show the code.",
+        "Do not put private tokens in a QR code, and do not copy participant lists without a basis. Let interested people choose whether to continue."
+      ],
+      "example": "At a breakfast meeting you show an approved QR code to the active product link. You do not ask for the participant list, and you follow the organiser’s rules.",
+      "questions": [
+        "Is the destination correct and public?",
+        "Does the organiser allow this?",
+        "Have I avoided private tokens and participant lists?"
+      ],
+      "mistakes": [
+        "Making your own QR code to a raw checkout address.",
+        "Collecting participants’ contact details without a basis.",
+        "Pressing people to scan."
+      ],
+      "next": "Next step: open Campaigns and check that the link or QR code points to the right destination."
+    },
+    "SG36": {
+      "title": "Agree the next step at the end of a conversation",
+      "summary": "Summarise what the customer wants, and agree follow-up only if the customer wants it.",
+      "synonyms": [
+        "next step",
+        "closing",
+        "follow-up",
+        "agreement"
+      ],
+      "intro": "A conversation should end with a clear choice. Summarise what the customer wants, and ask whether the next step is documentation, a demonstration, a product view, or no further dialogue. Do not set up a meeting without the customer’s acceptance.",
+      "steps": [
+        "Summarise the customer’s need and questions.",
+        "Ask which next step fits, including no further dialogue.",
+        "If the customer wants follow-up, agree the date and channel.",
+        "Note only necessary information where you have the right to do so."
+      ],
+      "example": "You say: “You want to see the published price yourselves. Would you like me to send the approved product link, or is it enough that you see it now?” The customer chooses, and you follow that choice.",
+      "questions": [
+        "What does the customer want now?",
+        "Is the follow-up voluntary and agreed?",
+        "Have I noted only what is needed?"
+      ],
+      "mistakes": [
+        "Booking a new meeting the customer has not accepted.",
+        "Sending reminders without an agreement.",
+        "Storing unnecessary personal data."
+      ],
+      "next": "Next step: if the customer wants follow-up, update Potential customers with the actual agreement."
+    },
+    "SG37": {
+      "title": "Follow up after a demonstration",
+      "summary": "Send only what you agreed, through a permitted channel.",
+      "synonyms": [
+        "follow-up",
+        "after demo",
+        "summary",
+        "email"
+      ],
+      "intro": "After a demonstration, send what you agreed. Summarise the customer’s questions, what was confirmed, what must be clarified, and the next step the customer suggested. Do not add new promises. Do not treat the sale as won merely because the customer received material.",
+      "steps": [
+        "Check that follow-up was agreed and that the channel is allowed.",
+        "Use an approved template, the correct signature, and the current link only where allowed.",
+        "Summarise what is confirmed, what is open, and the customer’s own next step.",
+        "Do not add new advertising messages without a basis."
+      ],
+      "example": "The customer asked for the published product description after the demo. You send the agreed information and ask whether the customer wants a new time. You do not write that the customer will soon buy.",
+      "questions": [
+        "What did we agree to send?",
+        "Is the channel allowed?",
+        "Have I added something the customer did not ask for?"
+      ],
+      "mistakes": [
+        "Sending more than was agreed.",
+        "Promising something new in the follow-up.",
+        "Recording the sale as won after material was sent."
+      ],
+      "next": "Next step: open Email templates if the follow-up should use an approved template."
+    },
+    "SG38": {
+      "title": "Help the customer with the purchase process",
+      "summary": "Show the published product page. The customer decides and pays.",
+      "synonyms": [
+        "purchase",
+        "checkout",
+        "product page",
+        "terms"
+      ],
+      "intro": "When the customer wants to examine a purchase, show the actual published product page through the correct sales link. Explain where price, terms, and product choice are. The customer must authorise the purchase. Do not ask for passwords, card details, or approval codes, and do not buy on the customer’s behalf.",
+      "steps": [
+        "Open the correct active sales link.",
+        "Show where the customer finds price, terms, and product choice.",
+        "Let the customer complete the purchase.",
+        "If there is a technical problem, refer to Customer service. A click or a registration is not a paid sale."
+      ],
+      "example": "The customer asks how to order. You open the published product page through the permitted link and explain that the customer approves the purchase. You do not ask for a card number.",
+      "questions": [
+        "Is the link the correct active sales link?",
+        "Does the customer know where the terms are?",
+        "Have I avoided asking for payment secrets?"
+      ],
+      "mistakes": [
+        "Buying on the customer’s behalf.",
+        "Asking for a password or card information.",
+        "Calling a registration a paid sale."
+      ],
+      "next": "Next step: open Campaigns or Products and use the actual link. Use My sales only for actual recorded outcomes."
+    },
+    "SG39": {
+      "title": "What do you do when the customer does not reply?",
+      "summary": "Follow up only when it was agreed and lawful. Stop after a no or an unsubscribe.",
+      "synonyms": [
+        "no reply",
+        "reminder",
+        "unsubscribe",
+        "follow-up"
+      ],
+      "intro": "Silence is not a yes. First check whether follow-up was agreed and lawful. One short relevant reminder can fit when the basis exists. Ask whether the customer wants to continue. Do not change channel to get around an opt-out.",
+      "steps": [
+        "Check whether further contact was agreed.",
+        "Check that the basis still applies.",
+        "If yes, send one short reminder asking whether the customer wants to continue.",
+        "After a no, unsubscribe, or missing basis: stop, and use the time on other relevant opportunities."
+      ],
+      "example": "The customer asked for a reminder on Friday and does not reply. You send one short message in the same agreed channel. When the customer unsubscribes, you do not send an SMS instead.",
+      "questions": [
+        "Was the follow-up agreed?",
+        "Has the customer opted out?",
+        "Am I trying to get around a no by changing channel?"
+      ],
+      "mistakes": [
+        "Sending repeated reminders without an agreement.",
+        "Switching to SMS or DM after an opt-out.",
+        "Treating silence as interest."
+      ],
+      "next": "Next step: update Potential customers with the actual status, and read SG51 if you are unsure about the basis."
+    },
+    "SG40": {
+      "title": "Understand the result without mixing sales stages",
+      "summary": "Clicks, registrations, paid sales, and commission are different events.",
+      "synonyms": [
+        "result",
+        "click",
+        "registration",
+        "sale",
+        "commission"
+      ],
+      "intro": "Look at actual information in Campaigns, Potential customers, My customers, and My sales. Separate measured clicks, any registration, a confirmed customer event, a paid qualifying sale, pending commission, earned commission, and paid commission. Do not add currencies together, and do not treat missing measurement as zero.",
+      "steps": [
+        "Open the source that owns the figure you want to understand.",
+        "Separate click, registration, customer, and paid sale.",
+        "Read commission from current terms and actual payments, not from a static rate.",
+        "If a figure is not measured, say that it is unknown. Do not write zero."
+      ],
+      "example": "The campaign shows measured clicks, but no recorded payment. You say that there are clicks, and that sale and commission are not confirmed. You do not turn the clicks into income.",
+      "questions": [
+        "Which stage does the figure actually show?",
+        "Is the figure measured, or is data missing?",
+        "Have I mixed currencies or commission stages?"
+      ],
+      "mistakes": [
+        "Calling clicks customers.",
+        "Using a remembered commission rate.",
+        "Showing missing data as zero."
+      ],
+      "next": "Next step: open My sales and the current commission guide for the actual figures."
+    },
+    "SG41": {
+      "title": "Good customer follow-up after the purchase",
+      "summary": "Help the customer find information and the right help, without promising support you do not have.",
+      "synonyms": [
+        "follow-up",
+        "after purchase",
+        "customer",
+        "support"
+      ],
+      "intro": "After the purchase, when the customer wants it and you have the right to see the information, you can ask whether the information was easy to find and where the customer gets help. Separate your role as seller from product support and the customer’s administrator. Respect privacy and communication choices.",
+      "steps": [
+        "Ask only if the customer wants follow-up and you have the right to see the information.",
+        "Clarify whether the customer found the information and knows where help is.",
+        "Refer to Customer service or Kompis for product questions you cannot solve.",
+        "Do not promise setup, a support level, or access you do not have."
+      ],
+      "example": "The customer says the start is under way. You ask whether they know where help is, and you refer technical questions to Customer service. You do not promise that you will set up the solution yourself.",
+      "questions": [
+        "Does the customer want follow-up?",
+        "Do I have the right to see this information?",
+        "Is the question mine, or does it belong to support?"
+      ],
+      "mistakes": [
+        "Promising a support level you do not have.",
+        "Contacting the customer against their communication choice.",
+        "Asking for the customer’s login details."
+      ],
+      "next": "Next step: open My customers only for authorised status, and refer to Customer service when needed."
+    },
+    "SG42": {
+      "title": "Ask for feedback in a professional way",
+      "summary": "Ask for honest feedback. Do not press for a positive review.",
+      "synonyms": [
+        "feedback",
+        "review",
+        "criticism",
+        "improvement"
+      ],
+      "intro": "Feedback should help you understand what was clear and what was unclear. Do not press the customer for a positive review, and do not offer unauthorised rewards. Receive criticism without defending yourself. Do not use identifiable customer statements in marketing without approval.",
+      "steps": [
+        "Ask what was understandable, and what should be better.",
+        "Listen without arguing against the criticism.",
+        "Send product feedback through existing legitimate channels.",
+        "Do not use a name, quote, or logo in marketing without approval."
+      ],
+      "example": "You ask: “What was clear, and what was unclear when you considered the product?” If the customer is critical, you thank them and note the improvement. You do not ask for a five-star review.",
+      "questions": [
+        "Has the customer been able to answer honestly?",
+        "Have I avoided pressure and rewards?",
+        "Can I pass this on without identifying the customer?"
+      ],
+      "mistakes": [
+        "Asking only for positive comments.",
+        "Promising a reward for a review.",
+        "Using the customer’s name in marketing without approval."
+      ],
+      "next": "Next step: receive the feedback, and use Customer service if the customer needs follow-up."
+    },
+    "SG43": {
+      "title": "Earn referrals through good relationships",
+      "summary": "Ask for a voluntary introduction. Do not collect other people’s contact data without a basis.",
+      "synonyms": [
+        "referral",
+        "introduction",
+        "recommendation",
+        "relationship"
+      ],
+      "intro": "When the customer experiences value and the conversation fits, you can ask whether they know a business with a similar need. Offer an approved link the customer can forward, or ask for a voluntary introduction. A referral is not a promise of a sale.",
+      "steps": [
+        "Wait until the conversation fits, and do not ask in the middle of a complaint.",
+        "Ask whether the customer knows someone who may have a similar need.",
+        "Offer approved information the customer can forward.",
+        "Do not create your own rewards, commission deals, or discounts."
+      ],
+      "example": "A satisfied customer says the information was useful. You ask whether they want to forward the approved link to a colleague. You do not ask for the colleague’s email address.",
+      "questions": [
+        "Is this a suitable moment to ask?",
+        "Can the customer choose whether to forward?",
+        "Have I avoided collecting a third party’s contact details?"
+      ],
+      "mistakes": [
+        "Asking for private address lists.",
+        "Promising a reward that is not approved.",
+        "Treating a referral as a certain sale."
+      ],
+      "next": "Next step: if the customer wants to forward something, open Approved sales materials and give only approved information."
+    },
+    "SG44": {
+      "title": "Relevant additional sales without being intrusive",
+      "summary": "Start from a real new need, the published catalog, and your own sales rights.",
+      "synonyms": [
+        "additional sale",
+        "more products",
+        "need",
+        "catalog"
+      ],
+      "intro": "An additional sale should start from the customer’s actual need. A customer may have other relevant needs, but you must check whether a published solution fits. Get the authorised catalog, price, terms, and your own eligibility. Do not market Aipify inside another merchant program without the right scope.",
+      "steps": [
+        "Ask whether a new need has appeared.",
+        "Read the published catalog before you mention another product.",
+        "Check price, terms, and your own sales rights.",
+        "Respect the customer’s marketing choice, and do not offer unpublished products."
+      ],
+      "example": "A Kompis Web customer asks about internal information for employees. You say you will check whether a published product fits, and you do not promise that Kompis Bedrift is right until you have read the catalog and your own rights.",
+      "questions": [
+        "Has the customer described a new need?",
+        "Is the product published and sellable by me?",
+        "Has the customer agreed to this kind of contact?"
+      ],
+      "mistakes": [
+        "Offering a random extra product.",
+        "Selling an unpublished product.",
+        "Mixing Aipify products into another company’s program without the right."
+      ],
+      "next": "Next step: open Products and check the catalog, price, and your own sales rights."
+    },
+    "SG45": {
+      "title": "Protect your reputation",
+      "summary": "Keep agreements, use correct information, and correct mistakes quickly.",
+      "synonyms": [
+        "reputation",
+        "trust",
+        "mistake",
+        "agreement"
+      ],
+      "intro": "Long-term credibility is more valuable than one sales opportunity. Keep agreed times, use the correct price and information, and say so if you need to check something. Correct a real mistake quickly. Do not share customer data or confidential information.",
+      "steps": [
+        "Arrive at the agreed time, or say so in good time.",
+        "Use only checked price and product information.",
+        "If you said something wrong, correct it as soon as you know.",
+        "Separate official product support from your own advice."
+      ],
+      "example": "You notice that you mentioned the wrong billing interval. You contact the customer, correct the information, and point to the published product page. You do not hide the mistake.",
+      "questions": [
+        "Have I kept what I agreed?",
+        "Is the information I gave still correct?",
+        "Do I need to correct something?"
+      ],
+      "mistakes": [
+        "Hiding a mistake to save a sale.",
+        "Sharing confidential customer information.",
+        "Giving advice as if it were official support."
+      ],
+      "next": "Next step: if the mistake concerns a product or agreement, use Customer service and the current Aipify rules."
+    },
+    "SG46": {
+      "title": "Your first week as a seller",
+      "summary": "A suggested week for learning, research, conversations, and follow-up. Not an income requirement.",
+      "synonyms": [
+        "first week",
+        "week plan",
+        "getting started",
+        "sales plan"
+      ],
+      "intro": "The first week can be used to learn one product and practise a careful way of working. The plan below is a suggestion, not a minimum requirement and not a promise of income. Set your own realistic goals, and adjust them from what you learn.",
+      "steps": [
+        "Monday: read current product facts, choose an industry, and map for example ten relevant businesses.",
+        "Tuesday: examine possible needs and prepare short introductions.",
+        "Wednesday: make contact only where the channel and basis allow it.",
+        "Thursday and Friday: hold agreed conversations, follow up agreements, and look at actual results."
+      ],
+      "example": "You choose hotels and Kompis Web. On Monday you read the product information and find ten hotel websites. On Friday you see that two conversations took place and that no sale is recorded. That is a learning result, not a failure and not income.",
+      "questions": [
+        "Which product am I learning this week?",
+        "Which goals are realistic for me?",
+        "What did I learn from the actual conversations?"
+      ],
+      "mistakes": [
+        "Treating the week plan as a sales requirement.",
+        "Contacting businesses without a lawful basis in order to fill the plan.",
+        "Measuring the week only by the number of messages."
+      ],
+      "next": "Next step: open Products, read the facts, and start with SG01."
+    },
+    "SG47": {
+      "title": "Build a simple daily routine",
+      "summary": "Divide time between learning, relevant businesses, agreed conversations, and real follow-up.",
+      "synonyms": [
+        "routine",
+        "daily work",
+        "checklist",
+        "planning"
+      ],
+      "intro": "A daily routine should protect quality. Start with what is agreed. Use a short checklist: right product, real need, lawful contact, approved material, and next step. Do not send messages only to reach a number. Kompis can help you plan, but does not create activities on its own.",
+      "steps": [
+        "Start the day with agreed follow-ups.",
+        "Set aside time to read product facts before you contact anyone.",
+        "Use the checklist before each contact.",
+        "Stop when quality falls. Ask Kompis for help with a plan, not for automatic sending."
+      ],
+      "example": "You have two agreed conversations. You prepare them first, and you do not send twenty new messages only because the day otherwise looks empty.",
+      "questions": [
+        "What is agreed today?",
+        "Have I checked product, need, basis, and material?",
+        "Am I sending because it is useful, or only to reach a number?"
+      ],
+      "mistakes": [
+        "Filling the day with unagreed sending.",
+        "Skipping product facts.",
+        "Letting Kompis create or send activities."
+      ],
+      "next": "Next step: open Potential customers and start with agreed matters."
+    },
+    "SG48": {
+      "title": "Set goals you can learn from",
+      "summary": "Separate your own activity figures from verified outcomes. Do not calculate a rate with an unknown denominator.",
+      "synonyms": [
+        "goals",
+        "week plan",
+        "conversion",
+        "learning"
+      ],
+      "intro": "Good goals separate what you do yourself from what the system has actually measured. Write a realistic weekly goal for relevant businesses, voluntary conversations, and agreed next steps. Look at real clicks, registrations, and sales in the system. A calculation example is mathematics, not an Aipify result or an industry norm.",
+      "steps": [
+        "Write activity goals you can carry out yourself.",
+        "Write separately which verified outcomes you will look for in the system.",
+        "If you calculate a rate, use only measured figures and a denominator greater than zero.",
+        "Do not call a hypothetical example an expected result."
+      ],
+      "example": "A learning example: 10 measured clicks and 1 measured registration give 10 percent registration per click. Clicks are not necessarily unique people or customers. If the denominator is zero or unknown, you do not calculate the rate.",
+      "questions": [
+        "What can I do myself this week?",
+        "Which outcomes are actually measured?",
+        "Is the denominator known and greater than zero?"
+      ],
+      "mistakes": [
+        "Setting an income goal as if it were guaranteed.",
+        "Calculating a rate when the denominator is missing.",
+        "Presenting a calculation example as Aipify statistics."
+      ],
+      "next": "Next step: open Campaigns and see which figures are actually measured."
+    },
+    "SG49": {
+      "title": "Find out what works in your campaigns",
+      "summary": "Compare actual measurements for the same product and period. Change one thing at a time.",
+      "synonyms": [
+        "campaign",
+        "result",
+        "channel",
+        "measurement"
+      ],
+      "intro": "Campaign figures should be read soberly. Compare relevant channels for the same product and a suitable period. Separate a measured zero from missing data. Do not draw strong conclusions from few events. Use Campaigns as the source, not illustrative figures.",
+      "steps": [
+        "Choose the same product and a clear period.",
+        "Compare channels only on figures that are actually measured.",
+        "If data is missing, say that it is missing.",
+        "Change one thing at a time when you can, and see what happens. Do not claim that unknown visits came from a campaign."
+      ],
+      "example": "One channel has some measured clicks, and another has missing data. You say the second channel cannot be assessed yet. You do not conclude that the first channel is best after two clicks.",
+      "questions": [
+        "Are the product and period the same?",
+        "Is zero measured, or is data missing?",
+        "Are there enough events for a cautious observation?"
+      ],
+      "mistakes": [
+        "Treating missing data as zero.",
+        "Concluding strongly from few events.",
+        "Copying illustrative figures into your own report."
+      ],
+      "next": "Next step: open Campaigns and read the actual measurements."
+    },
+    "SG50": {
+      "title": "Prepare a sales meeting with Kompis",
+      "summary": "Ask for questions, structure, and practice. Do not share real customer data or exam answers.",
+      "synonyms": [
+        "Kompis",
+        "sales meeting",
+        "practice",
+        "preparation"
+      ],
+      "intro": "Kompis can help you prepare a meeting. Choose company and product, and open contextual help. Describe the type of business and the confirmed need without sensitive details. You can ask for a fictional practice conversation. It is not an official exam. Check actual terms before you use a suggestion.",
+      "steps": [
+        "Choose the right product and open Kompis from the Sales Guide.",
+        "Describe the industry and confirmed need without names, passwords, or customer data.",
+        "Ask for questions, conversation structure, approved facts, or a fictional exercise.",
+        "Check the suggestion against published product information before you use it. Agree any sending yourself."
+      ],
+      "example": "You write: “I am going to speak with a hotel that has said guests ask about breakfast. Which needs questions can I ask?” You do not paste the guest list.",
+      "questions": [
+        "Have I removed sensitive details?",
+        "Am I asking for learning, not exam answers?",
+        "Have I checked the suggestion against published facts?"
+      ],
+      "mistakes": [
+        "Pasting real customer data into Kompis.",
+        "Treating the practice as an official exam.",
+        "Letting Kompis send the message or create the campaign."
+      ],
+      "next": "Next step: open Academy if you need formal training, and use Kompis only for preparation."
+    },
+    "SG51": {
+      "title": "Contact customers lawfully and respectfully",
+      "summary": "In Norway, electronic marketing to natural persons generally requires prior consent. Other markets have their own rules.",
+      "synonyms": [
+        "consent",
+        "marketing",
+        "Norway",
+        "opt-out",
+        "email"
+      ],
+      "intro": "Contact rules depend on market and channel. In Norway, the main rule is that electronic marketing directed at natural persons requires prior consent. An existing customer relationship can be a narrow exception only when the conditions are actually met. A personal work email in a public register does not automatically make marketing lawful. Other countries have their own rules.",
+      "steps": [
+        "Find out which market and channel the contact concerns.",
+        "For Norway: do not send electronic advertising to a natural person without the necessary consent or a narrow exception that is actually met.",
+        "Do not send advertising in order to ask for consent, and do not bypass the rule by switching to SMS or DM.",
+        "Check authoritative guidance for the market before contact. Keep the basis and respect opt-outs. No mass sending."
+      ],
+      "example": "You find a named work email on a Norwegian website. You do not send an advertising email for that reason alone. You check the rules for the market and channel before any contact. This Norwegian starting point is not a rule for every country.",
+      "questions": [
+        "Which market and channel apply?",
+        "Do I have consent or an exception that is actually met?",
+        "Has the recipient opted out?"
+      ],
+      "mistakes": [
+        "Treating a public work email as consent.",
+        "Sending advertising in order to ask for consent.",
+        "Using the Norwegian rule as if it applied in every country."
+      ],
+      "next": "Next step: read the market guidance, and use Customer service if you are unsure before you contact anyone."
+    },
+    "SG52": {
+      "title": "Handle personal data correctly",
+      "summary": "Use only necessary information you have the right to process.",
+      "synonyms": [
+        "privacy",
+        "personal data",
+        "GDPR",
+        "storage"
+      ],
+      "intro": "Personal data should be used for a legitimate, documented purpose. Public business information does not give free access to private profiling. Do not store passwords, card information, sensitive details, private conversations, or bought address lists in the seller panel or in Kompis.",
+      "steps": [
+        "Clarify the purpose before you note a detail.",
+        "Separate business information from personal data.",
+        "Do not paste passwords, card data, or private conversations into Kompis.",
+        "Do not export another seller’s or company’s data. Use the existing authorised settings."
+      ],
+      "example": "You note that a hotel has a public website and a published switchboard. You do not store a receptionist’s private mobile number from a conversation where they did not ask you to store it.",
+      "questions": [
+        "Do I need this detail for the purpose?",
+        "Do I have the right to process it?",
+        "Have I kept sensitive data out of Kompis?"
+      ],
+      "mistakes": [
+        "Storing bought address lists.",
+        "Pasting a customer’s password into Kompis.",
+        "Exporting another company’s data."
+      ],
+      "next": "Next step: use Customer service and the company’s privacy routines if you are unsure what may be stored."
+    },
+    "SG53": {
+      "title": "Advertising labels and correct product claims",
+      "summary": "Mark commercial content, and claim only what is published.",
+      "synonyms": [
+        "advertising label",
+        "claim",
+        "trademark",
+        "reference"
+      ],
+      "intro": "When content is commercial, your role and the purpose should be clear where that is relevant or required. Use current approved product information and actual terms. Do not use fictional references, reviews, or guaranteed earnings. Do not claim that a planned function is live.",
+      "steps": [
+        "State your role when you share commercial content.",
+        "Use approved product text and actual terms.",
+        "Remove claims about results, references, or functions you cannot document.",
+        "Use Aipify trademarks only in the authorised program. If in doubt, check sales materials and market rules."
+      ],
+      "example": "A post says you are a Sales Partner and links to published product information. It does not say that “customers save 30 percent”, and it does not show an invented review.",
+      "questions": [
+        "Is the commercial purpose clear?",
+        "Can I document every product claim?",
+        "Have I used the right trademark for this program?"
+      ],
+      "mistakes": [
+        "Using fictional references or reviews.",
+        "Promising earnings.",
+        "Presenting a planned function as available."
+      ],
+      "next": "Next step: open Approved sales materials and use approved text where it exists."
+    },
+    "SG54": {
+      "title": "Certification, sales rights, and commission",
+      "summary": "Course, certificate, sales rights, and commission are separate states.",
+      "synonyms": [
+        "certification",
+        "sales rights",
+        "commission",
+        "certificate"
+      ],
+      "intro": "A passed course or a certificate is not the same as the right to sell every product. Product publication, agreement, and sales rights are separate states. Personal links and sales materials must follow actual eligibility. Commission follows current terms and qualifying payments, not a click or a registration.",
+      "steps": [
+        "Check certification status for the specific product.",
+        "Check whether the product is published and whether you have sales rights.",
+        "Use links and materials only when eligibility actually allows it.",
+        "Read commission from current terms and actual payments. Do not rewrite history."
+      ],
+      "example": "You have a certificate for one product. You open Products and see that another product still requires its own certification. You do not share a sales link for the product you have no right to sell.",
+      "questions": [
+        "Which product does the certificate cover?",
+        "Do I have sales rights for this exact variant?",
+        "Is commission based on a qualifying payment?"
+      ],
+      "mistakes": [
+        "Believing that one certificate covers every product.",
+        "Sharing a link before sales rights exist.",
+        "Calculating commission from a click or a registration."
+      ],
+      "next": "Next step: open Certifications, Products, and the current commission terms."
+    },
+    "SG55": {
+      "title": "When you are unsure: use Kompis and Customer service",
+      "summary": "Ask for documented facts. Do not guess while you wait for clarification.",
+      "synonyms": [
+        "unsure",
+        "Kompis",
+        "Customer service",
+        "clarification"
+      ],
+      "intro": "Uncertainty should stop guessing. Ask Kompis for documented product facts or help with the Sales Guide, and ask for the source if the answer is unclear. Legal, technical, commercial, or customer-specific questions may need human clarification. Customer service is the existing channel for that. This guide does not create a new support engine.",
+      "steps": [
+        "Write what you are unsure about, without sensitive customer data.",
+        "Ask Kompis to show which guide article or product source the answer uses.",
+        "If the answer is still unclear, contact Customer service.",
+        "Do not promise the customer anything while you wait."
+      ],
+      "example": "The customer asks about a technical term you cannot find. You say you will check it, ask Kompis for the approved source, and contact Customer service if the source is missing. You do not guess.",
+      "questions": [
+        "What do I know, and what am I guessing?",
+        "Which source does the answer use?",
+        "Do I need Customer service?"
+      ],
+      "mistakes": [
+        "Guessing in order to seem sure.",
+        "Promising something while clarification is pending.",
+        "Sharing the customer’s private matter in an open channel."
+      ],
+      "next": "Next step: open Customer service if the question needs human follow-up."
+    }
+  },
+  "faq": {
+    "F01": {
+      "question": "Where do I start if I have never sold before?",
+      "answer": "Start by understanding one published product, choose a relevant industry, and follow the suggested first week. Use Academy for formal training, and the Sales Guide for practical conversations and customer search. Learning does not grant sales rights.",
+      "articles": [
+        "SG01",
+        "SG46"
+      ]
+    },
+    "F02": {
+      "question": "Which businesses fit Kompis Web?",
+      "answer": "Businesses with a website and relevant visitor questions may be relevant. Check how they actually handle questions today. Do not assume everyone needs the solution, and do not promise functions that are not documented.",
+      "articles": [
+        "SG02",
+        "SG03"
+      ]
+    },
+    "F03": {
+      "question": "Which industry should I start with?",
+      "answer": "Choose one industry you know or want to learn well, and where the published product may solve a possible need. Test the assumptions in real conversations before you call them facts.",
+      "articles": [
+        "SG02"
+      ]
+    },
+    "F04": {
+      "question": "Where can I find potential businesses?",
+      "answer": "Use web search, public business registers, professional events, and your own network. Examine the business need before contact. A register or a search is not consent to advertising.",
+      "articles": [
+        "SG06",
+        "SG07",
+        "SG08",
+        "SG09"
+      ]
+    },
+    "F05": {
+      "question": "How do I find the right person in the business?",
+      "answer": "Clarify who owns the need, who uses the solution, and who approves a purchase. Respect the contact’s time. Ask for an introduction only when it fits.",
+      "articles": [
+        "SG18"
+      ]
+    },
+    "F06": {
+      "question": "How can I judge whether a business is relevant?",
+      "answer": "Compare a confirmed need and the business’s priority with actual product information. Note questions that are still open. A click is not a qualified customer.",
+      "articles": [
+        "SG10",
+        "SG19"
+      ]
+    },
+    "F07": {
+      "question": "What do I say when I meet a potential customer?",
+      "answer": "State the role you actually have, briefly explain why the topic may be relevant, and ask one natural open question. Do not assume a problem.",
+      "articles": [
+        "SG11"
+      ]
+    },
+    "F08": {
+      "question": "What should I ask the customer?",
+      "answer": "Ask about the current situation, what is difficult, what it means, and what would be useful to make easier. Listen and summarise before you suggest a product.",
+      "articles": [
+        "SG16",
+        "SG17"
+      ]
+    },
+    "F09": {
+      "question": "How can Kompis help me with a sales meeting?",
+      "answer": "You can get suggestions for questions, conversation structure, approved product facts, and a fictional practice conversation. Do not share real customer data. The practice is not an official exam.",
+      "articles": [
+        "SG50"
+      ]
+    },
+    "F10": {
+      "question": "Must I have passed a course to read the Sales Guide?",
+      "answer": "The Sales Guide is learning for legitimately signed-in sellers who may access learning. It does not grant sales rights. Product rights, links, and materials follow the existing rules.",
+      "articles": [
+        "SG54"
+      ]
+    },
+    "F11": {
+      "question": "Can I sell every product if I have one certificate?",
+      "answer": "No. Sales rights are tied to product, issuer, program, and variant. Check Products and Academy before you present or share a sales link.",
+      "articles": [
+        "SG54"
+      ]
+    },
+    "F12": {
+      "question": "How do I explain the product benefits?",
+      "answer": "Start from the customer’s confirmed need, and connect it to approved documented functions. Separate possible benefit from a guaranteed result.",
+      "articles": [
+        "SG21"
+      ]
+    },
+    "F13": {
+      "question": "How do I explain the price?",
+      "answer": "Use the current published price, currency, package, and billing period for the market. Show what is included, and where the terms are. Do not use a price from memory.",
+      "articles": [
+        "SG24"
+      ]
+    },
+    "F14": {
+      "question": "What if the customer thinks the price is too high?",
+      "answer": "Ask whether the uncertainty concerns total price, ongoing cost, or value. Explain relevant value and real published alternatives. Do not promise a discount that is not approved.",
+      "articles": [
+        "SG27"
+      ]
+    },
+    "F15": {
+      "question": "What if the customer already uses another product?",
+      "answer": "Ask what works, and what the customer may want to improve. Show only documented relevant differences. Do not criticise the other solution.",
+      "articles": [
+        "SG28"
+      ]
+    },
+    "F16": {
+      "question": "What if I cannot answer a technical question?",
+      "answer": "Say that you will check it. Get approved product knowledge, or contact Customer service. Do not guess, and do not promise anything while you wait.",
+      "articles": [
+        "SG29",
+        "SG55"
+      ]
+    },
+    "F17": {
+      "question": "How do I use approved sales materials?",
+      "answer": "Open Approved sales materials and choose the right company, product, market language, and format. Use the actual approved files, texts, and links.",
+      "articles": [
+        "SG33"
+      ]
+    },
+    "F18": {
+      "question": "Where do I find ready email templates?",
+      "answer": "In Email templates, with the right context. Choose a suitable template, check the signature and personal link, and check that the recipient may lawfully be contacted. Sending follows its own gates.",
+      "articles": [
+        "SG13"
+      ]
+    },
+    "F19": {
+      "question": "Can I send advertising to everyone I find on the internet?",
+      "answer": "No. In Norway, individual electronic marketing to natural persons generally requires consent, with narrow exceptions. A public work address is not itself consent. Other markets have their own rules.",
+      "articles": [
+        "SG51"
+      ]
+    },
+    "F20": {
+      "question": "How do I use social media to find customers?",
+      "answer": "Share useful content and take part factually in professional communities. Use approved material, correct advertising labels, and a real sales link where allowed. Do not send mass messages.",
+      "articles": [
+        "SG09",
+        "SG32"
+      ]
+    },
+    "F21": {
+      "question": "How do I create my personal campaign link?",
+      "answer": "Use Campaigns with the right company, product, and channel if you have the rights. Available actions and tracking follow the actual functions.",
+      "articles": [
+        "SG34"
+      ]
+    },
+    "F22": {
+      "question": "Is a personal sales link the same as my landing page?",
+      "answer": "No. A product or campaign link and a personal landing page are separate functions. Use the active link for the purpose. Do not use a raw checkout address.",
+      "articles": [
+        "SG25"
+      ]
+    },
+    "F23": {
+      "question": "What do I do after a product presentation?",
+      "answer": "Summarise the need and send only what you agreed, through a permitted channel. Agree a next step only if the customer wants it.",
+      "articles": [
+        "SG37"
+      ]
+    },
+    "F24": {
+      "question": "How often should I follow up?",
+      "answer": "There is no universal rule. Follow the agreement and the contact basis. Stop after a refusal or an opt-out.",
+      "articles": [
+        "SG36",
+        "SG39"
+      ]
+    },
+    "F25": {
+      "question": "Does a click mean I have a customer?",
+      "answer": "No. A click, a registration, a customer, a qualifying paid sale, and commission are different events. Use actual system data.",
+      "articles": [
+        "SG40"
+      ]
+    },
+    "F26": {
+      "question": "When have I earned commission?",
+      "answer": "It follows the current commission terms and actual qualifying payments. Do not use a static rate, and do not assume a right from a click, a trial, or a registration.",
+      "articles": [
+        "SG54",
+        "SG40"
+      ]
+    },
+    "F27": {
+      "question": "How can I get more referrals?",
+      "answer": "When the conversation fits, ask for a voluntary introduction, or whether the customer wants to forward approved information. Do not ask for private address lists.",
+      "articles": [
+        "SG43"
+      ]
+    },
+    "F28": {
+      "question": "How can I sell more Aipify products to the same customer?",
+      "answer": "Map a real need, read the published catalog, and check your own sales rights. Offer a relevant solution, not a random product. In other merchant programs, that program’s own products apply.",
+      "articles": [
+        "SG44"
+      ]
+    },
+    "F29": {
+      "question": "How do I make a good sales plan?",
+      "answer": "Choose realistic activity goals, one clear product, and an audience. Plan learning, search, conversations, follow-up, and a review of measured outcomes.",
+      "articles": [
+        "SG46",
+        "SG47",
+        "SG48",
+        "SG49"
+      ]
+    },
+    "F30": {
+      "question": "Can Kompis send campaigns, emails, or complete sales for me?",
+      "answer": "No. Kompis helps with knowledge, planning, and drafts. Kompis does not publish, send, activate, buy, or pay. You choose the next step through existing functions and rights.",
+      "articles": [
+        "SG50",
+        "SG55"
+      ]
+    }
+  }
+}

@@ -2051,7 +2051,7 @@
       "errorCapacity": "Dette selskapet har ingen ledige selgerplasser akkurat nå.",
       "errorInvalid": "Denne invitasjonslenken er ugyldig.",
       "errorGeneric": "Noe uventet skjedde. Prøv igjen eller kontakt selskapsadministratoren.",
-      "waitlistBody": "Registreringen din er lagret. Du står på venteliste til en selgerplass blir ledig. Salgsverktøy forblir stengt mens du venter.",
+      "waitlistBody": "Registreringen din er lagret. Du står på venteliste til en selgerplass blir ledig. Salgsguiden er tilgjengelig som læring mens du venter. Salgshandlinger forblir stengt.",
       "errorEmailMismatch": "Denne invitasjonen er sendt til en annen e-postadresse. Logg inn med adressen du ble invitert med."
     },
     "confirmAction": "Bekreft",
@@ -2245,8 +2245,8 @@
       "helpContactTitle": "Kontakt Aipify",
       "helpContactIntro": "Beskriv hva du trenger hjelp til. Aipify registrerer forespørselen som en supportsak.",
       "helpContactIntroClosed": "Beskriv hva du trenger hjelp til. Bruk e-post eller meldinger mens automatisk registrering av henvendelser ikke er tilgjengelig.",
-      "toolsTitle": "Salgsverktøy",
-      "toolsIntro": "Godkjent salgstekst, bannere og deling for produkter du er sertifisert til å presentere.",
+      "toolsTitle": "Salgsguide",
+      "toolsIntro": "Praktisk læring om kunder, samtaler, oppfølging og ansvarlig salg. Guiden gir ikke salgsrett.",
       "materialsTitle": "Salgsmateriell",
       "materialsIntro": "Publisert salgsmateriell for selgerforholdet ditt. Bare publiserte elementer vises her.",
       "certificatesTitle": "Sertifikater",
@@ -2408,7 +2408,125 @@
       "linksKompisCta": "Få hjelp av Kompis",
       "navCampaigns": "Kampanjer",
       "toolsKompisHelp": "Kompis hjelper deg med å finne riktig produkt, skrive en god introduksjon og se hva som fungerer i kampanjene. Kompis publiserer, sender eller starter ingen kampanje for deg.",
-      "messagesKompisHelp": "Meldinger viser hvilken bedrift eller hvilket program som er avsender. Svar bare i en eksisterende samtale. Kompis kan hjelpe deg å forstå meldingen. Kompis sender ikke svar for deg."
+      "messagesKompisHelp": "Meldinger viser hvilken bedrift eller hvilket program som er avsender. Svar bare i en eksisterende samtale. Kompis kan hjelpe deg å forstå meldingen. Kompis sender ikke svar for deg.",
+      "salesGuideHeroTitle": "Gode samtaler skaper gode kundeforhold.",
+      "salesGuideHeroBody": "Lær hvordan du finner riktige kunder, presenterer gode løsninger og bygger langsiktige kundeforhold. Kompis hjelper deg gjennom hele salgsprosessen.",
+      "salesGuideHeroAlt": "Illustrasjon av en salgssamtale i et møterom med Aipify-profil. Bildet viser ikke en ekte kunde eller et salgsresultat.",
+      "salesGuideKompisCta": "Få hjelp av Kompis",
+      "salesGuideKompisHelp": "Hvordan kan jeg finne kunder til Kompis Web i mitt marked?",
+      "salesGuideUnavailableTitle": "Salgsguiden er ikke publisert på dette språket",
+      "salesGuideUnavailableBody": "Innholdet vises ikke på et annet språk som om det var oversatt. Bytt språk, eller kom tilbake senere.",
+      "salesGuide": {
+        "searchLabel": "Søk i Salgsguiden",
+        "searchPlaceholder": "Søk etter tema, for eksempel hotell eller innvendinger",
+        "startTitle": "Kom i gang",
+        "startBody": "En anbefalt lesesti for nye selgere. Dette er veiledning, ikke et krav om fullføring.",
+        "categoriesTitle": "Emner",
+        "articleCount": "{count} artikler",
+        "faqTitle": "Vanlige spørsmål",
+        "back": "Tilbake til Salgsguiden",
+        "noResults": "Ingen artikler eller spørsmål matcher søket. Prøv et annet ord, eller vis alle emner.",
+        "intro": "Innledning",
+        "steps": "Slik går du frem",
+        "example": "Eksempel",
+        "questions": "Spørsmål og sjekkliste",
+        "mistakes": "Vanlige feil",
+        "next": "Neste steg",
+        "related": "Relaterte artikler",
+        "openAction": "Åpne",
+        "filterAll": "Vis alle emner",
+        "productFilter": "Produkt",
+        "shortcutsTitle": "Fortsett i de riktige verktøyene",
+        "materials": "Godkjent salgsmateriell",
+        "email": "E-postmaler",
+        "campaigns": "Kampanjer",
+        "products": "Produkter",
+        "academy": "Aipify Academy",
+        "illustrationNote": "Bildet er en illustrasjon, ikke en ekte kunde.",
+        "learningNote": "Salgsguiden er læring. Den gir ikke salgsrett, sertifikat eller rett til å sende.",
+        "processTitle": "Salgsprosessen i seks steg",
+        "suggestionsTitle": "Spør Kompis",
+        "suggestionFind": "Hvordan kan jeg finne kunder til Kompis Web i mitt marked?",
+        "suggestionPresent": "Hvordan forbereder jeg en presentasjon for et hotell?",
+        "suggestionPractice": "Øv på en fiktiv samtale med en kunde som er usikker på prisen.",
+        "suggestionQuestions": "Hvilke behovsspørsmål bør jeg stille?",
+        "suggestionPrice": "Hvordan forklarer jeg gjeldende pris og produktvilkår?",
+        "suggestionPlan": "Hjelp meg å lage en salgsplan for neste uke.",
+        "process": {
+          "find": "Finn aktuelle kunder",
+          "contact": "Ta den første kontakten",
+          "listen": "Forstå kundens behov",
+          "show": "Presenter dokumentert verdi",
+          "share": "Del godkjent materiell",
+          "follow": "Følg opp det som er avtalt"
+        },
+        "categories": {
+          "find": {
+            "title": "Finn dine kunder",
+            "body": "Velg hvem produktet kan passe for, uten å anta et behov."
+          },
+          "prospect": {
+            "title": "Slik skaffer du kunder",
+            "body": "Finn virksomheter på en lovlig og ryddig måte."
+          },
+          "contact": {
+            "title": "Den første kontakten",
+            "body": "Forbered en kort introduksjon og respekter et nei."
+          },
+          "needs": {
+            "title": "Forstå kundens behov",
+            "body": "Still spørsmål før du foreslår en løsning."
+          },
+          "present": {
+            "title": "Presenter Aipify",
+            "body": "Forklar dokumentert verdi, pris og neste steg."
+          },
+          "objections": {
+            "title": "Samtaler og innvendinger",
+            "body": "Lytt, avklar og svar med fakta."
+          },
+          "marketing": {
+            "title": "Markedsføring og synlighet",
+            "body": "Bruk godkjent materiell og riktige kampanjer."
+          },
+          "convert": {
+            "title": "Fra interesse til kjøp",
+            "body": "Avtal oppfølging og la kunden bestemme selv."
+          },
+          "retain": {
+            "title": "Bygg langsiktige kundeforhold",
+            "body": "Følg opp, be om tilbakemelding og ta vare på tilliten."
+          },
+          "plan": {
+            "title": "Din personlige salgsplan",
+            "body": "Lag en realistisk ukeplan og lær av målte resultater."
+          },
+          "rules": {
+            "title": "Profesjonelt og ansvarlig salg",
+            "body": "Følg regler for kontakt, personvern og salgsrett."
+          }
+        },
+        "actions": {
+          "products": "Produkter",
+          "academy": "Aipify Academy",
+          "materials": "Godkjent salgsmateriell",
+          "email": "E-postmaler",
+          "campaigns": "Kampanjer",
+          "landing": "Min landingsside",
+          "leads": "Potensielle kunder",
+          "customers": "Mine kunder",
+          "sales": "Mine salg",
+          "certificates": "Sertifiseringer",
+          "commission": "Provisjonsguide",
+          "support": "Kundeservice"
+        },
+        "productsFilter": {
+          "all": "Alle produkter",
+          "kompis_web": "Kompis Web",
+          "kompis_bedrift": "Kompis Bedrift",
+          "sales_partner": "Sales Partner"
+        }
+      }
     },
     "futurePurchaseCommission": {
       "title": "Provisjon ved fremtidige kjøp",

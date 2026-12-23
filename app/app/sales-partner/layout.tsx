@@ -31,6 +31,7 @@ import {
   sellerApplicationPanelView,
 } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import {
+  isPendingSellerLearningPath,
   pendingSellerSupportContentPath,
   publicSellerAwaitingProgramDecision,
   sellerApplicationDisplayStatusLabel,
@@ -232,7 +233,12 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         !keepMerchantSurface &&
         (publicSellerBlockedStatus(profile) || publicSellerAwaitingProgramDecision(profile))
       ) {
-        if (pendingSellerMayOpenSupportContent(pathname, profile)) {
+        if (
+          pendingSellerMayOpenSupportContent(pathname, profile) ||
+          (!publicSellerBlockedStatus(profile) &&
+            publicSellerAwaitingProgramDecision(profile) &&
+            isPendingSellerLearningPath(pathname))
+        ) {
           return (
             <PendingSellerSupportLayout access={access} prefer={prefer}>
               {children}
@@ -266,7 +272,10 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
         if (profile && publicSellerAwaitingProgramDecision(profile) && !publicSellerBlockedStatus(profile)) {
-          if (pendingSellerMayOpenSupportContent(pathname, profile)) {
+          if (
+            pendingSellerMayOpenSupportContent(pathname, profile) ||
+            isPendingSellerLearningPath(pathname)
+          ) {
             return (
               <PendingSellerSupportLayout access={access} prefer={prefer}>
                 {children}
@@ -295,7 +304,12 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
         const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
         const profile = profileRead.profile;
         if (profile && (publicSellerBlockedStatus(profile) || publicSellerAwaitingProgramDecision(profile))) {
-          if (pendingSellerMayOpenSupportContent(pathname, profile)) {
+          if (
+            pendingSellerMayOpenSupportContent(pathname, profile) ||
+            (!publicSellerBlockedStatus(profile) &&
+              publicSellerAwaitingProgramDecision(profile) &&
+              isPendingSellerLearningPath(pathname))
+          ) {
             return (
               <PendingSellerSupportLayout access={access} prefer={prefer}>
                 {children}

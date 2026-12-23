@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   hidePendingSellerHelpOperationalCtas,
+  isPendingSellerLearningPath,
   isPendingSellerSupportPath,
   pendingSellerGettingStartedStepOpen,
   pendingSellerSupportContentPath,
@@ -41,6 +42,10 @@ assert.equal(pendingSellerSupportContentPath("/app/sales-partner/messages"), tru
 assert.equal(pendingSellerSupportContentPath("/app/sales-partner/notifications"), true);
 assert.equal(pendingSellerSupportContentPath("/app/sales-partner/academy"), false);
 assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/links", pending), true);
+assert.equal(isPendingSellerLearningPath("/app/sales-partner/tools"), true);
+assert.equal(isPendingSellerLearningPath("/app/sales-partner/materials"), false);
+assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/tools", pending), false);
+assert.equal(pendingSellerOperationalRouteLocked("/app/sales-partner/materials", pending), true);
 assert.equal(pendingSellerGettingStartedStepOpen("identity"), true);
 assert.equal(pendingSellerGettingStartedStepOpen("payout"), true);
 assert.equal(pendingSellerGettingStartedStepOpen("academy"), false);

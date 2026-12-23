@@ -1,0 +1,1845 @@
+{
+  "locale": "es",
+  "sourceLocale": "no",
+  "sourceRevision": "2026-12-23",
+  "publicationState": "published",
+  "reviewState": "reviewed",
+  "articles": {
+    "SG01": {
+      "title": "¿Quién puede beneficiarse de lo que vende?",
+      "summary": "Empiece por una necesidad concreta y una familia de productos, no por una lista larga de direcciones.",
+      "synonyms": [
+        "público",
+        "base de clientes",
+        "necesidad",
+        "familia de productos",
+        "a quién encaja"
+      ],
+      "intro": "Una buena base de clientes es relevante, no solo grande. Elija una familia de productos que realmente conozca, lea la información publicada del producto y describa qué empresas pueden tener una necesidad a la que el producto responde. Anote lo que puede ver y lo que todavía no sabe. No dé por hecho que toda empresa con sitio web necesita la solución.",
+      "steps": [
+        "Elija una familia de productos publicada y lea la descripción aprobada antes de buscar clientes.",
+        "Escriba con qué problema puede ayudar el producto y qué empresas pueden tener ese problema.",
+        "Para Kompis Web, busque empresas con un sitio web activo y muchas preguntas repetidas. Anote las preguntas que realmente encuentra.",
+        "Compruebe el producto, el mercado y sus propios derechos de venta antes de presentar una oferta. Marque la información desconocida como desconocida."
+      ],
+      "example": "Un proveedor local de cursos tiene un sitio web donde los visitantes preguntan por el precio, la inscripción y la cancelación. Usted anota las preguntas y que todavía no sabe cómo se responden hoy. Es una posible necesidad, no una venta confirmada.",
+      "questions": [
+        "¿Qué producto publicado conozco lo bastante bien como para explicarlo con honestidad?",
+        "¿Qué necesidad puedo ver y qué solo he supuesto?",
+        "¿Puedo presentar este producto en este mercado?"
+      ],
+      "mistakes": [
+        "Reunir cien direcciones al azar antes de saber a quién le encaja el producto.",
+        "Suponer que toda empresa con sitio web necesita Kompis Web.",
+        "Prometer funciones que no están en la información publicada del producto."
+      ],
+      "next": "Siguiente paso: abra Productos y lea la información publicada del producto que quiere aprender primero."
+    },
+    "SG02": {
+      "title": "Elija sectores y prepare un perfil de cliente sencillo",
+      "summary": "Escriba un perfil breve con el sector, las posibles necesidades y quién suele decidir.",
+      "synonyms": [
+        "sector",
+        "perfil de cliente",
+        "hotel",
+        "restaurante",
+        "profesional de oficios",
+        "tienda en línea"
+      ],
+      "intro": "Un perfil de cliente le ayuda a buscar con más precisión. Describa el sector, las necesidades probables, la información pública de la empresa y quién puede decidir. Son hipótesis que hay que confirmar en la conversación, no carencias que usted afirme haber encontrado. Empiece por un sector que comprenda.",
+      "steps": [
+        "Elija un sector que conozca o que quiera aprender bien.",
+        "Escriba tres señales de un buen encaje y dos señales de que debería priorizar de otro modo.",
+        "Use ejemplos de sector como hipótesis: una tienda en línea puede tener preguntas sobre productos y entrega, un hotel sobre instalaciones, un restaurante sobre el menú y el horario, un profesional de oficios sobre servicios y zona.",
+        "Confirme la necesidad en una conversación legítima antes de tratar el perfil como un hecho."
+      ],
+      "example": "Usted elige hoteles porque comprende las preguntas de los huéspedes. El perfil dice: un hotel con sitio web propio, preguntas repetidas sobre el registro y las instalaciones, y un responsable que puede aprobar una compra. También anota que un hotel sin sitio web puede ser menos relevante ahora.",
+      "questions": [
+        "¿Qué sector comprendo lo bastante bien como para hacer buenas preguntas?",
+        "¿Cuáles son tres señales de un buen encaje?",
+        "¿Qué debe confirmar el cliente antes de que yo llame a esto una necesidad?"
+      ],
+      "mistakes": [
+        "Tratar una hipótesis de sector como un problema descubierto.",
+        "Empezar con demasiados sectores a la vez.",
+        "Poner datos personales privados en el perfil."
+      ],
+      "next": "Siguiente paso: lea SG06 y encuentre unas pocas empresas relevantes mediante búsqueda en la web."
+    },
+    "SG03": {
+      "title": "Necesidades de clientes para Kompis Web",
+      "summary": "Lea el sitio web como un visitante y compare lo que ve con la descripción aprobada del producto.",
+      "synonyms": [
+        "Kompis Web",
+        "sitio web",
+        "visitante",
+        "preguntas",
+        "hotel",
+        "salón"
+      ],
+      "intro": "Presente Kompis Web a partir de la descripción aprobada sobre información para visitantes y el contenido aprobado de la empresa. Lea el sitio web como lo haría un visitante. Encuentre preguntas habituales sobre las que la empresa ya tiene información y vea lo fácil que es encontrar las respuestas. Pregunte cómo se gestiona la información hoy.",
+      "steps": [
+        "Abra el sitio web y anote las preguntas que un visitante puede tener sobre servicios, horario, productos o entrega.",
+        "Vea si existen las respuestas y cuántos clics hacen falta para encontrarlas.",
+        "Trate una tienda, un salón, un proveedor de cursos, un gimnasio, un hotel o una empresa local de servicios como situaciones posibles, no como prueba.",
+        "Muestre solo información real disponible del producto o una demostración. No prometa reservas, integraciones, más ventas ni la sustitución del personal si esa función exacta no está documentada."
+      ],
+      "example": "En el sitio web de un hotel encuentra preguntas sobre el aparcamiento y el desayuno, pero las respuestas están al final de una página larga. Usted pregunta: «¿Cómo ayudan hoy a los huéspedes con preguntas como estas?» No promete reservas ni una mayor ocupación.",
+      "questions": [
+        "¿Qué preguntas encuentro realmente en el sitio web?",
+        "¿Cómo gestiona esto la empresa hoy?",
+        "¿Qué dice la descripción publicada de Kompis Web y qué no dice?"
+      ],
+      "mistakes": [
+        "Prometer reservas, integraciones o más ventas sin documentación.",
+        "Usar una demostración simulada como si fueran los datos del cliente.",
+        "Presentar Kompis Web antes de haber leído la información del producto."
+      ],
+      "next": "Siguiente paso: abra la información del producto Kompis Web, o Aipify Academy si necesita formación formal."
+    },
+    "SG04": {
+      "title": "Necesidades de clientes para Kompis Bedrift",
+      "summary": "Compruebe si la empresa necesita el producto publicado, no solo si usa muchas herramientas.",
+      "synonyms": [
+        "Kompis Bedrift",
+        "información interna",
+        "empleados",
+        "proceso de trabajo",
+        "necesidad"
+      ],
+      "intro": "Valore Kompis Bedrift según las funciones, los paquetes y las condiciones publicados. Pregunte cómo encuentran los empleados la información interna correcta, qué procesos de trabajo crean fricción y quién es dueño de la necesidad. Si algo no está soportado o no se conoce, dígalo y obtenga información autorizada.",
+      "steps": [
+        "Pregunte cómo encuentran hoy los empleados la información interna actual.",
+        "Averigüe quién usa la información y quién es dueño de la necesidad.",
+        "Compare las respuestas con las funciones, los paquetes y las condiciones publicados de Kompis Bedrift.",
+        "Si otro producto publicado encaja mejor, o si ahora no encaja ninguna solución, dígalo con claridad."
+      ],
+      "example": "Un responsable dice que los empleados nuevos hacen cada semana las mismas preguntas sobre las rutinas. Usted pregunta dónde están las rutinas y si el responsable quiere que la información sea más fácil de encontrar. No promete integración, automatización ni un nivel de seguridad concreto.",
+      "questions": [
+        "¿Quién busca información interna y qué ocurre cuando es difícil de encontrar?",
+        "¿Qué funciones publicadas son realmente relevantes?",
+        "¿Qué no sé todavía y dónde obtengo una respuesta autorizada?"
+      ],
+      "mistakes": [
+        "Suponer una necesidad solo porque la empresa usa muchas herramientas.",
+        "Prometer integración, automatización, un nivel de seguridad o un efecto económico sin base.",
+        "Seguir vendiendo cuando encaja mejor otro producto, o ninguna solución."
+      ],
+      "next": "Siguiente paso: abra la información relevante del producto y Aipify Academy antes de presentar Kompis Bedrift."
+    },
+    "SG05": {
+      "title": "El público adecuado para Sales Partner y productos relacionados",
+      "summary": "Separe a un cliente que compra un producto de una persona que quiere vender productos aprobados.",
+      "synonyms": [
+        "Sales Partner",
+        "programa de venta",
+        "certificación",
+        "condiciones",
+        "captación"
+      ],
+      "intro": "Un cliente final compra un producto. Un Sales Partner es una persona o empresa que quiere vender productos aprobados. Averigüe el interés, el rol, la comprensión de los requisitos y qué programa se aplica realmente. Describa condiciones, formación, certificación y derechos de venta solo a partir de información autorizada.",
+      "steps": [
+        "Aclare si la persona quiere comprar un producto o vender en un programa.",
+        "Explique que el rol no es un empleo, un ingreso garantizado ni un derecho automático a comisión.",
+        "Remita a las condiciones vigentes, la formación y la certificación en Aipify Academy y Productos.",
+        "Presente otros productos solo si están publicados, encajan con la necesidad y realmente pueden venderse en este programa."
+      ],
+      "example": "Un conocido pregunta cómo «hacerse vendedor en Aipify». Usted explica que es un programa de venta con requisitos, no un empleo, y que la comisión sigue las condiciones vigentes después de una venta que cumpla los requisitos. Remite a la información actual, no a una promesa de ingresos.",
+      "questions": [
+        "¿La persona quiere comprar o vender?",
+        "¿He remitido a las condiciones vigentes en lugar de a mis propias estimaciones?",
+        "¿El producto está publicado y se puede vender en este programa?"
+      ],
+      "mistakes": [
+        "Presentar Sales Partner como un empleo o un ingreso garantizado.",
+        "Decir que un certificado da derecho a vender todos los productos.",
+        "Presentar productos que no están publicados en el programa."
+      ],
+      "next": "Siguiente paso: abra Aipify Academy, la información del producto y las condiciones vigentes antes de continuar."
+    },
+    "SG06": {
+      "title": "Encuentre empresas mediante búsqueda en la web",
+      "summary": "Elija un sector y una zona, compruebe el sitio web propio de la empresa y prefiera unos pocos resultados relevantes.",
+      "synonyms": [
+        "búsqueda web",
+        "encontrar clientes",
+        "prospección",
+        "hotel",
+        "zona"
+      ],
+      "intro": "La búsqueda en la web sirve para encontrar empresas, no es un permiso para reunir listas de personas. Elija un sector y una zona, abra los sitios web propios de las empresas y anote solo la información empresarial necesaria. Cinco empresas relevantes son más útiles que cien resultados al azar.",
+      "steps": [
+        "Elija un sector y una zona, por ejemplo hoteles en un mercado concreto.",
+        "Busque, abra el sitio web propio de la empresa y compruebe que es relevante.",
+        "Anote solo la información empresarial necesaria y si hay una posible necesidad observable.",
+        "No reúna direcciones ocultas ni listas grandes de personas. Pregunte a Kompis qué debería examinar, pero no pida a Kompis que invente empresas o contactos."
+      ],
+      "example": "Usted busca hoteles en una zona elegida, abre cinco de sus sitios web propios y anota cuáles describen con claridad las instalaciones. No guarda direcciones de correo privadas de campos de comentarios.",
+      "questions": [
+        "¿La empresa es relevante para el producto que elegí?",
+        "¿He visto una posible necesidad, o solo un nombre en un resultado de búsqueda?",
+        "¿He anotado solo lo que necesito?"
+      ],
+      "mistakes": [
+        "Preferir el número de resultados a la relevancia.",
+        "Reunir datos personales que la búsqueda no le da derecho a usar para publicidad.",
+        "Dejar que Kompis invente empresas o resultados."
+      ],
+      "next": "Siguiente paso: valore los resultados con SG10 antes de establecer contacto."
+    },
+    "SG07": {
+      "title": "Use registros de empresas y redes profesionales locales",
+      "summary": "Los registros públicos y las redes locales pueden dar una visión general. El registro no es consentimiento para publicidad.",
+      "synonyms": [
+        "registro de empresas",
+        "asociación profesional",
+        "directorio sectorial",
+        "evento"
+      ],
+      "intro": "Los registros públicos de empresas, los directorios sectoriales, las asociaciones y los eventos locales pueden mostrar qué empresas existen. Elija empresas activas y confirme el sector en el sitio web propio de la empresa. Una entrada en un registro no es permiso para contactar a personas concretas con publicidad.",
+      "steps": [
+        "Use registros públicos o redes locales solo para encontrar empresas.",
+        "Confirme que la empresa está activa y que el sector coincide con su propio sitio web.",
+        "No extraiga datos de forma automática, no compre listas y no reúna datos personales.",
+        "Registre clientes potenciales solo donde lo permitan la función autorizada existente y las normas de privacidad."
+      ],
+      "example": "Usted encuentra una empresa activa en un registro público, abre el sitio web y ve que el sector coincide. No anota los datos de contacto privados del responsable y no envía publicidad solo porque el nombre está en el registro.",
+      "questions": [
+        "¿Esto es información de la empresa o datos personales?",
+        "¿He confirmado el sector en el sitio web propio de la empresa?",
+        "¿Tengo una base lícita antes de cualquier contacto?"
+      ],
+      "mistakes": [
+        "Tratar una entrada de registro como consentimiento.",
+        "Usar listas compradas o extracción automática de datos.",
+        "Crear clientes potenciales fuera de la función autorizada."
+      ],
+      "next": "Siguiente paso: lea SG51 sobre el contacto lícito y use Clientes potenciales solo cuando tenga derecho a hacerlo."
+    },
+    "SG08": {
+      "title": "Use su propia red y presentaciones cercanas",
+      "summary": "Pida una presentación voluntaria o un reenvío. No pida listas privadas de contactos.",
+      "synonyms": [
+        "red",
+        "presentación",
+        "recomendación",
+        "contactos cercanos"
+      ],
+      "intro": "Su red profesional puede abrir una conversación cuando el contexto encaja. Explique en pocas palabras a qué se dedica. Puede pedir a un contacto que reenvíe un enlace aprobado del producto, o que haga una presentación si la otra persona lo desea. Deje al contacto libertad para decir que no.",
+      "steps": [
+        "Haga una lista breve de entornos profesionales donde el conocimiento del producto es relevante.",
+        "Explique su rol con claridad, sin hacerse pasar por empleado de Aipify.",
+        "Pida un reenvío o una presentación solo cuando sea natural, y acepte un no.",
+        "Cuando alguien pida más información, acuerde el siguiente paso en un canal permitido."
+      ],
+      "example": "Usted dice a un antiguo compañero: «Si conoce una empresa que quiera ver información aprobada del producto, puede reenviar el enlace. Si no, está perfectamente bien». No pide la lista de clientes del compañero.",
+      "questions": [
+        "¿El contexto permite mencionar mi trabajo?",
+        "¿El contacto puede decir que no con libertad?",
+        "¿El destinatario ha pedido más información?"
+      ],
+      "mistakes": [
+        "Pedir listas privadas de contactos.",
+        "Presionar a la red para que venda por usted.",
+        "Tratar toda la red como una lista publicitaria."
+      ],
+      "next": "Siguiente paso: cuando alguien quiera saber más, use SG11 y los materiales aprobados."
+    },
+    "SG09": {
+      "title": "Encuentre oportunidades de venta en LinkedIn y comunidades profesionales",
+      "summary": "Participe con criterio, explique en qué puede ayudar y evite los mensajes masivos.",
+      "synonyms": [
+        "LinkedIn",
+        "redes sociales",
+        "comunidad profesional",
+        "publicación"
+      ],
+      "intro": "Las comunidades profesionales pueden dar visibilidad cuando comparte algo útil. Elija un tema y un sector, siga actualizaciones públicas y participe con criterio. Sea claro sobre su rol y cualquier relación comercial. Una buena publicación debe ser útil incluso antes de que alguien compre.",
+      "steps": [
+        "Elija uno o dos entornos profesionales donde estén realmente los compradores relevantes.",
+        "Comparta una publicación útil sobre un problema que las empresas puedan reconocer.",
+        "Cuando alguien muestre interés, invite a una conversación posterior en un canal adecuado y con la base necesaria.",
+        "Evite los mensajes privados masivos, la conexión automática, los comentarios vacíos y la extracción de datos."
+      ],
+      "example": "Usted escribe una publicación breve sobre cómo un hotel puede hacer más fáciles de encontrar las preguntas prácticas de los huéspedes, indica la relación comercial y responde solo cuando alguien pide más información.",
+      "questions": [
+        "¿La publicación es útil aunque nadie compre?",
+        "¿He dejado claro mi rol?",
+        "¿La persona ha mostrado interés antes de que yo invite a una conversación?"
+      ],
+      "mistakes": [
+        "Enviar el mismo anuncio en muchos grupos o mensajes privados.",
+        "Ocultar que el contenido es comercial.",
+        "Reunir listas de participantes de una comunidad profesional."
+      ],
+      "next": "Siguiente paso: lea SG32 antes de compartir material aprobado en público."
+    },
+    "SG10": {
+      "title": "Priorice y califique las oportunidades",
+      "summary": "Use una valoración manual sencilla. Un clic no es un cliente cualificado.",
+      "synonyms": [
+        "calificación",
+        "priorización",
+        "oportunidad",
+        "relevante"
+      ],
+      "intro": "No todos los resultados son igual de relevantes. Valore el encaje con un producto concreto, la necesidad confirmada, el rol de decisión adecuado, la prioridad y si hay un camino acordado. Use relevante, necesita aclaración o no es relevante ahora. No invente una puntuación automática.",
+      "steps": [
+        "Vincule la oportunidad a un producto publicado.",
+        "Separe una necesidad confirmada de una suposición.",
+        "Aclare si habla con el rol adecuado o si hace falta una presentación.",
+        "Mantenga el estado real en Clientes potenciales y Campañas. Revise la prioridad con regularidad."
+      ],
+      "example": "Un hotel ha confirmado que los huéspedes preguntan a menudo por el aparcamiento, y el responsable quiere una conversación breve. Eso es más relevante que un clic al azar en un enlace de campaña sin diálogo posterior.",
+      "questions": [
+        "¿La necesidad está confirmada o solo es posible?",
+        "¿Estoy hablando con alguien que puede avanzar el asunto?",
+        "¿Cuál es el siguiente paso acordado, si el cliente lo desea?"
+      ],
+      "mistakes": [
+        "Llamar cliente cualificado a un clic en un enlace.",
+        "Usar una puntuación inventada.",
+        "Continuar cuando falta la necesidad o la autoridad, sin hacer una pregunta."
+      ],
+      "next": "Siguiente paso: abra Clientes potenciales y actualice solo lo que realmente sabe."
+    },
+    "SG11": {
+      "title": "Prepare una presentación breve",
+      "summary": "Diga quién es, por qué el contacto puede ser relevante y haga una pregunta sencilla.",
+      "synonyms": [
+        "presentación",
+        "primer contacto",
+        "apertura",
+        "rol"
+      ],
+      "intro": "Una presentación breve ayuda al destinatario a entender por qué se pone en contacto. No debe dar por hecha un problema ni afirmar que usted es empleado de Aipify. Adáptela a su rol real y a la situación de la otra persona. Use solo un método de contacto lícito.",
+      "steps": [
+        "Escriba quién es y el rol que realmente tiene.",
+        "Diga en pocas palabras por qué el tema puede ser relevante, sin afirmar un problema que no ha confirmado.",
+        "Haga una pregunta abierta sobre cómo lo hace hoy la empresa.",
+        "Cuando necesite un texto que se pueda compartir, use textos aprobados de los materiales de venta."
+      ],
+      "example": "En una conversación con una empresa relevante puede decir: «Trabajo como Aipify Sales Partner. Veo que su sitio web tiene mucha información útil. ¿Cómo ayudan hoy a los visitantes a encontrar respuestas?»",
+      "questions": [
+        "¿He indicado el rol que realmente tengo?",
+        "¿He dado por hecho un problema?",
+        "¿El método de contacto es lícito en este mercado?"
+      ],
+      "mistakes": [
+        "Decir que es empleado de Aipify cuando es un Sales Partner independiente.",
+        "Empezar con una presentación larga del producto antes de que la otra persona haya respondido.",
+        "Usar un canal de contacto para el que no tiene base."
+      ],
+      "next": "Siguiente paso: abra Material de venta aprobado y elija un texto aprobado antes de compartir nada."
+    },
+    "SG12": {
+      "title": "La primera conversación por teléfono o en una reunión",
+      "summary": "Indique el propósito, pregunte si es un buen momento y termine cuando la respuesta sea no.",
+      "synonyms": [
+        "teléfono",
+        "reunión",
+        "primera conversación",
+        "baja"
+      ],
+      "intro": "La primera conversación debe ser breve y clara. Pregunte si es un buen momento para hablar. Escuche cómo trabaja la empresa. Pida permiso antes de ocupar más tiempo o compartir material. Siga las normas de contacto telefónico y de baja del mercado correspondiente.",
+      "steps": [
+        "Preséntese e indique el propósito de inmediato.",
+        "Pregunte si el momento conviene y mantenga la apertura breve.",
+        "Si la persona no es la adecuada, pregunte con respeto quién es responsable, sin exigir datos de contacto.",
+        "Termine si la respuesta es no. Después de una conversación legítima, anote solo notas factuales y necesarias."
+      ],
+      "example": "Usted llama a un hotel, dice quién es y pregunta si el responsable tiene dos minutos. Cuando la respuesta es no, da las gracias y termina la llamada. No añade el número a una nueva lista de llamadas.",
+      "questions": [
+        "¿Era un momento adecuado para hablar?",
+        "¿Es esta la persona adecuada, o debo preguntar quién es responsable?",
+        "¿He respetado un no o una baja?"
+      ],
+      "mistakes": [
+        "Continuar la conversación después de un no.",
+        "Exigir el nombre y el número de otro empleado.",
+        "Ignorar una baja de marketing en el mercado correspondiente."
+      ],
+      "next": "Siguiente paso: si la conversación continúa, use SG16 y conozca la situación antes de sugerir nada."
+    },
+    "SG13": {
+      "title": "El correo que el destinatario ha pedido",
+      "summary": "Cuando el destinatario ha pedido información y existe una base, use una plantilla aprobada.",
+      "synonyms": [
+        "correo",
+        "plantilla",
+        "solicitud",
+        "firma"
+      ],
+      "intro": "Un correo es relevante cuando el destinatario ha pedido información del producto y existe una base adecuada. Elija una plantilla aprobada, el idioma de mercado correcto, el producto y la empresa. Una dirección de correo pública no es por sí sola una solicitud. El envío tiene sus propias condiciones en Plantillas de correo.",
+      "steps": [
+        "Confirme que el destinatario pidió la información y que existe una base de contacto.",
+        "Elija la plantilla aprobada, el idioma de mercado, el producto y la empresa en Plantillas de correo.",
+        "Compruebe la firma y un enlace personal del producto solo donde el enlace esté permitido.",
+        "Mantenga la posibilidad de rechazar más marketing. Sin envíos masivos."
+      ],
+      "example": "Un cliente escribe que quiere ver información del producto. Usted abre Plantillas de correo, elige la plantilla y el idioma correctos y comprueba la firma. No envía el mismo texto a otras direcciones que encontró en internet.",
+      "questions": [
+        "¿El destinatario ha pedido esto realmente?",
+        "¿Son correctos la plantilla, el idioma, el producto y la empresa?",
+        "¿Puede el destinatario rechazar con facilidad más marketing?"
+      ],
+      "mistakes": [
+        "Enviar porque la dirección es pública.",
+        "Usar una plantilla para el producto o la empresa incorrectos.",
+        "Añadir promesas que no están en la plantilla aprobada."
+      ],
+      "next": "Siguiente paso: abra Plantillas de correo. La vista previa, la copia y cualquier envío siguen las condiciones existentes."
+    },
+    "SG14": {
+      "title": "Cuando el cliente se pone en contacto con usted",
+      "summary": "Responda primero a la pregunta. Una solicitud no es consentimiento automático para publicidad posterior.",
+      "synonyms": [
+        "consulta",
+        "respuesta",
+        "interés",
+        "contacto entrante"
+      ],
+      "intro": "Cuando el cliente se pone en contacto, responda a la consulta antes de intentar vender más. Aclare a qué producto o pregunta se refiere el interés y qué quiere aclarar el destinatario. Una respuesta clara y un siguiente paso sencillo son mejores que enviar toda la información disponible.",
+      "steps": [
+        "Lea la consulta y responda a lo que realmente se preguntó.",
+        "Aclare el producto, la pregunta y lo que el destinatario quiere a continuación.",
+        "Envíe información documentada o un enlace aprobado del producto solo cuando sea relevante y esté permitido.",
+        "Acuerde cualquier seguimiento con el destinatario. No trate la consulta como un consentimiento duradero para publicidad."
+      ],
+      "example": "Un visitante pregunta qué es Kompis Web. Usted responde con la descripción publicada y pregunta qué quiere aclarar. No añade campañas de otros productos en la misma respuesta.",
+      "questions": [
+        "¿Qué preguntó realmente el cliente?",
+        "¿He respondido antes de sugerir algo más?",
+        "¿El cliente quiere seguimiento?"
+      ],
+      "mistakes": [
+        "Responder con toda la información del producto de una vez.",
+        "Tratar una consulta como consentimiento para publicidad futura.",
+        "Enviar un enlace que el cliente no tiene derecho o base para recibir."
+      ],
+      "next": "Siguiente paso: si el cliente quiere ver el producto, abra Productos y use solo un enlace que realmente pueda compartir."
+    },
+    "SG15": {
+      "title": "Concierte una presentación útil del producto",
+      "summary": "El objetivo es aclarar la necesidad, no presionar para una compra.",
+      "synonyms": [
+        "presentación",
+        "reunión",
+        "demostración",
+        "cita"
+      ],
+      "intro": "Una presentación del producto debe ayudar al cliente a entender si la solución encaja. Acuerde el tema, los participantes y la hora. Prepare un producto real, una demostración segura y algunas preguntas. No prometa una consulta gratuita, una prueba ni un resultado concreto si no existe realmente una oferta aprobada.",
+      "steps": [
+        "Pregunte si el cliente quiere una presentación y acuerde el tema y los participantes.",
+        "Prepare un producto publicado y una vista autorizada.",
+        "Acuerde cómo se compartirá después cualquier material.",
+        "Si la respuesta es no, cierre con profesionalidad y sin más presión."
+      ],
+      "example": "Usted propone una reunión breve sobre preguntas habituales del sitio web, pregunta quién debería asistir y dice que mostrará la vista publicada del producto. No promete un periodo de prueba.",
+      "questions": [
+        "¿El cliente quiere la presentación?",
+        "¿Quién debería asistir?",
+        "¿Qué debe compartirse después y por qué canal?"
+      ],
+      "mistakes": [
+        "Presionar para una reunión que el cliente no ha pedido.",
+        "Prometer una prueba gratuita o un resultado concreto.",
+        "Mostrar un producto sobre el que el cliente no ha preguntado."
+      ],
+      "next": "Siguiente paso: lea SG22 antes de realizar la demostración."
+    },
+    "SG16": {
+      "title": "Conozca la situación antes de sugerir una solución",
+      "summary": "Pregunte cómo se gestiona hoy la tarea y resuma antes de sugerir un producto.",
+      "synonyms": [
+        "necesidad",
+        "descubrimiento",
+        "situación",
+        "escucha"
+      ],
+      "intro": "El descubrimiento va antes que la solución. Pregunte cómo gestiona hoy el cliente la tarea, quién la hace, qué información se usa y qué ya funciona. Aclare qué quiere mejorar la propia empresa. No pida contraseñas, información privada ni datos confidenciales de clientes.",
+      "steps": [
+        "Pregunte cómo gestiona hoy el cliente la tarea.",
+        "Pregunte quién hace el trabajo y qué información se usa.",
+        "Escuche y resuma con sus propias palabras.",
+        "Pida al cliente que confirme su comprensión antes de sugerir un producto."
+      ],
+      "example": "Para Kompis Web puede preguntar: «¿Cómo encuentran hoy los clientes respuestas a preguntas sobre sus servicios?» Luego repita la respuesta y pregunte si lo ha entendido bien.",
+      "questions": [
+        "¿Qué funciona ya?",
+        "¿Qué quiere mejorar el cliente?",
+        "¿He evitado pedir información sensible?"
+      ],
+      "mistakes": [
+        "Sugerir el producto antes de que el cliente haya descrito la situación.",
+        "Pedir contraseñas o datos de clientes en la conversación.",
+        "Imponer una necesidad que el cliente no ha confirmado."
+      ],
+      "next": "Siguiente paso: use SG17 para las preguntas de necesidad y abra Productos solo cuando la necesidad se comprenda."
+    },
+    "SG17": {
+      "title": "Cuatro tipos de buenas preguntas de necesidad",
+      "summary": "Pregunte por la situación, el problema, la consecuencia y la mejora deseada. Deje que las respuestas decidan.",
+      "synonyms": [
+        "preguntas de necesidad",
+        "SPIN",
+        "situación",
+        "consecuencia"
+      ],
+      "intro": "La venta basada en necesidades usa cuatro tipos de preguntas: situación, problema, consecuencia y valor de una mejora. Úselas con naturalidad, no como una lista rígida ni como manipulación. No ponga palabras en boca del cliente. Las respuestas deben decidir si el producto es el adecuado.",
+      "steps": [
+        "Situación: pregunte cómo funciona ahora.",
+        "Problema: pregunte qué es difícil, si el cliente lo describe.",
+        "Consecuencia: pregunte qué significa cuando ocurre.",
+        "Valor: pregunte qué sería útil hacer más fácil. Resuma y pida confirmación."
+      ],
+      "example": "Puede preguntar: «¿Cómo responden hoy?», «¿Qué preguntas se repiten?», «¿Qué significa esto para su tiempo?» y «¿Qué sería útil hacer más fácil?»",
+      "questions": [
+        "¿El cliente ha descrito la situación con sus propias palabras?",
+        "¿He introducido un problema que el cliente no ha mencionado?",
+        "¿Las respuestas deciden si el producto encaja?"
+      ],
+      "mistakes": [
+        "Usar las preguntas como un guion para forzar un sí.",
+        "Omitir el resumen y la confirmación.",
+        "Sugerir el producto con independencia de la respuesta."
+      ],
+      "next": "Siguiente paso: cuando la necesidad esté confirmada, lea SG21 y explique el valor antes que las funciones."
+    },
+    "SG18": {
+      "title": "Hable con la persona adecuada que decide",
+      "summary": "Separe a quien usa la solución de quien aprueba una compra.",
+      "synonyms": [
+        "persona que decide",
+        "autoridad",
+        "compras",
+        "rol"
+      ],
+      "intro": "Un empleado puede ser un contacto especialista útil sin autoridad para comprar. Averigüe quién usa la solución, quién es responsable del sitio web o de la empresa y quién aprueba una compra. No eluda el proceso de compra ni use información interna sin permiso.",
+      "steps": [
+        "Pregunte quién usa la solución en el día a día.",
+        "Pregunte quién es responsable y quién aprueba una compra.",
+        "Pida que se invite a las personas adecuadas cuando el contacto lo desee.",
+        "Pregunte qué documentación necesita el cliente y cómo se suele tomar una decisión."
+      ],
+      "example": "Un recepcionista explica bien las preguntas de los huéspedes, pero dice que el responsable aprueba los servicios nuevos. Usted pide al recepcionista que invite al responsable solo si le conviene, y no pide el número privado del responsable.",
+      "questions": [
+        "¿Quién usa la solución?",
+        "¿Quién puede aprobar una compra?",
+        "¿Cómo quiere el cliente implicar a otras personas?"
+      ],
+      "mistakes": [
+        "Tratar un contacto especialista como si pudiera firmar.",
+        "Eludir el proceso de compra del cliente.",
+        "Exigir datos de contacto internos."
+      ],
+      "next": "Siguiente paso: cuando esté implicada la persona adecuada, use SG19 y pregunte por la prioridad y las limitaciones."
+    },
+    "SG19": {
+      "title": "Pregunte por la prioridad y las limitaciones",
+      "summary": "Una necesidad real no siempre es lo más importante ahora. No presione por un presupuesto.",
+      "synonyms": [
+        "prioridad",
+        "presupuesto",
+        "limitaciones",
+        "momento"
+      ],
+      "intro": "Una empresa puede tener una necesidad real sin que sea lo más importante ahora. Pregunte qué priorizan, qué tipo de solución buscan y qué limitaciones tienen. Compruebe si la solución encaja con las limitaciones usando precios y condiciones publicados. No presione al cliente para que indique un presupuesto o elija una opción más cara.",
+      "steps": [
+        "Pregunte qué está priorizando ahora la empresa.",
+        "Pregunte qué tipo de solución buscan.",
+        "Compare el precio y las condiciones publicados con lo que el cliente ha dicho sobre las limitaciones.",
+        "Si no encaja, conserve la confianza y acuerde un seguimiento solo si el cliente lo desea."
+      ],
+      "example": "El cliente dice que el sitio web se actualizará el próximo trimestre. Usted pregunta si quieren la información ahora o más adelante. No ofrece un descuento para acelerar la decisión.",
+      "questions": [
+        "¿La necesidad es importante ahora o más adelante?",
+        "¿El precio y las condiciones publicados encajan con lo que ha dicho el cliente?",
+        "¿El cliente quiere seguimiento?"
+      ],
+      "mistakes": [
+        "Presionar al cliente para que indique un presupuesto.",
+        "Recomendar una opción más cara cuando la necesidad no lo pide.",
+        "Actuar como si el momento no importara."
+      ],
+      "next": "Siguiente paso: abra Productos y use solo el precio publicado si el cliente quiere valorar las limitaciones."
+    },
+    "SG20": {
+      "title": "Elija la solución adecuada, también cuando la respuesta es no",
+      "summary": "Compare la necesidad del cliente con las funciones reales. Diga cuando el producto no encaja.",
+      "synonyms": [
+        "solución adecuada",
+        "no",
+        "elección de producto",
+        "no encaja"
+      ],
+      "intro": "El consejo adecuado puede ser que el producto no encaja. Compare lo que ha dicho el cliente con las funciones reales del producto y la variante correctos. Explique qué es relevante, qué no está incluido y qué hay que aclarar. No eluda las condiciones de certificación, precio o acuerdo.",
+      "steps": [
+        "Anote la necesidad confirmada con las palabras del cliente.",
+        "Compárela con las funciones publicadas del producto y la variante correctos.",
+        "Diga con claridad qué no está incluido.",
+        "Si otro producto publicado de Aipify puede ser relevante, preséntelo solo cuando tenga el derecho de venta adecuado."
+      ],
+      "example": "El cliente necesita el pago de una tienda en línea, y el producto publicado no lo describe. Usted dice que este producto no resuelve esa necesidad y no finge que una función planificada ya está disponible.",
+      "questions": [
+        "¿Qué ha pedido realmente el cliente?",
+        "¿Qué incluye la variante publicada?",
+        "¿Es no la respuesta honesta?"
+      ],
+      "mistakes": [
+        "Estirar el producto para cubrir una necesidad que no cubre.",
+        "Presentar otro producto que no tiene derecho a vender.",
+        "Eludir las condiciones de certificación o de precio."
+      ],
+      "next": "Siguiente paso: abra la información correcta del producto, Aipify Academy, o cierre el diálogo si el cliente no quiere continuar."
+    },
+    "SG21": {
+      "title": "Explique el valor antes que las funciones",
+      "summary": "Conecte la necesidad confirmada del cliente con un uso documentado. No enumere cada función.",
+      "synonyms": [
+        "valor",
+        "beneficio",
+        "funciones",
+        "presentación"
+      ],
+      "intro": "El cliente necesita entender por qué la solución puede ser relevante antes de que usted muestre funciones. Traduzca la necesidad confirmada a un uso documentado. Separe un posible beneficio de una ganancia garantizada. Use imágenes reales del producto y material aprobado.",
+      "steps": [
+        "Repita la necesidad confirmada con las palabras del cliente.",
+        "Conecte la necesidad con un uso documentado de la descripción aprobada del producto.",
+        "Diga qué puede examinar el cliente y qué no está garantizado.",
+        "No presente resultados simulados como datos reales del cliente."
+      ],
+      "example": "El cliente ha dicho que los huéspedes no encuentran el horario del desayuno. Usted explica que Kompis Web, según la descripción aprobada, puede presentar la información aprobada del sitio web de la empresa. No dice que aumentará la ocupación.",
+      "questions": [
+        "¿Qué necesidad ha confirmado el cliente?",
+        "¿Qué uso documentado le corresponde?",
+        "¿He separado un posible beneficio de una garantía?"
+      ],
+      "mistakes": [
+        "Enumerar cada función antes de que se comprenda la necesidad.",
+        "Prometer un resultado de ventas.",
+        "Usar los resultados de otros clientes como prueba."
+      ],
+      "next": "Siguiente paso: abra Material de venta aprobado y use imágenes reales del producto si el cliente quiere ver más."
+    },
+    "SG22": {
+      "title": "Cómo realizar una buena demostración",
+      "summary": "Muestre una tarea sencilla y relevante en una demostración autorizada y termine con un siguiente paso acordado.",
+      "synonyms": [
+        "demostración",
+        "recorrido",
+        "vista del producto",
+        "demo"
+      ],
+      "intro": "Una buena demostración empieza con la pregunta confirmada del cliente. Diga qué va a mostrar. Use una demostración autorizada, material aprobado o la vista publicada del producto. No use datos de otros clientes, capturas internas ni funciones inventadas.",
+      "steps": [
+        "Diga qué pregunta debe abordar la demostración.",
+        "Muestre una tarea sencilla y relevante.",
+        "Explique supuestos y límites, y deje que el cliente pregunte.",
+        "No cambie el sitio web, los datos ni la suscripción del cliente durante la demostración sin permiso. Termine con un siguiente paso acordado."
+      ],
+      "example": "Usted muestra cómo un visitante puede encontrar información aprobada del horario en una vista autorizada. Dice que es una demostración, no el sitio web en vivo del cliente, y pregunta si el cliente quiere ver la información del producto.",
+      "questions": [
+        "¿He dicho qué voy a mostrar?",
+        "¿La vista está autorizada y libre de datos de otras personas?",
+        "¿Qué siguiente paso quiere el cliente?"
+      ],
+      "mistakes": [
+        "Mostrar capturas internas o datos de otros clientes.",
+        "Demostrar funciones que no están publicadas.",
+        "Cambiar algo del cliente sin permiso."
+      ],
+      "next": "Siguiente paso: abra Productos y deje que el cliente examine la información publicada."
+    },
+    "SG23": {
+      "title": "Presentar a distintos sectores",
+      "summary": "Use los mismos hechos del producto, pero elija ejemplos que encajen con el sector.",
+      "synonyms": [
+        "sector",
+        "hotel",
+        "tienda en línea",
+        "profesional de oficios",
+        "curso"
+      ],
+      "intro": "Los hechos del producto deben seguir siendo los mismos, mientras que los ejemplos pueden adaptarse. Un ejemplo de hotel puede referirse a preguntas prácticas de la estancia a partir de contenido aprobado. Una tienda en línea puede referirse a información del producto o a condiciones de entrega. Un profesional de oficios puede referirse a la zona de servicio. Son ejemplos de aprendizaje, no promesas de reserva, pago o tramitación.",
+      "steps": [
+        "Empiece con los mismos hechos publicados del producto para cada sector.",
+        "Elija un ejemplo que se parezca al día del cliente.",
+        "Pregunte qué importa realmente a esta empresa.",
+        "No use empresas de referencia ficticias ni logotipos."
+      ],
+      "example": "Con un hotel habla de preguntas sobre las instalaciones. Con una tienda en línea habla de información de entrega. En ambos casos dice solo lo que cubre la descripción aprobada del producto.",
+      "questions": [
+        "¿El ejemplo es relevante para este sector?",
+        "¿He cambiado los hechos del producto para que encajen con el ejemplo?",
+        "¿He preguntado qué le importa al cliente?"
+      ],
+      "mistakes": [
+        "Prometer reservas o pagos de sector que no están documentados.",
+        "Usar logotipos de clientes inventados.",
+        "Suponer que todos en el mismo sector tienen la misma necesidad."
+      ],
+      "next": "Siguiente paso: abra Productos y compruebe que el ejemplo coincide con la información publicada."
+    },
+    "SG24": {
+      "title": "Explique el precio y el valor empresarial con honestidad",
+      "summary": "Use solo el precio, la moneda, la variante y el periodo publicados para el mercado correspondiente.",
+      "synonyms": [
+        "precio",
+        "moneda",
+        "condiciones",
+        "valor",
+        "comisión"
+      ],
+      "intro": "El precio debe proceder de la fuente publicada vigente. Explique qué está incluido y dónde encuentra el cliente las condiciones vigentes. Si el cliente quiere valorar el tiempo, puede usar las propias estimaciones hipotéticas del cliente con supuestos claros. No indique un porcentaje estándar de ganancia. No mezcle el precio del cliente con su comisión.",
+      "steps": [
+        "Encuentre el precio, la moneda, la variante y el periodo publicados para el mercado.",
+        "Explique qué está incluido y muestre dónde están las condiciones.",
+        "Si el cliente quiere estimar tiempo, marque las cifras del propio cliente como supuestos.",
+        "Si no está seguro, lea la fuente del producto o pregunte a Kompis. No adivine."
+      ],
+      "example": "El cliente pregunta cuánto cuesta. Usted abre la página publicada del producto para el mercado correcto y lee allí el precio. No cita un precio que recuerda de otro mercado, y no presenta su comisión como el coste del cliente.",
+      "questions": [
+        "¿El precio procede de la fuente publicada vigente?",
+        "¿He dicho qué está incluido?",
+        "¿He evitado prometer un retorno?"
+      ],
+      "mistakes": [
+        "Citar un precio de memoria o de otro mercado.",
+        "Prometer un porcentaje concreto de ganancia.",
+        "Mezclar la comisión con el precio del cliente."
+      ],
+      "next": "Siguiente paso: abra Productos y use el precio publicado de la variante correcta."
+    },
+    "SG25": {
+      "title": "Facilite que el cliente examine el producto",
+      "summary": "Comparta solo un enlace real, activo y permitido. Nunca cree su propia dirección de pago.",
+      "synonyms": [
+        "enlace de producto",
+        "enlace de campaña",
+        "página de destino",
+        "pago"
+      ],
+      "intro": "Después de la conversación, el cliente debe poder ver las condiciones reales y decidir. Comparta un enlace personal activo de producto o de campaña solo cuando lo permitan los derechos de venta, el acuerdo, la certificación y el canal. Sepárelo de una recomendación general, una página de destino y el pago. No copie una dirección de pago en bruto.",
+      "steps": [
+        "Elija el producto y la variante publicados correctos.",
+        "Compruebe que puede compartir el enlace en este canal.",
+        "Use el enlace activo existente de Campañas o Productos.",
+        "Si el enlace correcto no está disponible, explique por qué y cuál es el siguiente paso lícito."
+      ],
+      "example": "El cliente quiere leer las condiciones. Usted comparte el enlace activo del producto que puede usar. No envía una dirección de pago copiada y no crea su propio enlace de seguimiento.",
+      "questions": [
+        "¿Puedo compartir este enlace ahora?",
+        "¿Es un enlace de producto, una página de destino u otra cosa?",
+        "¿Puede el cliente ver el precio y las condiciones antes de decidir?"
+      ],
+      "mistakes": [
+        "Crear un enlace casero cuando falta el correcto.",
+        "Enviar una dirección de pago en bruto.",
+        "Mezclar una página de destino personal con un enlace de producto."
+      ],
+      "next": "Siguiente paso: abra Campañas y use solo un enlace activo que pueda compartir."
+    },
+    "SG26": {
+      "title": "Atienda las objeciones sin discutir",
+      "summary": "Escuche, reconozca, aclare y responda con hechos documentados.",
+      "synonyms": [
+        "objeción",
+        "objeciones",
+        "incertidumbre",
+        "resistencia"
+      ],
+      "intro": "Una objeción suele ser una pregunta, no un ataque. Escuche, reconozca, aclare, responda con hechos documentados y pregunte si la respuesta fue útil. Averigüe si la incertidumbre se refiere al precio, al momento, a la función, a la seguridad o a otra cosa. Si no conoce la respuesta, dígalo.",
+      "steps": [
+        "Deje que el cliente termine de hablar.",
+        "Reconozca la incertidumbre sin descartarla.",
+        "Pregunte qué es lo que más inseguro tiene al cliente.",
+        "Responda solo con hechos documentados, o diga que necesita comprobarlo."
+      ],
+      "example": "El cliente dice: «No estoy seguro». Usted responde: «Lo entiendo. ¿Qué es lo que más le genera duda?» Luego responde a la pregunta real, no a una que usted adivinó.",
+      "questions": [
+        "¿Qué es lo que realmente genera duda al cliente?",
+        "¿Tengo documentación para la respuesta?",
+        "¿La respuesta fue útil para el cliente?"
+      ],
+      "mistakes": [
+        "Discutir antes de entender la objeción.",
+        "Usar un guion para persuadir.",
+        "Adivinar cuando no conoce la respuesta."
+      ],
+      "next": "Siguiente paso: si la incertidumbre es sobre el precio, lea SG27. Si no, abra Aipify Academy para practicar más."
+    },
+    "SG27": {
+      "title": "El cliente cree que el precio es demasiado alto",
+      "summary": "Aclare si la duda se refiere al precio total, al coste continuo o al valor esperado.",
+      "synonyms": [
+        "objeción de precio",
+        "demasiado caro",
+        "coste",
+        "valor"
+      ],
+      "intro": "Cuando el cliente cree que el precio es demasiado alto, pregunte a qué se refiere la incertidumbre. Compárela con el precio y las funciones reales. Muestre una alternativa más económica que cumpla los requisitos si existe, o recomiende esperar. No prometa un descuento, meses gratis ni una ganancia económica que no esté aprobada.",
+      "steps": [
+        "Pregunte si el cliente se refiere al precio total, al coste continuo o al valor.",
+        "Muestre el precio publicado vigente y lo que está incluido.",
+        "Si una alternativa publicada más económica encaja con la necesidad, explíquela.",
+        "Respete la decisión si el cliente quiere esperar o decir que no."
+      ],
+      "example": "El cliente dice que es caro. Usted pregunta si la dificultad es el coste continuo. Luego dice: «Entonces importa que veamos si la solución cubre lo que realmente necesitan».",
+      "questions": [
+        "¿Qué del precio genera duda al cliente?",
+        "¿Hay una alternativa publicada más económica que encaje?",
+        "¿He evitado prometer un descuento?"
+      ],
+      "mistakes": [
+        "Dar un descuento que no está aprobado.",
+        "Presionar al cliente hacia una opción más cara.",
+        "Descartar la duda sobre el precio como poco importante."
+      ],
+      "next": "Siguiente paso: abra Productos y muestre solo el precio y la variante publicados."
+    },
+    "SG28": {
+      "title": "El cliente ya usa otra solución",
+      "summary": "Pregunte qué funciona hoy. No critique a un competidor sin documentación.",
+      "synonyms": [
+        "competidor",
+        "otra solución",
+        "herramienta existente"
+      ],
+      "intro": "Una solución existente puede ser suficiente. Pregunte qué funciona y qué puede querer mejorar el cliente. Muestre solo diferencias documentadas que importen para la necesidad. Si el cliente está satisfecho, reconózcalo. Puede ser un no adecuado.",
+      "steps": [
+        "Pregunte qué funciona bien en la solución actual.",
+        "Pregunte si hay algo que el cliente quiera mejorar.",
+        "Muestre solo diferencias que pueda documentar y que sean relevantes.",
+        "No prometa compatibilidad, migración o integración que no pueda confirmar."
+      ],
+      "example": "El cliente dice que ya tiene un chat en el sitio web. Usted pregunta qué funciona. Si el cliente está satisfecho, dice que está bien y no critica la otra solución.",
+      "questions": [
+        "¿Qué funciona en la solución actual?",
+        "¿El cliente ha mencionado algo que quiera mejorar?",
+        "¿Puedo documentar la diferencia que quiero mencionar?"
+      ],
+      "mistakes": [
+        "Criticar a un competidor con afirmaciones no documentadas.",
+        "Prometer migración o integración sin base.",
+        "Tratar la satisfacción del cliente como un fracaso."
+      ],
+      "next": "Siguiente paso: si la necesidad no encaja, lea SG20 y cierre o aclare el diálogo posterior."
+    },
+    "SG29": {
+      "title": "El cliente duda sobre tecnología, privacidad o seguridad",
+      "summary": "Busque documentación aprobada. No haga promesas absolutas de seguridad.",
+      "synonyms": [
+        "privacidad",
+        "seguridad",
+        "tecnología",
+        "documentación"
+      ],
+      "intro": "Las preguntas de seguridad deben responderse con la documentación aprobada vigente del producto correcto. Pregunte qué genera duda al cliente. No haga promesas absolutas sobre cifrado, seguridad de datos, almacenamiento, cumplimiento legal o cero errores sin documentación real. No pida datos personales ni secretos en Kompis.",
+      "steps": [
+        "Pregunte qué genera duda concreta al cliente.",
+        "Busque la documentación técnica, de seguridad y de privacidad aprobada del producto.",
+        "Dígalo si la documentación no responde a la pregunta.",
+        "Remita a Atención al cliente cuando la pregunta necesite una aclaración autorizada."
+      ],
+      "example": "El cliente pregunta dónde se almacenan los datos. Usted dice que comprobará la documentación aprobada y no adivina un país ni un nivel de seguridad.",
+      "questions": [
+        "¿Qué genera duda al cliente?",
+        "¿Hay documentación aprobada para este punto exacto?",
+        "¿La pregunta necesita Atención al cliente?"
+      ],
+      "mistakes": [
+        "Prometer cero errores o cumplimiento legal completo sin documentación.",
+        "Pedir al cliente que pegue contraseñas o datos personales en Kompis.",
+        "Adivinar una respuesta técnica."
+      ],
+      "next": "Siguiente paso: abra Atención al cliente si la pregunta no puede responderse con documentación aprobada."
+    },
+    "SG30": {
+      "title": "El cliente quiere pensarlo, o dice que no",
+      "summary": "Aclare si el cliente quiere más información. Respete un no y una baja.",
+      "synonyms": [
+        "pensarlo",
+        "no",
+        "rechazo",
+        "seguimiento"
+      ],
+      "intro": "El deseo de pensarlo no es una invitación a más presión. Aclare si el cliente quiere la información de la que hablaron, o si el asunto debe quedar en pausa. Respete la respuesta y cualquier baja de marketing. No cree una urgencia falsa y no meta al cliente en una secuencia automática de seguimiento.",
+      "steps": [
+        "Diga que está bien pensarlo o decir que no.",
+        "Pregunte si el cliente quiere la información, o si debe dejarlo.",
+        "Si el cliente quiere seguimiento, acuerde el canal y el momento.",
+        "Si la respuesta es no o hay una baja, deténgase."
+      ],
+      "example": "Usted dice: «Está perfectamente bien. ¿Quiere que le envíe la información de la que hablamos, o lo dejamos?» Si la respuesta es dejarlo, se detiene.",
+      "questions": [
+        "¿El cliente quiere más información?",
+        "¿He creado presión de tiempo?",
+        "¿El cliente ha dicho que no o se ha dado de baja?"
+      ],
+      "mistakes": [
+        "Tratar un no como una señal para insistir más.",
+        "Iniciar un seguimiento automático sin acuerdo.",
+        "Volver a contactar por otro canal después de una baja."
+      ],
+      "next": "Siguiente paso: si el cliente quiere seguimiento, lea SG36. Si no, actualice Clientes potenciales solo con lo que realmente se acordó."
+    },
+    "SG31": {
+      "title": "Construya una presencia profesional",
+      "summary": "Sea claro sobre su rol y use solo material de perfil aprobado.",
+      "synonyms": [
+        "perfil",
+        "rol",
+        "presencia",
+        "certificación"
+      ],
+      "intro": "Una presencia profesional empieza con un rol honesto. Use la firma autorizada correcta y el material de perfil aprobado. Preséntese como Sales Partner independiente cuando eso sea correcto, no como empleado. Cuando falten los derechos de venta, use Aipify Academy y el conocimiento, no el material de venta bloqueado.",
+      "steps": [
+        "Escriba una descripción breve de a quién ayuda y del rol que tiene.",
+        "Use la firma y el material de perfil aprobados.",
+        "Comparta solo contenido comercial útil, correcto y claramente marcado.",
+        "Si faltan los derechos de venta, vaya a la certificación y al aprendizaje en lugar del material de venta activo."
+      ],
+      "example": "Su perfil dice que es Aipify Sales Partner y que ayuda a las empresas a entender productos publicados. No dice que sea empleado ni que pueda aprobar acuerdos.",
+      "questions": [
+        "¿Mi rol está claro?",
+        "¿Estoy usando material de perfil aprobado?",
+        "¿Tengo derechos de venta, o debo completar primero Aipify Academy?"
+      ],
+      "mistakes": [
+        "Presentarse como empleado de Aipify.",
+        "Usar material de venta bloqueado antes de que existan los derechos de venta.",
+        "Compartir publicidad sin marcar como si fuera contenido profesional neutro."
+      ],
+      "next": "Siguiente paso: abra Certificaciones y vea qué está realmente aprobado para su cuenta."
+    },
+    "SG32": {
+      "title": "Comparta contenido útil en redes sociales",
+      "summary": "Elija canales donde estén los compradores, marque la publicidad y siga los resultados reales.",
+      "synonyms": [
+        "redes sociales",
+        "publicación",
+        "etiqueta de publicidad",
+        "canal"
+      ],
+      "intro": "Las redes sociales pueden usarse para compartir contenido útil. Elija uno o dos canales donde estén los compradores relevantes. Separe una publicación profesional pública de la publicidad directa a personas. Siga las normas del grupo, las normas de anuncios y los requisitos de etiqueta de publicidad.",
+      "steps": [
+        "Elija el canal según dónde estén realmente los compradores relevantes.",
+        "Escriba una publicación sobre un problema relevante, usando texto o imagen aprobados cuando muestre el producto.",
+        "Use un enlace personal real solo cuando esté permitido.",
+        "No repita el mismo anuncio en muchos grupos, no compre interacción y no use un perfil falso. Mire sus propios resultados reales."
+      ],
+      "example": "Usted publica un texto sobre cómo las empresas pueden hacer más fáciles de encontrar las preguntas habituales, marca el propósito comercial y usa una imagen aprobada. No envía la publicación como mensaje privado a desconocidos.",
+      "questions": [
+        "¿El canal es el adecuado para este público?",
+        "¿El propósito comercial está claro?",
+        "¿Estoy mirando resultados reales, no visitas supuestas?"
+      ],
+      "mistakes": [
+        "Repetir el mismo anuncio en muchos grupos.",
+        "Comprar interacción o usar un perfil falso.",
+        "Compartir un enlace que no tiene derecho a compartir."
+      ],
+      "next": "Siguiente paso: abra Material de venta aprobado antes de publicar una imagen o un texto del producto."
+    },
+    "SG33": {
+      "title": "Use pancartas, textos y vídeos aprobados",
+      "summary": "Encuentre la empresa, el producto, el idioma y el canal correctos en la biblioteca existente.",
+      "synonyms": [
+        "material de venta",
+        "pancarta",
+        "vídeo",
+        "texto aprobado"
+      ],
+      "intro": "El material de venta aprobado es la fuente canónica de pancartas, imágenes, vídeos, textos, archivos y enlaces. Elija la empresa, el producto, el idioma de mercado y el canal correctos. Use el material sin cambios donde las condiciones lo exijan. El material que falta no debe sustituirse por un recurso publicado inventado.",
+      "steps": [
+        "Abra Material de venta aprobado.",
+        "Elija empresa, producto, idioma de mercado y un formato que exista realmente.",
+        "Compruebe la información del producto, cualquier etiqueta de publicidad y el enlace correcto.",
+        "Si quiere un borrador adaptado a una conversación, use Kompis solo sobre hechos aprobados y siga las normas de revisión."
+      ],
+      "example": "Necesita compartir una imagen de Kompis Web en inglés. Abre la biblioteca, elige el producto y el idioma correctos y usa el archivo aprobado. No hace su propia pancarta con un precio que no ha comprobado.",
+      "questions": [
+        "¿Existe el material para la empresa, el producto y el idioma correctos?",
+        "¿El texto debe usarse sin cambios?",
+        "¿El enlace es el enlace activo correcto?"
+      ],
+      "mistakes": [
+        "Crear material publicado propio cuando falta el elemento aprobado.",
+        "Cambiar un texto aprobado donde las condiciones exigen usarlo sin cambios.",
+        "Usar material de la empresa o el producto incorrectos."
+      ],
+      "next": "Siguiente paso: abra Material de venta aprobado y use el archivo o el texto reales."
+    },
+    "SG34": {
+      "title": "Cree campañas enfocadas",
+      "summary": "Use Campañas existentes para el canal y el enlace personal. No prometa un seguimiento que no existe.",
+      "synonyms": [
+        "campaña",
+        "enlace de campaña",
+        "canal",
+        "seguimiento de datos"
+      ],
+      "intro": "Una campaña debe tener un propósito y un producto. Use Campañas existentes para elegir el canal y los enlaces personales de campaña en el ámbito correcto. Dé a la campaña un nombre reconocible solo si el almacenamiento lo permite. Mida con visitas, registros y ventas realmente registrados.",
+      "steps": [
+        "Elija un propósito y un producto publicado.",
+        "Abra Campañas y cree o elija un enlace solo si tiene los derechos.",
+        "Comparta el mismo enlace correcto en el canal elegido.",
+        "No cree ni cambie campañas de forma automática con Kompis. No prometa un seguimiento separado si no existe."
+      ],
+      "example": "Quiere compartir Kompis Web en un canal. Abre Campañas, usa el enlace activo del producto correcto y más tarde mira las cifras realmente registradas. No afirma que visitas desconocidas vinieron de la campaña.",
+      "questions": [
+        "¿Tengo derecho a crear o usar esta campaña?",
+        "¿El enlace es de la empresa y el producto correctos?",
+        "¿Qué cifras se miden realmente?"
+      ],
+      "mistakes": [
+        "Prometer un seguimiento que el sistema no admite.",
+        "Dejar que Kompis cree la campaña por usted.",
+        "Medir el éxito con visitas supuestas."
+      ],
+      "next": "Siguiente paso: abra Campañas y use solo las acciones que están realmente disponibles."
+    },
+    "SG35": {
+      "title": "Use códigos QR, reuniones y oportunidades en eventos",
+      "summary": "Use el QR existente o el enlace activo. No ponga tokens privados en el código.",
+      "synonyms": [
+        "QR",
+        "evento",
+        "reunión",
+        "enlace"
+      ],
+      "intro": "En un evento o una reunión relevantes, un código QR aprobado o un enlace de venta puede hacer más fácil encontrar la información. Use la función QR existente cuando exista. Compruebe que el destino es la empresa y el producto correctos y que está disponible públicamente.",
+      "steps": [
+        "Compruebe si el evento permite este tipo de difusión.",
+        "Use la función QR existente o el enlace activo correcto.",
+        "Compruebe el destino antes de mostrar el código.",
+        "No ponga tokens privados en un código QR y no copie listas de participantes sin base. Deje que las personas interesadas elijan si continúan."
+      ],
+      "example": "En un desayuno de trabajo muestra un código QR aprobado hacia el enlace activo del producto. No pide la lista de participantes y sigue las normas del organizador.",
+      "questions": [
+        "¿El destino es correcto y público?",
+        "¿El organizador lo permite?",
+        "¿He evitado tokens privados y listas de participantes?"
+      ],
+      "mistakes": [
+        "Hacer un código QR propio hacia una dirección de pago en bruto.",
+        "Reunir datos de contacto de los participantes sin base.",
+        "Presionar a las personas para que escaneen."
+      ],
+      "next": "Siguiente paso: abra Campañas y compruebe que el enlace o el código QR apunta al destino correcto."
+    },
+    "SG36": {
+      "title": "Acuerde el siguiente paso al final de una conversación",
+      "summary": "Resuma lo que quiere el cliente y acuerde el seguimiento solo si el cliente lo desea.",
+      "synonyms": [
+        "siguiente paso",
+        "cierre",
+        "seguimiento",
+        "acuerdo"
+      ],
+      "intro": "Una conversación debe terminar con una elección clara. Resuma lo que quiere el cliente y pregunte si el siguiente paso es documentación, una demostración, una vista del producto o ningún diálogo más. No concierte una reunión sin la aceptación del cliente.",
+      "steps": [
+        "Resuma la necesidad y las preguntas del cliente.",
+        "Pregunte qué siguiente paso encaja, incluido no seguir el diálogo.",
+        "Si el cliente quiere seguimiento, acuerde la fecha y el canal.",
+        "Anote solo la información necesaria donde tenga derecho a hacerlo."
+      ],
+      "example": "Usted dice: «Quieren ver ustedes mismos el precio publicado. ¿Prefieren que les envíe el enlace aprobado del producto, o basta con verlo ahora?» El cliente elige, y usted sigue esa elección.",
+      "questions": [
+        "¿Qué quiere el cliente ahora?",
+        "¿El seguimiento es voluntario y acordado?",
+        "¿He anotado solo lo necesario?"
+      ],
+      "mistakes": [
+        "Concertar una reunión nueva que el cliente no ha aceptado.",
+        "Enviar recordatorios sin acuerdo.",
+        "Guardar datos personales innecesarios."
+      ],
+      "next": "Siguiente paso: si el cliente quiere seguimiento, actualice Clientes potenciales con el acuerdo real."
+    },
+    "SG37": {
+      "title": "Haga seguimiento después de una demostración",
+      "summary": "Envíe solo lo acordado, por un canal permitido.",
+      "synonyms": [
+        "seguimiento",
+        "después de la demostración",
+        "resumen",
+        "correo"
+      ],
+      "intro": "Después de una demostración, envíe lo acordado. Resuma las preguntas del cliente, lo confirmado, lo que hay que aclarar y el siguiente paso que sugirió el cliente. No añada promesas nuevas. No trate la venta como ganada solo porque el cliente recibió material.",
+      "steps": [
+        "Compruebe que el seguimiento se acordó y que el canal está permitido.",
+        "Use una plantilla aprobada, la firma correcta y el enlace vigente solo donde esté permitido.",
+        "Resuma lo confirmado, lo abierto y el propio siguiente paso del cliente.",
+        "No añada mensajes publicitarios nuevos sin base."
+      ],
+      "example": "El cliente pidió la descripción publicada del producto después de la demostración. Usted envía la información acordada y pregunta si el cliente quiere una nueva hora. No escribe que el cliente comprará pronto.",
+      "questions": [
+        "¿Qué acordamos enviar?",
+        "¿El canal está permitido?",
+        "¿He añadido algo que el cliente no pidió?"
+      ],
+      "mistakes": [
+        "Enviar más de lo acordado.",
+        "Prometer algo nuevo en el seguimiento.",
+        "Registrar la venta como ganada después de enviar material."
+      ],
+      "next": "Siguiente paso: abra Plantillas de correo si el seguimiento debe usar una plantilla aprobada."
+    },
+    "SG38": {
+      "title": "Ayude al cliente en el proceso de compra",
+      "summary": "Muestre la página publicada del producto. El cliente decide y paga.",
+      "synonyms": [
+        "compra",
+        "pago",
+        "página del producto",
+        "condiciones"
+      ],
+      "intro": "Cuando el cliente quiere valorar una compra, muestre la página publicada real del producto a través del enlace de venta correcto. Explique dónde están el precio, las condiciones y la elección del producto. El cliente debe autorizar la compra. No pida contraseñas, datos de tarjeta ni códigos de aprobación, y no compre en nombre del cliente.",
+      "steps": [
+        "Abra el enlace de venta activo correcto.",
+        "Muestre dónde encuentra el cliente el precio, las condiciones y la elección del producto.",
+        "Deje que el cliente complete la compra.",
+        "Si hay un problema técnico, remita a Atención al cliente. Un clic o un registro no es una venta pagada."
+      ],
+      "example": "El cliente pregunta cómo pedir. Usted abre la página publicada del producto a través del enlace permitido y explica que el cliente aprueba la compra. No pide un número de tarjeta.",
+      "questions": [
+        "¿El enlace es el enlace de venta activo correcto?",
+        "¿El cliente sabe dónde están las condiciones?",
+        "¿He evitado pedir secretos de pago?"
+      ],
+      "mistakes": [
+        "Comprar en nombre del cliente.",
+        "Pedir una contraseña o datos de tarjeta.",
+        "Llamar venta pagada a un registro."
+      ],
+      "next": "Siguiente paso: abra Campañas o Productos y use el enlace real. Use Mis ventas solo para resultados realmente registrados."
+    },
+    "SG39": {
+      "title": "¿Qué hace cuando el cliente no responde?",
+      "summary": "Haga seguimiento solo cuando se acordó y es lícito. Deténgase después de un no o una baja.",
+      "synonyms": [
+        "sin respuesta",
+        "recordatorio",
+        "baja",
+        "seguimiento"
+      ],
+      "intro": "El silencio no es un sí. Primero compruebe si el seguimiento se acordó y es lícito. Un recordatorio breve y relevante puede encajar cuando existe la base. Pregunte si el cliente quiere continuar. No cambie de canal para eludir una baja.",
+      "steps": [
+        "Compruebe si se acordó un contacto posterior.",
+        "Compruebe que la base sigue aplicándose.",
+        "Si es así, envíe un recordatorio breve preguntando si el cliente quiere continuar.",
+        "Después de un no, una baja o la falta de base: deténgase y dedique el tiempo a otras oportunidades relevantes."
+      ],
+      "example": "El cliente pidió un recordatorio el viernes y no responde. Usted envía un mensaje breve en el mismo canal acordado. Cuando el cliente se da de baja, no envía un SMS en su lugar.",
+      "questions": [
+        "¿Se acordó el seguimiento?",
+        "¿El cliente se ha dado de baja?",
+        "¿Estoy intentando eludir un no cambiando de canal?"
+      ],
+      "mistakes": [
+        "Enviar recordatorios repetidos sin acuerdo.",
+        "Pasar a SMS o mensaje privado después de una baja.",
+        "Tratar el silencio como interés."
+      ],
+      "next": "Siguiente paso: actualice Clientes potenciales con el estado real y lea SG51 si no está seguro de la base."
+    },
+    "SG40": {
+      "title": "Entienda el resultado sin mezclar las etapas de venta",
+      "summary": "Los clics, los registros, la venta pagada y la comisión son hechos distintos.",
+      "synonyms": [
+        "resultado",
+        "clic",
+        "registro",
+        "venta",
+        "comisión"
+      ],
+      "intro": "Mire la información real en Campañas, Clientes potenciales, Mis clientes y Mis ventas. Separe los clics medidos, cualquier registro, un hecho de cliente confirmado, una venta pagada que cumpla los requisitos, la comisión pendiente, la comisión ganada y la comisión pagada. No sume monedas y no trate una medición ausente como cero.",
+      "steps": [
+        "Abra la fuente a la que pertenece la cifra que quiere entender.",
+        "Separe clic, registro, cliente y venta pagada.",
+        "Lea la comisión a partir de las condiciones vigentes y los pagos reales, no de una tasa estática.",
+        "Si una cifra no está medida, diga que es desconocida. No escriba cero."
+      ],
+      "example": "La campaña muestra clics medidos, pero no hay un pago registrado. Usted dice que hay clics y que la venta y la comisión no están confirmadas. No convierte los clics en ingresos.",
+      "questions": [
+        "¿Qué etapa muestra realmente la cifra?",
+        "¿La cifra está medida, o faltan datos?",
+        "¿He mezclado monedas o etapas de comisión?"
+      ],
+      "mistakes": [
+        "Llamar clientes a los clics.",
+        "Usar una tasa de comisión recordada.",
+        "Mostrar datos ausentes como cero."
+      ],
+      "next": "Siguiente paso: abra Mis ventas y la guía de comisión vigente para ver las cifras reales."
+    },
+    "SG41": {
+      "title": "Buen seguimiento del cliente después de la compra",
+      "summary": "Ayude al cliente a encontrar información y la ayuda adecuada, sin prometer un soporte que no tiene.",
+      "synonyms": [
+        "seguimiento",
+        "después de la compra",
+        "cliente",
+        "soporte"
+      ],
+      "intro": "Después de la compra, cuando el cliente lo desee y usted tenga derecho a ver la información, puede preguntar si la información fue fácil de encontrar y dónde obtiene ayuda el cliente. Separe su rol de vendedor del soporte del producto y del administrador del cliente. Respete la privacidad y las preferencias de comunicación.",
+      "steps": [
+        "Pregunte solo si el cliente quiere seguimiento y usted tiene derecho a ver la información.",
+        "Aclare si el cliente encontró la información y sabe dónde está la ayuda.",
+        "Remita a Atención al cliente o a Kompis las preguntas de producto que no pueda resolver.",
+        "No prometa una configuración, un nivel de soporte ni un acceso que no tiene."
+      ],
+      "example": "El cliente dice que el inicio está en marcha. Usted pregunta si sabe dónde está la ayuda y remite las preguntas técnicas a Atención al cliente. No promete que configurará usted mismo la solución.",
+      "questions": [
+        "¿El cliente quiere seguimiento?",
+        "¿Tengo derecho a ver esta información?",
+        "¿La pregunta es mía, o corresponde al soporte?"
+      ],
+      "mistakes": [
+        "Prometer un nivel de soporte que no tiene.",
+        "Contactar al cliente en contra de su preferencia de comunicación.",
+        "Pedir los datos de acceso del cliente."
+      ],
+      "next": "Siguiente paso: abra Mis clientes solo para el estado autorizado y remita a Atención al cliente cuando haga falta."
+    },
+    "SG42": {
+      "title": "Pida opinión de forma profesional",
+      "summary": "Pida una opinión honesta. No presione para obtener una reseña positiva.",
+      "synonyms": [
+        "opinión",
+        "reseña",
+        "crítica",
+        "mejora"
+      ],
+      "intro": "La opinión debe ayudar a entender qué quedó claro y qué no. No presione al cliente para que dé una reseña positiva y no ofrezca recompensas no autorizadas. Reciba la crítica sin defenderse. No use declaraciones identificables del cliente en marketing sin aprobación.",
+      "steps": [
+        "Pregunte qué se entendió y qué debería mejorar.",
+        "Escuche sin discutir la crítica.",
+        "Envíe la opinión sobre el producto por los canales legítimos existentes.",
+        "No use un nombre, una cita o un logotipo en marketing sin aprobación."
+      ],
+      "example": "Usted pregunta: «¿Qué quedó claro y qué no, cuando valoró el producto?» Si el cliente es crítico, da las gracias y anota la mejora. No pide una reseña de cinco estrellas.",
+      "questions": [
+        "¿El cliente ha podido responder con honestidad?",
+        "¿He evitado la presión y las recompensas?",
+        "¿Puedo transmitir esto sin identificar al cliente?"
+      ],
+      "mistakes": [
+        "Pedir solo comentarios positivos.",
+        "Prometer una recompensa por una reseña.",
+        "Usar el nombre del cliente en marketing sin aprobación."
+      ],
+      "next": "Siguiente paso: reciba la opinión y use Atención al cliente si el cliente necesita seguimiento."
+    },
+    "SG43": {
+      "title": "Consiga recomendaciones mediante buenas relaciones",
+      "summary": "Pida una presentación voluntaria. No reúna datos de contacto de otras personas sin base.",
+      "synonyms": [
+        "recomendación",
+        "presentación",
+        "referencia",
+        "relación"
+      ],
+      "intro": "Cuando el cliente experimenta valor y la conversación encaja, puede preguntar si conoce una empresa con una necesidad similar. Ofrezca un enlace aprobado que el cliente pueda reenviar, o pida una presentación voluntaria. Una recomendación no es una promesa de venta.",
+      "steps": [
+        "Espere a que la conversación encaje y no pregunte en medio de una queja.",
+        "Pregunte si el cliente conoce a alguien que pueda tener una necesidad similar.",
+        "Ofrezca información aprobada que el cliente pueda reenviar.",
+        "No cree recompensas propias, acuerdos de comisión ni descuentos."
+      ],
+      "example": "Un cliente satisfecho dice que la información fue útil. Usted pregunta si quiere reenviar el enlace aprobado a un compañero. No pide la dirección de correo del compañero.",
+      "questions": [
+        "¿Es este un momento adecuado para preguntar?",
+        "¿Puede el cliente elegir si reenvía?",
+        "¿He evitado reunir datos de contacto de un tercero?"
+      ],
+      "mistakes": [
+        "Pedir listas privadas de direcciones.",
+        "Prometer una recompensa que no está aprobada.",
+        "Tratar una recomendación como una venta segura."
+      ],
+      "next": "Siguiente paso: si el cliente quiere reenviar algo, abra Material de venta aprobado y dé solo información aprobada."
+    },
+    "SG44": {
+      "title": "Venta adicional relevante sin ser invasivo",
+      "summary": "Empiece por una necesidad nueva real, el catálogo publicado y sus propios derechos de venta.",
+      "synonyms": [
+        "venta adicional",
+        "más productos",
+        "necesidad",
+        "catálogo"
+      ],
+      "intro": "Una venta adicional debe empezar por la necesidad real del cliente. Un cliente puede tener otras necesidades relevantes, pero debe comprobar si una solución publicada encaja. Obtenga el catálogo, el precio, las condiciones y su propia elegibilidad autorizados. No comercialice Aipify dentro del programa de otra empresa sin el ámbito correcto.",
+      "steps": [
+        "Pregunte si ha aparecido una necesidad nueva.",
+        "Lea el catálogo publicado antes de mencionar otro producto.",
+        "Compruebe el precio, las condiciones y sus propios derechos de venta.",
+        "Respete la preferencia de marketing del cliente y no ofrezca productos no publicados."
+      ],
+      "example": "Un cliente de Kompis Web pregunta por información interna para los empleados. Usted dice que comprobará si un producto publicado encaja, y no promete que Kompis Bedrift sea el adecuado hasta haber leído el catálogo y sus propios derechos.",
+      "questions": [
+        "¿El cliente ha descrito una necesidad nueva?",
+        "¿El producto está publicado y puedo venderlo?",
+        "¿El cliente ha aceptado este tipo de contacto?"
+      ],
+      "mistakes": [
+        "Ofrecer un producto extra al azar.",
+        "Vender un producto no publicado.",
+        "Mezclar productos de Aipify en el programa de otra empresa sin derecho."
+      ],
+      "next": "Siguiente paso: abra Productos y compruebe el catálogo, el precio y sus propios derechos de venta."
+    },
+    "SG45": {
+      "title": "Proteja su reputación",
+      "summary": "Cumpla lo acordado, use información correcta y corrija los errores con rapidez.",
+      "synonyms": [
+        "reputación",
+        "confianza",
+        "error",
+        "acuerdo"
+      ],
+      "intro": "La credibilidad a largo plazo vale más que una oportunidad de venta. Cumpla las horas acordadas, use el precio y la información correctos y dígalo si necesita comprobar algo. Corrija un error real con rapidez. No comparta datos del cliente ni información confidencial.",
+      "steps": [
+        "Llegue a la hora acordada, o avise con tiempo.",
+        "Use solo precio e información del producto comprobados.",
+        "Si dijo algo incorrecto, corríjalo en cuanto lo sepa.",
+        "Separe el soporte oficial del producto de su propio consejo."
+      ],
+      "example": "Usted se da cuenta de que mencionó el intervalo de facturación incorrecto. Contacta al cliente, corrige la información y señala la página publicada del producto. No oculta el error.",
+      "questions": [
+        "¿He cumplido lo que acordé?",
+        "¿La información que di sigue siendo correcta?",
+        "¿Necesito corregir algo?"
+      ],
+      "mistakes": [
+        "Ocultar un error para salvar una venta.",
+        "Compartir información confidencial del cliente.",
+        "Dar un consejo como si fuera soporte oficial."
+      ],
+      "next": "Siguiente paso: si el error se refiere a un producto o a un acuerdo, use Atención al cliente y las normas vigentes de Aipify."
+    },
+    "SG46": {
+      "title": "Su primera semana como vendedor",
+      "summary": "Una semana sugerida para aprender, investigar, conversar y hacer seguimiento. No es un requisito de ingresos.",
+      "synonyms": [
+        "primera semana",
+        "plan semanal",
+        "empezar",
+        "plan de ventas",
+        "hotel"
+      ],
+      "intro": "La primera semana puede usarse para aprender un producto y practicar una forma cuidadosa de trabajar. El plan siguiente es una sugerencia, no un requisito mínimo ni una promesa de ingresos. Fije sus propios objetivos realistas y ajústelos según lo que aprenda.",
+      "steps": [
+        "Lunes: lea los hechos vigentes del producto, elija un sector y localice, por ejemplo, diez empresas relevantes.",
+        "Martes: examine posibles necesidades y prepare presentaciones breves.",
+        "Miércoles: establezca contacto solo donde lo permitan el canal y la base.",
+        "Jueves y viernes: mantenga las conversaciones acordadas, cumpla lo acordado y mire los resultados reales."
+      ],
+      "example": "Usted elige hoteles y Kompis Web. El lunes lee la información del producto y encuentra diez sitios web de hoteles. El viernes ve que hubo dos conversaciones y que no hay ninguna venta registrada. Es un resultado de aprendizaje, no un fracaso ni un ingreso.",
+      "questions": [
+        "¿Qué producto estoy aprendiendo esta semana?",
+        "¿Qué objetivos son realistas para mí?",
+        "¿Qué aprendí de las conversaciones reales?"
+      ],
+      "mistakes": [
+        "Tratar el plan semanal como un requisito de ventas.",
+        "Contactar empresas sin una base lícita para llenar el plan.",
+        "Medir la semana solo por el número de mensajes."
+      ],
+      "next": "Siguiente paso: abra Productos, lea los hechos y empiece por SG01."
+    },
+    "SG47": {
+      "title": "Construya una rutina diaria sencilla",
+      "summary": "Reparta el tiempo entre aprendizaje, empresas relevantes, conversaciones acordadas y seguimiento real.",
+      "synonyms": [
+        "rutina",
+        "trabajo diario",
+        "lista de comprobación",
+        "planificación"
+      ],
+      "intro": "Una rutina diaria debe proteger la calidad. Empiece por lo acordado. Use una lista breve: producto correcto, necesidad real, contacto lícito, material aprobado y siguiente paso. No envíe mensajes solo para alcanzar un número. Kompis puede ayudar a planificar, pero no crea actividades por sí solo.",
+      "steps": [
+        "Empiece el día con los seguimientos acordados.",
+        "Reserve tiempo para leer los hechos del producto antes de contactar a nadie.",
+        "Use la lista de comprobación antes de cada contacto.",
+        "Deténgase cuando baje la calidad. Pida a Kompis ayuda con un plan, no un envío automático."
+      ],
+      "example": "Tiene dos conversaciones acordadas. Las prepara primero y no envía veinte mensajes nuevos solo porque el día parece vacío.",
+      "questions": [
+        "¿Qué está acordado hoy?",
+        "¿He comprobado producto, necesidad, base y material?",
+        "¿Estoy enviando porque es útil, o solo para alcanzar un número?"
+      ],
+      "mistakes": [
+        "Llenar el día con envíos no acordados.",
+        "Omitir los hechos del producto.",
+        "Dejar que Kompis cree o envíe actividades."
+      ],
+      "next": "Siguiente paso: abra Clientes potenciales y empiece por los asuntos acordados."
+    },
+    "SG48": {
+      "title": "Fije objetivos de los que pueda aprender",
+      "summary": "Separe sus propias cifras de actividad de los resultados verificados. No calcule una tasa con un denominador desconocido.",
+      "synonyms": [
+        "objetivos",
+        "plan semanal",
+        "conversión",
+        "aprendizaje"
+      ],
+      "intro": "Los buenos objetivos separan lo que usted hace de lo que el sistema ha medido realmente. Escriba un objetivo semanal realista de empresas relevantes, conversaciones voluntarias y siguientes pasos acordados. Mire los clics, registros y ventas reales del sistema. Un ejemplo de cálculo es matemática, no un resultado de Aipify ni una norma del sector.",
+      "steps": [
+        "Escriba objetivos de actividad que pueda realizar usted mismo.",
+        "Escriba por separado qué resultados verificados buscará en el sistema.",
+        "Si calcula una tasa, use solo cifras medidas y un denominador mayor que cero.",
+        "No llame resultado esperado a un ejemplo hipotético."
+      ],
+      "example": "Un ejemplo de aprendizaje: 10 clics medidos y 1 registro medido dan un 10 por ciento de registro por clic. Los clics no son necesariamente personas únicas ni clientes. Si el denominador es cero o desconocido, no calcula la tasa.",
+      "questions": [
+        "¿Qué puedo hacer yo esta semana?",
+        "¿Qué resultados están realmente medidos?",
+        "¿El denominador es conocido y mayor que cero?"
+      ],
+      "mistakes": [
+        "Fijar un objetivo de ingresos como si estuviera garantizado.",
+        "Calcular una tasa cuando falta el denominador.",
+        "Presentar un ejemplo de cálculo como estadística de Aipify."
+      ],
+      "next": "Siguiente paso: abra Campañas y vea qué cifras se miden realmente."
+    },
+    "SG49": {
+      "title": "Averigüe qué funciona en sus campañas",
+      "summary": "Compare mediciones reales del mismo producto y periodo. Cambie una cosa cada vez.",
+      "synonyms": [
+        "campaña",
+        "resultado",
+        "canal",
+        "medición"
+      ],
+      "intro": "Las cifras de campaña deben leerse con sobriedad. Compare canales relevantes para el mismo producto y un periodo adecuado. Separe un cero medido de los datos que faltan. No saque conclusiones fuertes de pocos hechos. Use Campañas como fuente, no cifras ilustrativas.",
+      "steps": [
+        "Elija el mismo producto y un periodo claro.",
+        "Compare canales solo con cifras que estén realmente medidas.",
+        "Si faltan datos, diga que faltan.",
+        "Cambie una cosa cada vez cuando pueda y vea qué ocurre. No afirme que visitas desconocidas vinieron de una campaña."
+      ],
+      "example": "Un canal tiene algunos clics medidos y otro tiene datos ausentes. Usted dice que el segundo canal todavía no puede valorarse. No concluye que el primer canal es el mejor después de dos clics.",
+      "questions": [
+        "¿El producto y el periodo son los mismos?",
+        "¿El cero está medido, o faltan datos?",
+        "¿Hay suficientes hechos para una observación prudente?"
+      ],
+      "mistakes": [
+        "Tratar los datos ausentes como cero.",
+        "Concluir con fuerza a partir de pocos hechos.",
+        "Copiar cifras ilustrativas en su propio informe."
+      ],
+      "next": "Siguiente paso: abra Campañas y lea las mediciones reales."
+    },
+    "SG50": {
+      "title": "Prepare una reunión de venta con Kompis",
+      "summary": "Pida preguntas, estructura y práctica. No comparta datos reales del cliente ni respuestas de examen.",
+      "synonyms": [
+        "Kompis",
+        "reunión de venta",
+        "práctica",
+        "preparación",
+        "hotel"
+      ],
+      "intro": "Kompis puede ayudar a preparar una reunión. Elija empresa y producto y abra la ayuda contextual. Describa el tipo de empresa y la necesidad confirmada sin detalles sensibles. Puede pedir una conversación de práctica ficticia. No es un examen oficial. Compruebe las condiciones vigentes antes de usar una sugerencia.",
+      "steps": [
+        "Elija el producto correcto y abra Kompis desde la guía de ventas.",
+        "Describa el sector y la necesidad confirmada sin nombres, contraseñas ni datos del cliente.",
+        "Pida preguntas, estructura de la conversación, hechos aprobados o un ejercicio ficticio.",
+        "Compruebe la sugerencia con la información publicada del producto antes de usarla. Acuerde usted mismo cualquier envío."
+      ],
+      "example": "Usted escribe: «Voy a hablar con un hotel que ha dicho que los huéspedes preguntan por el desayuno. ¿Qué preguntas de necesidad puedo hacer?» No pega la lista de huéspedes.",
+      "questions": [
+        "¿He quitado los detalles sensibles?",
+        "¿Estoy pidiendo aprendizaje, no respuestas de examen?",
+        "¿He comprobado la sugerencia con los hechos publicados?"
+      ],
+      "mistakes": [
+        "Pegar datos reales del cliente en Kompis.",
+        "Tratar la práctica como un examen oficial.",
+        "Dejar que Kompis envíe el mensaje o cree la campaña."
+      ],
+      "next": "Siguiente paso: abra Aipify Academy si necesita formación formal, y use Kompis solo para prepararse."
+    },
+    "SG51": {
+      "title": "Contacte a los clientes de forma lícita y respetuosa",
+      "summary": "En Noruega, el marketing electrónico dirigido a personas físicas suele exigir consentimiento previo. Otros mercados tienen sus propias normas.",
+      "synonyms": [
+        "consentimiento",
+        "marketing",
+        "Noruega",
+        "baja",
+        "correo"
+      ],
+      "intro": "Las normas de contacto dependen del mercado y del canal. En Noruega, la regla principal es que el marketing electrónico dirigido a personas físicas exige consentimiento previo. Una relación existente con el cliente puede ser una excepción estrecha solo cuando las condiciones se cumplen realmente. Un correo de trabajo personal en un registro público no hace que el marketing sea automáticamente lícito. Otros países tienen sus propias normas.",
+      "steps": [
+        "Averigüe a qué mercado y canal se refiere el contacto.",
+        "Para Noruega: no envíe publicidad electrónica a una persona física sin el consentimiento necesario o una excepción estrecha que se cumpla realmente.",
+        "No envíe publicidad para pedir el consentimiento, y no eluda la norma pasando a SMS o mensaje privado.",
+        "Compruebe la orientación autorizada del mercado antes del contacto. Conserve la base y respete las bajas. Sin envíos masivos."
+      ],
+      "example": "Usted encuentra un correo de trabajo con nombre en un sitio web noruego. No envía un correo publicitario solo por esa razón. Comprueba las normas del mercado y del canal antes de cualquier contacto. Este punto de partida noruego no es una norma para todos los países.",
+      "questions": [
+        "¿Qué mercado y canal se aplican?",
+        "¿Tengo consentimiento o una excepción que se cumple realmente?",
+        "¿El destinatario se ha dado de baja?"
+      ],
+      "mistakes": [
+        "Tratar un correo de trabajo público como consentimiento.",
+        "Enviar publicidad para pedir el consentimiento.",
+        "Usar la norma noruega como si se aplicara en todos los países."
+      ],
+      "next": "Siguiente paso: lea la orientación del mercado y use Atención al cliente si no está seguro antes de contactar a nadie."
+    },
+    "SG52": {
+      "title": "Trate los datos personales correctamente",
+      "summary": "Use solo la información necesaria que tiene derecho a tratar.",
+      "synonyms": [
+        "privacidad",
+        "datos personales",
+        "RGPD",
+        "almacenamiento",
+        "hotel"
+      ],
+      "intro": "Los datos personales deben usarse para un fin legítimo y documentado. La información pública de la empresa no da acceso libre a un perfil privado. No guarde contraseñas, datos de tarjeta, detalles sensibles, conversaciones privadas ni listas de direcciones compradas en el panel del vendedor ni en Kompis.",
+      "steps": [
+        "Aclare el fin antes de anotar un dato.",
+        "Separe la información de la empresa de los datos personales.",
+        "No pegue contraseñas, datos de tarjeta ni conversaciones privadas en Kompis.",
+        "No exporte datos de otro vendedor o de otra empresa. Use la configuración autorizada existente."
+      ],
+      "example": "Usted anota que un hotel tiene un sitio web público y una centralita publicada. No guarda el número de móvil privado de un recepcionista de una conversación en la que no pidió que se guardara.",
+      "questions": [
+        "¿Necesito este dato para el fin?",
+        "¿Tengo derecho a tratarlo?",
+        "¿He mantenido los datos sensibles fuera de Kompis?"
+      ],
+      "mistakes": [
+        "Guardar listas de direcciones compradas.",
+        "Pegar la contraseña de un cliente en Kompis.",
+        "Exportar datos de otra empresa."
+      ],
+      "next": "Siguiente paso: use Atención al cliente y las rutinas de privacidad de la empresa si no está seguro de qué se puede guardar."
+    },
+    "SG53": {
+      "title": "Etiquetas de publicidad y afirmaciones correctas sobre el producto",
+      "summary": "Marque el contenido comercial y afirme solo lo que está publicado.",
+      "synonyms": [
+        "etiqueta de publicidad",
+        "afirmación",
+        "marca",
+        "referencia"
+      ],
+      "intro": "Cuando el contenido es comercial, su rol y el propósito deben quedar claros donde sea relevante o se exija. Use la información aprobada vigente del producto y las condiciones reales. No use referencias, reseñas ni ingresos garantizados ficticios. No afirme que una función planificada ya está disponible.",
+      "steps": [
+        "Indique su rol cuando comparta contenido comercial.",
+        "Use el texto aprobado del producto y las condiciones reales.",
+        "Elimine afirmaciones sobre resultados, referencias o funciones que no pueda documentar.",
+        "Use las marcas de Aipify solo en el programa autorizado. Si tiene dudas, consulte el material de venta y las normas del mercado."
+      ],
+      "example": "Una publicación dice que usted es Sales Partner y enlaza a información publicada del producto. No dice que «los clientes ahorran un 30 por ciento» y no muestra una reseña inventada.",
+      "questions": [
+        "¿El propósito comercial está claro?",
+        "¿Puedo documentar cada afirmación sobre el producto?",
+        "¿He usado la marca correcta para este programa?"
+      ],
+      "mistakes": [
+        "Usar referencias o reseñas ficticias.",
+        "Prometer ingresos.",
+        "Presentar una función planificada como disponible."
+      ],
+      "next": "Siguiente paso: abra Material de venta aprobado y use el texto aprobado donde exista."
+    },
+    "SG54": {
+      "title": "Certificación, derechos de venta y comisión",
+      "summary": "El curso, el certificado, los derechos de venta y la comisión son estados distintos.",
+      "synonyms": [
+        "certificación",
+        "derechos de venta",
+        "comisión",
+        "certificado"
+      ],
+      "intro": "Un curso aprobado o un certificado no es lo mismo que el derecho a vender todos los productos. La publicación del producto, el acuerdo y los derechos de venta son estados distintos. Los enlaces personales y el material de venta deben seguir la elegibilidad real. La comisión sigue las condiciones vigentes y los pagos que cumplen los requisitos, no un clic ni un registro.",
+      "steps": [
+        "Compruebe el estado de certificación del producto concreto.",
+        "Compruebe si el producto está publicado y si tiene derechos de venta.",
+        "Use enlaces y material solo cuando la elegibilidad lo permita realmente.",
+        "Lea la comisión a partir de las condiciones vigentes y los pagos reales. No reescriba el historial."
+      ],
+      "example": "Usted tiene un certificado de un producto. Abre Productos y ve que otro producto todavía exige su propia certificación. No comparte un enlace de venta del producto que no tiene derecho a vender.",
+      "questions": [
+        "¿Qué producto cubre el certificado?",
+        "¿Tengo derechos de venta para esta variante exacta?",
+        "¿La comisión se basa en un pago que cumple los requisitos?"
+      ],
+      "mistakes": [
+        "Creer que un certificado cubre todos los productos.",
+        "Compartir un enlace antes de que existan los derechos de venta.",
+        "Calcular la comisión a partir de un clic o un registro."
+      ],
+      "next": "Siguiente paso: abra Certificaciones, Productos y las condiciones de comisión vigentes."
+    },
+    "SG55": {
+      "title": "Cuando no esté seguro: use Kompis y Atención al cliente",
+      "summary": "Pida hechos documentados. No adivine mientras espera una aclaración.",
+      "synonyms": [
+        "inseguro",
+        "Kompis",
+        "Atención al cliente",
+        "aclaración"
+      ],
+      "intro": "La incertidumbre debe detener las conjeturas. Pida a Kompis hechos documentados del producto o ayuda con la guía de ventas, y pida la fuente si la respuesta no está clara. Las preguntas jurídicas, técnicas, comerciales o específicas de un cliente pueden necesitar una aclaración humana. Atención al cliente es el canal existente para eso. Esta guía no crea un nuevo motor de soporte.",
+      "steps": [
+        "Escriba de qué no está seguro, sin datos sensibles del cliente.",
+        "Pida a Kompis que muestre qué artículo de la guía o qué fuente del producto usa la respuesta.",
+        "Si la respuesta sigue sin estar clara, contacte a Atención al cliente.",
+        "No prometa nada al cliente mientras espera."
+      ],
+      "example": "El cliente pregunta por un término técnico que usted no encuentra. Dice que lo comprobará, pide a Kompis la fuente aprobada y contacta a Atención al cliente si falta la fuente. No adivina.",
+      "questions": [
+        "¿Qué sé y qué estoy suponiendo?",
+        "¿Qué fuente usa la respuesta?",
+        "¿Necesito Atención al cliente?"
+      ],
+      "mistakes": [
+        "Adivinar para parecer seguro.",
+        "Prometer algo mientras la aclaración está pendiente.",
+        "Compartir el asunto privado del cliente en un canal abierto."
+      ],
+      "next": "Siguiente paso: abra Atención al cliente si la pregunta necesita seguimiento humano."
+    }
+  },
+  "faq": {
+    "F01": {
+      "question": "¿Por dónde empiezo si nunca he vendido?",
+      "answer": "Empiece por entender un producto publicado, elija un sector relevante y siga la primera semana sugerida. Use Aipify Academy para la formación formal y la guía de ventas para conversaciones prácticas y búsqueda de clientes. El aprendizaje no concede derechos de venta.",
+      "articles": [
+        "SG01",
+        "SG46"
+      ]
+    },
+    "F02": {
+      "question": "¿Qué empresas encajan con Kompis Web?",
+      "answer": "Las empresas con sitio web y preguntas relevantes de los visitantes pueden ser relevantes. Compruebe cómo gestionan realmente las preguntas hoy. No dé por hecho que todos necesitan la solución, y no prometa funciones que no están documentadas.",
+      "articles": [
+        "SG02",
+        "SG03"
+      ]
+    },
+    "F03": {
+      "question": "¿Con qué sector debería empezar?",
+      "answer": "Elija un sector que conozca o que quiera aprender bien, y donde el producto publicado pueda resolver una posible necesidad. Compruebe las suposiciones en conversaciones reales antes de llamarlas hechos.",
+      "articles": [
+        "SG02"
+      ]
+    },
+    "F04": {
+      "question": "¿Dónde puedo encontrar empresas potenciales?",
+      "answer": "Use la búsqueda en la web, los registros públicos de empresas, los eventos profesionales y su propia red. Examine la necesidad de la empresa antes del contacto. Un registro o una búsqueda no es consentimiento para publicidad.",
+      "articles": [
+        "SG06",
+        "SG07",
+        "SG08",
+        "SG09"
+      ]
+    },
+    "F05": {
+      "question": "¿Cómo encuentro a la persona adecuada en la empresa?",
+      "answer": "Aclare quién es dueño de la necesidad, quién usa la solución y quién aprueba una compra. Respete el tiempo del contacto. Pida una presentación solo cuando encaje.",
+      "articles": [
+        "SG18"
+      ]
+    },
+    "F06": {
+      "question": "¿Cómo puedo valorar si una empresa es relevante?",
+      "answer": "Compare una necesidad confirmada y la prioridad de la empresa con la información real del producto. Anote las preguntas que siguen abiertas. Un clic no es un cliente cualificado.",
+      "articles": [
+        "SG10",
+        "SG19"
+      ]
+    },
+    "F07": {
+      "question": "¿Qué digo cuando conozco a un cliente potencial?",
+      "answer": "Indique el rol que realmente tiene, explique en pocas palabras por qué el tema puede ser relevante y haga una pregunta abierta natural. No dé por hecho un problema.",
+      "articles": [
+        "SG11"
+      ]
+    },
+    "F08": {
+      "question": "¿Qué debo preguntar al cliente?",
+      "answer": "Pregunte por la situación actual, qué es difícil, qué significa y qué sería útil hacer más fácil. Escuche y resuma antes de sugerir un producto.",
+      "articles": [
+        "SG16",
+        "SG17"
+      ]
+    },
+    "F09": {
+      "question": "¿Cómo puede ayudarme Kompis con una reunión de venta?",
+      "answer": "Puede obtener sugerencias de preguntas, estructura de la conversación, hechos aprobados del producto y una conversación de práctica ficticia. No comparta datos reales del cliente. La práctica no es un examen oficial.",
+      "articles": [
+        "SG50"
+      ]
+    },
+    "F10": {
+      "question": "¿Debo haber aprobado un curso para leer la guía de ventas?",
+      "answer": "La guía de ventas es aprendizaje para vendedores que han iniciado sesión de forma legítima y pueden acceder al aprendizaje. No concede derechos de venta. Los derechos de producto, los enlaces y el material siguen las normas existentes.",
+      "articles": [
+        "SG54"
+      ]
+    },
+    "F11": {
+      "question": "¿Puedo vender todos los productos si tengo un certificado?",
+      "answer": "No. Los derechos de venta están vinculados al producto, el emisor, el programa y la variante. Compruebe Productos y Aipify Academy antes de presentar o compartir un enlace de venta.",
+      "articles": [
+        "SG54"
+      ]
+    },
+    "F12": {
+      "question": "¿Cómo explico los beneficios del producto?",
+      "answer": "Empiece por la necesidad confirmada del cliente y conéctela con funciones aprobadas y documentadas. Separe un posible beneficio de un resultado garantizado.",
+      "articles": [
+        "SG21"
+      ]
+    },
+    "F13": {
+      "question": "¿Cómo explico el precio?",
+      "answer": "Use el precio, la moneda, el paquete y el periodo de facturación publicados vigentes para el mercado. Muestre qué está incluido y dónde están las condiciones. No use un precio de memoria.",
+      "articles": [
+        "SG24"
+      ]
+    },
+    "F14": {
+      "question": "¿Y si el cliente cree que el precio es demasiado alto?",
+      "answer": "Pregunte si la duda se refiere al precio total, al coste continuo o al valor. Explique el valor relevante y las alternativas publicadas reales. No prometa un descuento que no esté aprobado.",
+      "articles": [
+        "SG27"
+      ]
+    },
+    "F15": {
+      "question": "¿Y si el cliente ya usa otro producto?",
+      "answer": "Pregunte qué funciona y qué puede querer mejorar el cliente. Muestre solo diferencias relevantes documentadas. No critique la otra solución.",
+      "articles": [
+        "SG28"
+      ]
+    },
+    "F16": {
+      "question": "¿Y si no puedo responder una pregunta técnica?",
+      "answer": "Diga que lo comprobará. Obtenga conocimiento aprobado del producto o contacte a Atención al cliente. No adivine y no prometa nada mientras espera.",
+      "articles": [
+        "SG29",
+        "SG55"
+      ]
+    },
+    "F17": {
+      "question": "¿Cómo uso el material de venta aprobado?",
+      "answer": "Abra Material de venta aprobado y elija la empresa, el producto, el idioma de mercado y el formato correctos. Use los archivos, textos y enlaces aprobados reales.",
+      "articles": [
+        "SG33"
+      ]
+    },
+    "F18": {
+      "question": "¿Dónde encuentro plantillas de correo listas?",
+      "answer": "En Plantillas de correo, con el contexto correcto. Elija una plantilla adecuada, compruebe la firma y el enlace personal, y compruebe que el destinatario puede contactarse de forma lícita. El envío tiene sus propias condiciones.",
+      "articles": [
+        "SG13"
+      ]
+    },
+    "F19": {
+      "question": "¿Puedo enviar publicidad a todo el mundo que encuentre en internet?",
+      "answer": "No. En Noruega, el marketing electrónico individual dirigido a personas físicas suele exigir consentimiento, con excepciones estrechas. Una dirección de trabajo pública no es por sí sola consentimiento. Otros mercados tienen sus propias normas.",
+      "articles": [
+        "SG51"
+      ]
+    },
+    "F20": {
+      "question": "¿Cómo uso las redes sociales para encontrar clientes?",
+      "answer": "Comparta contenido útil y participe con criterio en comunidades profesionales. Use material aprobado, etiquetas de publicidad correctas y un enlace de venta real donde esté permitido. No envíe mensajes masivos.",
+      "articles": [
+        "SG09",
+        "SG32"
+      ]
+    },
+    "F21": {
+      "question": "¿Cómo creo mi enlace personal de campaña?",
+      "answer": "Use Campañas con la empresa, el producto y el canal correctos si tiene los derechos. Las acciones y el seguimiento disponibles siguen las funciones reales.",
+      "articles": [
+        "SG34"
+      ]
+    },
+    "F22": {
+      "question": "¿Un enlace personal de venta es lo mismo que mi página de destino?",
+      "answer": "No. Un enlace de producto o de campaña y una página de destino personal son funciones distintas. Use el enlace activo para el propósito correspondiente. No use una dirección de pago en bruto.",
+      "articles": [
+        "SG25"
+      ]
+    },
+    "F23": {
+      "question": "¿Qué hago después de una presentación del producto?",
+      "answer": "Resuma la necesidad y envíe solo lo acordado, por un canal permitido. Acuerde un siguiente paso solo si el cliente lo desea.",
+      "articles": [
+        "SG37"
+      ]
+    },
+    "F24": {
+      "question": "¿Con qué frecuencia debo hacer seguimiento?",
+      "answer": "No hay una regla universal. Siga el acuerdo y la base de contacto. Deténgase después de un rechazo o una baja.",
+      "articles": [
+        "SG36",
+        "SG39"
+      ]
+    },
+    "F25": {
+      "question": "¿Un clic significa que tengo un cliente?",
+      "answer": "No. Un clic, un registro, un cliente, una venta pagada que cumple los requisitos y la comisión son hechos distintos. Use los datos reales del sistema.",
+      "articles": [
+        "SG40"
+      ]
+    },
+    "F26": {
+      "question": "¿Cuándo he ganado comisión?",
+      "answer": "Sigue las condiciones de comisión vigentes y los pagos reales que cumplen los requisitos. No use una tasa estática y no dé por hecho un derecho a partir de un clic, una prueba o un registro.",
+      "articles": [
+        "SG54",
+        "SG40"
+      ]
+    },
+    "F27": {
+      "question": "¿Cómo puedo conseguir más recomendaciones?",
+      "answer": "Cuando la conversación encaje, pida una presentación voluntaria, o pregunte si el cliente quiere reenviar información aprobada. No pida listas privadas de direcciones.",
+      "articles": [
+        "SG43"
+      ]
+    },
+    "F28": {
+      "question": "¿Cómo puedo vender más productos de Aipify al mismo cliente?",
+      "answer": "Conozca una necesidad real, lea el catálogo publicado y compruebe sus propios derechos de venta. Ofrezca una solución relevante, no un producto al azar. En los programas de otras empresas se aplican los productos de ese programa.",
+      "articles": [
+        "SG44"
+      ]
+    },
+    "F29": {
+      "question": "¿Cómo preparo un buen plan de ventas?",
+      "answer": "Elija objetivos de actividad realistas, un producto claro y un público. Planifique aprendizaje, búsqueda, conversaciones, seguimiento y una revisión de los resultados medidos.",
+      "articles": [
+        "SG46",
+        "SG47",
+        "SG48",
+        "SG49"
+      ]
+    },
+    "F30": {
+      "question": "¿Puede Kompis enviar campañas, correos o completar ventas por mí?",
+      "answer": "No. Kompis ayuda con conocimiento, planificación y borradores. Kompis no publica, no envía, no activa, no compra y no paga. Usted elige el siguiente paso mediante las funciones y los derechos existentes.",
+      "articles": [
+        "SG50",
+        "SG55"
+      ]
+    }
+  }
+}

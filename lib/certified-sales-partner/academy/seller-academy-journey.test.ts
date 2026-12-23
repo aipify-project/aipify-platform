@@ -12,6 +12,8 @@ test("pending learner Academy and certificates stay on canonical APP seller rout
   assert.equal(isSellerAcademyLearnerPath("/app/sales-partner/academy"), true);
   assert.equal(isSellerAcademyLearnerPath("/app/sales-partner/academy/course"), true);
   assert.equal(isSellerAcademyLearnerPath("/app/sales-partner/certificates"), true);
+  assert.equal(isSellerAcademyLearnerPath("/app/sales-partner/tools"), true);
+  assert.equal(isSellerAcademyLearnerPath("/app/sales-partner/materials"), false);
   assert.equal(isSellerAcademyLearnerPath("/app/sales-partner"), false);
   assert.equal(isSellerAcademyLearnerPath("/app/growth-partner/training"), false);
 });

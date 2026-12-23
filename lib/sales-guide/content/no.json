@@ -1,0 +1,1842 @@
+{
+  "locale": "no",
+  "sourceLocale": "no",
+  "sourceRevision": "2026-12-23",
+  "publicationState": "published",
+  "reviewState": "reviewed",
+  "articles": {
+    "SG01": {
+      "title": "Hvem kan ha nytte av det du selger?",
+      "summary": "Start med et konkret behov og én produktfamilie, ikke med en stor adresseliste.",
+      "synonyms": [
+        "målgruppe",
+        "kundegrunnlag",
+        "behov",
+        "produktfamilie",
+        "hvem passer"
+      ],
+      "intro": "Et godt kundegrunnlag er relevant, ikke bare stort. Velg én produktfamilie du faktisk kjenner, les den publiserte produktinformasjonen, og beskriv hvilke virksomheter som kan ha et behov produktet kan løse. Noter hva du ser, og hva som fortsatt er ukjent. Ikke anta at alle bedrifter med nettside trenger løsningen.",
+      "steps": [
+        "Velg én publisert produktfamilie og les den godkjente produktbeskrivelsen før du leter etter kunder.",
+        "Skriv hvilket problem produktet kan hjelpe med, og hvilke virksomheter som kan ha akkurat det problemet.",
+        "For Kompis Web kan du se etter bedrifter med aktiv nettside og mange gjentakende spørsmål. Noter spørsmålene du faktisk finner.",
+        "Sjekk produkt, marked og egen salgsrett før du presenterer et tilbud. Ukjent informasjon merkes som ukjent."
+      ],
+      "example": "En lokal kursleverandør har en nettside der besøkende spør om pris, påmelding og avlysning. Du noterer spørsmålene og at du ikke vet hvordan de svares i dag. Det er et mulig behov, ikke et bekreftet salg.",
+      "questions": [
+        "Hvilket publisert produkt kjenner jeg godt nok til å forklare ærlig?",
+        "Hvilket behov ser jeg, og hva har jeg bare gjettet?",
+        "Har jeg rett til å presentere dette produktet i dette markedet?"
+      ],
+      "mistakes": [
+        "Å samle hundre tilfeldige adresser før du vet hvem produktet passer for.",
+        "Å anta at alle virksomheter med nettside trenger Kompis Web.",
+        "Å love funksjoner som ikke står i den publiserte produktinformasjonen."
+      ],
+      "next": "Neste steg: åpne Produkter og les den publiserte informasjonen for produktet du vil lære først."
+    },
+    "SG02": {
+      "title": "Velg bransjer og bygg en enkel kundeprofil",
+      "summary": "Lag en kort profil med bransje, mulige behov og hvem som vanligvis bestemmer.",
+      "synonyms": [
+        "bransje",
+        "kundeprofil",
+        "hotell",
+        "restaurant",
+        "håndverker",
+        "nettbutikk"
+      ],
+      "intro": "En kundeprofil hjelper deg å lete mer presist. Beskriv bransje, omtrentlige behov, offentlig virksomhetsinformasjon og hvem som kan være beslutningstaker. Dette er hypoteser som må bekreftes i samtale, ikke mangler du påstår å ha funnet. Begynn med en bransje du forstår.",
+      "steps": [
+        "Velg én bransje du kjenner eller vil lære godt.",
+        "Skriv tre kjennetegn på en god match, og to tegn på at du bør prioritere annerledes.",
+        "Bruk bransjeeksempler som hypoteser: nettbutikk kan ha spørsmål om produkter og levering, hotell om fasiliteter, restaurant om meny og åpningstid, håndverker om tjenester og arbeidsområde.",
+        "Bekreft behovet i en legitim samtale før du behandler profilen som fakta."
+      ],
+      "example": "Du velger hotell fordi du forstår gjestespørsmål. Profilen sier: hotell med egen nettside, gjentatte spørsmål om innsjekk og fasiliteter, og en daglig leder som kan godkjenne et kjøp. Du skriver også at et hotell uten nettside kan være mindre aktuelt nå.",
+      "questions": [
+        "Hvilken bransje forstår jeg godt nok til å stille gode spørsmål?",
+        "Hva er tre tegn på en god match?",
+        "Hva må kunden bekrefte før jeg kaller dette et behov?"
+      ],
+      "mistakes": [
+        "Å behandle en bransjehypotese som et funnet problem.",
+        "Å starte med for mange bransjer samtidig.",
+        "Å bruke private personopplysninger i profilen."
+      ],
+      "next": "Neste steg: les SG06 og finn noen få relevante virksomheter gjennom nettsøk."
+    },
+    "SG03": {
+      "title": "Kundebehov for Kompis Web",
+      "summary": "Les nettsiden som en besøkende, og sammenlign det du ser med den godkjente produktbeskrivelsen.",
+      "synonyms": [
+        "Kompis Web",
+        "nettside",
+        "besøkende",
+        "spørsmål",
+        "hotell",
+        "salong"
+      ],
+      "intro": "Kompis Web presenteres ut fra den godkjente produktbeskrivelsen om besøksinformasjon og virksomhetens godkjente innhold. Les nettsiden slik en besøkende ville gjort. Finn vanlige spørsmål bedriften allerede har informasjon om, og se hvor enkelt svarene er å finne. Spør hvordan informasjonen håndteres i dag.",
+      "steps": [
+        "Åpne nettsiden og noter spørsmål en besøkende kan ha om tjenester, åpningstid, produkter eller levering.",
+        "Se om svarene finnes, og hvor mange klikk det tar å finne dem.",
+        "Tenk på butikk, salong, kursleverandør, treningssenter, hotell eller lokal tjenestebedrift som mulige situasjoner, ikke som bevis.",
+        "Vis bare ekte tilgjengelig produktinformasjon eller demo. Ikke lov bestilling, integrasjon, økt salg eller erstatning for ansatte med mindre akkurat det er dokumentert."
+      ],
+      "example": "På et hotells nettside finner du spørsmål om parkering og frokost, men svarene ligger langt nede på en lang side. Du spør: «Hvordan hjelper dere gjester med slike spørsmål i dag?» Du lover ikke booking eller økt belegg.",
+      "questions": [
+        "Hvilke spørsmål finner jeg faktisk på nettsiden?",
+        "Hvordan løser bedriften dette i dag?",
+        "Hva sier den publiserte beskrivelsen av Kompis Web, og hva sier den ikke?"
+      ],
+      "mistakes": [
+        "Å love bestillinger, integrasjoner eller flere salg uten dokumentasjon.",
+        "Å bruke en simulert demo som om den var kundens egne data.",
+        "Å presentere Kompis Web før du har lest produktinformasjonen."
+      ],
+      "next": "Neste steg: åpne produktinformasjonen for Kompis Web, eller Academy hvis du trenger formell opplæring."
+    },
+    "SG04": {
+      "title": "Kundebehov for Kompis Bedrift",
+      "summary": "Undersøk om bedriften har behov for det publiserte produktet, ikke bare om den bruker mange verktøy.",
+      "synonyms": [
+        "Kompis Bedrift",
+        "intern informasjon",
+        "ansatte",
+        "arbeidsprosess",
+        "behov"
+      ],
+      "intro": "Kompis Bedrift skal vurderes mot publiserte funksjoner, pakker og vilkår. Spør hvordan ansatte finner korrekt intern informasjon, hvilke arbeidsprosesser som skaper friksjon, og hvem som eier behovet. Hvis noe ikke er støttet eller ikke er kjent, si det og hent autorisert informasjon.",
+      "steps": [
+        "Spør hvordan ansatte finner gjeldende intern informasjon i dag.",
+        "Kartlegg hvem som bruker informasjonen, og hvem som eier behovet.",
+        "Sammenhold svarene med publiserte funksjoner, pakker og vilkår for Kompis Bedrift.",
+        "Hvis behovet passer et annet publisert produkt bedre, eller ingen løsning passer nå, si det åpent."
+      ],
+      "example": "En daglig leder sier at nye ansatte spør om de samme rutinene hver uke. Du spør hvor rutinene ligger, og om lederen vil at informasjonen skal være lettere å finne. Du lover ikke integrasjon, automatisering eller et bestemt sikkerhetsnivå.",
+      "questions": [
+        "Hvem leter etter intern informasjon, og hva skjer når den er vanskelig å finne?",
+        "Hvilke publiserte funksjoner er faktisk relevante?",
+        "Hva vet jeg ikke ennå, og hvor henter jeg autorisert svar?"
+      ],
+      "mistakes": [
+        "Å anta behov bare fordi bedriften bruker mange verktøy.",
+        "Å love integrasjon, automatisering, sikkerhetsnivå eller økonomisk effekt uten grunnlag.",
+        "Å fortsette salget når et annet produkt, eller ingen løsning, passer bedre."
+      ],
+      "next": "Neste steg: åpne relevant produktinformasjon og Academy før du presenterer Kompis Bedrift."
+    },
+    "SG05": {
+      "title": "Riktig målgruppe for Sales Partner og relevante produkter",
+      "summary": "Skill kunden som kjøper et produkt fra personen som vil selge godkjente produkter.",
+      "synonyms": [
+        "Sales Partner",
+        "selgerprogram",
+        "sertifisering",
+        "vilkår",
+        "rekruttering"
+      ],
+      "intro": "En sluttkunde kjøper et produkt. En Sales Partner er en person eller virksomhet som vil selge godkjente produkter. Kartlegg interesse, rolle, forståelse av kravene og hvilket program som faktisk gjelder. Beskriv vilkår, opplæring, sertifisering og salgsrett bare ut fra autoritativ informasjon.",
+      "steps": [
+        "Avklar om personen vil kjøpe et produkt eller selge i et program.",
+        "Forklar at vervet ikke er ansettelse, sikker inntekt eller automatisk rett til provisjon.",
+        "Vis til gjeldende vilkår, opplæring og sertifisering i Academy og Produkter.",
+        "Introduser andre produkter bare hvis de er publisert, passer behovet og faktisk kan selges i dette programmet."
+      ],
+      "example": "En bekjent spør om «å bli selger hos Aipify». Du forklarer at dette er et selgerprogram med krav, ikke en jobb, og at provisjon følger gjeldende vilkår etter kvalifiserende salg. Du sender personen til gjeldende informasjon, ikke til et løfte om inntekt.",
+      "questions": [
+        "Vil personen kjøpe, eller selge?",
+        "Har jeg vist til gjeldende vilkår i stedet for egne anslag?",
+        "Er produktet publisert og salgbart i dette programmet?"
+      ],
+      "mistakes": [
+        "Å presentere Sales Partner som ansettelse eller sikker inntekt.",
+        "Å si at ett sertifikat gir rett til å selge alle produkter.",
+        "Å introdusere produkter som ikke er publisert i programmet."
+      ],
+      "next": "Neste steg: åpne Academy, produktinformasjonen og gjeldende vilkår før du går videre."
+    },
+    "SG06": {
+      "title": "Finn bedrifter gjennom nettsøk",
+      "summary": "Velg bransje og område, undersøk virksomhetens egen nettside, og prioriter få relevante treff.",
+      "synonyms": [
+        "nettsøk",
+        "finne kunder",
+        "prospektering",
+        "hotell",
+        "område"
+      ],
+      "intro": "Nettsøk er en måte å finne virksomheter på, ikke en tillatelse til å samle personlister. Velg en bransje og et område, gå til bedriftenes egne nettsider, og noter bare nødvendig virksomhetsinformasjon. Fem relevante bedrifter er mer nyttig enn hundre tilfeldige treff.",
+      "steps": [
+        "Velg bransje og område, for eksempel hotell i et navngitt marked.",
+        "Søk, åpne virksomhetens egen nettside, og kontroller at den er relevant.",
+        "Noter bare nødvendig virksomhetsinformasjon og om det finnes et observerbart mulig behov.",
+        "Ikke samle skjulte adresser eller store personlister. Spør Kompis hva du bør undersøke, men ikke be Kompis finne på virksomheter eller kontaktpersoner."
+      ],
+      "example": "Du søker etter hotell i et valgt område, åpner fem egne nettsider og noterer hvilke som beskriver fasiliteter tydelig. Du lagrer ikke private e-postadresser fra kommentarfelt.",
+      "questions": [
+        "Er virksomheten relevant for produktet jeg har valgt?",
+        "Har jeg sett et mulig behov, eller bare et navn i et søkeresultat?",
+        "Har jeg notert bare det jeg trenger?"
+      ],
+      "mistakes": [
+        "Å prioritere antall treff foran relevans.",
+        "Å samle personopplysninger søket ikke gir deg rett til å bruke til reklame.",
+        "Å la Kompis dikte opp bedrifter eller resultater."
+      ],
+      "next": "Neste steg: vurder treffene med SG10 før du tar kontakt."
+    },
+    "SG07": {
+      "title": "Bruk bedriftsregistre og lokale næringsnettverk",
+      "summary": "Offentlige registre og lokale nettverk kan gi oversikt. Registrering er ikke samtykke til reklame.",
+      "synonyms": [
+        "bedriftsregister",
+        "næringsforening",
+        "bransjekatalog",
+        "arrangement"
+      ],
+      "intro": "Offentlige bedriftsregistre, bransjekataloger, næringsforeninger og lokale arrangementer kan vise hvilke virksomheter som finnes. Velg aktive foretak og bekreft bransjen på virksomhetens egen side. Registrering i et register er ikke tillatelse til å kontakte navngitte personer med reklame.",
+      "steps": [
+        "Bruk offentlige registre eller lokale nettverk bare for å finne virksomheter.",
+        "Bekreft at foretaket er aktivt, og at bransjen stemmer på egen nettside.",
+        "Ikke skrap data, kjøp lister eller samle personopplysninger automatisk.",
+        "Registrer leads bare der den eksisterende autoriserte funksjonen og personvernreglene tillater det."
+      ],
+      "example": "Du finner et aktivt foretak i et offentlig register, åpner nettsiden og ser at bransjen stemmer. Du registrerer ikke daglig leders private kontaktinfo, og du sender ingen reklame bare fordi navnet står i registeret.",
+      "questions": [
+        "Er dette virksomhetsinformasjon, eller personopplysninger?",
+        "Har jeg bekreftet bransjen på virksomhetens egen side?",
+        "Har jeg et lovlig grunnlag før eventuell kontakt?"
+      ],
+      "mistakes": [
+        "Å behandle registeroppføring som samtykke.",
+        "Å bruke kjøpte lister eller skraping.",
+        "Å opprette leads utenfor den autoriserte funksjonen."
+      ],
+      "next": "Neste steg: les SG51 om lovlig kontakt, og bruk Potensielle kunder bare når du har rett til det."
+    },
+    "SG08": {
+      "title": "Bruk ditt eget nettverk og varme introduksjoner",
+      "summary": "Be om en frivillig introduksjon eller videresending. Ikke be om private kontaktlister.",
+      "synonyms": [
+        "nettverk",
+        "introduksjon",
+        "anbefaling",
+        "varme kontakter"
+      ],
+      "intro": "Ditt faglige nettverk kan åpne en samtale når sammenhengen passer. Forklar kort hva du jobber med. Be gjerne en kontakt om å videresende en godkjent produktlenke, eller om en introduksjon hvis den andre personen ønsker det. Gi kontakten frihet til å takke nei.",
+      "steps": [
+        "Lag en kort oversikt over faglige miljøer der produktkunnskapen er relevant.",
+        "Forklar rollen din tydelig, uten å late som du er ansatt i Aipify.",
+        "Be om videresending eller introduksjon bare når det er naturlig, og aksepter et nei.",
+        "Når noen selv vil ha mer informasjon, avtal neste steg i en tillatt kanal."
+      ],
+      "example": "Du sier til en tidligere kollega: «Hvis du kjenner en virksomhet som vil se godkjent produktinformasjon, kan du videresende lenken. Hvis ikke, er det helt i orden.» Du ber ikke om kollegaens kundeliste.",
+      "questions": [
+        "Passer sammenhengen for å nevne arbeidet mitt?",
+        "Har kontakten frihet til å takke nei?",
+        "Har mottakeren selv ønsket mer informasjon?"
+      ],
+      "mistakes": [
+        "Å be om private kontaktlister.",
+        "Å presse nettverket til å selge for deg.",
+        "Å behandle hele nettverket som en reklameliste."
+      ],
+      "next": "Neste steg: når noen vil vite mer, bruk SG11 og godkjent materiell."
+    },
+    "SG09": {
+      "title": "Finn salgsmuligheter gjennom LinkedIn og faglige miljøer",
+      "summary": "Delta saklig, forklar hva du kan hjelpe med, og unngå masseutsendelser.",
+      "synonyms": [
+        "LinkedIn",
+        "sosiale medier",
+        "fagmiljø",
+        "innlegg"
+      ],
+      "intro": "Faglige miljøer kan gi synlighet når du deler noe nyttig. Velg tema og bransje, følg offentlige oppdateringer og delta saklig. Vær tydelig om rollen din og et eventuelt kommersielt forhold. Et godt innlegg skal være nyttig også før noen kjøper.",
+      "steps": [
+        "Velg ett eller to faglige miljøer der de relevante kjøperne faktisk er.",
+        "Del et nyttig innlegg om et problem virksomheter kan kjenne seg igjen i.",
+        "Når noen viser interesse, inviter til videre samtale i en egnet kanal med nødvendig grunnlag.",
+        "Unngå masse-DM, automatisk tilkobling, meningsløse kommentarer og skraping."
+      ],
+      "example": "Du skriver et kort innlegg om hvordan et hotell kan gjøre praktiske gjestespørsmål lettere å finne, merker det kommersielle forholdet, og svarer bare når noen selv ber om mer informasjon.",
+      "questions": [
+        "Er innlegget nyttig uten at noen kjøper?",
+        "Har jeg vært tydelig om rollen min?",
+        "Har personen selv vist interesse før jeg inviterer til samtale?"
+      ],
+      "mistakes": [
+        "Å sende samme reklame i mange grupper eller private meldinger.",
+        "Å skjule at innholdet er kommersielt.",
+        "Å samle deltakerlister fra et fagmiljø."
+      ],
+      "next": "Neste steg: les SG32 før du deler godkjent materiell offentlig."
+    },
+    "SG10": {
+      "title": "Prioriter og kvalifiser mulighetene",
+      "summary": "Bruk en enkel manuell vurdering. Et klikk er ikke en kvalifisert kunde.",
+      "synonyms": [
+        "kvalifisering",
+        "prioritering",
+        "mulighet",
+        "relevant"
+      ],
+      "intro": "Ikke alle treff er like aktuelle. Vurder relevans for et bestemt produkt, bekreftet behov, riktig beslutningsrolle, prioritet og om det finnes en avtalt vei videre. Bruk relevant, trenger avklaring eller ikke aktuell nå. Ikke lag en fiktiv automatisk poengsum.",
+      "steps": [
+        "Knytt muligheten til ett bestemt publisert produkt.",
+        "Skill bekreftet behov fra antakelse.",
+        "Avklar om du snakker med riktig rolle, eller om det trengs en introduksjon.",
+        "Bevar faktisk tilstand i Potensielle kunder og Kampanjer. Gjennomgå prioriteringen jevnlig."
+      ],
+      "example": "Et hotell har bekreftet at gjester ofte spør om parkering, og daglig leder vil ha en kort samtale. Det er mer aktuelt enn et tilfeldig klikk på en kampanjelenke uten videre dialog.",
+      "questions": [
+        "Er behovet bekreftet, eller bare mulig?",
+        "Snakker jeg med noen som kan ta saken videre?",
+        "Hva er neste avtalte steg, hvis kunden ønsker det?"
+      ],
+      "mistakes": [
+        "Å kalle et lenkeklikk en kvalifisert kunde.",
+        "Å bruke en oppdiktet poengsum.",
+        "Å fortsette når behov eller mandat mangler, uten å stille et spørsmål."
+      ],
+      "next": "Neste steg: åpne Potensielle kunder og oppdater bare det du faktisk vet."
+    },
+    "SG11": {
+      "title": "Forbered en kort introduksjon",
+      "summary": "Si hvem du er, hvorfor henvendelsen kan være relevant, og still ett enkelt spørsmål.",
+      "synonyms": [
+        "introduksjon",
+        "første kontakt",
+        "åpning",
+        "rolle"
+      ],
+      "intro": "En kort introduksjon gjør det lettere for mottakeren å forstå hvorfor du tar kontakt. Den skal ikke anta et problem eller hevde at du er ansatt i Aipify. Tilpass etter din faktiske rolle og kontaktens situasjon. Bruk bare en legitim kontaktmåte.",
+      "steps": [
+        "Skriv hvem du er og hvilken rolle du faktisk har.",
+        "Si kort hvorfor temaet kan være relevant, uten å påstå et problem du ikke har bekreftet.",
+        "Still ett åpent spørsmål om hvordan virksomheten gjør dette i dag.",
+        "Bruk godkjente tekster fra salgsmateriellet når du trenger formuleringer som kan deles."
+      ],
+      "example": "I en samtale med en relevant bedrift kan du si: «Jeg jobber som Aipify Sales Partner. Jeg ser at nettsiden deres har mye nyttig informasjon. Hvordan hjelper dere besøkende med å finne svar i dag?»",
+      "questions": [
+        "Har jeg sagt den rollen jeg faktisk har?",
+        "Har jeg antatt et problem?",
+        "Er kontaktmåten lovlig for dette markedet?"
+      ],
+      "mistakes": [
+        "Å si at du er ansatt i Aipify når du er selvstendig Sales Partner.",
+        "Å åpne med et langt produktsalg før mottakeren har svart.",
+        "Å bruke en kontaktkanal du ikke har grunnlag for."
+      ],
+      "next": "Neste steg: åpne Godkjent salgsmateriell og velg en godkjent tekst før du deler noe."
+    },
+    "SG12": {
+      "title": "Første samtale på telefon eller i et møte",
+      "summary": "Presenter formålet, spør om det passer å snakke, og avslutt ved nei.",
+      "synonyms": [
+        "telefon",
+        "møte",
+        "første samtale",
+        "reservasjon"
+      ],
+      "intro": "Den første samtalen skal være kort og tydelig. Spør om det passer å snakke. Lytt til hvordan virksomheten jobber. Be om tillatelse før du bruker mer tid eller deler materiale. Følg kravene for telefonkontakt og reservasjoner i det aktuelle markedet.",
+      "steps": [
+        "Presenter deg og formålet med en gang.",
+        "Spør om tidspunktet passer, og hold innledningen kort.",
+        "Hvis personen ikke er riktig, spør respektfullt hvem som har ansvar, uten å kreve kontaktdata.",
+        "Avslutt ved nei. Skriv bare saklige nødvendige notater etter en legitim samtale."
+      ],
+      "example": "Du ringer et hotell, sier hvem du er, og spør om daglig leder har to minutter. Når svaret er nei, takker du og avslutter. Du legger ikke nummeret inn i en ny ringeliste.",
+      "questions": [
+        "Passet det å snakke nå?",
+        "Er dette riktig person, eller bør jeg spørre hvem som har ansvar?",
+        "Har jeg respektert et nei eller en reservasjon?"
+      ],
+      "mistakes": [
+        "Å fortsette samtalen etter et nei.",
+        "Å kreve navn og nummer på en annen ansatt.",
+        "Å ignorere markedsreservasjon i det aktuelle markedet."
+      ],
+      "next": "Neste steg: hvis samtalen fortsetter, bruk SG16 og kartlegg situasjonen før du foreslår noe."
+    },
+    "SG13": {
+      "title": "E-post som mottakeren har bedt om",
+      "summary": "Når mottakeren har bedt om informasjon og grunnlag finnes, bruk en godkjent mal.",
+      "synonyms": [
+        "e-post",
+        "mal",
+        "forespørsel",
+        "signatur"
+      ],
+      "intro": "En e-post er aktuell når mottakeren har bedt om produktinformasjon og det finnes relevant grunnlag. Velg godkjent mal, riktig markedsspråk, produkt og firma. Offentlig e-postadresse er ikke i seg selv en forespørsel. Sending følger egne porter i E-postmaler.",
+      "steps": [
+        "Bekreft at mottakeren har bedt om informasjonen, og at kontaktgrunnlaget finnes.",
+        "Velg godkjent mal, markedsspråk, produkt og firma i E-postmaler.",
+        "Kontroller signatur og personlig produktlenke bare der lenken er tillatt.",
+        "Behold muligheten til å avstå fra videre markedsføring. Ingen massedistribusjon."
+      ],
+      "example": "En kunde skriver at hen vil se produktinformasjon. Du åpner E-postmaler, velger riktig mal og språk, og kontrollerer signaturen. Du sender ikke samme tekst til andre adresser du fant på nettet.",
+      "questions": [
+        "Har mottakeren faktisk bedt om dette?",
+        "Er mal, språk, produkt og firma riktig?",
+        "Kan mottakeren enkelt avstå fra videre markedsføring?"
+      ],
+      "mistakes": [
+        "Å sende fordi adressen er offentlig.",
+        "Å bruke en mal for feil produkt eller feil firma.",
+        "Å legge til løfter som ikke står i den godkjente malen."
+      ],
+      "next": "Neste steg: åpne E-postmaler. Forhåndsvisning, kopi og eventuell sending følger de eksisterende portene."
+    },
+    "SG14": {
+      "title": "Når kunden selv tar kontakt",
+      "summary": "Svar på spørsmålet først. En forespørsel er ikke automatisk samtykke til senere reklame.",
+      "synonyms": [
+        "innkommende",
+        "henvendelse",
+        "svar",
+        "interesse"
+      ],
+      "intro": "Når kunden selv tar kontakt, svar på henvendelsen før du forsøker å selge mer. Avklar hvilket produkt eller spørsmål interessen gjelder, og hva mottakeren vil ha avklart. Et klart svar og ett enkelt neste steg er bedre enn å sende all tilgjengelig informasjon.",
+      "steps": [
+        "Les henvendelsen og svar på det som faktisk ble spurt om.",
+        "Avklar produkt, spørsmål og hva mottakeren ønsker videre.",
+        "Send dokumentert informasjon eller godkjent produktlenke bare når det er relevant og tillatt.",
+        "Avtal eventuell oppfølging med mottakeren. Ikke behandle forespørselen som varig reklamesamtykke."
+      ],
+      "example": "En besøkende spør hva Kompis Web er. Du svarer med den publiserte beskrivelsen og spør hva hen vil ha avklart. Du sender ikke kampanjer for andre produkter i samme svar.",
+      "questions": [
+        "Hva spurte kunden faktisk om?",
+        "Har jeg svart før jeg foreslo noe mer?",
+        "Ønsker kunden oppfølging?"
+      ],
+      "mistakes": [
+        "Å svare med all produktinformasjon på en gang.",
+        "Å tolke en forespørsel som samtykke til fremtidig reklame.",
+        "Å sende en lenke kunden ikke har rett eller grunnlag til å få."
+      ],
+      "next": "Neste steg: hvis kunden vil se produktet, åpne Produkter og bruk bare en faktisk tillatt lenke."
+    },
+    "SG15": {
+      "title": "Bestill en nyttig produktpresentasjon",
+      "summary": "Målet er å avklare behov, ikke å presse frem et kjøp.",
+      "synonyms": [
+        "presentasjon",
+        "møte",
+        "demo",
+        "avtale"
+      ],
+      "intro": "En produktpresentasjon skal hjelpe kunden å forstå om løsningen passer. Avtal tema, deltakere og tid. Forbered ett faktisk produkt, en trygg demonstrasjon og noen spørsmål. Ikke lov gratis konsultasjon, prøveperiode eller et bestemt resultat med mindre et godkjent tilbud faktisk finnes.",
+      "steps": [
+        "Spør om kunden ønsker en presentasjon, og avtal tema og deltakere.",
+        "Forbered ett publisert produkt og en autorisert visning.",
+        "Avtal hvordan eventuelt materiale skal deles etterpå.",
+        "Ved avslag avslutter du profesjonelt, uten nytt press."
+      ],
+      "example": "Du foreslår et kort møte om vanlige nettsidespørsmål, spør hvem som bør delta, og sier at du viser den publiserte produktvisningen. Du lover ikke prøveperiode.",
+      "questions": [
+        "Ønsker kunden presentasjonen?",
+        "Hvem bør delta?",
+        "Hva skal deles etterpå, og gjennom hvilken kanal?"
+      ],
+      "mistakes": [
+        "Å presse frem et møte kunden ikke har ønsket.",
+        "Å love gratis prøve eller et bestemt resultat.",
+        "Å vise et produkt kunden ikke har spurt om."
+      ],
+      "next": "Neste steg: les SG22 før du gjennomfører demonstrasjonen."
+    },
+    "SG16": {
+      "title": "Kartlegg situasjonen før du foreslår en løsning",
+      "summary": "Spør hvordan oppgaven løses i dag, og oppsummer før du foreslår et produkt.",
+      "synonyms": [
+        "behov",
+        "kartlegging",
+        "situasjon",
+        "lytte"
+      ],
+      "intro": "Kartlegging kommer før løsningen. Spør hvordan kunden håndterer oppgaven i dag, hvem som gjør den, hvilken informasjon som brukes, og hva som allerede fungerer. Avklar hva virksomheten selv vil forbedre. Ikke be om passord, privat informasjon eller konfidensielle kundeopplysninger.",
+      "steps": [
+        "Spør hvordan kunden løser oppgaven i dag.",
+        "Spør hvem som gjør jobben, og hvilken informasjon som brukes.",
+        "Lytt, og oppsummer med dine egne ord.",
+        "Be kunden bekrefte forståelsen før du foreslår et produkt."
+      ],
+      "example": "For Kompis Web kan du spørre: «Hvordan finner kundene svar på spørsmål om tjenestene deres i dag?» Deretter gjentar du svaret og spør om du har forstått riktig.",
+      "questions": [
+        "Hva fungerer allerede?",
+        "Hva vil kunden selv forbedre?",
+        "Har jeg unngått å be om sensitive opplysninger?"
+      ],
+      "mistakes": [
+        "Å foreslå produktet før kunden har beskrevet situasjonen.",
+        "Å be om passord eller kundedata i samtalen.",
+        "Å påføre kunden et behov hen ikke har bekreftet."
+      ],
+      "next": "Neste steg: bruk SG17 for behovsspørsmål, og åpne Produkter først når behovet er forstått."
+    },
+    "SG17": {
+      "title": "Fire typer gode behovsspørsmål",
+      "summary": "Spør om situasjon, problem, konsekvens og ønsket forbedring. La svarene styre.",
+      "synonyms": [
+        "behovsspørsmål",
+        "SPIN",
+        "situasjon",
+        "konsekvens"
+      ],
+      "intro": "Behovsbasert salg bruker fire typer spørsmål: situasjon, problem, konsekvens og verdi av en forbedring. Bruk dem naturlig, ikke som en rigid sjekkliste eller manipulasjon. Ikke legg ord i munnen på kunden. Svarene skal avgjøre om et produkt er riktig.",
+      "steps": [
+        "Situasjon: spør hvordan det fungerer nå.",
+        "Problem: spør hva som er vanskelig, hvis kunden selv beskriver det.",
+        "Konsekvens: spør hva det betyr når det skjer.",
+        "Verdi: spør hva som ville vært nyttig å gjøre enklere. Oppsummer og be om bekreftelse."
+      ],
+      "example": "Du kan spørre: «Hvordan svarer dere i dag?», «Hvilke spørsmål går igjen?», «Hva betyr dette for tiden deres?» og «Hva ville vært nyttig å gjøre enklere?»",
+      "questions": [
+        "Har kunden beskrevet situasjonen med egne ord?",
+        "Har jeg lagt inn et problem kunden ikke har nevnt?",
+        "Styrer svarene om produktet passer?"
+      ],
+      "mistakes": [
+        "Å bruke spørsmålene som et manus for å presse frem et ja.",
+        "Å hoppe over oppsummering og bekreftelse.",
+        "Å foreslå produktet uansett hva kunden svarer."
+      ],
+      "next": "Neste steg: når behovet er bekreftet, les SG21 og forklar verdi før funksjoner."
+    },
+    "SG18": {
+      "title": "Snakk med riktig beslutningstaker",
+      "summary": "Skill den som bruker løsningen, fra den som godkjenner et kjøp.",
+      "synonyms": [
+        "beslutningstaker",
+        "fullmakt",
+        "innkjøp",
+        "rolle"
+      ],
+      "intro": "En ansatt kan være en nyttig fagkontakt uten å ha fullmakt til å kjøpe. Undersøk hvem som bruker løsningen, hvem som har ansvar for nettsiden eller bedriften, og hvem som godkjenner kjøpet. Ikke omgå innkjøpsprosessen eller bruk interne opplysninger uten tillatelse.",
+      "steps": [
+        "Spør hvem som bruker løsningen i hverdagen.",
+        "Spør hvem som har ansvar, og hvem som godkjenner et kjøp.",
+        "Be om at rette personer blir invitert når kontakten ønsker det.",
+        "Spør hvilken dokumentasjon kunden trenger, og hvordan en beslutning vanligvis tas."
+      ],
+      "example": "En resepsjonist forklarer gjestespørsmål godt, men sier at daglig leder godkjenner nye tjenester. Du ber resepsjonisten invitere lederen bare hvis det passer, og du ber ikke om lederens private nummer.",
+      "questions": [
+        "Hvem bruker løsningen?",
+        "Hvem kan godkjenne et kjøp?",
+        "Hvordan vil kunden at flere personer skal involveres?"
+      ],
+      "mistakes": [
+        "Å behandle en fagkontakt som om hen kan signere.",
+        "Å gå utenom kundens innkjøpsprosess.",
+        "Å kreve interne kontaktdata."
+      ],
+      "next": "Neste steg: når riktig person er med, bruk SG19 og spør om prioritet og rammer."
+    },
+    "SG19": {
+      "title": "Spør om prioritet og rammer",
+      "summary": "Et reelt behov er ikke alltid viktigst akkurat nå. Ikke press frem budsjett.",
+      "synonyms": [
+        "prioritet",
+        "budsjett",
+        "rammer",
+        "timing"
+      ],
+      "intro": "En bedrift kan ha et reelt behov uten at det er viktigst nå. Spør hva de prioriterer, hvilken type løsning de leter etter, og hvilke begrensninger de har. Avklar om løsningen er innenfor rammene ut fra publiserte priser og vilkår. Ikke press kunden til å oppgi budsjett eller velge et dyrere alternativ.",
+      "steps": [
+        "Spør hva virksomheten prioriterer nå.",
+        "Spør hvilken type løsning de ser etter.",
+        "Sammenhold publisert pris og vilkår med det kunden selv har sagt om rammer.",
+        "Hvis det ikke passer, behold tilliten og avtal oppfølging bare hvis kunden ønsker det."
+      ],
+      "example": "Kunden sier at nettsiden skal oppdateres først neste kvartal. Du spør om hen vil ha informasjonen nå eller vente. Du tilbyr ikke rabatt for å fremskynde beslutningen.",
+      "questions": [
+        "Er behovet viktig nå, eller senere?",
+        "Passer publisert pris og vilkår med det kunden har sagt?",
+        "Ønsker kunden oppfølging?"
+      ],
+      "mistakes": [
+        "Å presse kunden til å oppgi budsjett.",
+        "Å anbefale et dyrere alternativ uten at behovet tilsier det.",
+        "Å late som timingen ikke betyr noe."
+      ],
+      "next": "Neste steg: åpne Produkter og bruk bare publisert pris hvis kunden vil vurdere rammene."
+    },
+    "SG20": {
+      "title": "Velg riktig løsning, også når svaret er nei",
+      "summary": "Sammenlign kundens behov med faktiske funksjoner. Si fra når produktet ikke passer.",
+      "synonyms": [
+        "riktig løsning",
+        "nei",
+        "produktvalg",
+        "ikke passende"
+      ],
+      "intro": "Riktig råd kan være at produktet ikke passer. Sammenlign det kunden har sagt med faktiske funksjoner i riktig produkt og variant. Forklar hva som er relevant, hva som ikke inngår, og hva som må avklares. Ikke omgå sertifisering, pris eller avtaleporter.",
+      "steps": [
+        "Skriv ned det bekreftede behovet med kundens ord.",
+        "Sammenlign med publiserte funksjoner for riktig produkt og variant.",
+        "Si åpent hva som ikke inngår.",
+        "Hvis et annet publisert Aipify-produkt kan være relevant, introduser det bare når du har riktig salgsrett."
+      ],
+      "example": "Kunden trenger nettbutikkbetaling, og det publiserte produktet beskriver ikke det. Du sier at dette produktet ikke løser det behovet, og du later ikke som en planlagt funksjon er live.",
+      "questions": [
+        "Hva har kunden faktisk bedt om?",
+        "Hva inngår i den publiserte varianten?",
+        "Er et nei det ærlige svaret?"
+      ],
+      "mistakes": [
+        "Å strekke produktet til å dekke et behov det ikke dekker.",
+        "Å introdusere et annet produkt du ikke har rett til å selge.",
+        "Å omgå sertifisering eller prisporter."
+      ],
+      "next": "Neste steg: åpne riktig produktinformasjon, Academy, eller avslutt dialogen hvis kunden ikke vil gå videre."
+    },
+    "SG21": {
+      "title": "Forklar verdi før funksjoner",
+      "summary": "Knytt kundens bekreftede behov til et dokumentert bruksområde. Ikke list alle funksjoner.",
+      "synonyms": [
+        "verdi",
+        "nytte",
+        "funksjoner",
+        "presentasjon"
+      ],
+      "intro": "Kunden trenger å forstå hvorfor løsningen kan være relevant, før du viser funksjoner. Oversett det bekreftede behovet til et dokumentert bruksområde. Skill mulig nytte fra garantert gevinst. Bruk faktiske produktbilder og godkjent materiale.",
+      "steps": [
+        "Gjenta kundens bekreftede behov med kundens egne ord.",
+        "Knytt behovet til ett dokumentert bruksområde i den godkjente produktbeskrivelsen.",
+        "Si hva kunden kan undersøke selv, og hva som ikke er garantert.",
+        "Ikke presenter simulerte resultater som ekte kundedata."
+      ],
+      "example": "Kunden har sagt at gjester ikke finner frokosttidene. Du forklarer at Kompis Web, etter godkjent beskrivelse, kan presentere virksomhetens godkjente nettsideinformasjon. Du sier ikke at belegget vil øke.",
+      "questions": [
+        "Hvilket behov har kunden bekreftet?",
+        "Hvilket dokumentert bruksområde matcher det?",
+        "Har jeg skilt mulig nytte fra garanti?"
+      ],
+      "mistakes": [
+        "Å liste alle funksjoner før behovet er forstått.",
+        "Å love et salgsresultat.",
+        "Å bruke andre kunders resultater som bevis."
+      ],
+      "next": "Neste steg: åpne Godkjent salgsmateriell og bruk faktiske produktbilder hvis kunden vil se mer."
+    },
+    "SG22": {
+      "title": "Slik gjennomfører du en god demonstrasjon",
+      "summary": "Vis en enkel relevant oppgave i en autorisert demo, og avslutt med et avtalt neste steg.",
+      "synonyms": [
+        "demonstrasjon",
+        "demo",
+        "visning",
+        "produktvisning"
+      ],
+      "intro": "En god demonstrasjon starter med kundens bekreftede spørsmål. Si hva du skal vise. Bruk autorisert demo, godkjent materiale eller publisert produktvisning. Ikke bruk andre kunders data, interne skjermbilder eller fiktive funksjoner.",
+      "steps": [
+        "Si hvilket spørsmål demonstrasjonen skal belyse.",
+        "Vis én enkel relevant oppgave.",
+        "Forklar forutsetninger og begrensninger, og la kunden spørre.",
+        "Ikke endre kundens nettside, data eller abonnement under demoen uten tillatelse. Avslutt med et avtalt neste steg."
+      ],
+      "example": "Du viser hvordan en besøkende kan finne godkjent informasjon om åpningstid i en autorisert visning. Du sier at dette er en demonstrasjon, ikke kundens live nettsted, og spør om kunden vil se produktinformasjonen selv.",
+      "questions": [
+        "Har jeg sagt hva jeg skal vise?",
+        "Er visningen autorisert og uten andres data?",
+        "Hva ønsker kunden som neste steg?"
+      ],
+      "mistakes": [
+        "Å vise interne skjermbilder eller andre kunders data.",
+        "Å demonstrere funksjoner som ikke er publisert.",
+        "Å endre noe hos kunden uten tillatelse."
+      ],
+      "next": "Neste steg: åpne Produkter og la kunden undersøke den publiserte informasjonen selv."
+    },
+    "SG23": {
+      "title": "Presentasjon for forskjellige bransjer",
+      "summary": "Bruk samme produktfakta, men velg eksempler som passer bransjen.",
+      "synonyms": [
+        "bransje",
+        "hotell",
+        "nettbutikk",
+        "håndverker",
+        "kurs"
+      ],
+      "intro": "Produktfakta skal være de samme, mens eksemplene kan tilpasses. Hotell kan handle om praktiske oppholdsspørsmål fra godkjent innhold. Nettbutikk kan handle om produktinformasjon eller leveringsvilkår. Håndverker kan handle om tjenesteområde. Dette er læringseksempler, ikke løfter om booking, betaling eller saksbehandling.",
+      "steps": [
+        "Start med samme publiserte produktfakta uansett bransje.",
+        "Velg ett eksempel som ligner kundens hverdag.",
+        "Spør hva som faktisk betyr noe for denne virksomheten.",
+        "Ikke bruk fiktive referansevirksomheter eller logoer."
+      ],
+      "example": "Til et hotell snakker du om spørsmål om fasiliteter. Til en nettbutikk snakker du om leveringsinformasjon. I begge tilfeller sier du bare det den godkjente produktbeskrivelsen dekker.",
+      "questions": [
+        "Er eksempelet relevant for denne bransjen?",
+        "Har jeg endret produktfakta for å passe eksempelet?",
+        "Har jeg spurt hva kunden selv bryr seg om?"
+      ],
+      "mistakes": [
+        "Å love bransjespesifikk booking eller betaling som ikke er dokumentert.",
+        "Å bruke oppdiktede kundelogoer.",
+        "Å anta at alle i samme bransje har samme behov."
+      ],
+      "next": "Neste steg: åpne Produkter og kontroller at eksempelet stemmer med publisert informasjon."
+    },
+    "SG24": {
+      "title": "Forklar pris og forretningsverdi ærlig",
+      "summary": "Bruk bare publisert pris, valuta, variant og intervall for det aktuelle markedet.",
+      "synonyms": [
+        "pris",
+        "valuta",
+        "vilkår",
+        "verdi",
+        "provisjon"
+      ],
+      "intro": "Pris skal komme fra den aktuelle publiserte kilden. Forklar hva som inngår, og hvor kunden finner gjeldende vilkår. Hvis kunden vil vurdere tidsbruk, kan dere bruke kundens egne hypotetiske anslag med tydelige forutsetninger. Ikke oppgi en standard gevinstprosent. Ikke bland kundens pris med din provisjon.",
+      "steps": [
+        "Finn publisert pris, valuta, variant og intervall for markedet.",
+        "Forklar hva som inngår, og vis hvor vilkårene står.",
+        "Hvis kunden vil regne på tid, merk kundens egne tall som antakelser.",
+        "Ved usikkerhet, les produktkilden eller spør Kompis. Ikke gjett."
+      ],
+      "example": "Kunden spør hva det koster. Du åpner den publiserte produktsiden for riktig marked og leser prisen derfra. Du sier ikke en pris du husker fra et annet marked, og du nevner ikke din provisjon som om det var kundens kostnad.",
+      "questions": [
+        "Er prisen hentet fra gjeldende publisert kilde?",
+        "Har jeg sagt hva som inngår?",
+        "Har jeg unngått å love avkastning?"
+      ],
+      "mistakes": [
+        "Å oppgi en pris fra hukommelsen eller et annet marked.",
+        "Å love en bestemt prosentvis gevinst.",
+        "Å blande provisjon inn i kundens pris."
+      ],
+      "next": "Neste steg: åpne Produkter og bruk den publiserte prisen for riktig variant."
+    },
+    "SG25": {
+      "title": "Gjør det enkelt for kunden å undersøke produktet",
+      "summary": "Del bare en faktisk aktiv og tillatt lenke. Lag aldri en egen betalingsadresse.",
+      "synonyms": [
+        "produktlenke",
+        "kampanjelenke",
+        "landingsside",
+        "checkout"
+      ],
+      "intro": "Etter dialogen skal kunden kunne se reelle vilkår og bestemme selv. Del en aktiv personlig produkt- eller kampanjelenke bare når salgsrett, avtale, sertifisering og kanal tillater det. Skill den fra generell henvisning, landingsside og checkout. Ikke kopier en rå betalingsadresse.",
+      "steps": [
+        "Velg riktig publisert produkt og variant.",
+        "Kontroller at du har rett til å dele lenken i denne kanalen.",
+        "Bruk den eksisterende aktive lenken fra Kampanjer eller Produkter.",
+        "Hvis riktig lenke ikke er tilgjengelig, forklar årsaken og neste lovlige handling."
+      ],
+      "example": "Kunden vil lese vilkårene selv. Du deler den aktive produktlenken du har rett til å bruke. Du sender ikke en kopiert checkout-adresse, og du lager ikke en egen sporingslenke.",
+      "questions": [
+        "Har jeg rett til å dele denne lenken nå?",
+        "Er dette produktlenke, landingsside eller noe annet?",
+        "Kan kunden se pris og vilkår før hen bestemmer seg?"
+      ],
+      "mistakes": [
+        "Å lage en hjemmelaget lenke når den riktige mangler.",
+        "Å sende rå checkout-adresse.",
+        "Å blande personlig landingsside med produktlenke."
+      ],
+      "next": "Neste steg: åpne Kampanjer og bruk bare en faktisk aktiv lenke du har rett til."
+    },
+    "SG26": {
+      "title": "Håndter innvendinger uten å argumentere",
+      "summary": "Lytt, anerkjenn, avklar og svar med dokumenterte fakta.",
+      "synonyms": [
+        "innvending",
+        "innvendinger",
+        "usikkerhet",
+        "motstand"
+      ],
+      "intro": "En innvending er ofte et spørsmål, ikke et angrep. Lytt, anerkjenn, avklar, svar med dokumenterte fakta, og spør om svaret var nyttig. Finn ut om usikkerheten gjelder pris, timing, funksjon, sikkerhet eller noe annet. Hvis du ikke vet svaret, si det.",
+      "steps": [
+        "La kunden snakke ferdig.",
+        "Anerkjenn usikkerheten uten å avfeie den.",
+        "Spør hva kunden er mest usikker på.",
+        "Svar bare med dokumenterte fakta, eller si at du må avklare."
+      ],
+      "example": "Kunden sier «jeg er usikker». Du svarer: «Jeg forstår. Hva er det du er mest usikker på?» Deretter svarer du på det faktiske spørsmålet, ikke på et du selv har gjettet.",
+      "questions": [
+        "Hva er kunden faktisk usikker på?",
+        "Har jeg dokumentasjon for svaret?",
+        "Var svaret nyttig for kunden?"
+      ],
+      "mistakes": [
+        "Å argumentere før du har forstått innvendingen.",
+        "Å bruke et manus for å overtale.",
+        "Å gjette når du ikke vet svaret."
+      ],
+      "next": "Neste steg: hvis usikkerheten gjelder pris, les SG27. Ellers åpne Academy for mer øving."
+    },
+    "SG27": {
+      "title": "Kunden synes prisen er for høy",
+      "summary": "Avklar om det gjelder totalpris, løpende kostnad eller forventet verdi.",
+      "synonyms": [
+        "prisinnvending",
+        "for dyr",
+        "kostnad",
+        "verdi"
+      ],
+      "intro": "Når kunden synes prisen er for høy, spør hva usikkerheten gjelder. Sammenhold med faktisk pris og funksjoner. Vis et rimeligere kvalifisert alternativ hvis det finnes, eller anbefal å vente. Ikke lov rabatt, gratis måneder eller økonomisk gevinst som ikke er godkjent.",
+      "steps": [
+        "Spør om kunden mener totalpris, løpende kostnad eller verdi.",
+        "Vis gjeldende publisert pris og hva som inngår.",
+        "Hvis et rimeligere publisert alternativ passer behovet, forklar det.",
+        "Respekter beslutningen hvis kunden vil vente eller si nei."
+      ],
+      "example": "Kunden sier at det er dyrt. Du spør om det er den løpende kostnaden som er vanskelig. Deretter sier du: «Da er det viktig at vi ser på om løsningen dekker det dere faktisk trenger.»",
+      "questions": [
+        "Hva ved prisen er kunden usikker på?",
+        "Finnes det et rimeligere publisert alternativ som passer?",
+        "Har jeg unngått å love rabatt?"
+      ],
+      "mistakes": [
+        "Å gi rabatt som ikke er godkjent.",
+        "Å presse kunden til et dyrere valg.",
+        "Å avfeie prisinnvendingen som uviktig."
+      ],
+      "next": "Neste steg: åpne Produkter og vis bare publisert pris og variant."
+    },
+    "SG28": {
+      "title": "Kunden har allerede en annen løsning",
+      "summary": "Spør hva som fungerer i dag. Ikke kritiser konkurrenten uten dokumentasjon.",
+      "synonyms": [
+        "konkurrent",
+        "annen løsning",
+        "eksisterende verktøy"
+      ],
+      "intro": "En eksisterende løsning kan være god nok. Spør hva som fungerer, og hva kunden eventuelt vil forbedre. Vis bare dokumenterbare forskjeller som er relevante for behovet. Hvis kunden er tilfreds, anerkjenn det. Det kan være et riktig nei.",
+      "steps": [
+        "Spør hva som fungerer godt i dagens løsning.",
+        "Spør om det er noe kunden vil forbedre.",
+        "Vis bare forskjeller du kan dokumentere og som er relevante.",
+        "Ikke lov kompatibilitet, migrering eller integrasjon du ikke kan bekrefte."
+      ],
+      "example": "Kunden sier at de allerede har en chat på nettsiden. Du spør hva som fungerer. Hvis kunden er fornøyd, sier du at det er helt i orden, og du rakker ikke ned på den andre løsningen.",
+      "questions": [
+        "Hva fungerer i dagens løsning?",
+        "Er det et forbedringsønske kunden selv har nevnt?",
+        "Kan jeg dokumentere forskjellen jeg vil nevne?"
+      ],
+      "mistakes": [
+        "Å kritisere en konkurrent med udokumenterte påstander.",
+        "Å love migrering eller integrasjon uten grunnlag.",
+        "Å behandle kundens tilfredshet som et nederlag."
+      ],
+      "next": "Neste steg: hvis behovet ikke passer, les SG20 og avslutt eller avklar videre dialog."
+    },
+    "SG29": {
+      "title": "Kunden er usikker på teknologi, personvern eller sikkerhet",
+      "summary": "Finn godkjent dokumentasjon. Ikke gi absolutte sikkerhetsløfter.",
+      "synonyms": [
+        "personvern",
+        "sikkerhet",
+        "teknologi",
+        "dokumentasjon"
+      ],
+      "intro": "Sikkerhetsspørsmål skal besvares med gjeldende godkjent dokumentasjon for riktig produkt. Spør hva kunden er usikker på. Ikke gi absolutte løfter om kryptering, datasikkerhet, lagring, juridisk samsvar eller null feil uten faktisk dokumentasjon. Ikke be om persondata eller hemmeligheter i Kompis.",
+      "steps": [
+        "Spør hva kunden konkret er usikker på.",
+        "Finn godkjent teknisk, sikkerhets- og personverndokumentasjon for produktet.",
+        "Si fra hvis dokumentasjonen ikke svarer på spørsmålet.",
+        "Henvis til Kundeservice når spørsmålet trenger autorisert avklaring."
+      ],
+      "example": "Kunden spør hvor data lagres. Du sier at du vil sjekke den godkjente dokumentasjonen, og du gjetter ikke et land eller et sikkerhetsnivå.",
+      "questions": [
+        "Hva er kunden usikker på?",
+        "Finnes det godkjent dokumentasjon for akkurat dette?",
+        "Må spørsmålet til Kundeservice?"
+      ],
+      "mistakes": [
+        "Å love null feil eller fullt juridisk samsvar uten dokumentasjon.",
+        "Å be kunden lime inn passord eller persondata i Kompis.",
+        "Å gjette et teknisk svar."
+      ],
+      "next": "Neste steg: åpne Kundeservice hvis spørsmålet ikke kan besvares fra godkjent dokumentasjon."
+    },
+    "SG30": {
+      "title": "Kunden vil tenke, eller sier nei",
+      "summary": "Avklar om kunden vil ha mer informasjon. Respekter nei og reservasjon.",
+      "synonyms": [
+        "tenke",
+        "nei",
+        "avslag",
+        "oppfølging"
+      ],
+      "intro": "Et ønske om å tenke er ikke en invitasjon til mer press. Avklar om kunden vil ha informasjonen dere snakket om, eller om saken skal ligge. Respekter svaret og markedsføringsreservasjon. Ikke skap falsk tidsfrist, og ikke legg kunden i en automatisk oppfølgingssekvens.",
+      "steps": [
+        "Si at det er helt i orden å tenke eller si nei.",
+        "Spør om kunden vil ha informasjonen, eller om dere skal la det ligge.",
+        "Hvis kunden vil ha oppfølging, avtal kanal og tidspunkt.",
+        "Ved nei eller reservasjon stopper du."
+      ],
+      "example": "Du sier: «Det er helt i orden. Ønsker dere at jeg sender informasjonen vi snakket om, eller skal vi la det ligge?» Hvis svaret er å la det ligge, avslutter du.",
+      "questions": [
+        "Ønsker kunden mer informasjon?",
+        "Har jeg skapt tidspress?",
+        "Har kunden sagt nei eller reservert seg?"
+      ],
+      "mistakes": [
+        "Å behandle nei som et spørsmål om å presse hardere.",
+        "Å starte automatisk oppfølging uten avtale.",
+        "Å kontakte kunden på nytt i en annen kanal etter reservasjon."
+      ],
+      "next": "Neste steg: hvis kunden vil ha oppfølging, les SG36. Ellers oppdater Potensielle kunder bare med det som faktisk ble avtalt."
+    },
+    "SG31": {
+      "title": "Bygg en profesjonell tilstedeværelse",
+      "summary": "Vær tydelig om rollen din, og bruk bare godkjent profilmateriale.",
+      "synonyms": [
+        "profil",
+        "rolle",
+        "tilstedeværelse",
+        "sertifisering"
+      ],
+      "intro": "En profesjonell tilstedeværelse starter med ærlig rolle. Bruk riktig autorisert signatur og godkjent profilmateriale. Fremstå som selvstendig Sales Partner når det er korrekt, ikke som ansatt. Når salgsrett mangler, bruk Academy og kunnskap, ikke låst salgsmateriell.",
+      "steps": [
+        "Skriv en kort beskrivelse av hvem du hjelper og hvilken rolle du har.",
+        "Bruk godkjent signatur og profilmateriale.",
+        "Del bare nyttig, riktig og tydelig merket kommersielt innhold.",
+        "Hvis salgsrett mangler, gå til sertifisering og læring i stedet for aktivt salgsmateriell."
+      ],
+      "example": "Profilen din sier at du er Aipify Sales Partner og hjelper virksomheter å forstå publiserte produkter. Den sier ikke at du er ansatt eller kan godkjenne avtaler.",
+      "questions": [
+        "Er rollen min tydelig?",
+        "Bruker jeg godkjent profilmateriale?",
+        "Har jeg salgsrett, eller skal jeg først fullføre Academy?"
+      ],
+      "mistakes": [
+        "Å fremstå som ansatt i Aipify.",
+        "Å bruke låst salgsmateriell før salgsrett finnes.",
+        "Å dele umerket reklame som om det var nøytralt faginnhold."
+      ],
+      "next": "Neste steg: åpne Sertifiseringer og se hva som faktisk er godkjent for kontoen din."
+    },
+    "SG32": {
+      "title": "Del nyttig innhold i sosiale medier",
+      "summary": "Velg kanaler der kjøperne er, merk reklame, og følg faktiske resultater.",
+      "synonyms": [
+        "sosiale medier",
+        "innlegg",
+        "reklamemerking",
+        "kanal"
+      ],
+      "intro": "Sosiale medier kan brukes til å dele nyttig innhold. Velg én eller to kanaler der de relevante kjøperne er. Skill et offentlig faglig innlegg fra direkte reklame til enkeltpersoner. Følg grupperegler, annonseregler og krav om reklamemerking.",
+      "steps": [
+        "Velg kanal ut fra hvor de relevante kjøperne faktisk er.",
+        "Lag et innlegg om et relevant problem, med godkjent tekst eller bilde når du viser produktet.",
+        "Bruk faktisk personlig lenke bare når det er tillatt.",
+        "Ikke gjenta samme reklame i mange grupper, kjøp engasjement eller bruk falsk profil. Se på egne faktiske resultater."
+      ],
+      "example": "Du publiserer ett innlegg om hvordan virksomheter kan gjøre vanlige spørsmål lettere å finne, merker det kommersielle formålet, og bruker godkjent bilde. Du sender ikke innlegget som privat melding til fremmede.",
+      "questions": [
+        "Er kanalen riktig for denne målgruppen?",
+        "Er det kommersielle formålet tydelig?",
+        "Ser jeg på faktiske resultater, ikke på antatte visninger?"
+      ],
+      "mistakes": [
+        "Å mase med samme reklame i mange grupper.",
+        "Å kjøpe engasjement eller bruke falsk profil.",
+        "Å dele en lenke du ikke har rett til å dele."
+      ],
+      "next": "Neste steg: åpne Godkjent salgsmateriell før du publiserer produktbilde eller tekst."
+    },
+    "SG33": {
+      "title": "Bruk godkjente bannere, tekster og videoer",
+      "summary": "Finn riktig firma, produkt, språk og kanal i det eksisterende biblioteket.",
+      "synonyms": [
+        "salgsmateriell",
+        "banner",
+        "video",
+        "godkjent tekst"
+      ],
+      "intro": "Godkjent salgsmateriell er den kanoniske kilden for bannere, bilder, videoer, tekster, filer og lenker. Velg riktig firma, produkt, markedsspråk og kanal. Bruk materiellet uendret der vilkårene krever det. Manglende materiell skal ikke erstattes med et oppdiktet publisert materiale.",
+      "steps": [
+        "Åpne Godkjent salgsmateriell.",
+        "Velg firma, produkt, markedsspråk og format som faktisk finnes.",
+        "Kontroller produktinformasjon, eventuell reklamemerking og riktig lenke.",
+        "Hvis du vil ha et utkast tilpasset en samtale, bruk Kompis bare på godkjente fakta og følg review-reglene."
+      ],
+      "example": "Du skal dele et bilde for Kompis Web på norsk. Du åpner biblioteket, velger riktig produkt og språk, og bruker den godkjente filen. Du lager ikke et eget banner med en pris du ikke har kontrollert.",
+      "questions": [
+        "Finnes materiellet for riktig firma, produkt og språk?",
+        "Må teksten brukes uendret?",
+        "Er lenken den riktige aktive lenken?"
+      ],
+      "mistakes": [
+        "Å lage eget publisert materiell når det godkjente mangler.",
+        "Å endre godkjent tekst der vilkårene krever uendret bruk.",
+        "Å bruke materiell for feil firma eller produkt."
+      ],
+      "next": "Neste steg: åpne Godkjent salgsmateriell og bruk den faktiske filen eller teksten."
+    },
+    "SG34": {
+      "title": "Lag målrettede kampanjer",
+      "summary": "Bruk eksisterende Kampanjer for kanal og personlig lenke. Ikke lov sporing som ikke finnes.",
+      "synonyms": [
+        "kampanje",
+        "kampanjelenke",
+        "kanal",
+        "sporing"
+      ],
+      "intro": "En kampanje skal ha et formål og et produkt. Bruk eksisterende Kampanjer til kanalvalg og personlige kampanjelenker i riktig scope. Gi kampanjen et gjenkjennelig navn bare hvis lagringen støtter det. Mål med faktiske registrerte besøk, registreringer og salg.",
+      "steps": [
+        "Velg formål og publisert produkt.",
+        "Åpne Kampanjer og opprett eller velg lenke bare hvis du har rettighetene.",
+        "Del samme riktige lenke i den valgte kanalen.",
+        "Ikke opprett eller endre kampanjer automatisk med Kompis. Ikke lov separat sporing hvis den ikke finnes."
+      ],
+      "example": "Du vil dele Kompis Web i én kanal. Du åpner Kampanjer, bruker den aktive lenken for riktig produkt, og ser etterpå på faktiske registrerte tall. Du påstår ikke at ukjente besøk kom fra kampanjen.",
+      "questions": [
+        "Har jeg rett til å opprette eller bruke denne kampanjen?",
+        "Er lenken for riktig firma og produkt?",
+        "Hvilke tall er faktisk målt?"
+      ],
+      "mistakes": [
+        "Å love sporing backend ikke støtter.",
+        "Å la Kompis opprette kampanjen for deg.",
+        "Å måle suksess med antatte visninger."
+      ],
+      "next": "Neste steg: åpne Kampanjer og bruk bare handlinger som faktisk er tilgjengelige."
+    },
+    "SG35": {
+      "title": "Bruk QR-koder, møter og arrangementsmuligheter",
+      "summary": "Bruk eksisterende QR eller aktiv lenke. Ikke legg private tokens i koden.",
+      "synonyms": [
+        "QR",
+        "arrangement",
+        "møte",
+        "lenke"
+      ],
+      "intro": "På et relevant arrangement eller i et møte kan en godkjent QR-kode eller salgslenke gjøre det enklere å finne informasjon. Bruk eksisterende QR-funksjon når den finnes. Kontroller at destinasjonen er riktig firma og produkt, og at den er offentlig tilgjengelig.",
+      "steps": [
+        "Avklar om arrangementet tillater slik deling.",
+        "Bruk eksisterende QR-funksjon eller riktig aktiv lenke.",
+        "Kontroller destinasjonen før du viser koden.",
+        "Ikke legg private tokens i QR, og ikke kopier deltakerlister uten grunnlag. La interesserte selv velge om de vil gå videre."
+      ],
+      "example": "På et frokostmøte viser du en godkjent QR-kode til den aktive produktlenken. Du ber ikke om deltakerlisten, og du følger arrangørens regler.",
+      "questions": [
+        "Er destinasjonen riktig og offentlig?",
+        "Tillater arrangøren dette?",
+        "Har jeg unngått private tokens og deltakerlister?"
+      ],
+      "mistakes": [
+        "Å lage en egen QR til en rå checkout-adresse.",
+        "Å samle deltakeres kontaktinfo uten grunnlag.",
+        "Å presse folk til å skanne."
+      ],
+      "next": "Neste steg: åpne Kampanjer og kontroller at lenken eller QR-koden peker til riktig destinasjon."
+    },
+    "SG36": {
+      "title": "Avtal neste steg ved slutten av en samtale",
+      "summary": "Oppsummer hva kunden ønsker, og avtal oppfølging bare hvis kunden vil.",
+      "synonyms": [
+        "neste steg",
+        "avslutning",
+        "oppfølging",
+        "avtale"
+      ],
+      "intro": "En samtale bør ende med et tydelig valg. Oppsummer hva kunden ønsker, og spør om neste steg er dokumentasjon, demonstrasjon, produktvisning eller ingen videre dialog. Ikke sett opp en avtale uten kundens aksept.",
+      "steps": [
+        "Oppsummer kundens behov og spørsmål.",
+        "Spør hvilket neste steg som passer, også om svaret er ingen videre dialog.",
+        "Hvis kunden vil ha oppfølging, avtal dato og kanal.",
+        "Noter bare nødvendige opplysninger der du har rett til det."
+      ],
+      "example": "Du sier: «Dere vil se den publiserte prisen selv. Vil dere at jeg sender den godkjente produktlenken, eller holder det at dere ser den nå?» Kunden velger, og du følger valget.",
+      "questions": [
+        "Hva ønsker kunden nå?",
+        "Er oppfølgingen frivillig og avtalt?",
+        "Har jeg notert bare det som trengs?"
+      ],
+      "mistakes": [
+        "Å avtale et nytt møte kunden ikke har sagt ja til.",
+        "Å sende påminnelser uten avtale.",
+        "Å lagre unødvendige personopplysninger."
+      ],
+      "next": "Neste steg: hvis kunden vil ha oppfølging, oppdater Potensielle kunder med den faktiske avtalen."
+    },
+    "SG37": {
+      "title": "Oppfølging etter en demonstrasjon",
+      "summary": "Send bare det dere avtalte, gjennom en tillatt kanal.",
+      "synonyms": [
+        "oppfølging",
+        "etter demo",
+        "oppsummering",
+        "e-post"
+      ],
+      "intro": "Etter en demonstrasjon sender du det dere avtalte. Oppsummer kundens spørsmål, hva som ble bekreftet, hva som må avklares, og hvilket neste steg kunden foreslo. Ikke legg til nye løfter. Ikke regn salget som vunnet bare fordi kunden har mottatt materiell.",
+      "steps": [
+        "Sjekk at oppfølgingen var avtalt og at kanalen er tillatt.",
+        "Bruk godkjent mal, riktig signatur og aktuell lenke bare der det er tillatt.",
+        "Oppsummer bekreftet, uavklart og kundens eget neste steg.",
+        "Ikke legg til nye reklamebudskap uten grunnlag."
+      ],
+      "example": "Kunden ba om den publiserte produktbeskrivelsen etter demoen. Du sender den avtalte informasjonen og spør om kunden vil ha et nytt tidspunkt. Du skriver ikke at kunden «snart kjøper».",
+      "questions": [
+        "Hva avtalte vi å sende?",
+        "Er kanalen tillatt?",
+        "Har jeg lagt til noe kunden ikke ba om?"
+      ],
+      "mistakes": [
+        "Å sende mer enn det som ble avtalt.",
+        "Å love noe nytt i oppfølgingen.",
+        "Å registrere salget som vunnet etter utsendt materiell."
+      ],
+      "next": "Neste steg: åpne E-postmaler hvis oppfølgingen skal bruke en godkjent mal."
+    },
+    "SG38": {
+      "title": "Hjelp kunden med kjøpsprosessen",
+      "summary": "Vis den publiserte produktsiden. Kunden bestemmer og betaler selv.",
+      "synonyms": [
+        "kjøp",
+        "checkout",
+        "produktside",
+        "vilkår"
+      ],
+      "intro": "Når kunden vil undersøke kjøp, vis den faktiske publiserte produktsiden via riktig salgslenke. Forklar hvor pris, vilkår og produktvalg finnes. Kunden skal selv autorisere kjøpet. Ikke be om passord, kortdetaljer eller godkjenningskoder, og ikke kjøp på kundens vegne.",
+      "steps": [
+        "Åpne riktig aktiv salgslenke.",
+        "Vis hvor kunden finner pris, vilkår og produktvalg.",
+        "La kunden gjennomføre kjøpet selv.",
+        "Ved teknisk problem, henvis til Kundeservice. Et klikk eller en registrering er ikke et betalt salg."
+      ],
+      "example": "Kunden spør hvordan man bestiller. Du åpner den publiserte produktsiden via den tillatte lenken og forklarer at kunden selv godkjenner kjøpet. Du ber ikke om kortnummer.",
+      "questions": [
+        "Er lenken den riktige aktive salgslenken?",
+        "Vet kunden hvor vilkårene står?",
+        "Har jeg unngått å be om betalingshemmeligheter?"
+      ],
+      "mistakes": [
+        "Å kjøpe på kundens vegne.",
+        "Å be om passord eller kortinformasjon.",
+        "Å kalle en registrering et betalt salg."
+      ],
+      "next": "Neste steg: åpne Kampanjer eller Produkter og bruk den faktiske lenken. Se Mine salg bare for faktiske registrerte utfall."
+    },
+    "SG39": {
+      "title": "Hva gjør du når kunden ikke svarer?",
+      "summary": "Følg opp bare når det var avtalt og lovlig. Stopp ved nei eller avmelding.",
+      "synonyms": [
+        "ikke svar",
+        "påminnelse",
+        "avmelding",
+        "oppfølging"
+      ],
+      "intro": "Manglende svar er ikke et ja. Se først om oppfølgingen var avtalt og lovlig. En kort relevant påminnelse kan passe når grunnlaget finnes. Spør om kunden vil fortsette. Bytt ikke kanal for å omgå en reservasjon.",
+      "steps": [
+        "Sjekk om videre kontakt var avtalt.",
+        "Sjekk at grunnlaget fortsatt gjelder.",
+        "Hvis ja, send én kort påminnelse som spør om kunden vil fortsette.",
+        "Ved nei, avmelding eller manglende grunnlag: stopp og bruk tiden på andre relevante muligheter."
+      ],
+      "example": "Kunden ba om en påminnelse fredag og svarer ikke. Du sender én kort melding i samme avtalte kanal. Når kunden melder seg av, sender du ikke SMS i stedet.",
+      "questions": [
+        "Var oppfølgingen avtalt?",
+        "Har kunden reservert seg?",
+        "Prøver jeg å omgå et nei ved å bytte kanal?"
+      ],
+      "mistakes": [
+        "Å sende gjentatte påminnelser uten avtale.",
+        "Å bytte til SMS eller DM etter reservasjon.",
+        "Å tolke stillhet som interesse."
+      ],
+      "next": "Neste steg: oppdater Potensielle kunder med faktisk status, og les SG51 hvis du er usikker på grunnlaget."
+    },
+    "SG40": {
+      "title": "Forstå resultatet uten å forveksle salgsstadier",
+      "summary": "Klikk, registrering, betalt salg og provisjon er ulike hendelser.",
+      "synonyms": [
+        "resultat",
+        "klikk",
+        "registrering",
+        "salg",
+        "provisjon"
+      ],
+      "intro": "Se faktiske opplysninger i Kampanjer, Potensielle kunder, Mine kunder og Mine salg. Skill målte klikk, eventuell registrering, bekreftet kundehendelse, betalt kvalifiserende salg, avventende provisjon, opptjent og utbetalt. Ikke slå sammen valutaer, og ikke regn manglende måling som null.",
+      "steps": [
+        "Åpne den kilden som eier tallet du vil forstå.",
+        "Skill klikk, registrering, kunde og betalt salg.",
+        "Les provisjon fra gjeldende vilkår og faktiske betalinger, ikke fra en statisk sats.",
+        "Hvis et tall ikke er målt, si at det er ukjent. Ikke skriv null."
+      ],
+      "example": "Kampanjen viser målte klikk, men ingen registrert betaling. Du sier at det finnes klikk, og at salg og provisjon ikke er bekreftet. Du regner ikke klikkene om til inntekt.",
+      "questions": [
+        "Hvilket stadium viser tallet faktisk?",
+        "Er tallet målt, eller mangler data?",
+        "Har jeg blandet valutaer eller provisjonsstadier?"
+      ],
+      "mistakes": [
+        "Å kalle klikk for kunder.",
+        "Å bruke en husket provisjonssats.",
+        "Å vise manglende data som null."
+      ],
+      "next": "Neste steg: åpne Mine salg og gjeldende provisjonsguide for de faktiske tallene."
+    },
+    "SG41": {
+      "title": "God kundeoppfølging etter kjøpet",
+      "summary": "Hjelp kunden å finne informasjon og riktig hjelp, uten å love support du ikke har.",
+      "synonyms": [
+        "oppfølging",
+        "etter kjøp",
+        "kunde",
+        "support"
+      ],
+      "intro": "Etter kjøpet kan du, når kunden ønsker det og du har rett til innsyn, spørre om informasjonen var lett å finne og hvor kunden får hjelp. Skill rollen som selger fra produktstøtte og kundens administrator. Respekter personvern og kommunikasjonsvalg.",
+      "steps": [
+        "Spør bare hvis kunden ønsker oppfølging og du har rett til innsyn.",
+        "Avklar om kunden fant informasjonen og vet hvor hjelp finnes.",
+        "Henvis til Kundeservice eller Kompis ved produktspørsmål du ikke kan løse.",
+        "Ikke lov oppsett, supportnivå eller tilgang du ikke har."
+      ],
+      "example": "Kunden sier at oppstarten er i gang. Du spør om hen vet hvor hjelpen finnes, og du henviser til Kundeservice for tekniske spørsmål. Du lover ikke at du selv skal sette opp løsningen.",
+      "questions": [
+        "Ønsker kunden oppfølging?",
+        "Har jeg rett til å se denne informasjonen?",
+        "Er spørsmålet mitt, eller hører det til support?"
+      ],
+      "mistakes": [
+        "Å love supportnivå du ikke har.",
+        "Å kontakte kunden mot kommunikasjonsvalget.",
+        "Å be om kundens innloggingsdetaljer."
+      ],
+      "next": "Neste steg: åpne Mine kunder bare for autorisert status, og henvis videre til Kundeservice ved behov."
+    },
+    "SG42": {
+      "title": "Spør om tilbakemelding på en profesjonell måte",
+      "summary": "Be om ærlig tilbakemelding. Ikke press frem en positiv anmeldelse.",
+      "synonyms": [
+        "tilbakemelding",
+        "anmeldelse",
+        "kritikk",
+        "forbedring"
+      ],
+      "intro": "Tilbakemelding skal hjelpe deg å forstå hva som var klart og hva som var uklart. Ikke press kunden til en positiv anmeldelse, og ikke gi uautoriserte premier. Ta imot kritikk uten å forsvare deg. Ikke bruk identifiserbare kundeutsagn i markedsføring uten godkjenning.",
+      "steps": [
+        "Spør hva som var forståelig, og hva som bør bli bedre.",
+        "Lytt uten å argumentere mot kritikken.",
+        "Send produktinnspill gjennom eksisterende legitime kanaler.",
+        "Ikke bruk navn, sitat eller logo i markedsføring uten godkjenning."
+      ],
+      "example": "Du spør: «Hva var tydelig, og hva var uklart da dere vurderte produktet?» Hvis kunden er kritisk, takker du og noterer forbedringspunktet. Du ber ikke om en femstjerners anmeldelse.",
+      "questions": [
+        "Har kunden fått svare ærlig?",
+        "Har jeg unngått press og premier?",
+        "Kan jeg dele dette videre uten å identifisere kunden?"
+      ],
+      "mistakes": [
+        "Å be bare om positiv omtale.",
+        "Å love premie for anmeldelse.",
+        "Å bruke kundens navn i markedsføring uten godkjenning."
+      ],
+      "next": "Neste steg: ta imot innspillet, og bruk Kundeservice hvis kunden trenger oppfølging."
+    },
+    "SG43": {
+      "title": "Få anbefalinger gjennom gode relasjoner",
+      "summary": "Spør om en frivillig introduksjon. Ikke samle andres kontaktdata uten grunnlag.",
+      "synonyms": [
+        "anbefaling",
+        "introduksjon",
+        "referanse",
+        "relasjon"
+      ],
+      "intro": "Når kunden opplever verdi og dialogen passer, kan du spørre om hen kjenner en virksomhet med lignende behov. Tilby en godkjent lenke kunden selv kan videresende, eller be om en frivillig introduksjon. En anbefaling er ikke et løfte om salg.",
+      "steps": [
+        "Vent til dialogen passer, og ikke spør midt i en klage.",
+        "Spør om kunden kjenner noen som kan ha et lignende behov.",
+        "Tilby godkjent informasjon kunden selv kan videresende.",
+        "Ikke opprett egne belønninger, provisjonsavtaler eller rabatter."
+      ],
+      "example": "En fornøyd kunde sier at informasjonen var nyttig. Du spør om hen vil videresende den godkjente lenken til en kollega. Du ber ikke om kollegaens e-postadresse.",
+      "questions": [
+        "Passer tidspunktet for å spørre?",
+        "Kan kunden selv velge å videresende?",
+        "Har jeg unngått å samle tredjeparts kontaktinfo?"
+      ],
+      "mistakes": [
+        "Å be om private adresselister.",
+        "Å love belønning som ikke er godkjent.",
+        "Å behandle en anbefaling som et sikkert salg."
+      ],
+      "next": "Neste steg: hvis kunden vil videresende, åpne Godkjent salgsmateriell og gi bare godkjent informasjon."
+    },
+    "SG44": {
+      "title": "Relevant mersalg uten å være påtrengende",
+      "summary": "Start med et reelt nytt behov, publisert katalog og din egen salgsrett.",
+      "synonyms": [
+        "mersalg",
+        "flere produkter",
+        "behov",
+        "katalog"
+      ],
+      "intro": "Mersalg skal starte med kundens faktiske behov. En kunde kan ha andre relevante behov, men du må undersøke om en publisert løsning passer. Hent autorisert katalog, pris, vilkår og egen eligibility. Ikke markedsfør Aipify i et annet merchant-program uten riktig scope.",
+      "steps": [
+        "Spør om det har oppstått et nytt behov.",
+        "Les publisert katalog før du nevner et annet produkt.",
+        "Kontroller pris, vilkår og egen salgsrett.",
+        "Respekter kundens markedsføringsvalg, og ikke tilby upubliserte produkter."
+      ],
+      "example": "En Kompis Web-kunde spør om intern informasjon for ansatte. Du sier at du vil sjekke om et publisert produkt passer, og du lover ikke at Kompis Bedrift er riktig før du har lest katalogen og egen rett.",
+      "questions": [
+        "Har kunden beskrevet et nytt behov?",
+        "Er produktet publisert og salgbart for meg?",
+        "Har kunden sagt ja til denne typen kontakt?"
+      ],
+      "mistakes": [
+        "Å tilby et tilfeldig ekstra produkt.",
+        "Å selge et upublisert produkt.",
+        "Å blande Aipify-produkter inn i et annet firmas program uten rett."
+      ],
+      "next": "Neste steg: åpne Produkter og kontroller katalog, pris og egen salgsrett."
+    },
+    "SG45": {
+      "title": "Ta vare på ditt omdømme",
+      "summary": "Hold avtaler, bruk riktig informasjon, og rett feil raskt.",
+      "synonyms": [
+        "omdømme",
+        "tillit",
+        "feil",
+        "avtale"
+      ],
+      "intro": "Langsiktig troverdighet er mer verdifull enn én salgsmulighet. Hold avtalte tider, bruk riktig pris og informasjon, og si fra hvis du må undersøke noe. Rett en faktisk feil raskt. Ikke del kundedata eller konfidensielle opplysninger.",
+      "steps": [
+        "Møt til avtalt tid, eller gi beskjed i god tid.",
+        "Bruk bare kontrollert pris og produktinformasjon.",
+        "Hvis du har sagt noe feil, rett det så snart du vet det.",
+        "Skill offisiell produktstøtte fra egen rådgivning."
+      ],
+      "example": "Du oppdager at du nevnte feil faktureringsintervall. Du kontakter kunden, retter opplysningen og viser til den publiserte produktsiden. Du skjuler ikke feilen.",
+      "questions": [
+        "Har jeg holdt det jeg avtalte?",
+        "Er informasjonen jeg ga fortsatt riktig?",
+        "Må jeg rette noe?"
+      ],
+      "mistakes": [
+        "Å skjule en feil for å redde et salg.",
+        "Å dele konfidensiell kundeinformasjon.",
+        "Å gi råd som om det var offisiell support."
+      ],
+      "next": "Neste steg: hvis feilen gjelder produkt eller avtale, bruk Kundeservice og gjeldende Aipify-regler."
+    },
+    "SG46": {
+      "title": "Din første uke som selger",
+      "summary": "En foreslått ukeplan for læring, undersøkelse, samtaler og oppfølging. Ikke et inntektskrav.",
+      "synonyms": [
+        "første uke",
+        "ukeplan",
+        "komme i gang",
+        "salgsplan"
+      ],
+      "intro": "Den første uken kan brukes til å lære ett produkt og øve på en ryddig arbeidsmåte. Planen under er et forslag, ikke et minimumskrav og ikke en lovnad om inntekt. Sett egne realistiske mål, og juster ut fra det du lærer.",
+      "steps": [
+        "Mandag: les aktuelle produktfakta, velg en bransje og kartlegg for eksempel ti relevante virksomheter.",
+        "Tirsdag: undersøk mulige behov og forbered korte introduksjoner.",
+        "Onsdag: ta kontakt bare der kanal og grunnlag tillater det.",
+        "Torsdag og fredag: gjennomfør avtalte samtaler, følg opp avtaler og se på faktiske resultater."
+      ],
+      "example": "Du velger hotell og Kompis Web. Mandag leser du produktinformasjonen og finner ti hotellnettsider. Fredag ser du at to samtaler ble gjennomført og at ingen salg er registrert. Det er et læringsresultat, ikke et nederlag og ikke en inntekt.",
+      "questions": [
+        "Hvilket produkt lærer jeg denne uken?",
+        "Hvilke mål er realistiske for meg?",
+        "Hva lærte jeg av de faktiske samtalene?"
+      ],
+      "mistakes": [
+        "Å behandle ukeplanen som et krav om salg.",
+        "Å kontakte virksomheter uten lovlig grunnlag for å fylle planen.",
+        "Å måle uken bare i antall meldinger."
+      ],
+      "next": "Neste steg: åpne Produkter, les fakta, og start med SG01."
+    },
+    "SG47": {
+      "title": "Lag en enkel daglig arbeidsrutine",
+      "summary": "Fordel tiden mellom læring, relevante virksomheter, avtalte samtaler og ekte oppfølging.",
+      "synonyms": [
+        "rutine",
+        "daglig arbeid",
+        "sjekkliste",
+        "planlegging"
+      ],
+      "intro": "En daglig rutine skal beskytte kvaliteten. Start med det som er avtalt. Bruk en kort sjekkliste: riktig produkt, reelt behov, lovlig kontakt, godkjent materiell og neste steg. Ikke send meldinger bare for å nå et tall. Kompis kan hjelpe deg å planlegge, men oppretter ikke aktiviteter selv.",
+      "steps": [
+        "Start dagen med avtalte oppfølginger.",
+        "Sett av tid til å lese produktfakta før du kontakter noen.",
+        "Bruk sjekklisten før hver kontakt.",
+        "Stopp når kvaliteten faller. Be Kompis om hjelp til plan, ikke til automatisk utsending."
+      ],
+      "example": "Du har to avtalte samtaler. Du forbereder dem først, og du sender ikke tjue nye meldinger bare fordi dagen ellers ser tom ut.",
+      "questions": [
+        "Hva er avtalt i dag?",
+        "Har jeg sjekket produkt, behov, grunnlag og materiell?",
+        "Sender jeg fordi det er nyttig, eller bare for å nå et tall?"
+      ],
+      "mistakes": [
+        "Å fylle dagen med uavtalt utsending.",
+        "Å hoppe over produktfakta.",
+        "Å la Kompis opprette eller sende aktiviteter."
+      ],
+      "next": "Neste steg: åpne Potensielle kunder og start med avtalte saker."
+    },
+    "SG48": {
+      "title": "Sett mål du kan lære av",
+      "summary": "Skill egne aktivitetstall fra verifiserte utfall. Ikke regn rate med ukjent nevner.",
+      "synonyms": [
+        "mål",
+        "ukeplan",
+        "konvertering",
+        "læring"
+      ],
+      "intro": "Gode mål skiller det du selv gjør fra det systemet faktisk har målt. Skriv et realistisk ukemål for relevante bedrifter, frivillige samtaler og avtalte neste steg. Se ekte klikk, registrering og salg i systemet. Et regneeksempel er matematikk, ikke et Aipify-resultat eller en bransjenorm.",
+      "steps": [
+        "Skriv aktivitetsmål du selv kan gjennomføre.",
+        "Skriv separat hvilke verifiserte utfall du vil se etter i systemet.",
+        "Hvis du regner en rate, bruk bare målte tall og en nevner som er større enn null.",
+        "Ikke kall et hypotetisk eksempel et forventet resultat."
+      ],
+      "example": "Et læringseksempel: 10 målte klikk og 1 målt registrering gir 10 prosent registrering per klikk. Klikk er ikke nødvendigvis unike personer eller kunder. Hvis nevneren er null eller ukjent, regner du ikke raten.",
+      "questions": [
+        "Hva kan jeg selv gjøre denne uken?",
+        "Hvilke utfall er faktisk målt?",
+        "Er nevneren kjent og større enn null?"
+      ],
+      "mistakes": [
+        "Å sette et inntektsmål som om det var garantert.",
+        "Å regne rate når nevneren mangler.",
+        "Å presentere et regneeksempel som Aipify-statistikk."
+      ],
+      "next": "Neste steg: åpne Kampanjer og se hvilke tall som faktisk er målt."
+    },
+    "SG49": {
+      "title": "Finn ut hva som fungerer i kampanjene",
+      "summary": "Sammenlign faktiske målinger for samme produkt og periode. Endre én ting om gangen.",
+      "synonyms": [
+        "kampanje",
+        "resultat",
+        "kanal",
+        "måling"
+      ],
+      "intro": "Kampanjetall skal leses nøkternt. Sammenlign relevante kanaler for samme produkt og en passende periode. Skill målt null fra manglende data. Ikke trekk sterke konklusjoner fra få hendelser. Bruk Kampanjer som kilde, ikke illustrative tall.",
+      "steps": [
+        "Velg samme produkt og en tydelig periode.",
+        "Sammenlign kanaler bare på tall som faktisk er målt.",
+        "Hvis data mangler, si at de mangler.",
+        "Endre én ting om gangen når du har mulighet, og se hva som skjer. Påstå ikke at ukjente besøk kom fra en kampanje."
+      ],
+      "example": "Én kanal har noen målte klikk, en annen mangler data. Du sier at den andre kanalen ikke kan vurderes ennå. Du konkluderer ikke at den første kanalen er best etter to klikk.",
+      "questions": [
+        "Er produkt og periode de samme?",
+        "Er null målt, eller mangler data?",
+        "Er det nok hendelser til en forsiktig observasjon?"
+      ],
+      "mistakes": [
+        "Å behandle manglende data som null.",
+        "Å konkludere sterkt fra få hendelser.",
+        "Å kopiere illustrative tall inn i egen rapport."
+      ],
+      "next": "Neste steg: åpne Kampanjer og les de faktiske målingene."
+    },
+    "SG50": {
+      "title": "Forbered et salgsmøte med Kompis",
+      "summary": "Be om spørsmål, struktur og øving. Ikke del ekte kundedata eller eksamenssvar.",
+      "synonyms": [
+        "Kompis",
+        "salgsmøte",
+        "øving",
+        "forberedelse"
+      ],
+      "intro": "Kompis kan hjelpe deg å forberede et møte. Velg firma og produkt, og åpne kontekstuell hjelp. Beskriv type virksomhet og bekreftet behov uten sensitive opplysninger. Du kan be om en fiktiv øvingssamtale. Det er ikke en offisiell eksamen. Sjekk faktiske vilkår før du bruker et forslag.",
+      "steps": [
+        "Velg riktig produkt og åpne Kompis fra Salgsguiden.",
+        "Beskriv bransje og bekreftet behov uten navn, passord eller kundedata.",
+        "Be om spørsmål, samtalestruktur, godkjente fakta eller en fiktiv øvelse.",
+        "Kontroller forslaget mot publisert produktinformasjon før du bruker det. Avtal selv eventuelle utsendinger."
+      ],
+      "example": "Du skriver: «Jeg skal snakke med et hotell som har sagt at gjester spør om frokost. Hvilke behovsspørsmål kan jeg stille?» Du limer ikke inn gjestelisten.",
+      "questions": [
+        "Har jeg fjernet sensitive opplysninger?",
+        "Ber jeg om læring, ikke om eksamenssvar?",
+        "Har jeg sjekket forslaget mot publiserte fakta?"
+      ],
+      "mistakes": [
+        "Å lime inn ekte kundedata i Kompis.",
+        "Å behandle øvingen som offisiell eksamen.",
+        "Å la Kompis sende meldingen eller opprette kampanjen."
+      ],
+      "next": "Neste steg: åpne Academy hvis du trenger formell opplæring, og bruk Kompis bare til forberedelse."
+    },
+    "SG51": {
+      "title": "Kontakt kunder på en lovlig og respektfull måte",
+      "summary": "I Norge krever elektronisk markedsføring til fysiske personer som hovedregel forhåndssamtykke. Andre markeder har egne regler.",
+      "synonyms": [
+        "samtykke",
+        "markedsføring",
+        "Norge",
+        "reservasjon",
+        "e-post"
+      ],
+      "intro": "Kontaktregler avhenger av marked og kanal. For Norge gjelder som hovedregel at elektronisk markedsføring rettet til fysiske personer krever forhåndssamtykke. Et eksisterende kundeforhold kan bare være et snevert unntak når vilkårene faktisk er oppfylt. En personlig jobb-e-post i et offentlig register gjør ikke markedsføring automatisk lovlig. Andre land har egne regler.",
+      "steps": [
+        "Finn ut hvilket marked og hvilken kanal kontakten gjelder.",
+        "For Norge: ikke send elektronisk reklame til en fysisk person uten nødvendig samtykke eller et snevert unntak som faktisk er oppfylt.",
+        "Ikke send reklame for å be om samtykke, og ikke omgå kravet ved å bytte til SMS eller DM.",
+        "Sjekk autoritativ veiledning for markedet før kontakt. Bevar grunnlaget og respekter reservasjon. Ingen massesending."
+      ],
+      "example": "Du finner en navngitt jobb-e-post på en norsk nettside. Du sender ikke en reklame-e-post bare av den grunn. Du sjekker reglene for markedet og kanalen før eventuell kontakt. Dette norske utgangspunktet er ikke en regel for alle land.",
+      "questions": [
+        "Hvilket marked og hvilken kanal gjelder?",
+        "Har jeg samtykke eller et faktisk oppfylt unntak?",
+        "Har mottakeren reservert seg?"
+      ],
+      "mistakes": [
+        "Å behandle offentlig jobb-e-post som samtykke.",
+        "Å sende reklame for å spørre om samtykke.",
+        "Å bruke den norske regelen som om den gjaldt alle land."
+      ],
+      "next": "Neste steg: les markedsveiledningen, og bruk Kundeservice hvis du er usikker før du kontakter noen."
+    },
+    "SG52": {
+      "title": "Håndter personopplysninger riktig",
+      "summary": "Bruk bare nødvendige opplysninger du har rett til å behandle.",
+      "synonyms": [
+        "personvern",
+        "personopplysninger",
+        "GDPR",
+        "lagring"
+      ],
+      "intro": "Personopplysninger skal brukes til et legitimt, dokumentert formål. Offentlig virksomhetsinformasjon gir ikke fri adgang til privat profilering. Ikke lagre passord, kortinformasjon, sensitive opplysninger, private samtaler eller kjøpte adresselister i selgerpanelet eller Kompis.",
+      "steps": [
+        "Avklar formålet før du noterer en opplysning.",
+        "Skill virksomhetsinformasjon fra personopplysninger.",
+        "Ikke lim inn passord, kortdata eller private samtaler i Kompis.",
+        "Ikke eksporter andre selgeres eller firmaers data. Bruk eksisterende autoriserte innstillinger."
+      ],
+      "example": "Du noterer at et hotell har en offentlig nettside og et publisert sentralbord. Du lagrer ikke resepsjonistens private mobilnummer fra en samtale hen ikke ba deg lagre.",
+      "questions": [
+        "Trenger jeg denne opplysningen for formålet?",
+        "Har jeg rett til å behandle den?",
+        "Har jeg unngått sensitive data i Kompis?"
+      ],
+      "mistakes": [
+        "Å lagre kjøpte adresselister.",
+        "Å lime inn kundens passord i Kompis.",
+        "Å eksportere et annet firmas data."
+      ],
+      "next": "Neste steg: bruk Kundeservice og selskapets personvernrutiner hvis du er usikker på hva som kan lagres."
+    },
+    "SG53": {
+      "title": "Reklamemerking og korrekte produktpåstander",
+      "summary": "Merk kommersielt innhold, og påstå bare det som er publisert.",
+      "synonyms": [
+        "reklamemerking",
+        "påstand",
+        "varemerke",
+        "referanse"
+      ],
+      "intro": "Når innholdet er kommersielt, skal rollen din og formålet være tydelig der det er relevant eller påkrevd. Bruk aktuell godkjent produktinformasjon og faktiske vilkår. Ikke bruk fiktive referanser, anmeldelser eller garantert inntjening. Ikke påstå at en planlagt funksjon er live.",
+      "steps": [
+        "Si hvilken rolle du har når du deler kommersielt innhold.",
+        "Bruk godkjent produkttekst og faktiske vilkår.",
+        "Fjern påstander om resultater, referanser eller funksjoner du ikke kan dokumentere.",
+        "Bruk Aipify-varemerker bare i det autoriserte programmet. Ved tvil, sjekk salgsmateriell og markedsregler."
+      ],
+      "example": "Et innlegg sier at du er Sales Partner og lenker til publisert produktinformasjon. Det sier ikke at «kundene sparer 30 prosent», og det viser ikke en oppdiktet anmeldelse.",
+      "questions": [
+        "Er det kommersielle formålet tydelig?",
+        "Kan jeg dokumentere hver produktpåstand?",
+        "Har jeg brukt riktig varemerke for dette programmet?"
+      ],
+      "mistakes": [
+        "Å bruke fiktive referanser eller anmeldelser.",
+        "Å love inntjening.",
+        "Å presentere en planlagt funksjon som tilgjengelig."
+      ],
+      "next": "Neste steg: åpne Godkjent salgsmateriell og bruk godkjent tekst der den finnes."
+    },
+    "SG54": {
+      "title": "Sertifisering, salgsrett og provisjon",
+      "summary": "Kurs, sertifikat, salgsrett og provisjon er separate tilstander.",
+      "synonyms": [
+        "sertifisering",
+        "salgsrett",
+        "provisjon",
+        "sertifikat"
+      ],
+      "intro": "Et bestått kurs eller et sertifikat er ikke det samme som rett til å selge alle produkter. Produktets publisering, avtale og salgsrett er egne tilstander. Personlige lenker og salgsmateriell må følge faktisk eligibility. Provisjon følger gjeldende vilkår og kvalifiserende betalinger, ikke et klikk eller en registrering.",
+      "steps": [
+        "Sjekk sertifiseringsstatus for det konkrete produktet.",
+        "Sjekk om produktet er publisert og om du har salgsrett.",
+        "Bruk lenker og materiell bare når eligibility faktisk tillater det.",
+        "Les provisjon fra gjeldende vilkår og faktiske betalinger. Ikke omskriv historikk."
+      ],
+      "example": "Du har sertifikat for ett produkt. Du åpner Produkter og ser at et annet produkt fortsatt krever egen sertifisering. Du deler ikke salgslenke for produktet du ikke har rett til.",
+      "questions": [
+        "Hvilket produkt gjelder sertifikatet?",
+        "Har jeg salgsrett for akkurat denne varianten?",
+        "Er provisjonen basert på kvalifiserende betaling?"
+      ],
+      "mistakes": [
+        "Å tro at ett sertifikat dekker alle produkter.",
+        "Å dele lenke før salgsrett finnes.",
+        "Å regne provisjon fra klikk eller registrering."
+      ],
+      "next": "Neste steg: åpne Sertifiseringer, Produkter og gjeldende provisjonsvilkår."
+    },
+    "SG55": {
+      "title": "Når du er usikker: bruk Kompis og Kundeservice",
+      "summary": "Be om dokumenterte fakta. Ikke gjett mens du venter på avklaring.",
+      "synonyms": [
+        "usikker",
+        "Kompis",
+        "Kundeservice",
+        "avklaring"
+      ],
+      "intro": "Usikkerhet skal stoppe gjetting. Be Kompis om dokumenterte produktfakta eller hjelp til Salgsguiden, og spør etter kilden hvis svaret er uklart. Juridiske, tekniske, kommersielle eller kundespesifikke spørsmål kan kreve menneskelig avklaring. Kundeservice er den eksisterende kanalen for det. Denne guiden lager ingen ny supportmotor.",
+      "steps": [
+        "Skriv hva du er usikker på, uten sensitive kundedata.",
+        "Be Kompis vise hvilken guideartikkel eller produktkilde svaret bygger på.",
+        "Hvis svaret fortsatt er uklart, kontakt Kundeservice.",
+        "Ikke lov kunden noe mens du venter."
+      ],
+      "example": "Kunden spør om et teknisk vilkår du ikke finner. Du sier at du vil avklare det, spør Kompis etter godkjent kilde, og kontakter Kundeservice hvis kilden mangler. Du gjetter ikke.",
+      "questions": [
+        "Hva vet jeg, og hva gjetter jeg?",
+        "Hvilken kilde bygger svaret på?",
+        "Trenger jeg Kundeservice?"
+      ],
+      "mistakes": [
+        "Å gjette for å virke sikker.",
+        "Å love noe mens avklaringen pågår.",
+        "Å dele kundens private sak i en åpen kanal."
+      ],
+      "next": "Neste steg: åpne Kundeservice hvis spørsmålet trenger menneskelig oppfølging."
+    }
+  },
+  "faq": {
+    "F01": {
+      "question": "Hvor starter jeg hvis jeg aldri har solgt før?",
+      "answer": "Start med å forstå ett publisert produkt, velg en relevant bransje, og følg forslaget til første uke. Bruk Academy til formell opplæring, og Salgsguiden til praktiske samtaler og kundesøk. Læringen gir ikke salgsrett.",
+      "articles": [
+        "SG01",
+        "SG46"
+      ]
+    },
+    "F02": {
+      "question": "Hvilke bedrifter passer Kompis Web for?",
+      "answer": "Virksomheter med nettside og relevante spørsmål fra besøkende kan være aktuelle. Undersøk hvordan de faktisk håndterer spørsmål i dag. Ikke anta at alle trenger løsningen, og ikke lov funksjoner som ikke er dokumentert.",
+      "articles": [
+        "SG02",
+        "SG03"
+      ]
+    },
+    "F03": {
+      "question": "Hvilken bransje bør jeg begynne med?",
+      "answer": "Velg én bransje du kjenner eller vil lære godt, og der det publiserte produktet kan løse et mulig behov. Test antakelsene i ekte samtaler før du kaller dem fakta.",
+      "articles": [
+        "SG02"
+      ]
+    },
+    "F04": {
+      "question": "Hvor kan jeg finne potensielle bedrifter?",
+      "answer": "Bruk nettsøk, offentlige bedriftsregistre, faglige arrangementer og eget nettverk. Undersøk virksomhetens behov før kontakt. Register eller søk er ikke samtykke til reklame.",
+      "articles": [
+        "SG06",
+        "SG07",
+        "SG08",
+        "SG09"
+      ]
+    },
+    "F05": {
+      "question": "Hvordan finner jeg den rette personen i bedriften?",
+      "answer": "Avklar hvem som har ansvar for behovet, hvem som bruker løsningen, og hvem som godkjenner kjøpet. Respekter kontaktens tid. Be om introduksjon bare når det passer.",
+      "articles": [
+        "SG18"
+      ]
+    },
+    "F06": {
+      "question": "Hvordan kan jeg vurdere om en bedrift er aktuell?",
+      "answer": "Sammenhold et bekreftet behov og virksomhetens prioritet med faktisk produktinformasjon. Noter spørsmål som fortsatt er åpne. Et klikk er ikke en kvalifisert kunde.",
+      "articles": [
+        "SG10",
+        "SG19"
+      ]
+    },
+    "F07": {
+      "question": "Hva sier jeg når jeg møter en potensiell kunde?",
+      "answer": "Si hvilken rolle du faktisk har, forklar kort hvorfor temaet kan være relevant, og still ett naturlig åpent spørsmål. Ikke anta et problem.",
+      "articles": [
+        "SG11"
+      ]
+    },
+    "F08": {
+      "question": "Hva bør jeg spørre kunden om?",
+      "answer": "Spør om dagens situasjon, hva som er vanskelig, hva det betyr, og hva som ville vært nyttig å gjøre enklere. Lytt og oppsummer før du foreslår et produkt.",
+      "articles": [
+        "SG16",
+        "SG17"
+      ]
+    },
+    "F09": {
+      "question": "Hvordan kan Kompis hjelpe meg med et salgsmøte?",
+      "answer": "Du kan få forslag til spørsmål, samtalestruktur, godkjente produktfakta og en fiktiv øvingssamtale. Ikke del ekte kundedata. Øvingen er ikke en offisiell eksamen.",
+      "articles": [
+        "SG50"
+      ]
+    },
+    "F10": {
+      "question": "Må jeg ha bestått kurs for å lese Salgsguiden?",
+      "answer": "Salgsguiden er læring for legitimt innloggede selgere som har tilgang til læring. Den gir ikke salgsrett. Produktrettigheter, lenker og materiell følger eksisterende regler.",
+      "articles": [
+        "SG54"
+      ]
+    },
+    "F11": {
+      "question": "Kan jeg selge alle produktene hvis jeg har ett sertifikat?",
+      "answer": "Nei. Salgsretten er knyttet til produkt, utsteder, program og variant. Sjekk Produkter og Academy før du presenterer eller deler en salgslenke.",
+      "articles": [
+        "SG54"
+      ]
+    },
+    "F12": {
+      "question": "Hvordan forklarer jeg produktets fordeler?",
+      "answer": "Ta utgangspunkt i kundens bekreftede behov, og knytt det til godkjente dokumenterte funksjoner. Skill mulig nytte fra garantert resultat.",
+      "articles": [
+        "SG21"
+      ]
+    },
+    "F13": {
+      "question": "Hvordan forklarer jeg prisen?",
+      "answer": "Bruk gjeldende publisert pris, valuta, pakke og betalingsperiode for markedet. Vis hva som inngår, og hvor vilkårene finnes. Ikke bruk en pris fra hukommelsen.",
+      "articles": [
+        "SG24"
+      ]
+    },
+    "F14": {
+      "question": "Hva hvis kunden synes prisen er for høy?",
+      "answer": "Spør om usikkerheten gjelder totalpris, løpende kostnad eller verdi. Forklar relevant verdi og reelle publiserte alternativer. Ikke lov rabatt som ikke er godkjent.",
+      "articles": [
+        "SG27"
+      ]
+    },
+    "F15": {
+      "question": "Hva hvis kunden allerede bruker et annet produkt?",
+      "answer": "Spør hva som fungerer, og hva kunden eventuelt vil forbedre. Vis bare dokumenterbare relevante forskjeller. Ikke rakk ned på den andre løsningen.",
+      "articles": [
+        "SG28"
+      ]
+    },
+    "F16": {
+      "question": "Hva hvis jeg ikke kan svare på et teknisk spørsmål?",
+      "answer": "Si at du vil avklare det. Hent godkjent produktkunnskap, eller kontakt Kundeservice. Ikke gjett, og ikke lov noe mens du venter.",
+      "articles": [
+        "SG29",
+        "SG55"
+      ]
+    },
+    "F17": {
+      "question": "Hvordan bruker jeg godkjent salgsmateriell?",
+      "answer": "Åpne Godkjent salgsmateriell og velg riktig firma, produkt, markedsspråk og format. Bruk de faktiske godkjente filene, tekstene og lenkene.",
+      "articles": [
+        "SG33"
+      ]
+    },
+    "F18": {
+      "question": "Hvor finner jeg ferdige e-postmaler?",
+      "answer": "I E-postmaler, med riktig kontekst. Velg passende mal, kontroller signatur og personlig lenke, og sjekk at mottakeren lovlig kan kontaktes. Sending følger egne porter.",
+      "articles": [
+        "SG13"
+      ]
+    },
+    "F19": {
+      "question": "Kan jeg sende reklame til alle jeg finner på internett?",
+      "answer": "Nei. I Norge krever individuell elektronisk markedsføring mot fysiske personer som hovedregel samtykke, med snevre unntak. Offentlig jobbadresse er ikke i seg selv samtykke. Andre markeder har egne regler.",
+      "articles": [
+        "SG51"
+      ]
+    },
+    "F20": {
+      "question": "Hvordan bruker jeg sosiale medier for å skaffe kunder?",
+      "answer": "Del nyttig innhold og delta saklig i faglige miljøer. Bruk godkjent materiell, korrekt reklamemerking og faktisk salgslenke der det er tillatt. Ikke send massemeldinger.",
+      "articles": [
+        "SG09",
+        "SG32"
+      ]
+    },
+    "F21": {
+      "question": "Hvordan oppretter jeg min personlige kampanjelenke?",
+      "answer": "Bruk Kampanjer med riktig firma, produkt og kanal hvis du har rettighetene. Tilgjengelige handlinger og sporing følger de faktiske funksjonene.",
+      "articles": [
+        "SG34"
+      ]
+    },
+    "F22": {
+      "question": "Er en personlig salgslenke det samme som min landingsside?",
+      "answer": "Nei. Produkt- eller kampanjelenke og personlig landingsside er separate funksjoner. Bruk den aktive lenken for formålet. Ikke bruk en rå checkout-adresse.",
+      "articles": [
+        "SG25"
+      ]
+    },
+    "F23": {
+      "question": "Hva gjør jeg etter en produktpresentasjon?",
+      "answer": "Oppsummer behovet og send bare det dere avtalte, gjennom en tillatt kanal. Avtal neste steg bare hvis kunden ønsker det.",
+      "articles": [
+        "SG37"
+      ]
+    },
+    "F24": {
+      "question": "Hvor ofte bør jeg følge opp?",
+      "answer": "Det finnes ingen universell regel. Følg avtalen og kontaktgrunnlaget. Stopp ved avslag eller reservasjon.",
+      "articles": [
+        "SG36",
+        "SG39"
+      ]
+    },
+    "F25": {
+      "question": "Betyr et klikk at jeg har fått en kunde?",
+      "answer": "Nei. Klikk, registrering, kunde, kvalifiserende betalt salg og provisjon er forskjellige hendelser. Bruk faktiske systemdata.",
+      "articles": [
+        "SG40"
+      ]
+    },
+    "F26": {
+      "question": "Når har jeg opptjent provisjon?",
+      "answer": "Det følger gjeldende provisjonsvilkår og faktiske kvalifiserende betalinger. Ikke bruk en statisk sats, og ikke anta rett fra klikk, prøving eller registrering.",
+      "articles": [
+        "SG54",
+        "SG40"
+      ]
+    },
+    "F27": {
+      "question": "Hvordan kan jeg få flere anbefalinger?",
+      "answer": "Når dialogen passer, spør om en frivillig introduksjon, eller om kunden vil videresende godkjent informasjon. Ikke be om private adresselister.",
+      "articles": [
+        "SG43"
+      ]
+    },
+    "F28": {
+      "question": "Hvordan kan jeg selge flere Aipify-produkter til samme kunde?",
+      "answer": "Kartlegg et reelt behov, les publisert katalog, og kontroller egen salgsrett. Tilby en relevant løsning, ikke et tilfeldig produkt. I andre merchant-program gjelder det programmets egne produkter.",
+      "articles": [
+        "SG44"
+      ]
+    },
+    "F29": {
+      "question": "Hvordan lager jeg en god salgsplan?",
+      "answer": "Velg realistiske aktivitetsmål, ett tydelig produkt og en målgruppe. Planlegg læring, søk, samtaler, oppfølging og gjennomgang av målte utfall.",
+      "articles": [
+        "SG46",
+        "SG47",
+        "SG48",
+        "SG49"
+      ]
+    },
+    "F30": {
+      "question": "Kan Kompis sende kampanjer, e-poster eller gjennomføre salg for meg?",
+      "answer": "Nei. Kompis hjelper med kunnskap, planlegging og utkast. Kompis publiserer, sender, aktiverer, kjøper eller betaler ikke. Du velger neste steg gjennom eksisterende funksjoner og rettigheter.",
+      "articles": [
+        "SG50",
+        "SG55"
+      ]
+    }
+  }
+}
