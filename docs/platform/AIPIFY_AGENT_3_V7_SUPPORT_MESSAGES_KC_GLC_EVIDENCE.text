@@ -349,6 +349,18 @@ Unauthenticated Production on the successor SHA: app.aipify.ai 200; aipify.ai 20
 Certified sales partner messages still returned English Unauthorized on that LIVE SHA.
 Authenticated seller Campaigns and email-template preview after LIVE were not re-run in this session.
 
+ORDINARY CONTINUATION AFTER #1537
+Seller portal API access and seller operational access now return stable unauthorized and forbidden codes instead of English Unauthorized and Forbidden. Certified sales partner message, unread-count, read, and folder denials use those stable codes.
+No language definitions, FAQ publications, or customer messages were invented.
+APP i18n release against origin/main a620a1d8e6ef6e084c6139ef9b3551cad24f0301: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: PASS.
+
+#1539 LIVE
+Merge af1089955a941eacec9c12a06c1c317ec6495c9d.
+Both Vercel projects completed on that merge SHA: aipify-platform Ready dpl_HC93tKBLFhMN3kYKog2qfXPVY6DE aliased app.aipify.ai; aipify-platform-iz5z Ready dpl_GMpcrW9Lv3SSKxhugT2nnK8YwwLB aliased aipify.ai, www.aipify.ai, and super.aipify.ai.
+Unauthenticated Production: app.aipify.ai 200; aipify.ai 200. Seller messages, Knowledge Center, and support knowledge 307 to login. Certified sales partner messages, unread-count, read, and folder 401 with unauthorized. Seller messages and tenant seller messages 401 with unauthorized and error_key tenantSellerMessages.errors.unauthorized. Platform Kompis AI status, Platform customer domains, APP domains, Global Language Center active locales, Knowledge Center locales, certified sales partner links, partners-portal dashboard, and Super language administration 401 with unauthorized.
+Authenticated seller Campaigns and email-template preview after LIVE were not re-run in this session.
+APP i18n release against origin/main af1089955a941eacec9c12a06c1c317ec6495c9d: PASS · 0 known missing keys · 0 new · 0 resolved. Strict global APP i18n: completeness PASS; known hardcoded English placeholder samples remain in companion tests.
+
 PRODUCTION YES PACK RECONFIRM 21.12.2026
 Candidate SHA256 values in the Production remaining pack still match the current files.
 Readonly Production preflight stayed unchanged: optional/KC/pending/list helpers absent, GLC table present with 0 rows, support paid gate present.
