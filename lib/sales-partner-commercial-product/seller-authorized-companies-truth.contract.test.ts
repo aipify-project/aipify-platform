@@ -25,6 +25,19 @@ assert.match(links, /if \(!companiesRead\.ok\)/);
 assert.match(links, /if \(!catalog\.ok\)/);
 assert.doesNotMatch(links, /loadSellerAuthorizedCompaniesForPanel/);
 
+for (const path of [
+  "app/app/sales-partner/page.tsx",
+  "app/app/sales-partner/leads/page.tsx",
+  "app/app/sales-partner/customers/page.tsx",
+  "app/app/sales-partner/commissions/page.tsx",
+  "app/app/sales-partner/pipeline/page.tsx",
+]) {
+  const page = read(path);
+  assert.match(page, /readSellerAuthorizedCompaniesForPanel/);
+  assert.match(page, /if \(!companiesRead\.ok\)/);
+  assert.doesNotMatch(page, /loadSellerAuthorizedCompaniesForPanel/);
+}
+
 const access = read("lib/app-commerce/commercial-panel-access.ts");
 assert.match(access, /readSellerAuthorizedCompaniesForPanel/);
 assert.match(access, /seller_authorized_companies_temporarily_unavailable/);

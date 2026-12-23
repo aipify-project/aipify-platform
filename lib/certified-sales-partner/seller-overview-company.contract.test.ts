@@ -25,7 +25,8 @@ test("seller overview keeps six KPIs and a measured campaign summary", () => {
   assert.match(panel, /SellerCompanyScopeBar/);
   assert.match(panel, /useSellerCompanyScope/);
   assert.match(summary, /useCspCampaignStats/);
-  assert.match(page, /loadSellerAuthorizedCompaniesForPanel/);
+  assert.match(page, /readSellerAuthorizedCompaniesForPanel/);
+  assert.match(page, /if \(!companiesRead\.ok\)/);
   assert.doesNotMatch(panel, /<select/);
 });
 
@@ -64,9 +65,14 @@ test("seller leads, customers, products, campaigns, sales, and commissions share
   assert.match(commissionsPage, /SellerCompanyScopedSection/);
   assert.doesNotMatch(leads, /<select/);
   assert.doesNotMatch(customers, /<select/);
-  assert.match(read("app/app/sales-partner/leads/page.tsx"), /loadSellerAuthorizedCompaniesForPanel/);
-  assert.match(read("app/app/sales-partner/customers/page.tsx"), /loadSellerAuthorizedCompaniesForPanel/);
-  assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /loadSellerAuthorizedCompaniesForPanel/);
+  assert.match(read("app/app/sales-partner/leads/page.tsx"), /readSellerAuthorizedCompaniesForPanel/);
+  assert.match(read("app/app/sales-partner/customers/page.tsx"), /readSellerAuthorizedCompaniesForPanel/);
+  assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /readSellerAuthorizedCompaniesForPanel/);
+  assert.match(read("app/app/sales-partner/leads/page.tsx"), /if \(!companiesRead\.ok\)/);
+  assert.match(read("app/app/sales-partner/customers/page.tsx"), /if \(!companiesRead\.ok\)/);
+  assert.match(read("app/app/sales-partner/pipeline/page.tsx"), /if \(!companiesRead\.ok\)/);
+  assert.match(read("app/app/sales-partner/commissions/page.tsx"), /readSellerAuthorizedCompaniesForPanel/);
+  assert.match(read("app/app/sales-partner/commissions/page.tsx"), /if \(!companiesRead\.ok\)/);
   assert.doesNotMatch(read("app/app/sales-partner/sales-page/page.tsx"), /SellerCompanyScopeBar/);
 });
 

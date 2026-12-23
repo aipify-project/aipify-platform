@@ -4,7 +4,8 @@ import { Wallet } from "lucide-react";
 import { redirect } from "next/navigation";
 import { SellerCompanyScopedSection } from "@/components/app/sales-partner-commercial/SellerCompanyScopedSection";
 import { AipifyLoader } from "@/components/ui/aipify-loader";
-import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { readSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { renderSellerPageUnavailable } from "@/lib/app/approved-seller-native-host";
 import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
 import { createClient } from "@/lib/supabase/server";
 import { CertifiedSalesPartnerSettlementsPanel } from "@/components/partners-portal/CertifiedSalesPartnerPortalPanels";
@@ -72,7 +73,11 @@ export default async function SalesPartnerCommissionsPage() {
   const partnersT = createTranslator(partnersDict);
   const commission = buildCommissionExperience(partnersT);
   const supabase = await createClient();
-  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
+  const companiesRead = await readSellerAuthorizedCompaniesForPanel({ supabase });
+  if (!companiesRead.ok) {
+    return renderSellerPageUnavailable();
+  }
+  const companies = companiesRead.companies;
 
   return renderAppSellerSection({
     titleKey: "commissionsTitle",
