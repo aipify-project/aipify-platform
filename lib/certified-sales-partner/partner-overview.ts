@@ -145,3 +145,18 @@ export function evaluateSalesLinkGates(
     productKey: product?.productKey ?? null,
   };
 }
+
+/**
+ * One ISO currency shared by published overview products.
+ * Mixed or missing currencies stay null so empty ledgers do not invent a currency.
+ */
+export function uniqueCspOverviewCurrency(
+  products: readonly Pick<CspOverviewProduct, "currency">[],
+): string | null {
+  const codes = new Set<string>();
+  for (const product of products) {
+    const code = (product.currency ?? "").trim().toUpperCase();
+    if (/^[A-Z]{3}$/.test(code)) codes.add(code);
+  }
+  return codes.size === 1 ? [...codes][0] ?? null : null;
+}

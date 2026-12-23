@@ -121,6 +121,34 @@ assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /firstEligibleCs
 assert.doesNotMatch(read("app/app/sales-partner/sales-page/page.tsx"), /products\[0\]/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingGateProductCert/);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPreviewNextProductCert/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingPersonalLinkInactive/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /primaryLinkSlug/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /linkStatus/);
+assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /personalSlugIssued/);
+assert.match(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /personalSlugIssued &&\s*!personalLinkActive/,
+);
+assert.match(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /!personalSlugIssued[\s\S]{0,120}landingNoLink/,
+);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /attributionLink\s*\?\s*t\(`\$\{ns\}\.landingPersonalLinkInactive`\)/,
+);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /!attributionLink[\s\S]{0,160}landingNoLink/,
+);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /gate\?\.allowed && !attributionLink/,
+);
+assert.doesNotMatch(
+  read("app/app/sales-partner/sales-page/page.tsx"),
+  /ensure_own_growth_partner_app_profile_from_csp|ensureOwnGrowthPartnerAppProfileFromCsp/,
+);
 assert.match(read("app/app/sales-partner/sales-page/page.tsx"), /landingCountUnavailable/);
 assert.doesNotMatch(
   read("app/app/sales-partner/sales-page/page.tsx"),

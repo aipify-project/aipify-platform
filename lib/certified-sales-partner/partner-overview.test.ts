@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { evaluateSalesLinkGates, parsePartnerOverview } from "./partner-overview";
+import {
+  evaluateSalesLinkGates,
+  parsePartnerOverview,
+  uniqueCspOverviewCurrency,
+} from "./partner-overview";
 
 const PRODUCT_ID = "11111111-1111-4111-8111-111111111111";
 
@@ -38,4 +42,22 @@ test("link gates: explicit agreement_accepted=false blocks; malformed payload ne
   for (const bad of [null, undefined, "x", 42, [], { partner: "x", products: "y" }]) {
     assert.equal(evaluateSalesLinkGates(parsePartnerOverview(bad), "kompis_web").allowed, false);
   }
+});
+
+test("unique overview currency is used only when every published product shares one ISO code", () => {
+  assert.equal(
+    uniqueCspOverviewCurrency([
+      { currency: "NOK" },
+      { currency: "nok" },
+    ]),
+    "NOK",
+  );
+  assert.equal(
+    uniqueCspOverviewCurrency([
+      { currency: "NOK" },
+      { currency: "EUR" },
+    ]),
+    null,
+  );
+  assert.equal(uniqueCspOverviewCurrency([{ currency: null }]), null);
 });

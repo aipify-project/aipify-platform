@@ -2080,6 +2080,7 @@
       "landingGatePending": "Salgslinks forbliver lukket, indtil ansøgningen er godkendt, certificeringen er fuldført, og et produkt er offentliggjort.",
       "landingGateApproved": "Ansøgningen er godkendt. Salgslinks forbliver lukket, indtil certificeringen er fuldført, og et produkt er offentliggjort.",
       "landingNoLink": "Der er endnu ikke udstedt et personligt salgslink.",
+      "landingPersonalLinkInactive": "Linket til den personlige landingsside er ikke aktivt. Produktsalgslinks er separate og kan stadig bruges til et certificeret produkt.",
       "landingUnavailable": "Salgssiden kunne ikke indlæses. Prøv igen.",
       "landingLeads": "Se potentielle kunder",
       "landingCopy": "Kopiér",

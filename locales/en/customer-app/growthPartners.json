@@ -2081,6 +2081,7 @@
       "landingGatePending": "Sales links stay closed until the application is approved, certification is complete, and a product is published.",
       "landingGateApproved": "Your application is approved. Sales links stay closed until certification is complete and a product is published.",
       "landingNoLink": "No personal sales link has been issued yet.",
+      "landingPersonalLinkInactive": "The personal landing link is not active. Product sales links stay separate and can still be used for a certified product.",
       "landingUnavailable": "The sales page could not be loaded. Please try again.",
       "landingLeads": "See potential customers",
       "landingCopy": "Copy",
