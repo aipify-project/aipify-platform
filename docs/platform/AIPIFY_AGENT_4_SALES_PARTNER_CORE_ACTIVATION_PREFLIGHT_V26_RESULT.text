@@ -1,0 +1,175 @@
+AIPIFY_AGENT_4_SALES_PARTNER_CORE_ACTIVATION_PREFLIGHT_V26_RESULT
+Date: 2026-11-30
+Agent: Agent 4 (single-agent; no helpers/subagents/Task)
+Branch: agent4/sp-core-activation-preflight-v26
+Instruction status: NOT owner authorization. No SQL applied. No Production writes.
+No protected flags flipped. No emails sent. No merchant conversions credited.
+Status: ACTIVATION_READY (candidates + preflight evidence). NOT COMPLETE (no E2E).
+
+────────────────────────────────────────
+STEP 1 — Production #695 on both aliases
+────────────────────────────────────────
+PR #695 merge commit: d1487d9b1
+Both Production aliases READY on identical git SHA:
+  app.aipify.ai  → dpl_3znTknFZZPYxPvBZomQq6yNq484F (project aipify-platform)
+  aipify.ai      → dpl_AVJ5a3HtNmcbqs3yvpNDUF8WG3fj (project aipify-platform-iz5z)
+Deploy git SHA (both): 580936af3c902bedef8d5effb17e0a0bb4a441bd
+Deploy message: Merge pull request #696 (docs pin after #695)
+git merge-base --is-ancestor d1487d9b1 580936af3 → TRUE
+Verdict: #695 is LIVE on both aliases (ancestor of current Production READY).
+
+────────────────────────────────────────
+STEP 2 — Read-only preflight Items 1–2
+────────────────────────────────────────
+ITEM 1 candidate (audit pin; IF NOT EXISTS):
+  File: supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql
+  SHA256: 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+  Verified local hash MATCH.
+
+ITEM 2 candidate (dual-membership assert):
+  File: supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+  SHA256: 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+  Verified local hash MATCH.
+
+Environments checked (read-only MCP SQL):
+  Staging: auedugihkduoaikfusqe
+  Production: qbcqoixhrvhnuwphefvw
+
+Merchant operational tables (8) — ABSENT on Staging and Production:
+  sales_partner_recruitment_landings
+  sales_partner_seller_applications
+  sales_partner_merchant_sales_links
+  sales_partner_merchant_materials
+  sales_partner_merchant_learning_items
+  sales_partner_merchant_commission_rules
+  sales_partner_merchant_conversion_events
+  sales_partner_merchant_settlements
+
+schema_migrations: versions 20261130133000 / 20261130150000 / 20261130160000 /
+  20261130161000 / 20261130162000 / 20261130163000 → NONE recorded (not applied).
+
+Dependencies LIVE (both envs have tables; Production has data):
+  Production: programs=1 memberships=1 licenses=1 branding_rows=0 gate_writes_enabled=true
+  Staging:    programs=0 memberships=0 licenses=0 branding_rows=0 gate_writes_enabled=false
+  LIVE programs columns (proof; not inferred from IF NOT EXISTS):
+    id, owner_tenant_id, program_key, kind, license_id, active, created_at
+
+Tenant isolation / privileges (Production dependency tables):
+  sales_partner_programs / memberships / licenses / branding:
+    RLS enabled=false · policy_count=0 · direct privs anon/authenticated/public=none
+  sales_partner_branding_write_gate: RLS enabled=true · policies=0 · direct privs=none
+  Pattern: revoke-all + security definer RPCs (same model planned for merchant tables).
+
+Security-definer LIVE RPCs present (both envs):
+  _sp_branding_assert_write_actor (security_definer)
+  assert_sales_partner_seller_capacity (security_definer)
+  activate_sales_partner_seller_seat (security_definer)
+  get_sales_partner_program_license_snapshot (security_definer)
+Merchant operational RPCs (upsert/submit/create/ingest…) — ABSENT both envs.
+
+Branding assert LIVE markers:
+  has csp_plane_denied = true
+  has v_has_commercial = false
+  → Item 2 dual-membership commercial path NOT applied yet.
+  LIVE assert still blocks commercial branding for dual CSP members until Item 2/2b.
+
+Capacity enforcement LIVE:
+  counts ALL status=active memberships (no role='seller' filter)
+  → program_owner seat consumes capacity incorrectly vs APP V24 seller-seat rule.
+  Agent 1 coordination candidate: 20261130162000 (sellers-only).
+
+CREATE IF NOT EXISTS assessment:
+  Item 1 uses CREATE TABLE IF NOT EXISTS — insufficient as schema proof if tables
+  already existed with drift. Because tables are confirmed ABSENT, prefer greenfield
+  candidate 20261130160000 (ABORTS if any target table exists; no IF NOT EXISTS).
+
+Rollback (planned; not executed):
+  Schema: DROP TABLE the eight merchant tables only if empty + exact owner YES.
+  Assert/capacity: restore prior function bodies from prior migration snapshots.
+  RPCs: DROP FUNCTION listed merchant RPCs (after APP flags remain false).
+
+────────────────────────────────────────
+STEP 3 — Items 3–8 implementation candidates (prepared; not applied)
+────────────────────────────────────────
+Prefer apply order (Staging → Production after each postflight):
+
+  A. 20261130161000_sales_partner_branding_assert_dual_membership_fix_v1b.sql
+     SHA256: 008146728bd64c9ec58f44b3fed34cf7c5403435dc374da5a33d5e26e3be2238
+     Replaces Item 2 semantics with clearer CSP-only vs dual-commercial path.
+     (Alt: original Item 2 SHA 1f2681f49… — do NOT apply both.)
+
+  B. 20261130162000_sales_partner_capacity_count_sellers_only_v1.sql
+     SHA256: e5b9a094cc25be64babd2b811b9688efaf182db6e274ae6bd88c5f695c62efc4
+     Agent 1: capacity counts role=seller only.
+
+  C. 20261130160000_sales_partner_merchant_operational_core_greenfield_v1.sql
+     SHA256: b96ef0612e0a90cbf013d14bd25f2509a96df1802cbe53dbc1ebde9052562ab8
+     Preferred over Item 1 IF NOT EXISTS when tables absent.
+     Creates 8 tables + revoke all from public/anon/authenticated.
+     No RPCs. No APP flags.
+
+  D. 20261130163000_sales_partner_merchant_operational_rpcs_v1.sql
+     SHA256: 46b7c82106d85f618b52fe55829346517540ab5386645d5649d249c64f727352
+     Items 3–8 Core RPCs (security definer, search_path=public):
+       _sp_merchant_require_admin_org / _sp_merchant_require_program (internal; revoke execute)
+       upsert_sales_partner_recruitment_landing
+       get_public_sales_partner_recruitment_landing
+       submit_sales_partner_seller_application
+       decide_sales_partner_seller_application
+       create_sales_partner_merchant_sales_link (gen_random_bytes token)
+       upsert_sales_partner_merchant_commission_rule
+       ingest_sales_partner_merchant_conversion
+         — live Shopify/Woo → provider_not_activated
+         — local_fixture only credits when provider=local_fixture
+       upsert_sales_partner_merchant_material
+       upsert_sales_partner_merchant_learning_item
+     Grants: authenticated EXECUTE on public writers; anon+authenticated on public get landing.
+     Depends: greenfield tables + branding assert helpers.
+
+Test evidence (local, not E2E):
+  node --experimental-strip-types lib/sales-partner-commercial-product/core-activation-preflight-v26.test.ts → ok
+  Asserts Item1/Item2 SHA pins, greenfield abort/no IF NOT EXISTS, capacity seller filter,
+  RPC presence of Items 3–8 names + local_fixture / provider_not_activated.
+
+APP flags remain fail-closed (code LIVE; not flipped by this preflight):
+  RECRUITMENT_LANDING_WRITES_ACTIVATED=false
+  RECRUITMENT_LANDING_PUBLISH_ACTIVATED=false
+  PUBLIC_RECRUITMENT_APPLY_ACTIVATED=false
+  SELLER_APPLICATION_WRITES_ACTIVATED=false
+  SELLER_SEAT_ACTIVATION_ACTIVATED=false
+  MERCHANT_SALES_LINK_WRITES_ACTIVATED=false
+  MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED=false
+  MERCHANT_CONVERSION_INGEST_ACTIVATED=false
+  MERCHANT_LEDGER_CORE_READY=false
+  SELLER_COMM_EMAIL_TRANSPORT_ALLOWED=false
+
+────────────────────────────────────────
+STEP 4 — Coordination
+────────────────────────────────────────
+Agent 3 — invitation email contracts:
+  Outbox contract + SELLER_COMM_EMAIL_EVENTS remain recorded≠delivered.
+  Transport flag SELLER_COMM_EMAIL_TRANSPORT_ALLOWED=false.
+  Separate YES: sales_partner_seller_invite_email_transport
+  Do not send until Agent 3 confirms transport + templates + audit path.
+
+Agent 1 — commercial licensing:
+  LIVE: get_sales_partner_program_license_snapshot · activate_sales_partner_seller_seat
+  LIVE capacity counts all active memberships — fix candidate 30162000 (sellers-only).
+  Branding dual-membership assert still missing v_has_commercial on LIVE.
+  Seat activation APP flag remains false until Core capacity fix + owner YES.
+
+────────────────────────────────────────
+NOT DONE / NOT CLAIMED
+────────────────────────────────────────
+- SQL apply Staging or Production
+- APP protected flag flips
+- Email delivery
+- Live commerce provider conversion credit
+- Full E2E: recruitment → approval → link → verified sale → commission → settlement
+- COMPLETE product status
+
+────────────────────────────────────────
+ORDINARY CODE
+────────────────────────────────────────
+Candidates + preflight test + this RESULT/YES may merge when CI green.
+Does not activate Core by itself.

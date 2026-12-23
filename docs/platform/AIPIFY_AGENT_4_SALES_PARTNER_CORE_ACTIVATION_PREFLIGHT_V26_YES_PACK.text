@@ -1,0 +1,120 @@
+AIPIFY_AGENT_4_SALES_PARTNER_CORE_ACTIVATION_PREFLIGHT_V26_YES_PACK
+Exact YES required per item. This file grants none.
+Date: 2026-11-30
+Environments: Staging auedugihkduoaikfusqe · Production qbcqoixhrvhnuwphefvw
+APP Production aliases READY on 580936af3 (contains #695 d1487d9b1 as ancestor)
+Instruction ≠ authorization. Do not apply until exact owner YES string.
+
+Recommended dependency order: A → B → C → D → then APP flags (E–J) → email (K).
+Staging first; Production only after Staging postflight green.
+
+────────────────────────────────────────
+ITEM A — Branding dual-membership assert (prefer 2b)
+File: supabase/migrations/candidates/20261130161000_sales_partner_branding_assert_dual_membership_fix_v1b.sql
+SHA256: 008146728bd64c9ec58f44b3fed34cf7c5403435dc374da5a33d5e26e3be2238
+Order: Staging → Production
+Effects: REPLACE _sp_branding_assert_write_actor — CSP-only → csp_plane_denied;
+dual membership with active tenant_commercial license → allow.
+Does NOT flip branding gate. Does NOT enable recruitment writers. Does NOT email.
+Preflight LIVE: branding_has_v_has_commercial=false; gate Production writes_enabled=true.
+Postflight: function body contains v_has_commercial; CSP-only still denied.
+Rollback: restore prior _sp_branding_assert_write_actor from last applied branding migration.
+Ask: YES branding_assert_dual_membership_fix_v1b_staging_then_production
+
+ALT (do not apply if A applied):
+File: supabase/migrations/candidates/20261130133000_sales_partner_branding_assert_dual_membership_fix_v1.sql
+SHA256: 1f2681f49dcbb5456947a49aa23d73267a61d4686c5b5c45c52cebd1459375d1
+Ask: YES branding_assert_dual_membership_fix_staging_then_production
+
+────────────────────────────────────────
+ITEM B — Capacity counts sellers only (Agent 1)
+File: supabase/migrations/candidates/20261130162000_sales_partner_capacity_count_sellers_only_v1.sql
+SHA256: e5b9a094cc25be64babd2b811b9688efaf182db6e274ae6bd88c5f695c62efc4
+Order: Staging → Production
+Effects: assert_sales_partner_seller_capacity counts role='seller' AND status='active' only.
+Does NOT flip SELLER_SEAT_ACTIVATION_ACTIVATED. Does NOT email.
+Preflight LIVE: capacity_seller_only=false (counts all active memberships).
+Postflight: function body contains role = 'seller'; owner membership no longer fills seat quota.
+Rollback: restore prior assert_sales_partner_seller_capacity body.
+Ask: YES sales_partner_capacity_count_sellers_only_staging_then_production
+
+────────────────────────────────────────
+ITEM C — Merchant operational Core schema (greenfield preferred)
+File: supabase/migrations/candidates/20261130160000_sales_partner_merchant_operational_core_greenfield_v1.sql
+SHA256: b96ef0612e0a90cbf013d14bd25f2509a96df1802cbe53dbc1ebde9052562ab8
+Order: Staging → Production
+Effects: Creates eight merchant operational tables; revoke all from public/anon/authenticated.
+ABORTS if any target table already exists (no CREATE IF NOT EXISTS).
+Does NOT create RPCs. Does NOT flip APP flags. Does NOT email. Does NOT credit conversions.
+Depends: sales_partner_programs + sales_partner_program_memberships LIVE.
+Preflight: all eight to_regclass null (confirmed 2026-11-30 Staging+Production).
+Postflight: eight tables exist; direct privs anon/authenticated/public=none; row counts 0.
+Rollback: DROP TABLE those eight only if empty + exact owner YES.
+Ask: YES apply_merchant_operational_core_greenfield_staging_then_production
+
+ALT (avoid when tables absent — IF NOT EXISTS masks drift):
+File: supabase/migrations/candidates/20261130150000_sales_partner_merchant_operational_core_v1.sql
+SHA256: 430b942f6b85b68cd8253987e7ca293bd98af79761a2b8d50733bcf0008d05ba
+Ask: YES apply_merchant_operational_core_schema_staging_then_production
+
+────────────────────────────────────────
+ITEM D — Merchant operational Core RPCs (Items 3–8)
+File: supabase/migrations/candidates/20261130163000_sales_partner_merchant_operational_rpcs_v1.sql
+SHA256: 46b7c82106d85f618b52fe55829346517540ab5386645d5649d249c64f727352
+Order: Staging → Production (after Item C; prefer after Item A)
+Effects: security-definer RPCs for recruitment, applications, sales links, commission rules,
+local_fixture conversion ingest, materials, learning. Live Shopify/Woo remain provider_not_activated.
+Does NOT flip APP flags. Does NOT send email. Does NOT enable live store providers.
+Requires: pgcrypto/gen_random_bytes available (extensions).
+Postflight: listed RPCs exist, prosecdef=true; internal helpers revoke execute from anon/authenticated;
+authenticated EXECUTE on writers; get_public landing granted to anon+authenticated.
+Rollback: DROP FUNCTION the merchant RPCs listed in candidate footer.
+Ask: YES apply_merchant_operational_rpcs_staging_then_production
+
+────────────────────────────────────────
+ITEM E — Recruitment landing APP flags (after D)
+Flip: RECRUITMENT_LANDING_WRITES_ACTIVATED · RECRUITMENT_LANDING_PUBLISH_ACTIVATED
+Ask: YES recruitment_landing_app_flags_production
+
+────────────────────────────────────────
+ITEM F — Public apply + seller application / seat APP flags (after D + B)
+Flip: PUBLIC_RECRUITMENT_APPLY_ACTIVATED · SELLER_APPLICATION_WRITES_ACTIVATED ·
+SELLER_SEAT_ACTIVATION_ACTIVATED
+Ask: YES seller_application_and_seat_activation_app_flags_production
+
+────────────────────────────────────────
+ITEM G — Merchant sales links APP flag (after D)
+Flip: MERCHANT_SALES_LINK_WRITES_ACTIVATED
+Ask: YES merchant_sales_link_app_flag_production
+
+────────────────────────────────────────
+ITEM H — Commission rules APP flag (after D)
+Flip: MERCHANT_COMMISSION_RULE_WRITES_ACTIVATED
+Ask: YES merchant_commission_rule_app_flag_production
+
+────────────────────────────────────────
+ITEM I — Conversion ingest local_fixture + ledger ready (after D + H)
+Flip: MERCHANT_CONVERSION_INGEST_ACTIVATED (local_fixture only path) · MERCHANT_LEDGER_CORE_READY
+Ask: YES merchant_conversion_ingest_local_fixture_production
+
+────────────────────────────────────────
+ITEM J — Materials / learning APP writers (after D)
+Wire authenticated APP routes to upsert_sales_partner_merchant_material /
+upsert_sales_partner_merchant_learning_item (no separate transport).
+Ask: YES merchant_materials_learning_writer_production
+
+────────────────────────────────────────
+ITEM K — Seller invitation email transport (Agent 3)
+Coordinate with Agent 3 outbox contract. Recorded≠delivered until transport YES.
+Flip: SELLER_COMM_EMAIL_TRANSPORT_ALLOWED (Agent 3 ownership)
+Ask: YES sales_partner_seller_invite_email_transport
+
+────────────────────────────────────────
+NOT REQUESTED / FORBIDDEN WITHOUT SEPARATE YES
+────────────────────────────────────────
+- Live Shopify / Woo OAuth, store credentials, or live conversion credit
+- Settlement payout / bank transfer
+- Growth Partner / Affiliate model changes
+- Branding gate OFF
+- Production data seeds or customer-name Core hardcoding
+- Website Kompis Public Chain edits
