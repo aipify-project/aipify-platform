@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { CertifiedSalesPartnerLinkPanel } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
 import type { CspCampaignLabels, CspCampaignMerchantLink } from "@/components/partners-portal/CertifiedSalesPartnerLinkPanel";
 import { resolveCommercialPanelAccess } from "@/lib/app-commerce/commercial-panel-access";
@@ -217,6 +219,13 @@ export default async function SalesPartnerLinksPage() {
       });
       const guide = buildLinkGuide(t);
       return (
+        <Suspense
+          fallback={
+            <div className="flex min-h-[200px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          }
+        >
         <CertifiedSalesPartnerLinkPanel
           labels={labels}
           locale={locale}
@@ -235,6 +244,7 @@ export default async function SalesPartnerLinksPage() {
             flowBody: tApp("customerApp.salesPartnerCommercial.approvedSeller.linksFlowBody"),
           }}
         />
+        </Suspense>
       );
     },
   });

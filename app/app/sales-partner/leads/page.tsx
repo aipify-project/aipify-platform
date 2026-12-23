@@ -1,11 +1,18 @@
+import { Suspense } from "react";
 import { CertifiedSalesPartnerLeadsPanel } from "@/components/partners-portal/CertifiedSalesPartnerLeadsPanel";
+import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { renderAppSellerSection } from "@/lib/app/render-app-seller-section";
 import { buildCspLeadsLabels } from "@/lib/partners-portal/csp-workspace-labels";
 import { buildAppSellerEmptyModel } from "@/lib/app/app-seller-empty-model";
 import { redirectMerchantSellerFromAipifyHost } from "@/lib/sales-partner-commercial-product/redirect-merchant-seller-from-aipify-host";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
+import { buildSellerCompanyScopeLabels } from "@/lib/sales-partner-commercial-product/seller-company-scope-labels";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function SalesPartnerLeadsPage() {
   await redirectMerchantSellerFromAipifyHost("/app/sales-partner/leads");
+  const supabase = await createClient();
+  const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
   return renderAppSellerSection({
     titleKey: "leadsTitle",
     subtitleKey: "leadsIntro",
@@ -35,12 +42,25 @@ export default async function SalesPartnerLeadsPage() {
         window_expired: tApp("customerApp.salesPartnerCommercial.approvedSeller.leadsStageExpired"),
       };
       return (
-        <CertifiedSalesPartnerLeadsPanel
-          labels={labels}
-          locale={locale}
-          emptyModel={buildAppSellerEmptyModel(tApp, "leads")}
-          hideHeader
-        />
+        <Suspense
+          fallback={
+            <div className="flex min-h-[200px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          }
+        >
+          <CertifiedSalesPartnerLeadsPanel
+            labels={labels}
+            locale={locale}
+            emptyModel={buildAppSellerEmptyModel(tApp, "leads")}
+            hideHeader
+            companies={companies}
+            companyScopeLabels={buildSellerCompanyScopeLabels(tApp)}
+            merchantScopeUnavailable={tApp(
+              "customerApp.salesPartnerCommercial.approvedSeller.campaignsMerchantStatsUnavailable",
+            )}
+          />
+        </Suspense>
       );
     },
   });

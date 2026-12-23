@@ -24,6 +24,7 @@ import { buildSellerApplicationLabels } from "@/lib/sales-partner-commercial-pro
 import { buildApprovedSellerOverviewLabels } from "@/lib/sales-partner-commercial-product/approved-seller-overview-labels";
 import { sellerApplicationPanelView } from "@/lib/sales-partner-commercial-product/seller-application-panel-model";
 import { loadApprovedSellerOverview } from "@/lib/sales-partner-commercial-product/load-approved-seller-overview";
+import { loadSellerAuthorizedCompaniesForPanel } from "@/lib/sales-partner-commercial-product/seller-authorized-companies-load";
 import { resolvePersonalSellerJourney } from "@/lib/app/personal-seller-journey";
 import {
   sellerApplicationDisplayStatusLabel,
@@ -45,6 +46,8 @@ async function renderSellerOverview(profile: PublicSellerCanonicalProfile, authU
 
   if (journey.stage === "approved_training" || journey.stage === "certified") {
     const overview = await loadApprovedSellerOverview({ authUserId, profile });
+    const supabase = await createClient();
+    const companies = await loadSellerAuthorizedCompaniesForPanel({ supabase });
     const labels = buildSalesPartnerCommercialLabels(t);
     const growModel = buildGrowWithAipifyModel({
       audience: "seller",
@@ -53,15 +56,24 @@ async function renderSellerOverview(profile: PublicSellerCanonicalProfile, authU
     });
     return (
       <div className="space-y-6">
-        <ApprovedSellerOverviewPanel
-          labels={buildApprovedSellerOverviewLabels(t)}
-          statusLabel={statusLabel}
-          fullName={profile.fullName}
-          locale={locale}
-          trainingProgressPct={profile.trainingProgressPct}
-          salesRightsOpen={journey.salesRightsOpen}
-          kpis={overview.kpis}
-        />
+        <Suspense
+          fallback={
+            <div className="flex min-h-[200px] items-center justify-center">
+              <AipifyLoader centered />
+            </div>
+          }
+        >
+          <ApprovedSellerOverviewPanel
+            labels={buildApprovedSellerOverviewLabels(t)}
+            statusLabel={statusLabel}
+            fullName={profile.fullName}
+            locale={locale}
+            trainingProgressPct={profile.trainingProgressPct}
+            salesRightsOpen={journey.salesRightsOpen}
+            kpis={overview.kpis}
+            companies={companies}
+          />
+        </Suspense>
         <SalesPartnerGrowWithAipifyPanel labels={labels} model={growModel} />
       </div>
     );

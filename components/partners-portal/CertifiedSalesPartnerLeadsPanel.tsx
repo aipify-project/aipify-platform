@@ -28,6 +28,13 @@ import { AipifyLoader } from "@/components/ui/aipify-loader";
 import { GuidedEmptyState, SalesExperienceHero } from "./sales-experience";
 import { useCspPortal } from "./CertifiedSalesPartnerWorkspacePanel";
 import { CspPortalUnavailableFallback } from "./CspPortalSessionProvider";
+import { CspCampaignProductCombobox } from "./CspCampaignProductCombobox";
+import { useSellerCompanyScope } from "@/components/app/sales-partner-commercial/use-seller-company-scope";
+import {
+  SellerCompanyScopeBar,
+  type SellerCompanyScopeLabels,
+} from "@/components/app/sales-partner-commercial/SellerCompanyScopeBar";
+import type { SellerAuthorizedCompany } from "@/lib/sales-partner-commercial-product/seller-company-nav";
 
 export type CspLeadsLabels = {
   title: string;
@@ -80,18 +87,25 @@ export function CertifiedSalesPartnerLeadsPanel({
   guide,
   emptyModel,
   hideHeader = false,
+  companies = [],
+  companyScopeLabels,
+  merchantScopeUnavailable,
 }: {
   labels: CspLeadsLabels;
   locale: string;
   guide?: import("./sales-experience").SalesHeroModel;
   emptyModel?: import("./sales-experience").EmptyStateModel;
   hideHeader?: boolean;
+  companies?: SellerAuthorizedCompany[];
+  companyScopeLabels?: SellerCompanyScopeLabels;
+  merchantScopeUnavailable?: string;
 }) {
   const portal = useCspPortal();
   const productNames = useMemo(() => cspProductDisplayNameMap(locale), [locale]);
   const [query, setQuery] = useState("");
   const [stage, setStage] = useState<CspLeadStage | "all">("all");
   const [productKey, setProductKey] = useState<string>("all");
+  const { companyId, setCompanyId, merchantScope } = useSellerCompanyScope(companies);
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const { state, reload } = useCspList<CspLeadRow>(
@@ -135,11 +149,30 @@ export function CertifiedSalesPartnerLeadsPanel({
         </>
       )}
 
-      <div className="mt-4">
-        {state.phase === "loading" ? <AipifyLoader centered /> : null}
-        {state.phase === "error" ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
+      {companyScopeLabels ? (
+        <div className="mt-4">
+          <SellerCompanyScopeBar
+            companies={companies}
+            value={companyId}
+            onChange={(next) => {
+              setCompanyId(next);
+              setProductKey("all");
+            }}
+            labels={companyScopeLabels}
+          />
+        </div>
+      ) : null}
+      {merchantScope ? (
+        <p className="mt-4 text-sm text-[color:var(--aipify-text-secondary)]">
+          {merchantScopeUnavailable ?? labels.loadError}
+        </p>
+      ) : null}
 
-        {state.phase === "ready" && rows.length === 0 ? (
+      <div className="mt-4">
+        {state.phase === "loading" && !merchantScope ? <AipifyLoader centered /> : null}
+        {state.phase === "error" && !merchantScope ? <ErrorState message={labels.loadError} retry={labels.retry} onRetry={reload} /> : null}
+
+        {state.phase === "ready" && rows.length === 0 && !merchantScope ? (
           emptyModel ? (
             <GuidedEmptyState model={emptyModel} />
           ) : (
@@ -147,7 +180,7 @@ export function CertifiedSalesPartnerLeadsPanel({
           )
         ) : null}
 
-        {state.phase === "ready" && rows.length > 0 ? (
+        {state.phase === "ready" && rows.length > 0 && !merchantScope ? (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
@@ -160,36 +193,35 @@ export function CertifiedSalesPartnerLeadsPanel({
                   className={`${INPUT} mt-1`}
                 />
               </label>
-              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                {labels.filterLabel}
-                <select
-                  value={stage}
-                  onChange={(event) => setStage(event.target.value as CspLeadStage | "all")}
-                  className={`${INPUT} mt-1 [color-scheme:light]`}
-                >
-                  <option value="all">{labels.filterAll}</option>
-                  {CSP_LEAD_STAGES.map((key) => (
-                    <option key={key} value={key}>
-                      {lookup(labels.stage, key)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
-                {labels.productFilterLabel ?? labels.productCol}
-                <select
-                  value={productKey}
-                  onChange={(event) => setProductKey(event.target.value)}
-                  className={`${INPUT} mt-1 [color-scheme:light]`}
-                >
-                  <option value="all">{labels.productFilterAll ?? labels.filterAll}</option>
-                  {productKeys.map((key) => (
-                    <option key={key} value={key}>
-                      {productNames[key] ?? sellerRegisterProductDisplayName(key, locale, labels.unknownProduct)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <CspCampaignProductCombobox
+                value={stage}
+                options={[
+                  { id: "all", label: labels.filterAll },
+                  ...CSP_LEAD_STAGES.map((key) => ({ id: key, label: lookup(labels.stage, key) })),
+                ]}
+                onChange={(next) => setStage(next as CspLeadStage | "all")}
+                label={labels.filterLabel}
+                placeholder={labels.filterAll}
+                searchLabel={companyScopeLabels?.search ?? labels.searchLabel}
+                noMatchLabel={companyScopeLabels?.noMatch ?? labels.noMatchTitle}
+                listLabel={labels.filterLabel}
+              />
+              <CspCampaignProductCombobox
+                value={productKey}
+                options={[
+                  { id: "all", label: labels.productFilterAll ?? labels.filterAll },
+                  ...productKeys.map((key) => ({
+                    id: key,
+                    label: productNames[key] ?? sellerRegisterProductDisplayName(key, locale, labels.unknownProduct),
+                  })),
+                ]}
+                onChange={setProductKey}
+                label={labels.productFilterLabel ?? labels.productCol}
+                placeholder={labels.productFilterAll ?? labels.filterAll}
+                searchLabel={companyScopeLabels?.search ?? labels.searchLabel}
+                noMatchLabel={companyScopeLabels?.noMatch ?? labels.noMatchTitle}
+                listLabel={labels.productFilterLabel ?? labels.productCol}
+              />
               <label className="block text-sm font-medium text-[color:var(--aipify-text-primary)]">
                 {labels.dateFromLabel ?? labels.registeredCol}
                 <input
