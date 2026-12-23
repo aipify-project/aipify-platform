@@ -98,3 +98,15 @@ export function ensureGrowthPartnerAppProfileForCspPartner(
     parseUnifiedSellerEnsureResult,
   );
 }
+
+/**
+ * Product certification can pass after the CSP status trigger last ran.
+ * Ensure/sync the seller's own Growth Partner profile before reading personal-link status.
+ * A failed ensure stays fail-closed: the subsequent read never invents an active personal landing.
+ */
+export async function loadOwnUnifiedSellerSalesLinks(
+  supabase: BridgeRpcClient,
+): Promise<BridgeRpcResult<UnifiedSellerSalesLinks>> {
+  await ensureOwnGrowthPartnerAppProfileFromCsp(supabase);
+  return getOwnUnifiedSellerSalesLinks(supabase);
+}

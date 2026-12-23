@@ -7,7 +7,7 @@ import { evaluateSalesLinkGates } from "@/lib/certified-sales-partner/partner-ov
 import { parseCspPortalView } from "@/lib/certified-sales-partner/portal-view";
 import { buildCspPublicLinkPath, isCspLinkCode } from "@/lib/certified-sales-partner/attribution-policy";
 import {
-  getOwnUnifiedSellerSalesLinks,
+  loadOwnUnifiedSellerSalesLinks,
   resolvePersonalSalesPath,
   toPublicPersonalSalesUrl,
 } from "@/lib/growth-partner-bridge";
@@ -52,7 +52,7 @@ export default async function PartnerPersonalSalesPage() {
         })
       : null;
 
-  const unified = await getOwnUnifiedSellerSalesLinks(supabase);
+  const unified = await loadOwnUnifiedSellerSalesLinks(supabase);
   const personalRelative =
     unified.ready && unified.data.ok
       ? resolvePersonalSalesPath({

@@ -38,6 +38,21 @@ test("SHA-256 sidecar matches candidate bytes", () => {
 
 test("sales-page module no longer invents /s/{csp-code} as the personal path source of truth", () => {
   const page = readFileSync("app/partners/sales-page/page.tsx", "utf8");
-  assert.match(page, /getOwnUnifiedSellerSalesLinks|resolvePersonalSalesPath/);
+  assert.match(page, /loadOwnUnifiedSellerSalesLinks|resolvePersonalSalesPath/);
   assert.doesNotMatch(page, /personalPath = link\?\.code \? `\/s\/\$\{link\.code\}/);
+});
+
+test("seller sales pages sync the personal landing through the existing ensure-own bridge RPC", () => {
+  const helper = readFileSync("lib/growth-partner-bridge/core-rpc.ts", "utf8");
+  assert.match(helper, /export async function loadOwnUnifiedSellerSalesLinks/);
+  assert.match(helper, /ensureOwnGrowthPartnerAppProfileFromCsp/);
+  assert.match(helper, /getOwnUnifiedSellerSalesLinks/);
+  for (const page of [
+    "app/app/sales-partner/sales-page/page.tsx",
+    "app/partners/sales-page/page.tsx",
+  ]) {
+    const source = readFileSync(page, "utf8");
+    assert.match(source, /loadOwnUnifiedSellerSalesLinks/);
+    assert.doesNotMatch(source, /getOwnUnifiedSellerSalesLinks/);
+  }
 });
