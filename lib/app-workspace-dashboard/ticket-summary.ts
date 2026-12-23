@@ -67,7 +67,11 @@ export function buildWorkspaceTicketSummary(input: {
     countsPartial: false,
   };
 
-  if (input.httpStatus === 403 || input.listError === "Unauthorized") {
+  if (
+    input.httpStatus === 403 ||
+    input.listError === "Unauthorized" ||
+    input.listError === "unauthorized"
+  ) {
     return {
       ...base,
       availability: "forbidden",

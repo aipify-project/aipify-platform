@@ -107,6 +107,14 @@ test("Studio, marketing, and Knowledge Center language routes load Global Langua
   assert.match(knowledgeLocalesRoute, /error: "forbidden"/);
   assert.doesNotMatch(knowledgeLocalesRoute, /Unauthorized/);
   assert.doesNotMatch(knowledgeLocalesRoute, /Forbidden/);
+  const privilegedPlatformGuard = readFileSync(
+    join(process.cwd(), "lib/auth/platform-server-access.ts"),
+    "utf8",
+  );
+  assert.match(privilegedPlatformGuard, /error: "unauthorized"/);
+  assert.match(privilegedPlatformGuard, /error: "forbidden"/);
+  assert.doesNotMatch(privilegedPlatformGuard, /error: "Unauthorized"/);
+  assert.doesNotMatch(privilegedPlatformGuard, /error: "Forbidden"/);
   const academyLanguagesRoute = readFileSync(
     join(process.cwd(), "app/api/academy-studio/languages/route.ts"),
     "utf8",
