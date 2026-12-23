@@ -164,6 +164,34 @@ const mixed = readSellerAuthorizedCompaniesPayload({
       membership_id: "mem-e",
       membership_status: "active",
     },
+    {
+      company_id: "org-f",
+      display_name: "Firm F",
+      program_id: "prog-f",
+      membership_id: "mem-f",
+      membership_status: "invited",
+    },
+    {
+      company_id: "org-g",
+      display_name: "Firm G",
+      program_id: "prog-g",
+      membership_id: "mem-g",
+      membership_status: "waitlist",
+    },
+    {
+      company_id: "org-h",
+      display_name: "Firm H",
+      program_id: "prog-h",
+      membership_id: "mem-h",
+      membership_status: "inactive",
+    },
+    {
+      company_id: "org-i",
+      display_name: "Firm I",
+      program_id: "prog-i",
+      membership_id: "mem-i",
+      membership_status: "removed",
+    },
   ],
 });
 assert.equal(mixed.ok, true);
@@ -174,9 +202,20 @@ if (mixed.ok) {
   );
   assert.deepEqual(
     mixed.relatedCompanies.map((company) => company.membershipStatus),
-    ["active", "pending", "suspended", "revoked", "active"],
+    [
+      "active",
+      "pending",
+      "suspended",
+      "revoked",
+      "active",
+      "invited",
+      "waitlist",
+      "inactive",
+      "removed",
+    ],
   );
   assert.equal(resolveMerchantSellerCompanyId(mixed.companies, "org-b"), null);
+  assert.equal(resolveMerchantSellerCompanyId(mixed.companies, "org-f"), null);
   assert.equal(resolveMerchantSellerCompanyId(mixed.companies, "org-e"), "org-e");
   assert.equal(resolveMerchantSellerCompanyId(mixed.companies, null), null);
 }

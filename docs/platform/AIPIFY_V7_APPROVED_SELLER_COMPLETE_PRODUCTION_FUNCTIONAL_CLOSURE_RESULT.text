@@ -124,7 +124,9 @@ Verified locally after main refresh onto af1089955:
   partners-portal server-access gate PASS
   support-messages-kc-stable-errors contract PASS
   tsc --noEmit PASS
-  APP i18n release vs af1089955 is run after this merge commit lands locally
+  APP i18n release vs af1089955 PASS
+  strict global APP i18n PASS
+  live membership statuses invited/waitlist/inactive/removed stay fail-closed
 
 Authenticated multi-company QA: NOT_RUN
 
