@@ -105,6 +105,8 @@ async function main() {
     const supabase = buildMockSupabase({ user: null });
     const response = await guardPrivilegedPlatformApi(supabase);
     assert.equal(response?.status, 401);
+    const body = await response?.json();
+    assert.equal(body.error, "unauthorized");
   });
 
   await test("authenticated ordinary customer returns 403 forbidden", async () => {
@@ -116,7 +118,7 @@ async function main() {
     const response = await guardPrivilegedPlatformApi(supabase);
     assert.equal(response?.status, 403);
     const body = await response?.json();
-    assert.equal(body.error, "Forbidden");
+    assert.equal(body.error, "forbidden");
   });
 
   await test("platform superadmin ignores stale Core needs_verification on ordinary API gate", async () => {

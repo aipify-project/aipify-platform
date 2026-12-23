@@ -192,6 +192,12 @@ assert.doesNotMatch(dispositionServer, /The FAQ is not ready to complete this ca
 assert.doesNotMatch(dispositionServer, /Publication was not confirmed for this case/);
 assert.match(dispositionServer, /error: "unconfirmed"/);
 
+const privilegedPlatformGuard = read("lib/auth/platform-server-access.ts");
+assert.match(privilegedPlatformGuard, /error: "unauthorized"/);
+assert.match(privilegedPlatformGuard, /error: "forbidden"/);
+assert.doesNotMatch(privilegedPlatformGuard, /error: "Unauthorized"/);
+assert.doesNotMatch(privilegedPlatformGuard, /error: "Forbidden"/);
+
 const supportWritePanel = read("components/platform/support-center/PlatformSupportCenterPanel.tsx");
 assert.match(supportWritePanel, /labels\.detail\.writeErrors/);
 assert.doesNotMatch(supportWritePanel, /json\.error\.trim/);
