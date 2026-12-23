@@ -117,8 +117,8 @@ export function BusinessPackLanguageCenterPanel({ packKey, labels }: Props) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action_type: actionType, pack_key: packKey, payload }),
     });
-    const body = (await res.json()) as { message?: string; error?: string };
-    if (!res.ok) setMessage(body.error ?? labels.actionFailed);
+    const body = (await res.json()) as { message?: string };
+    if (!res.ok) setMessage(labels.actionFailed);
     else setMessage(body.message ?? labels.actionSuccess);
     await load();
     setBusy(false);

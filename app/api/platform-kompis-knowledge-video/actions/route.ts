@@ -87,8 +87,6 @@ export async function POST(request: NextRequest) {
             ok: false,
             error: "storage_pending",
             reason: "mp4_storage_yes_required",
-            message:
-              "MP4 drafts require private storage activation. Use YouTube ID until then.",
           },
           { status: 409 },
         );
@@ -101,7 +99,6 @@ export async function POST(request: NextRequest) {
             ok: false,
             error: "validation_failed",
             reason: "invalid_storage_path",
-            message: "MP4 drafts require a validated private storage path from upload-intent.",
           },
           { status: 400 },
         );
@@ -114,7 +111,7 @@ export async function POST(request: NextRequest) {
       audiences.length === 0
     ) {
       return NextResponse.json(
-        { ok: false, error: "empty_audiences", message: "Publish requires explicit audiences." },
+        { ok: false, error: "empty_audiences" },
         { status: 400 },
       );
     }
@@ -129,7 +126,7 @@ export async function POST(request: NextRequest) {
     const locales = resolveServerLocales(body.locales, body.action === "create_draft");
     if (localesRequired && locales !== null && locales.length === 0) {
       return NextResponse.json(
-        { ok: false, error: "locales_required", message: "Locales must come from the Core locale registry." },
+        { ok: false, error: "locales_required" },
         { status: 400 },
       );
     }
@@ -142,7 +139,7 @@ export async function POST(request: NextRequest) {
       },
     });
     if (error) {
-      return NextResponse.json({ ok: false, error: error.message }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "action_failed" }, { status: 400 });
     }
 
     return NextResponse.json({

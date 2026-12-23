@@ -314,6 +314,8 @@ test("SQL candidates lock idempotency, keep APP on authenticated, and do not rew
   const userGate = appRoute.indexOf("getUser()");
   const rpcCall = appRoute.indexOf("create_app_portal_support_request");
   assert.ok(userGate >= 0 && rpcCall > userGate);
-  assert.match(appRoute, /if \(!user\) return NextResponse\.json\(\{ error: "Unauthorized" \}/);
+  assert.match(appRoute, /error: "unauthorized"/);
+  assert.match(appRoute, /error_code: "unauthorized"/);
+  assert.doesNotMatch(appRoute, /Unauthorized/);
   assert.doesNotMatch(appRoute, /SUPABASE_ANON_KEY|createServiceRoleClient/);
 });

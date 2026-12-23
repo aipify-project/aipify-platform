@@ -16,11 +16,11 @@ export async function POST(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const { data: isAdmin, error: adminError } = await supabase.rpc("is_platform_admin");
     if (adminError || isAdmin !== true) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
     }
 
     const body = (await request.json().catch(() => ({}))) as Record<string, unknown>;

@@ -8,7 +8,7 @@ export async function POST(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const body = (await request.json().catch(() => null)) as {
       feedbackIds?: string[];
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
       confirmation?: boolean;
     } | null;
     if (body?.confirmation !== true || (body.action !== "rejected" && body.action !== "duplicate")) {
-      return NextResponse.json({ error: "Confirmation is required.", code: "confirmation_required" }, { status: 400 });
+      return NextResponse.json({ error: "confirmation_required", code: "confirmation_required" }, { status: 400 });
     }
 
     const result = await runFeedbackBulkDisposition(supabase, {
@@ -27,7 +27,6 @@ export async function POST(request: Request) {
     });
     return NextResponse.json(result.body, { status: result.status });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Bulk review failed";
-    return NextResponse.json({ error: message }, { status: 400 });
+    return NextResponse.json({ error: "action_failed", error_code: "action_failed" }, { status: 400 });
   }
 }

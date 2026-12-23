@@ -8,7 +8,7 @@ export async function GET() {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const loaded = await loadAuthoritativeActiveLocales(supabase);
     return NextResponse.json({
@@ -19,6 +19,6 @@ export async function GET() {
       dynamic_catalog: loaded.dynamicCatalog,
     });
   } catch {
-    return NextResponse.json({ error: "Failed to load languages" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed" }, { status: 500 });
   }
 }

@@ -18,7 +18,7 @@ async function requireUser() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+  if (!user) return { error: NextResponse.json({ error: "unauthorized" }, { status: 401 }) };
   return { supabase };
 }
 
@@ -50,7 +50,7 @@ export async function GET(request: Request) {
   const locale = resolveFaqContentLanguageForSave(url.searchParams.get("locale") ?? "", null);
   const query = (url.searchParams.get("q") ?? "").trim().slice(0, 80);
   if (!itemId || !locale) {
-    return NextResponse.json({ error: "FAQ language version is invalid", code: "invalid_locale" }, { status: 400 });
+    return NextResponse.json({ error: "invalid_locale", code: "invalid_locale" }, { status: 400 });
   }
 
   const { data, error } = await auth.supabase.rpc("search_tenant_public_companion_faq_locale_candidates", {
@@ -61,13 +61,13 @@ export async function GET(request: Request) {
   if (error) {
     if (rpcUnavailable(error) || /not linked/i.test(error.message)) {
       return NextResponse.json(
-        { error: "FAQ language family is not available", code: "translation_group_unavailable" },
+        { error: "translation_group_unavailable", code: "translation_group_unavailable" },
         { status: 503 },
       );
     }
-    if (roleDenied(error)) return NextResponse.json({ error: "Owner or admin role required" }, { status: 403 });
-    if (/not found/i.test(error.message)) return NextResponse.json({ error: "FAQ item not found" }, { status: 404 });
-    return NextResponse.json({ error: "FAQ translations could not be searched", code: "locale_link_failed" }, { status: 400 });
+    if (roleDenied(error)) return NextResponse.json({ error: "forbidden", error_code: "forbidden" }, { status: 403 });
+    if (/not found/i.test(error.message)) return NextResponse.json({ error: "not_found", error_code: "not_found" }, { status: 404 });
+    return NextResponse.json({ error: "locale_link_failed", code: "locale_link_failed" }, { status: 400 });
   }
 
   const payload = data as { candidates?: unknown } | null;
@@ -84,10 +84,10 @@ export async function POST(request: Request) {
   const candidateId = readUuid(typeof body.candidateId === "string" ? body.candidateId : null);
   const locale = resolveFaqContentLanguageForSave(typeof body.locale === "string" ? body.locale : "", null);
   if (!sourceItemId || !candidateId || !locale) {
-    return NextResponse.json({ error: "FAQ language version is invalid", code: "invalid_locale" }, { status: 400 });
+    return NextResponse.json({ error: "invalid_locale", code: "invalid_locale" }, { status: 400 });
   }
   if (body.confirmed !== true) {
-    return NextResponse.json({ error: "Confirmation is required", code: "confirmation_required" }, { status: 400 });
+    return NextResponse.json({ error: "confirmation_required", code: "confirmation_required" }, { status: 400 });
   }
 
   const { data, error } = await auth.supabase.rpc("link_tenant_public_companion_faq_locale_member", {
@@ -99,26 +99,26 @@ export async function POST(request: Request) {
   if (error) {
     if (rpcUnavailable(error) || /not linked/i.test(error.message)) {
       return NextResponse.json(
-        { error: "FAQ language family is not available", code: "translation_group_unavailable" },
+        { error: "translation_group_unavailable", code: "translation_group_unavailable" },
         { status: 503 },
       );
     }
-    if (roleDenied(error)) return NextResponse.json({ error: "Owner or admin role required" }, { status: 403 });
-    if (/not found/i.test(error.message)) return NextResponse.json({ error: "FAQ item not found" }, { status: 404 });
-    return NextResponse.json({ error: "FAQ translation was not linked", code: "locale_link_failed" }, { status: 400 });
+    if (roleDenied(error)) return NextResponse.json({ error: "forbidden", error_code: "forbidden" }, { status: 403 });
+    if (/not found/i.test(error.message)) return NextResponse.json({ error: "not_found", error_code: "not_found" }, { status: 404 });
+    return NextResponse.json({ error: "locale_link_failed", code: "locale_link_failed" }, { status: 400 });
   }
 
   const payload = data as { outcome?: string; code?: string; item?: Record<string, unknown> } | null;
   const code = payload?.code ?? "";
   if (code && LINK_CONFLICTS.has(code)) {
-    return NextResponse.json({ error: "FAQ translation was not linked", code }, { status: 409 });
+    return NextResponse.json({ error: code, code }, { status: 409 });
   }
   if ((payload?.outcome === "linked" || payload?.outcome === "already_linked") && payload.item) {
     try {
       return NextResponse.json({ outcome: payload.outcome, item: parseWebsiteKompisFaqItem(payload.item) });
     } catch {
-      return NextResponse.json({ error: "FAQ translation was not linked", code: "locale_link_failed" }, { status: 400 });
+      return NextResponse.json({ error: "locale_link_failed", code: "locale_link_failed" }, { status: 400 });
     }
   }
-  return NextResponse.json({ error: "FAQ translation was not linked", code: "locale_link_failed" }, { status: 400 });
+      return NextResponse.json({ error: "locale_link_failed", code: "locale_link_failed" }, { status: 400 });
 }

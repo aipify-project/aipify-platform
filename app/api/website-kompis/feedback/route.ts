@@ -12,7 +12,7 @@ export async function GET(request: Request) {
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     const url = new URL(request.url);
@@ -49,6 +49,6 @@ export async function GET(request: Request) {
         "Helpful votes are prioritization signals only. Automatic answer reuse stays off until source-control gates are applied.",
     });
   } catch {
-    return NextResponse.json({ error: "Failed to load feedback overview." }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

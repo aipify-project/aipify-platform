@@ -91,7 +91,6 @@ export function KnowledgeFabricCenterPanel({
         />
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-950">
           <p className="font-medium">{labels.empty}</p>
-          {center?.error ? <p className="mt-2 text-sm">{center.error}</p> : null}
         </div>
       </div>
     );

@@ -15,7 +15,7 @@ export async function GET(request: Request) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const url = new URL(request.url);
     const statusRaw = url.searchParams.get("status");
@@ -29,7 +29,7 @@ export async function GET(request: Request) {
       url.searchParams.get("installId") || url.searchParams.get("site"),
     );
     if (siteContext.state === "unauthenticated") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
     const scope = faqCountSiteScope(siteContext.state, siteContext.selectedInstallId ?? null);
     if (!scope) {
@@ -91,6 +91,6 @@ export async function GET(request: Request) {
     }
     return NextResponse.json({ ids, total, unreadable: total - ids.length });
   } catch {
-    return NextResponse.json({ error: "FAQ match request failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

@@ -23,7 +23,10 @@ async function requireAccess() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) {
-    return { ok: false as const, response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
+    return {
+      ok: false as const,
+      response: NextResponse.json({ error: "unauthorized", error_code: "unauthorized" }, { status: 401 }),
+    };
   }
   const access = await requireReadyAppPortalContext(supabase);
   if (!access.ok) return access;

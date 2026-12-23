@@ -32,20 +32,20 @@ export async function GET(_request: Request, context: RouteContext) {
     } = await supabase.auth.getUser();
 
     if (!user) {
-      return jsonError("Unauthorized", 401, { code: "unauthorized" });
+      return jsonError("unauthorized", 401, { code: "unauthorized" });
     }
 
     const { id } = await context.params;
     const result = await getPlatformSupportTicket(supabase, id);
 
     if (!result.ok) {
-      return jsonError(result.message, httpStatusForSupportTicketsReadDenial(result.code), {
+      return jsonError(result.code, httpStatusForSupportTicketsReadDenial(result.code), {
         code: result.code,
       });
     }
 
     return NextResponse.json(result, { headers: NO_STORE });
   } catch {
-    return jsonError("Unable to load support ticket.", 500, { code: "unknown" });
+    return jsonError("read_failed", 500, { code: "unknown" });
   }
 }

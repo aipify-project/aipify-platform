@@ -20,14 +20,14 @@ async function requireClient() {
 export async function GET() {
   const { supabase, user } = await requireClient();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
   }
   try {
     const result = await loadSupportSignatureForUser({ rpc: supabase });
     return NextResponse.json(result, { headers: NO_STORE });
   } catch (error) {
     if (error instanceof Error && error.message === "forbidden") {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403, headers: NO_STORE });
+      return NextResponse.json({ error: "forbidden" }, { status: 403, headers: NO_STORE });
     }
     return NextResponse.json({ error: "load_failed" }, { status: 500, headers: NO_STORE });
   }
@@ -41,7 +41,7 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const { supabase, user } = await requireClient();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+    return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
   }
 
   const body = (await request.json().catch(() => null)) as Record<
@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
     }
   } catch (error) {
     if (error instanceof Error && error.message === "forbidden") {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403, headers: NO_STORE });
+      return NextResponse.json({ error: "forbidden" }, { status: 403, headers: NO_STORE });
     }
     return NextResponse.json({ error: "save_failed" }, { status: 500, headers: NO_STORE });
   }

@@ -17,12 +17,12 @@ export async function GET(request: Request, context: RouteContext) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     const { id } = await context.params;
     if (!ITEM_ID_PATTERN.test(id)) {
-      return NextResponse.json({ error: "Invalid item id" }, { status: 400 });
+      return NextResponse.json({ error: "invalid_item_id", error_code: "invalid_item_id" }, { status: 400 });
     }
 
     const url = new URL(request.url);
@@ -32,12 +32,12 @@ export async function GET(request: Request, context: RouteContext) {
     );
 
     if (siteContext.state === "unauthenticated") {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
     }
 
     if (siteContext.state === "invalid_selection") {
       return NextResponse.json(
-        { error: "Invalid website selection", code: "invalid_site_selection" },
+        { error: "invalid_site_selection", code: "invalid_site_selection" },
         { status: 400 },
       );
     }
@@ -50,7 +50,7 @@ export async function GET(request: Request, context: RouteContext) {
     });
 
     if (!result.ok) {
-      return NextResponse.json({ error: "FAQ not found", code: "not_found" }, { status: 404 });
+      return NextResponse.json({ error: "not_found", code: "not_found" }, { status: 404 });
     }
 
     return NextResponse.json({
@@ -58,6 +58,6 @@ export async function GET(request: Request, context: RouteContext) {
       report: result.report,
     });
   } catch {
-    return NextResponse.json({ error: "FAQ visibility diagnostic failed" }, { status: 500 });
+    return NextResponse.json({ error: "read_failed", error_code: "read_failed" }, { status: 500 });
   }
 }

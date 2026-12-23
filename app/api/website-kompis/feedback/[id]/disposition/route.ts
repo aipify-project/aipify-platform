@@ -11,7 +11,7 @@ export async function POST(request: Request, context: RouteContext) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
 
     const { id } = await context.params;
     const body = (await request.json().catch(() => null)) as {
@@ -29,7 +29,7 @@ export async function POST(request: Request, context: RouteContext) {
       body.confirmation !== true ||
       (action !== "published" && action !== "rejected" && action !== "duplicate" && action !== "retrieval_unresolved")
     ) {
-      return NextResponse.json({ error: "Confirmation is required.", code: "confirmation_required" }, { status: 400 });
+      return NextResponse.json({ error: "confirmation_required", code: "confirmation_required" }, { status: 400 });
     }
 
     const result = await runFeedbackDisposition(supabase, {
@@ -43,6 +43,6 @@ export async function POST(request: Request, context: RouteContext) {
     });
     return NextResponse.json(result.body, { status: result.status });
   } catch {
-    return NextResponse.json({ error: "Review disposition failed", code: "failed" }, { status: 500 });
+    return NextResponse.json({ error: "action_failed", code: "action_failed" }, { status: 500 });
   }
 }

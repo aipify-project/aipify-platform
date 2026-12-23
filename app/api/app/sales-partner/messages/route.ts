@@ -25,7 +25,14 @@ export async function GET(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        {
+          error: "unauthorized",
+          error_code: "unauthorized",
+          error_key: tenantSellerMessageErrorKey("unauthorized"),
+        },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     const url = new URL(request.url);
@@ -100,7 +107,14 @@ export async function POST(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        {
+          error: "unauthorized",
+          error_code: "unauthorized",
+          error_key: tenantSellerMessageErrorKey("unauthorized"),
+        },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     const body = (await request.json().catch(() => null)) as {
@@ -242,7 +256,14 @@ export async function PATCH(request: Request) {
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_STORE });
+      return NextResponse.json(
+        {
+          error: "unauthorized",
+          error_code: "unauthorized",
+          error_key: tenantSellerMessageErrorKey("unauthorized"),
+        },
+        { status: 401, headers: NO_STORE },
+      );
     }
 
     if (!isTenantSellerMessagesCoreApplied()) {

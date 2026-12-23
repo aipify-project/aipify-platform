@@ -20,7 +20,7 @@ export async function GET() {
     const { data, error } = await supabase.rpc("get_super_language_administration");
     if (error) {
       return NextResponse.json(
-        { error: "Forbidden" },
+        { error: "forbidden", error_code: "forbidden" },
         { status: 403, headers: NO_STORE_HEADERS },
       );
     }
@@ -31,7 +31,7 @@ export async function GET() {
     );
   } catch {
     return NextResponse.json(
-      { error: "Failed to load language administration" },
+      { error: "read_failed", error_code: "read_failed" },
       { status: 500, headers: NO_STORE_HEADERS },
     );
   }
@@ -51,14 +51,14 @@ export async function POST(request: Request) {
     });
     if (error) {
       return NextResponse.json(
-        { error: error.message },
+        { error: "action_failed", error_code: "action_failed" },
         { status: 400, headers: NO_STORE_HEADERS },
       );
     }
     return NextResponse.json(data, { headers: NO_STORE_HEADERS });
   } catch {
     return NextResponse.json(
-      { error: "Action failed" },
+      { error: "action_failed", error_code: "action_failed" },
       { status: 500, headers: NO_STORE_HEADERS },
     );
   }
