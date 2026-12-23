@@ -115,6 +115,19 @@ const remainingKnowledgeRoutes = [
   "app/api/aipify/digital-twin/route-knowledge/route.ts",
   "app/api/super-portal/language-administration/route.ts",
   "app/api/app/domains/website-kompis/route.ts",
+  "app/api/app/domains/route.ts",
+  "app/api/app/domains/action/route.ts",
+  "app/api/app/kompis/workspace/route.ts",
+  "app/api/app/kompis/conversations/route.ts",
+  "app/api/app/kompis/conversations/[id]/route.ts",
+  "app/api/app/kompis/conversations/[id]/runs/route.ts",
+  "app/api/app/kompis/website/route.ts",
+  "app/api/app/kompis/tools/route.ts",
+  "app/api/app/kompis/provider-status/route.ts",
+  "app/api/app/kompis/runs/[id]/route.ts",
+  "app/api/app/kompis/runs/[id]/approve/route.ts",
+  "app/api/app/kompis/runs/[id]/execute/route.ts",
+  "app/api/app/kompis/runs/[id]/reject/route.ts",
   "app/api/app/website-kompis/provision/route.ts",
   "app/api/platform-portal/customers/[id]/website-kompis/route.ts",
   "app/api/platform-kompis-knowledge-video/authorized/route.ts",
@@ -130,6 +143,7 @@ for (const rel of remainingKnowledgeRoutes) {
   const source = read(rel);
   assert.doesNotMatch(source, /Unauthorized/, rel);
   assert.doesNotMatch(source, /Failed to/, rel);
+  assert.doesNotMatch(source, /Unable to/, rel);
   if (
     !rel.includes("platform-kompis-knowledge-video") &&
     !rel.includes("website-kompis-feedback/disposition-server")
@@ -139,7 +153,8 @@ for (const rel of remainingKnowledgeRoutes) {
   if (
     !rel.includes("website-kompis/faq") &&
     !rel.includes("website-kompis-feedback/disposition-server") &&
-    !rel.includes("platform-portal/customers/[id]/website-kompis")
+    !rel.includes("platform-portal/customers/[id]/website-kompis") &&
+    !rel.includes("app/api/app/kompis")
   ) {
     assert.doesNotMatch(source, /error\.message/, rel);
   } else {
