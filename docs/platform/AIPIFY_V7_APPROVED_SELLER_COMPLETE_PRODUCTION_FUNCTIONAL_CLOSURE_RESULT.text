@@ -10,15 +10,22 @@ This file collects current A1/A2/A3/A7 evidence. It does not declare commercial 
 ================================================================================
 CURRENT MAIN / PRODUCTION
 ================================================================================
-origin/main = 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
-#1526 merged 2026-12-23T04:58:23Z as 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
+origin/main = 02b94a19f8f9c0efd1091365099cfb70ad371d1c
+#1529 merged 2026-12-23T05:15:37Z as 02b94a19f8f9c0efd1091365099cfb70ad371d1c
+#1527 merged as 81844f89e0b38cf1c61d3168ee71b1b2e1d658bf
+#1526 merged as 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
 #1520 merged as 1a786d3c87ecfd9bfc24e20cf083490a06494db0
 
-Production LIVE for current main 3e37e3fbd:
-  aipify-platform dpl_CE9vca5sKge7a5PhuGqFHfQwrDm9 READY
+Production LIVE verified for #1527 SHA 81844f89e:
+  aipify-platform dpl_9qcMRCjcb2wRJwkjVY3h46aeebsW READY
     alias app.aipify.ai
-  aipify-platform-iz5z dpl_HpRfgWf45py4uNjkfNsnXB5LxNMZ READY
+  aipify-platform-iz5z dpl_A6eAF2uorvnTqaxrohNSWYV1xjT7 READY
     aliases aipify.ai, www.aipify.ai, super.aipify.ai
+
+Production for current main 02b94a19f (#1529):
+  aipify-platform dpl_BSo81HzWHvjdZW7DdPvDHibW61fM BUILDING at collection
+  aipify-platform-iz5z dpl_G9kefBmb1588QWfpohcdxrddaoZE BUILDING at collection
+  Aliases still pointed at 81844f89e until those deployments become Ready.
 
 Authenticated seller visual QA = NOT_RUN
 Transactional commercial E2E = NOT_RUN
@@ -29,9 +36,9 @@ PR 1521 — seller overview zeros and personal landing truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1521
 Branch: agent1/v7-seller-overview-landing-truth
-HEAD: b49e47a6fec7a021958d7f90d508b93d8b9e62e3
-Base: origin/main 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
-State: OPEN / MERGEABLE
+HEAD after main refresh: f9c083ffc262cda86b25f2698e2587a2a0a98ca9
+Base: origin/main 02b94a19f8f9c0efd1091365099cfb70ad371d1c
+State: OPEN
 Technical HOLD released on earlier HEAD 685cb9e903 by Agent 2
 Owner merge approval: OUTSTANDING
 Authenticated visual QA: NOT_RUN
@@ -40,8 +47,9 @@ Verified locally on this HEAD:
   partner-overview 4/4 PASS
   p0 seller journey / landing contract PASS
   merchant isolation contract PASS
+  seller-overview-company 4/4 PASS
   tsc --noEmit PASS
-  APP i18n release vs 3e37e3fbd PASS
+  APP i18n release vs 02b94a19f PASS
   strict global APP i18n PASS
 
 Landing truth kept:
@@ -52,15 +60,15 @@ Landing truth kept:
   GET remains read-only; no ensure/sync
   product sales links stay separate
 
-Vercel preview on b49e47a6f: PENDING at collection time
+Vercel preview on f9c083ffc: not yet collected at this RESULT write
 
 ================================================================================
 PR 1528 — authorized company read truth
 ================================================================================
 PR: https://github.com/aipify-project/aipify-platform/pull/1528
 Branch: agent1/v7-seller-authorized-companies-truth
-HEAD: cec54d504736aa9cd50a822c876f9d728e2ba8f1
-Base: origin/main 3e37e3fbdf68e6fbbbd0029c73bd71501d5ad3cd
+HEAD: adc974997f4562db1c9c9da034f96b497e60d10b
+Base: origin/main 02b94a19f8f9c0efd1091365099cfb70ad371d1c
 State: OPEN
 No SQL / schema / RPC change
 
@@ -70,31 +78,53 @@ Implemented ordinary contract:
   only active memberships grant sales scope
   pending / suspended / revoked stay on relatedCompanies and do not grant rights
   products and links show unavailable instead of empty catalog on failed reads
+  overview, leads, customers, sales, and commissions show unavailable instead of
+    an empty company list on failed reads
   access fail-closes to temporarily unavailable when the company read fails
   ledger / materials no longer treat unauthorized or partial reads as no company
   Academy and messages keep the fail-closed array loader
+  Agent 2 company-scope labels and Suspense from #1527 are preserved
 
 Schema gap remaining:
   Production list_seller_authorized_companies still filters m.status = 'active'
   Live exposure of pending / approved / suspended / revoked therefore needs a
   separate protected SQL YES. No candidate applied.
 
-Vercel preview on cec54d504: PENDING at collection time
+Verified locally:
+  seller-authorized-companies-load PASS
+  seller-authorized-companies-truth contract PASS
+  commercial-panel-access PASS
+  merchant isolation contract PASS
+  seller-overview-company 4/4 PASS
+  Academy learner-access 3/3 PASS
+  p0 seller journey contract PASS
+  tsc --noEmit PASS
+  APP i18n release vs 02b94a19f PASS
+  strict global APP i18n PASS
+
+Vercel preview on adc974997: not yet collected at this RESULT write
 Authenticated multi-company QA: NOT_RUN
 
 ================================================================================
 PEER / AGENT EVIDENCE
 ================================================================================
-A2 #1520 LIVE on previous main 1a786d3c8; superseded on aliases by 3e37e3fbd
+A2 #1520 LIVE earlier; superseded on aliases by later main
   Fail-closed seller profile read, one retry, pending seller lock remain on main.
 
-A3 #1526 LIVE on current main 3e37e3fbd
+A2 #1527 LIVE on 81844f89e
+  Company scope bar / filters on overview, products, leads, customers, sales,
+  commissions, and campaigns. #1528 keeps those labels and adds fail-closed reads.
+
+A3 #1526 LIVE earlier
   Evidence: docs/platform/AIPIFY_AGENT_3_V7_SUPPORT_MESSAGES_KC_GLC_EVIDENCE.text
   Messages page still uses fail-closed company array loader.
-  Production GLC / paid support gates remain as recorded by Agent 3.
+
+A3 #1529 merged as 02b94a19f
+  Privileged Knowledge Center and Platform Support denials localized.
+  Production Ready for this SHA was still BUILDING at collection.
 
 A7 #1518 OPEN
-  HEAD at collection: 7a022e71ac008388b786fa8b7d6d7718e4ad2a88
+  HEAD at collection: a54b9eb76e4c045b13325d836a4a494b89837cde
   Academy coordination: docs/platform/AIPIFY_AGENT_7_V7_APPROVED_SELLER_ACADEMY_COORDINATION.text
   Academy learner access still fail-closes membership from the company array loader.
 
@@ -134,12 +164,14 @@ S06 LANDING PUBLICATION TRUTH = PARTIAL
   Authenticated landing visual QA = NOT_RUN
   Owner merge approval outstanding.
 
-S07 LEADS / CUSTOMERS / SALES = NOT_RUN
-  No new authenticated attribution E2E this turn.
+S07 LEADS / CUSTOMERS / SALES = PARTIAL
+  Failed company reads on leads/customers/sales now stay unavailable.
+  Authenticated attribution E2E = NOT_RUN
 
 S08 FINANCE TRUTH = PARTIAL
   Existing terms / interval / ledger contracts reused.
   Ledger company-read now distinguishes unavailable vs no authorized company.
+  Failed company reads on commissions now stay unavailable.
   No new financial writer, payout, or payment.
   Authenticated finance E2E = NOT_RUN
 
@@ -175,7 +207,7 @@ COMMERCIAL_STATUS_AND_ACADEMY_PROGRESS_PARITY=NOT_RUN
 PRODUCTS_SCOPE_AND_ELIGIBILITY=PARTIAL
 CAMPAIGNS_EXISTING_JOB_INTEGRATED=PARTIAL
 LANDING_PUBLICATION_TRUTH=PARTIAL
-LEADS_CUSTOMERS_SALES_ATTRIBUTION=NOT_RUN
+LEADS_CUSTOMERS_SALES_ATTRIBUTION=PARTIAL
 COMMISSION_TERMS_LEDGER_CURRENCY_SETTLEMENT=PARTIAL
 ACADEMY_APPROVED_LEARNER_UX_PRESERVED=PARTIAL
 ACTUAL_CERTIFICATE_A4_APPROVED_DESIGN=NOT_RUN
