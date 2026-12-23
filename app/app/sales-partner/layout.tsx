@@ -168,12 +168,29 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
 
   const membershipClient = await createClient();
   const membershipUser = await getAuthenticatedUserFromSession(membershipClient);
-  const membershipLearner = membershipUser
-    ? await resolveAcademyLearnerAccess({
+  const membershipLearnerPromise = membershipUser
+    ? resolveAcademyLearnerAccess({
         supabase: membershipClient,
         authUserId: membershipUser.id,
       })
-    : { membershipOnly: false };
+    : Promise.resolve({ membershipOnly: false });
+  const profileReadPromise = membershipUser
+    ? (async () => {
+        try {
+          await preparePublicSellerSalesJourney({
+            supabase: membershipClient,
+            authUserId: membershipUser.id,
+          });
+        } catch {
+          // Core identity read failure is handled by the profile read below.
+        }
+        return tryLoadPublicSellerCanonicalProfile(membershipUser.id);
+      })()
+    : Promise.resolve({ ok: true as const, profile: null });
+  const [membershipLearner, initialProfileRead] = await Promise.all([
+    membershipLearnerPromise,
+    profileReadPromise,
+  ]);
   const keepMerchantSurface =
     shouldPreserveMerchantSalesPartnerSurface(access, {
       pathname,
@@ -182,15 +199,11 @@ export default async function SalesPartnerAppLayout({ children }: { children: Re
     }) || membershipLearner.membershipOnly;
 
   {
-    const supabase = await createClient();
-    const user = await getAuthenticatedUserFromSession(supabase);
+    const user = membershipUser;
     if (user) {
-      try {
-        await preparePublicSellerSalesJourney({ supabase, authUserId: user.id });
-      } catch {
-        // Core identity read failure is handled by the fail-closed profile read below.
-      }
-      const profileRead = await tryLoadPublicSellerCanonicalProfile(user.id);
+      const profileRead = initialProfileRead;
+      // A failed canonical profile read stays fail-closed. Pending sellers must not
+      // keep operational routes when the profile cannot be verified.
       if (!profileRead.ok && !keepMerchantSurface) {
         const locale = await getLocale();
         const labels = await getSalesPartnerCommercialLabels(locale);
